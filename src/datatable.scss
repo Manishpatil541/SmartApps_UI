@@ -1,0 +1,15 @@
+.data-table-y-scroll {
+  .p-datatable-wrapper {
+    overflow-x: scroll !important;
+  }
+
+  table {
+    min-width: 1000px !important;
+  }
+
+  td {
+    .p-dropdown {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,49 @@
+.dashboard {
+  .summary {
+    position: relative;
+    padding: 0.8rem;
+
+    .title {
+      font-size: 20px;
+    }
+
+    .spl-graph {
+      position: absolute;
+      right: 5rem;
+      top: 1.5rem;
+    }
+
+    .detail {
+      color: #707070;
+      display: block;
+      margin-top: 10px;
+    }
+
+    .count {
+      color: #ffffff;
+      position: absolute;
+      top: 20px;
+      right: 10px;
+      font-size: 24px;
+      padding: 7px 14px;
+      border-radius: 3px;
+
+      &.customer {
+        background-color: #20d077;
+      }
+
+      &.event {
+        background-color: #f9c851;
+      }
+
+      &.inquiry {
+        background-color: #007be5;
+      }
+    }
+  }
+}
+
+.task-scroll .p-panel-content {
+  height: 85px;
+  overflow: auto;
+}

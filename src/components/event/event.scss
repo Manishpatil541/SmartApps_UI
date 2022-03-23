@@ -1,0 +1,47 @@
+.event-graph {
+  .p-button {
+    background-color: white !important;
+    color: black !important;
+    border: 0;
+    outline: none;
+
+    &:hover {
+      background-color: rgb(230, 230, 230) !important;
+    }
+  }
+
+  .p-highlight .p-focus {
+    color: black !important;
+    border-bottom: 3px solid blue !important;
+
+    &:active {
+      color: black !important;
+      border-bottom: 3px solid blue !important;
+      outline: none;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .left-btn {
+    .pi {
+      font-size: 0.75rem;
+    }
+
+    .p-button-label {
+      font-size: 0.75rem;
+    }
+  }
+
+  .right-btn {
+    margin-left: 1rem;
+    margin-right: 0 !important;
+    .pi {
+      font-size: 0.75rem;
+    }
+
+    .p-button-label {
+      font-size: 0.75rem;
+    }
+  }
+}

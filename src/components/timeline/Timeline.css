@@ -1,0 +1,14 @@
+.timeline-demo {
+  padding-top: 5px;
+  width: 100%;
+  margin: auto;
+
+  box-shadow: -5px 10px 32px -16px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: -5px 10px 32px -16px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: -5px 10px 32px -16px rgba(0, 0, 0, 0.75);
+}
+
+.timeline-calendar > .p-datepicker > .p-datepicker-multiple-month {
+  margin-left: auto;
+  margin-right: auto;
+}

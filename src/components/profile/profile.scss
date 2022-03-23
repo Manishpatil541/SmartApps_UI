@@ -1,0 +1,55 @@
+.header {
+  padding: 2rem;
+}
+
+.p-inputgroup-addon {
+  width: 35%;
+  p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+  }
+}
+
+.wrapper {
+  text-align: center;
+
+  button {
+    position: absolute;
+    left: 50%;
+  }
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  position: relative;
+  padding: 6px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  background: linear-gradient(270deg, #3fa1a9, #79f1a4);
+
+  .img-wrap {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+
+    .avatar-img {
+      width: auto;
+      height: 100%;
+    }
+
+    .upload-icon {
+      position: absolute;
+      top: 40%;
+      left: 10%;
+    }
+  }
+}
+
+.img-disabled {
+  background: linear-gradient(270deg, #793fa9, #79bbf1);
+}

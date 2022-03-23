@@ -1,0 +1,60 @@
+.App ul {
+  list-style: none;
+}
+
+.text_center {
+  text-align: center;
+}
+
+.th,
+button {
+  border: 0;
+  background-color: inherit;
+}
+.th,
+button:active,
+.th,
+button:focus {
+  border: 0;
+  outline: none;
+}
+
+th,
+button.ascending::after {
+  content: " \2191";
+}
+
+th,
+button.descending::after {
+  content: " \2193";
+}
+
+/* Set filter input in data table to take 100% width */
+.p-filter-column .p-inputtext {
+  width: 100%;
+}
+
+/* datatable cell overflow wrap  */
+.p-datatable-tbody > tr > td {
+  overflow-wrap: break-word;
+}
+
+.p-tabview-nav {
+  justify-content: center;
+}
+.p-tabview-nav-link {
+  color: white !important;
+  background-color: rgb(134, 134, 134) !important;
+}
+
+.p-tabview-selected > .p-tabview-nav-link {
+  color: rgb(255, 255, 255) !important;
+  background-color: rgb(6, 92, 253) !important;
+}
+
+span .p-badge {
+  line-height: 1rem;
+  height: 1rem;
+  font-size: 1rem;
+  min-width: 1rem;
+}

@@ -1,0 +1,18 @@
+.linkButton {
+  color: inherit;
+  text-decoration: none;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.linkButton:hover {
+  color: #ffa630;
+  text-decoration: none;
+}
+.linkButton:focus {
+  text-decoration: none;
+}

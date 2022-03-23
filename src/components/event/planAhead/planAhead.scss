@@ -1,0 +1,18 @@
+.contain {
+  &:not(:first-child) {
+    margin-top: 2.5rem;
+  }
+}
+
+.spl-date-picker {
+  .p-datepicker-multiple-month {
+    left: 0% !important;
+    top: 125% !important;
+  }
+}
+
+.custom-tab-panel {
+  @media (max-width: 768px) {
+    min-width: 100%;
+  }
+}

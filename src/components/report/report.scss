@@ -1,0 +1,78 @@
+.summary {
+  position: relative;
+  padding: 0.8rem;
+  margin-bottom: 0.75rem;
+
+  .title {
+    font-size: 18px;
+
+    @media (max-width: 768px) {
+      font-size: 15px;
+    }
+  }
+
+  .sp-graph {
+    position: absolute;
+    right: 4rem;
+    top: 0.25rem;
+  }
+
+  .count {
+    color: #ffffff;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    font-size: 24px;
+    padding: 8px 16px;
+    border-radius: 3px;
+    text-align: center;
+
+    &.customers {
+      background-color: #003f5c;
+    }
+
+    &.converted {
+      background-color: #444e86;
+    }
+
+    &.events {
+      background-color: #955196;
+    }
+
+    &.inquirys {
+      background-color: #dd5182;
+    }
+
+    &.customerpo {
+      background-color: #ff6e54;
+    }
+
+    &.planAhead {
+      background-color: #ff0000;
+    }
+  }
+}
+
+// .report-calendar.p-inputwrapper-focus, .p-datepicker .p-datepicker-multiple-month {
+//   left: 50%;
+//   transform: translate(-50%, 0%);
+// }
+
+.multiSelect {
+  width: 20em;
+
+  @media (max-width: 500px) {
+    width: 18em;
+  }
+
+  @media (max-width: 350px) {
+    width: 15em;
+  }
+}
+
+.heading {
+  @media (max-width: 500px) {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,125 @@
+@mixin shadow {
+  // shadow
+  box-shadow: -5px 10px 49px -18px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: -5px 10px 49px -18px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: -5px 10px 49px -18px rgba(0, 0, 0, 0.75);
+}
+
+.notification-panel {
+  width: 30vw;
+  height: 50vh;
+
+  min-height: 300px;
+  min-width: 500px;
+
+  @media (max-width: 768px) {
+    min-width: 100%;
+  }
+
+  overflow: auto;
+
+  // text
+  text-align: left;
+
+  // position
+  top: 70px;
+  right: 0;
+
+  position: absolute;
+  background-color: white;
+  z-index: 100000000;
+
+  // corner
+  border-radius: 5px;
+
+  @include shadow();
+
+  &-header {
+    width: 100%;
+
+    button {
+      float: right;
+      margin: 10px;
+
+      &:active,
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+
+  a {
+    position: absolute;
+    right: 0;
+
+    margin-right: 30px;
+    margin-bottom: 30px;
+
+    padding-bottom: 12px;
+
+    color: blue;
+
+    &:hover {
+      color: rgb(80, 80, 247);
+    }
+  }
+
+  .empty {
+    text-align: center;
+    width: 100%;
+    top: 50%;
+    position: absolute;
+    font-size: 1.2rem;
+  }
+
+  ul {
+    padding: 0;
+    li {
+      color: black;
+      list-style: none;
+
+      min-height: 70px;
+
+      align-items: center;
+
+      padding-top: 10px;
+      padding-bottom: 10px;
+      padding-left: 20px;
+
+      border-left: 3px solid white;
+
+      border-bottom: 2px solid rgb(219, 219, 219);
+
+      .time-since {
+        &::before {
+          content: "\A";
+        }
+        display: block;
+        font-size: 0.7rem;
+      }
+
+      &:hover {
+        background-color: rgb(223, 223, 223);
+        border-left: 3px solid blue;
+      }
+    }
+  }
+}
+
+.notification-table {
+  padding-top: 10px;
+  width: 500px;
+  margin: auto;
+
+  box-shadow: -5px 10px 32px -16px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: -5px 10px 32px -16px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: -5px 10px 32px -16px rgba(0, 0, 0, 0.75);
+}
+
+.time-since {
+  &::before {
+    content: "\A";
+  }
+  display: block;
+  font-size: 0.7rem;
+}

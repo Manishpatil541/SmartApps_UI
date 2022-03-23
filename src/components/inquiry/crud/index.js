@@ -1,0 +1,1 @@
+export { ListInquiry } from "./ListInquiry";
