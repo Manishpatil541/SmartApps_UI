@@ -1,0 +1,72 @@
+
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { Menubar } from "primereact/menubar";
+import { InputText } from "primereact/inputtext";
+import { Link } from "react-router-dom";
+import "./Header.css"
+import logo from "../../../assets/smartenovations.png";
+
+const Header = () => {
+  const navigate = useNavigate();
+  const items = [
+
+    // {
+    //   label: "Home",
+    //   command: () => navigate("/"),
+    // },
+    // {
+    //   label: "Create Project",
+    //   command: () => navigate("/pmt/createproject"),
+    // },
+   
+    {
+      label: " Project Create",
+      command: () => navigate("/pmt/projecreate"),
+    },
+    {
+      label: "Assign Roles",
+      command: () => navigate("/pmt/asignroles"),
+    },
+    {
+      label: "Create Project Code",
+      command: () => navigate("/pmt/createprojectcode"),
+    },
+    {
+      label: "Assign Project Code",
+      command: () => navigate("/pmt/assignprojectcode"),
+    },
+    {
+      label: "Project Report",
+      command: () => navigate("/pmt/projectreport"),
+    },
+  ];
+
+  const start = (
+    <>
+      <img
+        alt="logo"
+        src={logo}
+        height="40"
+        id="header-logo"
+        className="mr-2"
+      ></img>
+      <Link className="nav-bar-link" to="/">
+        SMART PMT
+      </Link>
+    </>
+  );
+
+  const end = <InputText placeholder="Search" type="text" />;
+
+  return (
+    <div>
+      <div className="card" >
+        <Menubar model={items} start={start}  />
+      </div>
+    </div>
+  );
+};
+
+export default Header;
+

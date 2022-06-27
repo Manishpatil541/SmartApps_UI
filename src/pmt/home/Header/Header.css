@@ -1,0 +1,15 @@
+.p-menubar-start {
+    width: 350px;
+}
+
+ /* .nav-bar-link {
+    color: blue;
+} */
+.p-menubar .p-menubar-root-list > .p-menuitem > .p-menuitem-link .p-menuitem-text {
+    color: #f8f9fa;
+}
+
+.p-menubar {
+    background: rgb(4, 59, 210);
+}
+

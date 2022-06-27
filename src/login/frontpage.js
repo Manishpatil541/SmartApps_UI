@@ -1,0 +1,55 @@
+import React, { useState } from "react";
+import { Button } from "primereact/button";
+import { Typography } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { Card } from "primereact/card";
+import Layout from "./hocs/Layout";
+import FrontPageHeader from "./frontPageHeader";
+import Box from "@mui/material/Box";
+import Paper from "@mui/material/Paper";
+
+const FrontPage = () => {
+  const navigate = useNavigate();
+  return (
+    <div>
+      <FrontPageHeader />
+      <Box
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          textAlign: "center",
+
+          "& > :not(style)": {
+            m: 1,
+            width: 200,
+            height: 200,
+            margin: 7,
+          },
+          customBorder: {
+            border: `3px solid yellow`,
+          },
+        }}
+      >
+        <Paper elevation={6} onClick={(_) => navigate("/crm")} sx={{ bgcolor: "primary.dark", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
+          <Typography variant="h5">
+            Customer Relationship Managment System
+          </Typography>
+        </Paper>
+        <Paper elevation={6} onClick={() => navigate("/pmt")} sx={{ bgcolor: "primary.dark", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
+          <Typography variant="h5">Project Managment System</Typography>
+        </Paper>
+        <Paper elevation={6} onClick={() => { }} sx={{ bgcolor: "primary.dark", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}>
+          <Typography variant="h5">Leave Managment System</Typography>
+        </Paper>
+        <Paper
+          elevation={9}
+          onClick={() => { }}
+          sx={{ bgcolor: "primary.dark", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}
+        >
+          <Typography variant="h5">Miscellaneous Tools</Typography>
+        </Paper>
+      </Box>
+    </div>
+  );
+};
+export default FrontPage;
