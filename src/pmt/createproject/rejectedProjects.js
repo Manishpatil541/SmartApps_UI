@@ -19,7 +19,7 @@ function RejectedProjects() {
 
     React.useEffect(() => {
         projectService
-            .getProjectDetails("/api/project_create/?project_status__in=Rejected")
+            .getProjectDetails("/api/project_create/project-create/?project_status__in=Rejected")
             .then((res) =>
                 setProjectDetails(res))
             .catch((err) => console.error(err));

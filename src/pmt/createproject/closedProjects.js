@@ -20,6 +20,7 @@ function ClosedProjects() {
     const [rowsPerPage, setRowsPerPage] = React.useState(5)
     const[users, setUsers] = React.useState([])
 
+    console.log(projectDetails)
     // React.useEffect(() => {
     //     projectService
     //         .getProjectDetails()
@@ -31,7 +32,7 @@ function ClosedProjects() {
 
     React.useEffect(() => {
         projectService
-            .getProjectDetails("/api/project_create/?project_status__in=Closed")
+            .getProjectDetails("/api/project_create/project-create/?project_status__in=Closed")
             .then((res) =>
                 setProjectDetails(res))
             .catch((err) => console.error(err));

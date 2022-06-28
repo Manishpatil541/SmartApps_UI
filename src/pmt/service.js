@@ -24,7 +24,7 @@ export default class ProjectService {
 
   
   getRoleOptions = () => {
-    return axios.options("api/role/").then((response) => {
+    return axios.options("api/role/assign/").then((response) => {
       return {
         options: response.data.actions.POST,
         default: response.data.default,
@@ -53,7 +53,26 @@ export default class ProjectService {
   };
 
   postRoleDetails = (data) => {
-    return axios.post("api/role/", data).then((res) => {
+    return axios.post("api/role/assign/", data).then((res) => {
+      return res.data;
+    });
+  };
+  
+  postRole = (data) => {
+    return axios.post("api/role/role/", data).then((res) => {
+      return res.data;
+    });
+  };
+   
+  postDept = (data) => {
+    return axios.post("api/role/dept/", data).then((res) => {
+      return res.data;
+    });
+  };
+
+   
+  postProjectType = (data) => {
+    return axios.post("api/project_create/project-type/", data).then((res) => {
       return res.data;
     });
   };

@@ -52,7 +52,7 @@ function ProjectApproval() {
 
   React.useEffect(() => {
     projectService
-      .getProjectDetails("/api/project_create/?project_status__in=Requested")
+      .getProjectDetails("/api/project_create/project-create/?project_status__in=Requested")
       .then((res) =>
         setProjectDetails(res))
       .catch((err) => console.error(err));
