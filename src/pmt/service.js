@@ -14,7 +14,7 @@ export default class ProjectService {
   };
 
   getProjectOptions = () => {
-    return axios.options("api/project_create/").then((response) => {
+    return axios.options("api/project_create/project-create/").then((response) => {
       return {
         options: response.data.actions.POST,
         default: response.data.default,
@@ -77,5 +77,45 @@ export default class ProjectService {
     });
   };
 
+  postLocation = (data) => {
+    return axios.post("api/project_create/location/", data).then((res) => {
+      return res.data;
+    });
+  };
+
+  
+   
+  postTool= (data) => {
+   return axios.post("api/project_create/tools/", data)
+   .then((res) => {
+    return res.data
+   });
+  }
+    
+  getProjectCodeOptions= () => {
+    return axios.options("api/code/create/").then((response) => {
+      return {
+        options: response.data.actions.POST,
+        default: response.data.default,
+      };
+    });
+  }
+    
+    postCreateProjectCode= (data) => {
+      return axios.post("api/code/create/", data)
+      .then((res) => {
+       return res.data
+      });
+     }
+
+     getAssignCodeOptions= () => {
+      return axios.options("api/code/assign/").then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+    }
+  
 }
 

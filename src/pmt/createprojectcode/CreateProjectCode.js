@@ -16,19 +16,16 @@ const projectService = new ProjectService();
 
 function CreateProjectCode() {
 
-  const [age, setAge] = React.useState('');
-  const [employeeName, setEmployeeName] = React.useState('');
+  const [projectName, setProjectName] = React.useState('');
+  const [projectCode, setProjectCode] = React.useState('');
+  const [text, setText] = React.useState('');
   const [options, setOptions] = React.useState({
-    user: { choices: [] },
+    project_name: { choices: [] },
   });
 
-  const handleChange = (event) => {
-    setAge(event.target.value);
-  };
-  
   const getOptions = () => {
     projectService
-      .getProjectOptions()
+      .getProjectCodeOptions()
       .then((data) => {
         setOptions(data.options);
       })
@@ -39,7 +36,7 @@ function CreateProjectCode() {
     getOptions();
   }, []);
 
-  
+
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
   const MenuProps = {
@@ -51,11 +48,28 @@ function CreateProjectCode() {
     },
   };
 
+  const onSubmitHandle = () => {
+    const data = {
+      project_name: projectName,
+      project_code: projectCode,
+      comments: text
+    };
+    projectService
+      .postCreateProjectCode(data)
+      .then((_) => {
+        setProjectName("")
+        setProjectCode("");
+        setText("");
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }
 
   return (
     <div>
-      <Typography style={{ padding:10 }} gutterBottom variant="h5" align="center">
-      Create Project Code 
+      <Typography style={{ padding: 10 }} gutterBottom variant="h5" align="center">
+        Create Project Code
       </Typography>
       <Grid>
         <Card style={{ maxWidth: 600, padding: "20px 5px", margin: "0 auto" }}>
@@ -69,17 +83,23 @@ function CreateProjectCode() {
                   <FormControl sx={{ m: 1, minWidth: 220 }}>
                     <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
                     <Select
-                      labelId="demo-simple-select-helper-label"
-                      id="demo-simple-select-helper"
-                      value={age}
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
                       label="Project Name"
-                      onChange={handleChange}
+                      sx={{ width: "220px" }}
+                      value={projectName}
+                      onChange={(e) => setProjectName(e.target.value)}
+                      input={<OutlinedInput label="Location" />}
+                      MenuProps={MenuProps}
                     >
-                      <MenuItem value="">
-                      </MenuItem>
-                      <MenuItem value={"pro"}>Project-1</MenuItem>
-                      <MenuItem value={20}>Project-2</MenuItem>
-                      <MenuItem value={30}>Project-3</MenuItem>
+                      {options.project_name.choices.map((name) => (
+                        <MenuItem
+                          key={name.value}
+                          value={name.value}
+                        >
+                          {name.display_name}
+                        </MenuItem>
+                      ))}
                     </Select>
                   </FormControl>
                 </Grid>
@@ -87,42 +107,37 @@ function CreateProjectCode() {
                   <Typography gutterBottom variant="h7" align="left">
                     Project Code
                   </Typography>
-                  <FormControl sx={{ m: 1, minWidth: 220 }}>
-                    <InputLabel id="demo-simple-select-helper-label">Project Code</InputLabel>
-                    <Select
-                      labelId="demo-simple-select-helper-label"
-                      id="demo-simple-select-helper"
-                      value={age}
-                      label="Project Name"
-                      onChange={handleChange}
-                    >
-                      <MenuItem value="">
-                      </MenuItem>
-                      <MenuItem value={"pro"}>1100</MenuItem>
-                      <MenuItem value={20}>2100</MenuItem>
-                      <MenuItem value={30}>3100</MenuItem>
-                    </Select>
-                  </FormControl>
-                </Grid>
-               
-                <Grid xs={12} sm={6}  item>
-                  <Typography  gutterBottom variant="h7" align="left">
-                  Add Comments
-                  </Typography>     
+
                   <TextField
-                  sx={{ m: 1, minWidth: 150 }}
+                    placeholder="Project Code"
+                    label=" Project Code"
+                    value={projectCode}
+                    onChange={(e) => setProjectCode(e.target.value)}
+                    variant="outlined"
+                    fullWidth required />
+                </Grid>
+
+                <Grid xs={12} sm={6} item>
+                  <Typography gutterBottom variant="h7" align="left">
+                    Add Comments
+                  </Typography>
+                  <TextField
+                    sx={{ m: 1, minWidth: 150 }}
                     placeholder="Text"
+                    value={text}
+                    onChange={(e) => setText(e.target.value)}
                     label="Text "
                     variant="outlined"
                     fullWidth required />
-                </Grid>  
+                </Grid>
                 <Grid item xs={12}>
-              
                   <Button
-                    // type="submit"
                     align="left"
                     variant="outlined"
-                    color="primary">Add</Button>
+                    color="primary"
+                     onClick={onSubmitHandle}>
+                      Add
+                      </Button>
                 </Grid>
               </Grid>
             </form>

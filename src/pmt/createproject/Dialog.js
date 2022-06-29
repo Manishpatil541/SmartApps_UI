@@ -121,6 +121,8 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
   const [date, setDate] = useState(null);
   const [enddate, setEndDate] = useState(null);
   const [addprojectType, setAddProjectType] = useState("");
+  const [addLocation, setAddLocation] = useState("");
+  const [addTool, setAddTool] = useState("");
 
   const [options, setOptions] = useState({
     project_status: { choices: [] },
@@ -128,7 +130,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
     location: { choices: [] },
     tools: { choices: [] },
   });
-
+  console.log(options)
   const [open, setOpen] = React.useState(false);
   const [open1, setOpen1] = React.useState(false);
   const [toolopen, setToolOpen] = React.useState(false);
@@ -158,6 +160,35 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
     setToolOpen(false);
   };
 
+  const onSubmitHandle2 = () => {
+    const data = {
+      work_location: addLocation,
+    };
+    projectService
+      .postLocation(data)
+      .then((_) => {
+        setAddLocation("")
+        handleClose1("")
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }
+
+  const onSubmitHandleTool = () => {
+    const data = {
+      tool_used: addTool,
+    };
+    projectService
+      .postTool(data)
+      .then((_) => {
+        setAddTool("")
+        toolhandleClose("")
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }
 
   const onSubmitHandle1 = () => {
     const data = {
@@ -561,8 +592,8 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
             <TextField
               placeholder="Add Location"
               label="Add Location"
-              // value={projectType}
-              // onChange={(e) => setProjectType(e.target.value)}
+              value={addLocation}
+              onChange={(e) => setAddLocation(e.target.value)}
               variant="outlined"
               fullWidth required />
           </FormControl>
@@ -571,7 +602,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
           <Button autoFocus onClick={handleClose1}>
             Close
           </Button>
-          <Button autoFocus onClick={onSubmitHandle1}>
+          <Button autoFocus onClick={onSubmitHandle2}>
             Add
           </Button>
         </DialogActions>
@@ -597,8 +628,8 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
             <TextField
               placeholder="Add Tool"
               label="Add Tool"
-              // value={projectType}
-              // onChange={(e) => setProjectType(e.target.value)}
+              value={addTool}
+              onChange={(e) => setAddTool(e.target.value)}
               variant="outlined"
               fullWidth required />
           </FormControl>
@@ -607,12 +638,11 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
           <Button autoFocus onClick={toolhandleClose}>
             Close
           </Button>
-          <Button autoFocus onClick={onSubmitHandle1}>
+          <Button autoFocus onClick={onSubmitHandleTool}>
             Add
           </Button>
         </DialogActions>
       </BootstrapDialog>
-
     </div>
   );
 }
