@@ -19,8 +19,6 @@ function ProjectTable() {
     const [users, setUsers] = React.useState([])
     const [openInputForm, setOpenInputForm] = React.useState(false)
 
-    console.log(projectDetails);
-
 
     React.useEffect(() => {
         projectService

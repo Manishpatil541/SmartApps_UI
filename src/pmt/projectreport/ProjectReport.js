@@ -27,11 +27,11 @@ function ProjectReport() {
   };
   return (
     <div>
-      <Typography style={{ padding:10 }} gutterBottom variant="h5" align="center">
-      Project Report
+      <Typography style={{ padding: 10 }} gutterBottom variant="h5" align="center">
+        Project Report
       </Typography>
       <Grid>
-        <Card style={{ maxWidth: 600, padding: "20px 5px", margin: "0 auto" }}>
+        <Card style={{ maxWidth: 600, padding: "20px", margin: "0 auto" }}>
           <CardContent>
             <form>
               <Grid container spacing={1}>
@@ -58,6 +58,27 @@ function ProjectReport() {
                 </Grid>
                 <Grid xs={12} sm={6} item>
                   <Typography gutterBottom variant="h7" align="left">
+                    Employee Name
+                  </Typography>
+                  <FormControl sx={{ m: 1, minWidth: 220 }}>
+                    <InputLabel id="demo-simple-select-helper-label">Employee Name</InputLabel>
+                    <Select
+                      labelId="demo-simple-select-helper-label"
+                      id="demo-simple-select-helper"
+                      value={age}
+                      label="Project Name"
+                      onChange={handleChange}
+                    >
+                      <MenuItem value="">
+                      </MenuItem>
+                      <MenuItem value={"pro"}>emp-1</MenuItem>
+                      <MenuItem value={20}>emp-2</MenuItem>
+                      <MenuItem value={30}>emp-3</MenuItem>
+                    </Select>
+                  </FormControl>
+                </Grid>
+                <Grid xs={12} sm={6} item>
+                  <Typography gutterBottom variant="h7" align="left">
                     Project Code
                   </Typography>
                   <FormControl sx={{ m: 1, minWidth: 220 }}>
@@ -76,21 +97,35 @@ function ProjectReport() {
                       <MenuItem value={30}>3100</MenuItem>
                     </Select>
                   </FormControl>
-                </Grid>  
+                </Grid>
                 <Grid xs={12} sm={6} item>
                   <Typography gutterBottom variant="h7" align="left">
-                   Start Date
+                    Start Date
                   </Typography>
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DateTimePicker
-                label="End Date&Time"
-                value={enddate}
-                // onChange={(e) => setDate(e.target.value)}
-            
-                renderInput={(params) => <TextField {...params} />}
-              />
-            </LocalizationProvider>
-                </Grid>            
+                    <DateTimePicker
+                      label="Start Date"
+                      value={enddate}
+                      // onChange={(e) => setDate(e.target.value)}
+
+                      renderInput={(params) => <TextField {...params} />}
+                    />
+                  </LocalizationProvider>
+                </Grid>
+                <Grid xs={12} sm={6} item>
+                  <Typography gutterBottom variant="h7" align="left">
+                    To Date
+                  </Typography>
+                  <LocalizationProvider dateAdapter={AdapterDateFns}>
+                    <DateTimePicker
+                      label="To Date"
+                      value={enddate}
+                      // onChange={(e) => setDate(e.target.value)}
+
+                      renderInput={(params) => <TextField {...params} />}
+                    />
+                  </LocalizationProvider>
+                </Grid>
                 <Grid item xs={12}>
                   <Button
                     // type="submit"

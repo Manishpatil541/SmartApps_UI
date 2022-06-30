@@ -116,6 +116,22 @@ export default class ProjectService {
         };
       });
     }
+
+    postAssignProjectCode= (data) => {
+      return axios.post("api/code/assign/", data)
+      .then((res) => {
+       return res.data
+      });
+
+    }
+    
+    postPartNumber= (data) => {
+      return axios.post("api/code/part-no/", data)
+      .then((res) => {
+       return res.data
+      });
+
+    }
   
 }
 

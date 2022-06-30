@@ -120,17 +120,16 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
   const [hours, setHours] = useState(" ")
   const [date, setDate] = useState(null);
   const [enddate, setEndDate] = useState(null);
+  console.log(enddate)
   const [addprojectType, setAddProjectType] = useState("");
   const [addLocation, setAddLocation] = useState("");
   const [addTool, setAddTool] = useState("");
-
   const [options, setOptions] = useState({
     project_status: { choices: [] },
     type_pf_project: { choices: [] },
     location: { choices: [] },
     tools: { choices: [] },
   });
-  console.log(options)
   const [open, setOpen] = React.useState(false);
   const [open1, setOpen1] = React.useState(false);
   const [toolopen, setToolOpen] = React.useState(false);
