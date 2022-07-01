@@ -33,7 +33,7 @@ export default class ProjectService {
   };
 
   getProjectDetailsEdit = (id) => {
-    let url = "api/project_create/"
+    let url = "api/project_create/project-create/"
     if (id) {
       url += id
     }
@@ -127,6 +127,14 @@ export default class ProjectService {
     
     postPartNumber= (data) => {
       return axios.post("api/code/part-no/", data)
+      .then((res) => {
+       return res.data
+      });
+
+    }
+
+    postprojectDetails= (data) => {
+      return axios.put("api/project_create/project-create/", data)
       .then((res) => {
        return res.data
       });

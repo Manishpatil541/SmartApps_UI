@@ -48,6 +48,20 @@ function EditProject() {
     setProjectDetails({...projectDetails,[e.target.name]: e.target.value})
   }
 
+  const handleSubmit = () => {
+    const data = {
+      projectDetails
+    };
+    projectService
+      .postprojectDetails(data)
+      .then((_) => {
+        setProjectDetails("")
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }
+
   React.useEffect(() => {
     projectService
       .getProjectDetailsEdit(projectId)
@@ -83,9 +97,10 @@ function EditProject() {
                   <Typography gutterBottom variant="h7" align="left">
                     Project ID
                   </Typography>
+
                   <TextField
                     // label="Project ID"
-                    name="project_id"
+                    // name="project_id"
                     value={projectDetails.project_id}
                     onChange={handleOnChange}
                     variant="outlined"
@@ -250,7 +265,7 @@ function EditProject() {
                     align="right"
                     sx={{ marginLeft: "20px" }}
                     variant="outlined"
-                    onClick={handleOnChange}
+                    onClick={handleSubmit}
                     color="primary">Save</Button>
                 </Grid>
               </Grid>

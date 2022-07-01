@@ -5,18 +5,55 @@ import Button from '@mui/material/Button'
 import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
+import { OutlinedInput } from "@mui/material";
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import InputLabel from '@mui/material/InputLabel';
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
+import ProjectService from '../service';
+import ReportTable from './table';
 
+const projectService = new ProjectService();
 
 function ProjectReport() {
 
   const [age, setAge] = React.useState('');
   const [enddate, setEndDate] = React.useState(null);
+  const [projectName, setProjectName] = React.useState(''); 
+  const [employeeName, setEmployeeName] = React.useState('');
+  const [startDate, setStartDate] = React.useState(null);
+  const [toDate, setToDate] = React.useState(null);
+  
+  
+  const [roleOptions, setRoleOptions] = React.useState({
+    role: { choices: [] },
+    department: { choices: [] },
+    project_name: { choices: [] },
+  });
+
+  const [options, setOptions] = React.useState({
+    user: { choices: [] },
+  });
+
+  const [getoptions, setGetOptions] = React.useState({
+    project_code: { choices: [] },
+   
+  });
+
+  const getPartNoOptions = () => {
+    projectService
+      .getAssignCodeOptions()
+      .then((data) => {
+        setGetOptions(data.options);
+      })
+      .catch((_) => ("There was an error fetching data"));
+  };
+
+  React.useEffect(() => {
+    getPartNoOptions();
+  }, []);
 
   const handleChange = (event) => {
     setAge(event.target.value);
@@ -25,6 +62,44 @@ function ProjectReport() {
   const handleChange2 = (newValue) => {
     setEndDate(newValue);
   };
+
+  const getroleOptions = () => {
+    projectService
+      .getRoleOptions()
+      .then((data) => {
+        setRoleOptions(data.options);
+      })
+      .catch((_) => ("There was an error fetching data"));
+  };
+
+const getOptions = () => {
+    projectService
+      .getProjectOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => ("There was an error fetching data"));
+  };
+
+  React.useEffect(() => {
+    getOptions();
+  }, []);
+  
+  React.useEffect(() => {
+    getroleOptions();
+  }, []);
+
+  const ITEM_HEIGHT = 48;
+  const ITEM_PADDING_TOP = 8;
+  const MenuProps = {
+    PaperProps: {
+      style: {
+        maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+        width: 180,
+      },
+    },
+  };
+
   return (
     <div>
       <Typography style={{ padding: 10 }} gutterBottom variant="h5" align="center">
@@ -42,17 +117,23 @@ function ProjectReport() {
                   <FormControl sx={{ m: 1, minWidth: 220 }}>
                     <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
                     <Select
-                      labelId="demo-simple-select-helper-label"
-                      id="demo-simple-select-helper"
-                      value={age}
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
                       label="Project Name"
-                      onChange={handleChange}
+                      sx={{ width: "220px" }}
+                      value={projectName}
+                      onChange={(e) => setProjectName(e.target.value)}
+                      input={<OutlinedInput label="Location" />}
+                      MenuProps={MenuProps}
                     >
-                      <MenuItem value="">
-                      </MenuItem>
-                      <MenuItem value={"pro"}>Project-1</MenuItem>
-                      <MenuItem value={20}>Project-2</MenuItem>
-                      <MenuItem value={30}>Project-3</MenuItem>
+                      {roleOptions.project_name.choices.map((name) => (
+                        <MenuItem
+                          key={name.value}
+                          value={name.value}
+                        >
+                          {name.display_name}
+                        </MenuItem>
+                      ))}
                     </Select>
                   </FormControl>
                 </Grid>
@@ -63,17 +144,23 @@ function ProjectReport() {
                   <FormControl sx={{ m: 1, minWidth: 220 }}>
                     <InputLabel id="demo-simple-select-helper-label">Employee Name</InputLabel>
                     <Select
-                      labelId="demo-simple-select-helper-label"
-                      id="demo-simple-select-helper"
-                      value={age}
-                      label="Project Name"
-                      onChange={handleChange}
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                      label="Employee Name"
+                      sx={{ width: "220px" }}
+                      value={employeeName}
+                      onChange={(e) => setEmployeeName(e.target.value)}
+                      input={<OutlinedInput label="Location" />}
+                      MenuProps={MenuProps}
                     >
-                      <MenuItem value="">
-                      </MenuItem>
-                      <MenuItem value={"pro"}>emp-1</MenuItem>
-                      <MenuItem value={20}>emp-2</MenuItem>
-                      <MenuItem value={30}>emp-3</MenuItem>
+                      {options.user.choices.map((name) => (
+                        <MenuItem
+                          key={name.value}
+                          value={name.value}
+                        >
+                          {name.display_name}
+                        </MenuItem>
+                      ))}
                     </Select>
                   </FormControl>
                 </Grid>
@@ -84,17 +171,23 @@ function ProjectReport() {
                   <FormControl sx={{ m: 1, minWidth: 220 }}>
                     <InputLabel id="demo-simple-select-helper-label">Project Code</InputLabel>
                     <Select
-                      labelId="demo-simple-select-helper-label"
-                      id="demo-simple-select-helper"
-                      value={age}
-                      label="Project Name"
-                      onChange={handleChange}
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                      label="Project Code"
+                      sx={{ width: "220px" }}
+                      value={employeeName}
+                      onChange={(e) => setEmployeeName(e.target.value)}
+                      input={<OutlinedInput label="Location" />}
+                      MenuProps={MenuProps}
                     >
-                      <MenuItem value="">
-                      </MenuItem>
-                      <MenuItem value={"pro"}>1100</MenuItem>
-                      <MenuItem value={20}>2100</MenuItem>
-                      <MenuItem value={30}>3100</MenuItem>
+                      {getoptions.project_code.choices.map((name) => (
+                        <MenuItem
+                          key={name.value}
+                          value={name.value}
+                        >
+                          {name.display_name}
+                        </MenuItem>
+                      ))}
                     </Select>
                   </FormControl>
                 </Grid>
@@ -105,9 +198,11 @@ function ProjectReport() {
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DateTimePicker
                       label="Start Date"
-                      value={enddate}
-                      // onChange={(e) => setDate(e.target.value)}
-
+                      value={startDate}
+                      // onChange={(e) => setStartDate(e.target.value)}
+                      onChange={(newValue) => {
+                        setStartDate(newValue);
+                      }}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
@@ -119,9 +214,11 @@ function ProjectReport() {
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DateTimePicker
                       label="To Date"
-                      value={enddate}
-                      // onChange={(e) => setDate(e.target.value)}
-
+                      value={toDate}
+                      // onChange={(e) => setToDate(e.target.value)}
+                      onChange={(newValue) => {
+                        setToDate(newValue);
+                      }}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
@@ -129,18 +226,31 @@ function ProjectReport() {
                 <Grid item xs={12}>
                   <Button
                     // type="submit"
-                    onChange={handleChange2}
+                    onChange={handleChange}
                     align="left"
                     variant="outlined"
                     color="primary">Add</Button>
+                     <Button
+                     sx={{marginLeft:"10px"}}
+                    // type="submit"
+                    onChange={handleChange}
+                    align="left"
+                    variant="outlined"
+                    color="primary">Generate Report</Button>
                 </Grid>
+                
               </Grid>
             </form>
           </CardContent>
         </Card>
       </Grid>
+      <ReportTable
+      projectName={projectName}/>
+      
     </div>
   );
 }
 
 export default ProjectReport;
+
+
