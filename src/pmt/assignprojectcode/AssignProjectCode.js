@@ -11,16 +11,16 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import ProjectService from '../service';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
+
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded';
-import { styled } from '@mui/material/styles';
 import Dialog from '@mui/material/Dialog';
-
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
 
 const projectService = new ProjectService();
 
@@ -109,15 +109,6 @@ function AssignProjectCode() {
   const handleClose1 = () => {
     setOpen1(false);
   };
-
-  const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-    '& .MuiDialogContent-root': {
-      padding: theme.spacing(2),
-    },
-    '& .MuiDialogActions-root': {
-      padding: theme.spacing(1),
-    },
-  }));
 
 
   const onSubmitHandle = () => {
@@ -356,20 +347,16 @@ function AssignProjectCode() {
           </CardContent>
         </Card>
       </Grid>
-      <BootstrapDialog
-        onClose={handleClose1}
-        aria-labelledby="customized-dialog-title"
-        open={open1}
-      >
+  
+      <Dialog open={open1} onClose={handleClose1}>
+        {/* <DialogTitle>Add Part No</DialogTitle> */}
         <DialogActions >
-          <Typography sx={{ marginRight: "60%", fontWeight: "bold" }}>
+          <Typography sx={{ marginRight: "70%", fontWeight: "bold" }}>
             Add Part Number
           </Typography>
         </DialogActions>
         <DialogContent dividers>
-          {/* <Grid container spacing={1}>
-      <Grid xs={12} sm={6} item> */}
-          <FormControl sx={{ minWidth: 240 }}>
+          <FormControl sx={{ minWidth: 220 }}>
             <Typography style={{ paddingTop: 1 }}
               gutterBottom variant="h7" align="left">
               Add Part Number
@@ -436,19 +423,18 @@ function AssignProjectCode() {
                     ))}
                   </Select>
           </FormControl>
+         
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={handleClose1}>
-            Close
-          </Button>
-          <Button autoFocus onClick={onSubmitHandle1}>
-            Add
-          </Button>
+          <Button onClick={handleClose1}>Cancel</Button>
+          <Button onClick={onSubmitHandle1}>Add</Button>
         </DialogActions>
-      </BootstrapDialog>
+      </Dialog>
 
     </div>
   );
 }
 
 export default AssignProjectCode;
+
+

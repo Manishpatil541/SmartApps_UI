@@ -6,6 +6,8 @@ import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
 import { OutlinedInput } from "@mui/material";
+
+
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
@@ -14,6 +16,13 @@ import InputLabel from '@mui/material/InputLabel';
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import ProjectService from '../service';
 import ReportTable from './table';
+import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogTitle from '@mui/material/DialogTitle';
+
 
 const projectService = new ProjectService();
 
@@ -21,12 +30,14 @@ function ProjectReport() {
 
   const [age, setAge] = React.useState('');
   const [enddate, setEndDate] = React.useState(null);
-  const [projectName, setProjectName] = React.useState(''); 
+  const [projectName, setProjectName] = React.useState('');
   const [employeeName, setEmployeeName] = React.useState('');
+  const [addProjectType, setAddProjectType] = React.useState('');
+  const [addDept, setAddDept] = React.useState('');
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
-  
-  
+
+
   const [roleOptions, setRoleOptions] = React.useState({
     role: { choices: [] },
     department: { choices: [] },
@@ -39,8 +50,34 @@ function ProjectReport() {
 
   const [getoptions, setGetOptions] = React.useState({
     project_code: { choices: [] },
-   
+
   });
+
+
+  const [open, setOpen] = React.useState(false);
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+
+  const submit = () => {
+    const data = {
+      dept: addDept,
+    };
+    projectService
+      .postDept(data)
+      .then((_) => {
+        setAddDept("");
+        handleClose("");
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }
 
   const getPartNoOptions = () => {
     projectService
@@ -72,7 +109,7 @@ function ProjectReport() {
       .catch((_) => ("There was an error fetching data"));
   };
 
-const getOptions = () => {
+  const getOptions = () => {
     projectService
       .getProjectOptions()
       .then((data) => {
@@ -84,11 +121,26 @@ const getOptions = () => {
   React.useEffect(() => {
     getOptions();
   }, []);
-  
+
   React.useEffect(() => {
     getroleOptions();
   }, []);
 
+
+  const onSubmitHandle1 = () => {
+    const data = {
+      type_of_project: addProjectType,
+    };
+    projectService
+      .postProjectType(data)
+      .then((_) => {
+        setAddProjectType("")
+        handleClose("")
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
   const MenuProps = {
@@ -163,6 +215,9 @@ const getOptions = () => {
                       ))}
                     </Select>
                   </FormControl>
+                  <AddCircleOutlineRoundedIcon
+                    onClick={handleClickOpen}
+                  />
                 </Grid>
                 <Grid xs={12} sm={6} item>
                   <Typography gutterBottom variant="h7" align="left">
@@ -230,23 +285,55 @@ const getOptions = () => {
                     align="left"
                     variant="outlined"
                     color="primary">Add</Button>
-                     <Button
-                     sx={{marginLeft:"10px"}}
+                  <Button
+                    sx={{ marginLeft: "10px" }}
                     // type="submit"
                     onChange={handleChange}
                     align="left"
                     variant="outlined"
                     color="primary">Generate Report</Button>
                 </Grid>
-                
+
               </Grid>
             </form>
           </CardContent>
         </Card>
       </Grid>
       <ReportTable
-      projectName={projectName}/>
-      
+        projectName={projectName} />
+
+      <Dialog open={open} onClose={handleClose}>
+        <DialogTitle>Subscribe</DialogTitle>
+        <DialogContent>
+          <TextField
+            autoFocus
+            margin="dense"
+            id="name"
+            label="Email Address"
+            value={addDept}
+            onChange={(e) => setAddDept(e.target.value)}
+            type="email"
+            fullWidth
+            variant="standard"
+          />
+          <TextField
+            autoFocus
+            margin="dense"
+            id="name"
+            label="Email Address"
+            value={addDept}
+            onChange={(e) => setAddDept(e.target.value)}
+            type="email"
+            fullWidth
+            variant="standard"
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose}>Cancel</Button>
+          <Button onClick={submit}>Add</Button>
+        </DialogActions>
+      </Dialog>
+
     </div>
   );
 }

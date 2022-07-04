@@ -18,10 +18,10 @@ function ReportTable(projectName) {
     const [rowsPerPage, setRowsPerPage] = React.useState(5)
     const [users, setUsers] = React.useState([])
     const [openInputForm, setOpenInputForm] = React.useState(false)
-   console.log(projectName)
-  let data = projectDetails.filter(dt => dt.id == Number(projectName))
-  console.log(projectDetails)
-  console.log(data)
+    console.log(projectName)
+    let data = projectDetails.filter(dt => dt.id == Number(projectName))
+    console.log(projectDetails)
+    console.log(data)
     React.useEffect(() => {
         projectService
             // .getProjectDetails("/api/project_create/project-create/?project_status__in=Approved")
@@ -39,10 +39,10 @@ function ReportTable(projectName) {
     //     setOpenInputForm(false);
     // };
     return (
-        <TableContainer 
-       sx={{marginTop:"10px", padding:"20px"}}
-        
-        component={Paper}>
+        <TableContainer
+            sx={{ marginTop: "10px", padding: "20px" }}
+
+            component={Paper}>
             <div className="float" style={{ display: "flex", height: "fitContent" }}>
             </div>
             <Table>
