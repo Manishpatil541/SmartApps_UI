@@ -24,7 +24,7 @@ function ProjectTable() {
 
     React.useEffect(() => {
         projectService
-            .getProjectDetails("/api/project_create/?project_status__in=Approved")
+            .getProjectDetails("api/leave_application/")
             .then((res) =>
                 setProjectDetails(res))
             .catch((err) => console.error(err));
