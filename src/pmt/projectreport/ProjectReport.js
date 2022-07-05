@@ -6,8 +6,6 @@ import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
 import { OutlinedInput } from "@mui/material";
-
-
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
@@ -16,24 +14,15 @@ import InputLabel from '@mui/material/InputLabel';
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import ProjectService from '../service';
 import ReportTable from './table';
-import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-
+import DataTableCrudDemo from './ExcelReport';
 
 const projectService = new ProjectService();
 
 function ProjectReport() {
 
-  const [age, setAge] = React.useState('');
-  const [enddate, setEndDate] = React.useState(null);
+  const [age, setAddData] = React.useState('');
   const [projectName, setProjectName] = React.useState('');
   const [employeeName, setEmployeeName] = React.useState('');
-  const [addProjectType, setAddProjectType] = React.useState('');
-  const [addDept, setAddDept] = React.useState('');
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
 
@@ -54,31 +43,6 @@ function ProjectReport() {
   });
 
 
-  const [open, setOpen] = React.useState(false);
-
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-
-  const submit = () => {
-    const data = {
-      dept: addDept,
-    };
-    projectService
-      .postDept(data)
-      .then((_) => {
-        setAddDept("");
-        handleClose("");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  }
-
   const getPartNoOptions = () => {
     projectService
       .getAssignCodeOptions()
@@ -93,11 +57,10 @@ function ProjectReport() {
   }, []);
 
   const handleChange = (event) => {
-    setAge(event.target.value);
+    setAddData(event.target.value);
   };
-
-  const handleChange2 = (newValue) => {
-    setEndDate(newValue);
+  const handleChangeButton = () => {
+    <DataTableCrudDemo />
   };
 
   const getroleOptions = () => {
@@ -126,21 +89,6 @@ function ProjectReport() {
     getroleOptions();
   }, []);
 
-
-  const onSubmitHandle1 = () => {
-    const data = {
-      type_of_project: addProjectType,
-    };
-    projectService
-      .postProjectType(data)
-      .then((_) => {
-        setAddProjectType("")
-        handleClose("")
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  }
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
   const MenuProps = {
@@ -215,9 +163,7 @@ function ProjectReport() {
                       ))}
                     </Select>
                   </FormControl>
-                  <AddCircleOutlineRoundedIcon
-                    onClick={handleClickOpen}
-                  />
+
                 </Grid>
                 <Grid xs={12} sm={6} item>
                   <Typography gutterBottom variant="h7" align="left">
@@ -262,10 +208,11 @@ function ProjectReport() {
                     />
                   </LocalizationProvider>
                 </Grid>
-                <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                <Grid xs={6} sm={12} item>
+                  {/* <Typography gutterBottom variant="h7" align="left">
                     To Date
-                  </Typography>
+                  </Typography> */}
+                  <h6>To Date</h6>
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DateTimePicker
                       label="To Date"
@@ -278,22 +225,18 @@ function ProjectReport() {
                     />
                   </LocalizationProvider>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid item xs={4}>
                   <Button
                     // type="submit"
                     onChange={handleChange}
                     align="left"
+                    sx={{ marginTop: "15px" }}
                     variant="outlined"
                     color="primary">Add</Button>
-                  <Button
-                    sx={{ marginLeft: "10px" }}
-                    // type="submit"
-                    onChange={handleChange}
-                    align="left"
-                    variant="outlined"
-                    color="primary">Generate Report</Button>
                 </Grid>
-
+                <Grid item xs={6}>
+                  <DataTableCrudDemo />
+                </Grid>
               </Grid>
             </form>
           </CardContent>
@@ -301,39 +244,6 @@ function ProjectReport() {
       </Grid>
       <ReportTable
         projectName={projectName} />
-
-      <Dialog open={open} onClose={handleClose}>
-        <DialogTitle>Subscribe</DialogTitle>
-        <DialogContent>
-          <TextField
-            autoFocus
-            margin="dense"
-            id="name"
-            label="Email Address"
-            value={addDept}
-            onChange={(e) => setAddDept(e.target.value)}
-            type="email"
-            fullWidth
-            variant="standard"
-          />
-          <TextField
-            autoFocus
-            margin="dense"
-            id="name"
-            label="Email Address"
-            value={addDept}
-            onChange={(e) => setAddDept(e.target.value)}
-            type="email"
-            fullWidth
-            variant="standard"
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}>Cancel</Button>
-          <Button onClick={submit}>Add</Button>
-        </DialogActions>
-      </Dialog>
-
     </div>
   );
 }
