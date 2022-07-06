@@ -8,7 +8,6 @@ import CardContent from '@mui/material/CardContent';
 import ProjectService from '../service';
 import { useParams } from 'react-router-dom';
 import { InputLabel, MenuItem, OutlinedInput, Select } from '@mui/material';
-import { FormControl } from 'react-bootstrap';
 
 
 const projectService = new ProjectService();
@@ -17,13 +16,7 @@ function EditProject() {
   const { projectId } = useParams();
 
   const [projectDetails, setProjectDetails] = React.useState({})
-  //  console.log(projectDetails)
-
-  // const updateProjectDetails = (e) => {
-  //   const data = {
-  //       ...customerInvoiceDetails,
-  //       designer: designerFormValues,
-  //   }
+  
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
     type_pf_project: { choices: [] },
@@ -47,20 +40,15 @@ function EditProject() {
   const handleOnChange = (e) => {
     setProjectDetails({...projectDetails,[e.target.name]: e.target.value})
   }
-
+  
   const handleSubmit = () => {
-    const data = {
-      projectDetails
-    };
     projectService
-      .postprojectDetails(data)
+      .postprojectDetails(projectDetails?.id, projectDetails)
       .then((_) => {
         setProjectDetails("")
       })
-      .catch((err) => {
-        console.error(err);
-      });
-  }
+      .catch((err) => console.error(err));
+  };
 
   React.useEffect(() => {
     projectService
