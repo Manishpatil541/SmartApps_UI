@@ -24,7 +24,7 @@ export default function LeaveHistory() {
     <div>
       <TableContainer component={Paper}>
         <Typography
-          style={{ padding: 5, backgroundColor: "lightblue" }}
+          style={{ padding: 5,}}
           gutterBottom
           variant="h5"
         >
@@ -32,14 +32,14 @@ export default function LeaveHistory() {
         </Typography>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
-            <TableRow>
+            <TableRow sx={{backgroundColor:"lightblue"}}>
               {/* <TableCell>Employee Name</TableCell> */}
-              <TableCell align="left">Employee Name</TableCell>
-              <TableCell align="left">Leave Type</TableCell>
-              <TableCell align="right">From Date</TableCell>
-              <TableCell align="right">To Date</TableCell>
-              <TableCell align="right">Leave Status</TableCell>
-              <TableCell align="right">comment</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600" }}>Employee Name</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600" }}>Leave Type</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600" }}>From Date</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600" }}>To Date</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600" }}>Leave Status</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600" }}>comment</TableCell>
             </TableRow>
           </TableHead>
 

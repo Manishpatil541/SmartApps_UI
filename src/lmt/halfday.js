@@ -15,7 +15,11 @@ import Select from "@mui/material/Select";
 import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
 import { TextareaAutosize, TextField, Typography } from "@mui/material";
+import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "./service";
+import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -59,8 +63,10 @@ const leaveService = new LeaveService();
 export default function HalfDay() {
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = React.useState("");
-  const [Fromdate, setFromdate] = React.useState("");
+  const [Fromdate, setFromdate] = React.useState(null);
   const [comment, setcomment] = React.useState("");
+
+  let newDate = (moment(Fromdate).utc().format('YYYY-MM-DD'));
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
@@ -69,7 +75,7 @@ export default function HalfDay() {
   const onSubmitHandle = () => {
     const data = {
       leave_type: SelectType,
-      from_date: Fromdate,
+      from_date: newDate,
       comment: comment,
     };
     leaveService
@@ -97,6 +103,10 @@ export default function HalfDay() {
   React.useEffect(() => {
     getOptions();
   }, []);
+  
+  const handleChange = (newValue) => {
+    setFromdate(newValue);
+  };
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -158,16 +168,19 @@ export default function HalfDay() {
               </Select>
 
               <Typography>Form Date</Typography>
-              <TextField
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              < DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="Form Date"
+                label="Form Date"
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
-                type="date"
+                onChange={handleChange}
+                renderInput={(params) => <TextField {...params} />}
                 required
               />
+              </LocalizationProvider>
               <Typography>Comment</Typography>
               <TextareaAutosize
                 label="Hardware Requirement"

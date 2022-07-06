@@ -24,17 +24,17 @@ export default function LeaveAvailability() {
   return (
     <div>
             <TableContainer component={Paper}>
-            <Typography style={{ padding: 5 ,backgroundColor: "lightblue"}} gutterBottom variant="h5">
+            <Typography style={{ padding: 5}} gutterBottom variant="h5">
         Leave Availability
       </Typography>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
-        <TableHead>
-          <TableRow>
-            <TableCell>ID</TableCell>
-            <TableCell align="right">Duration</TableCell>
-            <TableCell align="right">Employee name</TableCell>
-            <TableCell align="right">Leave type</TableCell>
-            <TableCell align="right">Total Leaves</TableCell>
+        <TableHead >
+          <TableRow sx={{backgroundColor:"lightblue", fontWeight: "600"}}>
+            <TableCell sx={{ fontWeight: "600" }}>ID</TableCell>
+            <TableCell align="right" sx={{ fontWeight: "600" }}>Duration</TableCell>
+            <TableCell align="right" sx={{ fontWeight: "600" }}>Employee name</TableCell>
+            <TableCell align="right" sx={{ fontWeight: "600" }}>Leave type</TableCell>
+            <TableCell align="right" sx={{ fontWeight: "600" }}>Total Leaves</TableCell>
             {/* <TableCell align="right">Requested Leaves</TableCell> */}
           </TableRow>
         </TableHead>

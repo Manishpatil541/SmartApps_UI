@@ -24,7 +24,7 @@ export default function Availedcompoffhistory() {
     <div>
       <TableContainer component={Paper}>
         <Typography
-          style={{ padding: 5, backgroundColor: "lightblue" }}
+          style={{ padding: 5,}}
           gutterBottom
           variant="h5"
         >
@@ -32,14 +32,12 @@ export default function Availedcompoffhistory() {
         </Typography>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
-            <TableRow>
+            <TableRow sx={{backgroundColor:"lightblue"}}>
               {/* <TableCell>ID</TableCell> */}
-              <TableCell align="left">Date</TableCell>
-              {/* <TableCell align="left">Leave Type</TableCell> */}
-              <TableCell align="right">Total Leaves</TableCell>
-              {/* <TableCell align="right">Approved/Rejected by</TableCell> */}
-              <TableCell align="right">Compoff Status</TableCell>
-              <TableCell align="right">comment</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600" }}>Date</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600" }}>Total Leaves</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600" }}>Compoff Status</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600" }}>comment</TableCell>
             </TableRow>
           </TableHead>
 
@@ -53,10 +51,8 @@ export default function Availedcompoffhistory() {
                     {Compoffdetail.id}
                   </TableCell> */}
                   <TableCell align="left">{Compoffdetail.date}</TableCell>
-                  {/* <TableCell align="left">{Compoffdetail.leave_type}</TableCell> */}
                   <TableCell align="right">{Compoffdetail.total_leaves}</TableCell>
                   <TableCell align="right">{Compoffdetail.compoffc_status}</TableCell>
-                  {/* <TableCell align="right">{Compoffdetail.leave_collapsed}</TableCell> */}
                   <TableCell align="right">{Compoffdetail.comment}</TableCell>
                 </TableRow>
               );
