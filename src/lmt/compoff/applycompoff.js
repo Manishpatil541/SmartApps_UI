@@ -80,7 +80,7 @@ export default function Applycompoff() {
       </Box>
       <TabPanel value={value} index={0}>
       <Card
-            style={{ maxWidth: 700, padding: "10px 5px", margin: "0 auto" }}
+            style={{ maxWidth: 700, padding: "10px 5px", margin: "0 auto",border:"1px solid black" }}
           >
             <Box
               component="form"
@@ -93,7 +93,7 @@ export default function Applycompoff() {
                 },
               }}
             >
-              <Typography style={{ padding: 10 }} gutterBottom variant="h5">
+              <Typography style={{ padding: 5,backgroundColor:"darkblue",textAlign:"center",color:"white" }} gutterBottom variant="h5">
                 Apply Compoff
               </Typography>
 
@@ -103,7 +103,7 @@ export default function Applycompoff() {
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="Form Date"
+                label="From Date"
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
                 onChange={handleChange1}
@@ -136,7 +136,7 @@ export default function Applycompoff() {
                 // value={comment}
                 // onChange={(e) => setcomment(e.target.value)}
               />
-               <Button>Send for Approval</Button>
+               <Button variant='contained'>Send for Approval</Button>
             </Box>
           </Card>
       </TabPanel>

@@ -37,6 +37,7 @@ import {
   import ClosedProjects from "../pmt/createproject/closedProjects";
   import CreateLeaves from './leaves/leaveapplication'
   import Applycompoff from "./compoff/applycompoff";
+  import India from "./holidays/india"
   
  
   import LeaveAvailability from "./leaveavailability";
@@ -52,7 +53,7 @@ import {
           <Route path="/" element={<> <Header /> <Outlet /></>}>
           <Route path="createLeaves" element={<CreateLeaves />} />
          <Route path="applycompoff" element={<Applycompoff />} />
-         {/* <Route path="halfday" element={<Halfday />} /> */}
+         <Route path="india" element={<India />} />
          {/* <Route path="leave" element={<LeaveHistory />} /> */}
          {/* <Route path="dialogue" element={<CustomizedDialogs />} /> */}
             {/* <Route path="projecreate" element={<ProjectCreate />} />

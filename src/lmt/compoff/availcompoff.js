@@ -23,7 +23,7 @@ export default function Availcompoff() {
     return (
         <div>
              <Card
-            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto" }}
+            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
           >
             <Box
               component="form"
@@ -36,7 +36,7 @@ export default function Availcompoff() {
                 },
               }}
             >
-              <Typography style={{ padding: 10 }} gutterBottom variant="h5">
+              <Typography style={{ padding: 5,backgroundColor:"darkblue",textAlign:"center",color:"white" }} gutterBottom variant="h5">
                 Avail Compoff
               </Typography>
 
@@ -95,7 +95,7 @@ export default function Availcompoff() {
                 // value={comment}
                 // onChange={(e) => setcomment(e.target.value)}
               />
-              <Button>Apply</Button>
+              <Button variant='contained'>Apply</Button>
             </Box>
           </Card>
         </div>

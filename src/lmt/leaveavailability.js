@@ -24,17 +24,19 @@ export default function LeaveAvailability() {
   return (
     <div>
             <TableContainer component={Paper}>
-            <Typography style={{ padding: 5}} gutterBottom variant="h5">
+            <Typography style={{ padding: 5,width:"15%",
+            textAlign:"center",marginLeft:"40%",fontWeight: "600",
+            color:"black"}} gutterBottom variant="h5">
         Leave Availability
       </Typography>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
         <TableHead >
-          <TableRow sx={{backgroundColor:"lightblue", fontWeight: "600"}}>
-            <TableCell sx={{ fontWeight: "600" }}>ID</TableCell>
-            <TableCell align="right" sx={{ fontWeight: "600" }}>Duration</TableCell>
-            <TableCell align="right" sx={{ fontWeight: "600" }}>Employee name</TableCell>
-            <TableCell align="right" sx={{ fontWeight: "600" }}>Leave type</TableCell>
-            <TableCell align="right" sx={{ fontWeight: "600" }}>Total Leaves</TableCell>
+          <TableRow sx={{backgroundColor:"#f57f17", fontWeight: "600"}}>
+            <TableCell sx={{ fontWeight: "600",color:"black" }}>ID</TableCell>
+            <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Duration</TableCell>
+            <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Employee name</TableCell>
+            <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Leave type</TableCell>
+            <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Total Leaves</TableCell>
             {/* <TableCell align="right">Requested Leaves</TableCell> */}
           </TableRow>
         </TableHead>
@@ -45,7 +47,7 @@ export default function LeaveAvailability() {
                 <TableRow
                 sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
               >
-                 <TableCell align="right">{Leavedetail.id}</TableCell>
+                 <TableCell>{Leavedetail.id}</TableCell>
                  <TableCell align="right">{Leavedetail.duration}</TableCell>
                  <TableCell align="right">{Leavedetail.employee_name}</TableCell>
                  <TableCell align="right">{Leavedetail.leave_type}</TableCell>

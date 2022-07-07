@@ -137,7 +137,7 @@ const handleChange1 = (newValue) => {
       >
         <DialogContent dividers>
           <Card
-            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto" }}
+            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
           >
             <Box
               component="form"
@@ -150,7 +150,7 @@ const handleChange1 = (newValue) => {
                 },
               }}
             >
-              <Typography style={{ padding: 10 }} gutterBottom variant="h5">
+              <Typography style={{ padding: 10,backgroundColor:"darkblue",textAlign:"center",color:"white" }} gutterBottom variant="h5">
                 Full Day Leave Application
               </Typography>
 
@@ -221,10 +221,10 @@ const handleChange1 = (newValue) => {
           </Card>
         </DialogContent>
         <DialogActions>
-        <Button autoFocus onClick={handleClickClose} >
+        <Button autoFocus onClick={handleClickClose}  variant='contained' >
           Cancel
         </Button>
-          <Button autoFocus onClick={onSubmitHandle}>
+          <Button autoFocus onClick={onSubmitHandle}  variant='contained'>
             Apply
           </Button>
         </DialogActions>

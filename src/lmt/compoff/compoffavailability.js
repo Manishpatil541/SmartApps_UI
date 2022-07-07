@@ -24,7 +24,10 @@ export default function Compoffavailability() {
     <div>
       <TableContainer component={Paper}>
         <Typography
-          style={{ padding: 5}}
+          style={{ padding: 5,
+          width:"15%",textAlign:"center",marginLeft:"40%",
+          fontWeight: "600",
+          color:"black"}}
           gutterBottom
           variant="h5"
         >
@@ -32,15 +35,15 @@ export default function Compoffavailability() {
         </Typography>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
-            <TableRow sx={{backgroundColor:"lightblue"}}>
-              <TableCell sx={{ fontWeight: "600" }}>ID</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600" }}>Leave Type</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600" }}>Compoff Status</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" }}>Date</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" }}>Date of Expiry</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" }}>Compoff Requested By</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" }}>Leave Collapsed</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" }}>comment</TableCell>
+            <TableRow sx={{backgroundColor:"#f57f17"}}>
+              <TableCell sx={{ fontWeight: "600",color:"black" }}>ID</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Compoff Status</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Date of Expiry</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Compoff Requested By</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Leave Collapsed</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>comment</TableCell>
             </TableRow>
           </TableHead>
 

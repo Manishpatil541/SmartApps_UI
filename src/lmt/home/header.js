@@ -37,8 +37,8 @@ const Header = () => {
       command: () => navigate(""),
     },
     {
-      label: "Holiday",
-      command: () => navigate(""),
+      label: "Holidays",
+      command: () => navigate("/lmt/India")
     },
   ];
 

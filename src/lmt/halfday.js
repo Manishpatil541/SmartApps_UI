@@ -132,7 +132,7 @@ export default function HalfDay() {
         </BootstrapDialogTitle> */}
         <DialogContent dividers>
           <Card
-            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto" }}
+            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
           >
             <Box
               component="form"
@@ -145,7 +145,7 @@ export default function HalfDay() {
                 },
               }}
             >
-              <Typography style={{ padding: 10 }} gutterBottom variant="h5">
+              <Typography style={{ padding: 5,backgroundColor:"darkblue",textAlign:"center",color:"white" }} gutterBottom variant="h5">
                 Half Day Leave Application
               </Typography>
 
@@ -195,10 +195,10 @@ export default function HalfDay() {
           </Card>
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={handleClickClose}>
+          <Button autoFocus onClick={handleClickClose} variant='contained'>
             Cancel
           </Button>
-          <Button autoFocus onClick={onSubmitHandle}>
+          <Button autoFocus onClick={onSubmitHandle} variant='contained'>
             Apply
           </Button>
         </DialogActions>

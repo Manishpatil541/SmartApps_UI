@@ -24,7 +24,9 @@ export default function Availedcompoffhistory() {
     <div>
       <TableContainer component={Paper}>
         <Typography
-          style={{ padding: 5,}}
+          style={{ padding: 5,
+          width:"15%",textAlign:"center",marginLeft:"40%",fontWeight: "600",
+          color:"black"}}
           gutterBottom
           variant="h5"
         >
@@ -32,12 +34,12 @@ export default function Availedcompoffhistory() {
         </Typography>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
-            <TableRow sx={{backgroundColor:"lightblue"}}>
+            <TableRow sx={{backgroundColor:"#f57f17"}}>
               {/* <TableCell>ID</TableCell> */}
-              <TableCell align="left" sx={{ fontWeight: "600" }}>Date</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" }}>Total Leaves</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" }}>Compoff Status</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" }}>comment</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Total Leaves</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600" ,color:"black"}}>Compoff Status</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>comment</TableCell>
             </TableRow>
           </TableHead>
 
