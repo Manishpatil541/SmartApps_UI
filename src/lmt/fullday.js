@@ -13,10 +13,13 @@ import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
 import { useState } from 'react';
 import MenuItem from '@mui/material/MenuItem';
+import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 // import Select from '@mui/material/Select';
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import LeaveService from "./service";
-
+import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -60,9 +63,12 @@ const leaveService = new LeaveService();
 export default function Fullday() {
   const [open, setOpen] = React.useState(false);
   const [SelectType,setSelectType]= useState("");
-  const [Fromdate,setFormdate]= useState("");
-  const [Todate, setTodate]= useState("");
+  const [Fromdate,setFormdate]= useState(null);
+  const [Todate, setTodate]= useState(null);
   const [comment,setcomment]= useState("");
+  
+let newDate = (moment(Fromdate).utc().format('YYYY-MM-DD'));
+let newDate1 = (moment(Todate).utc().format('YYYY-MM-DD'));
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
@@ -71,8 +77,8 @@ export default function Fullday() {
   const onSubmitHandle = () => {
     const data = {
       leave_type:SelectType,
-      from_date:Fromdate,
-      to_date:Todate,
+      from_date:newDate,
+      to_date:newDate1,
       comment:comment,
     }
   leaveService
@@ -102,6 +108,13 @@ React.useEffect(() => {
   getOptions();
 }, []);
 
+const handleChange = (newValue) => {
+  setFormdate(newValue);
+};
+
+const handleChange1 = (newValue) => {
+  setTodate(newValue);
+};
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -163,27 +176,36 @@ React.useEffect(() => {
              </Select>
 
               <Typography>From Date</Typography>
-              <TextField
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="Form Date"
-                type="date"
-                value={Fromdate}
-                onChange={(e) => setFormdate(e.target.value)}
-                required
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+               <DesktopDatePicker
+                 sx={{ fullWidth: true }}
+                 variant="outlined"
+                 size="small"
+                 name="Form Date"
+                 label="Form Date"
+                 type="date"
+                 value={Fromdate}
+                //  onChange={(e) => setFormdate(e.target.value)}
+                 onChange={handleChange}
+                 renderInput={(params) => <TextField {...params} />}
+                 required
               />
+              </LocalizationProvider>
+
               <Typography>To Date</Typography>
-              <TextField
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="To Date"
-                type="date"
+                label="To Date"
                 value={Todate}
                 onChange={(e) => setTodate(e.target.value)}
+                onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
                 required
               />
+              </LocalizationProvider>
               <Typography>Comment</Typography>
               <TextareaAutosize
                 label="Hardware Requirement"

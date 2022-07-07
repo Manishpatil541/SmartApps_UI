@@ -10,11 +10,16 @@ import Availcompoff from './availcompoff'
 import Compoffavailability from './compoffavailability'
 import Appliedcompoffhistory from './appliedcompoffhistory'
 import Availedcompoffhistory from './availedcompoffhistory'
+import { useState } from 'react';
 import Button from "@mui/material/Button";
+import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
+
 
   return (
     <div
@@ -48,9 +53,18 @@ function a11yProps(index) {
 
 export default function Applycompoff() {
   const [value, setValue] = React.useState(0);
+  const [Fromdate,setFromdate]= useState(null);
+  const [Todate, setTodate]= useState(null);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
+  };
+  const handleChange1 = (newValue) => {
+    setFromdate(newValue);
+  };
+
+  const handleChange2 = (newValue) => {
+    setTodate(newValue);
   };
 
   return (
@@ -84,27 +98,33 @@ export default function Applycompoff() {
               </Typography>
 
               <Typography>From Date</Typography>
-              <TextField
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="Form Date"
-                type="date"
-                // value={Fromdate}
-                // onChange={(e) => setFormdate(e.target.value)}
+                label="Form Date"
+                value={Fromdate}
+                onChange={(e) => setFromdate(e.target.value)}
+                onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
                 required
               />
+              </LocalizationProvider>
               <Typography>To Date</Typography>
-              <TextField
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="To Date"
-                type="date"
-                // value={Todate}
-                // onChange={(e) => setTodate(e.target.value)}
+                label="To Date"
+                value={Todate}
+                onChange={(e) => setTodate(e.target.value)}
+                onChange={handleChange2}
+                renderInput={(params) => <TextField {...params} />}
                 required
               />
+              </LocalizationProvider>
               <Typography>Comment</Typography>
               <TextareaAutosize
                 label="Hardware Requirement"

@@ -3,8 +3,23 @@ import Box from '@mui/material/Box';
 import Card from "@mui/material/Card";
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import Button from "@mui/material/Button";
+import { useState } from 'react';
+import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 
-function Availcompoff() {
+export default function Availcompoff() {
+  const [Fromdate,setFromdate]= useState(null);
+  const [Todate, setTodate]= useState(null);
+
+  const handleChange = (newValue) => {
+    setFromdate(newValue);
+  };
+
+  const handleChange1 = (newValue) => {
+    setTodate(newValue);
+  };
+
     return (
         <div>
              <Card
@@ -40,27 +55,35 @@ function Availcompoff() {
              </Select>
 
               <Typography>From Date</Typography>
-              <TextField
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="Form Date"
-                type="date"
-                // value={Fromdate}
-                // onChange={(e) => setFormdate(e.target.value)}
+                label="Form Date"
+                value={Fromdate}
+                onChange={(e) => setFromdate(e.target.value)}
+                onChange={handleChange}
+                renderInput={(params) => <TextField {...params} />}
                 required
               />
+              </LocalizationProvider>
+
               <Typography>To Date</Typography>
-              <TextField
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="To Date"
-                type="date"
-                // value={Todate}
-                // onChange={(e) => setTodate(e.target.value)}
+                label="To Date"
+                value={Todate}
+                onChange={(e) => setTodate(e.target.value)}
+                onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
                 required
               />
+              </LocalizationProvider>
+
               <Typography>Comment</Typography>
               <TextareaAutosize
                 label="Hardware Requirement"
@@ -79,4 +102,4 @@ function Availcompoff() {
     )
 }
 
-export default Availcompoff
+
