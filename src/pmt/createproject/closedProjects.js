@@ -77,8 +77,6 @@ function ClosedProjects() {
                                 <TableCell>{projectDetail.project_type}</TableCell>
                                 <TableCell>{projectDetail.start_date }</TableCell>
                                 <TableCell>{projectDetail.estimated_hours }</TableCell>
-                              
-                               
                             </TableRow>
                         ))}
                 </TableBody>

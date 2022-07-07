@@ -156,7 +156,7 @@ function EditProject() {
         Assign Roles
       </Typography>
       <Grid>
-        <Card style={{ maxWidth: 600, padding: "20px 5px", margin: "0 auto" }}>
+        <Card style={{ maxWidth: 600, backgroundColor:"#f5f5f5", padding: "20px 5px", margin: "0 auto" }}>
           <CardContent>
             <form>
               <Grid container spacing={1}>
@@ -374,6 +374,7 @@ function EditProject() {
           <Button onClick={onSubmitHandle1}>Add</Button>
         </DialogActions>
       </Dialog>
+
     </div>
   );
 }

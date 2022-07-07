@@ -49,7 +49,7 @@ export default class ProjectService {
   };
 
   patchProject = (id, data) => {
-    return axios.patch(`/api/project_create/${id}/`, data).then((res) => res.data);
+    return axios.patch(`/api/project_create/project-create/${id}/`, data).then((res) => res.data);
   };
 
   postRoleDetails = (data) => {

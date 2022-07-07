@@ -149,7 +149,7 @@ function AssignProjectCode() {
         Assign Project Code
       </Typography>
       <Grid>
-        <Card style={{ maxWidth: 600, padding: "20px 5px", margin: "0 auto" }}>
+        <Card style={{ maxWidth: 600, padding: "20px 5px", backgroundColor:"#f5f5f5", margin: "0 auto" }}>
           <CardContent>
 
             <Grid container spacing={1}>

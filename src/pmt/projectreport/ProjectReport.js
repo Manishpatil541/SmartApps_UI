@@ -104,7 +104,7 @@ function ProjectReport() {
         Project Report
       </Typography>
       <Grid>
-        <Card style={{ maxWidth: 600, padding: "20px", margin: "0 auto" }}>
+        <Card style={{ maxWidth: 600, padding: "20px", backgroundColor:"#f5f5f5", margin: "0 auto" }}>
           <CardContent>
             <form>
               <Grid container spacing={1}>
