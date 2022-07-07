@@ -29,8 +29,8 @@ const Header = () => {
       command: () => navigate("/lmt/Applycompoff"),
     },
     {
-      label: "Pay-Slip",
-      command: () => navigate(""),
+      label: "Forgot-Swipe",
+      command: () => navigate("ForgotSwipe"),
     },
     {
       label: "TimeSheet",

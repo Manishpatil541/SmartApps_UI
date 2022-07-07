@@ -42,6 +42,7 @@ import {
   import LeaveAvailability from "./leaveavailability";
   import  CustomizedDialogs from './fullday'
   import LeaveHistory from './leaves/leavehistory'
+import ForgotSwipe from "./forgotswipe";
   
   
   function LmtApp() {
@@ -52,6 +53,8 @@ import {
           <Route path="/" element={<> <Header /> <Outlet /></>}>
           <Route path="createLeaves" element={<CreateLeaves />} />
          <Route path="applycompoff" element={<Applycompoff />} />
+         
+         <Route path="forgotswipe" element={<ForgotSwipe />} />
          {/* <Route path="halfday" element={<Halfday />} /> */}
          {/* <Route path="leave" element={<LeaveHistory />} /> */}
          {/* <Route path="dialogue" element={<CustomizedDialogs />} /> */}
