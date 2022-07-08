@@ -59,7 +59,11 @@ span .p-badge {
   min-width: 1rem;
 }
  
-.out-time
+.in
 {
   display: none;
+}
+.displayin
+{
+  display: inline;
 }
