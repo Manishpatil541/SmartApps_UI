@@ -7,14 +7,14 @@ export default class ProjectService {
     .then((res) => res.data);
   };
 
-  postprojectDetails = (data) => {
-    return axios.post("api/project_create/", data).then((res) => {
+  postprojectDetails = (id,data) => {
+    return axios.put(`api/project_create/project-create/${id}/`, data).then((res) => {
       return res.data;
     });
   };
 
   getProjectOptions = () => {
-    return axios.options("api/project_create/").then((response) => {
+    return axios.options("api/project_create/project-create/").then((response) => {
       return {
         options: response.data.actions.POST,
         default: response.data.default,
@@ -24,7 +24,7 @@ export default class ProjectService {
 
   
   getRoleOptions = () => {
-    return axios.options("api/role/").then((response) => {
+    return axios.options("api/role/assign/").then((response) => {
       return {
         options: response.data.actions.POST,
         default: response.data.default,
@@ -33,7 +33,7 @@ export default class ProjectService {
   };
 
   getProjectDetailsEdit = (id) => {
-    let url = "api/project_create/"
+    let url = "api/project_create/project-create/"
     if (id) {
       url += id
     }
@@ -49,14 +49,89 @@ export default class ProjectService {
   };
 
   patchProject = (id, data) => {
-    return axios.patch(`/api/project_create/${id}/`, data).then((res) => res.data);
+    return axios.patch(`/api/project_create/project-create/${id}/`, data).then((res) => res.data);
   };
 
   postRoleDetails = (data) => {
-    return axios.post("api/role/", data).then((res) => {
+    return axios.post("api/role/assign/", data).then((res) => {
+      return res.data;
+    });
+  };
+  
+  postRole = (data) => {
+    return axios.post("api/role/role/", data).then((res) => {
+      return res.data;
+    });
+  };
+   
+  postDept = (data) => {
+    return axios.post("api/role/dept/", data).then((res) => {
       return res.data;
     });
   };
 
+   
+  postProjectType = (data) => {
+    return axios.post("api/project_create/project-type/", data).then((res) => {
+      return res.data;
+    });
+  };
+
+  postLocation = (data) => {
+    return axios.post("api/project_create/location/", data).then((res) => {
+      return res.data;
+    });
+  };
+
+  
+   
+  postTool= (data) => {
+   return axios.post("api/project_create/tools/", data)
+   .then((res) => {
+    return res.data
+   });
+  }
+    
+  getProjectCodeOptions= () => {
+    return axios.options("api/code/create/").then((response) => {
+      return {
+        options: response.data.actions.POST,
+        default: response.data.default,
+      };
+    });
+  }
+    
+    postCreateProjectCode= (data) => {
+      return axios.post("api/code/create/", data)
+      .then((res) => {
+       return res.data
+      });
+     }
+
+     getAssignCodeOptions= () => {
+      return axios.options("api/code/assign/").then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+    }
+
+    postAssignProjectCode= (data) => {
+      return axios.post("api/code/assign/", data)
+      .then((res) => {
+       return res.data
+      });
+
+    }
+    
+    postPartNumber= (data) => {
+      return axios.post("api/code/part-no/", data)
+      .then((res) => {
+       return res.data
+      });
+
+    }
+  
 }
 

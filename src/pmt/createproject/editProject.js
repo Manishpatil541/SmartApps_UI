@@ -8,7 +8,6 @@ import CardContent from '@mui/material/CardContent';
 import ProjectService from '../service';
 import { useParams } from 'react-router-dom';
 import { InputLabel, MenuItem, OutlinedInput, Select } from '@mui/material';
-import { FormControl } from 'react-bootstrap';
 
 
 const projectService = new ProjectService();
@@ -17,13 +16,7 @@ function EditProject() {
   const { projectId } = useParams();
 
   const [projectDetails, setProjectDetails] = React.useState({})
-  //  console.log(projectDetails)
-
-  // const updateProjectDetails = (e) => {
-  //   const data = {
-  //       ...customerInvoiceDetails,
-  //       designer: designerFormValues,
-  //   }
+  
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
     type_pf_project: { choices: [] },
@@ -47,6 +40,15 @@ function EditProject() {
   const handleOnChange = (e) => {
     setProjectDetails({...projectDetails,[e.target.name]: e.target.value})
   }
+  
+  const handleSubmit = () => {
+    projectService
+      .postprojectDetails(projectDetails?.id, projectDetails)
+      .then((_) => {
+        setProjectDetails("")
+      })
+      .catch((err) => console.error(err));
+  };
 
   React.useEffect(() => {
     projectService
@@ -83,9 +85,10 @@ function EditProject() {
                   <Typography gutterBottom variant="h7" align="left">
                     Project ID
                   </Typography>
+
                   <TextField
                     // label="Project ID"
-                    name="project_id"
+                    // name="project_id"
                     value={projectDetails.project_id}
                     onChange={handleOnChange}
                     variant="outlined"
@@ -250,7 +253,7 @@ function EditProject() {
                     align="right"
                     sx={{ marginLeft: "20px" }}
                     variant="outlined"
-                    onClick={handleOnChange}
+                    onClick={handleSubmit}
                     color="primary">Save</Button>
                 </Grid>
               </Grid>

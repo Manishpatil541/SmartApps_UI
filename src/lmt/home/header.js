@@ -34,7 +34,7 @@ const Header = () => {
     },
     {
       label: "TimeSheet",
-      command: () => navigate(""),
+      command: () => navigate("/lmt/Timesheet"),
     },
     {
       label: "Holidays",

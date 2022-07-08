@@ -19,12 +19,10 @@ function ProjectTable() {
     const [users, setUsers] = React.useState([])
     const [openInputForm, setOpenInputForm] = React.useState(false)
 
-    // console.log(projectDetails);
-
 
     React.useEffect(() => {
         projectService
-            .getProjectDetails("api/project_create/project-create")
+            .getProjectDetails("/api/project_create/project-create/?project_status__in=Approved")
             .then((res) =>
                 setProjectDetails(res))
             .catch((err) => console.error(err));
@@ -61,7 +59,7 @@ function ProjectTable() {
             />
             <Table>
                 <TableHead>
-                    <TableRow style={{ backgroundColor: "#46cdcd", fontWeight: "bold" }}>
+                    <TableRow style={{ backgroundColor: "#f9a825", fontWeight: "bold" }}>
                         <TableCell sx={{ fontWeight: "600" }}>Project Name</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Project ID</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Project Scop</TableCell>

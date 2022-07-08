@@ -26,33 +26,17 @@ function ProjectApproval() {
   const [users, setUsers] = React.useState([])
   const [openInputForm, setOpenInputForm] = React.useState(false)
   const [projectStatus, setProjectStatus] = React.useState("")
-  console.log(projectStatus)
-  
+
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
   });
 
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const open = Boolean(anchorEl);
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const handleClickOpen = () => {
-    setOpenInputForm(true);
-  };
-
-  const handleClickClose = () => {
-    setOpenInputForm(false);
-  };
+  const [isLoading, setIsLoading] = React.useState(false);
+ 
 
   React.useEffect(() => {
     projectService
-      .getProjectDetails("/api/project_create/?project_status__in=Requested")
+      .getProjectDetails("/api/project_create/project-create/?project_status__in=Requested")
       .then((res) =>
         setProjectDetails(res))
       .catch((err) => console.error(err));
@@ -82,27 +66,42 @@ function ProjectApproval() {
     },
   };
 
+   function LoadingSpinner() {
+    return (
+        <div className="loading-spinner">
+        <CircularProgress/>
+        </div>
+    );
+   }
+
   const handleSelect = (e, projectId) => {
+    setIsLoading(true);
     setProjectStatus(e.target.value)
     postData(projectId, e.target.value)
+
   };
+
+  function refreshPage() {
+    window.location.reload(false);
+  }
 
   const postData = (projectId, status) => {
     let data = {
       project_status: status
     }
-    console.log(data)
-
     projectService
       .patchProject(projectId, data)
       .then((_) => {
         setProjectStatus("")
+        refreshPage(); 
+        // setIsLoading(false) 
       })
       .catch((err) => {
         console.log(err)
       });
   }
 
+  
   return (
     <TableContainer component={Paper}>
       <div className="float" style={{ display: "flex", height: "fitContent" }}>
@@ -115,13 +114,14 @@ function ProjectApproval() {
           Projects waiting for approval
         </Typography>
       </div>
+      {isLoading ? <LoadingSpinner /> : " "}
       <Table>
         <TableHead>
           <TableRow sx={{
             "& .MuiTableCell-root": {
               fontWeight: 600
             }
-          }} style={{ backgroundColor: "#46cdcd", fontWeight: "bold" }}>
+          }} style={{ backgroundColor: "#f9a825", fontWeight: "bold" }}>
             <TableCell>Project Name</TableCell>
             <TableCell>Project ID</TableCell>
             <TableCell>Project Scop</TableCell>
@@ -169,13 +169,13 @@ function ProjectApproval() {
                     </MenuItem>
                   ))}
                 </Select>
-               
+
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-      
+
       {/* <TablePagination
                 rowsPerPageOptions={[5, 10, 15, 25]}
                 count={users.length}
