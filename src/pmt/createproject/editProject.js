@@ -43,7 +43,7 @@ function EditProject() {
   
   const handleSubmit = () => {
     projectService
-      .postprojectDetails(projectDetails?.id, projectDetails)
+      .postEditprojectDetails(projectDetails?.id, projectDetails)
       .then((_) => {
         setProjectDetails("")
       })

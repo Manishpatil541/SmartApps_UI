@@ -25,7 +25,7 @@ function ProjectReport() {
   const [employeeName, setEmployeeName] = React.useState('');
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
-
+ console.log(projectName)
 
   const [roleOptions, setRoleOptions] = React.useState({
     role: { choices: [] },

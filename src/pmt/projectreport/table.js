@@ -10,8 +10,9 @@ import TableBody from '@mui/material/TableBody';
 const projectService = new ProjectService();
 
 function ReportTable(projectName) {
-    const [projectDetails, setProjectDetails] = React.useState([])
-    let data = projectDetails.filter(dt => dt.id == Number(projectName))
+    const [projectDetails, setProjectDetails] = React.useState([ ])
+    let data = projectDetails?.filter((dt) => dt.id === projectName)
+    // let user = filteredData.find((item) => item.created_by === Number(c))
    
     React.useEffect(() => {
         projectService
@@ -41,7 +42,7 @@ function ReportTable(projectName) {
                     </TableRow>
                 </TableHead>
                 <TableBody>
-                    {projectDetails.map((projectDetail) => (
+                    {data?.map((projectDetail) => (
                         <TableRow>
                             <TableCell>{projectDetail.start_date}</TableCell>
                             <TableCell>{projectDetail.project_id}</TableCell>

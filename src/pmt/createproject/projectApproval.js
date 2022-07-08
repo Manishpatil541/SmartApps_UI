@@ -21,18 +21,14 @@ const projectService = new ProjectService();
 function ProjectApproval() {
   const navigate = useNavigate();
   const [projectDetails, setProjectDetails] = React.useState([])
-  const [page, setPage] = React.useState(0)
-  const [rowsPerPage, setRowsPerPage] = React.useState(5)
-  const [users, setUsers] = React.useState([])
-  const [openInputForm, setOpenInputForm] = React.useState(false)
   const [projectStatus, setProjectStatus] = React.useState("")
-
+  
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
   });
 
   const [isLoading, setIsLoading] = React.useState(false);
- 
+  
 
   React.useEffect(() => {
     projectService
@@ -128,7 +124,7 @@ function ProjectApproval() {
             <TableCell>HardWare Requirement</TableCell>
             <TableCell>Resource type</TableCell>
             <TableCell>Location</TableCell>
-            <TableCell>Type pf project</TableCell>
+            <TableCell>Type of project</TableCell>
             <TableCell>Start date</TableCell>
             <TableCell>Estimated hours</TableCell>
             <TableCell>Actions</TableCell>
