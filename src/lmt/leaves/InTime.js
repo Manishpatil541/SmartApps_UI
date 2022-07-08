@@ -13,6 +13,9 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
+import ForgotSwipe from '../forgotswipe';
+import { func } from 'prop-types';
+import OutTime from './OutTime';
  
  
 
@@ -21,12 +24,15 @@ export default function InTime() {
 
      console.log("intime called");
      const [value, setValue] = React.useState("")
-	  const [projectName, setProjectName] = React.useState("");
+    const [projectName, setProjectName] = React.useState("");
+    
     
   const handleChange = (newValue: Date | null) => {
     setValue(newValue);
   };
 
+   
+ 
   return (
     <div>
 			      <Card
@@ -48,7 +54,7 @@ export default function InTime() {
             }
           }}
         >
-          <FormControl sx={{ m: 1, minWidth: 220 }}>
+           <FormControl sx={{ m: 1, minWidth: 220 }}>
             <InputLabel
               id="demo-simple-select-helper-label"
              
@@ -75,7 +81,7 @@ export default function InTime() {
               <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
               <MenuItem value={"ODD"}>ODD</MenuItem>
             </Select>
-          </FormControl>
+          </FormControl>  
 					<Typography style={{   fontSize: "20px" }}  >
             in-Time
           </Typography>
@@ -83,8 +89,8 @@ export default function InTime() {
 					<DateTimePicker
           label="in-Time"
           size="small"
-          // value={value}
-          // onChange={handleChange}
+          value={value}
+          onChange={handleChange}
           renderInput={(params) => <TextField {...params} />}
         />
 				</LocalizationProvider>
@@ -104,11 +110,13 @@ export default function InTime() {
             // onChange={(e) => setcomment(e.target.value)}
           />
           <Button style={{ color:"primary", fontSize: "20px" }}>Apply</Button>
+ 
         </Box>
       </Card>
     </div>
   );
 }
-
+ 
+ 
 
  

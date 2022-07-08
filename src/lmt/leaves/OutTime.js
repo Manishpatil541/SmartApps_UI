@@ -16,11 +16,11 @@ import InputLabel from "@mui/material/InputLabel";
  
  
 
-export default function InTime() {
+export default function OutTime() {
 	const [value, setValue] = React.useState("")
 	  const [projectName, setProjectName] = React.useState("");
 
-     console.log("intime called");
+     console.log("ottime called");
      
     
   const handleChange = (newValue: Date | null) => {
@@ -48,7 +48,7 @@ export default function InTime() {
             }
           }}
         >
-          <FormControl sx={{ m: 1, minWidth: 220 }}>
+           <FormControl sx={{ m: 1, minWidth: 220 }}>
             <InputLabel
               id="demo-simple-select-helper-label"
              
@@ -75,13 +75,13 @@ export default function InTime() {
               <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
               <MenuItem value={"ODD"}>ODD</MenuItem>
             </Select>
-          </FormControl>
+          </FormControl> 
 					<Typography style={{   fontSize: "20px" }}  >
-            in-Time
+        Out-Time
           </Typography>
 					<LocalizationProvider dateAdapter={AdapterDateFns}>
 					<DateTimePicker
-          label="in-Time"
+          label="Out-Time"
           size="small"
           value={value}
           onChange={handleChange}
