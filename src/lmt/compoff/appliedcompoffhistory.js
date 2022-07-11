@@ -24,8 +24,8 @@ export default function Appliedcompoffhistory() {
     <div>
       <TableContainer component={Paper}>
         <Typography
-          style={{ padding: 5,
-          width:"15%",textAlign:"center",marginLeft:"40%",fontWeight: "600",
+          style={{
+          textAlign:"center",fontWeight: "600",
           color:"black"}}
           gutterBottom
           variant="h5"

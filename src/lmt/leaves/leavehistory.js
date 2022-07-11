@@ -27,7 +27,7 @@ export default function LeaveHistory() {
           style={{ padding: 5,width:"15%",
           textAlign:"center",
           marginLeft:"40%",fontWeight: "600",
-          color:"black"}}
+          color:"black",}}
           gutterBottom
           variant="h5"
         >

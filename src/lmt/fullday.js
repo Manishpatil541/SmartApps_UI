@@ -125,7 +125,7 @@ const handleChange1 = (newValue) => {
 
   return (
     <div>
-      <Button color='secondary' variant="outlined" onClick={handleClickOpen}>
+      <Button color='primary' variant='contained' onClick={handleClickOpen}>
         Full day
       </Button>
       <BootstrapDialog
