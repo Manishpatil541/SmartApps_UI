@@ -30,7 +30,7 @@ const Header = () => {
     },
     {
       label: "Forgot-Swipe",
-      command: () => navigate("ForgotSwipe"),
+      command: () => navigate("/lmt/Swipe"),
     },
     {
       label: "TimeSheet",
@@ -39,6 +39,10 @@ const Header = () => {
     {
       label: "Holidays",
       command: () => navigate("/lmt/India")
+    },
+    {
+      label: "Employee-Search",
+      command: () => navigate("/lmt/EmpolyeeSearch")
     },
   ];
 
