@@ -42,7 +42,7 @@ function ReportTable(projectName) {
                     </TableRow>
                 </TableHead>
                 <TableBody>
-                    {data?.map((projectDetail) => (
+                    {projectDetails?.map((projectDetail) => (
                         <TableRow>
                             <TableCell>{projectDetail.start_date}</TableCell>
                             <TableCell>{projectDetail.project_id}</TableCell>
