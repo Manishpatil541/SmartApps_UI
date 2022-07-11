@@ -42,8 +42,9 @@ import India from "./holidays/india";
 import LeaveAvailability from "./leaveavailability";
 import CustomizedDialogs from "./fullday";
 import LeaveHistory from "./leaves/leavehistory";
-import ForgotSwipe from "./forgotswipe";
+import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from "./Timesheet/timesheet";
+import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
 
 function LmtApp() {
   return (
@@ -63,7 +64,8 @@ function LmtApp() {
           <Route path="india" element={<India />} />
           <Route path="timesheet" element={<Timesheet />} />
 
-          <Route path="forgotswipe" element={<ForgotSwipe />} />
+          <Route path="Swipe" element={<Swipe />} />
+          <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} />
           {/* <Route path="halfday" element={<Halfday />} /> */}
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
           {/* <Route path="dialogue" element={<CustomizedDialogs />} /> */}
