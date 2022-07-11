@@ -25,8 +25,8 @@ export default function Compoffavailability() {
       <TableContainer component={Paper}>
         <Typography
           style={{ padding: 5,
-          width:"15%",textAlign:"center",marginLeft:"40%",
           fontWeight: "600",
+          textAlign:"center",
           color:"black"}}
           gutterBottom
           variant="h5"

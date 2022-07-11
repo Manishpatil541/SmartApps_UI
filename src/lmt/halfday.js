@@ -117,7 +117,7 @@ export default function HalfDay() {
 
   return (
     <div>
-      <Button color="secondary" variant="outlined" onClick={handleClickOpen}>
+      <Button color="primary" variant='contained' onClick={handleClickOpen}>
         Half day
       </Button>
       <BootstrapDialog
