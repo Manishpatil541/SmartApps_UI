@@ -18,6 +18,7 @@ const FrontPage = () => {
           display: "flex",
           flexWrap: "wrap",
           textAlign: "center",
+          placeContent:"space-around",
 
           "& > :not(style)": {
             m: 1,
@@ -26,7 +27,7 @@ const FrontPage = () => {
             margin: 7,
           },
           customBorder: {
-            border: `3px solid yellow`,
+            border: `3px solid red`,
           },
         }}
       >
@@ -38,7 +39,7 @@ const FrontPage = () => {
         <Paper elevation={6} onClick={() => navigate("/pmt")} sx={{ bgcolor: "primary.dark", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
           <Typography variant="h5">Project Managment System</Typography>
         </Paper>
-        <Paper elevation={6} onClick={() => { }} sx={{ bgcolor: "primary.dark", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}>
+        <Paper elevation={6} onClick={() => navigate("/lmt")} sx={{ bgcolor: "primary.dark", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}>
           <Typography variant="h5">Leave Managment System</Typography>
         </Paper>
         <Paper

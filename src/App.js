@@ -35,6 +35,7 @@ import store from "./store";
 import FrontPage from "./login/frontpage";
 import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
+import LmtApp from './lmt/lmtapp';
 
 function App() {
   return (
@@ -55,6 +56,7 @@ function App() {
               <Route index element={<FrontPage />} />
               <Route exact path="/crm/*" element={<CrmApp />} />
               <Route exact path="/pmt/*" element={<PmtApp />} />
+              <Route exact path="/lmt/*" element={<LmtApp />} />
             </Route>
           </Routes>
         </UserProvider>

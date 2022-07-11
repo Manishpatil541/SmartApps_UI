@@ -1,0 +1,234 @@
+import * as React from "react";
+import PropTypes from "prop-types";
+import Button from "@mui/material/Button";
+import { styled } from "@mui/material/styles";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import IconButton from "@mui/material/IconButton";
+import CloseIcon from "@mui/icons-material/Close";
+// import Typography from "@mui/material/Typography";
+import Card from "@mui/material/Card";
+import Box from "@mui/material/Box";
+import { useState } from 'react';
+import MenuItem from '@mui/material/MenuItem';
+import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+// import Select from '@mui/material/Select';
+import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
+import LeaveService from "./service";
+import moment from "moment";
+
+const BootstrapDialog = styled(Dialog)(({ theme }) => ({
+  "& .MuiDialogContent-root": {
+    padding: theme.spacing(2),
+  },
+  "& .MuiDialogActions-root": {
+    padding: theme.spacing(1),
+  },
+}));
+
+const BootstrapDialogTitle = (props) => {
+  const { children, onClose, ...other } = props;
+
+  return (
+    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
+      {children}
+      {onClose ? (
+        <IconButton
+          aria-label="close"
+          onClick={onClose}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      ) : null}
+    </DialogTitle>
+  );
+};
+
+BootstrapDialogTitle.propTypes = {
+  children: PropTypes.node,
+  onClose: PropTypes.func.isRequired,
+};
+
+const leaveService = new LeaveService();
+export default function Fullday() {
+  const [open, setOpen] = React.useState(false);
+  const [SelectType,setSelectType]= useState("");
+  const [Fromdate,setFormdate]= useState(null);
+  const [Todate, setTodate]= useState(null);
+  const [comment,setcomment]= useState("");
+  
+let newDate = (moment(Fromdate).utc().format('YYYY-MM-DD'));
+let newDate1 = (moment(Todate).utc().format('YYYY-MM-DD'));
+
+  const [options, setOptions] = useState({
+    leave_type: { choices: [] },
+  });
+
+  const onSubmitHandle = () => {
+    const data = {
+      leave_type:SelectType,
+      from_date:newDate,
+      to_date:newDate1,
+      comment:comment,
+    }
+  leaveService
+  .postLeaveDetails(data)
+  .then((_) => {
+    setOpen("");
+    setSelectType("");
+    setFormdate("");
+    setTodate("");
+    setcomment("");
+})
+.catch((err) => {
+  console.error(err);
+});
+};
+
+const getOptions = () => {
+  leaveService
+    .getLeaveOptions()
+    .then((data) => {
+      setOptions(data.options);
+    })
+    .catch((_) => ("There was an error fetching data"));
+};
+
+React.useEffect(() => {
+  getOptions();
+}, []);
+
+const handleChange = (newValue) => {
+  setFormdate(newValue);
+};
+
+const handleChange1 = (newValue) => {
+  setTodate(newValue);
+};
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+  const handleClickClose = () => {
+    setOpen(false);
+  };
+
+  return (
+    <div>
+      <Button color='secondary' variant="outlined" onClick={handleClickOpen}>
+        Full day
+      </Button>
+      <BootstrapDialog
+        onClose={handleClickClose}
+        maxWidth='sm'
+        fullWidth
+        aria-labelledby="customized-dialog-title"
+        open={open}
+      >
+        <DialogContent dividers>
+          <Card
+            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
+          >
+            <Box
+              component="form"
+              sx={{
+                "& > :not(style)": {
+                  m: 0,
+                  width: "96%",
+                  marginLeft: "1ch",
+                  marginTop: "1ch",
+                },
+              }}
+            >
+              <Typography style={{ padding: 10,backgroundColor:"darkblue",textAlign:"center",color:"white" }} gutterBottom variant="h5">
+                Full Day Leave Application
+              </Typography>
+
+              <Typography>Select Type</Typography>
+              <Select
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Select Type"
+                label="Select Type"
+                value={SelectType}
+                onChange={(e) => setSelectType(e.target.value)}
+                required
+              >
+                 {options. leave_type.choices.map((name) => (
+                   <MenuItem
+                   key={name.value}
+                   value={name.value}
+                 >
+                   {name.display_name}
+                 </MenuItem>
+               ))}
+             </Select>
+
+              <Typography>From Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+               <DesktopDatePicker
+                 sx={{ fullWidth: true }}
+                 variant="outlined"
+                 size="small"
+                 name="Form Date"
+                 label="Form Date"
+                 type="date"
+                 value={Fromdate}
+                //  onChange={(e) => setFormdate(e.target.value)}
+                 onChange={handleChange}
+                 renderInput={(params) => <TextField {...params} />}
+                 required
+              />
+              </LocalizationProvider>
+
+              <Typography>To Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="To Date"
+                value={Todate}
+                onChange={(e) => setTodate(e.target.value)}
+                onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
+                required
+              />
+              </LocalizationProvider>
+              <Typography>Comment</Typography>
+              <TextareaAutosize
+                label="Hardware Requirement"
+                aria-label="minimum height"
+                minRows={3}
+                //   placeholder="Hardware Requirement"
+                style={{ width: "96%" }}
+                variant="outlined"
+                value={comment}
+                onChange={(e) => setcomment(e.target.value)}
+              />
+            </Box>
+          </Card>
+        </DialogContent>
+        <DialogActions>
+        <Button autoFocus onClick={handleClickClose}  variant='contained' >
+          Cancel
+        </Button>
+          <Button autoFocus onClick={onSubmitHandle}  variant='contained'>
+            Apply
+          </Button>
+        </DialogActions>
+      </BootstrapDialog>
+    </div>
+  );
+}
