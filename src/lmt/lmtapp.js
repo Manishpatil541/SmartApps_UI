@@ -39,9 +39,6 @@ import CreateLeaves from "./leaves/leaveapplication";
 import Applycompoff from "./compoff/applycompoff";
 import India from "./holidays/india";
 
-import LeaveAvailability from "./leaveavailability";
-import CustomizedDialogs from "./fullday";
-import LeaveHistory from "./leaves/leavehistory";
 import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from "./Timesheet/timesheet";
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
@@ -68,25 +65,6 @@ function LmtApp() {
           <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} />
           {/* <Route path="halfday" element={<Halfday />} /> */}
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
-          {/* <Route path="dialogue" element={<CustomizedDialogs />} /> */}
-          {/* <Route path="projecreate" element={<ProjectCreate />} />
-            <Route path="asignroles" element={<AsignRoles />} />
-            <Route path="editproject/:projectId" element={<EditProject />} />
-            <Route path="createprojectcode" element={<CreateProjectCode />} />
-            <Route path="assignprojectcode" element={<AssignProjectCode />} />
-            <Route path="projectreport" element={<ProjectReport />} />
-            <Route
-              path="confirm_project/:projectId"
-              element={<ConfirmrProject />}
-            />
-            <Route
-              path="reject_project/:projectId"
-              element={<RejectProject />}
-            />  */}
-          {/* <Route
-              path="closed_project/:projectId"
-              element={<ClosedProjects />}
-            /> */}
         </Route>
       </Routes>
     </ScopedCssBaseline>

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useState } from "react";
 import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
@@ -8,17 +9,16 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-// import Typography from "@mui/material/Typography";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
+// import Typography from '@mui/material/Typography';
 import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
-import { useState } from 'react';
-import MenuItem from '@mui/material/MenuItem';
+import { TextareaAutosize, TextField, Typography } from "@mui/material";
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-// import Select from '@mui/material/Select';
-import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
-import LeaveService from "./service";
+import LeaveService from "../service";
 import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -60,15 +60,13 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const leaveService = new LeaveService();
-export default function Fullday() {
+export default function HalfDay() {
   const [open, setOpen] = React.useState(false);
-  const [SelectType,setSelectType]= useState("");
-  const [Fromdate,setFormdate]= useState(null);
-  const [Todate, setTodate]= useState(null);
-  const [comment,setcomment]= useState("");
-  
-let newDate = (moment(Fromdate).utc().format('YYYY-MM-DD'));
-let newDate1 = (moment(Todate).utc().format('YYYY-MM-DD'));
+  const [SelectType, setSelectType] = React.useState("");
+  const [Fromdate, setFromdate] = React.useState(null);
+  const [comment, setcomment] = React.useState("");
+
+  let newDate = (moment(Fromdate).utc().format('YYYY-MM-DD'));
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
@@ -76,45 +74,39 @@ let newDate1 = (moment(Todate).utc().format('YYYY-MM-DD'));
 
   const onSubmitHandle = () => {
     const data = {
-      leave_type:SelectType,
-      from_date:newDate,
-      to_date:newDate1,
-      comment:comment,
-    }
-  leaveService
-  .postLeaveDetails(data)
-  .then((_) => {
-    setOpen("");
-    setSelectType("");
-    setFormdate("");
-    setTodate("");
-    setcomment("");
-})
-.catch((err) => {
-  console.error(err);
-});
-};
+      leave_type: SelectType,
+      from_date: newDate,
+      comment: comment,
+    };
+    leaveService
+      .postLeaveDetails(data)
+      .then((_) => {
+        setOpen("");
+        setSelectType("");
+        setFromdate("");
+        setcomment("");
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
 
-const getOptions = () => {
-  leaveService
-    .getLeaveOptions()
-    .then((data) => {
-      setOptions(data.options);
-    })
-    .catch((_) => ("There was an error fetching data"));
-};
+  const getOptions = () => {
+    leaveService
+      .getLeaveOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
 
-React.useEffect(() => {
-  getOptions();
-}, []);
-
-const handleChange = (newValue) => {
-  setFormdate(newValue);
-};
-
-const handleChange1 = (newValue) => {
-  setTodate(newValue);
-};
+  React.useEffect(() => {
+    getOptions();
+  }, []);
+  
+  const handleChange = (newValue) => {
+    setFromdate(newValue);
+  };
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -125,16 +117,19 @@ const handleChange1 = (newValue) => {
 
   return (
     <div>
-      <Button color='primary' variant='contained' onClick={handleClickOpen}>
-        Full day
+      <Button color="primary" variant='contained' onClick={handleClickOpen}>
+        Half day
       </Button>
       <BootstrapDialog
         onClose={handleClickClose}
-        maxWidth='sm'
+        maxWidth="sm"
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
       >
+        {/* <BootstrapDialogTitle id="customized-dialog-title" onClose={handleClose}>
+        
+        </BootstrapDialogTitle> */}
         <DialogContent dividers>
           <Card
             style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
@@ -150,8 +145,8 @@ const handleChange1 = (newValue) => {
                 },
               }}
             >
-              <Typography style={{ padding: 10,backgroundColor:"darkblue",textAlign:"center",color:"white" }} gutterBottom variant="h5">
-                Full Day Leave Application
+              <Typography style={{ padding: 5,backgroundColor:"#f57f17",textAlign:"center",color:"white" }} gutterBottom variant="h5">
+                Half Day Leave Application
               </Typography>
 
               <Typography>Select Type</Typography>
@@ -165,43 +160,23 @@ const handleChange1 = (newValue) => {
                 onChange={(e) => setSelectType(e.target.value)}
                 required
               >
-                 {options. leave_type.choices.map((name) => (
-                   <MenuItem
-                   key={name.value}
-                   value={name.value}
-                 >
-                   {name.display_name}
-                 </MenuItem>
-               ))}
-             </Select>
+                {options.leave_type.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
 
-              <Typography>From Date</Typography>
+              <Typography>Form Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
-               <DesktopDatePicker
-                 sx={{ fullWidth: true }}
-                 variant="outlined"
-                 size="small"
-                 name="Form Date"
-                 label="Form Date"
-                 type="date"
-                 value={Fromdate}
-                //  onChange={(e) => setFormdate(e.target.value)}
-                 onChange={handleChange}
-                 renderInput={(params) => <TextField {...params} />}
-                 required
-              />
-              </LocalizationProvider>
-
-              <Typography>To Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
+              < DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="To Date"
-                value={Todate}
-                onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange1}
+                label="Form Date"
+                value={Fromdate}
+                onChange={(e) => setFromdate(e.target.value)}
+                onChange={handleChange}
                 renderInput={(params) => <TextField {...params} />}
                 required
               />
@@ -211,20 +186,19 @@ const handleChange1 = (newValue) => {
                 label="Hardware Requirement"
                 aria-label="minimum height"
                 minRows={3}
-                //   placeholder="Hardware Requirement"
-                style={{ width: "96%" }}
-                variant="outlined"
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
+                style={{ width: "96%" }}
+                variant="outlined"
               />
             </Box>
           </Card>
         </DialogContent>
         <DialogActions>
-        <Button autoFocus onClick={handleClickClose}  variant='contained' >
-          Cancel
-        </Button>
-          <Button autoFocus onClick={onSubmitHandle}  variant='contained'>
+          <Button autoFocus onClick={handleClickClose} variant='contained'>
+            Cancel
+          </Button>
+          <Button autoFocus onClick={onSubmitHandle} variant='contained'>
             Apply
           </Button>
         </DialogActions>

@@ -1,5 +1,4 @@
 import * as React from "react";
-import { useState } from "react";
 import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
@@ -9,16 +8,17 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-// import Typography from '@mui/material/Typography';
+// import Typography from "@mui/material/Typography";
 import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
-import { TextareaAutosize, TextField, Typography } from "@mui/material";
-import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import LeaveService from "./service";
+import { useState } from "react";
+import MenuItem from "@mui/material/MenuItem";
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+// import Select from '@mui/material/Select';
+import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
+import LeaveService from "../service";
 import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -60,13 +60,15 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const leaveService = new LeaveService();
-export default function HalfDay() {
+export default function Fullday() {
   const [open, setOpen] = React.useState(false);
-  const [SelectType, setSelectType] = React.useState("");
-  const [Fromdate, setFromdate] = React.useState(null);
-  const [comment, setcomment] = React.useState("");
+  const [SelectType, setSelectType] = useState("");
+  const [Fromdate, setFormdate] = useState(null);
+  const [Todate, setTodate] = useState(null);
+  const [comment, setcomment] = useState("");
 
-  let newDate = (moment(Fromdate).utc().format('YYYY-MM-DD'));
+  let newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
+  let newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
@@ -76,6 +78,7 @@ export default function HalfDay() {
     const data = {
       leave_type: SelectType,
       from_date: newDate,
+      to_date: newDate1,
       comment: comment,
     };
     leaveService
@@ -83,7 +86,8 @@ export default function HalfDay() {
       .then((_) => {
         setOpen("");
         setSelectType("");
-        setFromdate("");
+        setFormdate("");
+        setTodate("");
         setcomment("");
       })
       .catch((err) => {
@@ -103,9 +107,13 @@ export default function HalfDay() {
   React.useEffect(() => {
     getOptions();
   }, []);
-  
+
   const handleChange = (newValue) => {
-    setFromdate(newValue);
+    setFormdate(newValue);
+  };
+
+  const handleChange1 = (newValue) => {
+    setTodate(newValue);
   };
 
   const handleClickOpen = () => {
@@ -117,8 +125,8 @@ export default function HalfDay() {
 
   return (
     <div>
-      <Button color="primary" variant='contained' onClick={handleClickOpen}>
-        Half day
+      <Button color="primary" variant="contained" onClick={handleClickOpen}>
+        Full day
       </Button>
       <BootstrapDialog
         onClose={handleClickClose}
@@ -127,12 +135,14 @@ export default function HalfDay() {
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-        {/* <BootstrapDialogTitle id="customized-dialog-title" onClose={handleClose}>
-        
-        </BootstrapDialogTitle> */}
         <DialogContent dividers>
           <Card
-            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
+            style={{
+              maxWidth: 700,
+              padding: "20px 5px",
+              margin: "0 auto",
+              border: "1px solid black",
+            }}
           >
             <Box
               component="form"
@@ -145,8 +155,17 @@ export default function HalfDay() {
                 },
               }}
             >
-              <Typography style={{ padding: 5,backgroundColor:"darkblue",textAlign:"center",color:"white" }} gutterBottom variant="h5">
-                Half Day Leave Application
+              <Typography
+                style={{
+                  padding: 10,
+                  backgroundColor: "#f57f17",
+                  textAlign: "center",
+                  color: "white",
+                }}
+                gutterBottom
+                variant="h5"
+              >
+                Full Day Leave Application
               </Typography>
 
               <Typography>Select Type</Typography>
@@ -167,38 +186,56 @@ export default function HalfDay() {
                 ))}
               </Select>
 
-              <Typography>Form Date</Typography>
+              <Typography>From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
-              < DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="Form Date"
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  name="Form Date"
+                  label="Form Date"
+                  type="date"
+                  value={Fromdate}
+                  //  onChange={(e) => setFormdate(e.target.value)}
+                  onChange={handleChange}
+                  renderInput={(params) => <TextField {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+
+              <Typography>To Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="To Date"
+                  value={Todate}
+                  onChange={(e) => setTodate(e.target.value)}
+                  onChange={handleChange1}
+                  renderInput={(params) => <TextField {...params} />}
+                  required
+                />
               </LocalizationProvider>
               <Typography>Comment</Typography>
               <TextareaAutosize
                 label="Hardware Requirement"
                 aria-label="minimum height"
                 minRows={3}
-                value={comment}
-                onChange={(e) => setcomment(e.target.value)}
+                //   placeholder="Hardware Requirement"
                 style={{ width: "96%" }}
                 variant="outlined"
+                value={comment}
+                onChange={(e) => setcomment(e.target.value)}
               />
             </Box>
           </Card>
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={handleClickClose} variant='contained'>
+          <Button autoFocus onClick={handleClickClose} variant="contained">
             Cancel
           </Button>
-          <Button autoFocus onClick={onSubmitHandle} variant='contained'>
+          <Button autoFocus onClick={onSubmitHandle} variant="contained">
             Apply
           </Button>
         </DialogActions>
