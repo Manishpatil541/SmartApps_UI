@@ -75,7 +75,7 @@ export default function InTime() {
 
   return (
     <div>
-      <Button  variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}  >
+      <Button  className="zoom"  variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}  >
   In Time
       </Button>
       <BootstrapDialog
@@ -85,7 +85,7 @@ export default function InTime() {
       >
           <DialogContent dividers>
           <Card
-            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
+            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto",border:"1px solid orage" }}
          >
            <Box
               component="form"
@@ -130,7 +130,7 @@ export default function InTime() {
                 // value={comment}
                 // onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',backgroundColor:"#2196f3" ,color:"white",marginLeft:"100px"}}>Send for Approval</Button>
+               <Button  variant="contained" style={{width:'180px'  ,color:"white",marginLeft:"100px"}}>Send for Approval</Button>
              
                </Box>
           </Card>

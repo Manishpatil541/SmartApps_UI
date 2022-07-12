@@ -75,7 +75,7 @@ export default function InOuttime() {
 
   return (
     <div>
-         <Button variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}>
+         <Button    className="zoom"     variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}>
            In-Out Time
       </Button>
       <BootstrapDialog
@@ -85,7 +85,7 @@ export default function InOuttime() {
       >
           <DialogContent dividers>
           <Card
-            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
+            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto"  }}
          >
            <Box
               component="form"
@@ -99,7 +99,7 @@ export default function InOuttime() {
               }}
             >
               <Typography style={{ padding: 5,backgroundColor:"  ",textAlign:"center",color:" " }} gutterBottom variant="h5">
-              In-Out Time
+             In Time
               </Typography>
              
               <Typography>In Time</Typography>
@@ -109,7 +109,7 @@ export default function InOuttime() {
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label=" In Time "
+                label=" In-Out "
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
                 onChange={handleChange1}
@@ -148,7 +148,7 @@ export default function InOuttime() {
                 // value={comment}
                 // onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',backgroundColor:"#2196f3" ,color:"white",marginLeft:"100px"}}>Send for Approval</Button>
+               <Button  variant="contained" style={{width:'180px',color:"white",marginLeft:"100px"}}>Send for Approval</Button>
              
                </Box>
           </Card>
