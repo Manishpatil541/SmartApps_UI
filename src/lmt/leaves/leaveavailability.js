@@ -7,7 +7,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Typography } from "@mui/material";
-import LeaveService from "../service";
+import LeaveService from "./service";
 
 const leaveService = new LeaveService();
 export default function LeaveAvailability() {

@@ -18,7 +18,7 @@ import { TextareaAutosize, TextField, Typography } from "@mui/material";
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import LeaveService from "../service";
+import LeaveService from "./service";
 import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -132,7 +132,7 @@ export default function HalfDay() {
         </BootstrapDialogTitle> */}
         <DialogContent dividers>
           <Card
-            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
+            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto" }}
           >
             <Box
               component="form"

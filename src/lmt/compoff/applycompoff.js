@@ -75,9 +75,9 @@ export default function Applycompoff() {
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          <Tab label="Apply Compoff" {...a11yProps(0)} />
-          <Tab label="Avail Compoff" {...a11yProps(1)} />
-          <Tab label="Applied Compoff History" {...a11yProps(2)} />
+          <Tab sx={{ backgroundColor:"#f3e5f5" }} label="Apply Compoff" {...a11yProps(0)} />
+          <Tab sx={{ backgroundColor:"#f3e5f5" }} label="Avail Compoff" {...a11yProps(1)} />
+          <Tab sx={{ backgroundColor:"#f3e5f5" }} label="Applied Compoff History" {...a11yProps(2)} />
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>

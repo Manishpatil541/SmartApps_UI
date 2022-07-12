@@ -82,6 +82,7 @@ export default function Availcompoff() {
         variant="contained"
         sx={{ width: "5%" }}
         onClick={handleClickOpen}
+        style={{position:"relative",top:"48px"}}
       >
         New
       </Button>
@@ -101,7 +102,7 @@ export default function Availcompoff() {
               maxWidth: 700,
               padding: "20px 5px",
               margin: "0 auto",
-              border: "1px solid black",
+            
             }}
           >
             <Box
