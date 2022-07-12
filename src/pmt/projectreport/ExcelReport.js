@@ -41,7 +41,7 @@ function DataTableCrudDemo() {
       <CSVLink {...csvReport}><Button
         sx={{marginTop:"15px"}}
         align="left"
-        variant="outlined"
+        variant="contained"
         color="primary">Generate Report</Button></CSVLink>
     </div>
   );

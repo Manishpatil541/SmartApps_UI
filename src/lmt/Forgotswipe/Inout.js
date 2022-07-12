@@ -75,7 +75,9 @@ export default function InOuttime() {
 
   return (
     <div>
-         <Button variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}>
+         <Button variant="contained"
+          // style={{height:"40px",width:"145px"}}
+           onClick={handleClickOpen}>
            In-Out Time
       </Button>
       <BootstrapDialog
@@ -112,7 +114,7 @@ export default function InOuttime() {
                 label=" In Time "
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange1}
+                // onChange={handleChange1}
                 renderInput={(params) => <TextField {...params} />}
                 required
               />
@@ -131,7 +133,7 @@ export default function InOuttime() {
                 label=" Out Time"
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange1}
+                // onChange={handleChange1}
                 renderInput={(params) => <TextField {...params} />}
                 required
               />

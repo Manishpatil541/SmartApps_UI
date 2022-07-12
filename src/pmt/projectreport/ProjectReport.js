@@ -110,7 +110,7 @@ function ProjectReport() {
       </Typography>
       <Divider />
 
-      <Box sx={{ flexGrow: 1, marginTop: 1.5, marginLeft: 5 }}>
+      <Box sx={{ flexGrow: 1, marginTop: 1.5, marginBottom: 2, marginLeft: 5 }}>
         <Grid container>
 
           <Grid item xs={4} md={2.3}>
@@ -200,7 +200,7 @@ function ProjectReport() {
                       align: "center",
                       color: "#fafafa", marginLeft: 6, marginTop: 0
                     }}>
-                    <h6>To Date</h6>
+                    <h6>From Date</h6>
                   </Typography>
                   <Calendar id="range"
                     //  value={fromDate}
@@ -261,9 +261,23 @@ function ProjectReport() {
 
         </Grid>
       </Box>
+
+      <Grid sx={{ marginLeft: "50px" }} container spacing={1}>
+        <DataTableCrudDemo />
+        <Grid item xs={4}>
+          <Button
+            onChange={handleChange}
+            align="left"
+            sx={{ marginTop: "7px" }}
+            variant="contained"
+            color="primary"
+          >submit</Button>
+        </Grid>
+
+      </Grid>
+
       <Divider />
-
-
+      
       <Grid>
         <Card style={{ maxWidth: 600, padding: "20px", backgroundColor: "#f5f5f5", margin: "0 auto" }}>
           <CardContent>
@@ -375,7 +389,7 @@ function ProjectReport() {
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DateTimePicker
                       label="To Date"
-                      sx={{ backgroundColor:"white" }}
+                      sx={{ backgroundColor: "white" }}
                       value={toDate}
                       // onChange={(e) => setToDate(e.target.value)}
                       onChange={(newValue) => {

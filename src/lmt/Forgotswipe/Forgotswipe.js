@@ -106,16 +106,16 @@ export default function Swipe() {
           <TableHead>
             <TableRow sx={{backgroundColor:"#f57f17"}}>
               {/* <TableCell>Employee Name</TableCell> */}
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white" }}>S.No</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white"}}>Swipe Type</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white" }}>In-Date</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white" }}>In-Time</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white" }}>Out-Date</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white" }}>Out-Time</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white" }}>User Comment</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white" }}>Status</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white" }}>Manager Comment</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"white" }}>Action</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>S.No</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black"}}>Swipe Type</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>In-Date</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>In-Time</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Out-Date</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Out-Time</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>User Comment</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Status</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Manager Comment</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Action</TableCell>
             </TableRow>
           </TableHead>
 
