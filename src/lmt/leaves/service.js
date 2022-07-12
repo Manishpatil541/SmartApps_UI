@@ -6,8 +6,14 @@ export default class LeaveService {
   };
 
   postLeaveDetails = (data) => {
-    return axios
-      .post("api/leave_application/leave-apply/", data)
+    return axios.post("api/leave_application/leave-apply/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+  
+  postCompoff = (data) => {
+    return axios.post("api/comp_off/apply_compoff/", data)
       .then((res) => {
         return res.data;
       });
