@@ -5,7 +5,7 @@ import Button from '@mui/material/Button'
 import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
-import { OutlinedInput } from "@mui/material";
+import { Divider, OutlinedInput } from "@mui/material";
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
@@ -15,6 +15,11 @@ import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import ProjectService from '../service';
 import ReportTable from './table';
 import DataTableCrudDemo from './ExcelReport';
+import { Calendar } from "primereact/calendar";
+import Box from '@mui/material/Box';
+import { Dropdown } from "primereact/dropdown";
+// import { Divider } from 'primereact/divider';
+
 
 const projectService = new ProjectService();
 
@@ -25,7 +30,7 @@ function ProjectReport() {
   const [employeeName, setEmployeeName] = React.useState('');
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
- console.log(projectName)
+  console.log(projectName)
 
   const [roleOptions, setRoleOptions] = React.useState({
     role: { choices: [] },
@@ -59,7 +64,7 @@ function ProjectReport() {
   const handleChange = (event) => {
     setAddData(event.target.value);
   };
-  
+
 
   const getroleOptions = () => {
     projectService
@@ -103,8 +108,164 @@ function ProjectReport() {
       <Typography style={{ padding: 10 }} gutterBottom variant="h5" align="center">
         Project Report
       </Typography>
+      <Divider />
+
+      <Box sx={{ flexGrow: 1, marginTop: 1.5, marginLeft: 5 }}>
+        <Grid container>
+
+          <Grid item xs={4} md={2.3}>
+            <Card sx={{
+              color: "orchid", width: 220,
+              height: 90, backgroundColor: "#e91e63",
+            }}>
+              <Typography variant="h6"
+                sx={{
+                  align: "center",
+                  color: "#fafafa", marginLeft: 6, marginTop: 1
+                }}>
+                <h6>Select Project</h6>
+              </Typography>
+              <Dropdown
+                // value={selectedTitle}
+                marginLeft="20px"
+                // options={titles}
+                // onChange={onTitleChange}
+                style={{ marginLeft: 4, marginTop: 2, width: 210, height: 40 }}
+                optionLabel="name"
+                placeholder="Select Project"
+              />
+            </Card>
+
+          </Grid>
+
+          <Grid item xs={4} md={2.3}>
+            <Card sx={{
+              color: "orchid", width: 220,
+              height: 90, backgroundColor: "#2196f3",
+            }}>
+              <Typography variant="h6"
+                sx={{
+                  align: "center",
+                  color: "#fafafa", marginLeft: 6, marginTop: 1
+                }}>
+                <h6>Select Employee</h6>
+              </Typography>
+              <Dropdown
+                // value={selectedTitle}
+                marginLeft="20px"
+                // options={titles}
+                // onChange={onTitleChange}
+                style={{ marginLeft: 4, marginTop: 2, width: 210, height: 40 }}
+                optionLabel="name"
+                placeholder="Select Employee"
+              />
+            </Card>
+
+          </Grid>
+
+          <Grid item xs={4} md={2.3}>
+            <Card sx={{
+              color: "orchid", width: 220,
+              height: 90, backgroundColor: "#43a047",
+            }}>
+              <Typography variant="h6"
+                sx={{
+                  align: "center",
+                  color: "#fafafa", marginLeft: 6, marginTop: 1
+                }}>
+                <h6>Project Code</h6>
+              </Typography>
+              <Dropdown
+                // value={selectedTitle}
+                marginLeft="20px"
+                // options={titles}
+                // onChange={onTitleChange}
+                style={{ marginLeft: 4, marginTop: 2, width: 210, height: 40 }}
+                optionLabel="name"
+                placeholder="Select Code"
+              />
+            </Card>
+
+          </Grid>
+
+          <Grid item xs={4} md={2.3}>
+            <Card sx={{
+              color: "orchid", width: 220,
+              height: 90, backgroundColor: "#ffb300",
+            }}>
+              <CardContent sx={{ color: "black" }} >
+                <div >
+                  <Typography variant="h6"
+                    sx={{
+                      align: "center",
+                      color: "#fafafa", marginLeft: 6, marginTop: 0
+                    }}>
+                    <h6>To Date</h6>
+                  </Typography>
+                  <Calendar id="range"
+                    //  value={fromDate}
+                    style={{ width: 400 }}
+                    // onChange={(e) => setFromDate(e.target.value)}
+                    selectionMode="range" readOnlyInput />
+                </div>
+
+              </CardContent>
+              {/* <Dropdown
+                // value={selectedTitle}
+                marginLeft="20px"
+                // options={titles}
+                // onChange={onTitleChange}
+                style={{ marginLeft: 4, marginTop: 2, width: 210, height: 40 }}
+                optionLabel="name"
+                placeholder="Select Date"
+              /> */}
+            </Card>
+
+          </Grid>
+
+          <Grid item xs={4} md={2.3}>
+            <Card sx={{
+              color: "orchid", width: 220,
+              height: 90, backgroundColor: "#ff5722",
+            }}>
+              <CardContent sx={{ color: "black" }} >
+                <div >
+                  <Typography variant="h6"
+                    sx={{
+                      align: "center",
+                      color: "#fafafa", marginLeft: 6, marginTop: 0
+                    }}>
+                    <h6>To Date</h6>
+                  </Typography>
+                  <Calendar id="range"
+                    //  value={fromDate}
+                    style={{ width: 400 }}
+                    // onChange={(e) => setFromDate(e.target.value)}
+                    selectionMode="range" readOnlyInput />
+                </div>
+
+              </CardContent>
+              {/* <Dropdown
+                // value={selectedTitle}
+                marginLeft="20px"
+                // options={titles}
+                // onChange={onTitleChange}
+                style={{ marginLeft: 4, marginTop: 2, width: 210, height: 40 }}
+                optionLabel="name"
+                placeholder="Select Date"
+              /> */}
+            </Card>
+
+          </Grid>
+
+
+        </Grid>
+      </Box>
+      <Divider />
+
+
       <Grid>
-        <Card style={{ maxWidth: 600, padding: "20px", backgroundColor:"#f5f5f5", margin: "0 auto" }}>
+        <Card style={{ maxWidth: 600, padding: "20px", backgroundColor: "#f5f5f5", margin: "0 auto" }}>
           <CardContent>
             <form>
               <Grid container spacing={1}>
@@ -214,6 +375,7 @@ function ProjectReport() {
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DateTimePicker
                       label="To Date"
+                      sx={{ backgroundColor:"white" }}
                       value={toDate}
                       // onChange={(e) => setToDate(e.target.value)}
                       onChange={(newValue) => {
@@ -223,6 +385,8 @@ function ProjectReport() {
                     />
                   </LocalizationProvider>
                 </Grid>
+
+
                 <Grid item xs={4}>
                   <Button
                     // type="submit"
@@ -240,6 +404,8 @@ function ProjectReport() {
           </CardContent>
         </Card>
       </Grid>
+
+
       <ReportTable
         projectName={projectName} />
     </div>

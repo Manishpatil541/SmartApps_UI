@@ -214,6 +214,7 @@ console.log(plannedData)
 
   return (
     <div className="card">
+      
       <Box sx={{ flexGrow: 1, marginTop: 1.5, marginLeft: 1 }}>
         <Grid container>
           <Grid item xs={4} md={3}>
