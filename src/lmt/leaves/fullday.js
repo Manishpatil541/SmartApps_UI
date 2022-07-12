@@ -18,7 +18,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 // import Select from '@mui/material/Select';
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
-import LeaveService from "../service";
+import LeaveService from "./service";
 import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -141,7 +141,6 @@ export default function Fullday() {
               maxWidth: 700,
               padding: "20px 5px",
               margin: "0 auto",
-              border: "1px solid black",
             }}
           >
             <Box

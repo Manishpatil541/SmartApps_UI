@@ -53,13 +53,13 @@ export default function CreateLeaves() {
   return (
     <Box sx={{ width: "100%" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-        <Tabs
+        <Tabs sx={{ marginLeft: "35%" }}
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          <Tab label="Leave Application" {...a11yProps(0)} />
-          <Tab label="Leave Availability" {...a11yProps(1)} />
+          <Tab sx={{ backgroundColor:"#f3e5f5" }} label="Leave Application" {...a11yProps(0)} />
+          <Tab sx={{ backgroundColor:"#f3e5f5" }} label="Leave Availability" {...a11yProps(1)} />
           {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
         </Tabs>
       </Box>

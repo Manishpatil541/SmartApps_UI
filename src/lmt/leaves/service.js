@@ -1,4 +1,5 @@
-import axios from "../axiosInstance";
+import axios from "../../axiosInstance";
+// E:\Jnanesh-T60095\LMT\smart-apps-frontend\src\axiosInstance.js
 export default class LeaveService {
   getLeaveDetails = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
