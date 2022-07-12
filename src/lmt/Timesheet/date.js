@@ -1,11 +1,11 @@
-import * as React from 'react';
-import PropTypes from 'prop-types';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import Field from "./field"
-import { DataGrid } from '@mui/x-data-grid';
+import * as React from "react";
+import PropTypes from "prop-types";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
+import Field from "./field";
+import { DataGrid } from "@mui/x-data-grid";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -36,47 +36,47 @@ TabPanel.propTypes = {
 function a11yProps(index) {
   return {
     id: `simple-tab-${index}`,
-    'aria-controls': `simple-tabpanel-${index}`,
+    "aria-controls": `simple-tabpanel-${index}`,
   };
 }
 
 const columns = [
-    // { field: 'id', headerName: 'ID', width: 70 },
-    // { field: 'firstName', headerName: 'First name', width: 130 },
-    { field: 'project', headerName: 'Project', width: 130 },
-    { field: 'project code', headerName: 'Project code',width: 130 },
-    
-    { field: 'part no', headerName: 'Part No',width: 130  },
-    { field: 'activities', headerName: 'Activities',width: 130  },
-    { field: 'est.hours', headerName: 'Est.hours',width: 130  },
-    { field: 'start date', headerName: 'Start Date',width: 130  },
-    { field: 'end date', headerName: 'End Date',width: 130  },
-    { field: 'status', headerName: 'Status',width: 130  },
-    { field: 'monday', headerName: 'Monday',width: 130  },
-    { field: 'tuesday', headerName: 'Tuesday',width: 130  },
-    { field: 'wednesday', headerName: 'Wednesday',width: 130  },
-    { field: 'thursday', headerName: 'Thursday',width: 130  },
-    { field: 'friday', headerName: 'Friday',width: 130  },
-    { field: 'saturday', headerName: 'Saturday',width: 130  },
-    { field: 'sunday', headerName: 'Sunday',width: 130  },
-    { field: 'total', headerName: 'Total',width: 130  },
-    { field: 'action', headerName: 'Action',width: 130 },
-    // {
-    //   field: 'age',
-    //   headerName: 'Age',
-    //   type: 'number',
-    //   width: 90,
-    // },
-    // {
-    //   field: 'fullName',
-    //   headerName: 'Full name',
-    //   description: 'This column has a value getter and is not sortable.',
-    //   sortable: false,
-    //   width: 160,
-    //   valueGetter: (params) =>
-    //     `${params.row.firstName || ''} ${params.row.lastName || ''}`,
-    // },
-  ];
+  // { field: 'id', headerName: 'ID', width: 70 },
+  // { field: 'firstName', headerName: 'First name', width: 130 },
+  { field: "project", headerName: "Project", width: 130 },
+  { field: "project code", headerName: "Project code", width: 130 },
+
+  { field: "part no", headerName: "Part No", width: 130 },
+  { field: "activities", headerName: "Activities", width: 130 },
+  { field: "est.hours", headerName: "Est.hours", width: 130 },
+  { field: "start date", headerName: "Start Date", width: 130 },
+  { field: "end date", headerName: "End Date", width: 130 },
+  { field: "status", headerName: "Status", width: 130 },
+  { field: "monday", headerName: "Monday", width: 130 },
+  { field: "tuesday", headerName: "Tuesday", width: 130 },
+  { field: "wednesday", headerName: "Wednesday", width: 130 },
+  { field: "thursday", headerName: "Thursday", width: 130 },
+  { field: "friday", headerName: "Friday", width: 130 },
+  { field: "saturday", headerName: "Saturday", width: 130 },
+  { field: "sunday", headerName: "Sunday", width: 130 },
+  { field: "total", headerName: "Total", width: 130 },
+  { field: "action", headerName: "Action", width: 130 },
+  // {
+  //   field: 'age',
+  //   headerName: 'Age',
+  //   type: 'number',
+  //   width: 90,
+  // },
+  // {
+  //   field: 'fullName',
+  //   headerName: 'Full name',
+  //   description: 'This column has a value getter and is not sortable.',
+  //   sortable: false,
+  //   width: 160,
+  //   valueGetter: (params) =>
+  //     `${params.row.firstName || ''} ${params.row.lastName || ''}`,
+  // },
+];
 //   const rows = [
 //     { id: 1, lastName: 'Snow', firstName: 'Jon', age: 35 },
 //     { id: 2, lastName: 'Lannister', firstName: 'Cersei', age: 42 },
@@ -96,9 +96,13 @@ export default function Date() {
   };
 
   return (
-    <Box sx={{ width: '100%' }}>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
+    <Box sx={{ width: "100%" }}>
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          aria-label="basic tabs example"
+        >
           <Tab label="04/02/2022 to 10/07/2022" {...a11yProps(0)} />
           {/* <Tab label="Item Two" {...a11yProps(1)} /> */}
           {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
@@ -106,16 +110,16 @@ export default function Date() {
       </Box>
 
       <TabPanel value={value} index={0}>
-       <Field/>
-       <div style={{ height: 300, width: '100%',marginTop:'30px' }}>
-      <DataGrid
-        // rows={rows}
-        columns={columns}
-        pageSize={5}
-        rowsPerPageOptions={[5]}
-        // checkboxSelection
-      />
-    </div>
+        <Field />
+        <div style={{ height: 300, width: "100%", marginTop: "30px" }}>
+          <DataGrid
+            // rows={rows}
+            columns={columns}
+            pageSize={5}
+            rowsPerPageOptions={[5]}
+            // checkboxSelection
+          />
+        </div>
       </TabPanel>
       <TabPanel value={value} index={1}>
         Item Two
@@ -127,8 +131,8 @@ export default function Date() {
   );
 }
 
-
-{/* <div style={{ height: 250, width: '90%',marginTop:'30px',marginLeft:'120px' }}>
+{
+  /* <div style={{ height: 250, width: '90%',marginTop:'30px',marginLeft:'120px' }}>
 <DataGrid
   columns={[
     {
@@ -157,4 +161,5 @@ export default function Date() {
   ]}
   // rows={rows}
 />
-</div> */}
+</div> */
+}

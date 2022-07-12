@@ -1,103 +1,108 @@
-import * as React from 'react';
-import PropTypes from 'prop-types';
-import SwipeableViews from 'react-swipeable-views';
-import { useTheme } from '@mui/material/styles';
-import AppBar from '@mui/material/AppBar';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
+import * as React from "react";
+import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
-import { useState } from 'react';
-import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { Select, TextareaAutosize, TextField} from "@mui/material";
+import { styled } from "@mui/material/styles";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import IconButton from "@mui/material/IconButton";
+import CloseIcon from "@mui/icons-material/Close";
+import Typography from "@mui/material/Typography";
+import { useState } from "react";
+import { Select, TextareaAutosize, TextField } from "@mui/material";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
-import Availedcompoffhistory from './availedcompoffhistory'
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 
+const BootstrapDialog = styled(Dialog)(({ theme }) => ({
+  "& .MuiDialogContent-root": {
+    padding: theme.spacing(2),
+  },
+  "& .MuiDialogActions-root": {
+    padding: theme.spacing(1),
+  },
+}));
 
-
-function TabPanel(props) {
-  const { children, value, index, ...other } = props;
+const BootstrapDialogTitle = (props) => {
+  const { children, onClose, ...other } = props;
 
   return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`full-width-tabpanel-${index}`}
-      aria-labelledby={`full-width-tab-${index}`}
-      {...other}
-    >
-      {value === index && (
-        <Box sx={{ p: 3 }}>
-          <Typography>{children}</Typography>
-        </Box>
-      )}
-    </div>
+    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
+      {children}
+      {onClose ? (
+        <IconButton
+          aria-label="close"
+          onClick={onClose}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      ) : null}
+    </DialogTitle>
   );
-}
-
-TabPanel.propTypes = {
-  children: PropTypes.node,
-  index: PropTypes.number.isRequired,
-  value: PropTypes.number.isRequired,
 };
 
-function a11yProps(index) {
-  return {
-    id: `full-width-tab-${index}`,
-    'aria-controls': `full-width-tabpanel-${index}`,
-  };
-}
+BootstrapDialogTitle.propTypes = {
+  children: PropTypes.node,
+  onClose: PropTypes.func.isRequired,
+};
 
 export default function Availcompoff() {
-  const theme = useTheme();
+  const [open, setOpen] = React.useState(false);
   const [value, setValue] = React.useState(0);
-  const [Fromdate,setFromdate]= useState(null);
-  const [Todate, setTodate]= useState(null);
+  const [Fromdate, setFromdate] = useState(null);
+  const [Todate, setTodate] = useState(null);
 
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
+  const handleClickOpen = () => {
+    setOpen(true);
   };
-
-  const handleChangeIndex = (index) => {
-    setValue(index);
+  const handleClickClose = () => {
+    setOpen(false);
   };
 
   const handleChange1 = (newValue) => {
-        setFromdate(newValue);
-      };
-    
-      const handleChange2 = (newValue) => {
-        setTodate(newValue);
-      };
+    setFromdate(newValue);
+  };
+
+  const handleChange2 = (newValue) => {
+    setTodate(newValue);
+  };
 
   return (
-    <Box sx={{ bgcolor: 'background.paper' }}>
-      <AppBar  sx={{width:"50%", marginLeft:"20%"}} position="static">
-        <Tabs
-          value={value}
-          onChange={handleChange}
-          indicatorColor="secondary"
-          textColor="inherit"
-          variant="fullWidth"
-          aria-label="full width tabs example"
-        >
-          <Tab label="Avail Compoff" {...a11yProps(0)} />
-          <Tab label="Availed compoff history" {...a11yProps(1)} />
-          {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
-        </Tabs>
-      </AppBar>
-      <SwipeableViews
-        axis={theme.direction === 'rtl' ? 'x-reverse' : 'x'}
-        index={value}
-        onChangeIndex={handleChangeIndex}
+    <div>
+      <Button
+        variant="contained"
+        sx={{ width: "5%" }}
+        onClick={handleClickOpen}
       >
-        <TabPanel value={value} index={0} dir={theme.direction}>
-        <div>
-            <Card
-            style={{ maxWidth: 500, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}
+        New
+      </Button>
+      <BootstrapDialog
+        onClose={handleClickClose}
+        maxWidth="sm"
+        fullWidth
+        aria-labelledby="customized-dialog-title"
+        open={open}
+      >
+        {/* <BootstrapDialogTitle id="customized-dialog-title" onClose={handleClose}>
+          Modal title
+        </BootstrapDialogTitle> */}
+        <DialogContent dividers>
+          <Card
+            style={{
+              maxWidth: 700,
+              padding: "20px 5px",
+              margin: "0 auto",
+              border: "1px solid black",
+            }}
           >
             <Box
               component="form"
@@ -110,7 +115,16 @@ export default function Availcompoff() {
                 },
               }}
             >
-              <Typography style={{ padding: 5,backgroundColor:"#1976d2",textAlign:"center",color:"white" }} gutterBottom variant="h5">
+              <Typography
+                style={{
+                  padding: 5,
+                  backgroundColor: "#f57f17",
+                  textAlign: "center",
+                  color: "white",
+                }}
+                gutterBottom
+                variant="h5"
+              >
                 Avail Compoff
               </Typography>
 
@@ -124,38 +138,36 @@ export default function Availcompoff() {
                 // value={SelectType}
                 // onChange={(e) => setSelectType(e.target.value)}
                 required
-              >
-                
-             </Select>
+              ></Select>
 
               <Typography>From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="Form Date"
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="Form Date"
+                  value={Fromdate}
+                  onChange={(e) => setFromdate(e.target.value)}
+                  onChange={handleChange1}
+                  renderInput={(params) => <TextField {...params} />}
+                  required
+                />
               </LocalizationProvider>
 
               <Typography>To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="To Date"
-                value={Todate}
-                onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange2}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="To Date"
+                  value={Todate}
+                  onChange={(e) => setTodate(e.target.value)}
+                  onChange={handleChange2}
+                  renderInput={(params) => <TextField {...params} />}
+                  required
+                />
               </LocalizationProvider>
 
               <Typography>Comment</Typography>
@@ -169,21 +181,19 @@ export default function Availcompoff() {
                 // value={comment}
                 // onChange={(e) => setcomment(e.target.value)}
               />
-              
             </Box>
-            <Button variant='contained' sx={{marginLeft:"40%"}}>Apply</Button>
+            {/* <Button variant="contained" sx={{ marginLeft: "40%" }}>
+                Apply
+              </Button> */}
           </Card>
-        </div>
-        </TabPanel>
-        <TabPanel value={value} index={1} dir={theme.direction}>
-          <Availedcompoffhistory/>
-        </TabPanel>
-        {/* <TabPanel value={value} index={2} dir={theme.direction}>
-          Item Three
-        </TabPanel> */}
-      </SwipeableViews>
-    </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button autoFocus onClick={handleClickClose} variant="contained">
+            Cancel
+          </Button>
+          <Button variant="contained">Apply</Button>
+        </DialogActions>
+      </BootstrapDialog>
+    </div>
   );
 }
-
-

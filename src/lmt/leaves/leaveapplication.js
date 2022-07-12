@@ -1,15 +1,14 @@
-import * as React from 'react';
-import PropTypes from 'prop-types';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import LeaveAvailability from '../leaveavailability';
-import FullDay from '../fullday'
-import HalfDay from '../halfday';
-import Fullday from '../fullday';
-import LeaveHistory from './leavehistory' 
-
+import * as React from "react";
+import PropTypes from "prop-types";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
+import LeaveAvailability from "./leaveavailability";
+// import FullDay from '../fullday'
+import HalfDay from "./halfday";
+import Fullday from "./fullday";
+import LeaveHistory from "./leavehistory";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -40,7 +39,7 @@ TabPanel.propTypes = {
 function a11yProps(index) {
   return {
     id: `simple-tab-${index}`,
-    'aria-controls': `simple-tabpanel-${index}`,
+    "aria-controls": `simple-tabpanel-${index}`,
   };
 }
 
@@ -52,38 +51,36 @@ export default function CreateLeaves() {
   };
 
   return (
-    <Box sx={{ width: '100%' }}>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
+    <Box sx={{ width: "100%" }}>
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          aria-label="basic tabs example"
+        >
           <Tab label="Leave Application" {...a11yProps(0)} />
           <Tab label="Leave Availability" {...a11yProps(1)} />
           {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        <div className="row" 
-        style={{maxWidth:"15%"}}
-        >
-          <div className="col"
-           >
-          <Fullday/>
+        <div className="row" style={{ maxWidth: "15%" }}>
+          <div className="col">
+            <Fullday />
           </div>
           <div className="col">
-          <HalfDay/>
-          
+            <HalfDay />
           </div>
         </div>
-        <div style={{marginTop:20}}>
-      <LeaveHistory/>
-      </div>
-
+        <div style={{ marginTop: 20 }}>
+          <LeaveHistory />
+        </div>
       </TabPanel>
-  
+
       <TabPanel value={value} index={1}>
-        <LeaveAvailability/>
+        <LeaveAvailability />
       </TabPanel>
       {/* <LeaveHistory/> */}
     </Box>
-    
   );
 }
