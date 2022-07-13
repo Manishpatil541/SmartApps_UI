@@ -112,7 +112,7 @@ export default function InOuttime() {
                 label=" In-Out "
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange1}
+                // onChange={handleChange1}
                 renderInput={(params) => <TextField {...params} />}
                 required
               />
@@ -131,7 +131,7 @@ export default function InOuttime() {
                 label=" Out Time"
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange1}
+                // onChange={handleChange1}
                 renderInput={(params) => <TextField {...params} />}
                 required
               />

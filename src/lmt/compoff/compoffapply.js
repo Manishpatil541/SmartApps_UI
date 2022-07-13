@@ -16,6 +16,10 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import LeaveService from "../lmtservices";
+
+
+const leaveService = new LeaveService();
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -57,8 +61,9 @@ BootstrapDialogTitle.propTypes = {
 
 export default function Compoffapply() {
   const [open, setOpen] = React.useState(false);
-  const [Fromdate, setFromdate] = useState(null);
-  const [Todate, setTodate] = useState(null);
+  const [fromdate, setFromdate] = useState(null);
+  const [todate, setTodate] = useState(null);
+  const [comment, setComment] = useState(null);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -75,16 +80,48 @@ export default function Compoffapply() {
     setTodate(newValue);
   };
 
+  function convertDate(endDate) {
+    let date = new Date(endDate),
+      month = ("0" + (date.getMonth() + 1)).slice(-2),
+      day = ("0" + date.getDate()).slice(-2);
+    return [date.getFullYear(), month, day].join("-");
+
+  }
+
+  
+  const onSubmitHandle = () => {
+    convertDate()
+    const data = {
+      to_date: todate ? convertDate(todate) : "",
+      from_date: fromdate ? convertDate(fromdate) : "",
+      comment: comment,
+    };
+    console.log(data)
+
+    leaveService
+      .postCompoff(data)
+      .then((_) => {
+        setComment("")
+        setTodate("")
+        setFromdate("")
+        convertDate()
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }
+
   return (
     <div>
       <Button
         variant="contained"
-        sx={{ width: "5%", height: "40px"  }}
+        sx={{ width: "5%", height: "40px" }}
         onClick={handleClickOpen}
-        style={{top:"38px"}}
+        style={{ top: "38px" }}
       >
         New
       </Button>
+
       <BootstrapDialog
         onClose={handleClickClose}
         maxWidth="sm"
@@ -93,6 +130,7 @@ export default function Compoffapply() {
         open={open}
       >
         <DialogContent dividers>
+<<<<<<< HEAD
           
             <Box
               component="form"
@@ -103,70 +141,90 @@ export default function Compoffapply() {
                   marginLeft: "1ch",
                   marginTop: "1ch",
                 },
+=======
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": {
+                m: 0,
+                width: "96%",
+                marginLeft: "1ch",
+                marginTop: "1ch",
+              },
+            }}
+          >
+            <Typography
+              style={{
+                padding: 5,
+                backgroundColor: "#f57f17",
+                textAlign: "center",
+                color: "white",
+>>>>>>> 36c7c668f55d14af90b65e93bb22f46cf9a58f98
               }}
+              gutterBottom
+              variant="h5"
             >
-              <Typography
-                style={{
-                  padding: 5,
-                  backgroundColor: "#f57f17",
-                  textAlign: "center",
-                  color: "white",
-                }}
-                gutterBottom
-                variant="h5"
-              >
-                Apply Compoff
-              </Typography>
+              Apply Compoff
+            </Typography>
 
-              <Typography>From Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  label="From Date"
-                  value={Fromdate}
-                  onChange={(e) => setFromdate(e.target.value)}
-                  onChange={handleChange1}
-                  renderInput={(params) => <TextField {...params} />}
-                  required
-                />
-              </LocalizationProvider>
-              <Typography>To Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  label="To Date"
-                  value={Todate}
-                  onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange2}
-                  renderInput={(params) => <TextField {...params} />}
-                  required
-                />
-              </LocalizationProvider>
-              <Typography>Comment</Typography>
-              <TextareaAutosize
-                label="Hardware Requirement"
-                aria-label="minimum height"
-                minRows={3}
-                //   placeholder="Hardware Requirement"
-                style={{ width: "96%" }}
+            <Typography>From Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
                 variant="outlined"
-                // value={comment}
-                // onChange={(e) => setcomment(e.target.value)}
+                size="small"
+                label="From Date"
+                value={fromdate}
+                onChange={(newValue) => {
+                  setFromdate(newValue);
+                }}
+                // onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
+                required
               />
+<<<<<<< HEAD
             </Box>
             
+=======
+            </LocalizationProvider>
+            <Typography>To Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="To Date"
+                value={todate}
+                onChange={(newValue) => {
+                  setTodate(newValue);
+                }}
+                // onChange={handleChange2}
+                renderInput={(params) => <TextField {...params} />}
+                required
+              />
+            </LocalizationProvider>
+            <Typography>Comment</Typography>
+            <TextareaAutosize
+              label="Comment"
+              aria-label="minimum height"
+              onChange={(e) => setComment(e.target.value)}
+              value={comment}
+              minRows={3}
+              style={{ width: "96%" }}
+              variant="outlined"
+            />
+          </Box>
+>>>>>>> 36c7c668f55d14af90b65e93bb22f46cf9a58f98
         </DialogContent>
+
         <DialogActions>
           <Button autoFocus onClick={handleClickClose} variant="contained">
             Cancel
           </Button>
-          <Button variant="contained">Submit</Button>
+          <Button variant="contained" onClick={onSubmitHandle} >Submit</Button>
         </DialogActions>
       </BootstrapDialog>
+
     </div>
   );
 }

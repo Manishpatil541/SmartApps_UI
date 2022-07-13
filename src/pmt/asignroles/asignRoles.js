@@ -119,7 +119,7 @@ function EditProject() {
       .postRole(data)
       .then((_) => {
         setRoleDept("")
-        setAddRole("");
+        setAddRole("")
         handleClose1("")
       })
       .catch((err) => {
@@ -361,7 +361,7 @@ function EditProject() {
               {roleOptions.department.choices.map((name) => (
                 <MenuItem
                   key={name.value}
-                  value={name.value}
+                  value={name.display_name}
                 >
                   {name.display_name}
                 </MenuItem>

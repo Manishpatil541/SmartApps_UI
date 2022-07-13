@@ -330,7 +330,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
               {options.type_pf_project.choices.map((name) => (
                 <MenuItem
                   key={name.value}
-                  value={name.value}
+                  value={name.display_name}
                 >
                   {name.display_name}
                 </MenuItem>

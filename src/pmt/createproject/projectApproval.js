@@ -21,18 +21,14 @@ const projectService = new ProjectService();
 function ProjectApproval() {
   const navigate = useNavigate();
   const [projectDetails, setProjectDetails] = React.useState([])
-  const [page, setPage] = React.useState(0)
-  const [rowsPerPage, setRowsPerPage] = React.useState(5)
-  const [users, setUsers] = React.useState([])
-  const [openInputForm, setOpenInputForm] = React.useState(false)
   const [projectStatus, setProjectStatus] = React.useState("")
-
+  
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
   });
 
   const [isLoading, setIsLoading] = React.useState(false);
- 
+  
 
   React.useEffect(() => {
     projectService
@@ -122,16 +118,16 @@ function ProjectApproval() {
               fontWeight: 600
             }
           }} style={{ backgroundColor: "#f9a825", fontWeight: "bold" }}>
-            <TableCell>Project Name</TableCell>
-            <TableCell>Project ID</TableCell>
-            <TableCell>Project Scop</TableCell>
-            <TableCell>HardWare Requirement</TableCell>
-            <TableCell>Resource type</TableCell>
-            <TableCell>Location</TableCell>
-            <TableCell>Type pf project</TableCell>
-            <TableCell>Start date</TableCell>
-            <TableCell>Estimated hours</TableCell>
-            <TableCell>Actions</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>Project Name</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>Project ID</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>Project Scop</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>HardWare Requirement</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>Resource type</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>Location</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>Type of project</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>Start date</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>Estimated hours</TableCell>
+            <TableCell sx={{ fontSize:"16px" }}>Actions</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -141,14 +137,14 @@ function ProjectApproval() {
                 <Link to={`/pmt/editProject/${projectDetail.id}`}>
                   {projectDetail.project_name}
                 </Link></TableCell>
-              <TableCell>{projectDetail.project_id}</TableCell>
-              <TableCell>{projectDetail.scope_of_project}</TableCell>
-              <TableCell>{projectDetail.hardware_requirements}</TableCell>
-              <TableCell>{projectDetail.resource_type}</TableCell>
-              <TableCell>{projectDetail.working_loc}</TableCell>
-              <TableCell>{projectDetail.project_type}</TableCell>
-              <TableCell>{projectDetail.start_date}</TableCell>
-              <TableCell>{projectDetail.estimated_hours}</TableCell>
+              <TableCell sx={{ fontSize:"16px" }}>{projectDetail.project_id}</TableCell>
+              <TableCell sx={{ fontSize:"16px" }} >{projectDetail.scope_of_project}</TableCell>
+              <TableCell sx={{ fontSize:"16px" }}  >{projectDetail.hardware_requirements}</TableCell>
+              <TableCell sx={{ fontSize:"16px" }}>{projectDetail.resource_type}</TableCell>
+              <TableCell sx={{ fontSize:"16px" }}>{projectDetail.working_loc}</TableCell>
+              <TableCell sx={{ fontSize:"16px" }}>{projectDetail.project_type}</TableCell>
+              <TableCell sx={{ fontSize:"15px" }}>{projectDetail.start_date}</TableCell>
+              <TableCell sx={{ fontSize:"16px" }}>{projectDetail.estimated_hours}</TableCell>
               <TableCell>
                 <Select
                   labelId="demo-simple-select-label"

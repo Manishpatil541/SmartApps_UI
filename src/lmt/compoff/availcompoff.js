@@ -147,7 +147,7 @@ export default function Availcompoff() {
                   label="Form Date"
                   value={Fromdate}
                   onChange={(e) => setFromdate(e.target.value)}
-                  onChange={handleChange1}
+                  // onChange={handleChange1}
                   renderInput={(params) => <TextField {...params} />}
                   required
                 />
@@ -162,7 +162,7 @@ export default function Availcompoff() {
                   label="To Date"
                   value={Todate}
                   onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange2}
+                  // onChange={handleChange2}
                   renderInput={(params) => <TextField {...params} />}
                   required
                 />

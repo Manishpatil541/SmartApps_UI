@@ -60,30 +60,30 @@ function ProjectTable() {
             <Table>
                 <TableHead>
                     <TableRow style={{ backgroundColor: "#f9a825", fontWeight: "bold" }}>
-                        <TableCell sx={{ fontWeight: "600" }}>Project Name</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Project ID</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Project Scop</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>HardWare Requirement</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Resource type</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Location</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Type pf project</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Start date</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Estimated hours</TableCell>
+                        <TableCell sx={{ fontWeight: "600", fontSize:"16px" }}>Project Name</TableCell>
+                        <TableCell sx={{ fontWeight: "600", fontSize:"16px" }}>Project ID</TableCell>
+                        <TableCell sx={{ fontWeight: "600", fontSize:"16px" }}>Project Scop</TableCell>
+                        <TableCell sx={{ fontWeight: "600" , fontSize:"16px"}}>HardWare Requirement</TableCell>
+                        <TableCell sx={{ fontWeight: "600",fontSize:"16px" }}>Resource type</TableCell>
+                        <TableCell sx={{ fontWeight: "600" , fontSize:"16px"}}>Location</TableCell>
+                        <TableCell sx={{ fontWeight: "600", fontSize:"16px" }}>Type pf project</TableCell>
+                        <TableCell sx={{ fontWeight: "600", fontSize:"16px" }}>Start date</TableCell>
+                        <TableCell sx={{ fontWeight: "600", fontSize:"16px" }}>Estimated hours</TableCell>
 
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     {projectDetails.map((projectDetail) => (
                         <TableRow>
-                            <TableCell> {projectDetail.project_name}</TableCell>
-                            <TableCell>{projectDetail.project_id}</TableCell>
-                            <TableCell>{projectDetail.scope_of_project}</TableCell>
-                            <TableCell>{projectDetail.hardware_requirements}</TableCell>
-                            <TableCell>{projectDetail.resource_type}</TableCell>
-                            <TableCell>{projectDetail.working_loc}</TableCell>
-                            <TableCell>{projectDetail.project_type}</TableCell>
-                            <TableCell>{projectDetail.start_date}</TableCell>
-                            <TableCell>{projectDetail.estimated_hours}</TableCell>
+                            <TableCell sx={{ fontSize:"16px" }} > {projectDetail.project_name}</TableCell>
+                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.project_id}</TableCell>
+                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.scope_of_project}</TableCell>
+                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.hardware_requirements}</TableCell>
+                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.resource_type}</TableCell>
+                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.working_loc}</TableCell>
+                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.project_type}</TableCell>
+                            <TableCell sx={{ fontSize:"15px" }}>{projectDetail.start_date}</TableCell>
+                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.estimated_hours}</TableCell>
 
                         </TableRow>
                     ))}
