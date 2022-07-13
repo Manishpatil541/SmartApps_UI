@@ -92,8 +92,8 @@ export default function Compoffapply() {
   const onSubmitHandle = () => {
     convertDate()
     const data = {
-      end_date: todate ? convertDate(todate) : "",
-      start_date: fromdate ? convertDate(fromdate) : "",
+      to_date: todate ? convertDate(todate) : "",
+      from_date: fromdate ? convertDate(fromdate) : "",
       comment: comment,
     };
     console.log(data)
