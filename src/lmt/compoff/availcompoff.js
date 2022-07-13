@@ -93,18 +93,15 @@ export default function Availcompoff() {
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-        {/* <BootstrapDialogTitle id="customized-dialog-title" onClose={handleClose}>
-          Modal title
-        </BootstrapDialogTitle> */}
         <DialogContent dividers>
-          <Card
+          {/* <Card
             style={{
               maxWidth: 700,
               padding: "20px 5px",
               margin: "0 auto",
             
             }}
-          >
+          > */}
             <Box
               component="form"
               sx={{
@@ -183,10 +180,9 @@ export default function Availcompoff() {
                 // onChange={(e) => setcomment(e.target.value)}
               />
             </Box>
-            {/* <Button variant="contained" sx={{ marginLeft: "40%" }}>
-                Apply
-              </Button> */}
-          </Card>
+           
+               
+          {/* </Card> */}
         </DialogContent>
         <DialogActions>
           <Button autoFocus onClick={handleClickClose} variant="contained">

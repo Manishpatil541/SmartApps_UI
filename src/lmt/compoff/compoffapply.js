@@ -93,14 +93,7 @@ export default function Compoffapply() {
         open={open}
       >
         <DialogContent dividers>
-          {/* <Card
-            style={{
-              maxWidth: 700,
-              padding: "20px 5px",
-              margin: "0 auto",
-              border: "1px solid black",
-            }}
-          > */}
+          
             <Box
               component="form"
               sx={{
@@ -165,8 +158,7 @@ export default function Compoffapply() {
                 // onChange={(e) => setcomment(e.target.value)}
               />
             </Box>
-            {/* <Button variant='contained' sx={{marginLeft:"40%"}}>Submit</Button> */}
-          {/* </Card> */}
+            
         </DialogContent>
         <DialogActions>
           <Button autoFocus onClick={handleClickClose} variant="contained">

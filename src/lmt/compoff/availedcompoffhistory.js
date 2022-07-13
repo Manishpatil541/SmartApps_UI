@@ -15,7 +15,7 @@ export default function Availedcompoffhistory() {
 
   React.useEffect(() => {
     compoffservice
-      .getCompoffDetails("api/compoff/availed_compff_history/")
+      .getCompoffDetails("api/comp_off/availed_compff_history/")
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);

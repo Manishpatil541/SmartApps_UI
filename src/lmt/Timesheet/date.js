@@ -132,34 +132,5 @@ export default function Date() {
 }
 
 {
-  /* <div style={{ height: 250, width: '90%',marginTop:'30px',marginLeft:'120px' }}>
-<DataGrid
-  columns={[
-    {
-      field: 'project',
-      headerName: 'Project',
-      description:
-        'The identification used by the person with access to the online service.',
-    },
-    { field: 'project code', headerName: 'Project code' },
-    
-    { field: 'part no', headerName: 'Part No' },
-    { field: 'activities', headerName: 'Activities' },
-    { field: 'est.hours', headerName: 'Est.hours' },
-    { field: 'start date', headerName: 'Start Date' },
-    { field: 'end date', headerName: 'End Date' },
-    { field: 'status', headerName: 'Status' },
-    { field: 'monday', headerName: 'Monday' },
-    { field: 'tuesday', headerName: 'Tuesday' },
-    { field: 'wednesday', headerName: 'Wednesday' },
-    { field: 'thursday', headerName: 'Thursday' },
-    { field: 'friday', headerName: 'Friday' },
-    { field: 'saturday', headerName: 'Saturday' },
-    { field: 'sunday', headerName: 'Sunday' },
-    { field: 'total', headerName: 'Total' },
-    { field: 'action', headerName: 'Action'},
-  ]}
-  // rows={rows}
-/>
-</div> */
+ 
 }
