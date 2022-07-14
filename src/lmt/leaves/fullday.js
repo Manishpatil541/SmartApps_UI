@@ -18,7 +18,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 // import Select from '@mui/material/Select';
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
-import LeaveService from "./service";
+import LeaveService from "../lmtservices";
 import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -125,7 +125,7 @@ export default function Fullday() {
 
   return (
     <div>
-      <Button color="primary" variant="contained" onClick={handleClickOpen}>
+      <Button className="zoom" color="primary" variant="contained" onClick={handleClickOpen}>
         Full day
       </Button>
       <BootstrapDialog
@@ -136,13 +136,7 @@ export default function Fullday() {
         open={open}
       >
         <DialogContent dividers>
-          <Card
-            style={{
-              maxWidth: 700,
-              padding: "20px 5px",
-              margin: "0 auto",
-            }}
-          >
+        
             <Box
               component="form"
               sx={{
@@ -210,7 +204,7 @@ export default function Fullday() {
                   size="small"
                   label="To Date"
                   value={Todate}
-                  onChange={(e) => setTodate(e.target.value)}
+                  // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange1}
                   renderInput={(params) => <TextField {...params} />}
                   required
@@ -228,7 +222,7 @@ export default function Fullday() {
                 onChange={(e) => setcomment(e.target.value)}
               />
             </Box>
-          </Card>
+          
         </DialogContent>
         <DialogActions>
           <Button autoFocus onClick={handleClickClose} variant="contained">

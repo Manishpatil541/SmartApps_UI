@@ -1,5 +1,10 @@
 import * as React from 'react';
 import { DataGrid, GridToolbar } from '@mui/x-data-grid';
+import ProjectService from "../service";
+
+const projectService = new ProjectService();
+
+
 
 const rows = [
   {
@@ -61,18 +66,29 @@ const rows = [
 ];
 
 export default function Table3() {
+
+  const [projectDetails, setProjectDetails] = React.useState([ ])
+
+  React.useEffect(() => {
+    projectService
+        .getProjectDetails("/api/project_create/project-create/")
+        .then((res) =>
+            setProjectDetails(res))
+        .catch((err) => console.error(err));
+}, []);
+
   return (
     <div style={{ height: 400, width: '100%' }}>
       <DataGrid
         columns={[
-          { field: 'username', hideable: true, width:200, Color: "#f9a825", },
-          { field: 'ProjectCode', width:150},
-          { field: 'City' , width:150},
-          { field: 'Country', width:150 },
-          { field: 'Email', width:200 },
-          { field: 'Entry_Description', width:300 },
+          { field: 'id', hideable: true, width:100, Color: "#f9a825", },
+          { field: 'project_name', width:150},
+          { field: 'project_id' , width:150},
+          { field: 'hardware_requirements', width:250 },
+          { field: 'project_status', width:200 },
+          { field: 'estimated_hours', width:300 },
         ]}
-        rows={rows}
+        rows={projectDetails}
         components={{
           Toolbar: GridToolbar,
         }}

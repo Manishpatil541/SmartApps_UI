@@ -58,8 +58,8 @@ export default function CreateLeaves() {
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          <Tab sx={{ backgroundColor:"#f3e5f5" }} label="Leave Application" {...a11yProps(0)} />
-          <Tab sx={{ backgroundColor:"#f3e5f5" }} label="Leave Availability" {...a11yProps(1)} />
+          <Tab sx={{ backgroundColor:"#e8eaf6" }} label="Leave Application" {...a11yProps(0)} />
+          <Tab sx={{ backgroundColor:"#e8eaf6" }} label="Leave Availability" {...a11yProps(1)} />
           {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
         </Tabs>
       </Box>

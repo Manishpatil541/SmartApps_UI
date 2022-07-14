@@ -18,7 +18,7 @@ import { TextareaAutosize, TextField, Typography } from "@mui/material";
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import LeaveService from "./service";
+import LeaveService from "../lmtservices";
 import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -117,7 +117,7 @@ export default function HalfDay() {
 
   return (
     <div>
-      <Button color="primary" variant='contained' onClick={handleClickOpen}>
+      <Button className="zoom" color="primary" variant='contained' onClick={handleClickOpen}>
         Half day
       </Button>
       <BootstrapDialog
@@ -131,9 +131,7 @@ export default function HalfDay() {
         
         </BootstrapDialogTitle> */}
         <DialogContent dividers>
-          <Card
-            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto" }}
-          >
+          
             <Box
               component="form"
               sx={{
@@ -175,7 +173,7 @@ export default function HalfDay() {
                 size="small"
                 label="Form Date"
                 value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
+                // onChange={(e) => setFromdate(e.target.value)}
                 onChange={handleChange}
                 renderInput={(params) => <TextField {...params} />}
                 required
@@ -192,7 +190,7 @@ export default function HalfDay() {
                 variant="outlined"
               />
             </Box>
-          </Card>
+         
         </DialogContent>
         <DialogActions>
           <Button autoFocus onClick={handleClickClose} variant='contained'>

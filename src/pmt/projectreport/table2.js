@@ -1,97 +1,18 @@
 import * as React from 'react';
-import PropTypes from 'prop-types';
-import Box from '@mui/material/Box';
 import {
-  DataGridPro,
-  GRID_CHECKBOX_SELECTION_FIELD,
-  GridToolbar,
-} from '@mui/x-data-grid-pro';
+  DataGrid,
+  gridPageCountSelector,
+  gridPageSelector,
+  useGridApiContext,
+  useGridSelector,
+} from '@mui/x-data-grid';
 import { useDemoData } from '@mui/x-data-grid-generator';
-import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import { styled } from '@mui/material/styles';
-import FormControl from '@mui/material/FormControl';
-import FormGroup from '@mui/material/FormGroup';
-import Button from '@mui/material/Button';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import Select from '@mui/material/Select';
+import Pagination from '@mui/material/Pagination';
+import PaginationItem from '@mui/material/PaginationItem';
 
-const AntDesignStyledDataGridPro = styled(DataGridPro)(({ theme }) => ({
-  border: `1px solid ${theme.palette.mode === 'light' ? '#f0f0f0' : '#303030'}`,
-  color:
-    theme.palette.mode === 'light' ? 'rgba(0,0,0,.85)' : 'rgba(255,255,255,0.85)',
-  fontFamily: [
-    '-apple-system',
-    'BlinkMacSystemFont',
-    '"Segoe UI"',
-    'Roboto',
-    '"Helvetica Neue"',
-    'Arial',
-    'sans-serif',
-    '"Apple Color Emoji"',
-    '"Segoe UI Emoji"',
-    '"Segoe UI Symbol"',
-  ].join(','),
-  WebkitFontSmoothing: 'auto',
-  letterSpacing: 'normal',
-  '& .MuiDataGrid-columnsContainer': {
-    backgroundColor: theme.palette.mode === 'light' ? '#fafafa' : '#1d1d1d',
-  },
-  '& .MuiDataGrid-iconSeparator': {
-    display: 'none',
-  },
-  '& .MuiDataGrid-columnHeader, .MuiDataGrid-cell': {
-    borderRight: `1px solid ${
-      theme.palette.mode === 'light' ? '#f0f0f0' : '#303030'
-    }`,
-  },
-  '& .MuiDataGrid-columnsContainer, .MuiDataGrid-cell': {
-    borderBottom: `1px solid ${
-      theme.palette.mode === 'light' ? '#f0f0f0' : '#303030'
-    }`,
-  },
-  '& .MuiDataGrid-cell': {
-    color:
-      theme.palette.mode === 'light' ? 'rgba(0,0,0,.85)' : 'rgba(255,255,255,0.85)',
-    fontFamily: [
-      '-apple-system',
-      'BlinkMacSystemFont',
-      '"Segoe UI"',
-      'Roboto',
-      '"Helvetica Neue"',
-      'Arial',
-      'sans-serif',
-      '"Apple Color Emoji"',
-      '"Segoe UI Emoji"',
-      '"Segoe UI Symbol"',
-    ].join(','),
-    WebkitFontSmoothing: 'auto',
-    letterSpacing: 'normal',
-    '& .MuiDataGrid-columnsContainer': {
-      backgroundColor: theme.palette.mode === 'light' ? '#fafafa' : '#1d1d1d',
-    },
-    '& .MuiDataGrid-iconSeparator': {
-      display: 'none',
-    },
-    '& .MuiDataGrid-colCell, .MuiDataGrid-cell': {
-      borderRight: `1px solid ${
-        theme.palette.mode === 'light' ? '#f0f0f0' : '#303030'
-      }`,
-    },
-    '& .MuiDataGrid-columnsContainer, .MuiDataGrid-cell': {
-      borderBottom: `1px solid ${
-        theme.palette.mode === 'light' ? '#f0f0f0' : '#303030'
-      }`,
-    },
-    '& .MuiDataGrid-cell': {
-      color:
-        theme.palette.mode === 'light'
-          ? 'rgba(0,0,0,.85)'
-          : 'rgba(255,255,255,0.65)',
-    },
-    '& .MuiPaginationItem-root': {
-      borderRadius: 0,
-    },
+function customCheckbox(theme) {
+  return {
     '& .MuiCheckbox-root svg': {
       width: 16,
       height: 16,
@@ -131,192 +52,90 @@ const AntDesignStyledDataGridPro = styled(DataGridPro)(({ theme }) => ({
       top: '39%',
       border: 0,
     },
+  };
+}
+
+const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
+  border: 0,
+  color:
+    theme.palette.mode === 'light' ? 'rgba(0,0,0,.85)' : 'rgba(255,255,255,0.85)',
+  fontFamily: [
+    '-apple-system',
+    'BlinkMacSystemFont',
+    '"Segoe UI"',
+    'Roboto',
+    '"Helvetica Neue"',
+    'Arial',
+    'sans-serif',
+    '"Apple Color Emoji"',
+    '"Segoe UI Emoji"',
+    '"Segoe UI Symbol"',
+  ].join(','),
+  WebkitFontSmoothing: 'auto',
+  letterSpacing: 'normal',
+  '& .MuiDataGrid-columnsContainer': {
+    backgroundColor: theme.palette.mode === 'light' ? '#fafafa' : '#1d1d1d',
   },
+  '& .MuiDataGrid-iconSeparator': {
+    display: 'none',
+  },
+  '& .MuiDataGrid-columnHeader, .MuiDataGrid-cell': {
+    borderRight: `1px solid ${
+      theme.palette.mode === 'light' ? '#f0f0f0' : '#303030'
+    }`,
+  },
+  '& .MuiDataGrid-columnsContainer, .MuiDataGrid-cell': {
+    borderBottom: `1px solid ${
+      theme.palette.mode === 'light' ? '#f0f0f0' : '#303030'
+    }`,
+  },
+  '& .MuiDataGrid-cell': {
+    color:
+      theme.palette.mode === 'light' ? 'rgba(0,0,0,.85)' : 'rgba(255,255,255,0.65)',
+  },
+  '& .MuiPaginationItem-root': {
+    borderRadius: 0,
+  },
+  ...customCheckbox(theme),
 }));
 
-const StyledBox = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  height: 600,
-  width: '100%',
-  '& .MuiFormGroup-options': {
-    alignItems: 'center',
-    paddingBottom: theme.spacing(1),
-    '& > div': {
-      minWidth: 100,
-      margin: theme.spacing(2),
-      marginLeft: 0,
-    },
-  },
-}));
-
-function SettingsPanel(props) {
-  const { onApply, type, size, theme } = props;
-  const [sizeState, setSize] = React.useState(size);
-  const [typeState, setType] = React.useState(type);
-  const [selectedPaginationValue, setSelectedPaginationValue] = React.useState(-1);
-  const [activeTheme, setActiveTheme] = React.useState(theme);
-
-  const handleSizeChange = React.useCallback((event) => {
-    setSize(Number(event.target.value));
-  }, []);
-
-  const handleDatasetChange = React.useCallback((event) => {
-    setType(event.target.value);
-  }, []);
-
-  const handlePaginationChange = React.useCallback((event) => {
-    setSelectedPaginationValue(event.target.value);
-  }, []);
-
-  const handleThemeChange = React.useCallback((event) => {
-    setActiveTheme(event.target.value);
-  }, []);
-
-  const handleApplyChanges = React.useCallback(() => {
-    onApply({
-      size: sizeState,
-      type: typeState,
-      pagesize: selectedPaginationValue,
-      theme: activeTheme,
-    });
-  }, [sizeState, typeState, selectedPaginationValue, activeTheme, onApply]);
+function CustomPagination() {
+  const apiRef = useGridApiContext();
+  const page = useGridSelector(apiRef, gridPageSelector);
+  const pageCount = useGridSelector(apiRef, gridPageCountSelector);
 
   return (
-    <FormGroup className="MuiFormGroup-options" row>
-      <FormControl variant="standard">
-        <InputLabel>Dataset</InputLabel>
-        <Select value={typeState} onChange={handleDatasetChange}>
-          <MenuItem value="Employee">Employee</MenuItem>
-          <MenuItem value="Commodity">Commodity</MenuItem>
-        </Select>
-      </FormControl>
-      <FormControl variant="standard">
-        <InputLabel>Rows</InputLabel>
-        <Select value={sizeState} onChange={handleSizeChange}>
-          <MenuItem value={100}>100</MenuItem>
-          <MenuItem value={1000}>{Number(1000).toLocaleString()}</MenuItem>
-          <MenuItem value={10000}>{Number(10000).toLocaleString()}</MenuItem>
-          <MenuItem value={100000}>{Number(100000).toLocaleString()}</MenuItem>
-        </Select>
-      </FormControl>
-      <FormControl variant="standard">
-        <InputLabel>Page Size</InputLabel>
-        <Select value={selectedPaginationValue} onChange={handlePaginationChange}>
-          <MenuItem value={-1}>off</MenuItem>
-          <MenuItem value={0}>auto</MenuItem>
-          <MenuItem value={25}>25</MenuItem>
-          <MenuItem value={100}>100</MenuItem>
-          <MenuItem value={1000}>{Number(1000).toLocaleString()}</MenuItem>
-        </Select>
-      </FormControl>
-      <FormControl variant="standard">
-        <InputLabel>Theme</InputLabel>
-        <Select value={activeTheme} onChange={handleThemeChange}>
-          <MenuItem value="default">Default Theme</MenuItem>
-          <MenuItem value="ant">Ant Design</MenuItem>
-        </Select>
-      </FormControl>
-      <Button size="small" variant="outlined" onClick={handleApplyChanges}>
-        <KeyboardArrowRightIcon fontSize="small" /> Apply
-      </Button>
-    </FormGroup>
+    <Pagination
+      color="primary"
+      variant="outlined"
+      shape="rounded"
+      page={page + 1}
+      count={pageCount}
+      // @ts-expect-error
+      renderItem={(props2) => <PaginationItem {...props2} disableRipple />}
+      onChange={(event, value) => apiRef.current.setPage(value - 1)}
+    />
   );
 }
 
-SettingsPanel.propTypes = {
-  onApply: PropTypes.func.isRequired,
-  size: PropTypes.number.isRequired,
-  theme: PropTypes.oneOf(['ant', 'default']).isRequired,
-  type: PropTypes.oneOf(['Commodity', 'Employee']).isRequired,
-};
-
-export default function Table2() {
-  const [isAntDesign, setIsAntDesign] = React.useState(false);
-  const [type, setType] = React.useState('Commodity');
-  const [size, setSize] = React.useState(100);
-  const { loading, data, setRowLength, loadNewData } = useDemoData({
-    dataSet: type,
-    rowLength: size,
-    maxColumns: 40,
-    editable: true,
+export default function AntDesignGrid() {
+  const { data } = useDemoData({
+    dataSet: 'Commodity',
+    rowLength: 10,
+    maxColumns: 10,
   });
-
-  const [pagination, setPagination] = React.useState({
-    pagination: false,
-    autoPageSize: false,
-    pageSize: undefined,
-  });
-
-  const getActiveTheme = () => {
-    return isAntDesign ? 'ant' : 'default';
-  };
-
-  const handleApplyClick = (settings) => {
-    if (size !== settings.size) {
-      setSize(settings.size);
-    }
-
-    if (type !== settings.type) {
-      setType(settings.type);
-    }
-
-    if (getActiveTheme() !== settings.theme) {
-      setIsAntDesign(!isAntDesign);
-    }
-
-    if (size !== settings.size || type !== settings.type) {
-      setRowLength(settings.size);
-      loadNewData();
-    }
-
-    const newPaginationSettings = {
-      pagination: settings.pagesize !== -1,
-      autoPageSize: settings.pagesize === 0,
-      pageSize: settings.pagesize > 0 ? settings.pagesize : undefined,
-    };
-
-    setPagination((currentPaginationSettings) => {
-      if (
-        currentPaginationSettings.pagination === newPaginationSettings.pagination &&
-        currentPaginationSettings.autoPageSize ===
-          newPaginationSettings.autoPageSize &&
-        currentPaginationSettings.pageSize === newPaginationSettings.pageSize
-      ) {
-        return currentPaginationSettings;
-      }
-      return newPaginationSettings;
-    });
-  };
-
-  const DataGridComponent = isAntDesign ? AntDesignStyledDataGridPro : DataGridPro;
 
   return (
-    <StyledBox>
-      <SettingsPanel
-        onApply={handleApplyClick}
-        size={size}
-        type={type}
-        theme={getActiveTheme()}
-      />
-      <DataGridComponent
-        {...data}
-        components={{
-          Toolbar: GridToolbar,
-        }}
-        componentsProps={{
-          toolbar: { showQuickFilter: true },
-        }}
-        loading={loading}
+    <div style={{ height: 400, width: '100%' }}>
+      <StyledDataGrid
         checkboxSelection
-        disableSelectionOnClick
-        rowThreshold={0}
-        initialState={{
-          ...data.initialState,
-          pinnedColumns: { left: [GRID_CHECKBOX_SELECTION_FIELD, 'desk'] },
+        pageSize={5}
+        rowsPerPageOptions={[5]}
+        components={{
+          Pagination: CustomPagination,
         }}
-        {...pagination}
+        {...data}
       />
-    </StyledBox>
+    </div>
   );
 }

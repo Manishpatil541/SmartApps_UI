@@ -7,15 +7,15 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Typography } from "@mui/material";
-import  CompoffService from './service'
+import  LeaveService from '../lmtservices'
 
-const compoffservice = new CompoffService();
+const compoffservice = new LeaveService();
 export default function Compoffavailability() {
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
 
   React.useEffect(() => {
     compoffservice
-      .getCompoffDetails("api/compoff/compoff_availability")
+      .getCompoffDetails("api/comp_off/compoff_availability/")
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
@@ -38,14 +38,10 @@ export default function Compoffavailability() {
         <Table sx={{ minWidth: 650, }} aria-label="simple table">
           <TableHead>
             <TableRow sx={{backgroundColor:"#f57f17"}}>
-              <TableCell sx={{ fontWeight: "600",color:"black" }}>ID</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Compoff Status</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Date of Expiry</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Compoff Requested By</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Leave Collapsed</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>comment</TableCell>
+              <TableCell sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Availed Compoffs</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Available Compoffs</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Requested Compoffs</TableCell>
             </TableRow>
           </TableHead>
 
@@ -56,15 +52,12 @@ export default function Compoffavailability() {
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
                   <TableCell>
-                    {Compoffdetail.id}
+                    {Compoffdetail.leave_type}
                   </TableCell>
-                  <TableCell align="left">{Compoffdetail.leave_type}</TableCell>
-                  <TableCell align="left">{Compoffdetail.compoffc_status}</TableCell>
-                  <TableCell align="right">{Compoffdetail.date}</TableCell>
-                  <TableCell align="right">{Compoffdetail.date_of_expiry}</TableCell>
-                  <TableCell align="right">{Compoffdetail.compoff_requested_by}</TableCell>
-                  <TableCell align="right">{Compoffdetail.leave_collapsed}</TableCell>
-                  <TableCell align="right">{Compoffdetail.comment}</TableCell>
+                  {/* <TableCell align="left">{Compoffdetail.leave_type}</TableCell> */}
+                  <TableCell align="right">{Compoffdetail.applied_compoff}</TableCell>
+                  <TableCell align="right">{Compoffdetail. available_Compoffs}</TableCell>
+                  <TableCell align="right">{Compoffdetail.requested_compoff}</TableCell>
                 </TableRow>
               );
             })}

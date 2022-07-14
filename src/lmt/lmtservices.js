@@ -1,6 +1,23 @@
 import axios from "../axiosInstance";
 
 export default class LeaveService {
+  getLeaveDetails = (params) => {
+
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+  
+  getCompoffDetails = (params) => {
+    return axios.get(`${params}`)
+    .then((res) => res.data);
+  };
+
+
+  postLeaveDetails = (data) => {
+    return axios.post("api/leave_application/leave-apply/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
 
   
   postCompoff = (data) => {
@@ -10,30 +27,35 @@ export default class LeaveService {
       });
   };
 
-  postIntime = (data) => {
-    return axios.post("api/forget_swipe/Forget_swipe/", data)
-      .then((res) => {
-        return res.data;
-      });
-  };
-  postOuttime = (data) => {
-    return axios.post("api/forget_swipe/Forget_swipe/", data)
+  postAvail = (data) => {
+    return axios.post("api/comp_off/avail_compoff/", data)
       .then((res) => {
         return res.data;
       });
   };
 
-  postInOut = (data) => {
-    return axios.post("api/forget_swipe/Forget_swipe/", data)
-      .then((res) => {
-        return res.data;
+  getLeaveOptions = () => {
+    return axios
+      .options("api/leave_application/leave-apply/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
       });
   };
-  postOdd = (data) => {
-    return axios.post("api/forget_swipe/Forget_swipe/", data)
-      .then((res) => {
-        return res.data;
+
+  getCompoffOptions = () => {
+    return axios
+      .options("api/comp_off/avail_compoff/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
       });
   };
+
+  
 }
 

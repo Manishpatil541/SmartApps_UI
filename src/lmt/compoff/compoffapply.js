@@ -138,7 +138,7 @@ export default function Compoffapply() {
                 width: "96%",
                 marginLeft: "1ch",
                 marginTop: "1ch",
-              },
+              }
             }}
           >
             <Typography
