@@ -17,6 +17,7 @@ import { useState } from 'react';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import LeaveService from "../lmtservices";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
     padding: theme.spacing(2),
@@ -54,11 +55,12 @@ BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
   onClose: PropTypes.func.isRequired,
 };
-
+const leaveService = new LeaveService();
 export default function ODD() {
   const [open, setOpen] = React.useState(false);
-  const [Fromdate,setFromdate]= useState(null);
-  const [Todate, setTodate]= useState(null);
+  const [Intime,setIntime]= useState(null);
+  const [Outtime,setOuttime]= useState(null);
+  const [comment, setcomment] = useState("");
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -66,13 +68,31 @@ export default function ODD() {
     setOpen(false);
   };
   const handleChange1 = (newValue) => {
-    setFromdate(newValue);
+    setIntime(newValue);
   };
 
+   
   const handleChange2 = (newValue) => {
-    setTodate(newValue);
+    setOuttime(newValue);
   };
-
+  const onSubmitHandle = () => {
+    const data = {
+      intime:Intime,
+      outtime:Outtime,
+      user_comment: comment
+    };
+    leaveService
+      .postOdd(data)
+      .then((_) => {
+        setOpen("");
+        setIntime("");
+        setOuttime("");
+        setcomment("");
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
   return (
     <div>
          <Button  className="zoom"  variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}>
@@ -110,8 +130,8 @@ ODD
                 variant="outlined"
                 size="small"
                 label=" In Time "
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
+                value={Intime}
+                onChange={(e) => setIntime(e.target.value)}
                 onChange={handleChange1}
                 renderInput={(params) => <TextField {...params} />}
                 required
@@ -129,8 +149,8 @@ ODD
                 variant="outlined"
                 size="small"
                 label=" Out Time"
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
+                value={Outtime}
+                onChange={(e) => setOuttime(e.target.value)}
                 onChange={handleChange1}
                 renderInput={(params) => <TextField {...params} />}
                 required
@@ -142,13 +162,12 @@ ODD
                 label="Hardware Requirement"
                 aria-label="minimum height"
                 minRows={3}
-                //   placeholder="Hardware Requirement"
                 style={{ width: "96%" }}
                 variant="outlined"
-                // value={comment}
-                // onChange={(e) => setcomment(e.target.value)}
+                value={comment}
+                onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  variant="contained" style={{width:'180px', color:"white",marginLeft:"100px"}}>Send for Approval</Button>
+               <Button  variant="contained" style={{width:'180px', color:"white",marginLeft:"100px"}} onClick={onSubmitHandle} >Send for Approval</Button>
              
                </Box>
           </Card>

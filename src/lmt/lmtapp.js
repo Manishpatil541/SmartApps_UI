@@ -38,10 +38,13 @@ import ClosedProjects from "../pmt/createproject/closedProjects";
 import CreateLeaves from "./leaves/leaveapplication";
 import Applycompoff from "./compoff/applycompoff";
 import India from "./holidays/india";
+import Leaveapproval from './M-Employee leaves/leaveapproval'
 
 import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from "./Timesheet/timesheet";
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
+import MForgotSwipe  from  "./M-Forgotswipe/M-forgotswipe"
+
 
 function LmtApp() {
   return (
@@ -63,7 +66,9 @@ function LmtApp() {
 
           <Route path="Swipe" element={<Swipe />} />
           <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} />
-          {/* <Route path="halfday" element={<Halfday />} /> */}
+
+          <Route path="MForgotSwipe" element={<MForgotSwipe />} />
+          <Route path="leaveapproval" element={<Leaveapproval />} />
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
         </Route>
       </Routes>
