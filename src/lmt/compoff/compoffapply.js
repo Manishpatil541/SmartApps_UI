@@ -130,18 +130,6 @@ export default function Compoffapply() {
         open={open}
       >
         <DialogContent dividers>
-<<<<<<< HEAD
-          
-            <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
-=======
           <Box
             component="form"
             sx={{
@@ -150,7 +138,7 @@ export default function Compoffapply() {
                 width: "96%",
                 marginLeft: "1ch",
                 marginTop: "1ch",
-              },
+              }
             }}
           >
             <Typography
@@ -159,7 +147,6 @@ export default function Compoffapply() {
                 backgroundColor: "#f57f17",
                 textAlign: "center",
                 color: "white",
->>>>>>> 36c7c668f55d14af90b65e93bb22f46cf9a58f98
               }}
               gutterBottom
               variant="h5"
@@ -182,10 +169,6 @@ export default function Compoffapply() {
                 renderInput={(params) => <TextField {...params} />}
                 required
               />
-<<<<<<< HEAD
-            </Box>
-            
-=======
             </LocalizationProvider>
             <Typography>To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -214,7 +197,6 @@ export default function Compoffapply() {
               variant="outlined"
             />
           </Box>
->>>>>>> 36c7c668f55d14af90b65e93bb22f46cf9a58f98
         </DialogContent>
 
         <DialogActions>

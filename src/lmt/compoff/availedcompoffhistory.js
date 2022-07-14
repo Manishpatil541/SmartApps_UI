@@ -7,9 +7,9 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Typography } from "@mui/material";
-import  CompoffService from './service'
+import  LeaveService from '../lmtservices'
 
-const compoffservice = new CompoffService();
+const compoffservice = new LeaveService();
 export default function Availedcompoffhistory() {
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
 

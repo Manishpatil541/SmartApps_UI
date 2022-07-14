@@ -10,12 +10,14 @@ import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import MenuItem from "@mui/material/MenuItem";
 import { Select, TextareaAutosize, TextField } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import LeaveService from '../lmtservices'
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -55,11 +57,14 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired,
 };
 
+const leaveService = new LeaveService();
 export default function Availcompoff() {
   const [open, setOpen] = React.useState(false);
   const [value, setValue] = React.useState(0);
+  const [selectType, setSelectType] = useState("");
   const [Fromdate, setFromdate] = useState(null);
   const [Todate, setTodate] = useState(null);
+  const [comment, setComment] = useState("");
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -75,6 +80,56 @@ export default function Availcompoff() {
   const handleChange2 = (newValue) => {
     setTodate(newValue);
   };
+
+  const [options, setOptions] = useState({
+    leave_type: { choices: [] },
+  });
+
+  function convertDate(endDate) {
+    let date = new Date(endDate),
+      month = ("0" + (date.getMonth() + 1)).slice(-2),
+      day = ("0" + date.getDate()).slice(-2);
+    return [date.getFullYear(), month, day].join("-");
+
+  }
+
+  const onSubmitHandle = () => {
+    convertDate()
+    const data = {
+      leave_type:selectType,
+      to_date: Todate ? convertDate(Todate) : "",
+      from_date: Fromdate ? convertDate(Fromdate) : "",
+      comment: comment,
+    };
+    console.log(data)
+
+    leaveService
+      . postAvail(data)
+      .then((_) => {
+        setOpen("");
+        setSelectType("");
+        setComment("");
+        setTodate("");
+        setFromdate("");
+        convertDate();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }
+
+  const getOptions = () => {
+    leaveService
+      .getCompoffOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  React.useEffect(() => {
+    getOptions();
+  }, []);
 
   return (
     <div>
@@ -133,10 +188,16 @@ export default function Availcompoff() {
                 size="small"
                 name="Select Type"
                 label="Select Type"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
+                value={selectType}
+                onChange={(e) => setSelectType(e.target.value)}
                 required
-              ></Select>
+              >
+                {options.leave_type.choices.map((name) => (
+                  <MenuItem  value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
 
               <Typography>From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -147,7 +208,7 @@ export default function Availcompoff() {
                   label="Form Date"
                   value={Fromdate}
                   onChange={(e) => setFromdate(e.target.value)}
-                  // onChange={handleChange1}
+                  onChange={handleChange1}
                   renderInput={(params) => <TextField {...params} />}
                   required
                 />
@@ -162,7 +223,7 @@ export default function Availcompoff() {
                   label="To Date"
                   value={Todate}
                   onChange={(e) => setTodate(e.target.value)}
-                  // onChange={handleChange2}
+                  onChange={handleChange2}
                   renderInput={(params) => <TextField {...params} />}
                   required
                 />
@@ -176,8 +237,8 @@ export default function Availcompoff() {
                 //   placeholder="Hardware Requirement"
                 style={{ width: "96%" }}
                 variant="outlined"
-                // value={comment}
-                // onChange={(e) => setcomment(e.target.value)}
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
               />
             </Box>
            
@@ -188,7 +249,7 @@ export default function Availcompoff() {
           <Button autoFocus onClick={handleClickClose} variant="contained">
             Cancel
           </Button>
-          <Button variant="contained">Apply</Button>
+          <Button variant="contained" onClick={onSubmitHandle}>Apply</Button>
         </DialogActions>
       </BootstrapDialog>
     </div>

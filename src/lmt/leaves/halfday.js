@@ -18,7 +18,7 @@ import { TextareaAutosize, TextField, Typography } from "@mui/material";
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import LeaveService from "./service";
+import LeaveService from "../lmtservices";
 import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
