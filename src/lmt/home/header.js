@@ -61,7 +61,7 @@ const Header = () => {
         {
           label: "M_CompOff",
          
-          command: () => navigate(""),
+          command: () => navigate("/lmt/Mcompoff"),
         },
       ],
     },
