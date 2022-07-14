@@ -10,6 +10,30 @@ export default class LeaveService {
       });
   };
 
-  
+  postIntime = (data) => {
+    return axios.post("api/forget_swipe/Forget_swipe/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+  postOuttime = (data) => {
+    return axios.post("api/forget_swipe/Forget_swipe/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+  postInOut = (data) => {
+    return axios.post("api/forget_swipe/Forget_swipe/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+  postOdd = (data) => {
+    return axios.post("api/forget_swipe/Forget_swipe/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
 }
 
