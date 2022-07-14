@@ -60,7 +60,8 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const leaveService = new LeaveService();
-export default function Fullday() {
+
+export default function Fullday( ) {
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = useState("");
   const [Fromdate, setFormdate] = useState(null);
@@ -89,6 +90,7 @@ export default function Fullday() {
         setFormdate("");
         setTodate("");
         setcomment("");
+        // setLeaveDetails("");
       })
       .catch((err) => {
         console.error(err);

@@ -156,7 +156,7 @@ function CustomPagination() {
     <Box  
     sx={{
       height: 450,
-      width: '96%',
+      width: '98%',
       '& .super-app-theme--header': {
         backgroundColor: '#9e9e9e',
       },

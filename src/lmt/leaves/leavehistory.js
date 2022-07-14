@@ -13,6 +13,7 @@ const leaveService = new LeaveService();
 export default function LeaveHistory() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
 
+
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")

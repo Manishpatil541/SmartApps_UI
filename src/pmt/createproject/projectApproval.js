@@ -74,7 +74,7 @@ function ProjectApproval() {
     setIsLoading(true);
     setProjectStatus(e.target.value)
     postData(projectId, e.target.value)
-
+    
   };
 
   function refreshPage() {
@@ -172,11 +172,6 @@ function ProjectApproval() {
         </TableBody>
       </Table>
 
-      {/* <TablePagination
-                rowsPerPageOptions={[5, 10, 15, 25]}
-                count={users.length}
-                rowsPerPage={rowsPerPage}
-            /> */}
     </TableContainer>
   );
 }
