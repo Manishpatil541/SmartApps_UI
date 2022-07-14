@@ -243,7 +243,7 @@ function ProjectReport() {
         </Grid>
       </Box>
 
-     <Table2/>
+     {/* <Table2/> */}
      <Grid sx={{ marginLeft:"20px", marginRight:"20px", marginBottom:"40px" }}>
      <Table3/>
      </Grid>

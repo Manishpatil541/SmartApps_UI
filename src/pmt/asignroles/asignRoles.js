@@ -67,6 +67,7 @@ function EditProject() {
       .then((_) => {
         setAddDept("");
         handleClose("");
+        getroleOptions();
       })
       .catch((err) => {
         console.error(err);
@@ -121,6 +122,8 @@ function EditProject() {
         setRoleDept("")
         setAddRole("")
         handleClose1("")
+    getroleOptions();
+
       })
       .catch((err) => {
         console.error(err);
