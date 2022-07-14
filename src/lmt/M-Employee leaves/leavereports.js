@@ -1,0 +1,130 @@
+import React from 'react'
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import Card from "@mui/material/Card";
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { Select, TextareaAutosize, TextField } from "@mui/material";
+import { useState } from "react";
+import Button from "@mui/material/Button";
+
+export default function Leavereports() {
+    const [Fromdate, setFormdate] = useState(null);
+    const [Todate, setTodate] = useState(null);
+
+    const handleChange1 = (newValue) => {
+        setFormdate(newValue);
+
+      };
+    
+      const handleChange2 = (newValue) => {
+        setTodate(newValue);
+      };
+
+    return (
+        <div>
+             <Card  style={{ maxWidth: 500, padding: "10px 5px", 
+             margin: "60px auto",border:"1px solid black" }}>
+      <Box
+              component="form"
+              sx={{
+                "& > :not(style)": {
+                  m: 0,
+                  width: "96%",
+                  marginLeft: "1ch",
+                  marginTop: "1ch",
+                },
+              }}
+            >
+              <Typography
+                style={{
+                  padding: 10,
+                  backgroundColor: "#f57f17",
+                  textAlign: "center",
+                  color: "white",
+                }}
+                gutterBottom
+                variant="h5"
+              >
+                Employee Leave Reports
+              </Typography>
+
+              <Typography>Search Employee</Typography>
+              <Select
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Search Employee"
+                label="Search Employee"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              >
+              </Select>
+
+              <Typography>From Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  name="Form Date"
+                  label="Form Date"
+                  type="date"
+                  value={Fromdate}
+                  //  onChange={(e) => setFormdate(e.target.value)}
+                  onChange={handleChange1}
+                  renderInput={(params) => <TextField {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+
+              <Typography>To Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="To Date"
+                  value={Todate}
+                  // onChange={(e) => setTodate(e.target.value)}
+                  onChange={handleChange2}
+                  renderInput={(params) => <TextField {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+              
+              <Typography>Select Leave Status</Typography>
+              <Select
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Select Leave Status"
+                label="Select Leave Status"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              >
+              </Select>
+
+              <Typography>Select Employee</Typography>
+              <Select
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Select Employee"
+                label="Select Employee"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              >
+              </Select>
+            </Box>
+            <Button variant="contained" sx={{top:"5px",left:"30%"}}>submit</Button>
+            <Button variant="contained" sx={{top:"5px",marginLeft:"34%"}}>Generate excel report</Button>
+            </Card>
+        </div>
+    )
+}
+

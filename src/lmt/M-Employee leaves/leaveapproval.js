@@ -4,6 +4,16 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
+import Card from "@mui/material/Card";
+import { useState } from "react";
+import MenuItem from "@mui/material/MenuItem";
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { Select, TextareaAutosize, TextField } from "@mui/material";
+import Leavereports from './leavereports'
+import Leavebalance from './leavebalance'
+import Button from "@mui/material/Button";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -40,9 +50,19 @@ function a11yProps(index) {
 
 export default function Leaveapproval() {
   const [value, setValue] = React.useState(0);
+  const [Fromdate, setFormdate] = useState(null);
+  const [Todate, setTodate] = useState(null);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
+  };
+
+  const handleChange1 = (newValue) => {
+    setFormdate(newValue);
+  };
+
+  const handleChange2 = (newValue) => {
+    setTodate(newValue);
   };
 
   return (
@@ -55,13 +75,125 @@ export default function Leaveapproval() {
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        Item One
+        <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",border:"1px solid black" }}>
+      <Box
+              component="form"
+              sx={{
+                "& > :not(style)": {
+                  m: 0,
+                  width: "96%",
+                  marginLeft: "1ch",
+                  marginTop: "1ch",
+                },
+              }}
+            >
+              <Typography
+                style={{
+                  padding: 10,
+                  backgroundColor: "#f57f17",
+                  textAlign: "center",
+                  color: "white",
+                }}
+                gutterBottom
+                variant="h5"
+              >
+                Employee Leave Approvals
+              </Typography>
+                <div>
+              <Typography>Search Employee</Typography>
+              <TextField
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Search Employee"
+                label="First Name"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              />
+
+             <Button  variant="outlined" sx={{marginLeft:"50px"}}>Search</Button>
+              </div>
+              
+                <h6 style={{textAlign:"center"}}>or</h6>
+               <TextField
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Search Employee"
+                label="Employee id"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              />
+
+              {/* <Button variant="outlined">search</Button>  */}
+
+              <Typography>From Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  name="Form Date"
+                  label="Form Date"
+                  type="date"
+                  value={Fromdate}
+                  //  onChange={(e) => setFormdate(e.target.value)}
+                  onChange={handleChange1}
+                  renderInput={(params) => <TextField {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+
+              <Typography>To Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="To Date"
+                  value={Todate}
+                  // onChange={(e) => setTodate(e.target.value)}
+                  onChange={handleChange2}
+                  renderInput={(params) => <TextField {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+              
+              <Typography>Select Leave Status</Typography>
+              <Select
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Select Leave Status"
+                label="Select Leave Status"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              >
+              </Select>
+
+              <Typography>Select Employee</Typography>
+              <Select
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Select Employee"
+                label="Select Employee"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              >
+              </Select>
+            </Box>
+            </Card>
       </TabPanel>
       <TabPanel value={value} index={1}>
-        Item Two
+        <Leavereports/>
       </TabPanel>
       <TabPanel value={value} index={2}>
-        Item Three
+        <Leavebalance/>
       </TabPanel>
     </Box>
   );

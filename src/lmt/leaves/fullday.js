@@ -20,7 +20,7 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
 import moment from "moment";
-
+import LeaveHistory from "./leavehistory"
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -61,6 +61,8 @@ BootstrapDialogTitle.propTypes = {
 
 const leaveService = new LeaveService();
 export default function Fullday() {
+  
+  
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = useState("");
   const [Fromdate, setFormdate] = useState(null);
@@ -75,6 +77,7 @@ export default function Fullday() {
   });
 
   const onSubmitHandle = () => {
+   
     const data = {
       leave_type: SelectType,
       from_date: newDate,
@@ -89,10 +92,13 @@ export default function Fullday() {
         setFormdate("");
         setTodate("");
         setcomment("");
+    
+ 
       })
       .catch((err) => {
         console.error(err);
       });
+ 
   };
 
   const getOptions = () => {

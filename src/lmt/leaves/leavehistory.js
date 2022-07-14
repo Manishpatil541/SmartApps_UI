@@ -11,6 +11,7 @@ import LeaveService from "../lmtservices";
 
 const leaveService = new LeaveService();
 export default function LeaveHistory() {
+ 
   const [Leavedetails, setLeaveDetails] = React.useState([]);
 
   React.useEffect(() => {
@@ -34,6 +35,7 @@ export default function LeaveHistory() {
           Leave History
         </Typography>
         <Table sx={{ minWidth: 650}} aria-label="simple table">
+          
           <TableHead>
             <TableRow sx={{backgroundColor:"#f57f17"}}>
               {/* <TableCell>Employee Name</TableCell> */}

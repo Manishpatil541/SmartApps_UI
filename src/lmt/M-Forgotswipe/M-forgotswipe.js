@@ -51,6 +51,18 @@ export default function MForgotSwipe()
                 },
               }}
             >
+               <Typography
+                style={{
+                  padding: 10,
+                  backgroundColor: "#f57f17",
+                  textAlign: "center",
+                  color: "white",
+                }}
+                gutterBottom
+                variant="h5"
+              >
+               Forgot Swipe
+              </Typography>
             <FormControl sx={{ m: 1, minWidth: 100 }}>
             <InputLabel
               id="demo-simple-select-helper-label"

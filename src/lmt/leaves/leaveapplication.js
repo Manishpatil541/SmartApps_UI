@@ -72,7 +72,7 @@ export default function CreateLeaves() {
             <HalfDay />
           </div>
         </div>
-        <div style={{ marginTop: 20 }}>
+        <div style={{ marginTop: 10 }}>
           <LeaveHistory />
         </div>
       </TabPanel>

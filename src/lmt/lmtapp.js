@@ -44,6 +44,7 @@ import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from "./Timesheet/timesheet";
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
 import MForgotSwipe  from  "./M-Forgotswipe/M-forgotswipe"
+import Mcompoff from "./M_Compoff/M-Compoff"
 
 
 function LmtApp() {
@@ -69,6 +70,8 @@ function LmtApp() {
 
           <Route path="MForgotSwipe" element={<MForgotSwipe />} />
           <Route path="leaveapproval" element={<Leaveapproval />} />
+          <Route path="Mcompoff" element={<Mcompoff />} />
+          {/* <Route path="halfday" element={<Halfday />} /> */}
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
         </Route>
       </Routes>
