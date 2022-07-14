@@ -44,6 +44,27 @@ const Header = () => {
       label: "Employee-Search",
       command: () => navigate("/lmt/EmpolyeeSearch")
     },
+    {
+      label: "Manager",
+   
+      items: [
+        {
+          label: "M_Leaves",
+           
+          command: () => navigate(""),
+        },
+        {
+          label: "M_ForgotSwipe",
+           
+          command: () => navigate("/lmt/MForgotSwipe"),
+        },
+        {
+          label: "M_CompOff",
+         
+          command: () => navigate(""),
+        },
+      ],
+    },
   ];
 
   const start = (
