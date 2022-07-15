@@ -78,7 +78,12 @@ function ProjectApproval() {
   };
 
   function refreshPage() {
-    window.location.reload(false);
+    // window.location.reload(false);
+    projectService
+    .getProjectDetails("/api/project_create/project-create/?project_status__in=Requested")
+    .then((res) =>
+      setProjectDetails(res))
+    .catch((err) => console.error(err));
   }
 
   const postData = (projectId, status) => {
@@ -90,7 +95,7 @@ function ProjectApproval() {
       .then((_) => {
         setProjectStatus("")
         refreshPage(); 
-        // setIsLoading(false) 
+        setIsLoading(false) 
       })
       .catch((err) => {
         console.log(err)
