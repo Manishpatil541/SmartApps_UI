@@ -73,9 +73,9 @@ function Mcompoffleaveapprovals()
                <Typography
                 style={{
                   padding: 10,
-                  backgroundColor: "#f57f17",
+                  backgroundColor: "#e0e0e0",
                   textAlign: "center",
-                  color: "white",
+                  color: "black",
                 }}
                 gutterBottom
                 variant="h5"
@@ -88,9 +88,9 @@ function Mcompoffleaveapprovals()
                 
              <label  style={{position:"relative",left:"20px",top:"18px"}}>(OR)</label>
               <TextField     style={{marginLeft:"40px"}}    id="outlined-basic" label="Employee Id" variant="outlined" />
-              <Button  variant="contained" style={{width:'100px'  ,color:"white",marginLeft:"540px",bottom:"40px"}}  >Search</Button>
+              <Button style={{width:'100px'  ,color:"white",marginLeft:"540px",bottom:"40px",backgroundColor:"#3cb46e"}}  >Search</Button>
            
-           <Button   variant="contained" style={{width:'100px'  ,color:"white",marginLeft:"660px",bottom:"74px"}}   >Download</Button>
+           <Button     style={{width:'100px'  ,color:"white",marginLeft:"660px",bottom:"74px",backgroundColor:"#3cb46e"}}   >Download</Button>
               </div>
 
                <Typography>From date</Typography>
@@ -196,7 +196,7 @@ function Mcompoffleaveapprovals()
         </Typography>
         <Table sx={{ minWidth: 300}} aria-label="simple table">
           <TableHead>
-            <TableRow sx={{backgroundColor:"#f57f17"}}>
+            <TableRow sx={{backgroundColor:"#eceff1"}}>
               {/* <TableCell>Employee Name</TableCell> */}
               <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Select</TableCell>
               <TableCell align="left" sx={{ fontWeight: "600",color:"black"}}>From date</TableCell>
