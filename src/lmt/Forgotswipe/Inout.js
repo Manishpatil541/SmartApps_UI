@@ -95,8 +95,8 @@ export default function InOuttime() {
   };
   return (
     <div>
-         <Button    className="zoom"     variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}>
-           In-Out Time
+         <Button    className="zoom"  variant="contained" style={{height:"40px",width:"130px"}} onClick={handleClickOpen}>
+           In-Out-Time
       </Button>
       <BootstrapDialog
         onClose={handleClose}
@@ -129,7 +129,7 @@ export default function InOuttime() {
                 size="small"
                 label=" In-Out "
                 value={Intime}
-                onChange={(e) => setIntime(e.target.value)}
+                // onChange={(e) => setIntime(e.target.value)}
                  onChange={handleChange1}
                 renderInput={(params) => <TextField {...params} />}
                 required
@@ -148,7 +148,7 @@ export default function InOuttime() {
                 size="small"
                 label=" Out Time"
                 value={Outtime}
-                onChange={(e) => setOuttime(e.target.value)}
+                // onChange={(e) => setOuttime(e.target.value)}
                 onChange={handleChange1}
                 renderInput={(params) => <TextField {...params} />}
                 required

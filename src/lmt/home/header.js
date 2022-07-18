@@ -6,14 +6,34 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import "./header.css"
 import logo from "../../../src/assets/smartenovations.png";
+import GridViewIcon from '@mui/icons-material/GridView';
 
 const Header = () => {
   const navigate = useNavigate();
   const items = [
 
     {
-      label: "Home",
-      command: () => navigate("/"),
+      // label: "Home",
+      icon: "pi pi-th-large",
+      items: [
+        {
+          label: "Smart_CRM",
+           
+          command: () => navigate("/crm"),
+        },
+        {
+          label: "Smart_PMT",
+           
+          command: () => navigate("/pmt/projecreate"),
+        },
+       
+        {
+          label: "Miscellaneous Tools",
+           
+          // command: () => navigate("/lmt"),
+        },
+
+      ],
     },
     // {
     //   label: "Create Project",
@@ -49,9 +69,9 @@ const Header = () => {
    
       items: [
         {
-          label: "M_Leaves",
+          label: "M_Employee Leaves",
            
-          command: () => navigate(""),
+          command: () => navigate("/lmt/Leaveapproval"),
         },
         {
           label: "M_ForgotSwipe",
@@ -59,7 +79,7 @@ const Header = () => {
           command: () => navigate("/lmt/MForgotSwipe"),
         },
         {
-          label: "M_CompOff",
+          label: "M_Employee CompOff",
          
           command: () => navigate("/lmt/Mcompoff"),
         },

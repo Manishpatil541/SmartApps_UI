@@ -1,0 +1,79 @@
+import React from 'react'
+import { Select, TextareaAutosize, TextField } from "@mui/material";
+import { useState } from "react";
+import Button from "@mui/material/Button";
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import Card from "@mui/material/Card";
+
+export default function Leavebalance() {
+    return (
+        <div>
+             <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",border:"1px solid black" }}>
+      <Box
+              component="form"
+              sx={{
+                "& > :not(style)": {
+                  m: 0,
+                  width: "96%",
+                  marginLeft: "1ch",
+                  marginTop: "1ch",
+                },
+              }}
+            >
+              <Typography
+                style={{
+                  padding: 10,
+                  backgroundColor: "#f57f17",
+                  textAlign: "center",
+                  color: "white",
+                }}
+                gutterBottom
+                variant="h5"
+              >
+                Employee Leave Balance
+              </Typography>
+                <div>
+              <Typography>Search Employee</Typography>
+              <TextField
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Search Employee"
+                label="First Name"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              />
+               <Button  variant="outlined" sx={{marginLeft:"50px"}}>Search</Button>
+              </div>
+              
+                <h6 style={{textAlign:"center"}}>or</h6>
+               <TextField
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Search Employee"
+                label="Employee id"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              />
+
+              <Typography>Select Employee</Typography>
+              <Select
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Select Employee"
+                label="Select Employee"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              >
+              </Select>
+            </Box>
+            </Card>
+        </div>
+    )
+}

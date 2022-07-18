@@ -34,10 +34,25 @@ function Header({ logout, isAuthenticated, user }) {
 
   const items = isAuthenticated
     ? [
-      {
-        label: "Home",
-        command: () => navigate("/"),
-      },
+     
+    {
+      // label: "Home",
+      icon: "pi pi-th-large",
+      items: [
+        {
+          label: "Smart_PMT",
+          command: () => navigate("/pmt/projecreate"),
+        },
+        {
+          label: "Smart_LMT",
+          command: () => navigate("/lmt"),
+        },
+        {
+          label: "Miscellaneous Tools",
+        },
+      ],
+    },
+    
       {
         label: "Customer",
         items: [
@@ -143,36 +158,9 @@ function Header({ logout, isAuthenticated, user }) {
           );
         },
       },
-      // {
-      //   label: profileImage ? (
-      //     <Avatar image={profileImage} shape="circle" />
-      //   ) : (
-      //     <Avatar
-      //       icon="pi pi-user"
-      //       style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
-      //       shape="circle"
-      //     />
-      //   ),
-      //   // items: [
-      //   //   {
-      //   //     label: "Profile",
-      //   //     icon: "pi pi-user",
-      //   //     command: () => navigate("/crm/profile"),
-      //   //   },
-      //   //   {
-      //   //     label: "Change Password",
-      //   //     icon: "pi pi-key",
-      //   //     command: () => navigate("/crm/change_password"),
-      //   //   },
-      //   //   {
-      //   //     label: "Log Out",
-      //   //     icon: "pi pi-power-off",
-      //   //     command: () => logout(),
-      //   //   },
-      //   // ],
-      // },
+    
     ]
-    : // not authenticated show only forgot password link
+    : 
     [
       {
         label: "Forgot Password",

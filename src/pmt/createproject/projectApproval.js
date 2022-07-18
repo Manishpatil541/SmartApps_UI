@@ -122,7 +122,7 @@ function ProjectApproval() {
             "& .MuiTableCell-root": {
               fontWeight: 600
             }
-          }} style={{ backgroundColor: "#f9a825", fontWeight: "bold" }}>
+          }} style={{ backgroundColor: "#bbdefb", fontWeight: "bold" }}>
             <TableCell sx={{ fontSize:"16px" }}>Project Name</TableCell>
             <TableCell sx={{ fontSize:"16px" }}>Project ID</TableCell>
             <TableCell sx={{ fontSize:"16px" }}>Project Scop</TableCell>

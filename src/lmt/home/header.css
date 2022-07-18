@@ -13,3 +13,10 @@
     background: rgb(4, 59, 210);
 }
 
+.p-menuitem-link .p-menuitem-icon{
+    color: #f8f9fa;
+}
+.p-menubar .p-menubar-root-list > .p-menuitem > .p-menuitem-link .p-menuitem-icon{
+    color: #f8f9fa;
+
+}
