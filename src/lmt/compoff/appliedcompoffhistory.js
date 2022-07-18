@@ -8,6 +8,7 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Typography } from "@mui/material";
 import  LeaveService from '../lmtservices'
+import Chip from '@mui/material/Chip';
 
 const compoffservice = new LeaveService();
 export default function Appliedcompoffhistory() {
@@ -22,8 +23,10 @@ export default function Appliedcompoffhistory() {
   // console.log(res)
   return (
     <div>
+       <Chip label=" Applied Compoff History" variant="outlined"  style={{marginLeft:"43%",width:"270px",
+      marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
       <TableContainer component={Paper}>
-        <Typography
+        {/* <Typography
           style={{
           textAlign:"center",fontWeight: "600",
           color:"black"}}
@@ -31,10 +34,10 @@ export default function Appliedcompoffhistory() {
           variant="h5"
         >
           Applied Compoff History
-        </Typography>
+        </Typography> */}
         <Table sx={{ minWidth: 650, }} aria-label="simple table">
           <TableHead>
-            <TableRow sx={{backgroundColor:"#f57f17"}}>
+            <TableRow sx={{backgroundColor:"#eceff1"}}>
               {/* <TableCell>ID</TableCell> */}
               <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
               <TableCell align="left" sx={{ fontWeight: "600" ,color:"black"}}>Compoff Status</TableCell>

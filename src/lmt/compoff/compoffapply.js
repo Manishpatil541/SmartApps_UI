@@ -17,6 +17,7 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import LeaveService from "../lmtservices";
+import AddBoxIcon from '@mui/icons-material/AddBox';
 
 
 const leaveService = new LeaveService();
@@ -115,11 +116,12 @@ export default function Compoffapply() {
     <div>
       <Button
         variant="contained"
-        sx={{ width: "5%", height: "40px" }}
+        // sx={{ width: "5%", height: "40px" }}
         onClick={handleClickOpen}
-        style={{ top: "38px" }}
+        style={{ top: "38px",width:"190px",backgroundColor:"#ec407a",color:"white" }}
+        startIcon={<AddBoxIcon/>}
       >
-        New
+        Apply Compoff
       </Button>
 
       <BootstrapDialog

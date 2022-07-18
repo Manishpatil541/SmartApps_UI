@@ -18,6 +18,7 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import LeaveService from '../lmtservices'
+import AddBoxIcon from '@mui/icons-material/AddBox';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -137,9 +138,11 @@ export default function Availcompoff() {
         variant="contained"
         sx={{ width: "5%" }}
         onClick={handleClickOpen}
-        style={{position:"relative",top:"48px"}}
+        // style={{position:"relative",top:"48px"}}
+        style={{ top: "48px",width:"190px",backgroundColor:"#ec407a",color:"white" }}
+        startIcon={<AddBoxIcon/>}
       >
-        New
+        Avail Compoff
       </Button>
       <BootstrapDialog
         onClose={handleClickClose}

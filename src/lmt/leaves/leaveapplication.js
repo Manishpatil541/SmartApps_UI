@@ -9,6 +9,7 @@ import LeaveAvailability from "./leaveavailability";
 import HalfDay from "./halfday";
 import Fullday from "./fullday";
 import LeaveHistory from "./leavehistory";
+import Chip from '@mui/material/Chip';
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -58,13 +59,13 @@ export default function CreateLeaves() {
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          <Tab sx={{ backgroundColor:"#e8eaf6" }} label="Leave Application" {...a11yProps(0)} />
-          <Tab sx={{ backgroundColor:"#e8eaf6" }} label="Leave Availability" {...a11yProps(1)} />
-          {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
+          <Tab sx={{borderRadius:"15px",backgroundColor:"#eceff1"}} label="Leave Application" {...a11yProps(0)}   />  
+          <Tab sx={{borderRadius:"15px",backgroundColor:"#eceff1"}} label="Leave Availability" {...a11yProps(1)} /> 
+
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        <div className="row" style={{ maxWidth: "15%" }}>
+        <div className="row" style={{ maxWidth: "20%" }}>
           <div className="col">
             <Fullday />
           </div>

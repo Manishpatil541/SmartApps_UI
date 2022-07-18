@@ -20,6 +20,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import moment from "moment";
+import AddBoxIcon from '@mui/icons-material/AddBox';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -117,8 +118,9 @@ export default function HalfDay() {
 
   return (
     <div>
-      <Button className="zoom" color="primary" variant='contained' onClick={handleClickOpen}>
-        Half day
+      <Button variant='outlined' onClick={handleClickOpen} startIcon={<AddBoxIcon/>}
+      sx={{width:"160px",backgroundColor:"#ec407a",color:"white",}}>
+         Half day 
       </Button>
       <BootstrapDialog
         onClose={handleClickClose}
@@ -143,7 +145,8 @@ export default function HalfDay() {
                 },
               }}
             >
-              <Typography style={{ padding: 5,backgroundColor:"#f57f17",textAlign:"center",color:"white" }} gutterBottom variant="h5">
+              <Typography style={{ padding: 5,backgroundColor:"#e0e0e0",textAlign:"center"
+              ,color:"black",borderRadius:"15px" }} gutterBottom variant="h5">
                 Half Day Leave Application
               </Typography>
 

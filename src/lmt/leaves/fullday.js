@@ -21,6 +21,8 @@ import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
 import moment from "moment";
 import LeaveHistory from "./leavehistory"
+import AddBoxIcon from '@mui/icons-material/AddBox';
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -98,7 +100,7 @@ export default function Fullday() {
       .catch((err) => {
         console.error(err);
       });
- 
+    setInterval("window.location.reload(true);",100);
   };
 
   const getOptions = () => {
@@ -131,7 +133,8 @@ export default function Fullday() {
 
   return (
     <div>
-      <Button className="zoom" color="primary" variant="contained" onClick={handleClickOpen}>
+      <Button variant="outlined" onClick={handleClickOpen} startIcon={<AddBoxIcon/>}
+      sx={{width:"160px",backgroundColor:"#ec407a",color:"white"}} className="a">
         Full day
       </Button>
       <BootstrapDialog
@@ -140,8 +143,9 @@ export default function Fullday() {
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
+       
       >
-        <DialogContent dividers>
+        <DialogContent dividers >
         
             <Box
               component="form"
@@ -157,9 +161,10 @@ export default function Fullday() {
               <Typography
                 style={{
                   padding: 10,
-                  backgroundColor: "#f57f17",
+                  backgroundColor: "#e0e0e0",
                   textAlign: "center",
-                  color: "white",
+                  color: "black",
+                  borderRadius:"15px"
                 }}
                 gutterBottom
                 variant="h5"
@@ -239,6 +244,7 @@ export default function Fullday() {
           </Button>
         </DialogActions>
       </BootstrapDialog>
+    
     </div>
   );
 }
