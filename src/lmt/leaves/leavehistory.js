@@ -8,9 +8,11 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
-
+ 
 const leaveService = new LeaveService();
 export default function LeaveHistory() {
+  
+   
   const [Leavedetails, setLeaveDetails] = React.useState([]);
 
   React.useEffect(() => {
@@ -35,7 +37,7 @@ export default function LeaveHistory() {
         </Typography>
         <Table sx={{ minWidth: 650}} aria-label="simple table">
           <TableHead>
-            <TableRow sx={{backgroundColor:"#f57f17"}}>
+            <TableRow   sx={{backgroundColor:"#eceff1"}}>
               {/* <TableCell>Employee Name</TableCell> */}
               <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Employee Name</TableCell>
               <TableCell align="left" sx={{ fontWeight: "600",color:"black"}}>Leave Type</TableCell>
@@ -49,8 +51,8 @@ export default function LeaveHistory() {
           <TableBody>
             {Leavedetails.map((Leavedetail) => {
               return (
-                <TableRow
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                <TableRow   
+               
                 >
                   <TableCell align="left">
                     {Leavedetail.employee_name}

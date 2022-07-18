@@ -4,8 +4,6 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
- 
- 
 import Intime from './In-time';
 import Outtime from './Outtime';
 import InOuttime from './Inout';
@@ -88,10 +86,7 @@ export default function Swipe() {
 
       </TabPanel>
   
-      {/* <TabPanel value={value} index={1}>
-        <LeaveAvailability/>
-      </TabPanel> */}
-      {/* <LeaveHistory/> */}
+ 
       <TableContainer component={Paper}>
         <Typography
           style={{ padding: 5,width:"10%",
@@ -104,7 +99,7 @@ export default function Swipe() {
         </Typography>
         <Table sx={{ minWidth: 300}} aria-label="simple table">
           <TableHead>
-            <TableRow sx={{backgroundColor:"#f57f17"}}>
+            <TableRow sx={{backgroundColor:"#eceff1"}}>
               {/* <TableCell>Employee Name</TableCell> */}
               <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>S.No</TableCell>
               <TableCell align="left" sx={{ fontWeight: "600",color:"black"}}>Swipe Type</TableCell>
@@ -118,7 +113,7 @@ export default function Swipe() {
               <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Action</TableCell>
             </TableRow>
           </TableHead>
-
+ 
            
         </Table>
       </TableContainer> 

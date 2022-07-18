@@ -20,7 +20,8 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
 import moment from "moment";
-
+import LeaveHistory from "./leavehistory";
+import refresh from "./leavehistory"
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -60,7 +61,8 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const leaveService = new LeaveService();
-export default function Fullday() {
+export default function Fullday( ) {
+   
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = useState("");
   const [Fromdate, setFormdate] = useState(null);
@@ -75,11 +77,13 @@ export default function Fullday() {
   });
 
   const onSubmitHandle = () => {
+    
     const data = {
       leave_type: SelectType,
       from_date: newDate,
       to_date: newDate1,
       comment: comment,
+      
     };
     leaveService
       .postLeaveDetails(data)
@@ -93,6 +97,7 @@ export default function Fullday() {
       .catch((err) => {
         console.error(err);
       });
+      refresh();
   };
 
   const getOptions = () => {
@@ -118,6 +123,7 @@ export default function Fullday() {
 
   const handleClickOpen = () => {
     setOpen(true);
+     
   };
   const handleClickClose = () => {
     setOpen(false);
@@ -228,7 +234,7 @@ export default function Fullday() {
           <Button autoFocus onClick={handleClickClose} variant="contained">
             Cancel
           </Button>
-          <Button autoFocus onClick={onSubmitHandle} variant="contained">
+          <Button autoFocus onClick={onSubmitHandle}        variant="contained">
             Apply
           </Button>
         </DialogActions>

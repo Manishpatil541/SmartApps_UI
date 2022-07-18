@@ -13,11 +13,11 @@ import Box from '@mui/material/Box';
 import Card from "@mui/material/Card";
 import { TextareaAutosize, TextField } from "@mui/material";
 import { useState } from 'react';
- 
-import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
+ import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
+import Chip from '@mui/material/Chip';
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
     padding: theme.spacing(2),
@@ -93,7 +93,7 @@ export default function InTime() {
 
   return (
     <div>
-      <Button  className="zoom"  variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}  >
+      <Button  className="zoom"  variant="contained"   style={{height:"40px",width:"120px"}} onClick={handleClickOpen}  >
   In Time
       </Button>
       <BootstrapDialog
@@ -116,9 +116,7 @@ export default function InTime() {
                 },
               }}
             >
-              <Typography style={{ padding: 5,backgroundColor:"  ",textAlign:"center",color:" " }} gutterBottom variant="h5">
-             In Time
-              </Typography>
+                  <Chip label="IN TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
              
               <Typography>In Time</Typography>
               
@@ -147,7 +145,7 @@ export default function InTime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  variant="contained" style={{width:'180px'  ,color:"white",marginLeft:"100px"}} onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button   style={{width:'180px'  ,color:"white",marginLeft:"100px",backgroundColor:"#3cb46e"}} onClick={onSubmitHandle} >Send for Approval</Button>
              
                </Box>
           </Card>

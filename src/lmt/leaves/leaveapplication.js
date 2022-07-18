@@ -44,6 +44,7 @@ function a11yProps(index) {
 }
 
 export default function CreateLeaves() {
+  
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -66,7 +67,7 @@ export default function CreateLeaves() {
       <TabPanel value={value} index={0}>
         <div className="row" style={{ maxWidth: "15%" }}>
           <div className="col">
-            <Fullday />
+            <Fullday   />
           </div>
           <div className="col">
             <HalfDay />
