@@ -66,9 +66,9 @@ export default function Mcompoffleavereport()
                  <Typography
                 style={{
                   padding: 10,
-                  backgroundColor: "#f57f17",
+                  backgroundColor: "#e0e0e0",
                   textAlign: "center",
-                  color: "white",
+                  color: "black",
                 }}
                 gutterBottom
                 variant="h5"
@@ -163,9 +163,9 @@ export default function Mcompoffleavereport()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <Button  variant="contained" style={{width:'100px'  ,color:"white",marginLeft:"340px ",top:" 6px"}}  >Search</Button>
+          <Button    style={{width:'100px'  ,color:"white",marginLeft:"340px ",top:" 6px",backgroundColor:"#3cb46e"}}  >Search</Button>
            
-           <Button   variant="contained" style={{width:'100px'  ,color:"white",marginLeft:"20px ",top:" 6px"}}   >Download</Button>  
+           <Button    style={{width:'100px'  ,color:"white",marginLeft:"20px ",top:" 6px",backgroundColor:"#3cb46e"}}   >Download</Button>  
             </Box>
             </Card>
         </div>

@@ -36,7 +36,7 @@ const FrontPage = () => {
             Customer Relationship Managment System
           </Typography>
         </Paper>
-        <Paper elevation={6} onClick={() => navigate("/pmt")} sx={{ bgcolor: "primary.dark", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
+        <Paper elevation={6} onClick={() => navigate("/pmt/projecreate")} sx={{ bgcolor: "primary.dark", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
           <Typography variant="h5">Project Managment System</Typography>
         </Paper>
         <Paper elevation={6} onClick={() => navigate("/lmt")} sx={{ bgcolor: "primary.dark", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}>

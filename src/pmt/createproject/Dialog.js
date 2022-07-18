@@ -124,6 +124,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
   const [addprojectType, setAddProjectType] = useState("");
   const [addLocation, setAddLocation] = useState("");
   const [addTool, setAddTool] = useState("");
+
   const [options, setOptions] = useState({
     project_status: { choices: [] },
     type_pf_project: { choices: [] },
@@ -168,6 +169,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
       .then((_) => {
         setAddLocation("")
         handleClose1("")
+        getOptions();
       })
       .catch((err) => {
         console.error(err);
@@ -183,6 +185,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
       .then((_) => {
         setAddTool("")
         toolhandleClose("")
+        getOptions();
       })
       .catch((err) => {
         console.error(err);
@@ -198,6 +201,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
       .then((_) => {
         setAddProjectType("")
         handleClose("")
+        getOptions();
       })
       .catch((err) => {
         console.error(err);

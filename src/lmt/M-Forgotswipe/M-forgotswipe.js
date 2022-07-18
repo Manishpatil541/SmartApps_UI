@@ -13,6 +13,11 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import Chip from '@mui/material/Chip';
+
+
+
+
 export default function MForgotSwipe()
 {
     const [Fromdate,setFromdate]= useState(null);
@@ -51,18 +56,9 @@ export default function MForgotSwipe()
                 },
               }}
             >
-               <Typography
-                style={{
-                  padding: 10,
-                  backgroundColor: "#f57f17",
-                  textAlign: "center",
-                  color: "white",
-                }}
-                gutterBottom
-                variant="h5"
-              >
-               Forgot Swipe
-              </Typography>
+              <Chip label="Forgot Swipe"  style={{width:"160px",marginLeft:"260px",fontSize:"20px"}}/>
+                
+             
             <FormControl sx={{ m: 1, minWidth: 100 }}>
             <InputLabel
               id="demo-simple-select-helper-label"
@@ -180,9 +176,9 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <Button  variant="contained" style={{width:'180px'  ,color:"white",marginLeft:"100px"}}  >Submit</Button>
+          <Button    style={{width:'180px'  ,color:"white",marginLeft:"100px",backgroundColor:"#3cb46e"}}  >Submit</Button>
            
-          <Button  variant="contained" style={{width:'240px'  ,color:"white",marginLeft:"100px"}}  >Generate Excel Report</Button>
+          <Button  style={{width:'240px'  ,color:"white",marginLeft:"100px",backgroundColor:"#3cb46e"}}  >Generate Excel Report</Button>
                </Box>
           </Card>
         </div>
