@@ -47,14 +47,6 @@ export default class LeaveService {
       });
   };
 
-  postIntime = (data) => {
-    return axios.post("api/forget_swipe/Forget_swipe/", data)
-      .then((res) => {
-        return res.data;
-      });
-  };
-  postOuttime = (data) => {
-    return axios.post("api/forget_swipe/Forget_swipe/", data)
   postAvail = (data) => {
     return axios.post("api/comp_off/avail_compoff/", data)
       .then((res) => {
@@ -62,18 +54,6 @@ export default class LeaveService {
       });
   };
 
-  postInOut = (data) => {
-    return axios.post("api/forget_swipe/Forget_swipe/", data)
-      .then((res) => {
-        return res.data;
-      });
-  };
-  postOdd = (data) => {
-    return axios.post("api/forget_swipe/Forget_swipe/", data)
-      .then((res) => {
-        return res.data;
-      });
-  };
   getLeaveOptions = () => {
     return axios
       .options("api/leave_application/leave-apply/")
