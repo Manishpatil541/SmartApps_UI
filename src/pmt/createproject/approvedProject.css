@@ -1,0 +1,13 @@
+.MuiTableHead-root{
+    background-color: brown;
+}
+
+.css-f3jnds-MuiDataGrid-columnHeaders{
+    background-color: #d6d8d8bd;
+    border-bottom: 1px solid rgb(115, 150, 246);
+    border-top: 1px solid  rgb(115, 150, 246);
+}
+
+.css-f3jnds-MuiDataGrid-columnHeaders{
+    border-bottom: 1px solid rgb(115, 150, 246)
+}

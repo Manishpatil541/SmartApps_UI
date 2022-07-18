@@ -122,17 +122,17 @@ function ProjectApproval() {
             "& .MuiTableCell-root": {
               fontWeight: 600
             }
-          }} style={{ backgroundColor: "#bbdefb", fontWeight: "bold" }}>
-            <TableCell sx={{ fontSize:"16px" }}>Project Name</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Project ID</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Project Scop</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>HardWare Requirement</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Resource type</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Location</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Type of project</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Start date</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Estimated hours</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Actions</TableCell>
+          }} style={{ backgroundColor: "#e0e0e0"}}>
+            <TableCell sx={{ fontSize:"14px" }}>Project Name</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Project ID</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Project Scop</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>HardWare Requirement</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Resource type</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Location</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Type of project</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Start date</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Estimated hours</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Actions</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>

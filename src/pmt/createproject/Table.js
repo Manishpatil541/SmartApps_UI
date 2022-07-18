@@ -1,23 +1,19 @@
 import * as React from 'react';
 import { DataGrid } from '@mui/x-data-grid';
+import ProjectService from "../service";
+
+const projectService = new ProjectService();
+
 
 const columns = [
   { field: 'id', headerName: 'ID', width: 70 },
-  { field: 'firstName', headerName: 'First name', width: 160 },
-  { field: 'firstName', headerName: 'First name', width: 160 },
-  { field: 'lastName', headerName: 'Last name', width: 130 },
-  { field: 'lastName', headerName: 'Last name', width: 130 },
- 
-  {
-    field: 'fullName',
-    headerName: 'Full name',
-    description: 'This column has a value getter and is not sortable.',
-    sortable: false,
-    width: 160,
-    valueGetter: (params) =>
-      `${params.row.firstName || ''} ${params.row.lastName || ''}`,
-  },
-  { field: 'Description', headerName: 'Description', width: 230 },
+  { field: 'project_name', headerName: 'Project Name', width: 130 ,  fontSize:"16px"},
+  { field: 'project_id', headerName: 'Project ID', width: 130 },
+  { field: 'working_loc', headerName: 'Location', width: 130 },
+  { field: 'hardware_requirements', headerName: 'HardWare Requirement', width: 170 },
+  { field: 'project_desc', headerName: 'Project Description', width: 230 },
+  { field: 'project_type', headerName: 'Type Of Project', width: 150 },
+  { field: 'start_date', headerName: 'Date', width: 230 },
 
 ];
 
@@ -36,10 +32,21 @@ const rows = [
 ];
 
 export default function DataTable() {
+
+  const [projectDetails, setProjectDetails] = React.useState([])
+  
+  React.useEffect(() => {
+    projectService
+        .getProjectDetails("/api/project_create/project-create/?project_status__in=Approved")
+        .then((res) =>
+            setProjectDetails(res))
+        .catch((err) => console.error(err));
+}, []);
+
   return (
     <div style={{ height: 370, width: '100%' }}>
       <DataGrid
-        rows={rows}
+        rows={projectDetails}
         columns={columns}
         pageSize={5}
         rowsPerPageOptions={[5]}
