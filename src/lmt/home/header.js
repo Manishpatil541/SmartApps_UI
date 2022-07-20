@@ -9,86 +9,86 @@ import logo from "../../../src/assets/smartenovations.png";
 import Nav from "../leaves/nav"
 
 const Header = () => {
-  const navigate = useNavigate();
-  const items = [
+  // const navigate = useNavigate();
+  // const items = [
 
-    {
-      label: "Home",
-      command: () => navigate("/"),
-    },
-    // {
-    //   label: "Create Project",
-    //   command: () => navigate("/pmt/createproject"),
-    // },
+  //   {
+  //     label: "Home",
+  //     command: () => navigate("/"),
+  //   },
+  //   // {
+  //   //   label: "Create Project",
+  //   //   command: () => navigate("/pmt/createproject"),
+  //   // },
    
-    {
-      label: " Leaves",
-      command: () => navigate("/lmt/createLeaves"),
-    },
-    {
-      label: "Comp-Off",
-      command: () => navigate("/lmt/Applycompoff"),
-    },
-    {
-      label: "Forgot-Swipe",
-      command: () => navigate("/lmt/Swipe"),
-    },
-    {
-      label: "Timesheet",
-      command: () => navigate("/lmt/Timesheet"),
-    },
-    {
-      label: "Holidays",
-      command: () => navigate("/lmt/India")
-    },
-    {
-      label: "Employee-Search",
-      command: () => navigate("/lmt/EmpolyeeSearch")
-    },
-    {
-      label: "Manager",
+  //   {
+  //     label: " Leaves",
+  //     command: () => navigate("/lmt/createLeaves"),
+  //   },
+  //   {
+  //     label: "Comp-Off",
+  //     command: () => navigate("/lmt/Applycompoff"),
+  //   },
+  //   {
+  //     label: "Forgot-Swipe",
+  //     command: () => navigate("/lmt/Swipe"),
+  //   },
+  //   {
+  //     label: "Timesheet",
+  //     command: () => navigate("/lmt/Timesheet"),
+  //   },
+  //   {
+  //     label: "Holidays",
+  //     command: () => navigate("/lmt/India")
+  //   },
+  //   {
+  //     label: "Employee-Search",
+  //     command: () => navigate("/lmt/EmpolyeeSearch")
+  //   },
+  //   {
+  //     label: "Manager",
    
-      items: [
-        {
-          label: "M_Employee Leaves",
+  //     items: [
+  //       {
+  //         label: "M_Employee Leaves",
            
-          command: () => navigate("/lmt/Leaveapproval"),
-        },
-        {
-          label: "M_ForgotSwipe",
+  //         command: () => navigate("/lmt/Leaveapproval"),
+  //       },
+  //       {
+  //         label: "M_ForgotSwipe",
            
-          command: () => navigate("/lmt/MForgotSwipe"),
-        },
-        {
-          label: "M_Employee CompOff",
+  //         command: () => navigate("/lmt/MForgotSwipe"),
+  //       },
+  //       {
+  //         label: "M_Employee CompOff",
          
-          command: () => navigate("/lmt/Mcompoff"),
-        },
-      ],
-    },
-  ];
+  //         command: () => navigate("/lmt/Mcompoff"),
+  //       },
+  //     ],
+  //   },
+  // ];
 
-  const start = (
-    <>
-      <img
-        alt="logo"
-        src={logo}
-        height="40"
-        id="header-logo"
-        className="mr-2"
-      ></img>
-      <Link className="nav-bar-link" to="/">
-        SMART LMT
-      </Link>
-    </>
-  );
+  // const start = (
+  //   <>
+  //     <img
+  //       alt="logo"
+  //       src={logo}
+  //       height="40"
+  //       id="header-logo"
+  //       className="mr-2"
+  //     ></img>
+  //     <Link className="nav-bar-link" to="/">
+  //       SMART LMT
+  //     </Link>
+  //   </>
+  // );
 
-  const end = <InputText placeholder="Search" type="text" />;
+  // const end = <InputText placeholder="Search" type="text" />;
 
   return (
     <div>
       <div className="card" >
-        <Menubar model={items} start={start}  />
+        {/* <Menubar model={items} start={start}  /> */}
        <Nav />
       </div>
     </div>

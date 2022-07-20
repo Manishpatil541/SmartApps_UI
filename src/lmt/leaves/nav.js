@@ -1,16 +1,25 @@
 import React from 'react'
-import Card from '@mui/material/Card';
-import { Typography } from '@mui/material';
+import { useNavigate } from "react-router-dom";
+import Sidebar from '../Components/Sidebar';
 
 function Nav() {
+
+    const navigate = useNavigate();
+    const items = [
+
+         
+       
+        {
+          label: " Leavessssss",
+          command: () => navigate("/lmt/createLeaves"),
+        },
+         
+        
+        
+      ];
     return (
         <div>
-           {/* <Card style={{ maxWidth: 400, padding: "30px 5px",
-        border:"1px solid black" }}>
-            <Typography sx={{textAlign:"center",fontSize:"25px"}}>LMT</Typography>
-
-
-           </Card> */}
+             <Sidebar/>
 
         </div>
     )
