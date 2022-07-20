@@ -21,6 +21,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+import Chip from '@mui/material/Chip';
 function Mcompoffleaveapprovals()
 {
     const [Fromdate,setFromdate]= useState(null);
@@ -70,18 +71,7 @@ function Mcompoffleaveapprovals()
                 },
               }}
             >
-               <Typography
-                style={{
-                  padding: 10,
-                  backgroundColor: "#e0e0e0",
-                  textAlign: "center",
-                  color: "black",
-                }}
-                gutterBottom
-                variant="h5"
-              >
-             Employee CompOff
-              </Typography>
+                  <Chip label="Employee CompOff"  style={{width:"260px",marginLeft:"260px",fontSize:"20px"}}/>
               <div style={{ height:"60px"}}> 
                
              <TextField id="outlined-basic" label="Fristname" variant="outlined" /> 

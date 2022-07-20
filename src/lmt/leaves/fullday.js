@@ -23,7 +23,7 @@ import moment from "moment";
 import LeaveHistory from "./leavehistory"
 import AddBoxIcon from '@mui/icons-material/AddBox';
 
-import LeaveHistory from "./leavehistory";
+ 
 import refresh from "./leavehistory"
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
