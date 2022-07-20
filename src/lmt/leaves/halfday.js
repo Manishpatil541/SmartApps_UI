@@ -15,12 +15,13 @@ import Select from "@mui/material/Select";
 import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
 import { TextareaAutosize, TextField, Typography } from "@mui/material";
-import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import LeaveService from "../lmtservices";
 import moment from "moment";
-import AddBoxIcon from '@mui/icons-material/AddBox';
+import AddBoxIcon from "@mui/icons-material/AddBox";
+import Chip from "@mui/material/Chip";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -67,7 +68,7 @@ export default function HalfDay() {
   const [Fromdate, setFromdate] = React.useState(null);
   const [comment, setcomment] = React.useState("");
 
-  let newDate = (moment(Fromdate).utc().format('YYYY-MM-DD'));
+  let newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
@@ -104,7 +105,7 @@ export default function HalfDay() {
   React.useEffect(() => {
     getOptions();
   }, []);
-  
+
   const handleChange = (newValue) => {
     setFromdate(newValue);
   };
@@ -118,9 +119,13 @@ export default function HalfDay() {
 
   return (
     <div>
-      <Button variant='outlined' onClick={handleClickOpen} startIcon={<AddBoxIcon/>}
-      sx={{width:"160px",backgroundColor:"#ec407a",color:"white",}}>
-         Half day 
+      <Button
+        variant="outlined"
+        onClick={handleClickOpen}
+        startIcon={<AddBoxIcon />}
+        sx={{ width: "160px", backgroundColor: "#ec407a", color: "white" }}
+      >
+        Half day
       </Button>
       <BootstrapDialog
         onClose={handleClickClose}
@@ -133,44 +138,54 @@ export default function HalfDay() {
         
         </BootstrapDialogTitle> */}
         <DialogContent dividers>
-          
-            <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": {
+                m: 0,
+                width: "96%",
+                marginLeft: "1ch",
+                marginTop: "1ch",
+              },
+            }}
+          >
+            <Chip
+              label="Half Day Leave Application"
+              variant="outlined"
+              style={{
+                marginLeft: "20%",
+                width: "340px",
+                marginBottom: "10px",
+                fontSize: "20px",
+                fontWeight: "600",
               }}
-            >
-              <Typography style={{ padding: 5,backgroundColor:"#e0e0e0",textAlign:"center"
+            />
+            {/* <Typography style={{ padding: 5,backgroundColor:"#e0e0e0",textAlign:"center"
               ,color:"black",borderRadius:"15px" }} gutterBottom variant="h5">
                 Half Day Leave Application
-              </Typography>
+              </Typography> */}
 
-              <Typography>Select Type</Typography>
-              <Select
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="Select Type"
-                label="Select Type"
-                value={SelectType}
-                onChange={(e) => setSelectType(e.target.value)}
-                required
-              >
-                {options.leave_type.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
+            <Typography>Select Type</Typography>
+            <Select
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              name="Select Type"
+              label="Select Type"
+              value={SelectType}
+              onChange={(e) => setSelectType(e.target.value)}
+              required
+            >
+              {options.leave_type.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
 
-              <Typography>Form Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-              < DesktopDatePicker
+            <Typography>Form Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -181,25 +196,32 @@ export default function HalfDay() {
                 renderInput={(params) => <TextField {...params} />}
                 required
               />
-              </LocalizationProvider>
-              <Typography>Comment</Typography>
-              <TextareaAutosize
-                label="Hardware Requirement"
-                aria-label="minimum height"
-                minRows={3}
-                value={comment}
-                onChange={(e) => setcomment(e.target.value)}
-                style={{ width: "96%" }}
-                variant="outlined"
-              />
-            </Box>
-         
+            </LocalizationProvider>
+            <Typography>Comment</Typography>
+            <TextareaAutosize
+              label="Hardware Requirement"
+              aria-label="minimum height"
+              minRows={3}
+              value={comment}
+              onChange={(e) => setcomment(e.target.value)}
+              style={{ width: "96%" }}
+              variant="outlined"
+            />
+          </Box>
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={handleClickClose} variant='contained'>
+          <Button
+            autoFocus
+            onClick={handleClickClose}
+            style={{ backgroundColor: "#20ad96", color: "white" }}
+          >
             Cancel
           </Button>
-          <Button autoFocus onClick={onSubmitHandle} variant='contained'>
+          <Button
+            autoFocus
+            onClick={onSubmitHandle}
+            style={{ backgroundColor: "#20ad96", color: "white" }}
+          >
             Apply
           </Button>
         </DialogActions>

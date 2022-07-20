@@ -17,8 +17,8 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import LeaveService from "../lmtservices";
-import AddBoxIcon from '@mui/icons-material/AddBox';
-
+import AddBoxIcon from "@mui/icons-material/AddBox";
+import Chip from "@mui/material/Chip";
 
 const leaveService = new LeaveService();
 
@@ -86,31 +86,29 @@ export default function Compoffapply() {
       month = ("0" + (date.getMonth() + 1)).slice(-2),
       day = ("0" + date.getDate()).slice(-2);
     return [date.getFullYear(), month, day].join("-");
-
   }
 
-  
   const onSubmitHandle = () => {
-    convertDate()
+    convertDate();
     const data = {
       to_date: todate ? convertDate(todate) : "",
       from_date: fromdate ? convertDate(fromdate) : "",
       comment: comment,
     };
-    console.log(data)
+    console.log(data);
 
     leaveService
       .postCompoff(data)
       .then((_) => {
-        setComment("")
-        setTodate("")
-        setFromdate("")
-        convertDate()
+        setComment("");
+        setTodate("");
+        setFromdate("");
+        convertDate();
       })
       .catch((err) => {
         console.error(err);
       });
-  }
+  };
 
   return (
     <div>
@@ -118,8 +116,13 @@ export default function Compoffapply() {
         variant="contained"
         // sx={{ width: "5%", height: "40px" }}
         onClick={handleClickOpen}
-        style={{ top: "38px",width:"190px",backgroundColor:"#ec407a",color:"white" }}
-        startIcon={<AddBoxIcon/>}
+        style={{
+          top: "38px",
+          width: "190px",
+          backgroundColor: "#ec407a",
+          color: "white",
+        }}
+        startIcon={<AddBoxIcon />}
       >
         Apply Compoff
       </Button>
@@ -140,10 +143,21 @@ export default function Compoffapply() {
                 width: "96%",
                 marginLeft: "1ch",
                 marginTop: "1ch",
-              }
+              },
             }}
           >
-            <Typography
+            <Chip
+              label="Apply Compoff"
+              variant="outlined"
+              style={{
+                marginLeft: "27%",
+                width: "240px",
+                marginBottom: "10px",
+                fontSize: "20px",
+                fontWeight: "600",
+              }}
+            />
+            {/* <Typography
               style={{
                 padding: 5,
                 backgroundColor: "#f57f17",
@@ -154,7 +168,7 @@ export default function Compoffapply() {
               variant="h5"
             >
               Apply Compoff
-            </Typography>
+            </Typography> */}
 
             <Typography>From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -202,13 +216,14 @@ export default function Compoffapply() {
         </DialogContent>
 
         <DialogActions>
-          <Button autoFocus onClick={handleClickClose} variant="contained">
+          <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
             Cancel
           </Button>
-          <Button variant="contained" onClick={onSubmitHandle} >Submit</Button>
+          <Button  style={{ backgroundColor: "#20ad96", color: "white" }} onClick={onSubmitHandle}>
+            Submit
+          </Button>
         </DialogActions>
       </BootstrapDialog>
-
     </div>
   );
 }

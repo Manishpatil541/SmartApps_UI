@@ -176,9 +176,9 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <Button    style={{width:'180px'  ,color:"white",marginLeft:"100px",backgroundColor:"#3cb46e"}}  >Submit</Button>
+          <Button    style={{width:'180px'  ,color:"white",marginLeft:"100px",backgroundColor:"#20ad96"}}  >Submit</Button>
            
-          <Button  style={{width:'240px'  ,color:"white",marginLeft:"100px",backgroundColor:"#3cb46e"}}  >Generate Excel Report</Button>
+          <Button  style={{width:'240px'  ,color:"white",marginLeft:"100px",backgroundColor:"#20ad96"}}  >Generate Excel Report</Button>
                </Box>
           </Card>
         </div>

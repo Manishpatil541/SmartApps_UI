@@ -63,7 +63,6 @@ span .p-badge {
   -webkit-transform: scale(1.2); /* Safari 3-8 */
   transform: scale(1.2); 
 }
-<<<<<<< HEAD
  .a:hover{
    background-color: #e0e0e0;
  }
@@ -76,11 +75,11 @@ span .p-badge {
  .b:hover{
   background-color: hsl(165, 90%, 28%);
 }
-  
-=======
-.a:hover
+.aside
 {
-  background-color: aqua
+  border: 1px solid black;
+  background-color: #f2f2f2;
+width:300px;
 }
->>>>>>> 057b6585345f0b9168f7c5314c5c2d7f9471126a
+  
  
