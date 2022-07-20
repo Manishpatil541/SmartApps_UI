@@ -14,6 +14,7 @@ const Nav = styled.div`
   justify-content: flex-start;
   align-items: center;
  
+     
 `;
 
 const NavIcon = styled(Link)`
@@ -23,13 +24,13 @@ const NavIcon = styled(Link)`
   display: flex;
   justify-content: flex-start;
   align-items: center;
-   :blue;
+ 
 `;
 
-const SidebarNav = styled.nav`
-  background: #15171c;
+const SidebarNav = styled.nav `
+  background: #1A535C;
   width: 250px;
-  height: 100vh;
+  height: 820px;
   display: flex;
   justify-content: center;
   position: fixed;
@@ -53,8 +54,12 @@ const Sidebar = () => {
       <IconContext.Provider value={{ color: '#fff' }}>
         <Nav>
           <NavIcon to='#'>
+          
             <FaIcons.FaBars onClick={showSidebar} />
           </NavIcon>
+          <div className="ab">
+               Smart Enovations
+           </div>
         </Nav>
         <SidebarNav sidebar={sidebar}>
           <SidebarWrap>
