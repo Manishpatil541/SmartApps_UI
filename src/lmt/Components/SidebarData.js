@@ -3,90 +3,124 @@ import * as FaIcons from 'react-icons/fa';
 import * as AiIcons from 'react-icons/ai';
 import * as IoIcons from 'react-icons/io';
 import * as RiIcons from 'react-icons/ri';
- import overview from "../Pages/Overview"
 
 export const SidebarData = [
   {
-    title: 'Employee',
+    title: 'Leaves',
     path:  "",
-    icon: <AiIcons.AiFillHome />,
+    // icon: <AiIcons.AiFillHome />,
     iconClosed: <RiIcons.RiArrowDownSFill />,
     iconOpened: <RiIcons.RiArrowUpSFill />,
 
+    
+
     subNav: [
+      // {
+      //   title: 'Leaves',
+      //   path: 'Overview/',
+      //   // icon: <IoIcons.IoIosPaper />
+      // },
       {
-        title: 'Leaves',
-        path: 'Overview/',
-        icon: <IoIcons.IoIosPaper />
-      },
-      {
-        title: 'Revenue',
+        title: 'Leave Application',
         path: '/overview/revenue',
-        icon: <IoIcons.IoIosPaper />
+        // icon: <IoIcons.IoIosPaper />
+      },
+      {
+        title: 'Fullday',
+        path: '/overview/revenue',
+        // icon: <IoIcons.IoIosPaper />
+      },
+      {
+        title: 'Halfday',
+        path: '/overview/revenue',
+        // icon: <IoIcons.IoIosPaper />
+      },
+      {
+        title: 'Leave Availability',
+        path: '/overview/revenue',
+        // icon: <IoIcons.IoIosPaper />
       }
     ]
+  
   },
   {
-    title: 'Reports',
-    path: '/reports',
-    icon: <IoIcons.IoIosPaper />,
+    title: 'Compoff',
+    path: '',
+    // icon: <IoIcons.IoIosPaper />,
     iconClosed: <RiIcons.RiArrowDownSFill />,
     iconOpened: <RiIcons.RiArrowUpSFill />,
 
     subNav: [
       {
-        title: 'Reports',
+        title: 'Apply Compoff',
         path: '/reports/reports1',
-        icon: <IoIcons.IoIosPaper />,
+        // icon: <IoIcons.IoIosPaper />,
         cName: 'sub-nav'
       },
       {
-        title: 'Reports 2',
+        title: 'Avail Compoff',
         path: '/reports/reports2',
-        icon: <IoIcons.IoIosPaper />,
+        // icon: <IoIcons.IoIosPaper />,
         cName: 'sub-nav'
       },
       {
-        title: 'Reports 3',
+        title: 'Compoff Availability',
         path: '/reports/reports3',
-        icon: <IoIcons.IoIosPaper />
+        // icon: <IoIcons.IoIosPaper />
       }
     ]
   },
   {
-    title: 'Products',
-    path: '/products',
-    icon: <FaIcons.FaCartPlus />
-  },
-  {
-    title: 'Team',
-    path: '/team',
-    icon: <IoIcons.IoMdPeople />
-  },
-  {
-    title: 'Messages',
-    path: '/messages',
-    icon: <FaIcons.FaEnvelopeOpenText />,
-
+    title: 'Forgot Swipe',
+    path: '',
+    // icon: <FaIcons.FaCartPlus />,
     iconClosed: <RiIcons.RiArrowDownSFill />,
     iconOpened: <RiIcons.RiArrowUpSFill />,
 
     subNav: [
       {
-        title: 'Message 1',
-        path: '/messages/message1',
-        icon: <IoIcons.IoIosPaper />
+        title: 'In Time',
+        // path: '/reports/reports1',
+        // icon: <IoIcons.IoIosPaper />,
+        cName: 'sub-nav'
       },
       {
-        title: 'Message 2',
-        path: '/messages/message2',
-        icon: <IoIcons.IoIosPaper />
-      }
+        title: 'out time',
+        // path: '/reports/reports1',
+        // icon: <IoIcons.IoIosPaper />,
+        cName: 'sub-nav'
+      },
+      {
+        title: 'In out Time',
+        // path: '/reports/reports1',
+        // icon: <IoIcons.IoIosPaper />,
+        cName: 'sub-nav'
+      },
+      {
+        title: 'ODD',
+        // path: '/reports/reports1',
+        // icon: <IoIcons.IoIosPaper />,
+        cName: 'sub-nav'
+      },
     ]
   },
   {
-    title: 'Support',
-    path: '/support',
-    icon: <IoIcons.IoMdHelpCircle />
+    title: 'Timesheet',
+    path: '/',
+    // icon: <IoIcons.IoMdPeople />
+  },
+
+  {
+    title: 'Holidays',
+    path: '/team',
+    // icon: <IoIcons.IoMdPeople />
+  },
+
+  {
+    title: 'Leaves',
+    path:  "",
+    // icon: <AiIcons.AiFillHome />,
+    iconClosed: <RiIcons.RiArrowDownSFill />,
+    iconOpened: <RiIcons.RiArrowUpSFill />,
   }
 ];
