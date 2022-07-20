@@ -6,20 +6,15 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
- 
-import LeaveService from "../lmtservices";
-import Chip from '@mui/material/Chip';
- 
 
+import LeaveService from "../lmtservices";
+import Chip from "@mui/material/Chip";
 
 const leaveService = new LeaveService();
 
 export default function LeaveHistory() {
-  
-   
   const [Leavedetails, setLeaveDetails] = React.useState([]);
 
- 
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -27,12 +22,23 @@ export default function LeaveHistory() {
       .catch((err) => console.error(err));
   }, []);
   // console.log(res
- 
-  
+
   return (
     <div>
-      <Chip label=" Leave History" variant="outlined"  style={{marginLeft:"43%",width:"240px",
-      marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
+      <Chip
+        label=" Leave History"
+        
+        variant="outlined"
+        style={{
+          marginLeft: "43%",
+          width: "240px",
+          marginBottom: "10px",
+          fontSize: "20px",
+          fontWeight: "600",
+          fontFamily:"raleway Regular"
+          
+        }}
+      />
       <TableContainer component={Paper}>
         {/* <Typography
           style={{
@@ -49,10 +55,9 @@ export default function LeaveHistory() {
           Leave History
         </Typography> */}
 
- 
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHead >
-            <TableRow  style={{ backgroundColor: "#eceff1" }}>
+          <TableHead>
+            <TableRow style={{ backgroundColor: "#eceff1" }}>
               {/* <TableCell>Employee Name</TableCell> */}
               <TableCell
                 align="left"
@@ -96,16 +101,11 @@ export default function LeaveHistory() {
           <TableBody>
             {Leavedetails.map((Leavedetail) => {
               return (
-                <TableRow
-                 className="a"
-                >
+                <TableRow className="a">
                   <TableCell align="left">
                     {Leavedetail.employee_name}
                   </TableCell>
-                  <TableCell  
-                  align="left">
-                    {Leavedetail.leave_type}
-                  </TableCell>
+                  <TableCell align="left">{Leavedetail.leave_type}</TableCell>
                   <TableCell align="right">{Leavedetail.from_date}</TableCell>
                   <TableCell align="right">{Leavedetail.to_date}</TableCell>
                   <TableCell align="right">{Leavedetail.leave}</TableCell>
@@ -116,8 +116,6 @@ export default function LeaveHistory() {
           </TableBody>
         </Table>
       </TableContainer>
-
-     
     </div>
   );
 }

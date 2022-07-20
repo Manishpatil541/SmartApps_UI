@@ -23,8 +23,8 @@ export default function LeaveAvailability() {
   // console.log(res)
   return (
     <div>
-       <Chip label=" Leave History" variant="outlined"  style={{marginLeft:"43%",width:"240px",
-      marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
+       <Chip label=" Leave Availability" variant="outlined"  style={{marginLeft:"43%",width:"240px",
+      marginBottom:"10px",fontSize:"20px",fontWeight:"600" }}/>
       <TableContainer component={Paper}>
         {/* <Typography
           style={{

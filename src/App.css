@@ -63,8 +63,23 @@ span .p-badge {
   -webkit-transform: scale(1.2); /* Safari 3-8 */
   transform: scale(1.2); 
 }
-.a:hover
-{
-  background-color: aqua
+ .a:hover{
+   background-color: #e0e0e0;
+ }
+ .leave
+ {
+   border: 5px;
+   background-color: aqua;
+ }
+
+ .b:hover{
+  background-color: hsl(165, 90%, 28%);
 }
+.aside
+{
+  border: 1px solid #ffffff;
+  
+width:300px;
+}
+  
  

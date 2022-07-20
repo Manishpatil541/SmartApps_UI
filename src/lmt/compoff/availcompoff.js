@@ -17,8 +17,9 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import LeaveService from '../lmtservices'
-import AddBoxIcon from '@mui/icons-material/AddBox';
+import LeaveService from "../lmtservices";
+import AddBoxIcon from "@mui/icons-material/AddBox";
+import Chip from "@mui/material/Chip";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -91,21 +92,20 @@ export default function Availcompoff() {
       month = ("0" + (date.getMonth() + 1)).slice(-2),
       day = ("0" + date.getDate()).slice(-2);
     return [date.getFullYear(), month, day].join("-");
-
   }
 
   const onSubmitHandle = () => {
-    convertDate()
+    convertDate();
     const data = {
-      leave_type:selectType,
+      leave_type: selectType,
       to_date: Todate ? convertDate(Todate) : "",
       from_date: Fromdate ? convertDate(Fromdate) : "",
       comment: comment,
     };
-    console.log(data)
+    console.log(data);
 
     leaveService
-      . postAvail(data)
+      .postAvail(data)
       .then((_) => {
         setOpen("");
         setSelectType("");
@@ -117,7 +117,7 @@ export default function Availcompoff() {
       .catch((err) => {
         console.error(err);
       });
-  }
+  };
 
   const getOptions = () => {
     leaveService
@@ -139,8 +139,13 @@ export default function Availcompoff() {
         sx={{ width: "5%" }}
         onClick={handleClickOpen}
         // style={{position:"relative",top:"48px"}}
-        style={{ top: "48px",width:"190px",backgroundColor:"#ec407a",color:"white" }}
-        startIcon={<AddBoxIcon/>}
+        style={{
+          top: "38px",
+          width: "190px",
+          backgroundColor: "#ec407a",
+          color: "white",
+        }}
+        startIcon={<AddBoxIcon />}
       >
         Avail Compoff
       </Button>
@@ -160,18 +165,29 @@ export default function Availcompoff() {
             
             }}
           > */}
-            <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": {
+                m: 0,
+                width: "96%",
+                marginLeft: "1ch",
+                marginTop: "1ch",
+              },
+            }}
+          >
+            <Chip
+              label=" Avail Compoff"
+              variant="outlined"
+              style={{
+                marginLeft: "27%",
+                width: "240px",
+                marginBottom: "10px",
+                fontSize: "20px",
+                fontWeight: "600",
               }}
-            >
-              <Typography
+            />
+            {/* <Typography
                 style={{
                   padding: 5,
                   backgroundColor: "#f57f17",
@@ -182,77 +198,76 @@ export default function Availcompoff() {
                 variant="h5"
               >
                 Avail Compoff
-              </Typography>
+              </Typography> */}
 
-              <Typography>Select Type</Typography>
-              <Select
+            <Typography>Select Type</Typography>
+            <Select
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              name="Select Type"
+              label="Select Type"
+              value={selectType}
+              onChange={(e) => setSelectType(e.target.value)}
+              required
+            >
+              {options.leave_type.choices.map((name) => (
+                <MenuItem value={name.value}>{name.display_name}</MenuItem>
+              ))}
+            </Select>
+
+            <Typography>From Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="Select Type"
-                label="Select Type"
-                value={selectType}
-                onChange={(e) => setSelectType(e.target.value)}
+                label="Form Date"
+                value={Fromdate}
+                onChange={(e) => setFromdate(e.target.value)}
+                onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
                 required
-              >
-                {options.leave_type.choices.map((name) => (
-                  <MenuItem  value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
-
-              <Typography>From Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  label="Form Date"
-                  value={Fromdate}
-                  onChange={(e) => setFromdate(e.target.value)}
-                  onChange={handleChange1}
-                  renderInput={(params) => <TextField {...params} />}
-                  required
-                />
-              </LocalizationProvider>
-
-              <Typography>To Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  label="To Date"
-                  value={Todate}
-                  onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange2}
-                  renderInput={(params) => <TextField {...params} />}
-                  required
-                />
-              </LocalizationProvider>
-
-              <Typography>Comment</Typography>
-              <TextareaAutosize
-                label="Hardware Requirement"
-                aria-label="minimum height"
-                minRows={3}
-                //   placeholder="Hardware Requirement"
-                style={{ width: "96%" }}
-                variant="outlined"
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
               />
-            </Box>
-           
-               
+            </LocalizationProvider>
+
+            <Typography>To Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="To Date"
+                value={Todate}
+                onChange={(e) => setTodate(e.target.value)}
+                onChange={handleChange2}
+                renderInput={(params) => <TextField {...params} />}
+                required
+              />
+            </LocalizationProvider>
+
+            <Typography>Comment</Typography>
+            <TextareaAutosize
+              label="Hardware Requirement"
+              aria-label="minimum height"
+              minRows={3}
+              //   placeholder="Hardware Requirement"
+              style={{ width: "96%" }}
+              variant="outlined"
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+            />
+          </Box>
+
           {/* </Card> */}
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={handleClickClose} variant="contained">
+          <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
             Cancel
           </Button>
-          <Button variant="contained" onClick={onSubmitHandle}>Apply</Button>
+          <Button  style={{ backgroundColor: "#20ad96", color: "white" }} onClick={onSubmitHandle}>
+            Apply
+          </Button>
         </DialogActions>
       </BootstrapDialog>
     </div>

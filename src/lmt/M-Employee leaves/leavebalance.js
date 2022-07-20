@@ -5,6 +5,7 @@ import Button from "@mui/material/Button";
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Card from "@mui/material/Card";
+import Chip from "@mui/material/Chip";
 
 export default function Leavebalance() {
     return (
@@ -21,7 +22,19 @@ export default function Leavebalance() {
                 },
               }}
             >
-              <Typography
+               <Chip
+              label="Employee Leave Balance"
+              variant="outlined"
+              style={{
+                marginLeft: "15%",
+                width: "340px",
+                marginBottom: "10px",
+                fontSize: "20px",
+                fontWeight: "600",
+                // backgroundColor:"#80deea"
+              }}
+            />
+              {/* <Typography
                 style={{
                   padding: 10,
                   backgroundColor: "#f57f17",
@@ -32,7 +45,7 @@ export default function Leavebalance() {
                 variant="h5"
               >
                 Employee Leave Balance
-              </Typography>
+              </Typography> */}
                 <div>
               <Typography>Search Employee</Typography>
               <TextField

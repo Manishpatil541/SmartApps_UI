@@ -20,11 +20,12 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
 import moment from "moment";
-import LeaveHistory from "./leavehistory"
-import AddBoxIcon from '@mui/icons-material/AddBox';
+import LeaveHistory from "./leavehistory";
+import AddBoxIcon from "@mui/icons-material/AddBox";
+import Chip from "@mui/material/Chip";
 
- 
-import refresh from "./leavehistory"
+// import LeaveHistory from "./leavehistory";
+import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -63,9 +64,8 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired,
 };
 
-const leaveService = new LeaveService()
-export default function Fullday( ) {
-   
+const leaveService = new LeaveService();
+export default function Fullday() {
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = useState("");
   const [Fromdate, setFormdate] = useState(null);
@@ -80,13 +80,11 @@ export default function Fullday( ) {
   });
 
   const onSubmitHandle = () => {
-   
     const data = {
       leave_type: SelectType,
       from_date: newDate,
       to_date: newDate1,
       comment: comment,
-      
     };
     leaveService
       .postLeaveDetails(data)
@@ -96,13 +94,11 @@ export default function Fullday( ) {
         setFormdate("");
         setTodate("");
         setcomment("");
-    
- 
       })
       .catch((err) => {
         console.error(err);
       });
-    setInterval("window.location.reload(true);",100);
+    setInterval("window.location.reload(true);", 100);
   };
 
   const getOptions = () => {
@@ -128,7 +124,6 @@ export default function Fullday( ) {
 
   const handleClickOpen = () => {
     setOpen(true);
-     
   };
   const handleClickClose = () => {
     setOpen(false);
@@ -136,8 +131,13 @@ export default function Fullday( ) {
 
   return (
     <div>
-      <Button variant="outlined" onClick={handleClickOpen} startIcon={<AddBoxIcon/>}
-      sx={{width:"160px",backgroundColor:"#ec407a",color:"white"}} className="a">
+      <Button
+        variant="outlined"
+        onClick={handleClickOpen}
+        startIcon={<AddBoxIcon />}
+        sx={{ width: "160px", backgroundColor: "#ec407a", color: "white" }}
+        className="a"
+      >
         Full day
       </Button>
       <BootstrapDialog
@@ -146,22 +146,31 @@ export default function Fullday( ) {
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-       
       >
-        <DialogContent dividers >
-        
-            <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
+        <DialogContent dividers>
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": {
+                m: 0,
+                width: "96%",
+                marginLeft: "1ch",
+                marginTop: "1ch",
+              },
+            }}
+          >
+            <Chip
+              label="Full Day Leave Application"
+              variant="outlined"
+              style={{
+                marginLeft: "20%",
+                width: "340px",
+                marginBottom: "10px",
+                fontSize: "20px",
+                fontWeight: "600",
               }}
-            >
-              <Typography
+            />
+            {/* <Typography
                 style={{
                   padding: 10,
                   backgroundColor: "#e0e0e0",
@@ -173,81 +182,87 @@ export default function Fullday( ) {
                 variant="h5"
               >
                 Full Day Leave Application
-              </Typography>
+              </Typography> */}
 
-              <Typography>Select Type</Typography>
-              <Select
+            <Typography>Select Type</Typography>
+            <Select
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              name="Select Type"
+              label="Select Type"
+              value={SelectType}
+              onChange={(e) => setSelectType(e.target.value)}
+              required
+            >
+              {options.leave_type.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+
+            <Typography>From Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="Select Type"
-                label="Select Type"
-                value={SelectType}
-                onChange={(e) => setSelectType(e.target.value)}
+                name="Form Date"
+                label="Form Date"
+                type="date"
+                value={Fromdate}
+                //  onChange={(e) => setFormdate(e.target.value)}
+                onChange={handleChange}
+                renderInput={(params) => <TextField {...params} />}
                 required
-              >
-                {options.leave_type.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
-
-              <Typography>From Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  name="Form Date"
-                  label="Form Date"
-                  type="date"
-                  value={Fromdate}
-                  //  onChange={(e) => setFormdate(e.target.value)}
-                  onChange={handleChange}
-                  renderInput={(params) => <TextField {...params} />}
-                  required
-                />
-              </LocalizationProvider>
-
-              <Typography>To Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  label="To Date"
-                  value={Todate}
-                  // onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange1}
-                  renderInput={(params) => <TextField {...params} />}
-                  required
-                />
-              </LocalizationProvider>
-              <Typography>Comment</Typography>
-              <TextareaAutosize
-                label="Hardware Requirement"
-                aria-label="minimum height"
-                minRows={3}
-                //   placeholder="Hardware Requirement"
-                style={{ width: "96%" }}
-                variant="outlined"
-                value={comment}
-                onChange={(e) => setcomment(e.target.value)}
               />
-            </Box>
-          
+            </LocalizationProvider>
+
+            <Typography>To Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="To Date"
+                value={Todate}
+                // onChange={(e) => setTodate(e.target.value)}
+                onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
+                required
+              />
+            </LocalizationProvider>
+            <Typography>Comment</Typography>
+            <TextareaAutosize
+              label="Hardware Requirement"
+              aria-label="minimum height"
+              minRows={3}
+              //   placeholder="Hardware Requirement"
+              style={{ width: "96%" }}
+              variant="outlined"
+              value={comment}
+              onChange={(e) => setcomment(e.target.value)}
+            />
+          </Box>
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={handleClickClose} variant="contained">
+          <Button
+            autoFocus
+            onClick={handleClickClose}
+            style={{ backgroundColor: "#57C4BE", color: "white" }}
+          >
             Cancel
           </Button>
-          <Button autoFocus onClick={onSubmitHandle}        variant="contained">
+          <Button
+            autoFocus
+            onClick={onSubmitHandle}
+            style={{ backgroundColor: "#20ad96", color: "white" }}
+          >
             Apply
           </Button>
         </DialogActions>
       </BootstrapDialog>
-    
     </div>
   );
 }

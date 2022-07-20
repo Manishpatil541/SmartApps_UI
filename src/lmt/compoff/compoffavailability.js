@@ -23,7 +23,7 @@ export default function Compoffavailability() {
   // console.log(res)
   return (
     <div>
-       <Chip label=" Applied Compoff History" variant="outlined"  style={{marginLeft:"43%",width:"270px",
+       <Chip label=" Compoff Availability" variant="outlined"  style={{marginLeft:"43%",width:"270px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
       {/* <Typography
           style={{ 

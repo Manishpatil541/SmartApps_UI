@@ -78,9 +78,9 @@ function Mcompoffleaveapprovals()
                 
              <label  style={{position:"relative",left:"20px",top:"18px"}}>(OR)</label>
               <TextField     style={{marginLeft:"40px"}}    id="outlined-basic" label="Employee Id" variant="outlined" />
-              <Button style={{width:'100px'  ,color:"white",marginLeft:"540px",bottom:"40px",backgroundColor:"#3cb46e"}}  >Search</Button>
+              <Button style={{width:'100px'  ,color:"white",marginLeft:"540px",bottom:"40px",backgroundColor:"#20ad96"}}  >Search</Button>
            
-           <Button     style={{width:'100px'  ,color:"white",marginLeft:"660px",bottom:"74px",backgroundColor:"#3cb46e"}}   >Download</Button>
+           <Button     style={{width:'100px'  ,color:"white",marginLeft:"660px",bottom:"74px",backgroundColor:"#20ad96"}}   >Download</Button>
               </div>
 
                <Typography>From date</Typography>
