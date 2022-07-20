@@ -8,6 +8,7 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField } from "@mui/material";
 import { useState } from "react";
 import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
 
 export default function Leavereports() {
     const [Fromdate, setFormdate] = useState(null);
@@ -37,7 +38,19 @@ export default function Leavereports() {
                 },
               }}
             >
-              <Typography
+              <Chip
+              label="Employee Leave Reports"
+              variant="outlined"
+              style={{
+                marginLeft: "15%",
+                width: "340px",
+                marginBottom: "10px",
+                fontSize: "20px",
+                fontWeight: "600",
+                // backgroundColor:"#80deea"
+              }}
+            />
+              {/* <Typography
                 style={{
                   padding: 10,
                   backgroundColor: "#f57f17",
@@ -48,7 +61,7 @@ export default function Leavereports() {
                 variant="h5"
               >
                 Employee Leave Reports
-              </Typography>
+              </Typography> */}
 
               <Typography>Search Employee</Typography>
               <Select
@@ -121,8 +134,8 @@ export default function Leavereports() {
               >
               </Select>
             </Box>
-            <Button variant="contained" sx={{top:"5px",left:"30%"}}>submit</Button>
-            <Button variant="contained" sx={{top:"5px",marginLeft:"34%"}}>Generate excel report</Button>
+            <Button sx={{top:"5px",left:"36%", backgroundColor: "#20ad96", color: "white" }}>submit</Button>
+            <Button sx={{top:"5px",marginLeft:"39%", backgroundColor: "#20ad96", color: "white"}}>Generate excel report</Button>
             </Card>
         </div>
     )

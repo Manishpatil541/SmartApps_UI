@@ -166,7 +166,7 @@ export default function InOuttime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',color:"white",marginLeft:"100px",backgroundColor:"#3cb46e"}}  onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button  style={{width:'180px',color:"white",marginLeft:"100px",backgroundColor:"#20ad96"}}  onClick={onSubmitHandle} >Send for Approval</Button>
              
                </Box>
           </Card>

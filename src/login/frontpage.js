@@ -31,21 +31,21 @@ const FrontPage = () => {
           },
         }}
       >
-        <Paper elevation={6} onClick={(_) => navigate("/crm")} sx={{ bgcolor: "primary.dark", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
+        <Paper elevation={6} onClick={(_) => navigate("/crm")} sx={{ bgcolor: "primary.dark",color:"white", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
           <Typography variant="h5">
             Customer Relationship Managment System
           </Typography>
         </Paper>
-        <Paper elevation={6} onClick={() => navigate("/pmt/projecreate")} sx={{ bgcolor: "primary.dark", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
+        <Paper elevation={6} onClick={() => navigate("/pmt/projecreate")} sx={{ bgcolor: "primary.dark",color:"white", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
           <Typography variant="h5">Project Managment System</Typography>
         </Paper>
-        <Paper elevation={6} onClick={() => navigate("/lmt")} sx={{ bgcolor: "primary.dark", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}>
+        <Paper elevation={6} onClick={() => navigate("/lmt")} sx={{ bgcolor: "primary.dark" ,color:"white", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}>
           <Typography variant="h5">Leave Managment System</Typography>
         </Paper>
         <Paper
           elevation={9}
           onClick={() => { }}
-          sx={{ bgcolor: "primary.dark", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}
+          sx={{ bgcolor: "primary.dark" ,color:"white", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}
         >
           <Typography variant="h5">Miscellaneous Tools</Typography>
         </Paper>

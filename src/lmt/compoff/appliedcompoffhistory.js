@@ -7,8 +7,8 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Typography } from "@mui/material";
-import  LeaveService from '../lmtservices'
-import Chip from '@mui/material/Chip';
+import LeaveService from "../lmtservices";
+import Chip from "@mui/material/Chip";
 
 const compoffservice = new LeaveService();
 export default function Appliedcompoffhistory() {
@@ -23,8 +23,17 @@ export default function Appliedcompoffhistory() {
   // console.log(res)
   return (
     <div>
-       <Chip label=" Applied Compoff History" variant="outlined"  style={{marginLeft:"43%",width:"270px",
-      marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
+      <Chip
+        label=" Applied Compoff History"
+        variant="outlined"
+        style={{
+          marginLeft: "43%",
+          width: "270px",
+          marginBottom: "10px",
+          fontSize: "20px",
+          fontWeight: "600",
+        }}
+      />
       <TableContainer component={Paper}>
         {/* <Typography
           style={{
@@ -35,16 +44,46 @@ export default function Appliedcompoffhistory() {
         >
           Applied Compoff History
         </Typography> */}
-        <Table sx={{ minWidth: 650, }} aria-label="simple table">
+        <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
-            <TableRow sx={{backgroundColor:"#eceff1"}}>
+            <TableRow sx={{ backgroundColor: "#eceff1" }}>
               {/* <TableCell>ID</TableCell> */}
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600" ,color:"black"}}>Compoff Status</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" ,color:"black"}}>Date of Expiry</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" ,color:"black"}}>Leave Collapsed</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" ,color:"black"}}>comment</TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                Leave Type
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                Compoff Status
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                Date
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                Date of Expiry
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                Leave Collapsed
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                comment
+              </TableCell>
             </TableRow>
           </TableHead>
 
@@ -58,10 +97,16 @@ export default function Appliedcompoffhistory() {
                     {Compoffdetail.id}
                   </TableCell> */}
                   <TableCell align="left">{Compoffdetail.leave_type}</TableCell>
-                  <TableCell align="left">{Compoffdetail.compoffc_status}</TableCell>
+                  <TableCell align="left">
+                    {Compoffdetail.compoffc_status}
+                  </TableCell>
                   <TableCell align="right">{Compoffdetail.date}</TableCell>
-                  <TableCell align="right">{Compoffdetail.date_of_expiry}</TableCell>
-                  <TableCell align="right">{Compoffdetail.leave_collapsed}</TableCell>
+                  <TableCell align="right">
+                    {Compoffdetail.date_of_expiry}
+                  </TableCell>
+                  <TableCell align="right">
+                    {Compoffdetail.leave_collapsed}
+                  </TableCell>
                   <TableCell align="right">{Compoffdetail.comment}</TableCell>
                 </TableRow>
               );

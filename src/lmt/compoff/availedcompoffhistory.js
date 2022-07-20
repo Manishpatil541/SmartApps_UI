@@ -23,7 +23,7 @@ export default function Availedcompoffhistory() {
   // console.log(res)
   return (
     <div>
-       <Chip label=" Applied Compoff History" variant="outlined"  style={{marginLeft:"43%",width:"270px",
+       <Chip label=" Availed Compoff History" variant="outlined"  style={{marginLeft:"43%",width:"270px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
       <TableContainer component={Paper}>
         {/* <Typography

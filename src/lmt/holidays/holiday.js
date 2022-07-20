@@ -51,11 +51,16 @@ function createData(s_no,holiday, date, month, day ) {
   }
   
   const rows = [
-    createData(1, "NewYear", 1, "January", "Friday"),
-    createData(2, "MakarSankranti", 14, "January", "Thursday"),
-    createData(3, "RepublicDay", 26, "January", "Tuesday"),
+    createData(1, "Sankranti/pongal", 14, "January", "Friday"),
+    // createData(2, "MakarSankranti", 14, "January", "Thursday"),
+    createData(2, "RepublicDay", 26, "January", "Tuesday"),
     createData(3, "GoodFriday", 2, "April", "Friday"),
-    createData(5, "Ugadi", 13, "April", "Tuesday"),
+    createData(4, "Ramadan", 3, "may", "Tuesday"),
+    createData(5, "Independence Day", 15, "August", "Monday"),
+    createData(6, "Ganesh chaturthi", 31, "August", "Wednesday"),
+    createData(7, "Dasara", 5, "October", "Wednesday"),
+    createData(8, "Deepavali", 24, "October", "Monday"),
+    createData(9, "Kannada Rajyotsava", 1, "November", "Tuesday"),
   ];
   
 export default function Holiday() {
@@ -75,17 +80,17 @@ export default function Holiday() {
       </Box>
       <TabPanel value={value} index={0}>
       <Card
-            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto", }}
+            style={{ maxWidth: 600, padding: "20px 5px", margin: "0 auto", }}
           >
     <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 650 }} aria-label="simple table">
+      <Table sx={{ minWidth: 550 }} aria-label="simple table">
         <TableHead>
           <TableRow sx={{backgroundColor:"#f57f17"}}>
-            <TableCell>S.NO</TableCell>
-            <TableCell align="right">Holiday</TableCell>
-            <TableCell align="right">Date</TableCell>
-            <TableCell align="right">Month</TableCell>
-            <TableCell align="right">Day</TableCell>
+            <TableCell  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>S.NO</TableCell>
+            <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Holiday</TableCell>
+            <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Date</TableCell>
+            <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Month</TableCell>
+            <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Day</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>

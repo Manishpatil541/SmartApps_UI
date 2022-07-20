@@ -163,9 +163,9 @@ export default function Mcompoffleavereport()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <Button    style={{width:'100px'  ,color:"white",marginLeft:"340px ",top:" 6px",backgroundColor:"#3cb46e"}}  >Search</Button>
+          <Button    style={{width:'100px'  ,color:"white",marginLeft:"340px ",top:" 6px",backgroundColor:"#20ad96"}}  >Search</Button>
            
-           <Button    style={{width:'100px'  ,color:"white",marginLeft:"20px ",top:" 6px",backgroundColor:"#3cb46e"}}   >Download</Button>  
+           <Button    style={{width:'100px'  ,color:"white",marginLeft:"20px ",top:" 6px",backgroundColor:"#20ad96"}}   >Download</Button>  
             </Box>
             </Card>
         </div>

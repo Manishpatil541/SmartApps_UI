@@ -14,6 +14,7 @@ import { Select, TextareaAutosize, TextField } from "@mui/material";
 import Leavereports from './leavereports'
 import Leavebalance from './leavebalance'
 import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -75,7 +76,8 @@ export default function Leaveapproval() {
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",border:"1px solid black" }}>
+        <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",
+        border:"1px solid black" }}>
       <Box
               component="form"
               sx={{
@@ -87,7 +89,19 @@ export default function Leaveapproval() {
                 },
               }}
             >
-              <Typography
+              <Chip
+              label="Employee Leave Approvals"
+              variant="outlined"
+              style={{
+                marginLeft: "15%",
+                width: "340px",
+                marginBottom: "10px",
+                fontSize: "20px",
+                fontWeight: "600",
+                // backgroundColor:"#056449"
+              }}
+            />
+              {/* <Typography
                 style={{
                   padding: 10,
                   backgroundColor: "#f57f17",
@@ -98,7 +112,7 @@ export default function Leaveapproval() {
                 variant="h5"
               >
                 Employee Leave Approvals
-              </Typography>
+              </Typography> */}
                 <div>
               <Typography>Search Employee</Typography>
               <TextField

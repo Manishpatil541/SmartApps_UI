@@ -144,7 +144,7 @@ Out Time
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',backgroundColor:"#2196f3" ,color:"white",marginLeft:"100px",backgroundColor:"#3cb46e"}}  onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button  style={{width:'180px',backgroundColor:"#20ad96" ,color:"white",marginLeft:"100px" }}  onClick={onSubmitHandle} >Send for Approval</Button>
              
                </Box>
           </Card>

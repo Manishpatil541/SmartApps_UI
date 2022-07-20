@@ -41,7 +41,7 @@ import India from "./holidays/india";
 import Leaveapproval from './M-Employee leaves/leaveapproval'
 
 import Swipe from "./Forgotswipe/Forgotswipe";
-import Timesheet from "./Timesheet/timesheet";
+import Timesheet from './Timesheet/timesheet'
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
 import MForgotSwipe  from  "./M-Forgotswipe/M-forgotswipe"
 import Mcompoff from "./M_Compoff/M-Compoff"
@@ -63,7 +63,7 @@ function LmtApp() {
           <Route path="createLeaves" element={<CreateLeaves />} />
           <Route path="applycompoff" element={<Applycompoff />} />
           <Route path="india" element={<India />} />
-          <Route path="timesheet" element={<Timesheet />} />
+          <Route path="Timesheet" element={<Timesheet />} />
 
           <Route path="Swipe" element={<Swipe />} />
           <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} />

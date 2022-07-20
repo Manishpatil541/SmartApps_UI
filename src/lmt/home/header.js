@@ -6,7 +6,7 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import "./header.css"
 import logo from "../../../src/assets/smartenovations.png";
-import GridViewIcon from '@mui/icons-material/GridView';
+import Nav from "../leaves/nav"
 
 const Header = () => {
   const navigate = useNavigate();
@@ -53,7 +53,7 @@ const Header = () => {
       command: () => navigate("/lmt/Swipe"),
     },
     {
-      label: "TimeSheet",
+      label: "Timesheet",
       command: () => navigate("/lmt/Timesheet"),
     },
     {
@@ -108,6 +108,7 @@ const Header = () => {
     <div>
       <div className="card" >
         <Menubar model={items} start={start}  />
+       <Nav />
       </div>
     </div>
   );

@@ -21,6 +21,8 @@ import Paper from '@mui/material/Paper';
 // import { Divider } from 'primereact/divider';
 import Table2 from './table2';
 import Table3 from './table3';
+import "./ProjectReport.css"
+
 
 const projectService = new ProjectService();
 
@@ -196,7 +198,7 @@ function ProjectReport() {
               sx={{ fontSize: "15px", fontWeight: "60px" }}>Start Date</InputLabel>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
-                label="To Date"
+                label=" "
                 sx={{ backgroundColor: "white" }}
                 value={toDate}
                 // onChange={(e) => setToDate(e.target.value)}
@@ -213,7 +215,7 @@ function ProjectReport() {
               sx={{ fontSize: "15px", fontWeight: "60px" }}>To Date</InputLabel>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
-                label="To Date"
+                label=" "
                 sx={{ width: "450px" }}
                 value={toDate}
                 width="450px"
