@@ -75,11 +75,15 @@ span .p-badge {
  .b:hover{
   background-color: hsl(165, 90%, 28%);
 }
-.aside
+ 
+.ab
 {
-  border: 1px solid #ffffff;
-  
-width:300px;
+  position: relative;
+  left:760px;
+  text-decoration: none;
+  color: white;
+  font-size: 30px;
+  font-family: "Raleway Regular";
 }
   
  

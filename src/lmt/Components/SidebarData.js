@@ -3,124 +3,196 @@ import * as FaIcons from 'react-icons/fa';
 import * as AiIcons from 'react-icons/ai';
 import * as IoIcons from 'react-icons/io';
 import * as RiIcons from 'react-icons/ri';
+ 
 
-export const SidebarData = [
+export const SidebarData = [  
   {
-    title: 'Leaves',
-    path:  "",
-    // icon: <AiIcons.AiFillHome />,
+ 
+    title: 'Employee',
+    path:  '',
+    icon: <AiIcons.AiFillHome />,
     iconClosed: <RiIcons.RiArrowDownSFill />,
     iconOpened: <RiIcons.RiArrowUpSFill />,
 
-    
+   subNav: [
+      {
+        title: 'Leaves',
+        path: '/lmt/createLeaves',
+        icon: <AiIcons.AiFillCalendar />,
+        
+     
+      },
 
-    subNav: [
-      // {
-      //   title: 'Leaves',
-      //   path: 'Overview/',
-      //   // icon: <IoIcons.IoIosPaper />
-      // },
       {
-        title: 'Leave Application',
-        path: '/overview/revenue',
-        // icon: <IoIcons.IoIosPaper />
+        title: 'Compoff',
+        path: '/lmt/Applycompoff',
+        icon: <AiIcons.AiFillAliwangwang />,
+     
+      
       },
+   
       {
-        title: 'Fullday',
-        path: '/overview/revenue',
-        // icon: <IoIcons.IoIosPaper />
+        title: 'ForgotSwipe',
+        path: '/lmt/Swipe',
+        icon: <AiIcons.AiFillAliwangwang />,
+     
+      
+      }, 
+      
+      {
+        title: 'Holidays',
+        path: '/lmt/India',
+        icon: <AiIcons.AiFillAliwangwang />,
+     
+      
+      }, 
+      {
+        title: 'TimeSheet',
+        path: '/lmt/Timesheet',
+        icon: <AiIcons.AiFillAliwangwang />,
+     
+      
       },
-      {
-        title: 'Halfday',
-        path: '/overview/revenue',
-        // icon: <IoIcons.IoIosPaper />
-      },
-      {
-        title: 'Leave Availability',
-        path: '/overview/revenue',
-        // icon: <IoIcons.IoIosPaper />
-      }
+       
     ]
   
   },
-  {
-    title: 'Compoff',
-    path: '',
-    // icon: <IoIcons.IoIosPaper />,
-    iconClosed: <RiIcons.RiArrowDownSFill />,
-    iconOpened: <RiIcons.RiArrowUpSFill />,
+  // {
+ 
+  //   title: 'Manager',
+  //   path:  '',
+  //   icon: <AiIcons.AiOutlineMan />,
+  //   iconClosed: <RiIcons.RiArrowDownSFill />,
+  //   iconOpened: <RiIcons.RiArrowUpSFill />,
 
-    subNav: [
-      {
-        title: 'Apply Compoff',
-        path: '/reports/reports1',
-        // icon: <IoIcons.IoIosPaper />,
-        cName: 'sub-nav'
-      },
-      {
-        title: 'Avail Compoff',
-        path: '/reports/reports2',
-        // icon: <IoIcons.IoIosPaper />,
-        cName: 'sub-nav'
-      },
-      {
-        title: 'Compoff Availability',
-        path: '/reports/reports3',
-        // icon: <IoIcons.IoIosPaper />
-      }
-    ]
-  },
-  {
-    title: 'Forgot Swipe',
-    path: '',
-    // icon: <FaIcons.FaCartPlus />,
-    iconClosed: <RiIcons.RiArrowDownSFill />,
-    iconOpened: <RiIcons.RiArrowUpSFill />,
+  //  subNav: [
+  //     {
+  //       title: 'Emp_Leaves',
+  //       path: '/lmt/createLeaves',
+  //       icon: <AiIcons.  AiFillCalendar />,
+     
+      
+  //     },
 
-    subNav: [
-      {
-        title: 'In Time',
-        // path: '/reports/reports1',
-        // icon: <IoIcons.IoIosPaper />,
-        cName: 'sub-nav'
-      },
-      {
-        title: 'out time',
-        // path: '/reports/reports1',
-        // icon: <IoIcons.IoIosPaper />,
-        cName: 'sub-nav'
-      },
-      {
-        title: 'In out Time',
-        // path: '/reports/reports1',
-        // icon: <IoIcons.IoIosPaper />,
-        cName: 'sub-nav'
-      },
-      {
-        title: 'ODD',
-        // path: '/reports/reports1',
-        // icon: <IoIcons.IoIosPaper />,
-        cName: 'sub-nav'
-      },
-    ]
-  },
-  {
-    title: 'Timesheet',
-    path: '/',
-    // icon: <IoIcons.IoMdPeople />
-  },
-
-  {
-    title: 'Holidays',
-    path: '/team',
-    // icon: <IoIcons.IoMdPeople />
-  },
-
-  {
-    title: 'Leaves',
-    path:  "",
-    // icon: <AiIcons.AiFillHome />,
-    iconClosed: <RiIcons.RiArrowDownSFill />,
-    iconOpened: <RiIcons.RiArrowUpSFill />,
-  }
+  //     {
+  //       title: 'Emp_Compoff',
+  //       path: '/lmt/Applycompoff',
+  //       icon: <AiIcons. AiFillAliwangwang />,
+       
+      
+  //     },
+   
+  //     {
+  //       title: 'Emp_ForgotSwipe',
+  //       path: '/lmt/Swipe',
+  //       icon: <AiIcons. AiFillAliwangwang />,
+     
+      
+  //     }, 
+      
+       
+  //     {
+  //       title: 'Emp_TimeSheet',
+  //       path: '/lmt/Timesheet',
+  //       icon: <AiIcons. AiFillAliwangwang />,
+     
+      
+  //     },
+       
+  //   ]
+  // },
+   
 ];
+
+// import React from "react";
+// import ReactDOM from "react-dom";
+// import Demo from "./demo";
+// import HomeOutlinedIcon from "@material-ui/icons/HomeOutlined";
+// import LocalLibraryOutlinedIcon from "@material-ui/icons/LocalLibraryOutlined";
+// import TrendingUpOutlinedIcon from "@material-ui/icons/TrendingUpOutlined";
+// import DescriptionOutlinedIcon from "@material-ui/icons/DescriptionOutlined";
+
+// export const SidebarData = [
+//   {
+//     icon: <HomeOutlinedIcon />,
+//     title: "Home",
+//     items: []
+//   },
+//   {
+//     icon: <LocalLibraryOutlinedIcon />,
+//     title: "Education",
+//     items: [
+//       {
+//         title: "Technical Analysis",
+//         items: [
+//           {
+//             title: "The Dow Theory",
+//             to: "/thedowtheory"
+//           },
+//           {
+//             title: "Charts & Chart Patterns",
+//             to: "/chart"
+//           },
+//           {
+//             title: "Trend & Trend Lines",
+//             to: "/trendlines"
+//           },
+//           {
+//             title: "Support & Resistance",
+//             to: "/sandr"
+//           }
+//         ]
+//       },
+//       {
+//         title: "Fundamental Analysis",
+//         items: [
+//           {
+//             title: "The Dow Theory1",
+//             to: "/thedowtheory"
+//           },
+//           {
+//             title: "Charts & Chart Patterns",
+//             to: "/chart"
+//           },
+//           {
+//             title: "Trend & Trend Lines",
+//             to: "/trendlines"
+//           },
+//           {
+//             title: "Support & Resistance",
+//             to: "/sandr"
+//           }
+//         ]
+//       },
+//       {
+//         title: "Elliot Wave Analysis",
+//         items: [
+//           {
+//             title: "The Dow Theory",
+//             to: "/thedowtheory"
+//           },
+//           {
+//             title: "Charts & Chart Patterns",
+//             to: "/chart"
+//           },
+//           {
+//             title: "Trend & Trend Lines",
+//             to: "/trendlines"
+//           },
+//           {
+//             title: "Support & Resistance",
+//             to: "/sandr"
+//           }
+//         ]
+//       }
+//     ]
+//   },
+//   {
+//     icon: <TrendingUpOutlinedIcon />,
+//     title: "Options"
+//   },
+//   {
+//     icon: <DescriptionOutlinedIcon />,
+//     title: "Blog"
+//   }
+// ];
