@@ -51,6 +51,7 @@ export default function CreateLeaves() {
   };
 
   return (
+    <div className="leave1"> 
     <Box sx={{ width: "100%" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
@@ -102,5 +103,6 @@ export default function CreateLeaves() {
       </TabPanel>
       {/* <LeaveHistory/> */}
     </Box>
+    </div>
   );
 }

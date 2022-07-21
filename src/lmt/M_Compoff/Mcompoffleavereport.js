@@ -13,6 +13,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import Button from "@mui/material/Button";
+import Chip from '@mui/material/Chip';
 export default function Mcompoffleavereport()
 
 {
@@ -63,18 +64,9 @@ export default function Mcompoffleavereport()
                 },
               }}
             >
-                 <Typography
-                style={{
-                  padding: 10,
-                  backgroundColor: "#e0e0e0",
-                  textAlign: "center",
-                  color: "black",
-                }}
-                gutterBottom
-                variant="h5"
-              >
-              Employee Compoff Leave Report
-              </Typography>
+                    <Chip label= " Employee Compoff Leave Report"  style={{width:"340px",marginLeft:"260px",fontSize:"20px"}}/>
+   
+          
             <FormControl sx={{ m: 1, minWidth: 100 }} style={{marginTop:"20px"}}>
             <InputLabel
               id="demo-simple-select-helper-label"
