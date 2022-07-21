@@ -6,7 +6,9 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import "./header.css"
 import logo from "../../../src/assets/smartenovations.png";
-import Nav from "../leaves/nav"
+ 
+import Sidebar from "../Components/Sidebar";
+import Navbar from "../Components/Navbar";
 
 const Header = () => {
   // const navigate = useNavigate();
@@ -87,10 +89,10 @@ const Header = () => {
 
   return (
     <div>
-      <div className="card" >
+       
         {/* <Menubar model={items} start={start}  /> */}
-       <Nav />
-      </div>
+ <Sidebar/>
+   
     </div>
   );
 };
