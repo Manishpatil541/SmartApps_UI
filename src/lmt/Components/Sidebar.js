@@ -15,7 +15,7 @@ const Nav = styled.div`
   justify-content: flex-start;
   align-items: center;
  
-     
+   
 `;
 
 const NavIcon = styled(Link)`
@@ -31,7 +31,7 @@ const NavIcon = styled(Link)`
 const SidebarNav = styled.nav `
   background: #1A535C;
   width: 250px;
-  height: 820px;
+  height: 620px;
   display: flex;
   justify-content: center;
   position: fixed;
@@ -39,10 +39,14 @@ const SidebarNav = styled.nav `
   left: ${({ sidebar }) => (sidebar ? '0' : '-100%')};
   transition: 350ms;
   z-index: 10;
+ 
+  overflow-y: scroll;
+ 
 `;
 
 const SidebarWrap = styled.div`
   width: 100%;
+   
 `;
 
 const Sidebar = () => {

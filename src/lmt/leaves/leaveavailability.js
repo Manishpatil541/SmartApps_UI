@@ -22,10 +22,10 @@ export default function LeaveAvailability() {
   }, []);
   // console.log(res)
   return (
-    <div>
+    <div >
        <Chip label=" Leave Availability" variant="outlined"  style={{marginLeft:"43%",width:"240px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600" }}/>
-      <TableContainer component={Paper}>
+      <TableContainer component={Paper} style={{width:"800px"}}>
         {/* <Typography
           style={{
             padding: 5,

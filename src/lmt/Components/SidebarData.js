@@ -3,14 +3,16 @@ import * as FaIcons from 'react-icons/fa';
 import * as AiIcons from 'react-icons/ai';
 import * as IoIcons from 'react-icons/io';
 import * as RiIcons from 'react-icons/ri';
+import { classNames } from 'primereact/utils/utils';
  
 
-export const SidebarData = [  
+export const SidebarData = [
+    
+    
   {
  
-
-   
-    title: 'Employee',
+    
+    title: 'Employee  ',
     path:  '',
     icon: <AiIcons.AiFillHome />,
     iconClosed: <RiIcons.RiArrowDownSFill />,
@@ -21,42 +23,121 @@ export const SidebarData = [
         title: 'Leaves',
         path: '/lmt/createLeaves',
         icon: <AiIcons.AiFillCalendar />,
-     
-        
+
+                
       },
 
       {
-        title: 'Compoff',
-        path: '/lmt/Applycompoff',
+        title: 'Halfday',
+        path: '/lmt/createLeaves',
         icon: <AiIcons.AiFillAliwangwang />,
      
       
       },
-   
-      {
-        title: 'ForgotSwipe',
-        path: '/lmt/Swipe',
+    {
+        title: 'Halfday',
+        path: '/lmt/createLeaves',
         icon: <AiIcons.AiFillAliwangwang />,
      
       
-      }, 
-      
-      {
-        title: 'Holidays',
-        path: '/lmt/India',
-        icon: <AiIcons. AiFillAliwangwang />,
-     
-      
-      }, 
-      {
-        title: 'TimeSheet',
-        path: '/lmt/Timesheet',
-        icon: <AiIcons. AiFillAliwangwang />,
-     
-      
       },
+      {
+        title: 'Leave Availability',
+        path: '/lmt/createLeaves',
+        icon: <AiIcons.AiFillCalendar />,
+
+                
+      }, 
        
     ]
+  },
+
+  {
+ 
+
+    title: 'CompOff',
+    path:  '',
+    icon: <AiIcons.AiFillHome />,
+    iconClosed: <RiIcons.RiArrowDownSFill />,
+    iconOpened: <RiIcons.RiArrowUpSFill />,
+    subNav: [
+        {
+          title: 'Apply_Compoff',
+          path: '/lmt/Applycompoff',
+          icon: <AiIcons.AiFillCalendar />,
+  
+                  
+        },
+  
+        {
+          title: 'Available_Compoff',
+          path: '/lmt/Applycompoff',
+          icon: <AiIcons.AiFillAliwangwang />,
+       
+        
+        },
+     
+         
+        {
+            title: 'Compoff_History',
+            path: '/lmt/Applycompoff',
+            icon: <AiIcons.AiFillAliwangwang />,
+         
+          
+          },
+      ]
+  },
+  {
+    title: 'ForgotSwipe',
+    path:  '',
+    icon: <AiIcons.AiFillHome />,
+    iconClosed: <RiIcons.RiArrowDownSFill />,
+    iconOpened: <RiIcons.RiArrowUpSFill />,
+    subNav: [
+        {
+          title: 'ForgotSwipe',
+          path: '/lmt/Swipe',
+          icon: <AiIcons.AiFillCalendar />,
+  
+                  
+        },
+  
+       
+      ]
+  },{
+    title: 'Timesheet',
+    path:  '',
+    icon: <AiIcons.AiFillHome />,
+    iconClosed: <RiIcons.RiArrowDownSFill />,
+    iconOpened: <RiIcons.RiArrowUpSFill />,
+    subNav: [
+        {
+          title: 'Timesheet',
+          path: '/lmt/Timesheet',
+          icon: <AiIcons.AiFillCalendar />,
+  
+                  
+        },
+  
+       
+      ]
+  },{
+    title: 'Holidays',
+    path:  '',
+    icon: <AiIcons.AiFillHome />,
+    iconClosed: <RiIcons.RiArrowDownSFill />,
+    iconOpened: <RiIcons.RiArrowUpSFill />,
+    subNav: [
+        {
+          title: 'Holidays',
+          path: '/lmt/India',
+          icon: <AiIcons.AiFillCalendar />,
+  
+                  
+        },
+  
+       
+      ]
   },
   {
  
