@@ -39,7 +39,7 @@ export default function LeaveHistory() {
           
         }}
       />
-      <TableContainer component={Paper}>
+      <TableContainer component={Paper} style={{width:"1320px"}}>
         {/* <Typography
           style={{
             padding: 5,
@@ -72,28 +72,40 @@ export default function LeaveHistory() {
                 Leave Type
               </TableCell>
               <TableCell
-                align="right"
+                align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
                 From Date
               </TableCell>
               <TableCell
-                align="right"
+                align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
                 To Date
               </TableCell>
               <TableCell
-                align="right"
+                align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
                 Leave
               </TableCell>
               <TableCell
-                align="right"
+                align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
                 comment
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                comment1
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                comment2
               </TableCell>
             </TableRow>
           </TableHead>
@@ -106,10 +118,14 @@ export default function LeaveHistory() {
                     {Leavedetail.employee_name}
                   </TableCell>
                   <TableCell align="left">{Leavedetail.leave_type}</TableCell>
-                  <TableCell align="right">{Leavedetail.from_date}</TableCell>
-                  <TableCell align="right">{Leavedetail.to_date}</TableCell>
-                  <TableCell align="right">{Leavedetail.leave}</TableCell>
-                  <TableCell align="right">{Leavedetail.comment}</TableCell>
+                  <TableCell align="left">{Leavedetail.from_date}</TableCell>
+                  <TableCell align="left">{Leavedetail.to_date}</TableCell>
+                  <TableCell align="left">{Leavedetail.leave}</TableCell>
+                  <TableCell align="left">{Leavedetail.comment}</TableCell>
+
+                  
+                  <TableCell align="left">{Leavedetail.comment}</TableCell>
+                  <TableCell align="left">{Leavedetail.comment}</TableCell>
                 </TableRow>
               );
             })}

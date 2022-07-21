@@ -6,7 +6,8 @@ import * as AiIcons from 'react-icons/ai';
 import { SidebarData } from './SidebarData';
 import SubMenu from './SubMenu';
 import { IconContext } from 'react-icons/lib';
-
+ 
+ 
 const Nav = styled.div`
   background: blue;
   height: 80px;
@@ -34,7 +35,7 @@ const SidebarNav = styled.nav `
   display: flex;
   justify-content: center;
   position: fixed;
-  top: 0;
+  top: 20;
   left: ${({ sidebar }) => (sidebar ? '0' : '-100%')};
   transition: 350ms;
   z-index: 10;
@@ -45,9 +46,9 @@ const SidebarWrap = styled.div`
 `;
 
 const Sidebar = () => {
-  const [sidebar, setSidebar] = useState(false);
+  const [sidebar, setSidebar] = useState(true);
 
-  const showSidebar = () => setSidebar(!sidebar);
+  const showSidebar = () => setSidebar(  );
 
   return (
     <>
@@ -55,17 +56,18 @@ const Sidebar = () => {
         <Nav>
           <NavIcon to='#'>
           
-            <FaIcons.FaBars onClick={showSidebar} />
+            <FaIcons.FaBars   />
           </NavIcon>
           <div className="ab">
                Smart Enovations
            </div>
         </Nav>
         <SidebarNav sidebar={sidebar}>
+            
           <SidebarWrap>
-            <NavIcon to='#'>
+            {/* <NavIcon to='#'>
               <AiIcons.AiOutlineClose onClick={showSidebar} />
-            </NavIcon>
+            </NavIcon> */}
             {SidebarData.map((item, index) => {
               return <SubMenu item={item} key={index} />;
             })}
