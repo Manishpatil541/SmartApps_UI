@@ -39,6 +39,7 @@ import CreateLeaves from "./leaves/leaveapplication";
 import Applycompoff from "./compoff/applycompoff";
 import India from "./holidays/india";
 import Leaveapproval from './M-Employee leaves/leaveapproval'
+import Fullday from './leaves/fullday'
 
 import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from './Timesheet/timesheet'
@@ -71,7 +72,7 @@ function LmtApp() {
           <Route path="MForgotSwipe" element={<MForgotSwipe />} />
           <Route path="leaveapproval" element={<Leaveapproval />} />
           <Route path="Mcompoff" element={<Mcompoff />} />
-          {/* <Route path="halfday" element={<Halfday />} /> */}
+          <Route path="fullday" element={< Fullday />} />
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
         </Route>
       </Routes>

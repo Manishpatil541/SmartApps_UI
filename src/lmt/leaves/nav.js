@@ -1,6 +1,6 @@
 import React from 'react'
 import Sidebar from "../Components/Sidebar"
-import '../home/header.css'
+
 
 function Nav() {
 

@@ -23,31 +23,33 @@ const bull = (
 export default function Navbar() {
   const [enable,setEnable]=useState(false)
   const [leaves,setLeaves]=useState(false)
-  const [compoff,setCompoff]=useState(false)
+  const [leaveapplication,setLeaveapplication]=useState(false)
   console.log("before"+leaves)
   console.log("after"+leaves)
   
   return (
       <div>
          <ButtonAppBar/>
-    <Card  style={{width:"240px",height:"400px",backgroundColor:"#FFFFFF"}}>
+    <Card  style={{width:"240px",height:"900px",backgroundColor:"#FFFFFF",}}>
       
-   <h1> LMT</h1>
+   <Typography sx={{fontSize:"20px",marginLeft:"40px",fontWeight:"bold"}}>LMT</Typography>
         
-    <Button           variant="contained" onClick={()=>setEnable(true )}><KeyboardArrowDownIcon/>Employee</Button> 
+    <Button variant="contained" onClick={()=>setEnable(true )}><KeyboardArrowDownIcon/>Employee</Button> 
     {enable== true?
     (
-      <div     >
+      <div>
 
      
-     <Button variant="contained" onClick={()=>setLeaves(true )}  style={{width:"170px"}}><KeyboardArrowDownIcon/>  Leaves</Button> 
+     <Button variant="contained" onClick={()=>setLeaves(true )}  style={{width:"170px"}}><KeyboardArrowDownIcon/>
+       Leaves</Button> 
      {leaves== true? (
-     <div    >
+       
+     <div>
        <div className="row" style={{width:"180px",marginLeft:"40px"}}>
-     <Button variant="contained"  ><RemoveIcon/><Link href="/lmt/createLeaves"  style={{color:"white"}}> Half day</Link></Button> 
+     <Button variant="contained"  ><RemoveIcon/><Link href="/lmt/Fullday"  style={{color:"white"}}> Full day</Link></Button> 
      
    
-     <Button variant="contained"><RemoveIcon/><Link href="/lmt/createLeaves" style={{color:"white"}}> Full Day</Link></Button>
+     <Button variant="contained"><RemoveIcon/><Link href="/lmt/createLeaves" style={{color:"white"}}> Half Day</Link></Button>
      <Button variant="contained"><RemoveIcon/><Link href="/lmt/createLeaves" style={{color:"white"}}> Leave History</Link></Button> 
   </div>
      </div>):''}

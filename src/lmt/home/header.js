@@ -9,6 +9,7 @@ import logo from "../../../src/assets/smartenovations.png";
  
 import Sidebar from "../Components/Sidebar";
 import Nav from '../leaves/nav';
+import Navbar from '../Components/Navbar'
 
 const Header = () => {
   // const navigate = useNavigate();
@@ -25,7 +26,7 @@ const Header = () => {
    
   //   {
   //     label: " Leaves",
-  //     command: () => navigate("/lmt/createLeaves"),
+  //     command: () => navigate("/lmt/CreateLeaves"),
   //   },
   //   {
   //     label: "Comp-Off",
@@ -91,7 +92,7 @@ const Header = () => {
     <div>
        
         {/* <Menubar model={items} start={start}  /> */}
- <Nav/>
+ <Navbar/>
    
     </div>
   );

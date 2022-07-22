@@ -17,7 +17,7 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 // import Select from '@mui/material/Select';
-import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
+import { Select, TextareaAutosize, TextField, Typography, } from "@mui/material";
 import LeaveService from "../lmtservices";
 import moment from "moment";
 import LeaveHistory from "./leavehistory";
@@ -130,24 +130,8 @@ export default function Fullday() {
   };
 
   return (
-    <div>
-      <Button
-        variant="outlined"
-        onClick={handleClickOpen}
-        startIcon={<AddBoxIcon />}
-        sx={{ width: "160px", backgroundColor: "#ec407a", color: "white" }}
-        className="a"
-      >
-        Full day
-      </Button>
-      <BootstrapDialog
-        onClose={handleClickClose}
-        maxWidth="sm"
-        fullWidth
-        aria-labelledby="customized-dialog-title"
-        open={open}
-      >
-        <DialogContent dividers>
+    <div style={{marginLeft:"420px",position:"relative",bottom:"880px"}}>
+      <Card style={{width:"800px",}}>
           <Box
             component="form"
             sx={{
@@ -163,7 +147,7 @@ export default function Fullday() {
               label="Full Day Leave Application"
               variant="outlined"
               style={{
-                marginLeft: "20%",
+                marginLeft: "30%",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",
@@ -245,7 +229,8 @@ export default function Fullday() {
               onChange={(e) => setcomment(e.target.value)}
             />
           </Box>
-        </DialogContent>
+          </Card>
+        {/* </DialogContent>
         <DialogActions>
           <Button
             autoFocus
@@ -262,7 +247,7 @@ export default function Fullday() {
             Apply
           </Button>
         </DialogActions>
-      </BootstrapDialog>
+      </BootstrapDialog> */}
     </div>
   );
 }
