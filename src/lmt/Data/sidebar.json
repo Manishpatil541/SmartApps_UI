@@ -1,126 +1,129 @@
 [
     {
-        "title": "General",
-        "icon": "bi-gear-fill",
+        "title": "Employee",
+        "icon": "bi-house-fill",
         "childrens": [
             {
-                "title": "Home",
-                "icon": "bi-house-fill",
-                "path": "/"
+                "title": "Leaves",
+                "icon": "bi-phone-fill",
+                "childrens":[
+                    {
+                        "title": "Leave application",
+                        "icon": "bi-info-circle-fill",
+                        "childrens":[
+                            {
+                                "title": "Fullday",
+                                "path": "/about"
+                            },
+                            {
+                            "title": "Halfday",
+                            "path": "/about"
+                        }
+                        ]
+                    }
+                ]
             },
+
             {
-                "title": "About",
+                "title": "Leave Availability",
                 "icon": "bi-info-circle-fill",
                 "path": "/about"
             },
+
             {
-                "title": "Contact",
-                "icon": "bi-phone-fill",
-                "childrens": [
+                "title": "Compoff",
+                "icon": "bi-house-fill",
+                "childrens":[
                     {
-                        "title": "Facebook",
+                        "title": "Apply compoff",
                         "icon": "bi-facebook"
                     },
                     {
-                        "title": "Twitter",
+                        "title": "Availcompoff",
+                        "icon": "bi-facebook"
+                    },
+                    {
+                        "title": "Compoff availability",
+                        "icon": "bi-facebook"
+                    }
+                ]
+            },
+            {
+                "title": "Forgot swipe",
+                "icon": "bi-phone-fill",
+                "childrens": [
+                    {
+                        "title": "In Time",
+                        "icon": "bi-facebook"
+                    },
+                    {
+                        "title": "Out Time",
                         "icon": "bi-twitter"
                     },
                     {
-                        "title": "Instagram",
+                        "title": "In Out Time",
+                        "icon": "bi-instagram"
+                    },
+                    {
+                        "title": "ODD",
                         "icon": "bi-instagram"
                     }
                 ]
             },
             {
-                "title": "FAQ",
+                "title": "Timesheet",
+                "icon": "bi-question-circle-fill"
+            },
+            {
+                "title": "Holidays",
                 "icon": "bi-question-circle-fill"
             }
         ]
     },
+
     {
-        "title": "Account",
-        "icon": "bi-info-circle-fill",
+        "title": "Manager",
+        "icon": "bi-house-fill",
         "childrens": [
             {
-                "title": "Login",
-                "path": "/login"
-            },
-            {
-                "title": "Register",
-                "path": "/register"
-            },
-            {
-                "title": "Forgot Password",
-                "path": "/forgot-password"
-            },
-            {
-                "title": "Reset Password",
-                "path": "/reset-password"
-            }
-        ]
-    },
-    {
-        "title": "Profile",
-        "icon": "bi-person-fill",
-        "childrens": [
-            {
-                "title": "Profile",
-                "path": "/profile"
-            },
-            {
-                "title": "Settings",
-                "childrens": [
+                "title": "Employee leaves",
+                "childrens":[
                     {
-                        "title": "Account",
-                        "path": "/settings/account"
+                        "title": "Employee leaves approval",
+                        "path": "/register"
                     },
                     {
-                        "title": "Billing",
-                        "childrens": [
-                            {
-                                "title": "Payment",
-                                "path": "/settings/billing/payment"
-                            },
-                            {
-                                "title": "Subscription",
-                                "path": "/settings/billing/subscription"
-                            }
-                        ]
+                        "title": "Employee leave reports",
+                        "path": "/register"
                     },
                     {
-                        "title": "Notifications",
-                        "path": "/settings/notifications"
+                        "title": "Employee leaves balance",
+                        "path": "/register"
                     }
                 ]
             },
             {
-                "title": "Logout",
-                "path": "/logout"
-            }
-        ]
-    },
-    {
-        "title": "Advance",
-        "icon": "bi-view-list",
-        "childrens": [
-            {
-                "title": "Search",
-                "path": "/search"
+                "title": "Employee compoff",
+                "childrens":[
+                    {
+                        "title": "Employee compoff approvals",
+                        "path": "/register"
+                    },
+                    {
+                        "title": "Employee compoff leave approvals",
+                        "path": "/register"
+                    }
+                ]
             },
             {
-                "title": "History",
-                "path": "/history"   
+                "title": "Employee Timesheet",
+                "path": "/forgot-password"
+            },
+            {
+                "title": "Employee swipe data",
+                "path": "/reset-password"
             }
         ]
-    },
-    {
-        "title": "Support",
-        "icon": "bi-question-circle-fill",
-        "path": "/support"
-    },
-    {
-        "title": "Report Bug",
-        "icon": "bi-bug",
-        "path": "/report-bug"
     }
+    
 ]
