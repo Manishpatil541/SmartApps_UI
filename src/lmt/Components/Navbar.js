@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
  
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -6,7 +6,11 @@ import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import AddIcon from '@mui/icons-material/Add';
+ 
+import Link from '@mui/material/Link';
+import RemoveIcon from '@mui/icons-material/Remove';
+import ButtonAppBar from './Appbar'
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 const bull = (
     <Box
       component="span"
@@ -17,14 +21,59 @@ const bull = (
   );
   
 export default function Navbar() {
+  const [enable,setEnable]=useState(false)
+  const [leaves,setLeaves]=useState(false)
+  const [compoff,setCompoff]=useState(false)
+  console.log("before"+leaves)
+  console.log("after"+leaves)
+  
   return (
       <div>
-    <Card  style={{width:"300px"}}>
+         <ButtonAppBar/>
+    <Card  style={{width:"240px",height:"400px",backgroundColor:"#FFFFFF"}}>
       
    <h1> LMT</h1>
         
-   <AddIcon/><Button variant="outlined">   >Employee</Button>
+    <Button           variant="contained" onClick={()=>setEnable(true )}><KeyboardArrowDownIcon/>Employee</Button> 
+    {enable== true?
+    (
+      <div     >
+
+     
+     <Button variant="contained" onClick={()=>setLeaves(true )}  style={{width:"170px"}}><KeyboardArrowDownIcon/>  Leaves</Button> 
+     {leaves== true? (
+     <div    >
+       <div className="row" style={{width:"180px",marginLeft:"40px"}}>
+     <Button variant="contained"  ><RemoveIcon/><Link href="/lmt/createLeaves"  style={{color:"white"}}> Half day</Link></Button> 
+     
+   
+     <Button variant="contained"><RemoveIcon/><Link href="/lmt/createLeaves" style={{color:"white"}}> Full Day</Link></Button>
+     <Button variant="contained"><RemoveIcon/><Link href="/lmt/createLeaves" style={{color:"white"}}> Leave History</Link></Button> 
+  </div>
+     </div>):''}
+ 
+ <div className="column">
+   <div className="row" style={{width:"180px"}}>
+     
+      
+     <Button variant="contained"  ><KeyboardArrowDownIcon/>ForgotSwipe</Button>
+     <Button variant="contained" ><KeyboardArrowDownIcon/>Compoff</Button>
+
+      
+     <Button variant="contained">Timesheet</Button>  
+     <Button variant="contained"   >Holidays</Button> 
+     </div> 
+     </div>
+     </div> 
+ 
+     
+    ):console.log("b")
+    }
+
+     
+    
     </Card>
+    
        </div>
   );
 }
