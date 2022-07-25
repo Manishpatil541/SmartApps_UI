@@ -31,7 +31,6 @@ const Header = () => {
            
           // command: () => navigate("/lmt"),
         },
-
       ],
     },
 
@@ -45,20 +44,38 @@ const Header = () => {
     },
     {
       label: "Create Project Code",
-      command: () => navigate("/pmt/createprojectcode"),
+      // command: () => navigate("/pmt/createprojectcode"),
+      items: [
+        {
+          label: "Create Project Code",
+           
+          command: () => navigate("/pmt/createprojectcode"),
+        },
+        {
+          label: "Assign Project Code",
+           
+          command: () => navigate("/pmt/assignprojectcode"),
+        }
+      ]
     },
-    {
-      label: "Assign Project Code",
-      command: () => navigate("/pmt/assignprojectcode"),
-    },
+   
     {
       label: "Project Report",
       command: () => navigate("/pmt/projectreport"),
     },
+    {
+      label: "TimeSheet Activities",
+      command: () => navigate("/pmt/timesheetactivity"),
+      
+    },
+    {
+      label: "Employee Confirmation",
+      // command: () => navigate("/pmt/projectreport"),
+    },
   ];
 
   const start = (
-    <>
+    <div  >
       <img
         alt="logo"
         src={logo}
@@ -69,15 +86,16 @@ const Header = () => {
       <Link className="nav-bar-link" to="/">
         SMART PMT
       </Link>
-    </>
+    </div>
   );
 
   const end = <InputText placeholder="Search" type="text" />;
 
   return (
-    <div>
-      <div className="card" >
-        <Menubar model={items} start={start}  />
+    <div >
+      <div  style={{ width:"100%"  }} className="card" >
+        <Menubar
+        model={items} start={start}  />
       </div>
     </div>
   );

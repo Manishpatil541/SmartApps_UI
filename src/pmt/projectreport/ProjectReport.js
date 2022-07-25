@@ -247,7 +247,7 @@ function ProjectReport() {
      <Grid sx={{ marginLeft:"20px", marginRight:"20px", marginBottom:"40px" }}>
      <Table3/>
      </Grid>
-   
+
       {/* <ReportTable
         projectName={projectName} /> */}
     </div>
@@ -256,3 +256,24 @@ function ProjectReport() {
 
 export default ProjectReport;
 
+
+
+
+// import React from "react";
+
+// export default function ProjectReport() {
+//   const [isOn, setIsOn] = React.useState(false);
+
+//   return (
+//     <>
+//       <input
+//         type="checkbox"
+//         checked={isOn}
+//         onClick={(e) => setIsOn(e.target.val)}
+//       />
+//       <br />
+//       <button onClick={() => setIsOn((prevState) =>
+//         !prevState)}>Toggle</button>
+//     </>
+//   );
+// }

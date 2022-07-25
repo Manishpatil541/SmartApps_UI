@@ -35,7 +35,7 @@ import AssignProjectCode from "./assignprojectcode/AssignProjectCode";
 import ProjectReport from "./projectreport/ProjectReport";
 import ConfirmrProject from "./options/confirmProject";
 import ClosedProjects from "./createproject/closedProjects";
-
+import TimeSheetActivity from "./TimeSheetActivities/TimeSheetActivity";
 
 function PmtApp() {
 
@@ -50,6 +50,7 @@ function PmtApp() {
           <Route path="createprojectcode" element={<CreateProjectCode />} />
           <Route path="assignprojectcode" element={<AssignProjectCode />} />
           <Route path="projectreport" element={<ProjectReport />} />
+          <Route path="timesheetactivity" element={<TimeSheetActivity />} />
           <Route
             path="confirm_project/:projectId"
             element={<ConfirmrProject />}

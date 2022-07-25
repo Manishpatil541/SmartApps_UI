@@ -1,19 +1,20 @@
 import React from "react";
-import { Container, Paper, Typography, TableContainer, TableHead, TablePagination, OutlinedInput, Select } from "@mui/material";
+import { Typography, TableContainer,
+   TableHead, TablePagination, OutlinedInput, Select } from "@mui/material";
 import ProjectService from "../service";
+import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
+import { styled } from '@mui/material/styles';
 import TableCell from '@mui/material/TableCell';
 import Table from '@mui/material/Table';
 import TableRow from '@mui/material/TableRow';
 import TableBody from '@mui/material/TableBody';
 import { useNavigate } from "react-router-dom";
 import CircularProgress from '@mui/material/CircularProgress';
-import Stack from '@mui/material/Stack';
-import DialogueForm from "./Dialog";
 import { Link } from "react-router-dom";
-import { styled, alpha } from '@mui/material/styles';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+
 
 
 const projectService = new ProjectService();
@@ -116,6 +117,7 @@ function ProjectApproval() {
         </Typography>
       </div>
       {isLoading ? <LoadingSpinner /> : " "}
+
       <Table>
         <TableHead>
           <TableRow sx={{
@@ -178,6 +180,7 @@ function ProjectApproval() {
       </Table>
 
     </TableContainer>
+    
   );
 }
 
