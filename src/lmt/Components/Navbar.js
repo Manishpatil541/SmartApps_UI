@@ -11,6 +11,7 @@ import Link from '@mui/material/Link';
 import RemoveIcon from '@mui/icons-material/Remove';
 import ButtonAppBar from './Appbar'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 const bull = (
     <Box
       component="span"
@@ -21,34 +22,39 @@ const bull = (
   );
   
 export default function Navbar() {
-  const [enable,setEnable]=useState(false)
-  const [leaves,setLeaves]=useState(false)
-  const [compoff,setCompoff]=useState(false)
-  console.log("before"+leaves)
-  console.log("after"+leaves)
+  const [enable,setEnable]=useState(true )
+  const [leaves,setLeaves]=useState(true)
+  const [leaveapplication,setLeaveapplication]=useState(true)
+   
   
   return (
-      <div>
-         <ButtonAppBar/>
-    <Card  style={{width:"240px",height:"400px",backgroundColor:"#FFFFFF"}}>
+      <div  >
+         <ButtonAppBar/> 
+    <Card  style={{width:"240px",height:"auto",backgroundColor:"#FFFFFF"}}> 
       
    <h1> LMT</h1>
         
-    <Button           variant="contained" onClick={()=>setEnable(true )}><KeyboardArrowDownIcon/>Employee</Button> 
+    <Button           variant="Outlined" onClick={()=>setEnable(!enable )}>{enable== true?<KeyboardArrowUpIcon/>:<KeyboardArrowDownIcon/>} Employee</Button> 
     {enable== true?
     (
-      <div     >
+      <div>
 
      
-     <Button variant="contained" onClick={()=>setLeaves(true )}  style={{width:"170px"}}><KeyboardArrowDownIcon/>  Leaves</Button> 
+     <Button variant="Outlined" onClick={()=>setLeaves(!leaves )}  style={{width:"170px"}}>{leaves== true?<KeyboardArrowUpIcon/>:<KeyboardArrowDownIcon/>} Leaves</Button> 
      {leaves== true? (
      <div    >
        <div className="row" style={{width:"180px",marginLeft:"40px"}}>
-     <Button variant="contained"  ><RemoveIcon/><Link href="/lmt/createLeaves"  style={{color:"white"}}> Half day</Link></Button> 
+
+     <Button variant="Outlined" onClick={()=>setLeaveapplication(!leaveapplication )} >{leaveapplication== true?<KeyboardArrowUpIcon/>:<KeyboardArrowDownIcon/>}  Leaves Application</Button> 
+     <Button variant="Outlined"><Link href="/lmt/createLeaves" style={{color:"black"}}> Leave Availability</Link></Button>
      
-   
-     <Button variant="contained"><RemoveIcon/><Link href="/lmt/createLeaves" style={{color:"white"}}> Full Day</Link></Button>
-     <Button variant="contained"><RemoveIcon/><Link href="/lmt/createLeaves" style={{color:"white"}}> Leave History</Link></Button> 
+     {leaveapplication== true? (
+   <div>
+
+     <Button variant="Outlined"><Link href="/lmt/createLeaves" style={{color:"black"}}> Full Day</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/createLeaves" style={{color:"black"}}> Half day</Link></Button> 
+    
+     </div>):''}
   </div>
      </div>):''}
  
@@ -56,12 +62,12 @@ export default function Navbar() {
    <div className="row" style={{width:"180px"}}>
      
       
-     <Button variant="contained"  ><KeyboardArrowDownIcon/>ForgotSwipe</Button>
-     <Button variant="contained" ><KeyboardArrowDownIcon/>Compoff</Button>
+     <Button variant="Outlined"  ><KeyboardArrowDownIcon/>ForgotSwipe</Button>
+     <Button variant="Outlined" ><KeyboardArrowDownIcon/>Compoff</Button>
 
       
-     <Button variant="contained">Timesheet</Button>  
-     <Button variant="contained"   >Holidays</Button> 
+     <Button variant="Outlined">Timesheet</Button>  
+     <Button variant="Outlined">Holidays</Button> 
      </div> 
      </div>
      </div> 
