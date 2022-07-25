@@ -21,9 +21,9 @@ const bull = (
   );
   
 export default function Navbar() {
-  const [enable,setEnable]=useState(false)
-  const [leaves,setLeaves]=useState(false)
-  const [leaveapplication,setLeaveapplication]=useState(false)
+  const [enable,setEnable]=useState(true)
+  const [leaves,setLeaves]=useState(true)
+  const [leaveapplication,setLeaveapplication]=useState(true)
   console.log("before"+leaves)
   console.log("after"+leaves)
   
@@ -34,15 +34,21 @@ export default function Navbar() {
       
    <Typography sx={{fontSize:"20px",marginLeft:"40px",fontWeight:"bold"}}>LMT</Typography>
         
-    <Button variant="contained" onClick={()=>setEnable(true )}><KeyboardArrowDownIcon/>Employee</Button> 
+    <Button variant="contained" onClick={()=>setEnable(!enable )}><KeyboardArrowDownIcon/>Employee</Button> 
     {enable== true?
     (
       <div>
 
      
-     <Button variant="contained" onClick={()=>setLeaves(true )}  style={{width:"170px"}}><KeyboardArrowDownIcon/>
+     <Button variant="contained" onClick={()=>setLeaves(!leaves )}  style={{width:"170px"}}><KeyboardArrowDownIcon/>
        Leaves</Button> 
      {leaves== true? (
+       <div>
+
+<Button variant="contained" onClick={()=>setLeaveapplication(!leaveapplication )}  style={{width:"170px"}}><KeyboardArrowDownIcon/>
+Leave application</Button> 
+</div>):''}
+{leaveapplication== true? (
        
      <div>
        <div className="row" style={{width:"180px",marginLeft:"40px"}}>
