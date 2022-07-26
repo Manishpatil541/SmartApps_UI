@@ -63,8 +63,8 @@ export default function Mcompoff() {
   };
 
   return (
-    <div style={{ width:"860px",position:"relative",left:"460px",bottom:"480px"}} className="example2">
-      <Card sx={{ minWidth: 400 ,height:"380px"}}>
+    <div style={{ width:"860px",position:"relative",left:"460px",bottom:"680px"}} className="example2">
+      <Card sx={{ minWidth: 400 ,height:"410px"}}>
        <Box
               component="form"
               sx={{

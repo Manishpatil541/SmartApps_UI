@@ -1,19 +1,20 @@
 import React from "react";
-import { Container, Paper, Typography, TableContainer, TableHead, TablePagination, OutlinedInput, Select } from "@mui/material";
+import { Typography, TableContainer,
+   TableHead, TablePagination, OutlinedInput, Select } from "@mui/material";
 import ProjectService from "../service";
+import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
+import { styled } from '@mui/material/styles';
 import TableCell from '@mui/material/TableCell';
 import Table from '@mui/material/Table';
 import TableRow from '@mui/material/TableRow';
 import TableBody from '@mui/material/TableBody';
 import { useNavigate } from "react-router-dom";
 import CircularProgress from '@mui/material/CircularProgress';
-import Stack from '@mui/material/Stack';
-import DialogueForm from "./Dialog";
 import { Link } from "react-router-dom";
-import { styled, alpha } from '@mui/material/styles';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+
 
 
 const projectService = new ProjectService();
@@ -74,11 +75,16 @@ function ProjectApproval() {
     setIsLoading(true);
     setProjectStatus(e.target.value)
     postData(projectId, e.target.value)
-
+    
   };
 
   function refreshPage() {
-    window.location.reload(false);
+    // window.location.reload(false);
+    projectService
+    .getProjectDetails("/api/project_create/project-create/?project_status__in=Requested")
+    .then((res) =>
+      setProjectDetails(res))
+    .catch((err) => console.error(err));
   }
 
   const postData = (projectId, status) => {
@@ -90,7 +96,7 @@ function ProjectApproval() {
       .then((_) => {
         setProjectStatus("")
         refreshPage(); 
-        // setIsLoading(false) 
+        setIsLoading(false) 
       })
       .catch((err) => {
         console.log(err)
@@ -111,23 +117,24 @@ function ProjectApproval() {
         </Typography>
       </div>
       {isLoading ? <LoadingSpinner /> : " "}
+
       <Table>
         <TableHead>
           <TableRow sx={{
             "& .MuiTableCell-root": {
               fontWeight: 600
             }
-          }} style={{ backgroundColor: "#f9a825", fontWeight: "bold" }}>
-            <TableCell sx={{ fontSize:"16px" }}>Project Name</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Project ID</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Project Scop</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>HardWare Requirement</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Resource type</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Location</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Type of project</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Start date</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Estimated hours</TableCell>
-            <TableCell sx={{ fontSize:"16px" }}>Actions</TableCell>
+          }} style={{ backgroundColor: "#e0e0e0"}}>
+            <TableCell sx={{ fontSize:"14px" }}>Project Name</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Project ID</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Project Scop</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>HardWare Requirement</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Resource type</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Location</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Type of project</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Start date</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Estimated hours</TableCell>
+            <TableCell sx={{ fontSize:"14px" }}>Actions</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -172,12 +179,8 @@ function ProjectApproval() {
         </TableBody>
       </Table>
 
-      {/* <TablePagination
-                rowsPerPageOptions={[5, 10, 15, 25]}
-                count={users.length}
-                rowsPerPage={rowsPerPage}
-            /> */}
     </TableContainer>
+    
   );
 }
 
