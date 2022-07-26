@@ -78,10 +78,10 @@ span .p-badge {
 .ab
 {
   position: relative;
-  left:560px;
+  left:760px;
   text-decoration: none;
   color: white;
-  font-size: 60px;
+  font-size: 30px;
   font-family: "Raleway Regular";
 }
 .leave1
@@ -89,6 +89,18 @@ span .p-badge {
   position: relative;
   left:238px;
   position: fixed;
-}     
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.example2 {
+  border: 1px  ;
+  padding: 10px;
+  box-shadow: 5px 10px 18px #888888;
+}
   
    

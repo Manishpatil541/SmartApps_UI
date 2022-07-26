@@ -4,7 +4,7 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import Intime from './In-time';
+import Intime from './intime';
 import Outtime from './Outtime';
 import InOuttime from './Inout';
 import ODD from './Odd'
@@ -59,35 +59,10 @@ export default function Swipe() {
   return (
     <Box sx={{ width: '100%' }}>
        
-      <TabPanel value={value} index={0}>
-        <div className="row" 
-        style={{maxWidth:"50%",position:"relative",left:"400px",top:"40px"}}
-        >
-          <div className="col"
-           >
-          <Intime/>
-          </div>
-          <div className="col">
-          { <Outtime/> }
-          
-          </div>
-          <div className="col">
-          { <InOuttime/> }
-          
-          </div>
-          <div className="col">
-          { <ODD/> }
-          
-          </div>
-        </div>
-        <div style={{marginTop:20}}>
-      {/* <LeaveHistory/> */}
-      </div>
-
-      </TabPanel>
+    
   
  
-      <TableContainer component={Paper}>
+      <TableContainer component={Paper} style={{width:"1200px",position:"fixed",left:"340px ",bottom:"100px"}}>
         <Typography
           style={{ padding: 5,width:"10%",
           textAlign:"center",

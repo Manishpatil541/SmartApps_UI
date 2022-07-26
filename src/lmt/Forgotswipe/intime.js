@@ -9,7 +9,7 @@ import DialogActions from '@mui/material/DialogActions';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
+ 
 import Card from "@mui/material/Card";
 import { TextareaAutosize, TextField } from "@mui/material";
 import { useState } from 'react';
@@ -18,50 +18,26 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
-const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-  '& .MuiDialogContent-root': {
-    padding: theme.spacing(2),
-  },
-  '& .MuiDialogActions-root': {
-    padding: theme.spacing(1),
-  },
-}));
-
-const BootstrapDialogTitle = (props) => {
-  const { children, onClose, ...other } = props;
-
-  return (
-    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
-      {children}
-      {onClose ? (
-        <IconButton
-          aria-label="close"
-          onClick={onClose}
-          sx={{
-            position: 'absolute',
-            right: 8,
-            top: 8,
-            color: (theme) => theme.palette.grey[500],
-          }}
-        >
-          <CloseIcon />
-        </IconButton>
-      ) : null}
-    </DialogTitle>
-  );
-};
-
-BootstrapDialogTitle.propTypes = {
-  children: PropTypes.node,
-  onClose: PropTypes.func.isRequired,
-};
-
+import Box from '@mui/material/Box';
+import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+import Swipe from  "../Forgotswipe/Forgotswipe"
+ 
+const bull = (
+  <Box
+    component="span"
+    sx={{ display: 'inline-block', mx: '2px', transform: 'scale(0.8)' }}
+  >
+    •
+  </Box>
+);
+ 
 const leaveService = new LeaveService();
 export default function InTime() {
+  console.log('called')
   const [open, setOpen] = React.useState(false);
-  const [Intime,setIntime]= useState(null);
+  const [InTime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
-  
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -72,11 +48,10 @@ export default function InTime() {
     setIntime(newValue);
   };
 
- 
+  
   const onSubmitHandle = () => {
     const data = {
-      intime:Intime,
-      
+      InTime:InTime,
       user_comment: comment
     };
     leaveService
@@ -92,20 +67,10 @@ export default function InTime() {
   };
 
   return (
-    <div>
-      <Button  className="zoom"  variant="contained"   style={{height:"40px",width:"120px"}} onClick={handleClickOpen}  >
-  In Time
-      </Button>
-      <BootstrapDialog
-        onClose={handleClose}
-        aria-labelledby="customized-dialog-title"
-        open={open}
-      >
-          <DialogContent dividers>
-          <Card
-            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto",border:"1px solid orage" }}
-         >
-           <Box
+    <div style={{ width:"460px",position:"fixed",left:"600px",bottom:"300px"}} className="example2">
+      
+       <Card sx={{ minWidth: 400 ,height:"380px"}}>
+       <Box
               component="form"
               sx={{
                 "& > :not(style)": {
@@ -116,23 +81,23 @@ export default function InTime() {
                 },
               }}
             >
-                  <Chip label="IN TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+       <Chip label="IN-TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
              
-              <Typography>In Time</Typography>
+              <Typography>    In Time</Typography>
               
               <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DateTimePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label=" In Time "
-                value={Intime}
-                onChange={(e) =>setIntime(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
-              </LocalizationProvider>    
+             <DateTimePicker
+               sx={{ fullWidth: true }}
+               variant="outlined"
+               size="small"
+               label=" In Time"
+               value={InTime}
+               onChange={(e) => setIntime(e.target.value)}
+               onChange={handleChange1}
+               renderInput={(params) => <TextField {...params} />}
+               required
+             />
+             </LocalizationProvider>     
            
                
               <Typography>Comment</Typography>
@@ -145,12 +110,10 @@ export default function InTime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button   style={{width:'180px'  ,color:"white",marginLeft:"100px",backgroundColor:"#20ad96"}} onClick={onSubmitHandle} >Send for Approval</Button>
-             
-               </Box>
-          </Card>
-          </DialogContent>
-      </BootstrapDialog>
+               <Button  style={{width:'180px',backgroundColor:"#20ad96" ,color:"white",marginLeft:"100px" }}  onClick={onSubmitHandle} >Send for Approval</Button>
+        </Box>
+    </Card>
+    <Swipe />
     </div>
   );
 }

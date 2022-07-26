@@ -7,8 +7,8 @@ import { Link } from "react-router-dom";
 import "./header.css"
 import logo from "../../../src/assets/smartenovations.png";
  
-import Sidebar from "../Components/Sidebar";
-import Navbar from "../Components/Navbar";
+ 
+import Navbar from '../Components/Navbar'
 
 const Header = () => {
   // const navigate = useNavigate();
@@ -25,7 +25,7 @@ const Header = () => {
    
   //   {
   //     label: " Leaves",
-  //     command: () => navigate("/lmt/createLeaves"),
+  //     command: () => navigate("/lmt/CreateLeaves"),
   //   },
   //   {
   //     label: "Comp-Off",

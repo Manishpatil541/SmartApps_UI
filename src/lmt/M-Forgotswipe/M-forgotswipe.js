@@ -41,9 +41,9 @@ export default function MForgotSwipe()
       setTodate(newValue);
     };
     return(
-        <div>
+        <div style={{position:"fixed",bottom:"100px",left:"500px"}}>
            <Card
-            style={{ maxWidth: 700, padding: "10px 5px", margin: "60px auto",border:"1px solid black" }}
+            style={{ maxWidth: 700, padding: "10px 5px", margin: "60px auto" }}
           >
             <Box
               component="form"

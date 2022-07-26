@@ -39,14 +39,20 @@ import CreateLeaves from "./leaves/leaveapplication";
 import Applycompoff from "./compoff/applycompoff";
 import India from "./holidays/india";
 import Leaveapproval from './M-Employee leaves/leaveapproval'
+import Fullday from './leaves/fullday'
 
 import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from './Timesheet/timesheet'
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
-import MForgotSwipe  from  "./M-Forgotswipe/M-forgotswipe"
+ 
 import Mcompoff from "./M_Compoff/M-Compoff"
-
-
+import InTime from "./Forgotswipe/intime";
+import Outtime from "./Forgotswipe/Outtime";
+import InOuttime from "./Forgotswipe/Inout";
+import ODD from "./Forgotswipe/Odd";
+import Compoffapply from "./compoff/compoffapply"
+import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
+ 
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -65,13 +71,20 @@ function LmtApp() {
           <Route path="india" element={<India />} />
           <Route path="Timesheet" element={<Timesheet />} />
 
-          <Route path="Swipe" element={<Swipe />} />
+          {/* <Route path="Swipe" element={<Swipe />} /> */}
           <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} />
 
-          <Route path="MForgotSwipe" element={<MForgotSwipe />} />
+          {/* <Route path="MForgotSwipe" element={<MForgotSwipe />} /> */}
           <Route path="leaveapproval" element={<Leaveapproval />} />
-          <Route path="Mcompoff" element={<Mcompoff />} />
-          {/* <Route path="halfday" element={<Halfday />} /> */}
+          {/* <Route path="Mcompoff" element={<Mcompoff />} /> */}
+          <Route path="fullday" element={< Fullday />} />
+          <Route path="inTime" element={< InTime />} />
+          <Route path="outtime" element={< Outtime />} />
+          <Route path="inout" element={< InOuttime />} />
+          <Route path="odd" element={< ODD />} />
+          <Route path="applycompoff" element={< Compoffapply />} />
+          <Route path="mforgotSwipe" element={< MForgotSwipe />} />
+          <Route path="mcompoffapproval" element={< Mcompoff />} />
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
         </Route>
       </Routes>
