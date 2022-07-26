@@ -33,7 +33,7 @@ export default function TimeSheetActivity() {
     };
     return (
         <div>
-            <Box sx={{ padding: "15px" }}>
+            <Box sx={{ padding: "20px" , backgroundColor:"#f5f5f5"}}>
                 <Grid container spacing={2}>
                     <Grid item xs={2}>
                         <InputLabel sx={{ color: "#000000", }}
@@ -63,6 +63,9 @@ export default function TimeSheetActivity() {
                             label="activity"
                             variant="outlined" />
                     </Grid>
+                    <Grid item xs={2}>  
+                    <Button sx={{ marginTop: "25px"   }} variant="contained" color="primary" size="small">ADD</Button>
+                    </Grid>
 
                 </Grid>
             </Box>
@@ -78,6 +81,7 @@ export default function TimeSheetActivity() {
                     TimeSheet Activity
                 </Typography>
             </div>
+            
             <TableContainer sx={{ marginLeft: "0px", padding: "50px" }} component={Paper}>
                 <Table  >
                     <TableHead>
