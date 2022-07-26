@@ -66,11 +66,10 @@ const Header = () => {
     {
       label: "TimeSheet Activities",
       command: () => navigate("/pmt/timesheetactivity"),
-      
     },
     {
       label: "Employee Confirmation",
-      // command: () => navigate("/pmt/projectreport"),
+      command: () => navigate("/pmt/employeeconfirmation"),
     },
   ];
 

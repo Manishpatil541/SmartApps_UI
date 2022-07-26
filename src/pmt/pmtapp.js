@@ -34,8 +34,8 @@ import CreateProjectCode from "./createprojectcode/CreateProjectCode";
 import AssignProjectCode from "./assignprojectcode/AssignProjectCode";
 import ProjectReport from "./projectreport/ProjectReport";
 import ConfirmrProject from "./options/confirmProject";
-import ClosedProjects from "./createproject/closedProjects";
 import TimeSheetActivity from "./TimeSheetActivities/TimeSheetActivity";
+import EmployeeConfirmation from "./employeeConfirmation/EmployeeConfirmation";
 
 function PmtApp() {
 
@@ -51,18 +51,10 @@ function PmtApp() {
           <Route path="assignprojectcode" element={<AssignProjectCode />} />
           <Route path="projectreport" element={<ProjectReport />} />
           <Route path="timesheetactivity" element={<TimeSheetActivity />} />
-          <Route
-            path="confirm_project/:projectId"
-            element={<ConfirmrProject />}
+          <Route path="employeeconfirmation" element={<EmployeeConfirmation />} />
+          <Route path="confirm_project/:projectId" element={<ConfirmrProject />}/>
+          <Route path="reject_project/:projectId" element={<RejectProject />}
           />
-          <Route
-            path="reject_project/:projectId"
-            element={<RejectProject />}
-          />
-          {/* <Route
-            path="closed_project/:projectId"
-            element={<ClosedProjects />}
-          /> */}
         </Route>
       </Routes>
     </ScopedCssBaseline>
