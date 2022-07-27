@@ -52,6 +52,9 @@ import InOuttime from "./Forgotswipe/Inout";
 import ODD from "./Forgotswipe/Odd";
 import Compoffapply from "./compoff/compoffapply"
 import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
+import CompoffHistory from "./M_Compoff/compoffhistory" 
+import Mcompoffleaveapprovals from "./M_Compoff/Mcompoffleaveapprovals"
+import Mcompoffleavereport from "./M_Compoff/Mcompoffleavereport"
  
 function LmtApp() {
   return (
@@ -83,8 +86,11 @@ function LmtApp() {
           <Route path="inout" element={< InOuttime />} />
           <Route path="odd" element={< ODD />} />
           <Route path="applycompoff" element={< Compoffapply />} />
-          <Route path="mforgotSwipe" element={< MForgotSwipe />} />
+          <Route path="mforgotSwipe" element={< MForgotSwipe />} /> 
           <Route path="mcompoffapproval" element={< Mcompoff />} />
+          <Route path="CompoffHistory" element={< CompoffHistory />} /> 
+          <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
+          <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
         </Route>
       </Routes>

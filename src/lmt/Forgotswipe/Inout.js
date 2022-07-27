@@ -59,7 +59,7 @@ export default function InOuttime() {
   };
   return (
    
-          <div style={{ width:"440px",position:"fixed",left:"600px",bottom:"200px"}} className="example2">
+          <div style={{ width:"440px",position:"relative",left:"600px",bottom:"200px"}} className="example2">
       
       <Card sx={{ minWidth: 400 ,height:"480px"}}>
       <Box

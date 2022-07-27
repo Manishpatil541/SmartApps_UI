@@ -19,17 +19,11 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import Card from "@mui/material/Card";
 import { Select, TextField } from "@mui/material";
 import { display, height } from '@mui/system';
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
 import Mcompoffleaveapprovals from "./Mcompoffleaveapprovals";
 import Mcompoffleavereport from "./Mcompoffleavereport"
 import Chip from '@mui/material/Chip';
-
+import CompoffHistory from "../M_Compoff/compoffhistory"
+ 
  
 export default function Mcompoff() {
     const [Fromdate,setFromdate]= useState(null);
@@ -64,6 +58,9 @@ export default function Mcompoff() {
 
   return (
     <div style={{ width:"860px",position:"relative",left:"460px",bottom:"680px"}} className="example2">
+      <div>
+
+     
       <Card sx={{ minWidth: 400 ,height:"410px"}}>
        <Box
               component="form"
@@ -77,11 +74,9 @@ export default function Mcompoff() {
               }}
             >
               <Chip label="Employee CompOff"  style={{width:"260px",marginLeft:"260px",fontSize:"20px"}}/>
-           
-             
-           <div style={{ height:"60px"}}> 
+            <div style={{ height:"60px"}}> 
             
-          <TextField id="outlined-basic" label="Fristname" variant="outlined" /> 
+          <TextField id="outlined-basic" label="Firstname" variant="outlined" /> 
              
           <label  style={{position:"relative",left:"20px",top:"18px"}}>(OR)</label>
            <TextField     style={{marginLeft:"40px"}}    id="outlined-basic" label="Employee Id" variant="outlined" />
@@ -98,7 +93,7 @@ export default function Mcompoff() {
              sx={{ fullWidth: true }}
              variant="outlined"
              size="small"
-             label=" From date "
+             label="From date"
              value={Fromdate}
              onChange={(e) => setFromdate(e.target.value)}
              onChange={handleChange1}
@@ -178,42 +173,17 @@ export default function Mcompoff() {
            <MenuItem value={ "ODD"}>ODD</MenuItem>
          </Select>
        </FormControl>
-       </Box>
-</Card>       
-     {/* <TableContainer component={Paper}>
-     <Typography
-       style={{ padding: 5,width:"10%",
-       textAlign:"center",
-       marginLeft:"40%",fontWeight: "600",
-       color:"black"}}
-       gutterBottom
-       variant="h5"
-     >
-     </Typography>
-     <Table sx={{ minWidth: 300}} aria-label="simple table">
-       <TableHead>
-         <TableRow sx={{backgroundColor:"#eceff1"}}>
-           {/* <TableCell>Employee Name</TableCell> */}
-           {/* <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Select</TableCell>
-           <TableCell align="left" sx={{ fontWeight: "600",color:"black"}}>From date</TableCell>
-           <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>To Date</TableCell>
-           <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Compoff Requested By</TableCell>
-           <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Employee id</TableCell>
-           <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Compoff Status</TableCell>
-           <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Total Days</TableCell>
-           <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>User Comment</TableCell>
-           <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Manager Comment</TableCell>
-           <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Action</TableCell>
-         </TableRow>
-       </TableHead>
-
-         */}
-     {/* </Table>
-  //  </TableContainer>  */} 
+        
+      
+      
+    </Box>
     
-  
-          
-           
+</Card>
+
+<CompoffHistory />
+</div> 
+{/* <CompoffHistory /> */}
     </div>
+    
   );
 }
