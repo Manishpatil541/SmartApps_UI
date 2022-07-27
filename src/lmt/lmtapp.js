@@ -47,20 +47,21 @@ import Timesheet from './Timesheet/timesheet'
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
  
 import Mcompoff from "./M_Compoff/M-Compoff"
-import Compoffapply from './compoff/compoffapply'
-import Availcompoff from './compoff/availcompoff'
-import Compoffavailability from './compoff/compoffavailability'
-
-
 import InTime from "./Forgotswipe/intime";
 import Outtime from "./Forgotswipe/Outtime";
 import InOuttime from "./Forgotswipe/Inout";
 import ODD from "./Forgotswipe/Odd";
+ 
 import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
 import CompoffHistory from "./M_Compoff/compoffhistory" 
 import Mcompoffleaveapprovals from "./M_Compoff/Mcompoffleaveapprovals"
 import Mcompoffleavereport from "./M_Compoff/Mcompoffleavereport"
  
+import Compoffapply from './compoff/compoffapply'
+import Availcompoff from './compoff/availcompoff'
+import Compoffavailability from './compoff/compoffavailability'
+
+
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -86,11 +87,6 @@ function LmtApp() {
           <Route path="leaveapproval" element={<Leaveapproval />} />
           {/* <Route path="Mcompoff" element={<Mcompoff />} /> */}
           <Route path="fullday" element={< Fullday />} />
-          <Route path="halfday" element={< Halfday />} />
-          <Route path="leaveavailability" element={<LeaveAvailability />} />
-          <Route path="compoffapply" element={<Compoffapply />} />
-          <Route path="availcompoff" element={<Availcompoff />} />
-          <Route path="compoffavailability" element={<Compoffavailability />} />
           <Route path="inTime" element={< InTime />} />
           <Route path="outtime" element={< Outtime />} />
           <Route path="inout" element={< InOuttime />} />
@@ -102,6 +98,11 @@ function LmtApp() {
           <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
           <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
+          <Route path="halfday" element={< Halfday />} />
+          <Route path="leaveavavailability" element={<LeaveAvailability />} />
+          <Route path="compoffapply" element={<Compoffapply />} />
+          <Route path="availcompoff" element={<Availcompoff />} />
+          <Route path="compoffavailability" element={<Compoffavailability />} />
         </Route>
       </Routes>
     </ScopedCssBaseline>

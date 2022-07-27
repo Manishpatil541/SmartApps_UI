@@ -54,10 +54,10 @@ export default function Outtime() {
   };
   return (
   
-      <div style={{ width:"440px",position:"fixed",left:"600px",bottom:"300px"}} className="example2">
+      <div style={{ width:"440px",position:"relative",left:"1100px",bottom:"700px"}} className="example2">
       
-      <Card sx={{ minWidth: 400 ,height:"380px"}}>
-      <Box
+     
+      <Box  
              component="form"
              sx={{
                "& > :not(style)": {
@@ -97,9 +97,9 @@ export default function Outtime() {
                value={comment}
                onChange={(e) => setcomment(e.target.value)}
              />
-              <Button  style={{width:'180px',backgroundColor:"#20ad96" ,color:"white",marginLeft:"100px" }}  onClick={onSubmitHandle} >Send for Approval</Button>
+              <Button  style={{width:'180px',backgroundColor:"#20ad96" ,color:"white",marginLeft:"100px" ,marginTop:"40px"}}  onClick={onSubmitHandle} >Send for Approval</Button>
        </Box>
-   </Card>
+   
    <Swipe />
    </div>
     

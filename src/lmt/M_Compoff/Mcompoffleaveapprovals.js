@@ -53,7 +53,7 @@ function Mcompoffleaveapprovals()
       <div>
 
      
-      <Card sx={{ minWidth: 400 ,height:"410px"}}>
+  
        <Box
               component="form"
               sx={{
@@ -167,7 +167,7 @@ function Mcompoffleaveapprovals()
           </FormControl>
           
         </Box>
-        </Card>
+  
         <CompoffHistory />
         </div>
         </div>

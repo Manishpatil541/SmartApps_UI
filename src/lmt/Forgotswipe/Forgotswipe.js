@@ -59,9 +59,9 @@ export default function Swipe() {
 
   return (
     
-    <Card sx={{boxShadow:"5px 10px 18px #888888"}}>
-    <Box sx={{ width: '100%' }}>
-      <TableContainer component={Paper} style={{width:"200px",position:"relative",left:"340px ",bottom:"100px"}}>
+      <Box sx={{width:"100%"}}> 
+ 
+      <TableContainer component={Paper} style={{width:"1180px",position:"relative",top:"120px  ",right:"400px "}}>
         <Typography
           style={{ padding: 5,width:"10%",
           textAlign:"center",
@@ -92,7 +92,7 @@ export default function Swipe() {
         </Table>
       </TableContainer> 
     </Box>
-    </Card>
+ 
 
   );
 }

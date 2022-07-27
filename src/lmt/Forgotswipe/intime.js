@@ -67,9 +67,9 @@ export default function InTime() {
   };
 
   return (
-    <div style={{ width:"460px",position:"relative",left:"850px",bottom:"830px"}} className="example2">
+    <div style={{ width:"460px",position:"relative",left:"1100px",bottom:"700px"}} className="example2">
       
-       <Card sx={{ minWidth: 400 ,height:"380px"}}>
+       
        <Box
               component="form"
               sx={{
@@ -90,6 +90,7 @@ export default function InTime() {
                variant="outlined"
                size="small"
                label=" In Time"
+              
                value={InTime}
                onChange={(e) => setIntime(e.target.value)}
                onChange={handleChange1}
@@ -98,7 +99,7 @@ export default function InTime() {
              />
              </LocalizationProvider>     
            
-               
+          
               <Typography>Comment</Typography>
               <TextareaAutosize
                 label="Hardware Requirement"
@@ -109,11 +110,9 @@ export default function InTime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               
+               <Button  style={{width:'180px',backgroundColor:"#20ad96" ,color:"white",marginLeft:"100px" ,marginTop:"40px"}}  onClick={onSubmitHandle} >Send for Approval</Button>
         </Box>
-        <Button  style={{width:'180px',backgroundColor:"#20ad96" ,color:"white",marginLeft:"130px",top:"20px" }}
-                 onClick={onSubmitHandle} >Send for Approval</Button>
-    </Card>
+  
     <Swipe />
     </div>
   );

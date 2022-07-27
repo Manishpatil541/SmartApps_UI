@@ -118,7 +118,7 @@ export default function HalfDay() {
   };
 
   return (
-    <div  style={{marginLeft:"750px",position:"relative",bottom:"800px"}}>
+    <div  style={{marginLeft:"750px",position:"relative",bottom:"850px"}}>
       {/* <Button
         variant="outlined"
         onClick={handleClickOpen}
@@ -137,7 +137,7 @@ export default function HalfDay() {
         {/* <BootstrapDialogTitle id="customized-dialog-title" onClose={handleClose}>
         
         </BootstrapDialogTitle> */}
-        <Card style={{width:"600px",boxShadow:"5px 10px 18px #888888"}}>
+        <Card style={{width:"600px",border:"2px solid #f3e5f5",boxShadow:"5px 10px 18px #888888"}}>
         
           <Box
             component="form"

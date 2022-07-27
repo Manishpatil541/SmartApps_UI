@@ -61,7 +61,7 @@ export default function Mcompoff() {
       <div>
 
      
-      <Card sx={{ minWidth: 400 ,height:"410px"}}>
+     
        <Box
               component="form"
               sx={{
@@ -178,7 +178,7 @@ export default function Mcompoff() {
       
     </Box>
     
-</Card>
+ 
 
 <CompoffHistory />
 </div> 

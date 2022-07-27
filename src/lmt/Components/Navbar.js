@@ -14,7 +14,6 @@ import Paper from "@mui/material/Paper";
 export default function Navbar() {
   const [enable,setEnable]=useState(true )
   const [leaves,setLeaves]=useState(true)
-  const [fullday,setFullday]=useState(true)
   const [leaveapplication,setLeaveapplication]=useState(true)
   const [compoff,setCompoff]=useState(true)
   const [forgot,setForgot]=useState(true)
@@ -25,65 +24,67 @@ export default function Navbar() {
   console.log(forgot)
   
   return ( 
-      <div style={{height:"936px"}}>
+      <div>
+          
          <ButtonAppBar/> 
-    <Card  style={{width:"320px",height:"100vh",backgroundColor:"#FFFFFF",boxShadow:"5px 10px 18px #888888"}}> 
+    <Card  style={{width:"320px",height:"100vh",backgroundColor:"#FFFFFF",overflowY:"scroll", boxShadow: "5px 10px 18px #888888"}} > 
       
    <Typography sx={{fontSize:"20px",marginLeft:"40px",fontWeight:"bold"}}>LMT</Typography>
         
-        <div className="c1">
-
+        <div>
+          
+        </div>
     <Button variant="Outlined" style={{position:"relative",left:"20px",fontWeight:"bold"}}>Employee</Button>  
-      <PlayArrowIcon onClick={()=>setEnable(!enable )} style={{position:"relative",right:"100px",fontSize:"18px"}}>/> </PlayArrowIcon>
+      <PlayArrowIcon onClick={()=>setEnable(!enable )} style={{position:"relative",right:"100px",fontSize:"18px"}}> </PlayArrowIcon>
     {enable== true?
     (
       <div>  
      <Button variant="Outlined" style={{position:"relative",left:"40px",fontWeight:"bold"}}>Leaves</Button> 
-     <PlayArrowIcon onClick={()=>setLeaves(!leaves )} style={{position:"relative",right:"60px",fontSize:"18px"}}>/> </PlayArrowIcon>
+     <PlayArrowIcon onClick={()=>setLeaves(!leaves )} style={{position:"relative",right:"60px",fontSize:"18px"}}> </PlayArrowIcon>
      {leaves== true? (
        <div>
  
      <Button variant="Outlined"  style={{position:"relative",left:"60px",fontWeight:"bold"}}>Leaves Application</Button>  
       
-     <PlayArrowIcon onClick={()=>setLeaveapplication(!leaveapplication )} style={{position:"relative",right:"135px",fontSize:"18px"}}>/> </PlayArrowIcon>
+     <PlayArrowIcon onClick={()=>setLeaveapplication(!leaveapplication )} style={{position:"relative",right:"135px",fontSize:"18px"}}> </PlayArrowIcon>
    
      
      {leaveapplication== true? (
    
 
    <Stack > 
-     <Button variant="Outlined"><Link href="fullday" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}} > Full Day</Link></Button>
-     <Button variant="Outlined"><Link href="halfday" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}}> Half day</Link></Button> 
+     <Button variant="Outlined"><Link href="/lmt/fullday" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}} > Full Day</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/halfday" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}}> Half day</Link></Button> 
      
      </Stack>  ):''}
    
-  <Button variant="Outlined"><Link href="leaveavailability" style={{color:"black",marginLeft:"18px",textDecoration:"none",fontWeight:"bold"}}> Leave Availability</Link></Button>
+  <Button variant="Outlined"><Link href="/lmt/leaveavailability" style={{color:"black",marginLeft:"18px",textDecoration:"none",fontWeight:"bold"}}> Leave Availability</Link></Button>
      </div>):''}
  
    
   <div>
      <Button variant="Outlined" style={{position:"relative",left:"40px",fontWeight:"bold"}}>Compoff</Button>  
-      <PlayArrowIcon onClick={()=>setCompoff(!compoff )} style={{position:"relative",right:"76px",fontSize:"18px"}}>/> </PlayArrowIcon>
+      <PlayArrowIcon onClick={()=>setCompoff(!compoff )} style={{position:"relative",right:"76px",fontSize:"18px"}}> </PlayArrowIcon>
   
    {compoff== true?
    ( <Stack  >
-     <Button variant="Outlined"><Link href="compoffapply" style={{color:"black",marginRight:"100px",textDecoration:"none"}}>Apply compoff</Link></Button>
-     <Button variant="Outlined"><Link href="availcompoff" style={{color:"black",marginRight:"100px",textDecoration:"none"}}>Avail compoff</Link></Button>
-     <Button variant="Outlined"><Link href="compoffavailability" style={{color:"black",marginRight:"50px",textDecoration:"none"}}>Compoff Availability</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/compoffapply" style={{color:"black",marginRight:"100px",textDecoration:"none"}}>Apply compoff</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/availcompoff" style={{color:"black",marginRight:"100px",textDecoration:"none"}}>Avail compoff</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/compoffavailability" style={{color:"black",marginRight:"50px",textDecoration:"none"}}>Compoff Availability</Link></Button>
 
    </Stack>):''}
 </div>
 
      <Button variant="Outlined" style={{position:"relative",left:"40px",fontWeight:"bold"}} >ForgotSwipe</Button> 
-     <PlayArrowIcon onClick={()=>setForgot(!forgot)} style={{position:"relative",right:"110px",fontSize:"18px"}}>/> </PlayArrowIcon>
+     <PlayArrowIcon onClick={()=>setForgot(!forgot)} style={{position:"relative",right:"110px",fontSize:"18px"}}></PlayArrowIcon>
    
    {forgot== true?(
      
      <Stack style={{marginRight:"100px"}}>
-     <Button variant="Outlined"><Link href="inTime" style={{color:"black",marginRight:"60px",textDecoration:"none"}}>In time</Link></Button>
-     <Button variant="Outlined"><Link href="outtime" style={{color:"black",marginRight:"60px",textDecoration:"none" }}>Out time</Link></Button>
-     <Button variant="Outlined"><Link href="inout" style={{color:"black",marginRight:"40px",textDecoration:"none" }}>In out time</Link></Button>
-     <Button variant="Outlined"><Link href="odd" style={{color:"black" ,position:"relative",right:"42px",textDecoration:"none"}}>ODD</Link></Button>  
+     <Button variant="Outlined"><Link href="/lmt/inTime" style={{color:"black",marginRight:"60px",textDecoration:"none"}}>In time</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/outtime" style={{color:"black",marginRight:"60px",textDecoration:"none" }}>Out time</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/inout" style={{color:"black",marginRight:"40px",textDecoration:"none" }}>In out time</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/odd" style={{color:"black" ,position:"relative",right:"42px",textDecoration:"none"}}>ODD</Link></Button>  
    </Stack>):''}
      
      <Stack> 
@@ -93,16 +94,16 @@ export default function Navbar() {
        </div> 
  
     ):''}
-    </div>
+    
       <div> 
     <Button variant="Outlined" style={{position:"relative",left:"20px" ,fontWeight:"bold"}}>Manager</Button>  
-      <PlayArrowIcon onClick={()=>setManager(!manager )} style={{position:"relative",right:"100px ",fontSize:"18px"}}>/> </PlayArrowIcon>
+      <PlayArrowIcon onClick={()=>setManager(!manager )} style={{position:"relative",right:"100px ",fontSize:"18px"}}></PlayArrowIcon>
   
  {manager===true?
   (
     <div> 
 <Button variant="Outlined" style={{color:"black",position:"relative",left:"40px",fontWeight:"bold"}}>Employee_Leaves</Button>
-<PlayArrowIcon onClick={()=>setM_leaves(!m_leaves )} style={{position:"relative",right:"140px  ",fontSize:"18px"}}>/> </PlayArrowIcon>
+<PlayArrowIcon onClick={()=>setM_leaves(!m_leaves )} style={{position:"relative",right:"140px  ",fontSize:"18px"}}></PlayArrowIcon>
 {m_leaves===true?(
   <Stack>
   <Button variant="Outlined"><Link href="outtime" style={{color:"black" ,marginRight:"20px",textDecoration:"none"}}>Employee Leave Approval</Link></Button>
@@ -111,15 +112,15 @@ export default function Navbar() {
 </Stack>):''}
     
      <Button variant="Outlined" style={{color:"black",position:"relative",left:"40px",fontWeight:"bold"}}>Employee_Compoff </Button>
-     <PlayArrowIcon onClick={()=>setM_Compoff(!m_compoff )} style={{position:"relative",right:"156px  ",fontSize:"18px"}}>/> </PlayArrowIcon>
+     <PlayArrowIcon onClick={()=>setM_Compoff(!m_compoff )} style={{position:"relative",right:"156px  ",fontSize:"18px"}}> </PlayArrowIcon>
 {m_compoff===true?(
   <Stack>
-  <Button variant="Outlined"><Link href="mcompoffapproval " style={{color:"black"  ,marginRight:"20px",textDecoration:"none"}}>Employee Compoff Approval</Link></Button>
-  <Button variant="Outlined"><Link href="Mcompoffleaveapprovals " style={{color:"black" ,marginLeft:" 18px",textDecoration:"none" }}>Employee compoff  leave Approval</Link></Button>
-  <Button variant="Outlined"><Link href="Mcompoffleavereport " style={{color:"black" ,marginLeft:" 18px",textDecoration:"none" }}>Employee compoff  leave Reports</Link></Button>
+  <Button variant="Outlined"><Link href="/lmt/mcompoffapproval " style={{color:"black"  , textDecoration:"none"}}>Employee Compoff Approval</Link></Button>
+  <Button variant="Outlined"><Link href="/lmt/Mcompoffleaveapprovals " style={{color:"black" , textDecoration:"none" }}>Employee compoff  leave Approval</Link></Button>
+  <Button variant="Outlined"><Link href="/lmt/Mcompoffleavereport " style={{color:"black" , textDecoration:"none" }}>Employee compoff  leave Reports</Link></Button>
  
 </Stack>):''}
-     <Button variant="Outlined"><Link href="mforgotSwipe" style={{color:"black",position:"relative",left:"20px",textDecoration:"none" ,fontWeight:"bold"}}>Employee_ForgotSwipe</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/mforgotSwipe" style={{color:"black",position:"relative",left:"20px",textDecoration:"none" ,fontWeight:"bold"}}>Employee_ForgotSwipe</Link></Button>
   
      <Button variant="Outlined"><Link href=" " style={{color:"black",position:"relative",left:"20px" ,textDecoration:"none",fontWeight:"bold"}}>Employee_Timesheet</Link></Button>  
    
@@ -128,6 +129,7 @@ export default function Navbar() {
       </div>
    
     </Card>
+    
        </div>
   );
 }

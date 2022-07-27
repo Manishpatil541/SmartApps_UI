@@ -52,8 +52,7 @@ export default function Mcompoffleavereport()
       <div style={{ width:"860px",position:"relative",left:"460px",bottom:"720px"}} className="example2">
       <div>
 
-     
-      <Card sx={{ minWidth: 400 ,height:"410px"}}>
+      
        <Box
               component="form"
               sx={{
@@ -160,7 +159,7 @@ export default function Mcompoffleavereport()
            
            <Button    style={{width:'100px'  ,color:"white",marginLeft:"20px ",top:" 6px",backgroundColor:"#20ad96"}}   >Download</Button>  
             </Box>
-            </Card>
+            
             <CompoffHistory />
         </div>
         </div>
