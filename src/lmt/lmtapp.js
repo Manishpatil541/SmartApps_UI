@@ -40,7 +40,8 @@ import Applycompoff from "./compoff/applycompoff";
 import India from "./holidays/india";
 import Leaveapproval from './M-Employee leaves/leaveapproval'
 import Fullday from './leaves/fullday'
-
+import Halfday from './leaves/halfday'
+import LeaveAvailability from './leaves/leaveavailability'
 import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from './Timesheet/timesheet'
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
@@ -50,12 +51,17 @@ import InTime from "./Forgotswipe/intime";
 import Outtime from "./Forgotswipe/Outtime";
 import InOuttime from "./Forgotswipe/Inout";
 import ODD from "./Forgotswipe/Odd";
-import Compoffapply from "./compoff/compoffapply"
+ 
 import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
 import CompoffHistory from "./M_Compoff/compoffhistory" 
 import Mcompoffleaveapprovals from "./M_Compoff/Mcompoffleaveapprovals"
 import Mcompoffleavereport from "./M_Compoff/Mcompoffleavereport"
  
+import Compoffapply from './compoff/compoffapply'
+import Availcompoff from './compoff/availcompoff'
+import Compoffavailability from './compoff/compoffavailability'
+
+
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -92,6 +98,11 @@ function LmtApp() {
           <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
           <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
+          <Route path="halfday" element={< Halfday />} />
+          <Route path="leaveavavailability" element={<LeaveAvailability />} />
+          <Route path="compoffapply" element={<Compoffapply />} />
+          <Route path="availcompoff" element={<Availcompoff />} />
+          <Route path="compoffavailability" element={<Compoffavailability />} />
         </Route>
       </Routes>
     </ScopedCssBaseline>

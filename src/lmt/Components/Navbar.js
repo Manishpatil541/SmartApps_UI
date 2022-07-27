@@ -30,9 +30,9 @@ export default function Navbar() {
       
    <Typography sx={{fontSize:"20px",marginLeft:"40px",fontWeight:"bold"}}>LMT</Typography>
         
-        <div className="c1">
-
-         
+        <div>
+          
+        </div>
     <Button variant="Outlined" style={{position:"relative",left:"20px",fontWeight:"bold"}}>Employee</Button>  
       <PlayArrowIcon onClick={()=>setEnable(!enable )} style={{position:"relative",right:"100px",fontSize:"18px"}}>/> </PlayArrowIcon>
     {enable== true?
@@ -93,7 +93,7 @@ export default function Navbar() {
        </div> 
  
     ):''}
-    </div>
+    
       <div> 
     <Button variant="Outlined" style={{position:"relative",left:"20px" ,fontWeight:"bold"}}>Manager</Button>  
       <PlayArrowIcon onClick={()=>setManager(!manager )} style={{position:"relative",right:"100px ",fontSize:"18px"}}>/> </PlayArrowIcon>

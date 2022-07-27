@@ -23,43 +23,43 @@ import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 
-const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-  "& .MuiDialogContent-root": {
-    padding: theme.spacing(2),
-  },
-  "& .MuiDialogActions-root": {
-    padding: theme.spacing(1),
-  },
-}));
+// const BootstrapDialog = styled(Dialog)(({ theme }) => ({
+//   "& .MuiDialogContent-root": {
+//     padding: theme.spacing(2),
+//   },
+//   "& .MuiDialogActions-root": {
+//     padding: theme.spacing(1),
+//   },
+// }));
 
-const BootstrapDialogTitle = (props) => {
-  const { children, onClose, ...other } = props;
+// const BootstrapDialogTitle = (props) => {
+//   const { children, onClose, ...other } = props;
 
-  return (
-    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
-      {children}
-      {onClose ? (
-        <IconButton
-          aria-label="close"
-          onClick={onClose}
-          sx={{
-            position: "absolute",
-            right: 8,
-            top: 8,
-            color: (theme) => theme.palette.grey[500],
-          }}
-        >
-          <CloseIcon />
-        </IconButton>
-      ) : null}
-    </DialogTitle>
-  );
-};
+//   return (
+//     <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
+//       {children}
+//       {onClose ? (
+//         <IconButton
+//           aria-label="close"
+//           onClick={onClose}
+//           sx={{
+//             position: "absolute",
+//             right: 8,
+//             top: 8,
+//             color: (theme) => theme.palette.grey[500],
+//           }}
+//         >
+//           <CloseIcon />
+//         </IconButton>
+//       ) : null}
+//     </DialogTitle>
+//   );
+// };
 
-BootstrapDialogTitle.propTypes = {
-  children: PropTypes.node,
-  onClose: PropTypes.func.isRequired,
-};
+// BootstrapDialogTitle.propTypes = {
+//   children: PropTypes.node,
+//   onClose: PropTypes.func.isRequired,
+// };
 
 const leaveService = new LeaveService();
 export default function HalfDay() {
@@ -118,8 +118,8 @@ export default function HalfDay() {
   };
 
   return (
-    <div>
-      <Button
+    <div  style={{marginLeft:"750px",position:"relative",bottom:"800px"}}>
+      {/* <Button
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
@@ -133,11 +133,12 @@ export default function HalfDay() {
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-      >
+      > */}
         {/* <BootstrapDialogTitle id="customized-dialog-title" onClose={handleClose}>
         
         </BootstrapDialogTitle> */}
-        <DialogContent dividers>
+        <Card style={{width:"600px",boxShadow:"5px 10px 18px #888888"}}>
+        
           <Box
             component="form"
             sx={{
@@ -208,24 +209,25 @@ export default function HalfDay() {
               variant="outlined"
             />
           </Box>
-        </DialogContent>
-        <DialogActions>
-          <Button
+        
+        {/* <DialogActions> */}
+          {/* <Button
             autoFocus
             onClick={handleClickClose}
             style={{ backgroundColor: "#20ad96", color: "white" }}
           >
             Cancel
-          </Button>
+          </Button> */}
           <Button
             autoFocus
             onClick={onSubmitHandle}
-            style={{ backgroundColor: "#20ad96", color: "white" }}
+            style={{ backgroundColor: "#20ad96", color: "white",marginLeft:"255px",width:"100px"}}
           >
             Apply
           </Button>
-        </DialogActions>
-      </BootstrapDialog>
+          </Card>
+        {/* </DialogActions> */}
+      {/* </BootstrapDialog> */}
     </div>
   );
 }

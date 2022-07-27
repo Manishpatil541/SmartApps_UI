@@ -24,6 +24,7 @@ import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 
+
 // import LeaveHistory from "./leavehistory";
 import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -130,10 +131,10 @@ export default function Fullday() {
   };
 
   return (
-    <div style={{marginLeft:"420px",position:"relative",bottom:"880px"}}>
-      <Card style={{width:"800px",}}>
+    <div style={{marginLeft:"750px",position:"relative",bottom:"850px",}}>
+      <Card style={{width:"600px",boxShadow:"5px 10px 18px #888888"}}>
           <Box
-            component="form"
+            component="form"                            //#f3e5f5
             sx={{
               "& > :not(style)": {
                 m: 0,
@@ -147,7 +148,7 @@ export default function Fullday() {
               label="Full Day Leave Application"
               variant="outlined"
               style={{
-                marginLeft: "30%",
+                marginLeft: "25%",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",
@@ -229,25 +230,27 @@ export default function Fullday() {
               onChange={(e) => setcomment(e.target.value)}
             />
           </Box>
-          </Card>
-        {/* </DialogContent>
-        <DialogActions>
-          <Button
+          {/* <Button
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#57C4BE", color: "white" }}
+            style={{ backgroundColor: "#20ad96", color: "white",left:"435px" }}
           >
             Cancel
-          </Button>
+          </Button> */}
           <Button
             autoFocus
             onClick={onSubmitHandle}
-            style={{ backgroundColor: "#20ad96", color: "white" }}
+            style={{ backgroundColor: "#20ad96", color: "white",marginLeft:"255px",width:"100px" }}
           >
             Apply
           </Button>
-        </DialogActions>
-      </BootstrapDialog> */}
+          </Card>
+          <LeaveHistory/>
+        {/* </DialogContent> */}
+        {/* <DialogActions> */}
+         
+        {/* </DialogActions> */}
+      {/* </BootstrapDialog> */}
     </div>
   );
 }
