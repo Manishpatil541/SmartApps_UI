@@ -24,9 +24,10 @@ export default function Navbar() {
   console.log(forgot)
   
   return ( 
-      <div >
+      <div>
+          
          <ButtonAppBar/> 
-    <Card  style={{width:"320px",height:"100vh",backgroundColor:"#FFFFFF"}}> 
+    <Card  style={{width:"320px",height:"100vh",backgroundColor:"#FFFFFF",overflowY:"scroll", boxShadow: "5px 10px 18px #888888"}} > 
       
    <Typography sx={{fontSize:"20px",marginLeft:"40px",fontWeight:"bold"}}>LMT</Typography>
         
@@ -52,8 +53,8 @@ export default function Navbar() {
    
 
    <Stack > 
-     <Button variant="Outlined"><Link href="fullday" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}} > Full Day</Link></Button>
-     <Button variant="Outlined"><Link href="" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}}> Half day</Link></Button> 
+     <Button variant="Outlined"><Link href="/lmt/fullday" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}} > Full Day</Link></Button>
+     <Button variant="Outlined"><Link href="fullday" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}}> Half day</Link></Button> 
      
      </Stack>  ):''}
    
@@ -80,10 +81,10 @@ export default function Navbar() {
    {forgot== true?(
      
      <Stack style={{marginRight:"100px"}}>
-     <Button variant="Outlined"><Link href="inTime" style={{color:"black",marginRight:"60px",textDecoration:"none"}}>In time</Link></Button>
-     <Button variant="Outlined"><Link href="outtime" style={{color:"black",marginRight:"60px",textDecoration:"none" }}>Out time</Link></Button>
-     <Button variant="Outlined"><Link href="inout" style={{color:"black",marginRight:"40px",textDecoration:"none" }}>In out time</Link></Button>
-     <Button variant="Outlined"><Link href="odd" style={{color:"black" ,position:"relative",right:"42px",textDecoration:"none"}}>ODD</Link></Button>  
+     <Button variant="Outlined"><Link href="/lmt/inTime" style={{color:"black",marginRight:"60px",textDecoration:"none"}}>In time</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/outtime" style={{color:"black",marginRight:"60px",textDecoration:"none" }}>Out time</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/inout" style={{color:"black",marginRight:"40px",textDecoration:"none" }}>In out time</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/odd" style={{color:"black" ,position:"relative",right:"42px",textDecoration:"none"}}>ODD</Link></Button>  
    </Stack>):''}
      
      <Stack> 
@@ -114,12 +115,12 @@ export default function Navbar() {
      <PlayArrowIcon onClick={()=>setM_Compoff(!m_compoff )} style={{position:"relative",right:"156px  ",fontSize:"18px"}}>/> </PlayArrowIcon>
 {m_compoff===true?(
   <Stack>
-  <Button variant="Outlined"><Link href="mcompoffapproval " style={{color:"black"  ,marginRight:"20px",textDecoration:"none"}}>Employee Compoff Approval</Link></Button>
-  <Button variant="Outlined"><Link href="Mcompoffleaveapprovals " style={{color:"black" ,marginLeft:" 18px",textDecoration:"none" }}>Employee compoff  leave Approval</Link></Button>
-  <Button variant="Outlined"><Link href="Mcompoffleavereport " style={{color:"black" ,marginLeft:" 18px",textDecoration:"none" }}>Employee compoff  leave Reports</Link></Button>
+  <Button variant="Outlined"><Link href="/lmt/mcompoffapproval " style={{color:"black"  , textDecoration:"none"}}>Employee Compoff Approval</Link></Button>
+  <Button variant="Outlined"><Link href="/lmt/Mcompoffleaveapprovals " style={{color:"black" , textDecoration:"none" }}>Employee compoff  leave Approval</Link></Button>
+  <Button variant="Outlined"><Link href="/lmt/Mcompoffleavereport " style={{color:"black" , textDecoration:"none" }}>Employee compoff  leave Reports</Link></Button>
  
 </Stack>):''}
-     <Button variant="Outlined"><Link href="mforgotSwipe" style={{color:"black",position:"relative",left:"20px",textDecoration:"none" ,fontWeight:"bold"}}>Employee_ForgotSwipe</Link></Button>
+     <Button variant="Outlined"><Link href="/lmt/mforgotSwipe" style={{color:"black",position:"relative",left:"20px",textDecoration:"none" ,fontWeight:"bold"}}>Employee_ForgotSwipe</Link></Button>
   
      <Button variant="Outlined"><Link href=" " style={{color:"black",position:"relative",left:"20px" ,textDecoration:"none",fontWeight:"bold"}}>Employee_Timesheet</Link></Button>  
    

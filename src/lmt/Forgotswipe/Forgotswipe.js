@@ -62,7 +62,7 @@ export default function Swipe() {
     
   
  
-      <TableContainer component={Paper} style={{width:"1200px",position:"fixed",left:"340px ",bottom:"100px"}}>
+      <TableContainer component={Paper} style={{width:"1180px",position:"relative",top:"120px  ",right:"400px "}}>
         <Typography
           style={{ padding: 5,width:"10%",
           textAlign:"center",
