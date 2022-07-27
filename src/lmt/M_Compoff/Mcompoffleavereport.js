@@ -14,6 +14,7 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import Button from "@mui/material/Button";
 import Chip from '@mui/material/Chip';
+import CompoffHistory from "../M_Compoff/compoffhistory"
 export default function Mcompoffleavereport()
 
 {
@@ -48,17 +49,17 @@ export default function Mcompoffleavereport()
   };
     return(
 
-        <div style={{border:"1px soild black"}}>
-            <Card
-            style={{ maxWidth: 1000, padding: "10px 5px", margin: "60px auto"   }}
-          >
-            <Box
+      <div style={{ width:"860px",position:"relative",left:"460px",bottom:"720px"}} className="example2">
+      <div>
+
+     
+      <Card sx={{ minWidth: 400 ,height:"410px"}}>
+       <Box
               component="form"
               sx={{
                 "& > :not(style)": {
                   m: 0,
                   width: "96%",
-                  
                   marginLeft: "1ch",
                   marginTop: "1ch",
                 },
@@ -160,6 +161,8 @@ export default function Mcompoffleavereport()
            <Button    style={{width:'100px'  ,color:"white",marginLeft:"20px ",top:" 6px",backgroundColor:"#20ad96"}}   >Download</Button>  
             </Box>
             </Card>
+            <CompoffHistory />
+        </div>
         </div>
     );
 }

@@ -2,10 +2,8 @@ import React from 'react';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button'
-import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
-import CardContent from '@mui/material/CardContent';
-import { Divider, OutlinedInput } from "@mui/material";
+import { OutlinedInput } from "@mui/material";
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
@@ -23,6 +21,8 @@ import Paper from '@mui/material/Paper';
 // import { Divider } from 'primereact/divider';
 import Table2 from './table2';
 import Table3 from './table3';
+import "./ProjectReport.css"
+
 
 const projectService = new ProjectService();
 
@@ -198,7 +198,7 @@ function ProjectReport() {
               sx={{ fontSize: "15px", fontWeight: "60px" }}>Start Date</InputLabel>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
-                label="To Date"
+                label=" "
                 sx={{ backgroundColor: "white" }}
                 value={toDate}
                 // onChange={(e) => setToDate(e.target.value)}
@@ -215,7 +215,7 @@ function ProjectReport() {
               sx={{ fontSize: "15px", fontWeight: "60px" }}>To Date</InputLabel>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
-                label="To Date"
+                label=" "
                 sx={{ width: "450px" }}
                 value={toDate}
                 width="450px"
@@ -247,7 +247,7 @@ function ProjectReport() {
      <Grid sx={{ marginLeft:"20px", marginRight:"20px", marginBottom:"40px" }}>
      <Table3/>
      </Grid>
-   
+
       {/* <ReportTable
         projectName={projectName} /> */}
     </div>
@@ -256,3 +256,24 @@ function ProjectReport() {
 
 export default ProjectReport;
 
+
+
+
+// import React from "react";
+
+// export default function ProjectReport() {
+//   const [isOn, setIsOn] = React.useState(false);
+
+//   return (
+//     <>
+//       <input
+//         type="checkbox"
+//         checked={isOn}
+//         onClick={(e) => setIsOn(e.target.val)}
+//       />
+//       <br />
+//       <button onClick={() => setIsOn((prevState) =>
+//         !prevState)}>Toggle</button>
+//     </>
+//   );
+// }

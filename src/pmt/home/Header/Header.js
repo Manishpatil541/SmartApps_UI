@@ -1,4 +1,3 @@
-
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
@@ -8,18 +7,33 @@ import "./Header.css"
 import logo from "../../../assets/smartenovations.png";
 
 const Header = () => {
-  const navigate = useNavigate();
-  const items = [
 
-    // {
-    //   label: "Home",
-    //   command: () => navigate("/"),
-    // },
-    // {
-    //   label: "Create Project",
-    //   command: () => navigate("/pmt/createproject"),
-    // },
-   
+  const navigate = useNavigate();
+
+  const items = [
+    {
+      // label: "Home",
+      icon: "pi pi-th-large",
+      items: [
+        {
+          label: "Smart_CRM",
+           
+          command: () => navigate("/crm"),
+        },
+        {
+          label: "Smart_LMT",
+           
+          command: () => navigate("/lmt"),
+        },
+       
+        {
+          label: "Miscellaneous Tools",
+           
+          // command: () => navigate("/lmt"),
+        },
+      ],
+    },
+
     {
       label: " Project Create",
       command: () => navigate("/pmt/projecreate"),
@@ -30,20 +44,37 @@ const Header = () => {
     },
     {
       label: "Create Project Code",
-      command: () => navigate("/pmt/createprojectcode"),
+      // command: () => navigate("/pmt/createprojectcode"),
+      items: [
+        {
+          label: "Create Project Code",
+           
+          command: () => navigate("/pmt/createprojectcode"),
+        },
+        {
+          label: "Assign Project Code",
+           
+          command: () => navigate("/pmt/assignprojectcode"),
+        }
+      ]
     },
-    {
-      label: "Assign Project Code",
-      command: () => navigate("/pmt/assignprojectcode"),
-    },
+   
     {
       label: "Project Report",
       command: () => navigate("/pmt/projectreport"),
     },
+    {
+      label: "TimeSheet Activities",
+      command: () => navigate("/pmt/timesheetactivity"),
+    },
+    {
+      label: "Employee Confirmation",
+      command: () => navigate("/pmt/employeeconfirmation"),
+    },
   ];
 
   const start = (
-    <>
+    <div  >
       <img
         alt="logo"
         src={logo}
@@ -54,15 +85,16 @@ const Header = () => {
       <Link className="nav-bar-link" to="/">
         SMART PMT
       </Link>
-    </>
+    </div>
   );
 
   const end = <InputText placeholder="Search" type="text" />;
 
   return (
-    <div>
-      <div className="card" >
-        <Menubar model={items} start={start}  />
+    <div >
+      <div  style={{ width:"100%"  }} className="card" >
+        <Menubar
+        model={items} start={start}  />
       </div>
     </div>
   );

@@ -81,6 +81,7 @@ function AssignProjectCode() {
         setPartProjectName("")
         setPartProjectCode("")
         handleClose1()
+        getOptions();
       })
       .catch((err) => {
         console.error(err);
@@ -149,7 +150,7 @@ function AssignProjectCode() {
         Assign Project Code
       </Typography>
       <Grid>
-        <Card style={{ maxWidth: 600, padding: "20px 5px", backgroundColor:"#f5f5f5", margin: "0 auto" }}>
+        <Card style={{ maxWidth: 600, padding: "20px 5px", backgroundColor: "#f5f5f5", margin: "0 auto" }}>
           <CardContent>
 
             <Grid container spacing={1}>
@@ -347,7 +348,7 @@ function AssignProjectCode() {
           </CardContent>
         </Card>
       </Grid>
-  
+
       <Dialog open={open1} onClose={handleClose1}>
         {/* <DialogTitle>Add Part No</DialogTitle> */}
         <DialogActions >
@@ -400,30 +401,30 @@ function AssignProjectCode() {
               Project Code
             </Typography>
             <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    label="Project Code"
-                    sx={{ width: "220px" }}
-                    value={partProjectCode}
-                    onChange={(e) =>
-                      setPartProjectCode(e.target.value)
-                      // console.log(e)
-                    }
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              label="Project Code"
+              sx={{ width: "220px" }}
+              value={partProjectCode}
+              onChange={(e) =>
+                setPartProjectCode(e.target.value)
+                // console.log(e)
+              }
 
-                    input={<OutlinedInput label="Location" />}
-                    MenuProps={MenuProps}
-                  >
-                    {options.project_code.choices.map((name) => (
-                      <MenuItem
-                        key={name.value}
-                        value={name.value}
-                      >
-                        {name.display_name}
-                      </MenuItem>
-                    ))}
-                  </Select>
+              input={<OutlinedInput label="Location" />}
+              MenuProps={MenuProps}
+            >
+              {options.project_code.choices.map((name) => (
+                <MenuItem
+                  key={name.value}
+                  value={name.value}
+                >
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
           </FormControl>
-         
+
         </DialogContent>
         <DialogActions>
           <Button onClick={handleClose1}>Cancel</Button>

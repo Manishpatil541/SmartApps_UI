@@ -1,5 +1,5 @@
 .p-menubar-start {
-    width: 350px;
+    width: 200px !important
 }
 
  /* .nav-bar-link {
@@ -12,4 +12,5 @@
 .p-menubar {
     background: rgb(4, 59, 210);
 }
+
 

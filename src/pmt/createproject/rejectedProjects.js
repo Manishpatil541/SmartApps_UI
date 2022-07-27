@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Paper, Box, Typography, TableContainer, TableHead, TablePagination } from "@mui/material";
+import { Container, Paper, Box, Typography, TableContainer, TableHead  } from "@mui/material";
 import ProjectService from "../service";
 import Button from '@mui/material/Button';
 import TableCell from '@mui/material/TableCell';
@@ -40,7 +40,7 @@ function RejectedProjects() {
 
             <Table>
                 <TableHead>
-                    <TableRow style={{ backgroundColor: "#f9a825", fontWeight: "bold" }}>
+                    <TableRow style={{ backgroundColor: "#e0e0e0", fontWeight: "bold" }}>
                         <TableCell sx={{ fontWeight: "600" }}>Project Name</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Project ID</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Project Scop</TableCell>

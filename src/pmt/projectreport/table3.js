@@ -156,7 +156,7 @@ function CustomPagination() {
     <Box  
     sx={{
       height: 450,
-      width: '96%',
+      width: '98%',
       '& .super-app-theme--header': {
         backgroundColor: '#9e9e9e',
       },
@@ -164,8 +164,8 @@ function CustomPagination() {
   >
       <StyledDataGrid    
         columns={[
-          { field: 'id', hideable: true, width:100, Color: "#f9a825",  },
-          { field: 'project_name', width:200},
+          { field: 'id',  hideable: true, width:100, Color: "#f9a825",  },
+          { field: 'project_name', headerName: "Project Name", width:200},
           { field: 'project_id' , width:150},
           { field: 'hardware_requirements', width:250 },
           { field: 'project_status', width:200 },

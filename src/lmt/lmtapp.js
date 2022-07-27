@@ -45,13 +45,22 @@ import LeaveAvailability from './leaves/leaveavailability'
 import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from './Timesheet/timesheet'
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
-import MForgotSwipe  from  "./M-Forgotswipe/M-forgotswipe"
+ 
 import Mcompoff from "./M_Compoff/M-Compoff"
 import Compoffapply from './compoff/compoffapply'
 import Availcompoff from './compoff/availcompoff'
 import Compoffavailability from './compoff/compoffavailability'
 
 
+import InTime from "./Forgotswipe/intime";
+import Outtime from "./Forgotswipe/Outtime";
+import InOuttime from "./Forgotswipe/Inout";
+import ODD from "./Forgotswipe/Odd";
+import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
+import CompoffHistory from "./M_Compoff/compoffhistory" 
+import Mcompoffleaveapprovals from "./M_Compoff/Mcompoffleaveapprovals"
+import Mcompoffleavereport from "./M_Compoff/Mcompoffleavereport"
+ 
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -70,18 +79,29 @@ function LmtApp() {
           <Route path="india" element={<India />} />
           <Route path="Timesheet" element={<Timesheet />} />
 
-          <Route path="Swipe" element={<Swipe />} />
+          {/* <Route path="Swipe" element={<Swipe />} /> */}
           <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} />
 
-          <Route path="MForgotSwipe" element={<MForgotSwipe />} />
+          {/* <Route path="MForgotSwipe" element={<MForgotSwipe />} /> */}
           <Route path="leaveapproval" element={<Leaveapproval />} />
-          <Route path="Mcompoff" element={<Mcompoff />} />
+          {/* <Route path="Mcompoff" element={<Mcompoff />} /> */}
           <Route path="fullday" element={< Fullday />} />
           <Route path="halfday" element={< Halfday />} />
-          <Route path="leaveavavailability" element={<LeaveAvailability />} />
+          <Route path="leaveavailability" element={<LeaveAvailability />} />
           <Route path="compoffapply" element={<Compoffapply />} />
           <Route path="availcompoff" element={<Availcompoff />} />
           <Route path="compoffavailability" element={<Compoffavailability />} />
+          <Route path="inTime" element={< InTime />} />
+          <Route path="outtime" element={< Outtime />} />
+          <Route path="inout" element={< InOuttime />} />
+          <Route path="odd" element={< ODD />} />
+          <Route path="applycompoff" element={< Compoffapply />} />
+          <Route path="mforgotSwipe" element={< MForgotSwipe />} /> 
+          <Route path="mcompoffapproval" element={< Mcompoff />} />
+          <Route path="CompoffHistory" element={< CompoffHistory />} /> 
+          <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
+          <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
+          {/* <Route path="leave" element={<LeaveHistory />} /> */}
         </Route>
       </Routes>
     </ScopedCssBaseline>

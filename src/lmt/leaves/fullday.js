@@ -193,9 +193,7 @@ export default function Fullday() {
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="Form Date"
                 label="Form Date"
-                type="date"
                 value={Fromdate}
                 //  onChange={(e) => setFormdate(e.target.value)}
                 onChange={handleChange}
