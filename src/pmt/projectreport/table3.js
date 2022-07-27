@@ -14,67 +14,6 @@ import {
 } from '@mui/x-data-grid';
 const projectService = new ProjectService();
 
-const rows = [
-  {
-    id: 1,
-    username: 'Abcd',
-    ProjectCode: 38,
-    desk: 'D-546',
-    Country: 'India',
-    City: 'Bangalore',
-    Email: "user@email.com",
-    Entry_Description: "description description description",
-  },
-  {
-    id: 2,
-    username: 'Xyzx',
-    ProjectCode: 38,
-    desk: 'D-546',
-    Country: 'India',
-    City: 'Hydrabad',
-    Email: "user@email.com",
-    Entry_Description: "description",
-
-  },
-  {
-    id: 3,
-    username: 'Muix',
-    ProjectCode: 38,
-    desk: 'D-546',
-    Country: 'Canada',
-    City: 'Toranto',
-    Email: "user@email.com",
-    Entry_Description: "description",
-
-  },
-  {
-    id: 4,
-    username: 'Muixy',
-    ProjectCode: 25,
-    desk: 'D-042',
-    Country: 'USA',
-    City: 'NYC',
-    Email: "user@email.com",
-    Entry_Description: "description",
-
-  },
-  {
-    id: 5,
-    username: 'MUIXa',
-    ProjectCode: 25,
-    desk: 'D-042',
-    Country: 'India',
-    City: 'Bangalore',
-    Email: "user@email.com",
-    Entry_Description: "description",
-
-  },
-  
-  
-];
-
-
-
 const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
   border: 1,
   color: 
@@ -119,10 +58,10 @@ const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
   },
 }));
 
-export default function Table3() {
-
+export default function Table3( projectName) {
+   console.log(projectName.projectName)
   const [projectDetails, setProjectDetails] = React.useState([ ])
-
+ 
   React.useEffect(() => {
     projectService
         .getProjectDetails("/api/project_create/project-create/")
@@ -131,7 +70,9 @@ export default function Table3() {
         .catch((err) => console.error(err));
 }, []);
 
+ let projectDetail = projectDetails.filter(dt => dt.id === projectName.projectName || dt.project_name === "Smart Pmt" || dt.working_loc === "Hydarabad")
 
+console.log(projectDetails)
 function CustomPagination() {
   const apiRef = useGridApiContext();
   const page = useGridSelector(apiRef, gridPageSelector);
@@ -171,7 +112,7 @@ function CustomPagination() {
           { field: 'project_status', width:200 },
           { field: 'estimated_hours', width:300 },
         ]}
-        rows={projectDetails}
+        rows={projectDetail}
         components={{Toolbar: GridToolbar, Pagination: CustomPagination}}
         // components={{Pagination: CustomPagination, }}
         pageSize={6}

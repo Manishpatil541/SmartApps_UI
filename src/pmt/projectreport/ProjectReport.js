@@ -6,20 +6,16 @@ import Typography from '@mui/material/Typography';
 import { OutlinedInput } from "@mui/material";
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import InputLabel from '@mui/material/InputLabel';
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import ProjectService from '../service';
-import ReportTable from './table';
 import DataTableCrudDemo from './ExcelReport';
-import { Calendar } from "primereact/calendar";
 import Box from '@mui/material/Box';
 import { Dropdown } from "primereact/dropdown";
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 // import { Divider } from 'primereact/divider';
-import Table2 from './table2';
 import Table3 from './table3';
 import "./ProjectReport.css"
 
@@ -33,6 +29,7 @@ function ProjectReport() {
   const [employeeName, setEmployeeName] = React.useState('');
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
+
 
   const [roleOptions, setRoleOptions] = React.useState({
     role: { choices: [] },
@@ -129,8 +126,8 @@ function ProjectReport() {
               id="demo-select-small"
               label="Employee Name"
               sx={{ width: "200px", height: "35px" }}
-              value={employeeName}
-              onChange={(e) => setEmployeeName(e.target.value)}
+              value={projectName}
+              onChange={(e) => setProjectName(e.target.value)}
               input={<OutlinedInput label="Location" />}
               MenuProps={MenuProps}
             >
@@ -243,37 +240,13 @@ function ProjectReport() {
         </Grid>
       </Box>
 
-     {/* <Table2/> */}
      <Grid sx={{ marginLeft:"20px", marginRight:"20px", marginBottom:"40px" }}>
-     <Table3/>
+     <Table3 projectName={projectName}/>
      </Grid>
 
-      {/* <ReportTable
-        projectName={projectName} /> */}
+    
     </div>
   );
 }
 
 export default ProjectReport;
-
-
-
-
-// import React from "react";
-
-// export default function ProjectReport() {
-//   const [isOn, setIsOn] = React.useState(false);
-
-//   return (
-//     <>
-//       <input
-//         type="checkbox"
-//         checked={isOn}
-//         onClick={(e) => setIsOn(e.target.val)}
-//       />
-//       <br />
-//       <button onClick={() => setIsOn((prevState) =>
-//         !prevState)}>Toggle</button>
-//     </>
-//   );
-// }

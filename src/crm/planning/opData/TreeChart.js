@@ -200,8 +200,6 @@ console.log(plannedData)
   const sum = data.reduce((accumulator, object) => {
     return accumulator + (object.designer.length > 0 ? object.designer[0].amount : 0);
   }, 0)
-  console.log(data)
- console.log(sum)
   let Invoice = 0;
   
   for (let i = 0; i < data.length; i++) {

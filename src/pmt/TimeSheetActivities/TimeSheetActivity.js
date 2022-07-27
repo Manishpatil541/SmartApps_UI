@@ -15,11 +15,17 @@ import Button from '@mui/material/Button';
 
 export default function TimeSheetActivity() {
 
-    const [age, setAge] = React.useState('');
+    const [activity, setActivity] = React.useState("")
+    const [user, setUser] = React.useState("")
 
-    const handleChange = (event) => {
-        setAge(event.target.value);
-    };
+
+    const onSubmitHandle = () => {
+        const data = {
+            activity: activity,
+            user: user
+        }
+    }
+
 
     const ITEM_HEIGHT = 48;
     const ITEM_PADDING_TOP = 8;
@@ -33,7 +39,7 @@ export default function TimeSheetActivity() {
     };
     return (
         <div>
-            <Box sx={{ padding: "20px" , backgroundColor:"#f5f5f5"}}>
+            <Box sx={{ padding: "20px", backgroundColor: "#f5f5f5" }}>
                 <Grid container spacing={2}>
                     <Grid item xs={2}>
                         <InputLabel sx={{ color: "#000000", }}
@@ -43,9 +49,9 @@ export default function TimeSheetActivity() {
                             sx={{ width: "200px", height: "40px" }}
 
                             id="demo-simple-select"
-                            value={age}
-                            label="Age"
-                            onChange={handleChange}
+                            value={user}
+                            label="User"
+                            onChange={(e) => setUser(e.target.value)}
                         >
                             <MenuItem value={10}>HR</MenuItem>
                             <MenuItem value={20}>User</MenuItem>
@@ -59,12 +65,16 @@ export default function TimeSheetActivity() {
                         <TextField
                             size="small"
                             sx={{ width: "200px" }}
+                            value={activity}
+                            onChange={(e) => setActivity(e.target.value)}
                             id="outlined-basic"
                             label="activity"
                             variant="outlined" />
                     </Grid>
-                    <Grid item xs={2}>  
-                    <Button sx={{ marginTop: "25px"   }} variant="contained" color="primary" size="small">ADD</Button>
+                    <Grid item xs={2}>
+                        <Button sx={{ marginTop: "25px" }}
+                            onClick={onSubmitHandle} variant="contained"
+                            color="primary" size="small">ADD</Button>
                     </Grid>
 
                 </Grid>
@@ -81,7 +91,7 @@ export default function TimeSheetActivity() {
                     TimeSheet Activity
                 </Typography>
             </div>
-            
+
             <TableContainer sx={{ marginLeft: "0px", padding: "50px" }} component={Paper}>
                 <Table  >
                     <TableHead>

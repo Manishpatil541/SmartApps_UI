@@ -124,7 +124,6 @@ function AssignProjectCode() {
       start_date: startDate ? convertDate(startDate) : "",
       comments: comments,
     };
-    console.log(data)
     projectService
       .postAssignProjectCode(data)
       .then((_) => {
@@ -244,7 +243,8 @@ function AssignProjectCode() {
                 />
               </Grid>
               <Grid xs={12} sm={6} item>
-                <Typography gutterBottom variant="h7" align="left">
+                <Typography sx={{marginBottom:"15px"}}
+                 gutterBottom variant="h7" align="left">
                   Estimated Hours
                 </Typography>
                 <FormControl sx={{ minWidth: 220 }}>
@@ -266,9 +266,9 @@ function AssignProjectCode() {
                 <FormControl sx={{ minWidth: 200 }}>
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
-                      label="Start Date&Time"
+                      label="."
                       value={startDate}
-                      // onChange={(e) => setStartDate(e.target.value)}
+                      // onChange={(e) => setStartDate(e.target.value)} 
                       onChange={handleChange1}
                       renderInput={(params) => <TextField {...params} />}
                     />
@@ -279,12 +279,12 @@ function AssignProjectCode() {
                 <Typography gutterBottom variant="h7" align="left">
                   End Date
                 </Typography>
-                <FormControl sx={{ minWidth: 200 }}>
+                <FormControl sx={{ width: 250 }}>
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
-                    <DatePicker
-                      label="Basic example"
+                    <DatePicker sx={{height:"30px"}}
+                      label="."
                       value={endDate}
-                      onChange={(newValue) => {
+                      onChange={(newValue) => { 
                         setEndDate(newValue);
                       }}
                       format="YYYY-MM-DD"
