@@ -101,12 +101,12 @@ export default function Applycompoff() {
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        <Compoffapply />
-        <Appliedcompoffhistory />
+        {/* <Compoffapply /> */}
+        {/* <Appliedcompoffhistory /> */}
       </TabPanel>
       <TabPanel value={value} index={1}>
-        <Availcompoff />
-        <Availedcompoffhistory />
+        {/* <Availcompoff /> */}
+        {/* <Availedcompoffhistory /> */}
       </TabPanel>
       <TabPanel value={value} index={2}>
         <Compoffavailability />

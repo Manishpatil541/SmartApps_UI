@@ -9,6 +9,7 @@ import Paper from "@mui/material/Paper";
 
 import LeaveService from "../lmtservices";
 import Chip from "@mui/material/Chip";
+import { Card } from "@mui/material";
 
 const leaveService = new LeaveService();
 
@@ -24,7 +25,9 @@ export default function LeaveHistory() {
   // console.log(res
 
   return (
-    <div>
+    <div style={{position:'relative', top:'50px',right:'250px',}}>
+      <Card sx={{boxShadow:"5px 10px 18px #888888"}}>
+    
       <Chip
         label=" Leave History"
         
@@ -132,6 +135,7 @@ export default function LeaveHistory() {
           </TableBody>
         </Table>
       </TableContainer>
+      </Card>
     </div>
   );
 }

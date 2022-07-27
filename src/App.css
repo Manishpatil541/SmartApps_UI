@@ -209,5 +209,12 @@ body{
   display: inline-block;
   width: 1.7em;
 }
-  
+
+.side:hover{
+  color:#e07941;
+}
+.cs:hover{
+  color: #e07941;
+  text-decoration:none;
+}
    
