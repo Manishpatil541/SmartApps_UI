@@ -36,13 +36,14 @@ import ProjectReport from "./projectreport/ProjectReport";
 import ConfirmrProject from "./options/confirmProject";
 import TimeSheetActivity from "./TimeSheetActivities/TimeSheetActivity";
 import EmployeeConfirmation from "./employeeConfirmation/EmployeeConfirmation";
+import SideNavbarHeader from "./sidenav/SideNavbar";
 
 function PmtApp() {
 
   return (
     <ScopedCssBaseline>
       <Routes>
-        <Route path="/" element={<> <Header /> <Outlet /></>}>
+        <Route path="/" element={<> <SideNavbarHeader /> <Outlet /></>}>
           <Route path="projecttable" element={<ProjectTable />} />
           <Route path="projecreate" element={<ProjectCreate />} />
           <Route path="asignroles" element={<AsignRoles />} />
