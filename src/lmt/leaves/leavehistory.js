@@ -25,7 +25,8 @@ export default function LeaveHistory() {
   // console.log(res
 
   return (
-    <div style={{position:'relative', top:'50px',right:'250px',}}>
+    // style={{position:'relative', top:'50px',right:'250px',
+    <div style={{position:'relative', top:'50px',right:'250px' }}>
       <Card sx={{boxShadow:"5px 10px 18px #888888"}}>
     
       <Chip
@@ -33,7 +34,7 @@ export default function LeaveHistory() {
         
         variant="outlined"
         style={{
-          marginLeft: "43%",
+          marginLeft: "36%",
           width: "240px",
           marginBottom: "10px",
           fontSize: "20px",
@@ -42,7 +43,7 @@ export default function LeaveHistory() {
           
         }}
       />
-      <TableContainer component={Paper} style={{width:"1320px"}}>
+      <TableContainer component={Paper} style={{width:"1200px"}}>
         {/* <Typography
           style={{
             padding: 5,

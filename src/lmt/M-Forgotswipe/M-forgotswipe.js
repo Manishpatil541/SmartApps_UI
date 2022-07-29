@@ -41,7 +41,7 @@ export default function MForgotSwipe()
       setTodate(newValue);
     };
     return(
-        <div style={{position:"absolute",bottom:"160px",left:"500px",width:"520px",height:"460px"}} className="example2">
+        <div style={{  width:"540px",height:"400px"}}   className="example2">
            
             <Box
               component="form"
@@ -175,9 +175,9 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <Button    style={{width:'120px'  ,color:"white",position:"relative",top:"40px",left:"60px" ,backgroundColor:"#20ad96"}}  >Submit</Button>
+          <Button    style={{width:'120px'  ,color:"white",position:"relative",top:" ",left:"60px" ,backgroundColor:"#20ad96"}}  >Submit</Button>
            
-          <Button  style={{width:'220px'  ,color:"white",position:"relative",top:"40px",left:"100px  ",backgroundColor:"#20ad96"}}  >Generate Excel Report</Button>
+          <Button  style={{width:'220px'  ,color:"white",position:"relative",top:" ",left:"100px  ",backgroundColor:"#20ad96"}}  >Generate Excel Report</Button>
                </Box>
        
         </div>

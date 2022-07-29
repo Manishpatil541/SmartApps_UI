@@ -58,7 +58,7 @@ export default function ODD() {
       });
   };
   return (
-    <div style={{ width:"440px",position:"relative",left:"600px",bottom:"700px"}} className="example2">
+    <div style={{ width:"440px"}}  className="example2">
       
  
     <Box

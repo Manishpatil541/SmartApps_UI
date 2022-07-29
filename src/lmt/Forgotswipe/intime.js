@@ -34,7 +34,7 @@ const bull = (
  
 const leaveService = new LeaveService();
 export default function InTime() {
-  console.log('called')
+ 
   const [open, setOpen] = React.useState(false);
   const [InTime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
@@ -67,7 +67,7 @@ export default function InTime() {
   };
 
   return (
-    <div style={{ width:"460px",position:"relative",left:"600px",bottom:"700px"}} className="example2">
+    <div style={{ width:"440px"}}  className="example2">
       
        
        <Box

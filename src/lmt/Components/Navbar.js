@@ -9,93 +9,54 @@ import Link from '@mui/material/Link';
 import ButtonAppBar from './Appbar'
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import Stack from '@mui/material/Stack'
- 
 import Paper from "@mui/material/Paper";
+import ExpandCircleDownIcon from '@mui/icons-material/ExpandCircleDown';
+import { useNavigate } from "react-router-dom";
 export default function Navbar() {
-  const [enable,setEnable]=useState(true )
-  const [leaves,setLeaves]=useState(true)
-  const [leaveapplication,setLeaveapplication]=useState(true)
-  const [compoff,setCompoff]=useState(true)
-  const [forgot,setForgot]=useState(true)
-  const [manager,setManager]=useState(true)
-  const [m_leaves,setM_leaves]=useState(true)
-  const [m_compoff,setM_Compoff]=useState(true)
-  const [m_forgotswipe,setM_forgotswipe]=useState(true)
-  console.log(forgot)
-  
-  return ( 
-      <div>
-          
-         <ButtonAppBar/> 
-    <Card  style={{width:"320px",height:"100vh",backgroundColor:"#FFFFFF",overflowY:"scroll", boxShadow: "5px 10px 18px #888888"}} > 
-      
-   <Typography sx={{fontSize:"20px",marginLeft:"40px",fontWeight:"bold"}}>LMT</Typography>
-        
-        <div>
-          
-        </div>
-    <Button variant="Outlined" style={{position:"relative",left:"20px",fontWeight:"bold"}}>Employee</Button>  
-      <PlayArrowIcon onClick={()=>setEnable(!enable )} style={{position:"relative",right:"100px",fontSize:"18px"}}>/> </PlayArrowIcon>
-    {enable== true?
-    (
-      <div>  
-     <Button variant="Outlined" style={{position:"relative",left:"40px",fontWeight:"bold"}}>Leaves</Button> 
-     <PlayArrowIcon onClick={()=>setLeaves(!leaves )} style={{position:"relative",right:"60px",fontSize:"18px"}}>/> </PlayArrowIcon>
-     {leaves== true? (
-       <div>
- 
-     <Button variant="Outlined"  style={{position:"relative",left:"60px",fontWeight:"bold"}}>Leaves Application</Button>  
-      
-     <PlayArrowIcon onClick={()=>setLeaveapplication(!leaveapplication )} style={{position:"relative",right:"128px",fontSize:"18px"}}>/> </PlayArrowIcon>
-   
-     
-     {leaveapplication== true? (
-   
+  const navigate = useNavigate();
+  const [enable, setEnable] = useState(true)
+  const [leaves, setLeaves] = useState(true)
+  const [leaveapplication, setLeaveapplication] = useState(true)
+  const [compoff, setCompoff] = useState(true)
+  const [forgot, setForgot] = useState(true)
+  const [manager, setManager] = useState(true)
+  const [m_leaves, setM_leaves] = useState(true)
+  const [m_compoff, setM_Compoff] = useState(true)
+  const [m_forgotswipe, setM_forgotswipe] = useState(true)
 
-   <Stack > 
-     <Button variant="Outlined"><Link href="/lmt/fullday" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}} > Full Day</Link></Button>
-     <Button variant="Outlined"><Link href="fullday" style={{color:"black" ,marginRight:"100px",textDecoration:"none"}}> Half day</Link></Button> 
-     
-     </Stack>  ):''}
-   
-  <Button variant="Outlined"><Link href="" style={{color:"black",marginLeft:"18px",textDecoration:"none",fontWeight:"bold"}}> Leave Availability</Link></Button>
-     </div>):''}
  
-   
-  <div>
-     <Button variant="Outlined" style={{position:"relative",left:"40px",fontWeight:"bold"}}>Compoff</Button>  
-      <PlayArrowIcon onClick={()=>setCompoff(!compoff )} style={{position:"relative",right:"76px",fontSize:"18px"}}>/> </PlayArrowIcon>
-  
-   {compoff== true?
-   ( <Stack  >
-     <Button variant="Outlined"><Link href="applycompoff" style={{color:"black",marginRight:"100px",textDecoration:"none"}}>Apply compoff</Link></Button>
-     <Button variant="Outlined"><Link href="" style={{color:"black",marginRight:"100px",textDecoration:"none"}}>Avail compoff</Link></Button>
-     <Button variant="Outlined"><Link href="" style={{color:"black",marginRight:"50px",textDecoration:"none"}}>Compoff Availability</Link></Button>
+  return (
+    <div>
+      <ButtonAppBar />
 
-   </Stack>):''}
-</div>
+      <Card style={{ width: "320px", height: "100vh", backgroundColor: "#FFFFFF", overflowY: "scroll", boxShadow: "5px 10px 18px #888888" }} >
 
-     <Button variant="Outlined" style={{position:"relative",left:"40px",fontWeight:"bold"}} >ForgotSwipe</Button> 
-     <PlayArrowIcon onClick={()=>setForgot(!forgot)} style={{position:"relative",right:"110px",fontSize:"18px"}}>/> </PlayArrowIcon>
-   
-   {forgot== true?(
-     
-     <Stack style={{marginRight:"100px"}}>
-     <Button variant="Outlined"><Link href="/lmt/inTime" style={{color:"black",marginRight:"60px",textDecoration:"none"}}>In time</Link></Button>
-     <Button variant="Outlined"><Link href="/lmt/outtime" style={{color:"black",marginRight:"60px",textDecoration:"none" }}>Out time</Link></Button>
-     <Button variant="Outlined"><Link href="/lmt/inout" style={{color:"black",marginRight:"40px",textDecoration:"none" }}>In out time</Link></Button>
-     <Button variant="Outlined"><Link href="/lmt/odd" style={{color:"black" ,position:"relative",right:"42px",textDecoration:"none"}}>ODD</Link></Button>  
-   </Stack>):''}
-     
-     <Stack> 
-     <Button variant="Outlined" style={{position:"relative",right:"66px ",fontWeight:"bold"}}>Timesheet</Button> 
-        <Button variant="Outlined"style={{position:"relative",right:"66px ",fontWeight:"bold"}}> Holidays</Button>   
-        </Stack>
-       </div> 
- 
-    ):''}
-    
-      <div> 
+        <Typography sx={{ fontSize: "20px", marginLeft: "40px", fontWeight: "bold" }}>LMT</Typography>
+
+
+        <Button variant="Outlined" style={{ position: "relative", left: "20px", fontWeight: "bold" }}>Employee</Button>
+        {enable === false ? <PlayArrowIcon onClick={() => setEnable(!enable)} style={{ position: "relative", right: "100px", fontSize: "18px" }}> </PlayArrowIcon> : <ExpandCircleDownIcon style={{ position: "relative", right: "100px", fontSize: "18px" }} onClick={() => setEnable(!enable)} ></ExpandCircleDownIcon>}
+        {enable == true ?
+          (
+
+            <Stack style={{ position: "relative", right: "40px " }}>
+              <Button variant="Outlined" onClick= {()=>navigate("/lmt/CreateLeaves")}>  Leaves</Button>
+              <Button variant="Outlined" ><Link>Compoff</Link></Button>
+              <Button variant="Outlined" onClick= {()=>navigate("/lmt/Swipe")}> ForgotSwipe</Button>
+              <Button variant="Outlined"  > Timesheet</Button>
+              <Button variant="Outlined" ><Link> Holidays</Link></Button>
+            </Stack>
+
+            //  <Button variant="Outlined" style={{position:"relative",left:"40px",fontWeight:"bold"}}>Compoff</Button>  
+            //  <Button variant="Outlined" style={{position:"relative",left:"40px",fontWeight:"bold"}} >ForgotSwipe</Button> 
+            //  <Button variant="Outlined" style={{position:"relative",right:"66px ",fontWeight:"bold"}}>Timesheet</Button> 
+            // <Button variant="Outlined"style={{position:"relative",right:"66px ",fontWeight:"bold"}}> Holidays</Button>   
+
+
+
+          ) : ''}
+
+        {/* <div> 
     <Button variant="Outlined" style={{position:"relative",left:"20px" ,fontWeight:"bold"}}>Manager</Button>  
       <PlayArrowIcon onClick={()=>setManager(!manager )} style={{position:"relative",right:"100px ",fontSize:"18px"}}>/> </PlayArrowIcon>
   
@@ -126,11 +87,11 @@ export default function Navbar() {
    
 
      </div> ):''}
-      </div>
-   
-    </Card>
-    
-       </div>
+      </div> */}
+
+      </Card>
+
+    </div>
   );
 }
 

@@ -73,16 +73,16 @@ export default function InOuttime() {
                },
              }}
            >
-             <Chip label="In-Time"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+             <Chip label="IN-TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
             
-            <Typography>   In Time</Typography>
+            <Typography>IN-TIME</Typography>
             
             <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DateTimePicker
               sx={{ fullWidth: true }}
               variant="outlined"
               size="small"
-              label="In Time"
+              label="IN-TIME"
               value={Intime}
               onChange={(e) => setIntime(e.target.value)}
                 
@@ -94,14 +94,14 @@ export default function InOuttime() {
          
       
             
-             <Typography>   Out Time</Typography>
+             <Typography>OUT-TIME</Typography>
              
              <LocalizationProvider dateAdapter={AdapterDateFns}>
              <DateTimePicker
                sx={{ fullWidth: true }}
                variant="outlined"
                size="small"
-               label="Out Time"
+               label="OUT-TIME"
                value={Outtime}
                onChange={(e) => setOuttime(e.target.value)}
                onChange={handleChange1}

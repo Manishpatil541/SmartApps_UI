@@ -131,7 +131,7 @@ export default function Fullday() {
   };
 
   return (
-    <div style={{marginLeft:"750px",position:"relative",bottom:"850px",}}>
+    <div style={{ width:" "}} className="fullday">
       <Card style={{width:"600px",boxShadow:"5px 10px 18px #888888"}}>
           <Box
             component="form"                            //#f3e5f5
