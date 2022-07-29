@@ -23,7 +23,7 @@ export default function Appliedcompoffhistory() {
   // console.log(res)
   return (
     <div style={{position:'relative', top:'50px',right:'220px',}}>
-      <Card sx={{boxShadow:"5px 10px 18px #888888"}}>
+      <Card sx={{boxShadow:"5px 10px 18px #888888",padding:2}}>
       <Chip
         label=" Applied Compoff History"
         variant="outlined"

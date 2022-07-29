@@ -5,9 +5,9 @@ import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import "./header.css"
-import logo from "../../../src/assets/smartenovations.png";
- 
- 
+import logo from "../../../src/assets/smartenovations.png"; 
+import Sidebar from '../Components/sidebar' 
+import VerticalTabs from '../Components/vertical'
 import Navbar from '../Components/Navbar'
 
 const Header = () => {
@@ -91,8 +91,10 @@ const Header = () => {
     <div>
        
         {/* <Menubar model={items} start={start}  /> */}
- <Navbar/>
-   
+ {/* <Navbar/> */}
+ {/* <PersistentDrawerLeft/> */}
+   {/* <Sidebar/> */}
+   <VerticalTabs/>
     </div>
   );
 };

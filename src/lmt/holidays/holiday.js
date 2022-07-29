@@ -71,7 +71,7 @@ export default function Holiday() {
   };
 
   return (
-    <Box sx={{ width: '100%' }}>
+    <Box sx={{ width: '100%', }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example" sx={{marginLeft:"45%"}}>
           <Tab label="2022" {...a11yProps(0)} />
@@ -80,12 +80,12 @@ export default function Holiday() {
       </Box>
       <TabPanel value={value} index={0}>
       <Card
-            style={{ maxWidth: 600, padding: "20px 5px", margin: "0 auto", }}
+            style={{ maxWidth: 600, padding: "20px 5px", margin: "0 auto", boxShadow:"5px 10px 18px #888888"}}
           >
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 550 }} aria-label="simple table">
         <TableHead>
-          <TableRow sx={{backgroundColor:"#f57f17"}}>
+          <TableRow sx={{backgroundColor:"#eceff1"}}>
             <TableCell  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>S.NO</TableCell>
             <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Holiday</TableCell>
             <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Date</TableCell>
