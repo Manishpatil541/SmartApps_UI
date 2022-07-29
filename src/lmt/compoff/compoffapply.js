@@ -113,7 +113,7 @@ export default function Compoffapply() {
 
   return (
     <div style={{marginLeft:"750px",position:"relative",bottom:"850px",}}>
-      <Card style={{width:"600px",boxShadow:"5px 10px 18px #888888"}}>
+      <Card style={{width:"600px",boxShadow:"5px 10px 18px #888888",padding:20}}>
       {/* <Button
         variant="contained"
         // sx={{ width: "5%", height: "40px" }}
@@ -172,7 +172,7 @@ export default function Compoffapply() {
                   setFromdate(newValue);
                 }}
                 // onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
@@ -188,7 +188,7 @@ export default function Compoffapply() {
                   setTodate(newValue);
                 }}
                 // onChange={handleChange2}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>

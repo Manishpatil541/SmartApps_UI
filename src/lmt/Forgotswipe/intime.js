@@ -67,7 +67,7 @@ export default function InTime() {
   };
 
   return (
-    <div style={{ width:"440px"}}  className="example2">
+    <div style={{ width:"460px",position:"relative",left:"1100px",bottom:"700px"}} className="example2">
       
        
        <Box
@@ -82,9 +82,8 @@ export default function InTime() {
               }}
             >
        <Chip label="IN-TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
-             
-              <Typography>    In Time</Typography>
-              
+       
+              <Typography>In Time</Typography> 
               <LocalizationProvider dateAdapter={AdapterDateFns}>
              <DateTimePicker
                sx={{ fullWidth: true }}

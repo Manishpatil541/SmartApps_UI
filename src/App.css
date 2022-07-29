@@ -119,6 +119,11 @@ span .p-badge {
  
  
 
- 
- 
+.side:hover{
+  color:#241d19;
+}
+.cs:hover{
+  color: #e07941;
+  text-decoration:none;
+}
  

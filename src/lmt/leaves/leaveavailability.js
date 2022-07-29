@@ -22,8 +22,8 @@ export default function LeaveAvailability() {
   }, []);
   // console.log(res)
   return (
-    <div  style={{position:'relative',bottom:'800px'}}>
-      <Card sx={{width:"1200px",boxShadow:"5px 10px 18px #888888",marginLeft:"25%"}}>
+    <div  style={{}}>
+      <Card sx={{boxShadow:"5px 10px 18px #888888"}}>
        <Chip label=" Leave Availability" variant="outlined"  style={{marginLeft:"43%",width:"240px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600" }}/>
       <TableContainer component={Paper} style={{width:"1320px"}}>

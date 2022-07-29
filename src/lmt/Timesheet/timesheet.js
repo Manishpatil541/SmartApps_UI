@@ -48,7 +48,7 @@ function a11yProps(index) {
   };
 
   return (
-    <Box sx={{ width: '100%' }}>
+    <Box sx={{ width: '80%',marginLeft:"20%",position:"relative",bottom:"900px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="Jnanesh V's Timesheet" {...a11yProps(0)} />

@@ -51,8 +51,8 @@ export default function CreateLeaves() {
   };
 
   return (
-    <div className="leave1"> 
-    <Box sx={{ width: "100%" }}>
+    // <div className="leave1"> 
+    <Box sx={{ width: "90%",marginLeft:"280px",position:"relative",bottom:"850px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           sx={{ marginLeft: "35%" }}
@@ -64,34 +64,27 @@ export default function CreateLeaves() {
         >
           <Tab
             sx={{
-              borderRadius: "15px",
-              backgroundColor: "#eceff1",
+              borderRadius: "15px",                  //#eceff1
               marginRight: "10px",
               fontWeight: "600px",
-               
-            
-            }}
-           
-    
+                }}
             label="Leave Application"
             {...a11yProps(0)}
           />
           <Tab
-            sx={{ borderRadius: "15px", backgroundColor: "#eceff1" }}
+            sx={{ borderRadius: "15px", }}
             label="Leave Availability"
             {...a11yProps(1)}
           />
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        <div className="row" style={{ maxWidth: "20%" }}>
-          <div className="col">
+          <div>
             <Fullday />
           </div>
-          <div className="col">
+          <div style={{position:"relative",left:"180px",bottom:"37px"}}>
             <HalfDay />
           </div>
-        </div>
 
         <div style={{ marginTop: 10 }}>
           <LeaveHistory />
@@ -101,8 +94,8 @@ export default function CreateLeaves() {
       <TabPanel value={value} index={1}>
         <LeaveAvailability />
       </TabPanel>
-      {/* <LeaveHistory/> */}
+      
     </Box>
-    </div>
+    // </div>
   );
 }

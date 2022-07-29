@@ -25,8 +25,8 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 
 
-// import LeaveHistory from "./leavehistory";
-import refresh from "./leavehistory";
+
+// import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -131,8 +131,24 @@ export default function Fullday() {
   };
 
   return (
-    <div style={{ width:" "}} className="fullday">
-      <Card style={{width:"600px",boxShadow:"5px 10px 18px #888888"}}>
+    <div>
+       <Button
+        variant="outlined"
+        onClick={handleClickOpen}
+        startIcon={<AddBoxIcon />}
+        sx={{ width: "160px", backgroundColor: "#57C4BE", color: "white" }}
+      >
+        Full day
+      </Button>
+      <BootstrapDialog
+        onClose={handleClickClose}
+        maxWidth="sm"
+        fullWidth
+        aria-labelledby="customized-dialog-title"
+        open={open}
+      > 
+       
+      <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
           <Box
             component="form"                            //#f3e5f5
             sx={{
@@ -193,13 +209,11 @@ export default function Fullday() {
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="Form Date"
                 label="Form Date"
-                type="date"
                 value={Fromdate}
                 //  onChange={(e) => setFormdate(e.target.value)}
                 onChange={handleChange}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
@@ -214,7 +228,7 @@ export default function Fullday() {
                 value={Todate}
                 // onChange={(e) => setTodate(e.target.value)}
                 onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
@@ -230,27 +244,27 @@ export default function Fullday() {
               onChange={(e) => setcomment(e.target.value)}
             />
           </Box>
-          {/* <Button
+        
+          
+          <Button
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white",left:"435px" }}
+            style={{ backgroundColor: "#20ad96", color: "white",left:"380px" }}
           >
             Cancel
-          </Button> */}
+          </Button>
           <Button
             autoFocus
             onClick={onSubmitHandle}
-            style={{ backgroundColor: "#20ad96", color: "white",marginLeft:"255px",width:"100px" }}
+            style={{ backgroundColor: "#20ad96", color: "white",marginLeft:"395px",width:"90px" }}
           >
             Apply
           </Button>
-          </Card>
-          <LeaveHistory/>
-        {/* </DialogContent> */}
-        {/* <DialogActions> */}
          
-        {/* </DialogActions> */}
-      {/* </BootstrapDialog> */}
+          </Card>
+          
+          {/* <LeaveHistory/>  */}
+        </BootstrapDialog>
     </div>
   );
 }

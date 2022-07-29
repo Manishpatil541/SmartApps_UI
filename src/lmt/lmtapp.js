@@ -75,10 +75,10 @@ function LmtApp() {
             </>
           }
         >
-          <Route path="createLeaves" element={<CreateLeaves />} />
+          <Route path="createleaves" element={<CreateLeaves />} />
           <Route path="applycompoff" element={<Applycompoff />} />
           <Route path="india" element={<India />} />
-          <Route path="Timesheet" element={<Timesheet />} />
+          <Route path="timesheet" element={<Timesheet />} />
 
           <Route path="Swipe" element={<Swipe />} />
           <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} />
@@ -86,7 +86,7 @@ function LmtApp() {
           {/* <Route path="MForgotSwipe" element={<MForgotSwipe />} /> */}
           <Route path="leaveapproval" element={<Leaveapproval />} />
           {/* <Route path="Mcompoff" element={<Mcompoff />} /> */}
-          <Route path="fullday" element={< Fullday />} />
+          {/* <Route path="fullday" element={< Fullday />} /> */}
           <Route path="inTime" element={< InTime />} />
           <Route path="outtime" element={< Outtime />} />
           <Route path="inout" element={< InOuttime />} />
@@ -98,8 +98,8 @@ function LmtApp() {
           <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
           <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
-          <Route path="halfday" element={< Halfday />} />
-          <Route path="leaveavavailability" element={<LeaveAvailability />} />
+          {/* <Route path="halfday" element={< Halfday />} /> */}
+          {/* <Route path="leaveavavailability" element={<LeaveAvailability />} /> */}
           <Route path="compoffapply" element={<Compoffapply />} />
           <Route path="availcompoff" element={<Availcompoff />} />
           <Route path="compoffavailability" element={<Compoffavailability />} />
