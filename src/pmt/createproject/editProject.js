@@ -61,7 +61,7 @@ function EditProject() {
 
   return (
     <div>
-      <Typography style={{ padding: 10 }} gutterBottom variant="h5" align="center">
+      <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Edit Project Details
       </Typography>
       <Grid>
@@ -70,7 +70,7 @@ function EditProject() {
             <form>
               <Grid container spacing={1}>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Project Name
                   </Typography>
                   <TextField
@@ -82,7 +82,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Project ID
                   </Typography>
 
@@ -95,7 +95,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid xs={12} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Project Scop
                   </Typography>
                   <TextField
@@ -106,7 +106,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Project Type
                   </Typography>
                   <TextField
@@ -118,7 +118,7 @@ function EditProject() {
                 </Grid>
 
                 <Grid item xs={12}>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Project Description
                   </Typography>
                   <TextField
@@ -130,7 +130,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Hardware Requirement
                   </Typography>
                   <TextField
@@ -141,7 +141,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Resource Type
                   </Typography>
                   <TextField
@@ -177,7 +177,7 @@ function EditProject() {
                
                 </Grid>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Tools Used
                   </Typography>
                   <TextField
@@ -188,7 +188,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Duration
                   </Typography>
                   <TextField
@@ -200,7 +200,7 @@ function EditProject() {
                 </Grid>
                
                 <Grid xs={12} sm={6} style={{ paddingTop: 8}} item>
-                <Typography gutterBottom variant="h7" align="left">
+                <Typography gutterbottom =" true" variant="h7" align="left">
                     Month
                   </Typography>
                   <TextField
@@ -211,7 +211,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Estimated Hours
                   </Typography>
                   <TextField
@@ -222,7 +222,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Start Date
                   </Typography>
                   <TextField
@@ -233,7 +233,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     End Date
                   </Typography>
                   <TextField

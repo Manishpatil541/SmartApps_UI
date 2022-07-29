@@ -43,7 +43,7 @@ function PmtApp() {
   return (
     <ScopedCssBaseline>
       <Routes>
-        <Route path="/" element={<> <SideNavbarHeader /> <Outlet /></>}>
+        <Route path="/" element={<> <Header /> <Outlet /></>}>
           <Route path="projecttable" element={<ProjectTable />} />
           <Route path="projecreate" element={<ProjectCreate />} />
           <Route path="asignroles" element={<AsignRoles />} />

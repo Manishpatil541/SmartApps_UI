@@ -161,10 +161,10 @@ export default function Compoffapply() {
               style={{
                 padding: 5,
                 backgroundColor: "#f57f17",
-                textAlign: "center",
+                 textalign: "center",
                 color: "white",
               }}
-              gutterBottom
+              gutterbottom
               variant="h5"
             >
               Apply Compoff

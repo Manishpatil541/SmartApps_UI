@@ -155,7 +155,7 @@ function EditProject() {
 
   return (
     <div>
-      <Typography style={{ padding: 10 }} gutterBottom variant="h5" align="center">
+      <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Assign Roles
       </Typography>
       <Grid>
@@ -164,7 +164,7 @@ function EditProject() {
             <form>
               <Grid container spacing={1}>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Project Name
                   </Typography>
                   <FormControl sx={{ m: 1, minWidth: 220 }}>
@@ -191,7 +191,7 @@ function EditProject() {
                   </FormControl>
                 </Grid>
                 <Grid xs={12} sm={6} style={{ paddingTop: 12 }} item>
-                  <Typography style={{ paddingTop: 12 }} gutterBottom variant="h7" align="left">
+                  <Typography style={{ paddingTop: 12 }} gutterbottom =" true" variant="h7" align="left">
                     Working location
                   </Typography>
                   <TextField
@@ -203,7 +203,7 @@ function EditProject() {
                     fullWidth required />
                 </Grid>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Select Employee:
                   </Typography>
                   <FormControl sx={{ m: 1, minWidth: 290 }}>
@@ -230,7 +230,7 @@ function EditProject() {
                   </FormControl>
                 </Grid>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Department
                   </Typography>
                   <FormControl sx={{ m: 1, minWidth: 220 }}>
@@ -261,7 +261,7 @@ function EditProject() {
                     />
                 </Grid>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Employee Role
                   </Typography>
                   <FormControl sx={{ m: 1, minWidth: 220 }}>
@@ -312,7 +312,7 @@ function EditProject() {
         <DialogContent dividers>
           <FormControl sx={{ m: 1, minWidth: 320 }}>
           <Typography style={{ paddingTop: 12 }}
-              gutterBottom variant="h7" align="left">
+              gutterbottom =" true" variant="h7" align="left">
              Add Department
             </Typography>
             <TextField
@@ -335,7 +335,7 @@ function EditProject() {
         <DialogContent dividers>
           <FormControl sx={{ m: 1, minWidth: 220 }}>
             <Typography style={{ paddingTop: 12 }}
-              gutterBottom variant="h7" align="left">
+              gutterbottom =" true" variant="h7" align="left">
               Employee Role
             </Typography>
             <TextField
@@ -348,7 +348,7 @@ function EditProject() {
           </FormControl>
           <FormControl sx={{ m: 1, minWidth: 220 }}>
             <Typography style={{ paddingTop: 12 }}
-              gutterBottom variant="h7" align="left">
+              gutterbottom =" true" variant="h7" align="left">
               Department
             </Typography>
             <Select

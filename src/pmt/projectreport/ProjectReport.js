@@ -15,6 +15,7 @@ import Box from '@mui/material/Box';
 import { Dropdown } from "primereact/dropdown";
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
+import dayjs from "dayjs"
 // import { Divider } from 'primereact/divider';
 import Table3 from './table3';
 import "./ProjectReport.css"
@@ -29,14 +30,15 @@ function ProjectReport() {
   const [employeeName, setEmployeeName] = React.useState('');
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
-
-
+  const [projectDetails, setProjectDetails] = React.useState([ ])
+ 
   const [roleOptions, setRoleOptions] = React.useState({
     role: { choices: [] },
     department: { choices: [] },
     project_name: { choices: [] },
   });
 
+  console.log(roleOptions)
   const [options, setOptions] = React.useState({
     user: { choices: [] },
   });
@@ -45,6 +47,36 @@ function ProjectReport() {
     project_code: { choices: [] },
 
   });
+
+  
+  // function convertDate(endDate) {
+  //   let date = new Date(endDate),
+  //     month = ("0" + (date.getMonth() + 1)).slice(-2),
+  //     day = ("0" + date.getDate()).slice(-2);
+  //   return [date.getFullYear(), month, day].join("-");
+
+  // }
+
+
+  // const handleFilterDate = () => {
+  //   let _filteredData = projectDetails
+  //    let startdate = convertDate(projectDetails.start_date)
+  //    let enddate = convertDate(projectDetails.endDate)
+  //   if (startdate) {
+  //     _filteredData = _filteredData.filter((item) =>
+  //       dayjs(item.po_confirm_date).isAfter(dayjs(startdate)))
+  //   }
+  //   if (enddate) {
+  //     _filteredData = _filteredData.filter((item) =>
+  //       dayjs(item.po_confirm_date).isBefore(dayjs(enddate))
+  //     )
+  //   }
+  //   setProjectDetails(_filteredData);
+  // };
+   
+  // React.useEffect(() => {
+  //   handleFilterDate()
+  // }, [projectDetails])
 
 
   const getPartNoOptions = () => {
@@ -74,6 +106,10 @@ function ProjectReport() {
       .catch((_) => ("There was an error fetching data"));
   };
 
+React.useEffect(() => {
+  getroleOptions()
+}, []);
+
   const getOptions = () => {
     projectService
       .getProjectOptions()
@@ -87,9 +123,18 @@ function ProjectReport() {
     getOptions();
   }, []);
 
-  React.useEffect(() => {
-    getroleOptions();
-  }, []);
+  
+//   React.useEffect(() => {
+//     projectService
+//         .getProjectDetails("/api/project_create/project-create/")
+//         .then((res) =>
+//             setProjectDetails(res))
+//         .catch((err) => console.error(err));
+// }, []);
+
+//   React.useEffect(() => {
+//     getroleOptions();
+//   }, []);
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -105,13 +150,13 @@ function ProjectReport() {
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
   return (
     <div>
-      <Typography style={{ padding: 10 }} gutterBottom variant="h5" align="center">
+      <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Project Report
       </Typography>
       <Box sx={{ flexGrow: 1, padding: "20px",
@@ -119,7 +164,7 @@ function ProjectReport() {
         backgroundColor: "#f5f5f5" }}>
         <Grid container spacing={6}>
           <Grid item xs={2}>
-            <InputLabel gutterBottom variant="h5"
+            <InputLabel gutterbottom =" true" variant="h5"
               sx={{ fontSize: "15px", fontWeight: "60px" }}>Project Name</InputLabel>
             <Select
               labelId="demo-select-small"
@@ -143,7 +188,7 @@ function ProjectReport() {
           </Grid>
 
           <Grid item xs={2}>
-            <InputLabel gutterBottom variant="h5"
+            <InputLabel gutterbottom =" true" variant="h5"
               sx={{ fontSize: "15px", fontWeight: "60px" }}>Employee Name</InputLabel>
             <Select
               labelId="demo-select-small"
@@ -167,7 +212,7 @@ function ProjectReport() {
           </Grid>
 
           <Grid item xs={2}>
-            <InputLabel gutterBottom variant="h5"
+            <InputLabel gutterbottom =" true" variant="h5"
               sx={{ fontSize: "15px", fontWeight: "60px" }}>Project Code</InputLabel>
             <Select
               labelId="demo-select-small"
@@ -191,13 +236,13 @@ function ProjectReport() {
           </Grid>
 
           <Grid item xs={2}>
-          <InputLabel gutterBottom variant="h5"
+          <InputLabel gutterbottom =" true" variant="h5"
               sx={{ fontSize: "15px", fontWeight: "60px" }}>Start Date</InputLabel>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
                 label=" "
                 sx={{ backgroundColor: "white" }}
-                value={toDate}
+                value={startDate}
                 // onChange={(e) => setToDate(e.target.value)}
                 onChange={(newValue) => {
                   setStartDate(newValue);
@@ -208,7 +253,7 @@ function ProjectReport() {
           </Grid>
 
           <Grid item xs={2}>
-          <InputLabel gutterBottom variant="h5"
+          <InputLabel gutterbottom =" true" variant="h5"
               sx={{ fontSize: "15px", fontWeight: "60px" }}>To Date</InputLabel>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
@@ -243,8 +288,6 @@ function ProjectReport() {
      <Grid sx={{ marginLeft:"20px", marginRight:"20px", marginBottom:"40px" }}>
      <Table3 projectName={projectName}/>
      </Grid>
-
-    
     </div>
   );
 }

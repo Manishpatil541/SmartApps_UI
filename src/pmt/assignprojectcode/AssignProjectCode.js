@@ -145,7 +145,7 @@ function AssignProjectCode() {
 
   return (
     <div>
-      <Typography style={{ padding: 10 }} gutterBottom variant="h5" align="center">
+      <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Assign Project Code
       </Typography>
       <Grid>
@@ -154,7 +154,7 @@ function AssignProjectCode() {
 
             <Grid container spacing={1}>
               <Grid xs={12} sm={6} item>
-                <Typography gutterBottom variant="h7" align="left">
+                <Typography gutterbottom =" true" variant="h7" align="left">
                   Project Name
                 </Typography>
                 <FormControl sx={{ m: 1, minWidth: 220 }}>
@@ -181,7 +181,7 @@ function AssignProjectCode() {
                 </FormControl>
               </Grid>
               <Grid xs={12} sm={6} item>
-                <Typography gutterBottom variant="h7" align="left">
+                <Typography gutterbottom =" true" variant="h7" align="left">
                   Project Code
                 </Typography>
                 <FormControl sx={{ minWidth: 220 }}>
@@ -212,7 +212,7 @@ function AssignProjectCode() {
                 </FormControl>
               </Grid>
               <Grid xs={12} sm={6} item>
-                <Typography gutterBottom variant="h7" align="left">
+                <Typography gutterbottom =" true" variant="h7" align="left">
                   Part Number
                 </Typography>
                 <FormControl sx={{ m: 1, minWidth: 220 }}>
@@ -244,7 +244,7 @@ function AssignProjectCode() {
               </Grid>
               <Grid xs={12} sm={6} item>
                 <Typography sx={{marginBottom:"15px"}}
-                 gutterBottom variant="h7" align="left">
+                 gutterbottom =" true" variant="h7" align="left">
                   Estimated Hours
                 </Typography>
                 <FormControl sx={{ minWidth: 220 }}>
@@ -260,7 +260,7 @@ function AssignProjectCode() {
 
               </Grid>
               <Grid xs={12} sm={6} item>
-                <Typography gutterBottom variant="h7" align="left">
+                <Typography gutterbottom =" true" variant="h7" align="left">
                   Start Date
                 </Typography>
                 <FormControl sx={{ minWidth: 200 }}>
@@ -276,7 +276,7 @@ function AssignProjectCode() {
                 </FormControl>
               </Grid>
               <Grid xs={12} sm={6} item>
-                <Typography gutterBottom variant="h7" align="left">
+                <Typography gutterbottom =" true" variant="h7" align="left">
                   End Date
                 </Typography>
                 <FormControl sx={{ width: 250 }}>
@@ -294,7 +294,7 @@ function AssignProjectCode() {
                 </FormControl>
               </Grid>
               <Grid xs={12} sm={6} item>
-                <Typography gutterBottom variant="h7" align="left">
+                <Typography gutterbottom =" true" variant="h7" align="left">
                   Team Members
                 </Typography>
                 <FormControl sx={{ m: 1, minWidth: 220 }}>
@@ -321,7 +321,7 @@ function AssignProjectCode() {
                 </FormControl>
               </Grid>
               <Grid xs={12} sm={6} item>
-                <Typography gutterBottom variant="h7" align="left">
+                <Typography gutterbottom =" true" variant="h7" align="left">
                   Comments
                 </Typography>
                 <FormControl sx={{ minWidth: 220 }}>
@@ -359,7 +359,7 @@ function AssignProjectCode() {
         <DialogContent dividers>
           <FormControl sx={{ minWidth: 220 }}>
             <Typography style={{ paddingTop: 1 }}
-              gutterBottom variant="h7" align="left">
+              gutterbottom =" true" variant="h7" align="left">
               Add Part Number
             </Typography>
             <TextField
@@ -372,7 +372,7 @@ function AssignProjectCode() {
           </FormControl>
           <FormControl sx={{ minWidth: 240, marginLeft: "20px" }}>
             <Typography style={{ paddingTop: 1 }}
-              gutterBottom variant="h7" align="left">
+              gutterbottom =" true" variant="h7" align="left">
               Project Name
             </Typography>
             <Select
@@ -397,7 +397,7 @@ function AssignProjectCode() {
           </FormControl>
           <FormControl sx={{ m: 1, minWidth: 240 }}>
             <Typography style={{ paddingTop: 1 }}
-              gutterBottom variant="h7" align="left">
+              gutterbottom =" true" variant="h7" align="left">
               Project Code
             </Typography>
             <Select

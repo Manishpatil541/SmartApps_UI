@@ -5,6 +5,9 @@ import Pagination from '@mui/material/Pagination';
 import PaginationItem from '@mui/material/PaginationItem';
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
+import dayjs from "dayjs"
+
+
 
 import {
   gridPageCountSelector,
@@ -59,9 +62,19 @@ const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
 }));
 
 export default function Table3( projectName) {
-   console.log(projectName.projectName)
   const [projectDetails, setProjectDetails] = React.useState([ ])
- 
+
+  
+
+  function convertDate(endDate) {
+    let date = new Date(endDate),
+      month = ("0" + (date.getMonth() + 1)).slice(-2),
+      day = ("0" + date.getDate()).slice(-2);
+    return [date.getFullYear(), month, day].join("-");
+
+  }
+
+
   React.useEffect(() => {
     projectService
         .getProjectDetails("/api/project_create/project-create/")
@@ -72,7 +85,6 @@ export default function Table3( projectName) {
 
  let projectDetail = projectDetails.filter(dt => dt.id === projectName.projectName || dt.project_name === "Smart Pmt" || dt.working_loc === "Hydarabad")
 
-console.log(projectDetails)
 function CustomPagination() {
   const apiRef = useGridApiContext();
   const page = useGridSelector(apiRef, gridPageSelector);

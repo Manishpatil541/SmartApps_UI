@@ -174,11 +174,11 @@ export default function Fullday() {
                 style={{
                   padding: 10,
                   backgroundColor: "#e0e0e0",
-                  textAlign: "center",
+                   textalign: "center",
                   color: "black",
                   borderRadius:"15px"
                 }}
-                gutterBottom
+                gutterbottom
                 variant="h5"
               >
                 Full Day Leave Application

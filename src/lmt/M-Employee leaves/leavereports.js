@@ -54,10 +54,10 @@ export default function Leavereports() {
                 style={{
                   padding: 10,
                   backgroundColor: "#f57f17",
-                  textAlign: "center",
+                   textalign: "center",
                   color: "white",
                 }}
-                gutterBottom
+                gutterbottom
                 variant="h5"
               >
                 Employee Leave Reports

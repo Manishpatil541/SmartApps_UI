@@ -51,7 +51,6 @@ const PoData = () => {
       });
   }, [])
 
-console.log(plannedData)
 
   const handleFilterDate = () => {
     // console.log(graphData)

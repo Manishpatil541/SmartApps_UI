@@ -17,7 +17,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
 }));
 
@@ -35,7 +35,7 @@ export default function EmployeeConfirmation() {
 
         <div>
             <Typography
-                sx={{ padding: "10px", textAlign: "center" }}
+                sx={{ padding: "10px",  textalign: "center" }}
                 variant="h5"
                 id="tableTitle"
                 padding="10px"
@@ -134,7 +134,7 @@ export default function EmployeeConfirmation() {
                     <TableHead>
                         <TableRow style={{ height: "50px", backgroundColor: "#57C4BE", fontWeight: "bold" }}>
                             <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>KRA Parameter</TableCell>
-                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem", textAlign: "center" }}> KRA Description</TableCell>
+                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem",  textalign: "center" }}> KRA Description</TableCell>
                             <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>Action</TableCell>
                             {/* <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>S(Star)</TableCell> */}
                             {/* <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>M(Meritorious)</TableCell> */}
@@ -145,7 +145,7 @@ export default function EmployeeConfirmation() {
                     </TableHead>
                     <TableBody>
                         <TableRow>
-                            <TableCell textAlign="center" > Self Development </TableCell>
+                            <TableCell  textalign="center" > Self Development </TableCell>
                             <TableCell>  Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts..</TableCell>
@@ -172,7 +172,7 @@ export default function EmployeeConfirmation() {
 
                     <TableBody>
                         <TableRow>
-                            <TableCell textAlign="center" > Self Development </TableCell>
+                            <TableCell  textalign="center" > Self Development </TableCell>
                             <TableCell>  Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts..</TableCell>
@@ -198,7 +198,7 @@ export default function EmployeeConfirmation() {
                     </TableBody>
                     <TableBody>
                         <TableRow>
-                            <TableCell textAlign="center" > Self Development </TableCell>
+                            <TableCell  textalign="center" > Self Development </TableCell>
                             <TableCell>  Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts..</TableCell>

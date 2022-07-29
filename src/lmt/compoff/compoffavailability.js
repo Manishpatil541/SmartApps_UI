@@ -28,9 +28,9 @@ export default function Compoffavailability() {
       {/* <Typography
           style={{ 
           fontWeight: "600",
-          textAlign:"center",
+           textalign:"center",
           color:"black"}}
-          gutterBottom
+          gutterbottom
           variant="h5"
         >
           Compoff Availability

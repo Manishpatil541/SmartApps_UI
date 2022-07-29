@@ -177,10 +177,10 @@ function Mcompoffleaveapprovals()
         <TableContainer component={Paper}>
         <Typography
           style={{ padding: 5,width:"10%",
-          textAlign:"center",
+           textalign:"center",
           marginLeft:"40%",fontWeight: "600",
           color:"black"}}
-          gutterBottom
+          gutterbottom =" true"
           variant="h5"
         >
         </Typography>

@@ -68,7 +68,7 @@ function CreateProjectCode() {
 
   return (
     <div>
-      <Typography style={{ padding: 10 }} gutterBottom variant="h5" align="center">
+      <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Create Project Code
       </Typography>
       <Grid>
@@ -77,7 +77,7 @@ function CreateProjectCode() {
             <form>
               <Grid container spacing={1}>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Project Name
                   </Typography>
                   <FormControl sx={{ m: 1, minWidth: 220 }}>
@@ -104,7 +104,7 @@ function CreateProjectCode() {
                   </FormControl>
                 </Grid>
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Project Code
                   </Typography>
 
@@ -118,7 +118,7 @@ function CreateProjectCode() {
                 </Grid>
 
                 <Grid xs={12} sm={6} item>
-                  <Typography gutterBottom variant="h7" align="left">
+                  <Typography gutterbottom =" true" variant="h7" align="left">
                     Add Comments
                   </Typography>
                   <TextField

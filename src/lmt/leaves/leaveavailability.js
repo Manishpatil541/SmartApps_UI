@@ -30,12 +30,12 @@ export default function LeaveAvailability() {
           style={{
             padding: 5,
             width: "15%",
-            textAlign: "center",
+             textalign: "center",
             marginLeft: "40%",
             fontWeight: "600",
             color: "black",
           }}
-          gutterBottom
+          gutterbottom
           variant="h5"
         >
           Leave Availability

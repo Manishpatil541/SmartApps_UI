@@ -120,7 +120,6 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
   const [hours, setHours] = useState(" ")
   const [date, setDate] = useState(null);
   const [enddate, setEndDate] = useState(null);
-  console.log(enddate)
   const [addprojectType, setAddProjectType] = useState("");
   const [addLocation, setAddLocation] = useState("");
   const [addTool, setAddTool] = useState("");
@@ -554,7 +553,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         <DialogContent dividers>
           <FormControl sx={{ m: 1, minWidth: 320 }}>
             <Typography style={{ paddingTop: 12 }}
-              gutterBottom variant="h7" align="left">
+              gutterbottom =" true" variant="h7" align="left">
               Project Type
             </Typography>
             <TextField
@@ -589,7 +588,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         <DialogContent dividers>
           <FormControl sx={{ m: 1, minWidth: 320 }}>
             <Typography style={{ paddingTop: 12 }}
-              gutterBottom variant="h7" align="left">
+              gutterbottom =" true" variant="h7" align="left">
               Add Location
             </Typography>
             <TextField
@@ -625,7 +624,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         <DialogContent dividers>
           <FormControl sx={{ m: 1, minWidth: 320 }}>
             <Typography style={{ paddingTop: 12 }}
-              gutterBottom variant="h7" align="left">
+              gutterbottom =" true" variant="h7" align="left">
               Add Tool
             </Typography>
             <TextField
