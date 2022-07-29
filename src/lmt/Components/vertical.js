@@ -15,7 +15,7 @@ import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 
-export default function Navbar() {
+export default function VerticalTabs() {
   const [enable, setEnable] = useState(true);
   const [leaves, setLeaves] = useState(true);
   const [fullday, setFullday] = useState(true);
@@ -83,9 +83,7 @@ export default function Navbar() {
 
             <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
           </div>
-        ) : (
-          ""
-        )}
+        ) :''}
       </Card>
     </div>
   );
