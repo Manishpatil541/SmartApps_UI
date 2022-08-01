@@ -1,0 +1,92 @@
+import React, { useState } from "react";
+
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardActions from "@mui/material/CardActions";
+import CardContent from "@mui/material/CardContent";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import Link from "@mui/material/Link";
+import RemoveIcon from "@mui/icons-material/Remove";
+import ButtonAppBar from "./Appbar";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import ArrowRightIcon from "@mui/icons-material/ArrowRight";
+import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
+
+export default function Navbar() {
+  const [enable, setEnable] = useState(true);
+  const [leaves, setLeaves] = useState(true);
+  const [fullday, setFullday] = useState(true);
+  const [leaveapplication, setLeaveapplication] = useState(true);
+  const [compoff, setCompoff] = useState(true);
+  const [forgot, setForgot] = useState(true);
+  const [manager, setManager] = useState(true);
+  const [eleaves, seteleaves] = useState(true);
+
+  return (
+    <div style={{ backgroundColor: "", height: "936px" }}>
+      <ButtonAppBar />
+      <Card
+        sx={{
+          width: "270px",
+          height: "100%",
+          border: "2px solid #f3e5f5",
+          boxShadow: "5px 10px 15px #888888",
+        }}
+      >
+        <Typography
+          sx={{ fontSize: "20px", marginLeft: "40px", fontWeight: "bold" }}
+        >
+          LMT
+        </Typography>
+
+        <Button
+          variant="Outlined"
+          onClick={() => setEnable(!enable)}
+          sx={{ fontWeight: "600" }}
+          className="side"
+        >
+          {enable == true ? <ArrowDropDownIcon /> : <ArrowRightIcon />} Employee
+        </Button>
+        {enable == true ? (
+          <div>
+            <Button variant="Outlined" href="lmt/createleaves" style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
+
+            <Button variant="Outlined" href="applycompoff" style={{position:"relative",width:"180px",right:"5px"}} > Compoff </Button>
+
+            <Button variant="Outlined" style={{position:"relative",width:"180px",left:"15px"}}> Forgot swipe </Button>
+
+            <Button variant="Outlined" style={{position:"relative",width:"180px"}}>Timesheet</Button>
+
+            <Button variant="Outlined" style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
+          </div>
+        ) : (
+          ""
+        )}
+
+        <Button
+          variant="Outlined"
+          onClick={() => setManager(!manager)}
+          sx={{ fontWeight: "600" }}
+        >
+          {manager == true ? <ArrowDropDownIcon /> : <ArrowRightIcon />} Manager
+        </Button>
+        {manager == true ? (
+          <div>
+              <Button variant="Outlined"  href="fullday" style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
+
+            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"23px"}}>Employee compoff</Button>
+
+            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
+
+            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
+          </div>
+        ) : (
+          ""
+        )}
+      </Card>
+    </div>
+  );
+}

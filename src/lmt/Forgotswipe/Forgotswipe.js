@@ -4,7 +4,7 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import Intime from './In-time';
+import Intime from './intime';
 import Outtime from './Outtime';
 import InOuttime from './Inout';
 import ODD from './Odd'
@@ -15,6 +15,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+import { Card } from '@mui/material';
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -57,37 +58,10 @@ export default function Swipe() {
   };
 
   return (
-    <Box sx={{ width: '100%' }}>
-       
-      <TabPanel value={value} index={0}>
-        <div className="row" 
-        style={{maxWidth:"50%",position:"relative",left:"400px",top:"40px"}}
-        >
-          <div className="col"
-           >
-          <Intime/>
-          </div>
-          <div className="col">
-          { <Outtime/> }
-          
-          </div>
-          <div className="col">
-          { <InOuttime/> }
-          
-          </div>
-          <div className="col">
-          { <ODD/> }
-          
-          </div>
-        </div>
-        <div style={{marginTop:20}}>
-      {/* <LeaveHistory/> */}
-      </div>
-
-      </TabPanel>
-  
+    
+      <Box sx={{width:"100%"}}> 
  
-      <TableContainer component={Paper}>
+      <TableContainer component={Paper} style={{width:"1180px",position:"relative",top:"120px  ",right:"400px "}}>
         <Typography
           style={{ padding: 5,width:"10%",
            textalign:"center",
@@ -118,6 +92,7 @@ export default function Swipe() {
         </Table>
       </TableContainer> 
     </Box>
-    
+ 
+
   );
 }

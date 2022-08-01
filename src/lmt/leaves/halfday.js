@@ -118,12 +118,12 @@ export default function HalfDay() {
   };
 
   return (
-    <div>
+    <div  style={{}}>
       <Button
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
-        sx={{ width: "160px", backgroundColor: "#ec407a", color: "white" }}
+        sx={{ width: "160px", backgroundColor: "#57C4BE", color: "white" }}
       >
         Half day
       </Button>
@@ -133,11 +133,10 @@ export default function HalfDay() {
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-      >
-        {/* <BootstrapDialogTitle id="customized-dialog-title" onClose={handleClose}>
+      > 
+       
+        <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
         
-        </BootstrapDialogTitle> */}
-        <DialogContent dividers>
           <Box
             component="form"
             sx={{
@@ -208,24 +207,26 @@ export default function HalfDay() {
               variant="outlined"
             />
           </Box>
-        </DialogContent>
-        <DialogActions>
+        
+        
           <Button
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white" }}
+            style={{ backgroundColor: "#20ad96", color: "white",left:"380px" }}
           >
             Cancel
-          </Button>
+          </Button> 
           <Button
             autoFocus
             onClick={onSubmitHandle}
-            style={{ backgroundColor: "#20ad96", color: "white" }}
+            style={{ backgroundColor: "#20ad96", color: "white",marginLeft:"390px",width:"100px"}}
           >
             Apply
           </Button>
-        </DialogActions>
-      </BootstrapDialog>
+           
+          </Card>
+          
+       </BootstrapDialog>
     </div>
   );
 }

@@ -91,7 +91,7 @@ export default function Field() {
         <Grid item xs={0}>
           <Item1>Leave Approved</Item1>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={0}>
           <Item2>Half Day Leave Approved</Item2>
         </Grid>
         <Grid item xs={1}>

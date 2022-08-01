@@ -117,7 +117,7 @@ export default class ProjectService {
      }
 
      getAssignCodeOptions= () => {
-      return axios.options("api/project_create/project-create/").then((response) => {
+      return axios.options("api/code/assign/").then((response) => {
         return {
           options: response.data.actions.POST,
           default: response.data.default,

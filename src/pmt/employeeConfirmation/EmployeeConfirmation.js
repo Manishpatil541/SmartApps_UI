@@ -47,12 +47,13 @@ export default function EmployeeConfirmation() {
             <Box sx={{ padding: "40px", alignContent:"center",  marginTop: "10px", backgroundColor: "#f5f5f5", borderRadius: "15px" }}>
                 <Grid container spacing={1}>
                     <Grid item xs={1.7}>
-                        <FormControl fullWidth>
-                            <InputLabel sx={{ color: "#000000", }}
+                        <FormControl fullWidth size="small">
+                            <InputLabel sx={{ textAlign:"center", alignContent:"center" }}
                                 id="demo-simple-select-label"> Employee</InputLabel>
                             <Select
                                 labelId="demo-simple-select-label"
-                                sx={{ width: "150px", height: "40px" }}
+                                sx={{ width: "150px" }}
+                                size='small'
                                 id="demo-simple-select"
                                 value={age}
                                 label="Employee"
@@ -80,7 +81,7 @@ export default function EmployeeConfirmation() {
                         {/* <InputLabel sx={{ color: "#000000" }}  id="demo-simple-select-label"> Employee Grade</InputLabel> */}
                         <TextField
                             size="small"
-                            sx={{ width: "150px" }}
+                            sx={{ width: "150px" }} 
                             id="outlined-basic"
                             label="Grade"
                             variant="outlined" />
@@ -278,5 +279,4 @@ export default function EmployeeConfirmation() {
 
     );
 }
-
 

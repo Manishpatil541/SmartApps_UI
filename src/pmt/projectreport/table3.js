@@ -83,7 +83,9 @@ export default function Table3( projectName) {
         .catch((err) => console.error(err));
 }, []);
 
- let projectDetail = projectDetails.filter(dt => dt.id === projectName.projectName || dt.project_name === "Smart Pmt" || dt.working_loc === "Hydarabad")
+ 
+let projectDetail = projectDetails.filter(dt => dt.id === projectName.projectName || dt.project_name === "Smart Pmt" || dt.working_loc === "Hydarabad")
+
 
 function CustomPagination() {
   const apiRef = useGridApiContext();

@@ -5,8 +5,10 @@ import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import "./header.css"
-import logo from "../../../src/assets/smartenovations.png";
-import Nav from "../leaves/nav"
+import logo from "../../../src/assets/smartenovations.png"; 
+import Sidebar from '../Components/sidebar' 
+import VerticalTabs from '../Components/vertical'
+import Navbar from '../Components/Navbar'
 
 const Header = () => {
   // const navigate = useNavigate();
@@ -23,7 +25,7 @@ const Header = () => {
    
   //   {
   //     label: " Leaves",
-  //     command: () => navigate("/lmt/createLeaves"),
+  //     command: () => navigate("/lmt/CreateLeaves"),
   //   },
   //   {
   //     label: "Comp-Off",
@@ -87,10 +89,12 @@ const Header = () => {
 
   return (
     <div>
-      <div className="card" >
+       
         {/* <Menubar model={items} start={start}  /> */}
-       <Nav />
-      </div>
+ {/* <Navbar/> */}
+ {/* <PersistentDrawerLeft/> */}
+   {/* <Sidebar/> */}
+   <VerticalTabs/>
     </div>
   );
 };

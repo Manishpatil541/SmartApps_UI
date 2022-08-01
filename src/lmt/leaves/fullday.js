@@ -17,15 +17,16 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 // import Select from '@mui/material/Select';
-import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
+import { Select, TextareaAutosize, TextField, Typography, } from "@mui/material";
 import LeaveService from "../lmtservices";
 import moment from "moment";
 import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 
-// import LeaveHistory from "./leavehistory";
-import refresh from "./leavehistory";
+
+
+// import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -131,12 +132,11 @@ export default function Fullday() {
 
   return (
     <div>
-      <Button
+       <Button
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
-        sx={{ width: "160px", backgroundColor: "#ec407a", color: "white" }}
-        className="a"
+        sx={{ width: "160px", backgroundColor: "#57C4BE", color: "white" }}
       >
         Full day
       </Button>
@@ -146,10 +146,11 @@ export default function Fullday() {
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-      >
-        <DialogContent dividers>
+      > 
+       
+      <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
           <Box
-            component="form"
+            component="form"                            //#f3e5f5
             sx={{
               "& > :not(style)": {
                 m: 0,
@@ -163,7 +164,7 @@ export default function Fullday() {
               label="Full Day Leave Application"
               variant="outlined"
               style={{
-                marginLeft: "20%",
+                marginLeft: "25%",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",
@@ -208,13 +209,11 @@ export default function Fullday() {
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="Form Date"
                 label="Form Date"
-                type="date"
                 value={Fromdate}
                 //  onChange={(e) => setFormdate(e.target.value)}
                 onChange={handleChange}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
@@ -229,7 +228,7 @@ export default function Fullday() {
                 value={Todate}
                 // onChange={(e) => setTodate(e.target.value)}
                 onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
@@ -245,24 +244,27 @@ export default function Fullday() {
               onChange={(e) => setcomment(e.target.value)}
             />
           </Box>
-        </DialogContent>
-        <DialogActions>
+        
+          
           <Button
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#57C4BE", color: "white" }}
+            style={{ backgroundColor: "#20ad96", color: "white",left:"380px" }}
           >
             Cancel
           </Button>
           <Button
             autoFocus
             onClick={onSubmitHandle}
-            style={{ backgroundColor: "#20ad96", color: "white" }}
+            style={{ backgroundColor: "#20ad96", color: "white",marginLeft:"395px",width:"90px" }}
           >
             Apply
           </Button>
-        </DialogActions>
-      </BootstrapDialog>
+         
+          </Card>
+          
+          {/* <LeaveHistory/>  */}
+        </BootstrapDialog>
     </div>
   );
 }

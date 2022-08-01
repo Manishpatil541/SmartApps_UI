@@ -31,14 +31,26 @@ function ProjectReport() {
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
   const [projectDetails, setProjectDetails] = React.useState([ ])
- 
+  const [projectDetail, setProjectDetail] = React.useState([ ])
+  
+  console.log(projectDetail)
+  // console.log(toDate)
+
+  
+  React.useEffect(() => {
+    projectService
+        .getProjectDetails("/api/project_create/project-create/")
+        .then((res) =>
+            setProjectDetails(res))
+        .catch((err) => console.error(err));
+}, []);
+
   const [roleOptions, setRoleOptions] = React.useState({
     role: { choices: [] },
     department: { choices: [] },
     project_name: { choices: [] },
   });
 
-  console.log(roleOptions)
   const [options, setOptions] = React.useState({
     user: { choices: [] },
   });
@@ -49,34 +61,35 @@ function ProjectReport() {
   });
 
   
-  // function convertDate(endDate) {
-  //   let date = new Date(endDate),
-  //     month = ("0" + (date.getMonth() + 1)).slice(-2),
-  //     day = ("0" + date.getDate()).slice(-2);
-  //   return [date.getFullYear(), month, day].join("-");
+  function convertDate(endDate) {
+    let date = new Date(endDate),
+      month = ("0" + (date.getMonth() + 1)).slice(-2),
+      day = ("0" + date.getDate()).slice(-2);
+    return [date.getFullYear(), month, day].join("-");
 
-  // }
+  }
 
 
-  // const handleFilterDate = () => {
-  //   let _filteredData = projectDetails
-  //    let startdate = convertDate(projectDetails.start_date)
-  //    let enddate = convertDate(projectDetails.endDate)
-  //   if (startdate) {
-  //     _filteredData = _filteredData.filter((item) =>
-  //       dayjs(item.po_confirm_date).isAfter(dayjs(startdate)))
-  //   }
-  //   if (enddate) {
-  //     _filteredData = _filteredData.filter((item) =>
-  //       dayjs(item.po_confirm_date).isBefore(dayjs(enddate))
-  //     )
-  //   }
-  //   setProjectDetails(_filteredData);
-  // };
+  const handleFilterDate = () => {
+    let _filteredData = projectDetails
+     let startdate = convertDate(startDate)
+     let enddate = convertDate(projectDetails.endDate)
+     console.log(startdate)
+    if (startdate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.po_confirm_date).isAfter(dayjs(startdate)))
+    }
+    if (enddate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.po_confirm_date).isBefore(dayjs(enddate))
+      )
+    }
+    setProjectDetail(_filteredData);
+  };
    
-  // React.useEffect(() => {
-  //   handleFilterDate()
-  // }, [projectDetails])
+  React.useEffect(() => {
+    handleFilterDate()
+  }, [ ])
 
 
   const getPartNoOptions = () => {
@@ -193,7 +206,7 @@ React.useEffect(() => {
             <Select
               labelId="demo-select-small"
               id="demo-select-small"
-              label="Employee Name"
+              label="Employee Name"     
               sx={{ width: "200px", height: "35px" }}
               value={employeeName}
               onChange={(e) => setEmployeeName(e.target.value)}
@@ -261,7 +274,6 @@ React.useEffect(() => {
                 sx={{ width: "450px" }}
                 value={toDate}
                 width="450px"
-                // onChange={(e) => setToDate(e.target.value)}
                 onChange={(newValue) => {
                   setToDate(newValue);
                 }}

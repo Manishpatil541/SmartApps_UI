@@ -41,10 +41,8 @@ export default function MForgotSwipe()
       setTodate(newValue);
     };
     return(
-        <div>
-           <Card
-            style={{ maxWidth: 700, padding: "10px 5px", margin: "60px auto",border:"1px solid black" }}
-          >
+        <div style={{position:"absolute",bottom:"160px",left:"500px",width:"520px",height:"460px"}} className="example2">
+           
             <Box
               component="form"
               sx={{
@@ -56,7 +54,7 @@ export default function MForgotSwipe()
                 },
               }}
             >
-              <Chip label="Forgot Swipe"  style={{width:"160px",marginLeft:"260px",fontSize:"20px"}}/>
+              <Chip label="Forgot Swipe"  style={{width:"160px",marginLeft:"160px",fontSize:"20px"}}/>
                 
              
             <FormControl sx={{ m: 1, minWidth: 100 }}>
@@ -115,6 +113,7 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
+             
              
               <Typography>From date</Typography>
               
@@ -176,11 +175,11 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <Button    style={{width:'180px'  ,color:"white",marginLeft:"100px",backgroundColor:"#20ad96"}}  >Submit</Button>
+          <Button    style={{width:'120px'  ,color:"white",position:"relative",top:"40px",left:"60px" ,backgroundColor:"#20ad96"}}  >Submit</Button>
            
-          <Button  style={{width:'240px'  ,color:"white",marginLeft:"100px",backgroundColor:"#20ad96"}}  >Generate Excel Report</Button>
+          <Button  style={{width:'220px'  ,color:"white",position:"relative",top:"40px",left:"100px  ",backgroundColor:"#20ad96"}}  >Generate Excel Report</Button>
                </Box>
-          </Card>
+       
         </div>
     )
 }

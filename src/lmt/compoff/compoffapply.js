@@ -19,46 +19,47 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import LeaveService from "../lmtservices";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
+import Appliedcompoffhistory from './appliedcompoffhistory'
 
 const leaveService = new LeaveService();
 
-const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-  "& .MuiDialogContent-root": {
-    padding: theme.spacing(2),
-  },
-  "& .MuiDialogActions-root": {
-    padding: theme.spacing(1),
-  },
-}));
+// const BootstrapDialog = styled(Dialog)(({ theme }) => ({
+//   "& .MuiDialogContent-root": {
+//     padding: theme.spacing(2),
+//   },
+//   "& .MuiDialogActions-root": {
+//     padding: theme.spacing(1),
+//   },
+// }));
 
-const BootstrapDialogTitle = (props) => {
-  const { children, onClose, ...other } = props;
+// const BootstrapDialogTitle = (props) => {
+//   const { children, onClose, ...other } = props;
 
-  return (
-    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
-      {children}
-      {onClose ? (
-        <IconButton
-          aria-label="close"
-          onClick={onClose}
-          sx={{
-            position: "absolute",
-            right: 8,
-            top: 8,
-            color: (theme) => theme.palette.grey[500],
-          }}
-        >
-          <CloseIcon />
-        </IconButton>
-      ) : null}
-    </DialogTitle>
-  );
-};
+//   return (
+//     <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
+//       {children}
+//       {onClose ? (
+//         <IconButton
+//           aria-label="close"
+//           onClick={onClose}
+//           sx={{
+//             position: "absolute",
+//             right: 8,
+//             top: 8,
+//             color: (theme) => theme.palette.grey[500],
+//           }}
+//         >
+//           <CloseIcon />
+//         </IconButton>
+//       ) : null}
+//     </DialogTitle>
+//   );
+// };
 
-BootstrapDialogTitle.propTypes = {
-  children: PropTypes.node,
-  onClose: PropTypes.func.isRequired,
-};
+// BootstrapDialogTitle.propTypes = {
+//   children: PropTypes.node,
+//   onClose: PropTypes.func.isRequired,
+// };
 
 export default function Compoffapply() {
   const [open, setOpen] = React.useState(false);
@@ -111,8 +112,9 @@ export default function Compoffapply() {
   };
 
   return (
-    <div>
-      <Button
+    <div style={{marginLeft:"750px",position:"relative",bottom:"850px",}}>
+      <Card style={{width:"600px",boxShadow:"5px 10px 18px #888888",padding:20}}>
+      {/* <Button
         variant="contained"
         // sx={{ width: "5%", height: "40px" }}
         onClick={handleClickOpen}
@@ -125,16 +127,16 @@ export default function Compoffapply() {
         startIcon={<AddBoxIcon />}
       >
         Apply Compoff
-      </Button>
+      </Button> */}
 
-      <BootstrapDialog
+      {/* <BootstrapDialog
         onClose={handleClickClose}
         maxWidth="sm"
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-      >
-        <DialogContent dividers>
+      > */}
+        {/* <DialogContent dividers> */}
           <Box
             component="form"
             sx={{
@@ -157,19 +159,7 @@ export default function Compoffapply() {
                 fontWeight: "600",
               }}
             />
-            {/* <Typography
-              style={{
-                padding: 5,
-                backgroundColor: "#f57f17",
-                 textalign: "center",
-                color: "white",
-              }}
-              gutterbottom
-              variant="h5"
-            >
-              Apply Compoff
-            </Typography> */}
-
+          
             <Typography>From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
@@ -182,7 +172,7 @@ export default function Compoffapply() {
                   setFromdate(newValue);
                 }}
                 // onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
@@ -198,7 +188,7 @@ export default function Compoffapply() {
                   setTodate(newValue);
                 }}
                 // onChange={handleChange2}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
@@ -213,7 +203,7 @@ export default function Compoffapply() {
               variant="outlined"
             />
           </Box>
-        </DialogContent>
+        {/* </DialogContent> */}
 
         <DialogActions>
           <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
@@ -223,7 +213,9 @@ export default function Compoffapply() {
             Submit
           </Button>
         </DialogActions>
-      </BootstrapDialog>
+      {/* </BootstrapDialog> */}
+      </Card>
+      <Appliedcompoffhistory/>
     </div>
   );
 }

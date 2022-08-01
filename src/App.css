@@ -1,4 +1,4 @@
-.App ul {
+ .App ul {
   list-style: none;
 }
 
@@ -27,19 +27,18 @@ button.ascending::after {
 th,
 button.descending::after {
   content: " \2193";
-}
+} 
 
 /* Set filter input in data table to take 100% width */
 .p-filter-column .p-inputtext {
   width: 100%;
 }
 
-/* datatable cell overflow wrap  */
-.p-datatable-tbody > tr > td {
+datatable cell overflow wrap  .p-datatable-tbody > tr > td {
   overflow-wrap: break-word;
-}
+} 
 
-.p-tabview-nav {
+ .p-tabview-nav {
   justify-content: center;
 }
 .p-tabview-nav-link {
@@ -57,12 +56,12 @@ span .p-badge {
   height: 1rem;
   font-size: 1rem;
   min-width: 1rem;
-}
-.zoom:hover {
-  -ms-transform: scale(1.2); /* IE 9 */
-  -webkit-transform: scale(1.2); /* Safari 3-8 */
-  transform: scale(1.2); 
-}
+}  
+ .zoom:hover {
+   -ms-transform: scale(1.2);  
+   -webkit-transform: scale(1.2);  
+ transform: scale(1.2);  
+ }
  .a:hover{
    background-color: #e0e0e0;
  }
@@ -70,25 +69,53 @@ span .p-badge {
  {
    border: 5px;
    background-color: aqua;
- }
+ } 
 
  .b:hover{
   background-color: hsl(165, 90%, 28%);
-}
- 
+} 
+
 .ab
 {
   position: relative;
-  left:560px;
+  left:760px;
   text-decoration: none;
   color: white;
-  font-size: 60px;
+  font-size: 30px;
   font-family: "Raleway Regular";
 }
 .leave1
 {
   position: relative;
   left:238px;
+  position: fixed;
 }
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.example2 {
+  border: 1px  ;
+  padding: 5px;
+  box-shadow: 5px 10px 18px #888888;
+  position: absolute;
+  left: 60%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+   padding: 10px;
   
+}
+ 
+ 
+
+.side:hover{
+  color:#241d19;
+}
+.cs:hover{
+  color: #e07941;
+  text-decoration:none;
+}
  

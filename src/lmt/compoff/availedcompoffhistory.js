@@ -6,9 +6,10 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Typography } from "@mui/material";
+import { Card, Typography } from "@mui/material";
 import  LeaveService from '../lmtservices'
 import Chip from '@mui/material/Chip';
+
 
 const compoffservice = new LeaveService();
 export default function Availedcompoffhistory() {
@@ -22,8 +23,9 @@ export default function Availedcompoffhistory() {
   }, []);
   // console.log(res)
   return (
-    <div>
-       <Chip label=" Availed Compoff History" variant="outlined"  style={{marginLeft:"43%",width:"270px",
+    <div style={{position:'relative', top:'50px',right:'250px',}}>
+      <Card sx={{boxShadow:"5px 10px 18px #888888"}}>
+       <Chip label=" Availed Compoff History" variant="outlined"  style={{marginLeft:"37%",width:"270px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
       <TableContainer component={Paper}>
         {/* <Typography
@@ -35,7 +37,7 @@ export default function Availedcompoffhistory() {
         >
           Availed Compoff History
         </Typography> */}
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
+        <Table sx={{ minWidth: 1000 }} aria-label="simple table">
           <TableHead>
             <TableRow sx={{backgroundColor:"#eceff1"}}>
               {/* <TableCell>ID</TableCell> */}
@@ -65,6 +67,7 @@ export default function Availedcompoffhistory() {
           </TableBody>
         </Table>
       </TableContainer>
+      </Card>
     </div>
   );
 }

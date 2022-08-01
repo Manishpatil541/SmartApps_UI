@@ -14,14 +14,8 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import Card from "@mui/material/Card";
 import { Select, TextField } from "@mui/material";
 import { display, height } from '@mui/system';
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import Chip from '@mui/material/Chip';
+ import Chip from '@mui/material/Chip';
+import CompoffHistory from "../M_Compoff/compoffhistory"
 function Mcompoffleaveapprovals()
 {
     const [Fromdate,setFromdate]= useState(null);
@@ -55,12 +49,12 @@ function Mcompoffleaveapprovals()
   };
 
     return(
-        <div>
-  <div>
-           <Card
-            style={{ maxWidth: 800, padding: "10px 5px", margin: "60px auto" }}
-          >
-            <Box
+      <div style={{ width:"860px",position:"relative",left:"460px",bottom:"680px"}} className="example2">
+      <div>
+
+     
+  
+       <Box
               component="form"
               sx={{
                 "& > :not(style)": {
@@ -94,7 +88,7 @@ function Mcompoffleaveapprovals()
                 label=" From date "
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange1}
+                // onChange={handleChange1}
                 renderInput={(params) => <TextField {...params} />}
                 required
               />
@@ -110,7 +104,7 @@ function Mcompoffleaveapprovals()
                 label="To Date"
                 value={Todate}
                 onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange2}
+                // onChange={handleChange2}
                 renderInput={(params) => <TextField {...params} />}
                 required
               />
@@ -173,37 +167,8 @@ function Mcompoffleaveapprovals()
           </FormControl>
           
         </Box>
-        </Card>
-        <TableContainer component={Paper}>
-        <Typography
-          style={{ padding: 5,width:"10%",
-           textalign:"center",
-          marginLeft:"40%",fontWeight: "600",
-          color:"black"}}
-          gutterbottom =" true"
-          variant="h5"
-        >
-        </Typography>
-        <Table sx={{ minWidth: 300}} aria-label="simple table">
-          <TableHead>
-            <TableRow sx={{backgroundColor:"#eceff1"}}>
-              {/* <TableCell>Employee Name</TableCell> */}
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Select</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black"}}>From date</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>To Date</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Compoff Requested By</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Employee id</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Compoff Status</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Total Days</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>User Comment</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Manager Comment</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Action</TableCell>
-            </TableRow>
-          </TableHead>
-
-           
-        </Table>
-      </TableContainer> 
+  
+        <CompoffHistory />
         </div>
         </div>
     );

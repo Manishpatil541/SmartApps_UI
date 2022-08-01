@@ -3,6 +3,7 @@ import { Provider } from "react-redux";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
+import './index.css'
 
 // react-grid-layout css
 import "react-grid-layout/css/styles.css";
@@ -36,9 +37,15 @@ import FrontPage from "./login/frontpage";
 import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
 import LmtApp from './lmt/lmtapp';
-
+ 
 function App() {
+ 
   return (
+   
+       
+  
+    
+   
     <Provider store={store}>
       <ToastProvider>
         <UserProvider>
@@ -62,6 +69,7 @@ function App() {
         </UserProvider>
       </ToastProvider>
     </Provider>
+ 
   );
 }
 
