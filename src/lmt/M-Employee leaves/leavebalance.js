@@ -10,8 +10,9 @@ import Chip from "@mui/material/Chip";
 export default function Leavebalance() {
     return (
         <div>
-             <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",border:"1px solid black" }}>
-      <Box
+             <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",
+             boxShadow:"5px 10px 18px #888888"}}>
+         <Box  
               component="form"
               sx={{
                 "& > :not(style)": {

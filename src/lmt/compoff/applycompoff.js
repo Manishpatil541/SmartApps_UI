@@ -67,7 +67,7 @@ export default function Applycompoff() {
   };
 
   return (
-    <Box sx={{ width: "100%" }}>
+    <Box sx={{ width: "90%",marginLeft:"280px",position:"relative",bottom:"850px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           sx={{ marginLeft: "35%" }}
@@ -77,7 +77,7 @@ export default function Applycompoff() {
         >
           <Tab
             sx={{
-              backgroundColor: "#e8eaf6",
+              // backgroundColor: "#e8eaf6",
               marginRight: "10px",
               borderRadius: "15px",
             }}
@@ -86,7 +86,7 @@ export default function Applycompoff() {
           />
           <Tab
             sx={{
-              backgroundColor: "#e8eaf6",
+              // backgroundColor: "#e8eaf6",
               marginRight: "10px",
               borderRadius: "15px",
             }}
@@ -94,19 +94,19 @@ export default function Applycompoff() {
             {...a11yProps(1)}
           />
           <Tab
-            sx={{ backgroundColor: "#e8eaf6", borderRadius: "15px" }}
+            sx={{ borderRadius: "15px" }}
             label="Compoff availability"
             {...a11yProps(2)}
           />
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        {/* <Compoffapply /> */}
-        {/* <Appliedcompoffhistory /> */}
+        <Compoffapply />
+        <Appliedcompoffhistory />
       </TabPanel>
       <TabPanel value={value} index={1}>
-        {/* <Availcompoff /> */}
-        {/* <Availedcompoffhistory /> */}
+        <Availcompoff />
+        <Availedcompoffhistory />
       </TabPanel>
       <TabPanel value={value} index={2}>
         <Compoffavailability />

@@ -23,11 +23,11 @@ export default function Availedcompoffhistory() {
   }, []);
   // console.log(res)
   return (
-    <div style={{position:'relative', top:'50px',right:'250px',}}>
-      <Card sx={{boxShadow:"5px 10px 18px #888888"}}>
+    <div style={{position:"relative", top:"80px"}}>
+      <Card sx={{boxShadow:"5px 10px 18px #888888",padding:2,marginRight:"180px"}}>
        <Chip label=" Availed Compoff History" variant="outlined"  style={{marginLeft:"37%",width:"270px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
-      <TableContainer component={Paper}>
+      <TableContainer component={Paper} style={{width:"1450px"}}>
         {/* <Typography
           style={{ padding: 5,
          textAlign:"center",fontWeight: "600",

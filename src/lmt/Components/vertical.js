@@ -52,15 +52,15 @@ export default function Navbar() {
         </Button>
         {enable == true ? (
           <div>
-            <Button variant="Outlined" href="lmt/createleaves" style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
+            <Button variant="Outlined" href="/lmt/createleaves" style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
 
-            <Button variant="Outlined" href="applycompoff" style={{position:"relative",width:"180px",right:"5px"}} > Compoff </Button>
+            <Button variant="Outlined" href="/lmt/applycompoff" style={{position:"relative",width:"180px",right:"5px"}} > Compoff </Button>
 
-            <Button variant="Outlined" style={{position:"relative",width:"180px",left:"15px"}}> Forgot swipe </Button>
+            <Button variant="Outlined" href="/lmt/Swipe" style={{position:"relative",width:"180px",left:"15px"}}> Forgot swipe </Button>
 
-            <Button variant="Outlined" style={{position:"relative",width:"180px"}}>Timesheet</Button>
+            <Button variant="Outlined" href="/lmt/timesheet" style={{position:"relative",width:"180px"}}>Timesheet</Button>
 
-            <Button variant="Outlined" style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
+            <Button variant="Outlined" href="/lmt/india" style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
           </div>
         ) : (
           ""
@@ -75,13 +75,13 @@ export default function Navbar() {
         </Button>
         {manager == true ? (
           <div>
-              <Button variant="Outlined"  href="fullday" style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
+              <Button variant="Outlined"  href="/lmt/leaveapproval" style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
 
-            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"23px"}}>Employee compoff</Button>
+            <Button variant="Outlined"  href="/lmt/Mcompoff" style={{position:"relative",left:"23px"}}>Employee compoff</Button>
 
-            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
+            <Button variant="Outlined"  href="" style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
 
-            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
+            <Button variant="Outlined"  href="" style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
           </div>
         ) : (
           ""

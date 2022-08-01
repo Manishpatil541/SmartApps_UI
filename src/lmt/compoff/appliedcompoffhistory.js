@@ -22,8 +22,8 @@ export default function Appliedcompoffhistory() {
   }, []);
   // console.log(res)
   return (
-    <div style={{position:'relative', top:'50px',right:'220px',}}>
-      <Card sx={{boxShadow:"5px 10px 18px #888888",padding:2}}>
+    <div style={{position:"relative", top:"80px"}}>
+      <Card sx={{boxShadow:"5px 10px 18px #888888",padding:2,marginRight:"180px"}}>
       <Chip
         label=" Applied Compoff History"
         variant="outlined"
@@ -35,7 +35,7 @@ export default function Appliedcompoffhistory() {
           fontWeight: "600",
         }}
       />
-      <TableContainer component={Paper}>
+      <TableContainer component={Paper}  style={{width:"1450px"}}>
         {/* <Typography
           style={{
           textAlign:"center",fontWeight: "600",
@@ -45,7 +45,7 @@ export default function Appliedcompoffhistory() {
         >
           Applied Compoff History
         </Typography> */}
-        <Table sx={{ minWidth: 1000 }} aria-label="simple table">
+        <Table sx={{ minWidth: 800 }} aria-label="simple table">
           <TableHead>
             <TableRow sx={{ backgroundColor: "#eceff1" }}>
               {/* <TableCell>ID</TableCell> */}

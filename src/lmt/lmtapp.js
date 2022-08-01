@@ -80,7 +80,7 @@ function LmtApp() {
           <Route path="india" element={<India />} />
           <Route path="timesheet" element={<Timesheet />} />
 
-          {/* <Route path="Swipe" element={<Swipe />} /> */}
+          <Route path="Swipe" element={<Swipe />} />
           <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} />
 
           {/* <Route path="MForgotSwipe" element={<MForgotSwipe />} /> */}

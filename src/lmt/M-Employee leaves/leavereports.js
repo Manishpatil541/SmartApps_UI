@@ -26,7 +26,7 @@ export default function Leavereports() {
     return (
         <div>
              <Card  style={{ maxWidth: 500, padding: "10px 5px", 
-             margin: "60px auto",border:"1px solid black" }}>
+             margin: "60px auto",boxShadow:"5px 10px 18px #888888" }}>
       <Box
               component="form"
               sx={{
@@ -88,7 +88,7 @@ export default function Leavereports() {
                   value={Fromdate}
                   //  onChange={(e) => setFormdate(e.target.value)}
                   onChange={handleChange1}
-                  renderInput={(params) => <TextField {...params} />}
+                  renderInput={(params) => <TextField size="small" {...params} />}
                   required
                 />
               </LocalizationProvider>
@@ -103,7 +103,7 @@ export default function Leavereports() {
                   value={Todate}
                   // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange2}
-                  renderInput={(params) => <TextField {...params} />}
+                  renderInput={(params) => <TextField size="small" {...params} />}
                   required
                 />
               </LocalizationProvider>

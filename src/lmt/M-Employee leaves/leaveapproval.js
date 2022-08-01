@@ -67,7 +67,7 @@ export default function Leaveapproval() {
   };
 
   return (
-    <Box sx={{ width: '100%' }}>
+    <Box sx={{ width: '80%',marginLeft:"280px",position:"relative",bottom:"850px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs sx={{marginLeft:"30%"}} value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="Employee Leaves Approvals" {...a11yProps(0)} />
@@ -77,7 +77,7 @@ export default function Leaveapproval() {
       </Box>
       <TabPanel value={value} index={0}>
         <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",
-        border:"1px solid black" }}>
+        boxShadow:"5px 10px 18px #888888" }}>
       <Box
               component="form"
               sx={{
@@ -155,7 +155,7 @@ export default function Leaveapproval() {
                   value={Fromdate}
                   //  onChange={(e) => setFormdate(e.target.value)}
                   onChange={handleChange1}
-                  renderInput={(params) => <TextField {...params} />}
+                  renderInput={(params) => <TextField size="small" {...params} />}
                   required
                 />
               </LocalizationProvider>
@@ -170,7 +170,7 @@ export default function Leaveapproval() {
                   value={Todate}
                   // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange2}
-                  renderInput={(params) => <TextField {...params} />}
+                  renderInput={(params) => <TextField size="small" {...params} />}
                   required
                 />
               </LocalizationProvider>

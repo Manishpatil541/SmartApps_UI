@@ -1,22 +1,21 @@
 import React from 'react';
-import Box from '@mui/material/Box';
-import { useState } from 'react';
-import Button from "@mui/material/Button";
-import Typography from '@mui/material/Typography';
-import { useTheme } from '@mui/material/styles';
-import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import Box from '@mui/material/Box';
 import Card from "@mui/material/Card";
 import { Select, TextField } from "@mui/material";
-import { display, height } from '@mui/system';
- import Chip from '@mui/material/Chip';
-import CompoffHistory from "../M_Compoff/compoffhistory"
-function Mcompoffleaveapprovals()
+import { useState } from 'react';
+import { useTheme } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import Button from "@mui/material/Button";
+import Chip from '@mui/material/Chip';
+export default function Mcompoffleavereport()
+
 {
     const [Fromdate,setFromdate]= useState(null);
     const [Todate, setTodate]= useState(null);
@@ -47,69 +46,28 @@ function Mcompoffleaveapprovals()
   const handleChangeIndex = (index) => {
     setValue(index);
   };
-
     return(
-      <div style={{ width:"860px",position:"relative",left:"460px",bottom:"680px"}} className="example2">
-      <div>
 
-     
-  
-       <Box
+        <div style={{border:"1px soild black"}}>
+            <Card
+            style={{ maxWidth: 1000, padding: "10px 5px", margin: "60px auto"   }}
+          >
+            <Box
               component="form"
               sx={{
                 "& > :not(style)": {
                   m: 0,
                   width: "96%",
+                  
                   marginLeft: "1ch",
                   marginTop: "1ch",
                 },
               }}
             >
-                  <Chip label="Employee CompOff"  style={{width:"260px",marginLeft:"260px",fontSize:"20px"}}/>
-              <div style={{ height:"60px"}}> 
-               
-             <TextField id="outlined-basic" label="Fristname" variant="outlined" /> 
-                
-             <label  style={{position:"relative",left:"20px",top:"18px"}}>(OR)</label>
-              <TextField     style={{marginLeft:"40px"}}    id="outlined-basic" label="Employee Id" variant="outlined" />
-              <Button style={{width:'100px'  ,color:"white",marginLeft:"540px",bottom:"40px",backgroundColor:"#20ad96"}}  >Search</Button>
-           
-           <Button     style={{width:'100px'  ,color:"white",marginLeft:"660px",bottom:"74px",backgroundColor:"#20ad96"}}   >Download</Button>
-              </div>
-
-               <Typography>From date</Typography>
-              
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-               
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label=" From date "
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
-              </LocalizationProvider>    
-           
-              <Typography>To Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-              
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="To Date"
-                value={Todate}
-                onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange2}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
-              </LocalizationProvider>
-              <FormControl sx={{ m: 1, minWidth: 100 }} style={{marginTop:"20px"}}>
+                    <Chip label= " Employee Compoff Leave Report"  style={{width:"340px",marginLeft:"260px",fontSize:"20px"}}/>
+   
+          
+            <FormControl sx={{ m: 1, minWidth: 100 }} style={{marginTop:"20px"}}>
             <InputLabel
               id="demo-simple-select-helper-label"
              
@@ -137,6 +95,38 @@ function Mcompoffleaveapprovals()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
+          <Typography>From date</Typography>
+              
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+               
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label=" From date "
+                value={Fromdate}
+                onChange={(e) => setFromdate(e.target.value)}
+                onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
+                required
+              />
+              </LocalizationProvider>   
+              <Typography>To date</Typography>
+              
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+               
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label=" To date "
+                value={Fromdate}
+                onChange={(e) => setFromdate(e.target.value)}
+                onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
+                required
+              />
+              </LocalizationProvider> 
               <FormControl sx={{ m: 1, minWidth: 100 }} style={{marginTop:"20px"}}>
             <InputLabel
               id="demo-simple-select-helper-label"
@@ -165,12 +155,11 @@ function Mcompoffleaveapprovals()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          
-        </Box>
-  
-        <CompoffHistory />
-        </div>
+          <Button    style={{width:'100px'  ,color:"white",marginLeft:"340px ",top:" 6px",backgroundColor:"#20ad96"}}  >Search</Button>
+           
+           <Button    style={{width:'100px'  ,color:"white",marginLeft:"20px ",top:" 6px",backgroundColor:"#20ad96"}}   >Download</Button>  
+            </Box>
+            </Card>
         </div>
     );
 }
-export default Mcompoffleaveapprovals

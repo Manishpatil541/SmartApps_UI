@@ -18,7 +18,44 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
-import Swipe from  "../Forgotswipe/Forgotswipe"
+const BootstrapDialog = styled(Dialog)(({ theme }) => ({
+  '& .MuiDialogContent-root': {
+    padding: theme.spacing(2),
+  },
+  '& .MuiDialogActions-root': {
+    padding: theme.spacing(1),
+  },
+}));
+
+const BootstrapDialogTitle = (props) => {
+  const { children, onClose, ...other } = props;
+
+  return (
+    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
+      {children}
+      {onClose ? (
+        <IconButton
+          aria-label="close"
+          onClick={onClose}
+          sx={{
+            position: 'absolute',
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      ) : null}
+    </DialogTitle>
+  );
+};
+
+BootstrapDialogTitle.propTypes = {
+  children: PropTypes.node,
+  onClose: PropTypes.func.isRequired,
+};
+
  
 const leaveService = new LeaveService();
 export default function Outtime() {
@@ -53,55 +90,66 @@ export default function Outtime() {
       });
   };
   return (
-  
-      <div style={{ width:"440px",position:"relative",left:"1100px",bottom:"700px"}} className="example2">
-      
-     
-      <Box  
-             component="form"
-             sx={{
-               "& > :not(style)": {
-                 m: 0,
-                 width: "96%",
-                 marginLeft: "1ch",
-                 marginTop: "1ch",
-               },
-             }}
-           >
-      <Chip label="OUT-TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
-            
-             <Typography>   Out Time</Typography>
+    <div>
+      <Button  className="zoom" variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}>
+Out Time
+      </Button>
+      <BootstrapDialog
+        onClose={handleClose}
+        aria-labelledby="customized-dialog-title"
+        open={open}
+      >
+          <DialogContent dividers>
+          <Card
+            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto" }}
+         >
+           <Box
+              component="form"
+              sx={{
+                "& > :not(style)": {
+                  m: 0,
+                  width: "96%",
+                  marginLeft: "1ch",
+                  marginTop: "1ch",
+                },
+              }}
+            >
+           
+           <Chip label="OUT-TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
              
-             <LocalizationProvider dateAdapter={AdapterDateFns}>
-             <DateTimePicker
-               sx={{ fullWidth: true }}
-               variant="outlined"
-               size="small"
-               label="Out Time"
-               value={Outtime}
-               onChange={(e) => setOuttime(e.target.value)}
-               onChange={handleChange1}
-               renderInput={(params) => <TextField {...params} />}
-               required
-             />
-             </LocalizationProvider>    
-          
+              <Typography>    Out Time</Typography>
               
-             <Typography>Comment</Typography>
-             <TextareaAutosize
-               label="Hardware Requirement"
-               aria-label="minimum height"
-               minRows={3}
-               style={{ width: "96%" }}
-               variant="outlined"
-               value={comment}
-               onChange={(e) => setcomment(e.target.value)}
-             />
-              <Button  style={{width:'180px',backgroundColor:"#20ad96" ,color:"white",marginLeft:"100px" ,marginTop:"40px"}}  onClick={onSubmitHandle} >Send for Approval</Button>
-       </Box>
-   
-   <Swipe />
-   </div>
-    
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DateTimePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="Out Time "
+                value={Outtime}
+                onChange={(e) => setOuttime(e.target.value)}
+                onChange={handleChange1}
+                renderInput={(params) => <TextField {...params} />}
+                required
+              />
+              </LocalizationProvider>    
+           
+               
+              <Typography>Comment</Typography>
+              <TextareaAutosize
+                label="Hardware Requirement"
+                aria-label="minimum height"
+                minRows={3}
+                style={{ width: "96%" }}
+                variant="outlined"
+                value={comment}
+                onChange={(e) => setcomment(e.target.value)}
+              />
+               <Button  style={{width:'180px',backgroundColor:"#20ad96" ,color:"white",marginLeft:"100px" }}  onClick={onSubmitHandle} >Send for Approval</Button>
+             
+               </Box>
+          </Card>
+          </DialogContent>
+      </BootstrapDialog>
+    </div>
   );
 }

@@ -22,43 +22,43 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import Availedcompoffhistory from './availedcompoffhistory'
 
-// const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-//   "& .MuiDialogContent-root": {
-//     padding: theme.spacing(2),
-//   },
-//   "& .MuiDialogActions-root": {
-//     padding: theme.spacing(1),
-//   },
-// }));
+const BootstrapDialog = styled(Dialog)(({ theme }) => ({
+  "& .MuiDialogContent-root": {
+    padding: theme.spacing(2),
+  },
+  "& .MuiDialogActions-root": {
+    padding: theme.spacing(1),
+  },
+}));
 
-// const BootstrapDialogTitle = (props) => {
-//   const { children, onClose, ...other } = props;
+const BootstrapDialogTitle = (props) => {
+  const { children, onClose, ...other } = props;
 
-//   return (
-//     <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
-//       {children}
-//       {onClose ? (
-//         <IconButton
-//           aria-label="close"
-//           onClick={onClose}
-//           sx={{
-//             position: "absolute",
-//             right: 8,
-//             top: 8,
-//             color: (theme) => theme.palette.grey[500],
-//           }}
-//         >
-//           <CloseIcon />
-//         </IconButton>
-//       ) : null}
-//     </DialogTitle>
-//   );
-// };
+  return (
+    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
+      {children}
+      {onClose ? (
+        <IconButton
+          aria-label="close"
+          onClick={onClose}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      ) : null}
+    </DialogTitle>
+  );
+};
 
-// BootstrapDialogTitle.propTypes = {
-//   children: PropTypes.node,
-//   onClose: PropTypes.func.isRequired,
-// };
+BootstrapDialogTitle.propTypes = {
+  children: PropTypes.node,
+  onClose: PropTypes.func.isRequired,
+};
 
 const leaveService = new LeaveService();
 export default function Availcompoff() {
@@ -134,9 +134,9 @@ export default function Availcompoff() {
   }, []);
 
   return (
-    <div style={{marginLeft:"750px",position:"relative",bottom:"850px",}}>
-      <Card  style={{width:"600px",boxShadow:"5px 10px 18px #888888"}}>
-      {/* <Button
+    <div style={{}}>
+    
+      <Button
         variant="contained"
         sx={{ width: "5%" }}
         onClick={handleClickOpen}
@@ -144,7 +144,7 @@ export default function Availcompoff() {
         style={{
           top: "38px",
           width: "190px",
-          backgroundColor: "#ec407a",
+          backgroundColor: "#57C4BE",
           color: "white",
         }}
         startIcon={<AddBoxIcon />}
@@ -157,7 +157,7 @@ export default function Availcompoff() {
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-      > */}
+      >
         {/* <DialogContent dividers> */}
           {/* <Card
             style={{
@@ -167,7 +167,8 @@ export default function Availcompoff() {
             
             }}
           > */}
-          <Box
+          <Card>
+          <Box                                          //boxShadow:"5px 10px 18px #888888"
             component="form"
             sx={{
               "& > :not(style)": {
@@ -259,18 +260,23 @@ export default function Availcompoff() {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
-          </Box>
-
-          {/* </Card> */}
-        {/* </DialogContent> */}
-        {/* <DialogActions> */}
-          <Button  style={{  backgroundColor: "#20ad96", color: "white",marginLeft:"255px",width:"100px"  }} onClick={onSubmitHandle}>
+            <DialogActions>
+            <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white",left:"249px" }}>
+            Cancel
+          </Button>
+          <Button  style={{  backgroundColor: "#20ad96", color: "white",marginLeft:"269px",width:"100px"  }}
+           onClick={onSubmitHandle}>
             Apply
           </Button>
+          </DialogActions>
+          </Box>
           </Card>
-          <Availedcompoffhistory/>
-        {/* </DialogActions> */}
-      {/* </BootstrapDialog> */}
+          </BootstrapDialog>
+        {/* </DialogContent> */}
+        
+         
+      
+      
     </div>
   );
 }

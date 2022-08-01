@@ -22,12 +22,12 @@ export default function Compoffavailability() {
   }, []);
   // console.log(res)
   return (
-    <div  style={{position:'relative',right:'50px',bottom:'800px'}}>
-      <Card sx={{width:"1200px",marginLeft:"30%",boxShadow:"5px 10px 18px #888888"}}>
+    <div  style={{position:"relative",left:"80px"}}>
+      <Card sx={{boxShadow:"5px 10px 18px #888888",marginRight:"260px"}}>
        <Chip label=" Compoff Availability" variant="outlined"  style={{marginLeft:"40%",width:"270px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
     
-      <TableContainer component={Paper} >
+      <TableContainer component={Paper} style={{width:"1400px"}} >
       
         <Table sx={{ minWidth: 500, }} aria-label="simple table">
           <TableHead>
