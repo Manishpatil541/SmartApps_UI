@@ -12,6 +12,9 @@ import Box from '@mui/material/Box';
 export default function CompoffHistory()
 {
     return(
+      <div style={{position:"relative",left:"180px",bottom:"140px"}}>
+
+    
       <Box sx={{ width: '100%' }}>
  
     <TableContainer component={Paper} style={{width:"1200px",position:"relative",right:" 140px  ",top:"120px "}}>
@@ -45,6 +48,6 @@ export default function CompoffHistory()
       </Table>
      </TableContainer>   
    </Box>
-       
+   </div>
     )
 }

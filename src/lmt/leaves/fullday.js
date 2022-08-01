@@ -148,7 +148,7 @@ export default function Fullday() {
         open={open}
       > 
        
-      <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
+      <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}  >
           <Box
             component="form"                            //#f3e5f5
             sx={{

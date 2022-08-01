@@ -1,60 +1,79 @@
-import React from 'react';
-import Box from '@mui/material/Box';
-import { useState } from 'react';
-import Button from "@mui/material/Button";
+import * as React from 'react';
+import PropTypes from 'prop-types';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
-import { useTheme } from '@mui/material/styles';
-import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import Box from '@mui/material/Box';
 import Card from "@mui/material/Card";
-import { Select, TextField } from "@mui/material";
-import { display, height } from '@mui/system';
- import Chip from '@mui/material/Chip';
-import CompoffHistory from "../M_Compoff/compoffhistory"
-function Mcompoffleaveapprovals()
-{
-    const [Fromdate,setFromdate]= useState(null);
-    const [Todate, setTodate]= useState(null);
-    const [projectName, setProjectName] = React.useState("");
-    const [value, setValue] = React.useState(0);
-    const theme = useTheme();
-    
-  
-    const handleChange4 = (event, value) => {
-      setValue(value);
-    };
-    
-  
-  
-    const handleChange1 = (newValue) => {
-      setFromdate(newValue);
-    };
-  
-    const handleChange2 = (newValue) => {
-      setTodate(newValue);
-    };
+import { useState } from "react";
+import MenuItem from "@mui/material/MenuItem";
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { Select, TextareaAutosize, TextField } from "@mui/material";
+import Mcompoffleavereport from "./Mcompoffleavereport"
  
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+
+function TabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+TabPanel.propTypes = {
+  children: PropTypes.node,
+  index: PropTypes.number.isRequired,
+  value: PropTypes.number.isRequired,
+};
+
+function a11yProps(index) {
+  return {
+    id: `simple-tab-${index}`,
+    'aria-controls': `simple-tabpanel-${index}`,
+  };
+}
+
+export default function Mcompoffleaveapprovals() 
+{
+  const [value, setValue] = React.useState(0);
+  const [Fromdate, setFormdate] = useState(null);
+  const [Todate, setTodate] = useState(null);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  const handleChangeIndex = (index) => {
-    setValue(index);
+  const handleChange1 = (newValue) => {
+    setFormdate(newValue);
   };
 
-    return(
-      <div style={{  width:"840px"}}  className="example2">
-      <div>
+  const handleChange2 = (newValue) => {
+    setTodate(newValue);
+  };
 
-     
-  
-       <Box
+  return (
+    <div  > 
+    <Box sx={{ width: '100%' }}>
+      
+        <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",boxShadow:"5px 10px 18px #888888"
+       }}>
+      <Box
               component="form"
               sx={{
                 "& > :not(style)": {
@@ -65,112 +84,117 @@ function Mcompoffleaveapprovals()
                 },
               }}
             >
-                  <Chip label="Employee CompOff"  style={{width:"260px",marginLeft:"260px",fontSize:"20px"}}/>
-              <div style={{ height:"60px"}}> 
+              <Chip
+              label="Employee Compoff Leave Approvals"
+              variant="outlined"
+              style={{
+                marginLeft: "15%",
+                width: "380px",
+                marginBottom: "10px",
+                fontSize: "20px",
+                fontWeight: "600",
+                // backgroundColor:"#056449"
+              }}
+            />
                
-             <TextField id="outlined-basic" label="Fristname" variant="outlined" /> 
-                
-             <label  style={{position:"relative",left:"20px",top:"18px"}}>(OR)</label>
-              <TextField     style={{marginLeft:"40px"}}    id="outlined-basic" label="Employee Id" variant="outlined" />
-              <Button style={{width:'100px'  ,color:"white",marginLeft:"540px",bottom:"40px",backgroundColor:"#20ad96"}}  >Search</Button>
-           
-           <Button     style={{width:'100px'  ,color:"white",marginLeft:"660px",bottom:"74px",backgroundColor:"#20ad96"}}   >Download</Button>
-              </div>
-
-               <Typography>From date</Typography>
-              
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-               
+                <div>
+              <Typography>Search Employee</Typography>
+              <TextField
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label=" From date "
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                name="Search Employee"
+                label="First Name"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
                 required
               />
-              </LocalizationProvider>    
-           
+
+             <Button  variant="outlined" sx={{marginLeft:"50px"}}>Search</Button>
+             <Button  variant="outlined" sx={{marginLeft:"360px"}} style={{position:"relative",bottom:"40px"}}>DownLoad</Button>
+              </div>
+              
+                <h6 style={{textAlign:"center",position:"relative",bottom:"20px"}}>or</h6>
+               <TextField
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Search Employee"
+                label="Employee id"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              />
+
+              {/* <Button variant="outlined">search</Button>  */}
+
+              <Typography>From Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  name="Form Date"
+                  label="Form Date"
+                  type="date"
+                  value={Fromdate}
+                  //  onChange={(e) => setFormdate(e.target.value)}
+                  onChange={handleChange1}
+                  renderInput={(params) => <TextField  size="small" {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+
               <Typography>To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="To Date"
+                  value={Todate}
+                  // onChange={(e) => setTodate(e.target.value)}
+                  onChange={handleChange2}
+                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  required
+                />
+              </LocalizationProvider>
               
+              <Typography>Select Leave Status</Typography>
+              <Select
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="To Date"
-                value={Todate}
-                onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange2}
-                renderInput={(params) => <TextField {...params} />}
+                name="Select Leave Status"
+                label="Select Leave Status"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
                 required
-              />
-              </LocalizationProvider>
-              <FormControl sx={{ m: 1, minWidth: 100 }} style={{marginTop:"20px"}}>
-            <InputLabel
-              id="demo-simple-select-helper-label"
-             
-            >
-              Select Employee
-            </InputLabel>
+              >
+              </Select>
 
-            <Select
-              labelId="demo-simple-select-helper-label"
-              id="demo-simple-select-helper"
-              value={projectName}
-              
-              label="Project Name"
-              size="small"
-              onChange={e => setProjectName(e.target.value)}
-               
-            >
-        
-              <MenuItem value=""></MenuItem>
-              <MenuItem  value={ "In-Time"} >In-Time</MenuItem>
-               
-              <MenuItem value={ "Out-Time"}>Out-Time</MenuItem>
-               
-              <MenuItem value={ "In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={ "ODD"}>ODD</MenuItem>
-            </Select>
-          </FormControl>
-              <FormControl sx={{ m: 1, minWidth: 100 }} style={{marginTop:"20px"}}>
-            <InputLabel
-              id="demo-simple-select-helper-label"
-             
-            >
-                Swipe Status
-            </InputLabel>
-
-            <Select
-              labelId="demo-simple-select-helper-label"
-              id="demo-simple-select-helper"
-              value={projectName}
-              
-              label="Project Name"
-              size="small"
-              onChange={e => setProjectName(e.target.value)}
-               
-            >
-        
-              <MenuItem value=""></MenuItem>
-              <MenuItem  value={ "In-Time"} >In-Time</MenuItem>
-               
-              <MenuItem value={ "Out-Time"}>Out-Time</MenuItem>
-               
-              <MenuItem value={ "In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={ "ODD"}>ODD</MenuItem>
-            </Select>
-          </FormControl>
-          
-        </Box>
+              <Typography>Select Employee</Typography>
+              <Select
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Select Employee"
+                label="Select Employee"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              >
+              </Select>
+            </Box>
+            </Card>
   
-        <CompoffHistory />
-        </div>
-        </div>
-    );
+      <TabPanel value={value} index={1}>
+        <Mcompoffleavereport/>
+      </TabPanel>
+      
+    </Box>
+    </div>
+  );
 }
-export default Mcompoffleaveapprovals
+
+

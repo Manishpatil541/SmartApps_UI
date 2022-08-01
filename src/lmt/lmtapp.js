@@ -60,7 +60,8 @@ import Mcompoffleavereport from "./M_Compoff/Mcompoffleavereport"
 import Compoffapply from './compoff/compoffapply'
 import Availcompoff from './compoff/availcompoff'
 import Compoffavailability from './compoff/compoffavailability'
-
+import { Component } from "react";
+ import Mcompoffhistory from "./M-Forgotswipe/Swipehistory"
 
 function LmtApp() {
   return (
@@ -92,8 +93,8 @@ function LmtApp() {
           <Route path="inout" element={< InOuttime />} />
           <Route path="odd" element={< ODD />} />
           <Route path="applycompoff" element={< Compoffapply />} />
-          <Route path="mforgotSwipe" element={< MForgotSwipe />} /> 
-          <Route path="mcompoffapproval" element={< Mcompoff />} />
+          <Route path="ManagerForgotSwipe" element={< MForgotSwipe />} /> 
+          <Route path="ManagerCompoff" element={< Mcompoff />} />
           <Route path="CompoffHistory" element={< CompoffHistory />} /> 
           <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
           <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
@@ -103,6 +104,8 @@ function LmtApp() {
           <Route path="compoffapply" element={<Compoffapply />} />
           <Route path="availcompoff" element={<Availcompoff />} />
           <Route path="compoffavailability" element={<Compoffavailability />} />
+          <Route path="Mcompoffhistory" element={<Mcompoffhistory />} />
+ 
         </Route>
       </Routes>
     </ScopedCssBaseline>

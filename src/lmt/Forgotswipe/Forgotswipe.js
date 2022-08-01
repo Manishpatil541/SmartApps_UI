@@ -17,6 +17,7 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Card } from '@mui/material';
 
+ 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -58,17 +59,45 @@ export default function Swipe() {
   };
 
   return (
-    
+    <div>
        
-         
-   <div>
-     
-   </div>
-    )
-  }
-  
+        <TabPanel value={value} index={0}>
+        <div className="row" 
+        style={{maxWidth:" %",position:"relative",left:" ",top:" "}}
+        >
+          <div className=" row" style={{margin:"20px"}}>
+             
+          
+          <div className="col"
+           >
+          <Intime/>
+          </div>
+          <div className="col">
+          { <Outtime/> }
+          
+          </div>
+            <div className="col">
+          { <InOuttime/> }
+          
+          </div>
+           <div className="col">
+          { <ODD/> }
+          
+          </div>
+          </div> 
+        
+        {/* <div style={{marginTop:20}}>
+     <LeaveHistory/>
+      { </div> */}
+  </div>
+      </TabPanel> 
    
-  
+    </div>
+     
+ 
+ 
+  );
+}
  
  
  

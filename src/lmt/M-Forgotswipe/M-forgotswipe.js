@@ -15,7 +15,14 @@ import InputLabel from "@mui/material/InputLabel";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import Chip from '@mui/material/Chip';
 
-
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+import Mcompoffhistory from "./Swipehistory"
 
 
 export default function MForgotSwipe()
@@ -41,7 +48,7 @@ export default function MForgotSwipe()
       setTodate(newValue);
     };
     return(
-        <div style={{  width:"540px",height:"400px"}}   className="example2">
+        <div  style={{height:"500px",marginTop:"40px"}}  className="example2">
            
             <Box
               component="form"
@@ -51,6 +58,7 @@ export default function MForgotSwipe()
                   width: "96%",
                   marginLeft: "1ch",
                   marginTop: "1ch",
+               
                 },
               }}
             >
@@ -85,12 +93,13 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <FormControl sx={{ m: 1, minWidth: 100 }}>
+          <FormControl style={{position:"relative",top:"20px"}}>
             <InputLabel
-              id="demo-simple-select-helper-label"
-             
+       
+        
             >
-              Select Employee
+              Select Employees
+              
             </InputLabel>
 
             <Select
@@ -101,6 +110,7 @@ export default function MForgotSwipe()
               label="Project Name"
               size="small"
               onChange={e => setProjectName(e.target.value)}
+               
                
             >
         
@@ -115,11 +125,11 @@ export default function MForgotSwipe()
           </FormControl>
              
              
-              <Typography>From date</Typography>
+              <Typography style={{position:"relative",top:"20px"}}>From date</Typography>
               
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-               
+              <LocalizationProvider  dateAdapter={AdapterDateFns} >
+              <DesktopDatePicker  
+                 style={{position:"relative",top:"20px"}}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -127,12 +137,12 @@ export default function MForgotSwipe()
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
                 onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField  style={{position:"relative",top:"20px"}}size="small" {...params} />}
                 required
               />
               </LocalizationProvider>    
            
-              <Typography>To Date</Typography>
+              <Typography style={{position:"relative",top:"20px"}}>To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
               
@@ -143,13 +153,13 @@ export default function MForgotSwipe()
                 value={Todate}
                 onChange={(e) => setTodate(e.target.value)}
                 onChange={handleChange2}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField  style={{position:"relative",top:"20px"}}size="small"  {...params} />}
                 required
               />
               </LocalizationProvider>
-              <FormControl sx={{ m: 1, minWidth: 100 }}>
+              <FormControl style={{position:"relative",top:"40px"}}>
             <InputLabel
-              id="demo-simple-select-helper-label"
+               
              
             >
                 Swipe Status
@@ -175,11 +185,13 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <Button    style={{width:'120px'  ,color:"white",position:"relative",top:" ",left:"60px" ,backgroundColor:"#20ad96"}}  >Submit</Button>
+          <Button    style={{width:'120px'  ,color:"white",position:"relative",top:"60px ",left:"60px" ,backgroundColor:"#20ad96"}}  >Submit</Button>
            
-          <Button  style={{width:'220px'  ,color:"white",position:"relative",top:" ",left:"100px  ",backgroundColor:"#20ad96"}}  >Generate Excel Report</Button>
+          <Button  style={{width:'220px'  ,color:"white",position:"relative",top:" 60px",left:"100px  ",backgroundColor:"#20ad96"}}  >Generate Excel Report</Button>
+              
                </Box>
-       
+ 
+         
         </div>
     )
 }
