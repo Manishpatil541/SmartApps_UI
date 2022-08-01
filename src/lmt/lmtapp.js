@@ -60,6 +60,8 @@ import Mcompoffleavereport from "./M_Compoff/Mcompoffleavereport"
 import Compoffapply from './compoff/compoffapply'
 import Availcompoff from './compoff/availcompoff'
 import Compoffavailability from './compoff/compoffavailability'
+import Employeetimesheet from './M-Timesheet/employeetimesheet'
+import LeaveHistory from './leaves/leavehistory'
 
 
 function LmtApp() {
@@ -97,12 +99,13 @@ function LmtApp() {
           <Route path="CompoffHistory" element={< CompoffHistory />} /> 
           <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
           <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
-          {/* <Route path="leave" element={<LeaveHistory />} /> */}
+          <Route path="employeetimesheet" element={<Employeetimesheet />} />
           {/* <Route path="halfday" element={< Halfday />} /> */}
           {/* <Route path="leaveavavailability" element={<LeaveAvailability />} /> */}
           <Route path="compoffapply" element={<Compoffapply />} />
           <Route path="availcompoff" element={<Availcompoff />} />
           <Route path="compoffavailability" element={<Compoffavailability />} />
+          <Route path="leaveHistory" element={<LeaveHistory />} />
         </Route>
       </Routes>
     </ScopedCssBaseline>

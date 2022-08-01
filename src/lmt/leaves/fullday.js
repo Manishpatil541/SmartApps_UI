@@ -24,7 +24,7 @@ import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 
-
+import { useNavigate } from "react-router-dom";
 
 // import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -67,6 +67,7 @@ BootstrapDialogTitle.propTypes = {
 
 const leaveService = new LeaveService();
 export default function Fullday() {
+  const navigate = useNavigate();   
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = useState("");
   const [Fromdate, setFormdate] = useState(null);
@@ -99,7 +100,7 @@ export default function Fullday() {
       .catch((err) => {
         console.error(err);
       });
-    setInterval("window.location.reload(true);", 100);
+      navigate("/lmt/createleaves")
   };
 
   const getOptions = () => {

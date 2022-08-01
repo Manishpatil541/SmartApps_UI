@@ -71,26 +71,27 @@ export default function Holiday() {
   };
 
   return (
-    <Box sx={{ width: '100%', }}>
+    <Box sx={{ width: '90%', maxWidth: 600,  margin: "0 auto",
+     boxShadow:"5px 10px 18px #888888" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example" sx={{marginLeft:"45%"}}>
+        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example" sx={{marginLeft:"40%"}}>
           <Tab label="2022" {...a11yProps(0)} />
           <Tab label="2021" {...a11yProps(1)} />
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-      <Card
+      {/* <Card
             style={{ maxWidth: 600, padding: "20px 5px", margin: "0 auto", boxShadow:"5px 10px 18px #888888"}}
-          >
+          > */}
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 550 }} aria-label="simple table">
         <TableHead>
           <TableRow sx={{backgroundColor:"#eceff1"}}>
-            <TableCell  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>S.NO</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Holiday</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Date</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Month</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "500", color: "black", fontSize: "16px" }}>Day</TableCell>
+            <TableCell  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>S.NO</TableCell>
+            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Holiday</TableCell>
+            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Date</TableCell>
+            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Month</TableCell>
+            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Day</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -111,21 +112,21 @@ export default function Holiday() {
         </TableBody> 
       </Table>
     </TableContainer>
-    </Card>
+    {/* </Card> */}
       </TabPanel>
       <TabPanel value={value} index={1}>
-      <Card
+      {/* <Card
             style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto", }}
-          >
+          > */}
     <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 650 }} aria-label="simple table">
+      <Table sx={{ minWidth: 550 }} aria-label="simple table">
         <TableHead>
-          <TableRow sx={{backgroundColor:"#f57f17"}}>
-            <TableCell>S.NO</TableCell>
-            <TableCell align="right">Holiday</TableCell>
-            <TableCell align="right">Date</TableCell>
-            <TableCell align="right">Month</TableCell>
-            <TableCell align="right">Day</TableCell>
+          <TableRow sx={{backgroundColor:"#eceff1"}}>
+            <TableCell sx={{fontWeight: "600"}}>S.NO</TableCell>
+            <TableCell align="right" sx={{fontWeight: "600",fontSize: "15px"}}>Holiday</TableCell>
+            <TableCell align="right" sx={{fontWeight: "600",fontSize: "15px"}}>Date</TableCell>
+            <TableCell align="right" sx={{fontWeight: "600",fontSize: "15px"}}>Month</TableCell>
+            <TableCell align="right" sx={{fontWeight: "600",fontSize: "15px"}}>Day</TableCell>
           </TableRow>
         </TableHead>
         {/* <TableBody>
@@ -146,7 +147,7 @@ export default function Holiday() {
         </TableBody> */}
       </Table>
     </TableContainer>
-    </Card>
+    {/* </Card> */}
       </TabPanel>
     </Box>
   );

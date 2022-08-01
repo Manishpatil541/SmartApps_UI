@@ -167,7 +167,7 @@ export default function Availcompoff() {
             
             }}
           > */}
-          <Card>
+          <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
           <Box                                          //boxShadow:"5px 10px 18px #888888"
             component="form"
             sx={{
@@ -229,7 +229,7 @@ export default function Availcompoff() {
                 value={Fromdate}
                 onChange={(e) => setFromdate(e.target.value)}
                 onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
@@ -244,7 +244,7 @@ export default function Availcompoff() {
                 value={Todate}
                 onChange={(e) => setTodate(e.target.value)}
                 onChange={handleChange2}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField  size="small" {...params} />}
                 required
               />
             </LocalizationProvider>

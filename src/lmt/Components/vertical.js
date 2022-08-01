@@ -14,8 +14,10 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
+import { useNavigate } from "react-router-dom";
 
 export default function Navbar() {
+  const navigate = useNavigate();
   const [enable, setEnable] = useState(true);
   const [leaves, setLeaves] = useState(true);
   const [fullday, setFullday] = useState(true);
@@ -26,7 +28,7 @@ export default function Navbar() {
   const [eleaves, seteleaves] = useState(true);
 
   return (
-    <div style={{ backgroundColor: "", height: "936px" }}>
+    <div style={{ backgroundColor: "", height: "936px", }}>
       <ButtonAppBar />
       <Card
         sx={{
@@ -52,15 +54,15 @@ export default function Navbar() {
         </Button>
         {enable == true ? (
           <div>
-            <Button variant="Outlined" href="/lmt/createleaves" style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/createleaves  ")} style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
 
-            <Button variant="Outlined" href="/lmt/applycompoff" style={{position:"relative",width:"180px",right:"5px"}} > Compoff </Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/applycompoff ")} style={{position:"relative",width:"180px",right:"5px"}} > Compoff </Button>
 
-            <Button variant="Outlined" href="/lmt/Swipe" style={{position:"relative",width:"180px",left:"15px"}}> Forgot swipe </Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/Swipe ")} style={{position:"relative",width:"180px",left:"15px"}}> Forgot swipe </Button>
 
-            <Button variant="Outlined" href="/lmt/timesheet" style={{position:"relative",width:"180px"}}>Timesheet</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/timesheet ")} style={{position:"relative",width:"180px"}}>Timesheet</Button>
 
-            <Button variant="Outlined" href="/lmt/india" style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/india ")} style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
           </div>
         ) : (
           ""
@@ -75,13 +77,13 @@ export default function Navbar() {
         </Button>
         {manager == true ? (
           <div>
-              <Button variant="Outlined"  href="/lmt/leaveapproval" style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
+              <Button variant="Outlined" onClick={()=> navigate("/lmt/leaveapproval  ")}  style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
 
-            <Button variant="Outlined"  href="/lmt/Mcompoff" style={{position:"relative",left:"23px"}}>Employee compoff</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/Mcompoff ")}  style={{position:"relative",left:"23px"}}>Employee compoff</Button>
 
-            <Button variant="Outlined"  href="" style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/Employeetimesheet  ")}  style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
 
-            <Button variant="Outlined"  href="" style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
+            <Button variant="Outlined"  onClick={()=> navigate("")} style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
           </div>
         ) : (
           ""

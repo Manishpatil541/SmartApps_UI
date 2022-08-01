@@ -137,6 +137,7 @@ export default function Compoffapply() {
         open={open}
       >
         {/* <DialogContent dividers> */}
+        <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
           <Box
             component="form"
             sx={{
@@ -203,6 +204,7 @@ export default function Compoffapply() {
               variant="outlined"
             />
           </Box>
+         
         {/* </DialogContent> */}
 
         <DialogActions>
@@ -213,6 +215,7 @@ export default function Compoffapply() {
             Apply
           </Button>
         </DialogActions>
+        </Card>
       </BootstrapDialog>
      
       
