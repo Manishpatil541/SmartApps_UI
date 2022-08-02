@@ -7,7 +7,7 @@ import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
-import { TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { FormControl, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { Table } from 'react-bootstrap';
 import { TableContainer } from "@mui/material";
 import "./TimeSheet.css"
@@ -39,45 +39,48 @@ export default function TimeSheetActivity() {
     };
     return (
         <div>
-            <Box sx={{ padding: "20px", backgroundColor: "#f5f5f5" }}>
-                <Grid container spacing={2}>
+            <Box sx={{ padding: "20px", backgroundColor: "#f5f5f5", marginTop: "20px" }}>
+                <Grid container spacing={2} sx={{ padding: "15px" }}  >
                     <Grid item xs={2}>
-                        <InputLabel sx={{ color: "#000000", }}
-                            id="demo-simple-select-label"> User</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
-                            sx={{ width: "200px", height: "40px" }}
-
-                            id="demo-simple-select"
-                            value={user}
-                            label="User"
-                            onChange={(e) => setUser(e.target.value)}
-                        >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
+                        <FormControl fullWidth size="small">
+                            <InputLabel sx={{ textAlign: "center", alignContent: "center" }}
+                                id="demo-simple-select-label"> User</InputLabel>
+                            <Select
+                                labelId="demo-simple-select-label"
+                                sx={{ width: "200px" }}
+                                size='small'
+                                id="demo-simple-select"
+                                value={user}
+                                label="Employee"
+                            // onChange={handleChange}
+                            >
+                                <MenuItem value={10}>HR</MenuItem>
+                                <MenuItem value={20}>User</MenuItem>
+                                <MenuItem value={30}>Delivery Head</MenuItem>
+                                <MenuItem value={30}>Admin HR</MenuItem>
+                            </Select>
+                        </FormControl>
                     </Grid>
                     <Grid item xs={2}>
-                        <InputLabel sx={{ color: "#000000" }}
-                            id="demo-simple-select-label"> Activity</InputLabel>
+                        {/* <InputLabel sx={{ color: "#000000" }}
+                            id="demo-simple-select-label"> Activity</InputLabel> */}
                         <TextField
                             size="small"
                             sx={{ width: "200px" }}
                             value={activity}
                             onChange={(e) => setActivity(e.target.value)}
                             id="outlined-basic"
-                            label="activity"
+                            label="Activity"
                             variant="outlined" />
                     </Grid>
                     <Grid item xs={2}>
-                        <Button sx={{ marginTop: "25px" }}
+                        <Button sx={{ marginTop: "5px" }}
                             onClick={onSubmitHandle} variant="contained"
                             color="primary" size="small">ADD</Button>
                     </Grid>
 
                 </Grid>
+
             </Box>
             <div className="float" style={{ display: "flex", height: "fitContent" }}>
                 <Typography
@@ -92,7 +95,7 @@ export default function TimeSheetActivity() {
                 </Typography>
             </div>
 
-            <TableContainer sx={{ marginLeft: "0px", padding: "50px" }} component={Paper}>
+            <TableContainer sx={{ padding: "50px" }} component={Paper}>
                 <Table  >
                     <TableHead>
                         <TableRow sx={{

@@ -272,9 +272,6 @@ export default function EmployeeConfirmation() {
                 </Grid>
             </Box>
 
-           
-
-
         </div >
 
     );
