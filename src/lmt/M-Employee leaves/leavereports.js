@@ -15,6 +15,7 @@ import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import MenuItem from "@mui/material/MenuItem";
+import Reporthistory from './reporthistory'
 
 export default function Leavereports() {
     const [Fromdate, setFormdate] = useState(null);
@@ -189,6 +190,7 @@ export default function Leavereports() {
 
                 
             </Box>
+            <Reporthistory/>
 
         </div>
     )

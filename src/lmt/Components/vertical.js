@@ -34,12 +34,12 @@ const navigate = useNavigate();
   const [eleaves, seteleaves] = useState(true);
  
   return (
-    <div style={{ backgroundColor: "", height: "936px", }}>
+    <div style={{ height: "936px" ,overflowY:"hidden"}}>
       <ButtonAppBar />
       <Card
         sx={{
           width: "270px",
-          height: "100%",
+          height: "86%",
           border: "2px solid #f3e5f5",
         
       

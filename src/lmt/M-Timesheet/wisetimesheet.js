@@ -15,6 +15,7 @@ import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import MenuItem from "@mui/material/MenuItem";
 import { Container, TableContainer, TableHead, FormControl } from "@mui/material";
+import Wisehistory from './wisehistory'
 
 export default function Wisetimesheet() {
   const [age, setAge] = React.useState('');
@@ -128,6 +129,7 @@ export default function Wisetimesheet() {
 
                 
             </Box>
+            <Wisehistory/>
         </div>
     )
 }

@@ -2,15 +2,12 @@ import * as React from 'react';
 import PropTypes from 'prop-types';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
- import Card from "@mui/material/Card";
+import Card from "@mui/material/Card";
 import { useState } from "react";
- 
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { TextareaAutosize } from "@mui/material";
- 
- 
 import Chip from "@mui/material/Chip";
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
@@ -22,6 +19,7 @@ import TableBody from '@mui/material/TableBody';
 import { Container, Typography, TableContainer, TableHead, Button, FormControl } from "@mui/material";
 import { InputLabel, MenuItem, Select, TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
+import CompoffHistory from "../M_Compoff/compoffhistory"
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -58,6 +56,8 @@ function a11yProps(index) {
 
 export default function Mcompoffleaveapprovals() 
 {
+  
+  const [enable, setEnable] = React.useState(false);
 const [projectName, setProjectName] = React.useState("");
   const [value, setValue] = React.useState(0);
   const [Fromdate, setFormdate] = useState(null);
@@ -77,137 +77,10 @@ const [projectName, setProjectName] = React.useState("");
    
   return (
     <div  > 
-    {/* <Box sx={{ width: '100%' }}>
-      
-        <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "20px auto",boxShadow:"5px 10px 18px #888888"
-       }}>
-      <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
-              }}
-            >
-              <Chip
-              label="Employee Compoff Leave Approvals"
-              variant="outlined"
-              style={{
-                marginLeft: "15%",
-                width: "380px",
-                marginBottom: "10px",
-                fontSize: "20px",
-                fontWeight: "600",
-                // backgroundColor:"#056449"
-              }}
-            />
-               
-                <div>
-              <Typography>Search Employee</Typography>
-              <TextField
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="Search Employee"
-                label="First Name"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
-                required
-              />
-  <h6 style={{textAlign:"center",position:"relative",bottom:"20px"}}>or</h6>
-  <TextField
-                sx={{ fullWidth: true }}
-                style={{position:"relative",left:"260px",bottom:"68px"}}
-                variant="outlined"
-                size="small"
-                name="Search Employee"
-                label="Employee id"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
-                required
-              />
-
-             <Button  variant="outlined" style={{position:"relative",right:"140px"}}>Search</Button>
-             <Button  variant="outlined"  style={{position:"relative",bottom:" "}}>DownLoad</Button>
-              </div>
-              
-               
-                
-
-              {/* <Button variant="outlined">search</Button>  */}
-
-              {/* <Typography>From Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  name="Form Date"
-                  label="Form Date"
-                  type="date"
-                  value={Fromdate}
-                  //  onChange={(e) => setFormdate(e.target.value)}
-                  onChange={handleChange1}
-                  renderInput={(params) => <TextField  size="small" {...params} />}
-                  required
-                />
-              </LocalizationProvider>
-
-              <Typography>To Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  label="To Date"
-                  value={Todate}
-                  // onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange2}
-                  renderInput={(params) => <TextField   size="small"{...params} />}
-                  required
-                />
-              </LocalizationProvider>
-              
-              <Typography>Select Leave Status</Typography>
-              <Select
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="Select Leave Status"
-                label="Select Leave Status"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
-                required
-              >
-              </Select>
-
-              <Typography>Select Employee</Typography>
-              <Select
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="Select Employee"
-                label="Select Employee"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
-                required
-              >
-              </Select>
-            </Box>
-            </Card>
-  
-      <TabPanel value={value} index={1}>
-        <Mcompoffleavereport/>
-      </TabPanel>
-      
-    </Box> */}
-    <Box sx={{ padding: "10px", alignContent:"center",  marginTop: "10px", borderRadius: "15px" ,boxShadow:"2px 6px 10px #888888",width:"1000px",marginLeft:"100px"}}>
+   
+    <Box sx={{ padding: "10px", alignContent:"center",  marginTop: "10px", borderRadius: "15px" ,boxShadow:"2px 2px 2px  2px #888888",width:"1000px",marginLeft:"100px"}}>
                 <Grid container spacing={1}>
-                    <Grid item xs={1.7}>
+                    <Grid item xs={1.7} style={{position:"relative",left:"40px"}}>
                     <Typography>Search Employee</Typography>
               <TextField
                 sx={{ fullWidth: true }}
@@ -222,11 +95,11 @@ const [projectName, setProjectName] = React.useState("");
            
   
                     </Grid>
-                    <h6 style={{textAlign:"center",position:"relative",top:" 40px",left:"20px"}}>or</h6>
+                    <h6 style={{textAlign:"center",position:"relative",top:" 40px",left:"50px"}}>or</h6>
                     <Grid item xs={1.7}>
                     <TextField
                 sx={{ fullWidth: true }}
-                style={{position:"relative",left:" ",top:" 26px",left:"20px"}}
+                style={{position:"relative",left:" ",top:" 26px",left:"60px"}}
                 variant="outlined"
                 size="small"
                 name="Search Employee"
@@ -238,12 +111,27 @@ const [projectName, setProjectName] = React.useState("");
                     </Grid>
 
                     <Grid item xs={1.7}        style={{position:"relative",left:"60px",top:"10px"}}>
-                    <Button  variant="outlined" style={{position:"relative",top:" 20px"}}>Search</Button>
-             <Button  variant="outlined"  style={{position:"relative",left:"140px",bottom:"18px"}}>DownLoad</Button> 
+                    <Button  variant="outlined"  
+                      onClick={()=>setEnable(!enable)}  
+                    style={{
+                      position:"relative",
+                      top:" 20px",
+                      width:"200px",
+                      left:"40px",
+                      backgroundColor:"#20ad96",
+                      color:"white"}}>Search</Button>
+             <Button  variant="outlined"
+               style={{
+                 position:"relative",
+                 left:"280px",
+                 bottom:"18px",
+                 width:"200px" ,
+                 backgroundColor:"#20ad96",
+                 color:"white"}}>DownLoad</Button> 
         
                     </Grid>
 
-                    <Grid item xs={1.7} style={{position:"relative",right:" 440px",top:" 80px"}}>
+                    <Grid item xs={1.7} style={{position:"relative",right:" 400px",top:" 80px"}}>
                     <Typography>From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
@@ -259,7 +147,7 @@ const [projectName, setProjectName] = React.useState("");
                 />
               </LocalizationProvider>
                     </Grid>
-                    <Grid item xs={1.7}  style={{position:"relative",right:" 400px",top:" 80px"}}>
+                    <Grid item xs={1.7}  style={{position:"relative",right:" 360px",top:" 80px"}}>
                     <Typography>To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
@@ -276,7 +164,7 @@ const [projectName, setProjectName] = React.useState("");
               </LocalizationProvider>
                     </Grid>
 
-                    <Grid item xs={1.7} style={{position:"relative",right:" 370px",top:" 80px"}}>
+                    <Grid item xs={1.7} style={{position:"relative",right:" 330px",top:" 80px"}}>
                     <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
             <InputLabel
               id="demo-simple-select-helper-label"
@@ -306,7 +194,7 @@ const [projectName, setProjectName] = React.useState("");
             </Select>
           </FormControl>
                     </Grid>
-                    <Grid item xs={1.7} style={{position:"relative",left:" 580px " }}>
+                    <Grid item xs={1.7} style={{position:"relative",left:" 630px " }}>
                     <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
             <InputLabel
               id="demo-simple-select-helper-label"
@@ -341,6 +229,7 @@ const [projectName, setProjectName] = React.useState("");
                 <Grid container spacing={1} sx={{ marginTop: "15px" }} >
                 </Grid>
             </Box>
+             
         </div>
   );
 }

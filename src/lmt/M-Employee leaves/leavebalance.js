@@ -12,9 +12,7 @@ import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import MenuItem from "@mui/material/MenuItem";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import Balancehistory from './balancehistory'
 
 export default function Leavebalance() {
   const [age, setAge] = React.useState('');
@@ -121,9 +119,8 @@ export default function Leavebalance() {
                         color:"white"}}>Generate Excel report</Button> */}
                         </div>
                 </Grid>
-
-                
             </Box>
+            <Balancehistory/>
         </div>
     )
 }
