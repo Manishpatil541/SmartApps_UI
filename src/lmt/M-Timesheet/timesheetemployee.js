@@ -15,7 +15,7 @@ export default function Timesheetemployee() {
  
   return (
     <div  style={{position:"relative",left:"30px"}}>
-      <Card sx={{boxShadow:"5px 10px 12px #888888",marginRight:"300px",width:"100%"}}>
+      <Card sx={{boxShadow:"2px 2px 2px 2px #888888",marginRight:"300px",width:"100%"}}>
        <Chip label="Employee Timesheet" variant="outlined"  style={{marginLeft:"43%",width:"240px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600" }}/>
       <TableContainer component={Paper} style={{width:"1970px"}}>

@@ -60,23 +60,23 @@ export default function Leaveapproval() {
   const [Todate, setTodate] = useState(null);
   const [age, setAge] = React.useState('');
 
-  const handleChange = (event) => {
+  const handleChange1 = (event) => {
       setAge(event.target.value);
   };
 
   const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
 
-  // const handleChange = (event, newValue) => {
-  //   setValue(newValue);
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+
+  // const handleChange1 = (newValue) => {
+  //   setFormdate(newValue);
   // };
 
-  const handleChange1 = (newValue) => {
-    setFormdate(newValue);
-  };
-
-  const handleChange2 = (newValue) => {
-    setTodate(newValue);
-  };
+  // const handleChange2 = (newValue) => {
+  //   setTodate(newValue);
+  // };
 
   const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -89,7 +89,7 @@ export default function Leaveapproval() {
   return (
     <Box sx={{ width: '80%',marginLeft:"280px",position:"relative",bottom:"850px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs sx={{marginLeft:"30%"}} value={value} onChange={handleChange} aria-label="basic tabs example">
+        <Tabs sx={{marginLeft:"30%"}} value={value} onChange={handleChange}  aria-label="basic tabs example">
           <Tab label="Employee Leaves Approvals" {...a11yProps(0)} />
           <Tab label="Employee Leave Reports" {...a11yProps(1)} />
           <Tab label="Employee Leaves Balance" {...a11yProps(2)} />
@@ -100,7 +100,7 @@ export default function Leaveapproval() {
               label="Employee Leave Approvals"
               variant="outlined"
               style={{
-                marginLeft: "35%",
+                marginLeft: "40%",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",
@@ -111,9 +111,9 @@ export default function Leaveapproval() {
             {/* <Divider /> */}
 
             <Box sx={{ padding: "20px", marginTop: "10px",  borderRadius: "15px",
-            boxShadow:"2px 2px 2px 2px #888888",position:"relative",width:"1300px"}}>
+            boxShadow:"1px 1px 2px 1px #888888",position:"relative",width:"1300px",marginLeft:"8%"}}>
                 <Grid container spacing={2}>
-                <Grid item xs={1.7} sx={{position:"relative",bottom:"23px",marginLeft:"60px"}}>
+                <Grid item xs={1.7} sx={{position:"relative",bottom:"23px",marginLeft:"40px"}}>
                       <Typography>Search Employee</Typography> 
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
@@ -125,7 +125,7 @@ export default function Leaveapproval() {
                             value={age}
                             label="First Name"
                             size="small"
-                            onChange={handleChange}
+                            onChange={handleChange1}
                         >
                             <MenuItem value={10}>HR</MenuItem>
                             <MenuItem value={20}>User</MenuItem>
@@ -134,9 +134,9 @@ export default function Leaveapproval() {
                         </Select>
                         </FormControl>
                     </Grid>
-                     {/* <h6 style={{top:"20px",position:"relative"}}>or</h6> */}
+                     <h6 style={{position:"relative",left:"18px",top:"24px"}}>or</h6>
                     <Grid item xs={1.7} sx={{left:"10px",position:"relative"}}>
-                      {/* <Typography>Search Employee</Typography>  */}
+                      
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
                          id="demo-simple-select-label">Employee ID</InputLabel>
@@ -147,7 +147,7 @@ export default function Leaveapproval() {
                             value={age}
                             label="Employee ID"
                             size="small"
-                            onChange={handleChange}
+                            onChange={handleChange1}
                         >
                             <MenuItem value={10}>HR</MenuItem>
                             <MenuItem value={20}>User</MenuItem>
@@ -166,7 +166,7 @@ export default function Leaveapproval() {
                 label="From Date"
                 // value={Fromdate}
                 //  onChange={(e) => setFormdate(e.target.value)}
-                onChange={handleChange}
+                onChange={handleChange1}
                 renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
@@ -200,7 +200,7 @@ export default function Leaveapproval() {
                             id="demo-simple-select"
                             value={age}
                             label="Select Leave Status"
-                            onChange={handleChange}
+                            onChange={handleChange1}
                         >
                             <MenuItem value={10}>HR</MenuItem>
                             <MenuItem value={20}>User</MenuItem>
@@ -219,7 +219,7 @@ export default function Leaveapproval() {
                             id="demo-simple-select"
                             value={age}
                             label=" Select Employee"
-                            onChange={handleChange}
+                            onChange={handleChange1}
                         >
                             <MenuItem value={10}>HR</MenuItem>
                             <MenuItem value={20}>User</MenuItem>
@@ -231,10 +231,10 @@ export default function Leaveapproval() {
 
                     
                     
-                     <div>
-                        <Button style={{height:"40px",left:"75px",backgroundColor: "#20ad96",color:"white"}}>Search</Button>
-                        <Button style={{left:"90px",backgroundColor: "#20ad96",color:"white"}}>Generate Excel report</Button>
-                        </div>
+                     {/* <div> */}
+                        <Button style={{height:"36px",left:"60px",backgroundColor: "#20ad96",color:"white",top:"15px"}}>Search</Button>
+                        {/* <Button style={{left:"90px",backgroundColor: "#20ad96",color:"white"}}>Generate Excel report</Button> */}
+                        {/* </div> */}
                 </Grid>
 
                 

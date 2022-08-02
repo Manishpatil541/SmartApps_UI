@@ -9,91 +9,129 @@ import Chip from "@mui/material/Chip";
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
+import { InputLabel } from '@mui/material';
+import { styled } from '@mui/material/styles';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+import MenuItem from "@mui/material/MenuItem";
+import { Container, TableContainer, TableHead, FormControl } from "@mui/material";
 
 export default function Wisetimesheet() {
+  const [age, setAge] = React.useState('');
+
+  const handleChange1 = (event) => {
+      setAge(event.target.value);
+  };
+
+
+  const Item = styled(Paper)(({ theme }) => ({
+    backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+    ...theme.typography.body2,
+    padding: theme.spacing(1),
+    textAlign: 'center',
+    color: theme.palette.text.secondary,
+}));
+
     return (
         <div>
-             <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",
-             boxShadow:"5px 10px 18px #888888"}}>
-         <Box  
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
-              }}
-            >
-               <Chip
-              label="Employee Wise Timesheet"
+            <Chip
+              label="Employee wise sheet"
               variant="outlined"
               style={{
-                marginLeft: "15%",
+                marginLeft: "40%",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",
                 fontWeight: "600",
-                // backgroundColor:"#80deea"
+                // backgroundColor:"#056449"
               }}
             />
-              {/* <Typography
-                style={{
-                  padding: 10,
-                  backgroundColor: "#f57f17",
-                  textAlign: "center",
-                  color: "white",
-                }}
-                gutterBottom
-                variant="h5"
-              >
-                Employee Leave Balance
-              </Typography> */}
-                <div>
-              <Typography>Search Employee</Typography>
-              <TextField
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="Search Employee"
-                label="First Name"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
-                required
-              />
-               <Button  variant="outlined" sx={{marginLeft:"50px"}}>Search</Button>
-              </div>
-              
-                <h6 style={{textAlign:"center"}}>or</h6>
-               <TextField
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="Search Employee"
-                label="Employee id"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
-                required
-              />
+              <Box sx={{ padding: "20px", marginTop: "10px",  borderRadius: "15px",
+            boxShadow:"1px 1px 2px 1px #888888",position:"relative",width:"900px",marginLeft:"270px"}}>
+                <Grid container spacing={2}>
+                <Grid item xs={1.7} sx={{position:"relative",bottom:"23px",marginLeft:"50px"}}>
+                      <Typography sx={{width:"220px"}}>Search Employee</Typography> 
+                        <FormControl size="small">
+                        <InputLabel sx={{ color: "#000000", }}  
+                         id="demo-simple-select-label">First Name</InputLabel>
+                        <Select
+                            labelId="demo-simple-select-label"
+                            sx={{ width: "180px", height: "35px" }}
+                            id="demo-simple-select"
+                            value={age}
+                            label="First Name"
+                            size="small"
+                            onChange={handleChange1}
+                        >
+                            <MenuItem value={10}>HR</MenuItem>
+                            <MenuItem value={20}>User</MenuItem>
+                            <MenuItem value={30}>Delivery Head</MenuItem>
+                            <MenuItem value={30}>Admin HR</MenuItem>
+                        </Select>
+                        </FormControl>
+                    </Grid>
+                    <h6 style={{position:"relative",left:"78px",top:"24px"}}>or</h6>
+                    <Grid item xs={1.7} sx={{left:"70px",position:"relative"}}>
+                      {/* <Typography>Search Employee</Typography>  */}
+                        <FormControl size="small">
+                        <InputLabel sx={{ color: "#000000", }}  
+                         id="demo-simple-select-label">Employee ID</InputLabel>
+                        <Select
+                            labelId="demo-simple-select-label"
+                            sx={{ width: "180px", height: "35px" }}
+                            id="demo-simple-select"
+                            value={age}
+                            label="Employee ID"
+                            size="small"
+                            onChange={handleChange1}
+                        >
+                            <MenuItem value={10}>HR</MenuItem>
+                            <MenuItem value={20}>User</MenuItem>
+                            <MenuItem value={30}>Delivery Head</MenuItem>
+                            <MenuItem value={30}>Admin HR</MenuItem>
+                        </Select>
+                        </FormControl>
+                    </Grid>
 
-              <Typography>Select Employee</Typography>
-              <Select
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="Select Employee"
-                label="Select Employee"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
-                required
-              >
-              </Select>
-              <FormGroup>
-      <FormControlLabel control={<Checkbox defaultChecked />} label="Include Inactive Employees" />
-    </FormGroup>
+                        <Grid item xs={1.7} sx={{left:"140px",position:"relative"}}>
+                        <FormControl size="small">
+                        <InputLabel sx={{ color: "#000000", }}  
+                         id="demo-simple-select-label">Select Employee</InputLabel>
+                        <Select
+                            labelId="demo-simple-select-label"
+                            sx={{ width: "180px", height: "35px" }}
+                            id="demo-simple-select"
+                            value={age}
+                            label=" Select Employee"
+                            onChange={handleChange1}
+                        >
+                            <MenuItem value={10}>HR</MenuItem>
+                            <MenuItem value={20}>User</MenuItem>
+                            <MenuItem value={30}>Delivery Head</MenuItem>
+                            <MenuItem value={30}>Admin HR</MenuItem>
+                        </Select>
+                        </FormControl>
+                    </Grid>
+
+                    
+                    
+                     <div>
+                        <Button style={{height:"36px",left:"230px",backgroundColor: "#20ad96",
+                        color:"white",top:"15px"}}>Search</Button>
+                        {/* <Button style={{left:"70px",backgroundColor: "#20ad96",
+                        color:"white"}}>Generate Excel report</Button> */}
+                        </div>
+                        <div style={{top:"60px",position:"relative",right:"450px"}}>
+                        <FormControlLabel control={<Checkbox defaultChecked />} label="Include Inactive Employees" />
+                        </div>
+                </Grid>
+
+                
             </Box>
-            </Card>
         </div>
     )
 }
+
+
+
+

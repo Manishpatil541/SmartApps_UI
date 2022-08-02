@@ -35,7 +35,7 @@ export default function Timesheetreports() {
 
         <div>
               <Chip
-              label="Employee Leave Approvals"
+              label="Timesheet Reports"
               variant="outlined"
               style={{
                 marginLeft: "35%",
@@ -51,7 +51,7 @@ export default function Timesheetreports() {
             <Box sx={{ padding: "20px", marginTop: "10px",  borderRadius: "15px",
             boxShadow:"5px 5px 10px #888888",}}>
                 <Grid container spacing={2}>
-                    <Grid item xs={1.7}>
+                    <Grid item xs={1.7} sx={{marginLeft:"60px"}}>
                     {/* <Typography>From Date</Typography> */}
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
@@ -170,16 +170,13 @@ export default function Timesheetreports() {
                         </FormControl>
                     </Grid>
                     
-                    {/* <Grid item xs={1.7}> */}
-                        <Button variant="outlined" sx={{height:"40px",marginTop:"13px"}}>Search</Button>
-                        <Button variant="outlined" sx={{marginTop:"20px",left:"17px"}}>Generate Excel report</Button>
-                    {/* </Grid> */}
-                    
-                    {/* <Grid item xs={1.7}>
-                    
-                    </Grid> */}
-                    
-                    
+                        <div>
+                        <Button variant="outlined" style={{height:"37px",marginTop:"13px",
+                        backgroundColor:"#20ad96",color:"white",left:"75px"}}>Search</Button>
+                        <Button variant="outlined" style={{marginTop:"20px",left:"85px",bottom:"5px",
+                        backgroundColor:"#20ad96",color:"white"}}>Generate Excel report</Button>
+                        </div>
+                        
                 </Grid>
 
                 
