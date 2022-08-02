@@ -89,19 +89,22 @@ export default function Outtime() {
         console.error(err);
       });
   };
+  const handleClickClose = () => {
+    setOpen(false);
+  };
   return (
     <div>
-      <Button  className="zoom" variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}>
-Out Time
+           <Button    className="zoom"  variant="contained" style={{height:"40px",width:"130px",position:"relative",left:"200px",bottom:"860px"}} onClick={handleClickOpen}>
+           OUT-TIME
       </Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-          <DialogContent dividers>
+   
           <Card
-            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto" }}
+            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto" ,boxShadow:"5px 10px 18px #888888",padding:20}}
          >
            <Box
               component="form"
@@ -114,41 +117,46 @@ Out Time
                 },
               }}
             >
-           
-           <Chip label="OUT-TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="OUT-TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
              
-              <Typography>    Out Time</Typography>
+              <Typography>OUT-TIME</Typography>
               
               <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="Out Time "
+                label=" OUT-TIME "
                 value={Outtime}
-                onChange={(e) => setOuttime(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                // onChange={(e) => setIntime(e.target.value)}
+                 onChange={handleChange1}
+                renderInput={(params) => <TextField    size="small"{...params} />}
                 required
               />
-              </LocalizationProvider>    
-           
-               
-              <Typography>Comment</Typography>
+              </LocalizationProvider>   
+ 
+              <Typography>COMMENT</Typography>
               <TextareaAutosize
                 label="Hardware Requirement"
                 aria-label="minimum height"
                 minRows={3}
+                //   placeholder="Hardware Requirement"
                 style={{ width: "96%" }}
                 variant="outlined"
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',backgroundColor:"#20ad96" ,color:"white",marginLeft:"100px" }}  onClick={onSubmitHandle} >Send for Approval</Button>
-             
+               <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button
+            autoFocus
+            onClick={handleClickClose}
+            style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px"}}
+          >
+            Cancel
+          </Button>
                </Box>
           </Card>
-          </DialogContent>
+    
       </BootstrapDialog>
     </div>
   );

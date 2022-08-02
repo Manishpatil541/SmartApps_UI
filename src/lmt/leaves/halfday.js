@@ -123,7 +123,7 @@ export default function HalfDay() {
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
-        sx={{ width: "160px", backgroundColor: "#57C4BE", color: "white" }}
+        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
       >
         Half day
       </Button>
@@ -159,8 +159,8 @@ export default function HalfDay() {
                 fontWeight: "600",
               }}
             />
-            {/* <Typography style={{ padding: 5,backgroundColor:"#e0e0e0",textAlign:"center"
-              ,color:"black",borderRadius:"15px" }} gutterBottom variant="h5">
+            {/* <Typography style={{ padding: 5,backgroundColor:"#e0e0e0", textalign:"center"
+              ,color:"black",borderRadius:"15px" }} gutterbottom variant="h5">
                 Half Day Leave Application
               </Typography> */}
 

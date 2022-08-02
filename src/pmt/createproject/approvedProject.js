@@ -53,7 +53,7 @@ function ProjectTable() {
                     padding="5px"
                     marginLeft="25%"
                     // backgroundColor="aliceblue"
-                    backgrondradius
+                     
                     borderRadius={"25px"}
                 >
                     Projects waiting for approval

@@ -93,19 +93,22 @@ export default function ODD() {
         console.error(err);
       });
   };
+  const handleClickClose = () => {
+    setOpen(false);
+  };
   return (
     <div>
-         <Button  className="zoom"  variant="contained" style={{height:"40px",width:"120px"}} onClick={handleClickOpen}>
-ODD
+         <Button    className="zoom"  variant="contained" style={{height:"40px",width:"130px",position:"relative",right:"140px",bottom:"860px"}} onClick={handleClickOpen}>
+    ODD
       </Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-          <DialogContent dividers>
+   
           <Card
-            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto"  }}
+            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto" ,boxShadow:"5px 10px 18px #888888",padding:20}}
          >
            <Box
               component="form"
@@ -118,20 +121,20 @@ ODD
                 },
               }}
             >
-                <Chip label="ODD"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="ODD"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
              
-              <Typography>In Time</Typography>
+              <Typography>IN-TIME</Typography>
               
               <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label=" In Time "
+                label="IN-TIME"
                 value={Intime}
-                onChange={(e) => setIntime(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                // onChange={(e) => setIntime(e.target.value)}
+                 onChange={handleChange1}
+                renderInput={(params) => <TextField TextField  size="small"{...params} />}
                 required
               />
               </LocalizationProvider>   
@@ -139,37 +142,44 @@ ODD
              
              
              
-              <Typography> Out Time</Typography>
+              <Typography>OUT-TIME</Typography>
               
               <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label=" Out Time"
+                label="OUT-TIME"
                 value={Outtime}
-                onChange={(e) => setOuttime(e.target.value)}
+                // onChange={(e) => setOuttime(e.target.value)}
                 onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField  TextField  size="small"{...params} />}
                 required
               />
               </LocalizationProvider>   
                
-              <Typography>Comment</Typography>
+              <Typography>COMMENT</Typography>
               <TextareaAutosize
                 label="Hardware Requirement"
                 aria-label="minimum height"
                 minRows={3}
+                //   placeholder="Hardware Requirement"
                 style={{ width: "96%" }}
                 variant="outlined"
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button    style={{width:'180px', color:"white",marginLeft:"100px",backgroundColor:"#20ad96"}} onClick={onSubmitHandle} >Send for Approval</Button>
-             
+               <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button
+            autoFocus
+            onClick={handleClickClose}
+            style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px"}}
+          >
+            Cancel
+          </Button>
                </Box>
           </Card>
-          </DialogContent>
+    
       </BootstrapDialog>
     </div>
   );

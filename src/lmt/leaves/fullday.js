@@ -23,8 +23,9 @@ import moment from "moment";
 import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
-
 import { useNavigate } from "react-router-dom";
+
+
 
 // import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -137,7 +138,7 @@ export default function Fullday() {
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
-        sx={{ width: "160px", backgroundColor: "#57C4BE", color: "white" }}
+        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
       >
         Full day
       </Button>
@@ -149,7 +150,7 @@ export default function Fullday() {
         open={open}
       > 
        
-      <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
+      <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}  >
           <Box
             component="form"                            //#f3e5f5
             sx={{
@@ -176,11 +177,11 @@ export default function Fullday() {
                 style={{
                   padding: 10,
                   backgroundColor: "#e0e0e0",
-                  textAlign: "center",
+                   textalign: "center",
                   color: "black",
                   borderRadius:"15px"
                 }}
-                gutterBottom
+                gutterbottom
                 variant="h5"
               >
                 Full Day Leave Application

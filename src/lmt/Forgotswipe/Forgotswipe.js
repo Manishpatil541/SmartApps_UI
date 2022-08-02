@@ -1,156 +1,100 @@
 import * as React from 'react';
 import PropTypes from 'prop-types';
-import Button from '@mui/material/Button';
-import { styled } from '@mui/material/styles';
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import Card from "@mui/material/Card";
-import { TextareaAutosize, TextField } from "@mui/material";
-import { useState } from 'react';
- import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import LeaveService from "../lmtservices";
-import Chip from '@mui/material/Chip';
-const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-  '& .MuiDialogContent-root': {
-    padding: theme.spacing(2),
-  },
-  '& .MuiDialogActions-root': {
-    padding: theme.spacing(1),
-  },
-}));
-
-const BootstrapDialogTitle = (props) => {
-  const { children, onClose, ...other } = props;
-
-  return (
-    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
-      {children}
-      {onClose ? (
-        <IconButton
-          aria-label="close"
-          onClick={onClose}
-          sx={{
-            position: 'absolute',
-            right: 8,
-            top: 8,
-            color: (theme) => theme.palette.grey[500],
-          }}
-        >
-          <CloseIcon />
-        </IconButton>
-      ) : null}
-    </DialogTitle>
-  );
-};
-
-BootstrapDialogTitle.propTypes = {
-  children: PropTypes.node,
-  onClose: PropTypes.func.isRequired,
-};
-
-const leaveService = new LeaveService();
-export default function InTime() {
-  const [open, setOpen] = React.useState(false);
-  const [Intime,setIntime]= useState(null);
-  const [comment, setcomment] = useState("");
-  
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-  const handleClose = () => {
-    setOpen(false);
-  };
-  const handleChange1 = (newValue) => {
-    setIntime(newValue);
-  };
+import Intime from './intime';
+import Outtime from './Outtime';
+import InOuttime from './Inout';
+import ODD from './Odd'
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+import { Card } from '@mui/material';
 
  
-  const onSubmitHandle = () => {
-    const data = {
-      intime:Intime,
-      
-      user_comment: comment
-    };
-    leaveService
-      .postIntime(data)
-      .then((_) => {
-        setOpen("");
-        setIntime("");
-        setcomment("");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
+function TabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+TabPanel.propTypes = {
+  children: PropTypes.node,
+  index: PropTypes.number.isRequired,
+  value: PropTypes.number.isRequired,
+};
+
+function a11yProps(index) {
+  return {
+    id: `simple-tab-${index}`,
+    'aria-controls': `simple-tabpanel-${index}`,
+  };
+}
+
+export default function Swipe() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
   };
 
   return (
     <div>
-      <Button  className="zoom"  variant="contained"   style={{height:"40px",width:"120px"}} onClick={handleClickOpen}  >
-  In Time
-      </Button>
-      <BootstrapDialog
-        onClose={handleClose}
-        aria-labelledby="customized-dialog-title"
-        open={open}
-      >
-          <DialogContent dividers>
-          <Card
-            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto",border:"1px solid orage" }}
-         >
-           <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
-              }}
-            >
-                  <Chip label="IN TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+       
+        <TabPanel value={value} index={0}>
+        <div className="row" 
+        style={{maxWidth:" %",position:"relative",left:" ",top:" "}}
+        >
+          <div className=" row" style={{margin:"20px"}}>
              
-              <Typography>In Time</Typography>
-              
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DateTimePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label=" In Time "
-                value={Intime}
-                // onChange={(e) =>setIntime(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
-              </LocalizationProvider>    
-           
-               
-              <Typography>Comment</Typography>
-              <TextareaAutosize
-                label="Hardware Requirement"
-                aria-label="minimum height"
-                minRows={3}
-                style={{ width: "96%" }}
-                variant="outlined"
-                value={comment}
-                onChange={(e) => setcomment(e.target.value)}
-              />
-               <Button   style={{width:'180px'  ,color:"white",marginLeft:"100px",backgroundColor:"#20ad96"}} onClick={onSubmitHandle} >Send for Approval</Button>
-             
-               </Box>
-          </Card>
-          </DialogContent>
-      </BootstrapDialog>
+          
+          <div className="col"
+           >
+          <Intime/>
+          </div>
+          <div className="col">
+          { <Outtime/> }
+          
+          </div>
+            <div className="col">
+          { <InOuttime/> }
+          
+          </div>
+           <div className="col">
+          { <ODD/> }
+          
+          </div>
+          </div> 
+        
+        {/* <div style={{marginTop:20}}>
+     <LeaveHistory/>
+      { </div> */}
+  </div>
+      </TabPanel> 
+   
     </div>
+     
+ 
+ 
   );
 }

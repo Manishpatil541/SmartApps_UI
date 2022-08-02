@@ -11,7 +11,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#ffb74d',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
@@ -19,7 +19,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff176',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
@@ -27,7 +27,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#64b5f6',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
@@ -35,7 +35,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#00e676',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
@@ -43,7 +43,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#e64a19',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
@@ -51,7 +51,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#9575cd',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
@@ -59,7 +59,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#b0bec5',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
@@ -67,7 +67,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#f48fb1',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
@@ -75,7 +75,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#64ffda',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 

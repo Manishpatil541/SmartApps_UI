@@ -37,7 +37,7 @@ function DataTableCrudDemo() {
     filename: 'Clue_Mediator_Report.csv'
   };
   return (
-    <div classname="App">
+    <div className="App">
       <CSVLink {...csvReport}><Button
         sx={{marginTop:"15px"}}
         align="left"
