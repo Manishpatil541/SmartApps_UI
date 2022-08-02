@@ -38,10 +38,10 @@ export default function Leavebalance() {
                 style={{
                   padding: 10,
                   backgroundColor: "#f57f17",
-                  textAlign: "center",
+                   textalign: "center",
                   color: "white",
                 }}
-                gutterBottom
+                gutterbottom
                 variant="h5"
               >
                 Employee Leave Balance
@@ -61,7 +61,7 @@ export default function Leavebalance() {
                <Button  variant="outlined" sx={{marginLeft:"50px"}}>Search</Button>
               </div>
               
-                <h6 style={{textAlign:"center"}}>or</h6>
+                <h6 style={{ textalign:"center"}}>or</h6>
                <TextField
                 sx={{ fullWidth: true }}
                 variant="outlined"

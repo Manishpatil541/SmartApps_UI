@@ -32,15 +32,7 @@ const navigate = useNavigate();
   const [forgot, setForgot] = useState(true);
   const [manager, setManager] = useState(true);
   const [eleaves, seteleaves] = useState(true);
-
-  const Buttons = ({ quotes, getNewQuote }) => {
-    const twitterUrl = `/lmt/createleaves`;
-  
-  
-    function refreshPage() {
-      window.location.reload(false);
-    }
-  }
+ 
   return (
     <div style={{ backgroundColor: "", height: "936px" }}>
       <ButtonAppBar />
@@ -94,11 +86,11 @@ const navigate = useNavigate();
           <div>
               <Button variant="Outlined"  href="fullday" style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
 
-            <Button variant="Outlined"  href="/lmt/ManagerCompoff" style={{position:"relative",left:"23px"}}>Employee compoff</Button>
+            <Button variant="Outlined"    onClick={() => navigate("/lmt/ManagerCompoff" )}   style={{position:"relative",left:"23px"}}>Employee compoff</Button>
 
             <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
 
-            <Button variant="Outlined"  href="/lmt/ManagerForgotSwipe" style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
+            <Button variant="Outlined"  onClick={() => navigate("/lmt/ManagerForgotSwipe" )} style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
           </div>
         ) :''}
       </Card>

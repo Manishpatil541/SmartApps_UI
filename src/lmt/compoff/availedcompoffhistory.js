@@ -30,9 +30,9 @@ export default function Availedcompoffhistory() {
       <TableContainer component={Paper}>
         {/* <Typography
           style={{ padding: 5,
-         textAlign:"center",fontWeight: "600",
+          textalign:"center",fontWeight: "600",
           color:"black"}}
-          gutterBottom
+          gutterbottom
           variant="h5"
         >
           Availed Compoff History

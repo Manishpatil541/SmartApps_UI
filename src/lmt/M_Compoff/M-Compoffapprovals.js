@@ -74,7 +74,7 @@ export default function Mcompoff()
       <Box sx={{ borderBottom: 1, borderColor: 'divider'}}>
         <Tabs sx={{marginLeft:"30%"}} value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="Employee Compoff Approvals" {...a11yProps(0)} />
-          <Tab label="Employee Compoff Leave Reports" {...a11yProps(1)} />
+          <Tab label="Employee Compoff Leave Approvals" {...a11yProps(1)} />
          
         </Tabs>
       </Box>

@@ -23,6 +23,7 @@ import moment from "moment";
 import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
+import { useNavigate } from "react-router-dom";
 
 
 
@@ -67,6 +68,8 @@ BootstrapDialogTitle.propTypes = {
 
 const leaveService = new LeaveService();
 export default function Fullday() {
+  const navigate = useNavigate();
+
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = useState("");
   const [Fromdate, setFormdate] = useState(null);
@@ -99,7 +102,7 @@ export default function Fullday() {
       .catch((err) => {
         console.error(err);
       });
-    setInterval("window.location.reload(true);", 100);
+       
   };
 
   const getOptions = () => {
@@ -175,11 +178,11 @@ export default function Fullday() {
                 style={{
                   padding: 10,
                   backgroundColor: "#e0e0e0",
-                  textAlign: "center",
+                   textalign: "center",
                   color: "black",
                   borderRadius:"15px"
                 }}
-                gutterBottom
+                gutterbottom
                 variant="h5"
               >
                 Full Day Leave Application

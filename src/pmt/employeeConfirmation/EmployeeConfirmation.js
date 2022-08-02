@@ -17,7 +17,7 @@ const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-    textAlign: 'center',
+     textalign: 'center',
     color: theme.palette.text.secondary,
 }));
 
@@ -35,7 +35,7 @@ export default function EmployeeConfirmation() {
 
         <div>
             <Typography
-                sx={{ padding: "10px", textAlign: "center" }}
+                sx={{ padding: "10px",  textalign: "center" }}
                 variant="h5"
                 id="tableTitle"
                 padding="10px"
@@ -44,25 +44,26 @@ export default function EmployeeConfirmation() {
             </Typography>
             <Divider />
 
-            <Box sx={{ padding: "20px", marginTop: "10px", backgroundColor: "#f5f5f5", borderRadius: "15px" }}>
+            <Box sx={{ padding: "40px", alignContent:"center",  marginTop: "10px", backgroundColor: "#f5f5f5", borderRadius: "15px" }}>
                 <Grid container spacing={1}>
                     <Grid item xs={1.7}>
-                    <FormControl fullWidth>
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label"> Employee</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
-                            sx={{ width: "150px", height: "40px" }}
-                            id="demo-simple-select"
-                            value={age}
-                            label="Employee"
-                            onChange={handleChange}
-                        >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
+                        <FormControl fullWidth size="small">
+                            <InputLabel sx={{ textAlign:"center", alignContent:"center" }}
+                                id="demo-simple-select-label"> Employee</InputLabel>
+                            <Select
+                                labelId="demo-simple-select-label"
+                                sx={{ width: "150px" }}
+                                size='small'
+                                id="demo-simple-select"
+                                value={age}
+                                label="Employee"
+                                onChange={handleChange}
+                            >
+                                <MenuItem value={10}>HR</MenuItem>
+                                <MenuItem value={20}>User</MenuItem>
+                                <MenuItem value={30}>Delivery Head</MenuItem>
+                                <MenuItem value={30}>Admin HR</MenuItem>
+                            </Select>
                         </FormControl>
 
                     </Grid>
@@ -80,7 +81,7 @@ export default function EmployeeConfirmation() {
                         {/* <InputLabel sx={{ color: "#000000" }}  id="demo-simple-select-label"> Employee Grade</InputLabel> */}
                         <TextField
                             size="small"
-                            sx={{ width: "150px" }}
+                            sx={{ width: "150px" }} 
                             id="outlined-basic"
                             label="Grade"
                             variant="outlined" />
@@ -129,92 +130,111 @@ export default function EmployeeConfirmation() {
                 </Grid>
             </Box>
 
-            <TableContainer sx={{ padding: "60px" }} component={Paper}>
-                <Table>
+            <TableContainer sx={{ width:"1200px", marginRight:"200px", marginLeft:"200px", padding:"20px" }} >
+                <Table sx={{ marginRight:"300px", padding:"50px"}}>
                     <TableHead>
                         <TableRow style={{ height: "50px", backgroundColor: "#57C4BE", fontWeight: "bold" }}>
                             <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>KRA Parameter</TableCell>
-                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem", textAlign: "center" }}> KRA Description</TableCell>
-                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>S(Star)</TableCell>
-                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>M(Meritorious)</TableCell>
-                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>A(Achiever)</TableCell>
-                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>R(Reasonable)</TableCell>
-                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>T(Trailing)</TableCell>
+                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem",  textalign: "center" }}> KRA Description</TableCell>
+                            <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>Action</TableCell>
+                            {/* <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>S(Star)</TableCell> */}
+                            {/* <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>M(Meritorious)</TableCell> */}
+                            {/* <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>A(Achiever)</TableCell> */}
+                            {/* <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>R(Reasonable)</TableCell> */}
+                            {/* <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>T(Trailing)</TableCell> */}
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {/* {projectDetails.map((projectDetail) => ( */}
                         <TableRow>
-                            <TableCell textAlign="center" > Self Development </TableCell>
+                            <TableCell  textalign="center" > Self Development </TableCell>
                             <TableCell>  Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts..</TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
+                            <TableCell> <Select
+                                sx={{ height: "50px", width: "150px" }}
+                                labelId="demo-simple-select-label"
+                                id="demo-simple-select"
+                                value={age}
+                                label="Age"
+                                onChange={handleChange}
+                            >
+                                <MenuItem value={10}>Star</MenuItem>
+                                <MenuItem value={20}>Meritorious</MenuItem>
+                                <MenuItem value={30}>Achiever </MenuItem>
+                                <MenuItem value={30}>Reasonable </MenuItem>
+                                <MenuItem value={30}>Trailing </MenuItem>
+                            </Select> </TableCell>
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
                         </TableRow>
-                        {/* ))} */}
-                    </TableBody>
-                    <TableBody>
-                        {/* {projectDetails.map((projectDetail) => ( */}
-                        <TableRow>
-                            <TableCell textAlign="center" > Self Development </TableCell>
-                            <TableCell>  Thin line that groups content in lists and layouts
-                                Thin line that groups content in lists and layouts
-                                Thin line that groups content in lists and layouts..</TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                        </TableRow>
-                        {/* ))} */}
-                    </TableBody>
-                    <TableBody>
-                        {/* {projectDetails.map((projectDetail) => ( */}
-                        <TableRow>
-                            <TableCell textAlign="center" > People Managemnet </TableCell>
-                            <TableCell>  Thin line that groups content in lists and layouts
-                                Thin line that groups content in lists and layouts
-                                Thin line that groups content in lists and layouts..</TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                        </TableRow>
-                        {/* ))} */}
                     </TableBody>
 
                     <TableBody>
-                        {/* {projectDetails.map((projectDetail) => ( */}
                         <TableRow>
-                            <TableCell textAlign="center" > Customer Orientation </TableCell>
+                            <TableCell  textalign="center" > Self Development </TableCell>
                             <TableCell>  Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts
                                 Thin line that groups content in lists and layouts..</TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
-                            <TableCell> <Checkbox {...label} /></TableCell>
+                            <TableCell>  <Select
+                                sx={{ height: "50px", width: "150px" }}
+                                labelId="demo-simple-select-label"
+                                id="demo-simple-select"
+                                value={age}
+                                label="Age"
+                                onChange={handleChange}
+                            >
+                                <MenuItem value={10}>Star</MenuItem>
+                                <MenuItem value={20}>Meritorious</MenuItem>
+                                <MenuItem value={30}>Achiever </MenuItem>
+                                <MenuItem value={30}>Reasonable </MenuItem>
+                                <MenuItem value={30}>Trailing </MenuItem>
+                            </Select> </TableCell>
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
                         </TableRow>
-                        {/* ))} */}
                     </TableBody>
-                    
+                    <TableBody>
+                        <TableRow>
+                            <TableCell  textalign="center" > Self Development </TableCell>
+                            <TableCell>  Thin line that groups content in lists and layouts
+                                Thin line that groups content in lists and layouts
+                                Thin line that groups content in lists and layouts..</TableCell>
+                            <TableCell>  <Select
+                                sx={{ height: "50px", width: "150px" }}
+                                labelId="demo-simple-select-label"
+                                id="demo-simple-select"
+                                value={age}
+                                label="Age"
+                                onChange={handleChange}
+                            >
+                                <MenuItem value={10}>Star</MenuItem>
+                                <MenuItem value={20}>Meritorious</MenuItem>
+                                <MenuItem value={30}>Achiever </MenuItem>
+                                <MenuItem value={30}>Reasonable </MenuItem>
+                                <MenuItem value={30}>Trailing </MenuItem>
+                            </Select> </TableCell>
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                            {/* <TableCell> <Checkbox {...label} /></TableCell> */}
+                        </TableRow>
+                    </TableBody>
+
                 </Table>
 
             </TableContainer>
 
-            <Box sx={{ padding: "20px", marginTop: "30px", backgroundColor: "#f5f5f5", borderRadius: "15px" }}>
+            <Box sx={{ padding: "20px", margin:"20px", paddingLeft:"50px", backgroundColor: "#f5f5f5", borderRadius: "15px" }}>
                 <Grid container spacing={1}>
 
-                    <Grid item xs={2.5}>               
+                    <Grid item xs={2.5}>
                         <FormControl fullWidth>
-                            <InputLabel sx={{ marginBottom:"15px"  }}
-                              id="demo-simple-select-label">Recomended For</InputLabel>
+                            <InputLabel sx={{ marginBottom: "15px" }}
+                                id="demo-simple-select-label">Recomended For</InputLabel>
                             <Select
                                 labelId="demo-simple-select-label"
                                 sx={{ width: "250px", height: "55px" }}
@@ -252,10 +272,11 @@ export default function EmployeeConfirmation() {
                 </Grid>
             </Box>
 
+           
 
-        </div>
+
+        </div >
 
     );
 }
-
 

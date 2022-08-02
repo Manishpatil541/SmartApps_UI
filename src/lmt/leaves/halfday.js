@@ -159,8 +159,8 @@ export default function HalfDay() {
                 fontWeight: "600",
               }}
             />
-            {/* <Typography style={{ padding: 5,backgroundColor:"#e0e0e0",textAlign:"center"
-              ,color:"black",borderRadius:"15px" }} gutterBottom variant="h5">
+            {/* <Typography style={{ padding: 5,backgroundColor:"#e0e0e0", textalign:"center"
+              ,color:"black",borderRadius:"15px" }} gutterbottom variant="h5">
                 Half Day Leave Application
               </Typography> */}
 

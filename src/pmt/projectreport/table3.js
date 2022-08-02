@@ -5,6 +5,9 @@ import Pagination from '@mui/material/Pagination';
 import PaginationItem from '@mui/material/PaginationItem';
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
+import dayjs from "dayjs"
+
+
 
 import {
   gridPageCountSelector,
@@ -13,67 +16,6 @@ import {
   useGridSelector,
 } from '@mui/x-data-grid';
 const projectService = new ProjectService();
-
-const rows = [
-  {
-    id: 1,
-    username: 'Abcd',
-    ProjectCode: 38,
-    desk: 'D-546',
-    Country: 'India',
-    City: 'Bangalore',
-    Email: "user@email.com",
-    Entry_Description: "description description description",
-  },
-  {
-    id: 2,
-    username: 'Xyzx',
-    ProjectCode: 38,
-    desk: 'D-546',
-    Country: 'India',
-    City: 'Hydrabad',
-    Email: "user@email.com",
-    Entry_Description: "description",
-
-  },
-  {
-    id: 3,
-    username: 'Muix',
-    ProjectCode: 38,
-    desk: 'D-546',
-    Country: 'Canada',
-    City: 'Toranto',
-    Email: "user@email.com",
-    Entry_Description: "description",
-
-  },
-  {
-    id: 4,
-    username: 'Muixy',
-    ProjectCode: 25,
-    desk: 'D-042',
-    Country: 'USA',
-    City: 'NYC',
-    Email: "user@email.com",
-    Entry_Description: "description",
-
-  },
-  {
-    id: 5,
-    username: 'MUIXa',
-    ProjectCode: 25,
-    desk: 'D-042',
-    Country: 'India',
-    City: 'Bangalore',
-    Email: "user@email.com",
-    Entry_Description: "description",
-
-  },
-  
-  
-];
-
-
 
 const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
   border: 1,
@@ -119,9 +61,19 @@ const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
   },
 }));
 
-export default function Table3() {
-
+export default function Table3( projectName) {
   const [projectDetails, setProjectDetails] = React.useState([ ])
+
+  
+
+  function convertDate(endDate) {
+    let date = new Date(endDate),
+      month = ("0" + (date.getMonth() + 1)).slice(-2),
+      day = ("0" + date.getDate()).slice(-2);
+    return [date.getFullYear(), month, day].join("-");
+
+  }
+
 
   React.useEffect(() => {
     projectService
@@ -130,6 +82,9 @@ export default function Table3() {
             setProjectDetails(res))
         .catch((err) => console.error(err));
 }, []);
+
+ 
+let projectDetail = projectDetails.filter(dt => dt.id === projectName.projectName || dt.project_name === "Smart Pmt" || dt.working_loc === "Hydarabad")
 
 
 function CustomPagination() {
@@ -171,7 +126,7 @@ function CustomPagination() {
           { field: 'project_status', width:200 },
           { field: 'estimated_hours', width:300 },
         ]}
-        rows={projectDetails}
+        rows={projectDetail}
         components={{Toolbar: GridToolbar, Pagination: CustomPagination}}
         // components={{Pagination: CustomPagination, }}
         pageSize={6}
