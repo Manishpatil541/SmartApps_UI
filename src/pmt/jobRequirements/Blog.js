@@ -49,6 +49,7 @@ export default function Blog() {
   };
   const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+    borderRadius:"20px",
     ...theme.typography.body2,
     padding: theme.spacing(1),
     textAlign: 'center',
@@ -66,7 +67,7 @@ export default function Blog() {
             </Fab>
             <List
               sx={{
-                marginTop: 0.5, marginLeft: 0.5, width: '100%', borderRadius:"10px", maxWidth: 330, bgcolor: '#e3f2fd', position: 'relative',
+                marginTop: 0.5, marginLeft: 0.5, width: '100%', borderRadius:"20px", maxWidth: 330, bgcolor: '#e3f2fd', position: 'relative',
                 overflow: 'auto',
                 maxHeight: 630,
                 '& ul': { padding: 0 },
@@ -215,7 +216,7 @@ export default function Blog() {
           </Item>
         </Grid>
 
-        <Grid item xs>
+        <Grid sx={{marginRight:3}} item xs>
           <Item>
             <TextField id="outlined-textarea" rows={4} multiline label="Enter Details" variant="outlined" />
             <TextField sx={{ margin:"10px"   }}
