@@ -54,7 +54,7 @@ export default function Approvalleave() {
             marginLeft: "14%",
           }}
         >
-          <Grid container spacing={2}>
+          <Grid container spacing={1}>
             <Grid
               item
               xs={1.7}
@@ -63,7 +63,7 @@ export default function Approvalleave() {
               <Typography style={{width:"220px"}}>Search Employee</Typography>
               <FormControl size="small">
                 <InputLabel
-                  sx={{ color: "#000000" }}
+                  
                   id="demo-simple-select-label"
                 >
                   First Name
