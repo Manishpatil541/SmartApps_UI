@@ -37,6 +37,7 @@ import ConfirmrProject from "./options/confirmProject";
 import TimeSheetActivity from "./TimeSheetActivities/TimeSheetActivity";
 import EmployeeConfirmation from "./employeeConfirmation/EmployeeConfirmation";
 import SideNavbarHeader from "./sidenav/SideNavbar";
+import Blog from "./jobRequirements/Blog";
 
 function PmtApp() {
 
@@ -52,10 +53,10 @@ function PmtApp() {
           <Route path="assignprojectcode" element={<AssignProjectCode />} />
           <Route path="projectreport" element={<ProjectReport />} />
           <Route path="timesheetactivity" element={<TimeSheetActivity />} />
+          <Route path="blog" element={<Blog />}/>
           <Route path="employeeconfirmation" element={<EmployeeConfirmation />} />
           <Route path="confirm_project/:projectId" element={<ConfirmrProject />}/>
-          <Route path="reject_project/:projectId" element={<RejectProject />}
-          />
+          <Route path="reject_project/:projectId" element={<RejectProject />}/>
         </Route>
       </Routes>
     </ScopedCssBaseline>

@@ -4,6 +4,8 @@ import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography';
 import { OutlinedInput } from "@mui/material";
+import { FormControl} from '@mui/material';
+
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
@@ -30,20 +32,20 @@ function ProjectReport() {
   const [employeeName, setEmployeeName] = React.useState('');
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
-  const [projectDetails, setProjectDetails] = React.useState([ ])
-  const [projectDetail, setProjectDetail] = React.useState([ ])
-  
+  const [projectDetails, setProjectDetails] = React.useState([])
+  const [projectDetail, setProjectDetail] = React.useState([])
+
   console.log(projectDetail)
   // console.log(toDate)
 
-  
+
   React.useEffect(() => {
     projectService
-        .getProjectDetails("/api/project_create/project-create/")
-        .then((res) =>
-            setProjectDetails(res))
-        .catch((err) => console.error(err));
-}, []);
+      .getProjectDetails("/api/project_create/project-create/")
+      .then((res) =>
+        setProjectDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
 
   const [roleOptions, setRoleOptions] = React.useState({
     role: { choices: [] },
@@ -60,7 +62,7 @@ function ProjectReport() {
 
   });
 
-  
+
   function convertDate(endDate) {
     let date = new Date(endDate),
       month = ("0" + (date.getMonth() + 1)).slice(-2),
@@ -72,9 +74,9 @@ function ProjectReport() {
 
   const handleFilterDate = () => {
     let _filteredData = projectDetails
-     let startdate = convertDate(startDate)
-     let enddate = convertDate(projectDetails.endDate)
-     console.log(startdate)
+    let startdate = convertDate(startDate)
+    let enddate = convertDate(projectDetails.endDate)
+    console.log(startdate)
     if (startdate) {
       _filteredData = _filteredData.filter((item) =>
         dayjs(item.po_confirm_date).isAfter(dayjs(startdate)))
@@ -86,10 +88,10 @@ function ProjectReport() {
     }
     setProjectDetail(_filteredData);
   };
-   
+
   React.useEffect(() => {
     handleFilterDate()
-  }, [ ])
+  }, [])
 
 
   const getPartNoOptions = () => {
@@ -119,9 +121,9 @@ function ProjectReport() {
       .catch((_) => ("There was an error fetching data"));
   };
 
-React.useEffect(() => {
-  getroleOptions()
-}, []);
+  React.useEffect(() => {
+    getroleOptions()
+  }, []);
 
   const getOptions = () => {
     projectService
@@ -136,18 +138,18 @@ React.useEffect(() => {
     getOptions();
   }, []);
 
-  
-//   React.useEffect(() => {
-//     projectService
-//         .getProjectDetails("/api/project_create/project-create/")
-//         .then((res) =>
-//             setProjectDetails(res))
-//         .catch((err) => console.error(err));
-// }, []);
 
-//   React.useEffect(() => {
-//     getroleOptions();
-//   }, []);
+  //   React.useEffect(() => {
+  //     projectService
+  //         .getProjectDetails("/api/project_create/project-create/")
+  //         .then((res) =>
+  //             setProjectDetails(res))
+  //         .catch((err) => console.error(err));
+  // }, []);
+
+  //   React.useEffect(() => {
+  //     getroleOptions();
+  //   }, []);
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -163,123 +165,136 @@ React.useEffect(() => {
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
     ...theme.typography.body2,
     padding: theme.spacing(1),
-     textalign: 'center',
+    textalign: 'center',
     color: theme.palette.text.secondary,
   }));
 
   return (
     <div>
-      <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
+      <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
         Project Report
       </Typography>
-      <Box sx={{ flexGrow: 1, padding: "20px",
-       marginBottom: "30px", 
-        backgroundColor: "#f5f5f5" }}>
+      <Box sx={{
+        flexGrow: 1, padding: "20px",
+        marginBottom: "30px",
+        backgroundColor: "#f5f5f5"
+      }}>
         <Grid container spacing={6}>
           <Grid item xs={2}>
-            <InputLabel gutterbottom =" true" variant="h5"
-              sx={{ fontSize: "15px", fontWeight: "60px" }}>Project Name</InputLabel>
-            <Select
-              labelId="demo-select-small"
-              id="demo-select-small"
-              label="Employee Name"
-              sx={{ width: "200px", height: "35px" }}
-              value={projectName}
-              onChange={(e) => setProjectName(e.target.value)}
-              input={<OutlinedInput label="Location" />}
-              MenuProps={MenuProps}
-            >
-              {roleOptions.project_name.choices.map((name) => (
-                <MenuItem
-                  key={name.value}
-                  value={name.value}
-                >
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
+          <FormControl fullWidth size="small">
+              <InputLabel sx={{ textAlign: "center", alignContent: "center" }}
+                id="demo-simple-select-label">Project Name</InputLabel>
+              <Select
+                labelId="demo-select-small"
+                id="demo-select-small"
+                label="Project Name"
+                sx={{ width: "200px", height: "35px" }}
+                value={employeeName}
+                onChange={(e) => setEmployeeName(e.target.value)}
+                input={<OutlinedInput label="Project Name" />}
+                MenuProps={MenuProps}
+              >
+                {roleOptions.project_name.choices.map((name) => (
+                  <MenuItem
+                    key={name.value}
+                    value={name.value}
+                  >
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+           
           </Grid>
 
           <Grid item xs={2}>
-            <InputLabel gutterbottom =" true" variant="h5"
-              sx={{ fontSize: "15px", fontWeight: "60px" }}>Employee Name</InputLabel>
-            <Select
-              labelId="demo-select-small"
-              id="demo-select-small"
-              label="Employee Name"     
-              sx={{ width: "200px", height: "35px" }}
-              value={employeeName}
-              onChange={(e) => setEmployeeName(e.target.value)}
-              input={<OutlinedInput label="Location" />}
-              MenuProps={MenuProps}
-            >
-              {options.user.choices.map((name) => (
-                <MenuItem
-                  key={name.value}
-                  value={name.value}
-                >
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
+          <FormControl fullWidth size="small">
+              <InputLabel sx={{ textAlign: "center", alignContent: "center" }}
+                id="demo-simple-select-label"> Employee Name</InputLabel>
+              <Select
+                labelId="demo-select-small"
+                id="demo-select-small"
+                label="Employee Name"
+                sx={{ width: "200px", height: "35px" }}
+                value={employeeName}
+                onChange={(e) => setEmployeeName(e.target.value)}
+                input={<OutlinedInput label="Employee Name" />}
+                MenuProps={MenuProps}
+              >
+                {options.user.choices.map((name) => (
+                  <MenuItem
+                    key={name.value}
+                    value={name.value}
+                  >
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+           
           </Grid>
 
           <Grid item xs={2}>
-            <InputLabel gutterbottom =" true" variant="h5"
-              sx={{ fontSize: "15px", fontWeight: "60px" }}>Project Code</InputLabel>
-            <Select
-              labelId="demo-select-small"
-              id="demo-select-small"
-              label="Employee Name"
-              sx={{ width: "200px", height: "35px" }}
-              value={employeeName}
-              onChange={(e) => setEmployeeName(e.target.value)}
-              input={<OutlinedInput label="Location" />}
-              MenuProps={MenuProps}
-            >
-              {getoptions.project_code.choices.map((name) => (
-                <MenuItem
-                  key={name.value}
-                  value={name.value}
-                >
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
+            <FormControl fullWidth size="small">
+              <InputLabel sx={{ textAlign: "center", alignContent: "center" }}
+                id="demo-simple-select-label"> Project Code</InputLabel>
+              <Select
+                labelId="demo-select-small"
+                id="demo-select-small"
+                label="Project Code"
+                sx={{ width: "200px", height: "35px" }}
+                value={employeeName}
+                onChange={(e) => setEmployeeName(e.target.value)}
+                input={<OutlinedInput label="Project Code" />}
+                MenuProps={MenuProps}
+              >
+                {getoptions.project_code.choices.map((name) => (
+                  <MenuItem
+                    key={name.value}
+                    value={name.value}
+                  >
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+           
           </Grid>
 
           <Grid item xs={2}>
-          <InputLabel gutterbottom =" true" variant="h5"
-              sx={{ fontSize: "15px", fontWeight: "60px" }}>Start Date</InputLabel>
+          <FormControl fullWidth size="small">
+          
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
-                label=" "
+                label="Start Date "
                 sx={{ backgroundColor: "white" }}
                 value={startDate}
                 // onChange={(e) => setToDate(e.target.value)}
                 onChange={(newValue) => {
                   setStartDate(newValue);
                 }}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size='small' {...params} />}
               />
             </LocalizationProvider>
+            </FormControl>
           </Grid>
 
           <Grid item xs={2}>
-          <InputLabel gutterbottom =" true" variant="h5"
-              sx={{ fontSize: "15px", fontWeight: "60px" }}>To Date</InputLabel>
+          <FormControl fullWidth size="small">
+            
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
-                label=" "
+                label=" To Date "
                 sx={{ width: "450px" }}
                 value={toDate}
                 width="450px"
                 onChange={(newValue) => {
                   setToDate(newValue);
                 }}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size='small' {...params} />}
               />
             </LocalizationProvider>
+            </FormControl>
           </Grid>
 
           <Grid item xs={2}>
@@ -297,9 +312,9 @@ React.useEffect(() => {
         </Grid>
       </Box>
 
-     <Grid sx={{ marginLeft:"20px", marginRight:"20px", marginBottom:"40px" }}>
-     <Table3 projectName={projectName}/>
-     </Grid>
+      <Grid sx={{ marginLeft: "20px", marginRight: "20px", marginBottom: "40px" }}>
+        <Table3 projectName={projectName} />
+      </Grid>
     </div>
   );
 }

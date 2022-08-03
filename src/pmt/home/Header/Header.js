@@ -71,6 +71,10 @@ const Header = () => {
       label: "Employee Confirmation",
       command: () => navigate("/pmt/employeeconfirmation"),
     },
+    {
+      label: "Job Requirements",
+      command: () => navigate("/pmt/blog"),
+    },
   ];
 
   const start = (

@@ -72,6 +72,7 @@ function CreateProjectCode() {
         Create Project Code
       </Typography>
       <Grid>
+        
         <Card style={{ maxWidth: 600, padding: "20px 5px", backgroundColor:"#f5f5f5", margin: "0 auto" }}>
           <CardContent>
             <form>
@@ -143,6 +144,7 @@ function CreateProjectCode() {
             </form>
           </CardContent>
         </Card>
+
       </Grid>
     </div>
   );
