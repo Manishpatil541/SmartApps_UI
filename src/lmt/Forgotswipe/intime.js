@@ -99,7 +99,16 @@ export default function InTime() {
   return (
     <div   >
    
-   <Button    className="zoom"  variant="contained" style={{height:"40px",width:"130px",position:"relative",left:"380px ",bottom:"860px"}} onClick={handleClickOpen}>
+   <Button    
+   style={{
+   height:"40px",
+   width:"130px",
+   position:"relative",
+   left:"380px ",
+   bottom:"860px", 
+   fontFamily: 'Raleway  Regular',
+   color:"white", 
+   backgroundColor:"#57c4be"}} onClick={handleClickOpen}>
           IN-TIME
       </Button>
       <BootstrapDialog

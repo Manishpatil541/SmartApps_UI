@@ -98,7 +98,16 @@ export default function ODD() {
   };
   return (
     <div>
-         <Button    className="zoom"  variant="contained" style={{height:"40px",width:"130px",position:"relative",right:"140px",bottom:"860px"}} onClick={handleClickOpen}>
+         <Button  
+          style={{height:"40px",
+          width:"130px",
+          position:"relative",
+          right:"140px",
+          bottom:"860px", 
+           fontFamily: 'Raleway  Regular',
+          fontSize:"20px",
+          color:"white", 
+          backgroundColor:"#57c4be"}} onClick={handleClickOpen}>
     ODD
       </Button>
       <BootstrapDialog

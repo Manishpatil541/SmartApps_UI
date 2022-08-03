@@ -21,39 +21,7 @@ import { InputLabel, MenuItem, Select, TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import CompoffHistory from "../M_Compoff/compoffhistory"
 
-function TabPanel(props) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && (
-        <Box sx={{ p: 3 }}>
-          <Typography>{children}</Typography>
-        </Box>
-      )}
-    </div>
-  );
-}
-
-TabPanel.propTypes = {
-  children: PropTypes.node,
-  index: PropTypes.number.isRequired,
-  value: PropTypes.number.isRequired,
-};
-
-function a11yProps(index) {
-  return {
-    id: `simple-tab-${index}`,
-    'aria-controls': `simple-tabpanel-${index}`,
-  };
-}
-
+ 
 export default function Mcompoffleaveapprovals() 
 {
   
@@ -62,6 +30,7 @@ const [projectName, setProjectName] = React.useState("");
   const [value, setValue] = React.useState(0);
   const [Fromdate, setFormdate] = useState(null);
   const [Todate, setTodate] = useState(null);
+  console.log("leave approval",enable);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -228,8 +197,16 @@ const [projectName, setProjectName] = React.useState("");
 
                 <Grid container spacing={1} sx={{ marginTop: "15px" }} >
                 </Grid>
-            </Box>
-             
+        
+            
+                {enable===true?
+      <div>
+
+      
+     <CompoffHistory />
+     
+    </div>:'' }
+         </Box>
         </div>
   );
 }
