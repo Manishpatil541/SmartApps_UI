@@ -9,44 +9,112 @@ import Paper from "@mui/material/Paper";
 import Chip from '@mui/material/Chip';
 import Typography from "@mui/material/Typography"
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 export default function CompoffHistory()
 {
     return(
-      <div style={{position:"relative",left:"180px",bottom:"140px"}}>
+      <div className="compoffhistory">
 
     
       <Box sx={{ width: '100%' }}>
  
-    <TableContainer component={Paper} style={{width:"1200px",position:"relative",right:" 140px  ",top:"120px "}}>
-      <Typography
-        style={{ padding: 5,width:"10%",
-        textAlign:"center",
-        marginLeft:"40%",fontWeight: "600",
-        color:"black"}}
-        gutterBottom
-        variant="h5"
-      >
-      </Typography>
-      <Table sx={{ minWidth: 300}} aria-label="simple table">
-      <TableHead>
-          <TableRow sx={{backgroundColor:"#eceff1"}}>
-            {/* <TableCell>Employee Name</TableCell> */}
-      <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Select</TableCell>
-            <TableCell align="left" sx={{ fontWeight: "600",color:"black"}}>From date</TableCell>
-            <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>To Date</TableCell>
-            <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Compoff Requested By</TableCell>
-            <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Employee id</TableCell>
-            <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Compoff Status</TableCell>
-            <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Total Days</TableCell>
-            <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>User Comment</TableCell>
-            <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Manager Comment</TableCell>
-            <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Action</TableCell>
-          </TableRow>
-        </TableHead>
+      <TableContainer component={Paper} style={{width:"1400px",marginTop:"140px",position:"relative",right:"60px"}}>
+        
+        <Table>
+          <TableHead>
+            <TableRow style={{ backgroundColor: "#eceff1" }}>
+                <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+             Select
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                S.No
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                Employee name
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+               Swipe Type
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+               In Date
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                In  Time
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+               Out Date
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+               User Comment
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                Status
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                Manager Comment
+              </TableCell>
+              <TableCell
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                Action
+              </TableCell>
+            </TableRow>
+          </TableHead>
+           <TableBody>
+                        
+                       
+                        <TableRow>
+                            <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}  >In & Out</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>Forgot Swiping</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>Approved</TableCell>
+                          
+                            <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
+                            </TableRow>
+                     </TableBody> 
+          </Table>
+          </TableContainer> 
+          <Button  variant="outlined"  style={{borderColor:"green",position:"relative",left:"320px",top:"60px"}}>Approve Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",left:"360px",top:"60px"}}   >Reject Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"red",position:"relative",left:"400px",top:"60px"}}   >Reject Selected</Button>
  
-       
-      </Table>
-     </TableContainer>   
    </Box>
    </div>
     )

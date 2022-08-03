@@ -61,7 +61,7 @@ import Compoffapply from './compoff/compoffapply'
 import Availcompoff from './compoff/availcompoff'
 import Compoffavailability from './compoff/compoffavailability'
 import { Component } from "react";
- import Mcompoffhistory from "./M-Forgotswipe/Swipehistory"
+ import MforgotSwipe from "./M-Forgotswipe/Swipehistory"
  import LeaveHistory from "./leaves/leavehistory"
  
 function LmtApp() {
@@ -105,7 +105,7 @@ function LmtApp() {
           <Route path="compoffapply" element={<Compoffapply />} />
           <Route path="availcompoff" element={<Availcompoff />} />
           <Route path="compoffavailability" element={<Compoffavailability />} />
-          <Route path="Mcompoffhistory" element={<Mcompoffhistory />} />
+          <Route path="MforgotSwipe" element={<MforgotSwipe />} />
           <Route path="leaveHistory" element={<LeaveHistory />} />
          
  

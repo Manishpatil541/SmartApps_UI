@@ -21,7 +21,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import Mcompoffhistory from "./Swipehistory"
+import MforgotSwipe from  './Swipehistory'
 import Grid from '@mui/material/Grid';
 
 
@@ -32,7 +32,7 @@ export default function MForgotSwipe()
     const [projectName, setProjectName] = React.useState("");
     const [value, setValue] = React.useState(0);
     const [enable, setEnable] = React.useState(false);
-     
+    console.log("asdfdf",enable);
     const handleChange4 = (event, value) => {
       setValue(value);
     };
@@ -217,15 +217,18 @@ export default function MForgotSwipe()
             </Select>
           </FormControl>
                     </Grid>
-                    </Grid>
-                    <Button  
+                 
+                     </Grid>
+                     <Button  
                      onClick={()=>setEnable(!enable)}  
                       style={{
                         width:'120px',
                         color:"white",
                         position:"relative",
                         left:"60px",
-                       backgroundColor:"#20ad96"
+                  
+                       backgroundColor:"#20ad96",
+                      
                     }}>Submit</Button>
            
                 <Button  style={{
@@ -235,11 +238,16 @@ export default function MForgotSwipe()
                   left:"200px",
                   backgroundColor:"#20ad96"}}>
                   Generate Excel Report</Button>
-                                      
+                  {enable===true?
+      <div>
+
+      
+     <MforgotSwipe />
+     
+    </div>:'' }  
+                     
             </Box>
-            {enable===true?
-             
-            <Mcompoffhistory />:''  }
+            
        
         </div>
     )

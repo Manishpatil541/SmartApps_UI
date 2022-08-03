@@ -10,10 +10,10 @@ import Chip from '@mui/material/Chip';
 import Typography from "@mui/material/Typography"
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-export default function Mcompoffhistory()
+export default function MforgotSwipe()
 {
     return(
-       <div  className="compoffhistory">
+       <div  className="MforgotSwipe">
  
       <Box sx={{ width: '100%' }}>
  
@@ -110,10 +110,11 @@ export default function Mcompoffhistory()
                      </TableBody> 
           </Table>
           </TableContainer>
-     <Button  variant="outlined"  style={{borderColor:"green",position:"relative",top:"60px ",left:"340px"}}>Approve Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
   
+          <Button  variant="outlined"  style={{borderColor:"green",position:"relative",left:"320px",top:"60px"}}>Approve Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",left:"360px",top:"60px"}}   >Reject Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"red",position:"relative",left:"400px",top:"60px"}}   >Select All</Button>
+ 
    </Box>
    </div>
     )

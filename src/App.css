@@ -134,10 +134,19 @@ span .p-badge {
   transform: translate(-60%, -50%);
   padding: 10px;
 }
+.MforgotSwipe
+{
+  position: absolute;
+  left: 66%;
+  top: 160%;
+  transform: translate(-60%, -50%);
+  padding: 10px;
+}
+
 .compoffhistory
 {
   position: absolute;
-  left: 70%;
+  left: 66%;
   top: 100%;
   transform: translate(-60%, -50%);
   padding: 10px;
