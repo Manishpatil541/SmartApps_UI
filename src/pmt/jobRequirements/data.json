@@ -1,0 +1,20 @@
+
+
+ [
+    
+    {
+        "title": "React JS Developper",
+        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
+        "tools": "React JS, HTML, CSS",
+        "date": "05-08-2022"
+    },
+    {
+        "title":"React JS Developper",
+        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
+        "tools": "John",
+        "date":  "05-08-2022"
+    }
+]
+
+
+

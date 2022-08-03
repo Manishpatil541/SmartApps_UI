@@ -1,9 +1,6 @@
 import * as React from 'react';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import Avatar from '@mui/material/Avatar';
-import ListItemAvatar from '@mui/material/ListItemAvatar';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -17,17 +14,14 @@ import Divider from '@mui/material/Divider';
 import Chip from '@mui/material/Chip';
 import Fab from '@mui/material/Fab';
 import AddIcon from '@mui/icons-material/Add';
-import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
-import Select from '@mui/material/Select';
-import { OutlinedInput } from "@mui/material";
 import TextField from '@mui/material/TextField';
-
-
+import RequirementDialog from './Dialog';
+import  stockData  from './data.json';
 
 
 export default function Blog() {
 
+  const [open, setOpen] = React.useState(false);
   const bull = (
     <Box
       component="span"
@@ -56,15 +50,16 @@ export default function Blog() {
     color: theme.palette.text.secondary,
   }));
 
+  
+
   return (
     <Box sx={{ flexGrow: 1, height: 50, marginTop: 2, marginLeft: 8 }}>
       <Grid container spacing={3}>
         <Grid item xs>
           <Item>
-            <Fab sx={{marginTop:"0px", marginBottom:"8px"}} size='medium' color="secondary" variant="extended">
-              <AddIcon sx={{ mr: 0.7 }} />
-              POST
-            </Fab>
+          
+              <RequirementDialog/>
+            
             <List
               sx={{
                 marginTop: 0.5, marginLeft: 0.5, width: '100%', borderRadius:"20px", maxWidth: 330, bgcolor: '#e3f2fd', position: 'relative',
@@ -153,7 +148,7 @@ export default function Blog() {
                 <Card sx={{ minWidth: 275, backgroundColor: "#f5f5f5" }}>
                   <CardContent>
                     <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-                      Word of the Day
+                      {stockData.title}
                     </Typography>
                     <Typography variant="h5" component="div">
                       New Blog{bull}Description{bull}lent
