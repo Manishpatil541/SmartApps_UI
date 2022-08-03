@@ -14,6 +14,7 @@ import { Card } from "@mui/material";
 const leaveService = new LeaveService();
 
 export default function LeaveHistory() {
+  console.log("called")
   const [Leavedetails, setLeaveDetails] = React.useState([]);
 
   React.useEffect(() => {

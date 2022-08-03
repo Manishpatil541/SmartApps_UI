@@ -55,11 +55,16 @@ import ODD from "./Forgotswipe/Odd";
 import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
 import CompoffHistory from "./M_Compoff/compoffhistory" 
 import Mcompoffleaveapprovals from "./M_Compoff/Mcompoffleaveapprovals"
+import Mcompoffleavereport from "./M_Compoff/Mcompoffleavereport"
  
  
 import Compoffapply from './compoff/compoffapply'
 import Availcompoff from './compoff/availcompoff'
 import Compoffavailability from './compoff/compoffavailability'
+import Employeetimesheet from './M-Timesheet/employeetimesheet'
+
+
+
 import { Component } from "react";
  import MforgotSwipe from "./M-Forgotswipe/Swipehistory"
  import LeaveHistory from "./leaves/leavehistory"
@@ -98,6 +103,8 @@ function LmtApp() {
           <Route path="ManagerCompoff" element={< Mcompoff />} />
           <Route path="CompoffHistory" element={< CompoffHistory />} /> 
           <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
+          <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
+          <Route path="employeetimesheet" element={<Employeetimesheet />} />
        
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
           {/* <Route path="halfday" element={< Halfday />} /> */}
@@ -106,6 +113,8 @@ function LmtApp() {
           <Route path="availcompoff" element={<Availcompoff />} />
           <Route path="compoffavailability" element={<Compoffavailability />} />
           <Route path="MforgotSwipe" element={<MforgotSwipe />} />
+          <Route path="leaveHistory" element={<LeaveHistory />} />
+          {/* <Route path="Mcompoffhistory" element={<Mcompoffhistory />} /> */}
           <Route path="leaveHistory" element={<LeaveHistory />} />
          
  

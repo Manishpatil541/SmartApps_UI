@@ -123,7 +123,7 @@ export default function HalfDay() {
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
-        sx={{ width: "160px", backgroundColor: "#57C4BE", color: "white" }}
+        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
       >
         Half day
       </Button>

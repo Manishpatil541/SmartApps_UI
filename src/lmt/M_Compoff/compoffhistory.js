@@ -18,9 +18,9 @@ export default function CompoffHistory()
     
       <Box sx={{ width: '100%' }}>
  
-      <TableContainer component={Paper} style={{width:"1400px",marginTop:"140px",position:"relative",right:"60px"}}>
+      <TableContainer component={Paper} style={{width:"1400px",marginTop:"248px",position:"relative",right:"60px"}}>
         
-        <Table>
+        <Table >
           <TableHead>
             <TableRow style={{ backgroundColor: "#eceff1" }}>
                 <TableCell
@@ -94,7 +94,21 @@ export default function CompoffHistory()
            <TableBody>
                         
                        
-                        <TableRow>
+                        <TableRow className="a">
+                            <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}  >In & Out</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>Forgot Swiping</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>Approved</TableCell>
+                          
+                            <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
+                            </TableRow>
+                            <TableRow className="a">
                             <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
                             <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
                             <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>

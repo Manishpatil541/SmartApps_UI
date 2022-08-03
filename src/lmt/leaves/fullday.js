@@ -68,8 +68,7 @@ BootstrapDialogTitle.propTypes = {
 
 const leaveService = new LeaveService();
 export default function Fullday() {
-  const navigate = useNavigate();
-
+  const navigate = useNavigate();   
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = useState("");
   const [Fromdate, setFormdate] = useState(null);
@@ -102,7 +101,7 @@ export default function Fullday() {
       .catch((err) => {
         console.error(err);
       });
-       
+      navigate("/lmt/createleaves")
   };
 
   const getOptions = () => {
@@ -139,7 +138,7 @@ export default function Fullday() {
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
-        sx={{ width: "160px", backgroundColor: "#57C4BE", color: "white" }}
+        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
       >
         Full day
       </Button>

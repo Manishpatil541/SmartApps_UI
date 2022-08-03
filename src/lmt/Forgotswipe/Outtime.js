@@ -94,7 +94,16 @@ export default function Outtime() {
   };
   return (
     <div>
-           <Button    className="zoom"  variant="contained" style={{height:"40px",width:"130px",position:"relative",left:"200px",bottom:"860px"}} onClick={handleClickOpen}>
+           <Button    
+           style={{height:"40px",
+           width:"130px",
+           position:"relative",
+           left:"200px",
+           bottom:"860px",
+           fontFamily: 'Raleway  Regular',
+           fontSize:"20px",
+           color:"white", 
+           backgroundColor:"#57c4be"}} onClick={handleClickOpen}>
            OUT-TIME
       </Button>
       <BootstrapDialog

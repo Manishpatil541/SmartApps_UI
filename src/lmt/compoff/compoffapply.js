@@ -23,43 +23,43 @@ import Appliedcompoffhistory from './appliedcompoffhistory'
 
 const leaveService = new LeaveService();
 
-// const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-//   "& .MuiDialogContent-root": {
-//     padding: theme.spacing(2),
-//   },
-//   "& .MuiDialogActions-root": {
-//     padding: theme.spacing(1),
-//   },
-// }));
+const BootstrapDialog = styled(Dialog)(({ theme }) => ({
+  "& .MuiDialogContent-root": {
+    padding: theme.spacing(2),
+  },
+  "& .MuiDialogActions-root": {
+    padding: theme.spacing(1),
+  },
+}));
 
-// const BootstrapDialogTitle = (props) => {
-//   const { children, onClose, ...other } = props;
+const BootstrapDialogTitle = (props) => {
+  const { children, onClose, ...other } = props;
 
-//   return (
-//     <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
-//       {children}
-//       {onClose ? (
-//         <IconButton
-//           aria-label="close"
-//           onClick={onClose}
-//           sx={{
-//             position: "absolute",
-//             right: 8,
-//             top: 8,
-//             color: (theme) => theme.palette.grey[500],
-//           }}
-//         >
-//           <CloseIcon />
-//         </IconButton>
-//       ) : null}
-//     </DialogTitle>
-//   );
-// };
+  return (
+    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
+      {children}
+      {onClose ? (
+        <IconButton
+          aria-label="close"
+          onClick={onClose}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      ) : null}
+    </DialogTitle>
+  );
+};
 
-// BootstrapDialogTitle.propTypes = {
-//   children: PropTypes.node,
-//   onClose: PropTypes.func.isRequired,
-// };
+BootstrapDialogTitle.propTypes = {
+  children: PropTypes.node,
+  onClose: PropTypes.func.isRequired,
+};
 
 export default function Compoffapply() {
   const [open, setOpen] = React.useState(false);
@@ -112,31 +112,32 @@ export default function Compoffapply() {
   };
 
   return (
-    <div style={{marginLeft:"750px",position:"relative",bottom:"850px",}}>
-      <Card style={{width:"600px",boxShadow:"5px 10px 18px #888888",padding:20}}>
-      {/* <Button
+    <div style={{}}>
+     
+      <Button
         variant="contained"
         // sx={{ width: "5%", height: "40px" }}
         onClick={handleClickOpen}
         style={{
           top: "38px",
           width: "190px",
-          backgroundColor: "#ec407a",
+          backgroundColor: "#57C4BE",
           color: "white",
         }}
         startIcon={<AddBoxIcon />}
       >
         Apply Compoff
-      </Button> */}
+      </Button>
 
-      {/* <BootstrapDialog
+      <BootstrapDialog
         onClose={handleClickClose}
         maxWidth="sm"
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-      > */}
+      >
         {/* <DialogContent dividers> */}
+        <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
           <Box
             component="form"
             sx={{
@@ -203,6 +204,7 @@ export default function Compoffapply() {
               variant="outlined"
             />
           </Box>
+         
         {/* </DialogContent> */}
 
         <DialogActions>
@@ -210,12 +212,13 @@ export default function Compoffapply() {
             Cancel
           </Button>
           <Button  style={{ backgroundColor: "#20ad96", color: "white" }} onClick={onSubmitHandle}>
-            Submit
+            Apply
           </Button>
         </DialogActions>
-      {/* </BootstrapDialog> */}
-      </Card>
-      <Appliedcompoffhistory/>
+        </Card>
+      </BootstrapDialog>
+     
+      
     </div>
   );
 }

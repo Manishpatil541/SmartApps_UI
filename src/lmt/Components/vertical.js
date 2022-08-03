@@ -67,9 +67,9 @@ const navigate = useNavigate();
 
             <Button variant="Outlined" onClick={() => navigate("/lmt/Swipe" )}  style={{position:"relative",width:"180px",left:"15px"}}> Forgot swipe </Button>
 
-            <Button variant="Outlined" style={{position:"relative",width:"180px"}}>Timesheet</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/timesheet ")} style={{position:"relative",width:"180px"}}>Timesheet</Button>
 
-            <Button variant="Outlined" style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/india ")} style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
           </div>
         ) : (
           ""
@@ -84,11 +84,11 @@ const navigate = useNavigate();
         </Button>
         {manager == true ? (
           <div>
-              <Button variant="Outlined"  href="fullday" style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
+              <Button variant="Outlined" onClick={()=> navigate("/lmt/leaveapproval  ")}  style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
 
             <Button variant="Outlined"    onClick={() => navigate("/lmt/ManagerCompoff" )}   style={{position:"relative",left:"23px"}}>Employee compoff</Button>
 
-            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/Employeetimesheet  ")}  style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
 
             <Button variant="Outlined"  onClick={() => navigate("/lmt/ManagerForgotSwipe" )} style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
           </div>

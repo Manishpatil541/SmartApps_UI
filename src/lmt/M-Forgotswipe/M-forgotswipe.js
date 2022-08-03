@@ -133,7 +133,7 @@ export default function MForgotSwipe()
           </FormControl>
                     </Grid>
 
-                    <Grid item xs={1.7}        style={{position:"relative",left:"80px ",top:"12px "}}>
+                    <Grid item xs={1.7}  style={{position:"relative",left:"80px ",top:"12px "}}>
                     
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
@@ -143,7 +143,7 @@ export default function MForgotSwipe()
                   label="From Date"
                   value={Fromdate}
                   // onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange2}
+                  onChange={handleChange1}
                   renderInput={(params) => <TextField   size="small"{...params} />}
                   required
                 />

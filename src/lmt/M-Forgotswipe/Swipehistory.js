@@ -93,7 +93,20 @@ export default function MforgotSwipe()
            <TableBody>
                         
                        
-                        <TableRow>
+                        <TableRow  className="a">
+                            <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}  >In & Out</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>Forgot Swiping</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>Approved</TableCell>
+                                                      <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
+                            </TableRow>
+                            <TableRow className="a">
                             <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
                             <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
                             <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
