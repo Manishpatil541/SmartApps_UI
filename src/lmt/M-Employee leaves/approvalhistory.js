@@ -19,7 +19,7 @@ export default function Approvalhistory()
  
       <Box sx={{ width: '90%' }}>
  
-     <TableContainer component={Paper} style={{width:"1600px",marginTop:"170px",
+     <TableContainer component={Paper} style={{width:"1600px",marginTop:"250px",
      position:"relative",right:"90px"}}>
         
         <Table>

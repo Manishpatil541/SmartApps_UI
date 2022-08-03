@@ -49,10 +49,10 @@ export default function Leavebalance() {
                 <Grid item xs={1.7} sx={{position:"relative",bottom:"23px",marginLeft:"50px"}}>
                       <Typography sx={{width:"220px"}}>Search Employee</Typography> 
                         <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">First Name</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
+                        {/* <InputLabel sx={{ color: "#000000", }}  
+                         id="demo-simple-select-label">First Name</InputLabel> */}
+                        <TextField
+                           
                             sx={{ width: "180px", height: "35px" }}
                             id="demo-simple-select"
                             value={age}
@@ -60,21 +60,18 @@ export default function Leavebalance() {
                             size="small"
                             onChange={handleChange1}
                         >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
+                            
+                            </TextField>
                         </FormControl>
                     </Grid>
                     <h6 style={{position:"relative",left:"78px",top:"24px"}}>or</h6>
                     <Grid item xs={1.7} sx={{left:"70px",position:"relative"}}>
                       {/* <Typography>Search Employee</Typography>  */}
                         <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">Employee ID</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
+                        {/* <InputLabel sx={{ color: "#000000", }}  
+                         id="demo-simple-select-label">Employee ID</InputLabel> */}
+                        <TextField
+                          
                             sx={{ width: "180px", height: "35px" }}
                             id="demo-simple-select"
                             value={age}
@@ -82,11 +79,7 @@ export default function Leavebalance() {
                             size="small"
                             onChange={handleChange1}
                         >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
+                        </TextField>
                         </FormControl>
                     </Grid>
 

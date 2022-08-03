@@ -65,9 +65,9 @@ export default function Leavereports() {
                 <Grid item xs={1.7} sx={{position:"relative",bottom:"23px",marginLeft:"40px"}}>
                       <Typography>Search Employee</Typography> 
                         <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">First Name</InputLabel>
-                        <Select
+                        {/* <InputLabel sx={{ color: "#000000", }}  
+                         id="demo-simple-select-label">First Name</InputLabel> */}
+                        <TextField
                             labelId="demo-simple-select-label"
                             sx={{ width: "180px", height: "35px" }}
                             id="demo-simple-select"
@@ -76,20 +76,16 @@ export default function Leavereports() {
                             size="small"
                             onChange={handleChange1}
                         >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
+                        </TextField>
                         </FormControl>
                     </Grid>
                     <h6 style={{position:"relative",left:"18px",top:"24px"}}>or</h6>
                     <Grid item xs={1.7} sx={{left:"10px",position:"relative"}}>
                       {/* <Typography>Search Employee</Typography>  */}
                         <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">Employee ID</InputLabel>
-                        <Select
+                        {/* <InputLabel sx={{ color: "#000000", }}  
+                         id="demo-simple-select-label">Employee ID</InputLabel> */}
+                        <TextField
                             labelId="demo-simple-select-label"
                             sx={{ width: "180px", height: "35px" }}
                             id="demo-simple-select"
@@ -98,11 +94,8 @@ export default function Leavereports() {
                             size="small"
                             onChange={handleChange1}
                         >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
+                            
+                            </TextField>
                         </FormControl>
                     </Grid>
 

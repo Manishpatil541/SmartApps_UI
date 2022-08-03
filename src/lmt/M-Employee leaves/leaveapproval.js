@@ -118,7 +118,7 @@ export default function Leaveapproval() {
       </Box>
       <TabPanel value={value} index={0}>
         <Approvalleave/>
-        <Approvalhistory />
+        
       </TabPanel>
       <TabPanel value={value} index={1}>
         <Leavereports />
