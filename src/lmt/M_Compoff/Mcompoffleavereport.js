@@ -49,7 +49,7 @@ export default function Mcompoffleavereport()
   };
     return(
 
-      <div style={{ width:"860px",position:"relative",left:"460px",bottom:"720px"}} className="example2">
+      <div style={{  width:"840px"}}   className="example2">
       <div>
 
       

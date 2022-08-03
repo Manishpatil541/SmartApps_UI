@@ -1,115 +1,171 @@
-import React from 'react';
-import Box from '@mui/material/Box';
-import { useState } from 'react';
-import Button from "@mui/material/Button";
-import Typography from '@mui/material/Typography';
-import { useTheme } from '@mui/material/styles';
-import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import * as React from 'react';
+import PropTypes from 'prop-types';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
 import Card from "@mui/material/Card";
-import { Select, TextField } from "@mui/material";
-import { display, height } from '@mui/system';
- import Chip from '@mui/material/Chip';
+import { useState } from "react";
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { TextareaAutosize } from "@mui/material";
+import Chip from "@mui/material/Chip";
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+import TableCell from '@mui/material/TableCell';
+import Table from '@mui/material/Table';
+import TableRow from '@mui/material/TableRow';
+import TableBody from '@mui/material/TableBody';
+import { Container, Typography, TableContainer, TableHead, Button, FormControl } from "@mui/material";
+import { InputLabel, MenuItem, Select, TextField } from '@mui/material';
+import Checkbox from '@mui/material/Checkbox';
 import CompoffHistory from "../M_Compoff/compoffhistory"
-function Mcompoffleaveapprovals()
+
+function TabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+TabPanel.propTypes = {
+  children: PropTypes.node,
+  index: PropTypes.number.isRequired,
+  value: PropTypes.number.isRequired,
+};
+
+function a11yProps(index) {
+  return {
+    id: `simple-tab-${index}`,
+    'aria-controls': `simple-tabpanel-${index}`,
+  };
+}
+
+export default function Mcompoffleaveapprovals() 
 {
-    const [Fromdate,setFromdate]= useState(null);
-    const [Todate, setTodate]= useState(null);
-    const [projectName, setProjectName] = React.useState("");
-    const [value, setValue] = React.useState(0);
-    const theme = useTheme();
-    
   
-    const handleChange4 = (event, value) => {
-      setValue(value);
-    };
-    
-  
-  
-    const handleChange1 = (newValue) => {
-      setFromdate(newValue);
-    };
-  
-    const handleChange2 = (newValue) => {
-      setTodate(newValue);
-    };
- 
+  const [enable, setEnable] = React.useState(false);
+const [projectName, setProjectName] = React.useState("");
+  const [value, setValue] = React.useState(0);
+  const [Fromdate, setFormdate] = useState(null);
+  const [Todate, setTodate] = useState(null);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  const handleChangeIndex = (index) => {
-    setValue(index);
+  const handleChange1 = (newValue) => {
+    setFormdate(newValue);
   };
 
-    return(
-      <div style={{ width:"860px",position:"relative",left:"460px",bottom:"680px"}} className="example2">
-      <div>
-
-     
+  const handleChange2 = (newValue) => {
+    setTodate(newValue);
+  };
+   
+  return (
+    <div  > 
+   
+    <Box sx={{ padding: "10px", alignContent:"center",  marginTop: "10px", borderRadius: "15px" ,boxShadow:"2px 2px 2px  2px #888888",width:"1000px",marginLeft:"100px"}}>
+                <Grid container spacing={1}>
+                    <Grid item xs={1.7} style={{position:"relative",left:"40px"}}>
+                    <Typography>Search Employee</Typography>
+              <TextField
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="Search Employee"
+                label="First Name"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              />
+           
   
-       <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
-              }}
-            >
-                  <Chip label="Employee CompOff"  style={{width:"260px",marginLeft:"260px",fontSize:"20px"}}/>
-              <div style={{ height:"60px"}}> 
-               
-             <TextField id="outlined-basic" label="Fristname" variant="outlined" /> 
-                
-             <label  style={{position:"relative",left:"20px",top:"18px"}}>(OR)</label>
-              <TextField     style={{marginLeft:"40px"}}    id="outlined-basic" label="Employee Id" variant="outlined" />
-              <Button style={{width:'100px'  ,color:"white",marginLeft:"540px",bottom:"40px",backgroundColor:"#20ad96"}}  >Search</Button>
-           
-           <Button     style={{width:'100px'  ,color:"white",marginLeft:"660px",bottom:"74px",backgroundColor:"#20ad96"}}   >Download</Button>
-              </div>
+                    </Grid>
+                    <h6 style={{textAlign:"center",position:"relative",top:" 40px",left:"50px"}}>or</h6>
+                    <Grid item xs={1.7}>
+                    <TextField
+                sx={{ fullWidth: true }}
+                style={{position:"relative",left:" ",top:" 26px",left:"60px"}}
+                variant="outlined"
+                size="small"
+                name="Search Employee"
+                label="Employee id"
+                // value={SelectType}
+                // onChange={(e) => setSelectType(e.target.value)}
+                required
+              />
+                    </Grid>
 
-               <Typography>From date</Typography>
-              
+                    <Grid item xs={1.7}        style={{position:"relative",left:"60px",top:"10px"}}>
+                    <Button  variant="outlined"  
+                      onClick={()=>setEnable(!enable)}  
+                    style={{
+                      position:"relative",
+                      top:" 20px",
+                      width:"200px",
+                      left:"40px",
+                      backgroundColor:"#20ad96",
+                      color:"white"}}>Search</Button>
+             <Button  variant="outlined"
+               style={{
+                 position:"relative",
+                 left:"280px",
+                 bottom:"18px",
+                 width:"200px" ,
+                 backgroundColor:"#20ad96",
+                 color:"white"}}>DownLoad</Button> 
+        
+                    </Grid>
+
+                    <Grid item xs={1.7} style={{position:"relative",right:" 400px",top:" 80px"}}>
+                    <Typography>From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-               
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label=" From date "
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
-                // onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
-              </LocalizationProvider>    
-           
-              <Typography>To Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-              
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="To Date"
-                value={Todate}
-                onChange={(e) => setTodate(e.target.value)}
-                // onChange={handleChange2}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="From Date"
+                  value={Fromdate}
+                  // onChange={(e) => setTodate(e.target.value)}
+                  onChange={handleChange2}
+                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  required
+                />
               </LocalizationProvider>
-              <FormControl sx={{ m: 1, minWidth: 100 }} style={{marginTop:"20px"}}>
+                    </Grid>
+                    <Grid item xs={1.7}  style={{position:"relative",right:" 360px",top:" 80px"}}>
+                    <Typography>To Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="TO Date"
+                  value={Todate}
+                  // onChange={(e) => setTodate(e.target.value)}
+                  onChange={handleChange2}
+                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  required
+                />
+              </LocalizationProvider>
+                    </Grid>
+
+                    <Grid item xs={1.7} style={{position:"relative",right:" 330px",top:" 80px"}}>
+                    <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
             <InputLabel
               id="demo-simple-select-helper-label"
              
@@ -137,12 +193,14 @@ function Mcompoffleaveapprovals()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-              <FormControl sx={{ m: 1, minWidth: 100 }} style={{marginTop:"20px"}}>
+                    </Grid>
+                    <Grid item xs={1.7} style={{position:"relative",left:" 630px " }}>
+                    <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
             <InputLabel
               id="demo-simple-select-helper-label"
              
             >
-                Swipe Status
+             Swipe Status
             </InputLabel>
 
             <Select
@@ -165,12 +223,15 @@ function Mcompoffleaveapprovals()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          
-        </Box>
-  
-        <CompoffHistory />
+                    </Grid>
+                </Grid>
+
+                <Grid container spacing={1} sx={{ marginTop: "15px" }} >
+                </Grid>
+            </Box>
+             
         </div>
-        </div>
-    );
+  );
 }
-export default Mcompoffleaveapprovals
+
+

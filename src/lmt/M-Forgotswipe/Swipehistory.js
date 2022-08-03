@@ -1,0 +1,120 @@
+import React from 'react'
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+import Chip from '@mui/material/Chip';
+import Typography from "@mui/material/Typography"
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+export default function Mcompoffhistory()
+{
+    return(
+       <div  className="compoffhistory">
+ 
+      <Box sx={{ width: '100%' }}>
+ 
+     <TableContainer component={Paper} style={{width:"1400px",marginTop:"140px",position:"relative",right:"60px"}}>
+        
+        <Table>
+          <TableHead>
+            <TableRow style={{ backgroundColor: "#eceff1" }}>
+                <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+             Select
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                S.No
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                Employee name
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+               Swipe Type
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+               In Date
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                In  Time
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+               Out Date
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+               User Comment
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                Status
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                Manager Comment
+              </TableCell>
+              <TableCell
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+                Action
+              </TableCell>
+            </TableRow>
+          </TableHead>
+           <TableBody>
+                        
+                       
+                        <TableRow>
+                            <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}  >In & Out</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>Forgot Swiping</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>Approved</TableCell>
+                          
+                            <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
+                            </TableRow>
+                     </TableBody> 
+          </Table>
+          </TableContainer>
+     <Button  variant="outlined"  style={{borderColor:"green",position:"relative",top:"60px ",left:"340px"}}>Approve Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
+  
+   </Box>
+   </div>
+    )
+}

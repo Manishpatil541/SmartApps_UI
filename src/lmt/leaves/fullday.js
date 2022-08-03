@@ -23,6 +23,7 @@ import moment from "moment";
 import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
+import { useNavigate } from "react-router-dom";
 
 
 
@@ -67,6 +68,7 @@ BootstrapDialogTitle.propTypes = {
 
 const leaveService = new LeaveService();
 export default function Fullday() {
+  const navigate = useNavigate();   
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = useState("");
   const [Fromdate, setFormdate] = useState(null);
@@ -99,7 +101,7 @@ export default function Fullday() {
       .catch((err) => {
         console.error(err);
       });
-    setInterval("window.location.reload(true);", 100);
+      navigate("/lmt/createleaves")
   };
 
   const getOptions = () => {
@@ -136,7 +138,7 @@ export default function Fullday() {
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
-        sx={{ width: "160px", backgroundColor: "#57C4BE", color: "white" }}
+        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
       >
         Full day
       </Button>
@@ -148,7 +150,7 @@ export default function Fullday() {
         open={open}
       > 
        
-      <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
+      <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}  >
           <Box
             component="form"                            //#f3e5f5
             sx={{

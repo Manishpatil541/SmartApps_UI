@@ -17,6 +17,7 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Card } from '@mui/material';
 
+ 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -58,41 +59,42 @@ export default function Swipe() {
   };
 
   return (
-    
-      <Box sx={{width:"100%"}}> 
- 
-      <TableContainer component={Paper} style={{width:"1180px",position:"relative",top:"120px  ",right:"400px "}}>
-        <Typography
-          style={{ padding: 5,width:"10%",
-           textalign:"center",
-          marginLeft:"40%",fontWeight: "600",
-          color:"black"}}
-          gutterbottom
-          variant="h5"
+    <div>
+       
+        <TabPanel value={value} index={0}>
+        <div className="row" 
+        style={{maxWidth:" %",position:"relative",left:" ",top:" "}}
         >
-        </Typography>
-        <Table sx={{ minWidth: 300}} aria-label="simple table">
-          <TableHead>
-            <TableRow sx={{backgroundColor:"#eceff1"}}>
-              {/* <TableCell>Employee Name</TableCell> */}
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>S.No</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black"}}>Swipe Type</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>In-Date</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>In-Time</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Out-Date</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Out-Time</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>User Comment</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Status</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Manager Comment</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Action</TableCell>
-            </TableRow>
-          </TableHead>
+          <div className=" row" style={{margin:"20px"}}>
+             
+          
+          <div className="col"
+           >
+          <Intime/>
+          </div>
+          <div className="col">
+          { <Outtime/> }
+          
+          </div>
+            <div className="col">
+          { <InOuttime/> }
+          
+          </div>
+           <div className="col">
+          { <ODD/> }
+          
+          </div>
+          </div> 
+        
+        {/* <div style={{marginTop:20}}>
+     <LeaveHistory/>
+      { </div> */}
+  </div>
+      </TabPanel> 
+   
+    </div>
+     
  
-           
-        </Table>
-      </TableContainer> 
-    </Box>
  
-
   );
 }

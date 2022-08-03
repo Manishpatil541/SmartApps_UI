@@ -14,8 +14,15 @@ import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import Chip from '@mui/material/Chip';
-
-
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+import Mcompoffhistory from "./Swipehistory"
+import Grid from '@mui/material/Grid';
 
 
 export default function MForgotSwipe()
@@ -24,7 +31,8 @@ export default function MForgotSwipe()
     const [Todate, setTodate]= useState(null);
     const [projectName, setProjectName] = React.useState("");
     const [value, setValue] = React.useState(0);
-  
+    const [enable, setEnable] = React.useState(false);
+     
     const handleChange4 = (event, value) => {
       setValue(value);
     };
@@ -41,26 +49,33 @@ export default function MForgotSwipe()
       setTodate(newValue);
     };
     return(
-        <div style={{position:"absolute",bottom:"160px",left:"500px",width:"520px",height:"460px"}} className="example2">
-           
-            <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
+        <div  className="center"  >
+          <Chip
+              label="Forgot Swipe"
+              variant="outlined"
+              style={{
+                marginLeft: "40%",
+                width: "340px",
+                marginBottom: "100px ",
+                fontSize: "20px",
+                fontWeight: "600",
               }}
-            >
-              <Chip label="Forgot Swipe"  style={{width:"160px",marginLeft:"160px",fontSize:"20px"}}/>
-                
-             
-            <FormControl sx={{ m: 1, minWidth: 100 }}>
+            />
+      <Box sx={{
+         alignContent:"center", 
+          borderRadius: "15px" ,
+          boxShadow:"2px 2px 2px 2px #888888",
+          width:"1400px",
+          position:"relative",
+          left:"80px",
+          bottom:"60px",
+          height:"140px"
+          }}>
+                <Grid container spacing={1}>
+                    <Grid item xs={1.7} style={{position:"relative",left:"40px"}}>
+                    <FormControl sx={{ m: 1, minWidth: 180   }}>
             <InputLabel
-              id="demo-simple-select-helper-label"
-             
+              size="small"
             >
               Select Type
             </InputLabel>
@@ -73,7 +88,7 @@ export default function MForgotSwipe()
               label="Project Name"
               size="small"
               onChange={e => setProjectName(e.target.value)}
-               
+              
             >
         
               <MenuItem value=""></MenuItem>
@@ -85,10 +100,13 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <FormControl sx={{ m: 1, minWidth: 100 }}>
+           
+  
+                    </Grid>
+                       <Grid item xs={1.7} style={{position:"relative",left:"60px"}}>
+                       <FormControl sx={{ m: 1, minWidth: 180   }}>
             <InputLabel
-              id="demo-simple-select-helper-label"
-             
+              size="small"
             >
               Select Employee
             </InputLabel>
@@ -113,53 +131,52 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-             
-             
-              <Typography>From date</Typography>
-              
+                    </Grid>
+
+                    <Grid item xs={1.7}        style={{position:"relative",left:"80px ",top:"12px "}}>
+                    
               <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-               
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label=" From date "
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
-              </LocalizationProvider>    
-           
-              <Typography>To Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-              
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="To Date"
-                value={Todate}
-                onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange2}
-                renderInput={(params) => <TextField {...params} />}
-                required
-              />
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="From Date"
+                  value={Fromdate}
+                  // onChange={(e) => setTodate(e.target.value)}
+                  onChange={handleChange2}
+                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  required
+                />
               </LocalizationProvider>
-              <FormControl sx={{ m: 1, minWidth: 100 }}>
+                    </Grid>
+
+                    <Grid item xs={1.7}  style={{position:"relative",left:"100px ",top:"12px  "}}>
+                  
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="TO Date"
+                  value={Todate}
+                  // onChange={(e) => setTodate(e.target.value)}
+                  onChange={handleChange2}
+                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  required
+                />
+              </LocalizationProvider>
+                    </Grid>
+                    <Grid item xs={1.7}  style={{position:"relative",left:" 120px ",top:"  "}}>
+                    <FormControl sx={{ m: 1, minWidth: 180   }}>
             <InputLabel
               id="demo-simple-select-helper-label"
-             
+              size="small"
             >
-                Swipe Status
+              Select Employee
             </InputLabel>
 
             <Select
-              labelId="demo-simple-select-helper-label"
-              id="demo-simple-select-helper"
               value={projectName}
-              
               label="Project Name"
               size="small"
               onChange={e => setProjectName(e.target.value)}
@@ -175,10 +192,54 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <Button    style={{width:'120px'  ,color:"white",position:"relative",top:"40px",left:"60px" ,backgroundColor:"#20ad96"}}  >Submit</Button>
+                    </Grid>
+
+                    <Grid item xs={1.7} style={{position:"relative",left:" 140px ",bottom:"12px  "}}>
+                    <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
+            <InputLabel>   Swipe Status </InputLabel>
+             
+
+            <Select
+               
+              value={projectName}
+              
+              label="Project Name"
+              size="small"
+              onChange={e => setProjectName(e.target.value)}>
            
-          <Button  style={{width:'220px'  ,color:"white",position:"relative",top:"40px",left:"100px  ",backgroundColor:"#20ad96"}}  >Generate Excel Report</Button>
-               </Box>
+              <MenuItem value=""></MenuItem>
+              <MenuItem  value={ "In-Time"} >In-Time</MenuItem>
+               
+              <MenuItem value={ "Out-Time"}>Out-Time</MenuItem>
+               
+              <MenuItem value={ "In-Out Time"}>In-Out Time</MenuItem>
+              <MenuItem value={ "ODD"}>ODD</MenuItem>
+            </Select>
+          </FormControl>
+                    </Grid>
+                    </Grid>
+                    <Button  
+                     onClick={()=>setEnable(!enable)}  
+                      style={{
+                        width:'120px',
+                        color:"white",
+                        position:"relative",
+                        left:"60px",
+                       backgroundColor:"#20ad96"
+                    }}>Submit</Button>
+           
+                <Button  style={{
+                  width:'220px',
+                  color:"white",
+                  position:"relative",
+                  left:"200px",
+                  backgroundColor:"#20ad96"}}>
+                  Generate Excel Report</Button>
+                                      
+            </Box>
+            {enable===true?
+             
+            <Mcompoffhistory />:''  }
        
         </div>
     )

@@ -47,7 +47,7 @@ export default function India() {
   };
 
   return (
-    <Box sx={{ width: '80%',marginLeft:"18%",position:"relative",bottom:"900px"}}>
+    <Box sx={{ width: '80%',marginLeft:"16%",position:"relative",bottom:"850px"}}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="India" {...a11yProps(0)} />

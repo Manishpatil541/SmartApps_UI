@@ -14,8 +14,16 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
+import { useNavigate } from "react-router-dom";
 
-export default function Navbar() {
+
+
+
+export default function VerticalTabs() {
+
+const navigate = useNavigate();
+
+
   const [enable, setEnable] = useState(true);
   const [leaves, setLeaves] = useState(true);
   const [fullday, setFullday] = useState(true);
@@ -24,16 +32,17 @@ export default function Navbar() {
   const [forgot, setForgot] = useState(true);
   const [manager, setManager] = useState(true);
   const [eleaves, seteleaves] = useState(true);
-
+ 
   return (
-    <div style={{ backgroundColor: "", height: "936px" }}>
+    <div style={{ height: "936px" ,overflowY:"hidden"}}>
       <ButtonAppBar />
       <Card
         sx={{
           width: "270px",
-          height: "100%",
+          height: "86%",
           border: "2px solid #f3e5f5",
-          boxShadow: "5px 10px 15px #888888",
+        
+      
         }}
       >
         <Typography
@@ -52,15 +61,15 @@ export default function Navbar() {
         </Button>
         {enable == true ? (
           <div>
-            <Button variant="Outlined" href="lmt/createleaves" style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
+            <Button     onClick={() => navigate("/lmt/createleaves" )}         variant="Outlined"   style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
 
-            <Button variant="Outlined" href="applycompoff" style={{position:"relative",width:"180px",right:"5px"}} > Compoff </Button>
+            <Button variant="Outlined"   onClick={() => navigate("/lmt/applycompoff" )}  style={{position:"relative",width:"180px",right:"5px"}} > Compoff </Button>
 
-            <Button variant="Outlined" style={{position:"relative",width:"180px",left:"15px"}}> Forgot swipe </Button>
+            <Button variant="Outlined" onClick={() => navigate("/lmt/Swipe" )}  style={{position:"relative",width:"180px",left:"15px"}}> Forgot swipe </Button>
 
-            <Button variant="Outlined" style={{position:"relative",width:"180px"}}>Timesheet</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/timesheet ")} style={{position:"relative",width:"180px"}}>Timesheet</Button>
 
-            <Button variant="Outlined" style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/india ")} style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
           </div>
         ) : (
           ""
@@ -75,17 +84,15 @@ export default function Navbar() {
         </Button>
         {manager == true ? (
           <div>
-              <Button variant="Outlined"  href="fullday" style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
+              <Button variant="Outlined" onClick={()=> navigate("/lmt/leaveapproval  ")}  style={{position:"relative",width:"180px",left:"20px"}}>Employee Leaves</Button>
 
-            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"23px"}}>Employee compoff</Button>
+            <Button variant="Outlined"    onClick={() => navigate("/lmt/ManagerCompoff" )}   style={{position:"relative",left:"23px"}}>Employee compoff</Button>
 
-            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/Employeetimesheet  ")}  style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
 
-            <Button variant="Outlined"  href="fullday" style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
+            <Button variant="Outlined"  onClick={() => navigate("/lmt/ManagerForgotSwipe" )} style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
           </div>
-        ) : (
-          ""
-        )}
+        ) :''}
       </Card>
     </div>
   );

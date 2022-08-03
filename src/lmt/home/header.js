@@ -8,7 +8,7 @@ import "./header.css"
 import logo from "../../../src/assets/smartenovations.png"; 
 import Sidebar from '../Components/sidebar' 
 import VerticalTabs from '../Components/vertical'
-import Navbar from '../Components/Navbar'
+ 
 
 const Header = () => {
   // const navigate = useNavigate();
@@ -76,7 +76,7 @@ const Header = () => {
   //       alt="logo"
   //       src={logo}
   //       height="40"
-  //       id="header-logo"
+  //       id="header-logo"s
   //       className="mr-2"
   //     ></img>
   //     <Link className="nav-bar-link" to="/">
@@ -91,7 +91,7 @@ const Header = () => {
     <div>
        
         {/* <Menubar model={items} start={start}  /> */}
- {/* <Navbar/> */}
+ 
  {/* <PersistentDrawerLeft/> */}
    {/* <Sidebar/> */}
    <VerticalTabs/>
