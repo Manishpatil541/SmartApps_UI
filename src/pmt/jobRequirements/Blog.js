@@ -29,7 +29,7 @@ export default function Blog() {
       •
     </Box>
   );
-
+ console.log(stockData[0].title)
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -58,7 +58,7 @@ export default function Blog() {
         <Grid item xs>
           <Item>
           
-              <RequirementDialog/>
+              {/* <RequirementDialog/> */}
             
             <List
               sx={{
@@ -68,108 +68,34 @@ export default function Blog() {
                 '& ul': { padding: 0 },
               }}
               subheader={<li />}>
-
-              <ListItem alignItems="flex-start">
-                <Card sx={{ minWidth: 275, backgroundColor: "#f5f5f5" }}>
-                  <CardContent>
-                    <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-                      Word of the Day
-                    </Typography>
-                    <Typography variant="h5" component="div">
-                      New Blog{bull}Description{bull}lent
-                    </Typography>
-                    <Typography sx={{ mb: 1.5 }} color="text.secondary">
-                      adjective
-                    </Typography>
-                    <Typography variant="body2">
-                      well meaning and kindly. well meaning and kindly.
-                      <br />
-                      {'"a benevolent smile"'}
-                    </Typography>
-                  </CardContent>
-                  <CardActions>
-                    <Button size="small">Learn More</Button>
-                  </CardActions>
-                </Card>
-
-              </ListItem>
-
-              <ListItem alignItems="flex-start">
-                <Card sx={{ minWidth: 275, backgroundColor: "#f5f5f5" }}>
-                  <CardContent>
-                    <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-                      Word of the Day
-                    </Typography>
-                    <Typography variant="h5" component="div">
-                      New Blog{bull}Description{bull}lent
-                    </Typography>
-                    <Typography sx={{ mb: 1.5 }} color="text.secondary">
-                      adjective
-                    </Typography>
-                    <Typography variant="body2">
-                      well meaning and kindly. well meaning and kindly.
-                      <br />
-                      {'"a benevolent smile"'}
-                    </Typography>
-                  </CardContent>
-                  <CardActions>
-                    <Button size="small">Learn More</Button>
-                  </CardActions>
-                </Card>
-
-              </ListItem>
-
-              <ListItem alignItems="flex-start">
-                <Card sx={{ minWidth: 275, backgroundColor: "#f5f5f5" }}>
-                  <CardContent>
-                    <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-                      Word of the Day
-                    </Typography>
-                    <Typography variant="h5" component="div">
-                      New Blog{bull}Description{bull}lent
-                    </Typography>
-                    <Typography sx={{ mb: 1.5 }} color="text.secondary">
-                      adjective
-                    </Typography>
-                    <Typography variant="body2">
-                      well meaning and kindly. well meaning and kindly.
-                      <br />
-                      {'"a benevolent smile"'}
-                    </Typography>
-                  </CardContent>
-                  <CardActions>
-                    <Button size="small">Learn More</Button>
-                  </CardActions>
-                </Card>
-
-              </ListItem>
-
-              <ListItem alignItems="flex-start">
-                <Card sx={{ minWidth: 275, backgroundColor: "#f5f5f5" }}>
-                  <CardContent>
-                    <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-                      {stockData.title}
-                    </Typography>
-                    <Typography variant="h5" component="div">
-                      New Blog{bull}Description{bull}lent
-                    </Typography>
-                    <Typography sx={{ mb: 1.5 }} color="text.secondary">
-                      adjective
-                    </Typography>
-                    <Typography variant="body2">
-                      well meaning and kindly. well meaning and kindly.
-                      <br />
-                      {'"a benevolent smile"'}
-                    </Typography>
-                  </CardContent>
-                  <CardActions>
-                    <Button size="small">Learn More</Button>
-                  </CardActions>
-                </Card>
-
-              </ListItem>
-
-
+               {stockData.map((data) => (
+                        <ListItem alignItems="flex-start">
+                        <Card sx={{ minWidth: 275, backgroundColor: "#f5f5f5" }}>
+                          <CardContent>
+                            <Typography sx={{ fontSize: 14, fontWeight:100 }} color="text.secondary" gutterBottom>
+                              {data.date}
+                            </Typography>
+                            <Typography variant="h5" component="div">
+                            {data.title}
+                            </Typography>
+                            <br />
+                            <Typography sx={{ mb: 1.5 }} color="text.secondary">
+                            {data.tools}
+                            </Typography>
+                            <Typography variant="body2">
+                            {/* {data.description(10, MAX_LENGTH)} */}
+                            {`${data.description.substring(0, 100)}...`}
+                              <br />
+                              <br />
+                              {data.tools}
+                            </Typography>
+                          </CardContent>
+                          <CardActions>
+                            <Button variant="outlined" size="small">View Details</Button>
+                          </CardActions>
+                        </Card>
+                      </ListItem>
+                    ))}
             </List>
           </Item>
         </Grid>
@@ -177,8 +103,8 @@ export default function Blog() {
         <Grid item xs={6}>
           <Item >
             <Typography  paragraph>
-              <Typography sx={{marginTop:"50px"}} variant="h4" component="div">
-                New Blog Details{bull} Dev
+              <Typography sx={{marginTop:"50px", backgroundColor:"#e1bee7", borderRadius:"18px" }} variant="h4" component="div">
+               React JS Developper
               </Typography>
               <Typography variant="h6" component="div">
                 volutpat ac tincidunt. Ornare suspendisse sed nisi lacus sed viverra
@@ -186,7 +112,7 @@ export default function Blog() {
                 sed odio morbi. Euismod lacinia at quis risus sed vulputate odio.{bull} Dev
               </Typography>
               <Divider>
-                <Chip label="Details" />
+                <Chip sx={{ backgroundColor:"#b2dfdb", borderRadius:"18px" }} label="Details" />
               </Divider>
               Consequat mauris nunc congue nisi vitae suscipit. Fringilla est ullamcorper
               eget nulla facilisi etiam dignissim diam. Pulvinar elementum integer enim
@@ -201,7 +127,7 @@ export default function Blog() {
               posuere sollicitudin aliquam ultrices sagittis orci a.
             </Typography>
             <Divider>
-              <Chip label="Details" />
+              <Chip  sx={{ backgroundColor:"#b2dfdb", borderRadius:"35px" }} label="Details" />
             </Divider>
             <Typography variant="h6" component="div">
               volutpat ac tincidunt. Ornare suspendisse sed nisi lacus sed viverra
@@ -213,6 +139,8 @@ export default function Blog() {
 
         <Grid sx={{marginRight:3}} item xs>
           <Item>
+          <RequirementDialog/>
+
             <TextField id="outlined-textarea" rows={4} multiline label="Enter Details" variant="outlined" />
             <TextField sx={{ margin:"10px"   }}
               id="outlined-textarea"
@@ -227,7 +155,6 @@ export default function Blog() {
 
   );
 }
-
 
 
 

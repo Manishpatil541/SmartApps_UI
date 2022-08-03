@@ -1,18 +1,33 @@
 
-
  [
     
     {
         "title": "React JS Developper",
-        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
+        "Recriter Details":"Smart Enovations India Pvt Ltd",
+        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs fdesign and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile appdesign and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile appor web and mobile apps",
         "tools": "React JS, HTML, CSS",
         "date": "05-08-2022"
     },
     {
         "title":"React JS Developper",
+        "Recriter Details":"Smart Enovations India Pvt Ltd",
         "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
-        "tools": "John",
-        "date":  "05-08-2022"
+        "tools": "React JS, HTML, CSS",
+        "date":  "06-08-2022"
+    },
+    {
+        "title": "React JS Developper",
+        "Recriter Details":"Smart Enovations India Pvt Ltd",
+        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
+        "tools": "React JS, HTML, CSS",
+        "date": "07-08-2022"
+    },
+    {
+        "title":"React JS Developper",
+        "Recriter Details":"Smart Enovations India Pvt Ltd",
+        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
+        "tools": "React JS, HTML, CSS",
+        "date":  "08-08-2022"
     }
 ]
 

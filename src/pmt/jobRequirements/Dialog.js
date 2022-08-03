@@ -59,7 +59,7 @@ export default function RequirementDialog() {
                 aria-describedby="alert-dialog-slide-description"
             >
                 <Box sx={{ backgroundColor: " " }}>
-                    <DialogTitle id="customized-dialog-title" onClose={handleClose}>
+                    <DialogTitle sx={{ backgroundColor:"#d1c4e9", marginLeft:"22px", marginRight:"22px", marginTop:"10px", borderRadius:"15px" }} id="customized-dialog-title" onClose={handleClose}>
                         Requirement  Details
                     </DialogTitle>
 
@@ -89,7 +89,16 @@ export default function RequirementDialog() {
                             rows={5}
                             label="Roles & Responsibilities"
                             variant="outlined" />
-                        <TextField sx={{ marginTop: "10px" }} size='small' fullWidth id="outlined-basic" label="Recriter Details" variant="outlined" />
+                        <TextField
+                            //  InputProps={ }
+                            sx={{ marginTop: "10px" }}
+                            size='small'
+                            fullWidth
+                            id="outlined-basic"
+                            label="Recriter Details"
+                            multiline
+                            rows={2}
+                            variant="outlined" />
                         <TextField sx={{ marginTop: "10px" }} size='small' fullWidth id="outlined-basic" label="Date" variant="outlined" />
                         <FormControl sx={{ marginTop: "10px" }} fullWidth size="small">
                             <LocalizationProvider dateAdapter={AdapterDateFns}>
