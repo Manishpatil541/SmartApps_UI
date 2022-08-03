@@ -67,6 +67,7 @@ import Employeetimesheet from './M-Timesheet/employeetimesheet'
 
 import { Component } from "react";
  import MforgotSwipe from "./M-Forgotswipe/Swipehistory"
+ import SimpleMediaQuery from "./Forgotswipe/SimpleMediaQuery"
  import LeaveHistory from "./leaves/leavehistory"
  
 function LmtApp() {
@@ -116,6 +117,7 @@ function LmtApp() {
           <Route path="leaveHistory" element={<LeaveHistory />} />
           {/* <Route path="Mcompoffhistory" element={<Mcompoffhistory />} /> */}
           <Route path="leaveHistory" element={<LeaveHistory />} />
+          <Route path="simpleMediaQuery" element={<SimpleMediaQuery />} />
          
  
         </Route>

@@ -10,9 +10,14 @@ import Chip from '@mui/material/Chip';
 import Typography from "@mui/material/Typography"
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import useMediaQuery from '@mui/material/useMediaQuery';
 export default function MforgotSwipe()
 {
+ 
+ 
+  
     return(
+      
        <div  className="MforgotSwipe">
  
       <Box sx={{ width: '100%' }}>

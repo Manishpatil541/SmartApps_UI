@@ -69,7 +69,7 @@ const navigate = useNavigate();
 
             <Button variant="Outlined" onClick={()=> navigate("/lmt/timesheet ")} style={{position:"relative",width:"180px"}}>Timesheet</Button>
 
-            <Button variant="Outlined" onClick={()=> navigate("/lmt/india ")} style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/simpleMediaQuery")} style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
           </div>
         ) : (
           ""
