@@ -1,30 +1,32 @@
 import * as React from 'react';
- 
-import Grid from '@mui/material/Grid'
-import { Button,TextField, Typography } from '@mui/material';
-export default function SimpleMediaQuery()
- {
- 
-  return(
-    <Grid container  direction="column"  alignItems="center" justify="center"  spacing={5} style={{minHeight:"100vh"}} > 
-    
-     <Login />
-     
- 
- </Grid>
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+
+export default function SimpleMediaQuery() {
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <AppBar position="static">
+        <Toolbar>
+          <IconButton
+            size="large"
+            edge="start"
+            color="inherit"
+            aria-label="menu"
+            sx={{ mr: 2 }}
+          >
+            <MenuIcon />
+          </IconButton>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            News
+          </Typography>
+          <Button color="inherit">Login</Button>
+        </Toolbar>
+      </AppBar>
+    </Box>
   );
- }
-    const Login = ()=>
-    {
-      return(
-<Grid container  direction="column"  alignItems="center" justify="center" className="SimpleMediaQuery">
-        <TextField variant="outlined" label="Email" fullwidth style={{marginBottom:"10px"}}/>
-        <TextField variant="outlined" label="password" fullwidth style={{marginBottom:"10px"}}/>
-        <Button size="large" variant="contained" color="primary">ok</Button>
-      </Grid>
-      )
-    }
-     
-       
-      
-   
+}

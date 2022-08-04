@@ -1,7 +1,7 @@
 import React from "react";
 import {
   Typography, TableContainer,
-  TableHead, TablePagination, OutlinedInput, Select
+  TableHead,  OutlinedInput, Select
 } from "@mui/material";
 import ProjectService from "../service";
 import Paper from '@mui/material/Paper';
@@ -16,7 +16,6 @@ import CircularProgress from '@mui/material/CircularProgress';
 import { Link } from "react-router-dom";
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-// import { Card } from "react-bootstrap";
 import Card from '@mui/material/Card';
 
 
@@ -28,6 +27,8 @@ function ProjectApproval() {
   const [projectDetails, setProjectDetails] = React.useState([])
   const [projectStatus, setProjectStatus] = React.useState("")
 
+
+  console.log(projectDetails)
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
   });

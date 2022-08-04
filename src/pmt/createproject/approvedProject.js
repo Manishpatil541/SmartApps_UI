@@ -63,7 +63,7 @@ function ProjectTable() {
                 openInputForm={openInputForm}
                 handleClickClose={handleClickClose}
             />
-            {/* <Table>
+            <Table>
                 <TableHead>
                     <TableRow style={{ backgroundColor: "#e0e0e0", fontWeight: "bold" }}>
                         <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project Name</TableCell>
@@ -94,14 +94,14 @@ function ProjectTable() {
                         </TableRow>
                     ))}
                 </TableBody>
-            </Table> */}
+            </Table>
 
             {/* <TablePagination
                 rowsPerPageOptions={[5, 10, 15, 25]}
                 count={users.length}
                 rowsPerPage={rowsPerPage}
             /> */}
-            <DataTable/>
+            {/* <DataTable/> */}
         </TableContainer>
 
 
