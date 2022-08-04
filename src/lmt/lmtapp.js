@@ -80,12 +80,12 @@ function LmtApp() {
           element={
             <>
               {" "}
-              <Box sx={{ position: "absolute", top: 0, width: "100%" }}>
+              {/* <Box sx={{ position: "absolute", top: 0, width: "100%" }}> */}
                 <Header />
-              </Box>
-              <Box mt="62px" ml="20px">
+              {/* </Box> */}
+              {/* <Box mt="62px" ml="20px"> */}
                 <Outlet />
-              </Box>
+              {/* </Box> */}
             </>
           }
         >
