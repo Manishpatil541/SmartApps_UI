@@ -17,9 +17,9 @@ export default function Approvalhistory()
     return(
        <div  className="compoffhistory">
  
-      <Box sx={{ width: '90%' }}>
+      <Box sx={{ width: '80%' }}>
  
-     <TableContainer component={Paper} style={{width:"1600px",marginTop:"250px",
+     <TableContainer component={Paper} style={{width:"1400px",marginTop:"250px",
      position:"relative",right:"90px"}}>
         
         <Table>
