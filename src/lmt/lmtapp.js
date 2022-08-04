@@ -45,19 +45,19 @@ import LeaveAvailability from './leaves/leaveavailability'
 import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from './Timesheet/timesheet'
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
- 
+
 import Mcompoff from "./M_Compoff/M-Compoffapprovals"
 import InTime from "./Forgotswipe/intime";
 import Outtime from "./Forgotswipe/Outtime";
 import InOuttime from "./Forgotswipe/Inout";
 import ODD from "./Forgotswipe/Odd";
- 
+
 import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
-import CompoffHistory from "./M_Compoff/compoffhistory" 
+import CompoffHistory from "./M_Compoff/compoffhistory"
 import Mcompoffleaveapprovals from "./M_Compoff/Mcompoffleaveapprovals"
 import Mcompoffleavereport from "./M_Compoff/Mcompoffleavereport"
- 
- 
+
+
 import Compoffapply from './compoff/compoffapply'
 import Availcompoff from './compoff/availcompoff'
 import Compoffavailability from './compoff/compoffavailability'
@@ -66,10 +66,11 @@ import Employeetimesheet from './M-Timesheet/employeetimesheet'
 
 
 import { Component } from "react";
- import MforgotSwipe from "./M-Forgotswipe/Swipehistory"
- import SimpleMediaQuery from "./Forgotswipe/SimpleMediaQuery"
- import LeaveHistory from "./leaves/leavehistory"
- 
+import MforgotSwipe from "./M-Forgotswipe/Swipehistory"
+import SimpleMediaQuery from "./Forgotswipe/SimpleMediaQuery"
+import LeaveHistory from "./leaves/leavehistory"
+import { Box } from "@mui/material";
+
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -79,7 +80,12 @@ function LmtApp() {
           element={
             <>
               {" "}
-              <Header /> <Outlet />
+              <Box sx={{ position: "absolute", top: 0, width: "100%" }}>
+                <Header />
+              </Box>
+              <Box mt="62px" ml="20px">
+                <Outlet />
+              </Box>
             </>
           }
         >
@@ -100,13 +106,13 @@ function LmtApp() {
           <Route path="inout" element={< InOuttime />} />
           <Route path="odd" element={< ODD />} />
           <Route path="applycompoff" element={< Compoffapply />} />
-          <Route path="ManagerForgotSwipe" element={< MForgotSwipe />} /> 
+          <Route path="ManagerForgotSwipe" element={< MForgotSwipe />} />
           <Route path="ManagerCompoff" element={< Mcompoff />} />
-          <Route path="CompoffHistory" element={< CompoffHistory />} /> 
+          <Route path="CompoffHistory" element={< CompoffHistory />} />
           <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
           <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
           <Route path="employeetimesheet" element={<Employeetimesheet />} />
-       
+
           {/* <Route path="leave" element={<LeaveHistory />} /> */}
           {/* <Route path="halfday" element={< Halfday />} /> */}
           {/* <Route path="leaveavavailability" element={<LeaveAvailability />} /> */}
@@ -118,8 +124,8 @@ function LmtApp() {
           {/* <Route path="Mcompoffhistory" element={<Mcompoffhistory />} /> */}
           <Route path="leaveHistory" element={<LeaveHistory />} />
           <Route path="simpleMediaQuery" element={<SimpleMediaQuery />} />
-         
- 
+
+
         </Route>
       </Routes>
     </ScopedCssBaseline>
