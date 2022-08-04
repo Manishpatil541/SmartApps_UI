@@ -2,8 +2,7 @@
 import PropTypes from 'prop-types';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
- 
-import Box from '@mui/material/Box';
+ import Box from '@mui/material/Box';
 import Card from "@mui/material/Card";
 import { useState } from "react";
 import MenuItem from "@mui/material/MenuItem";
@@ -12,9 +11,10 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField } from "@mui/material";
 import Mcompoffleaveapprovals from "./Mcompoffleaveapprovals"
- import Chip from "@mui/material/Chip";
+import Chip from "@mui/material/Chip";
 import Grid from '@mui/material/Grid';
 import CompoffHistory from "../M_Compoff/compoffhistory"
+ 
 
 import { Container, Typography, TableContainer, TableHead, Button, FormControl,InputLabel } from "@mui/material";
 function TabPanel(props) {
@@ -50,9 +50,11 @@ function a11yProps(index) {
   };
 }
 
+ 
 export default function Mcompoff() 
 {
   const [enable, setEnable] = React.useState(false);
+  console.log("compoff approval",enable);
   const [projectName, setProjectName] = React.useState("");
   const [value, setValue] = React.useState(0);
   const [Fromdate, setFormdate] = useState(null);
@@ -69,6 +71,11 @@ export default function Mcompoff()
   const handleChange2 = (newValue) => {
     setTodate(newValue);
   };
+  function  make()
+{
+  setEnable(false)
+  console.log("called",enable);
+}
 
   return (
     <div style={{position:"relative"  ,bottom:"800px"}}> 
@@ -76,7 +83,7 @@ export default function Mcompoff()
       <Box sx={{ borderBottom: 1, borderColor: 'divider'}}>
         <Tabs sx={{marginLeft:"30%"}} value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="Employee Compoff Approvals" {...a11yProps(0)} />
-          <Tab label="Employee Compoff Leave Approvals" {...a11yProps(1)} />
+          <Tab onClick={()=>make()} label="Employee Compoff Leave Approvals" {...a11yProps(1)} />
          
         </Tabs>
       </Box>
@@ -233,14 +240,9 @@ export default function Mcompoff()
                 <Grid container spacing={1} sx={{ marginTop: "15px" }} >
                 </Grid>
             </Box>      
-              
-                
- 
-
-             
-            
+                    
       </TabPanel>
-      <TabPanel value={value} index={1}>
+      <TabPanel value={value} index={1}  >
       
         <Mcompoffleaveapprovals/>
       </TabPanel>
@@ -249,10 +251,7 @@ export default function Mcompoff()
 
       
      <CompoffHistory />
-     <Button  variant="outlined"  style={{borderColor:"green",position:"relative",left:"320px"}}>Approve Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",left:"360px"}}   >Reject Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"red",position:"relative",left:"400px"}}   >Reject Selected</Button>
- 
+     
     </div>:'' }
       
     </Box>

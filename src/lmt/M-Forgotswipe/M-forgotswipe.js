@@ -21,18 +21,45 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import Mcompoffhistory from "./Swipehistory"
+import MforgotSwipe from  './Swipehistory'
 import Grid from '@mui/material/Grid';
 
 
 export default function MForgotSwipe()
 {
-    const [Fromdate,setFromdate]= useState(null);
+     
+    return(
+        <div  className="center"  >
+          <Chip
+              label="Forgot Swipe"
+              variant="outlined"
+              style={{
+                marginLeft: "50%",
+               position:"relative",
+               top:"70px",
+                width: "340px",
+                marginBottom: "100px ",
+                fontSize: "20px",
+                fontWeight: "600",
+              }}
+            />
+            
+     <Grid container  direction="row"  alignItems="center" justify="center"  spacing={1}  > 
+       <Login /> 
+     </Grid>
+      
+       
+        </div>
+    )
+}
+const Login = ()=>
+{
+  const [Fromdate,setFromdate]= useState(null);
     const [Todate, setTodate]= useState(null);
     const [projectName, setProjectName] = React.useState("");
     const [value, setValue] = React.useState(0);
     const [enable, setEnable] = React.useState(false);
-     
+    
     const handleChange4 = (event, value) => {
       setValue(value);
     };
@@ -48,32 +75,13 @@ export default function MForgotSwipe()
     const handleChange2 = (newValue) => {
       setTodate(newValue);
     };
-    return(
-        <div  className="center"  >
-          <Chip
-              label="Forgot Swipe"
-              variant="outlined"
-              style={{
-                marginLeft: "40%",
-                width: "340px",
-                marginBottom: "100px ",
-                fontSize: "20px",
-                fontWeight: "600",
-              }}
-            />
-      <Box sx={{
-         alignContent:"center", 
-          borderRadius: "15px" ,
-          boxShadow:"2px 2px 2px 2px #888888",
-          width:"1400px",
-          position:"relative",
-          left:"80px",
-          bottom:"60px",
-          height:"140px"
-          }}>
-                <Grid container spacing={1}>
-                    <Grid item xs={1.7} style={{position:"relative",left:"40px"}}>
-                    <FormControl sx={{ m: 1, minWidth: 180   }}>
+    
+  return(
+    <div> 
+      <Box sx={{ padding: "40px", alignContent:"center",width:"1266px",  marginTop: "10px", backgroundColor: "#f5f5f5", borderRadius: "15px" ,position:"relative",left:"280px"}}>
+           
+<Grid container  direction="row"  alignItems="center" justify="center" >
+<FormControl  sx={{ m: 1, minWidth: 180   }} >
             <InputLabel
               size="small"
             >
@@ -100,11 +108,7 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-           
-  
-                    </Grid>
-                       <Grid item xs={1.7} style={{position:"relative",left:"60px"}}>
-                       <FormControl sx={{ m: 1, minWidth: 180   }}>
+          <FormControl sx={{ m: 1, minWidth: 180   }}>
             <InputLabel
               size="small"
             >
@@ -131,43 +135,35 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-                    </Grid>
-
-                    <Grid item xs={1.7}        style={{position:"relative",left:"80px ",top:"12px "}}>
-                    
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <DesktopDatePicker
+             
                   variant="outlined"
                   size="small"
                   label="From Date"
                   value={Fromdate}
+                 
                   // onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange2}
-                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  onChange={handleChange1}
+                  renderInput={(params) => <TextField   size="small"   style={{width:"180px",position:"relative",left:"20px"}}{...params} />}
                   required
                 />
               </LocalizationProvider>
-                    </Grid>
-
-                    <Grid item xs={1.7}  style={{position:"relative",left:"100px ",top:"12px  "}}>
-                  
               <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
+          <DesktopDatePicker
+             
                   variant="outlined"
                   size="small"
-                  label="TO Date"
+                  label="To Date"
                   value={Todate}
+                 
                   // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange2}
-                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  renderInput={(params) => <TextField   size="small"   style={{width:"180px",position:"relative",left:"40px"}}{...params} />}
                   required
                 />
               </LocalizationProvider>
-                    </Grid>
-                    <Grid item xs={1.7}  style={{position:"relative",left:" 120px ",top:"  "}}>
-                    <FormControl sx={{ m: 1, minWidth: 180   }}>
+              <FormControl sx={{ m: 1, minWidth: 180}} style={{width:"180px",position:"relative",left:" 60px",bottom:" "}}>
             <InputLabel
               id="demo-simple-select-helper-label"
               size="small"
@@ -192,10 +188,7 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-                    </Grid>
-
-                    <Grid item xs={1.7} style={{position:"relative",left:" 140px ",bottom:"12px  "}}>
-                    <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
+          <FormControl sx={{ m: 1, minWidth: 200  }}  style={{width:"180px",position:"relative",left:"60px ",bottom:" "}}>
             <InputLabel>   Swipe Status </InputLabel>
              
 
@@ -216,31 +209,38 @@ export default function MForgotSwipe()
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-                    </Grid>
-                    </Grid>
-                    <Button  
+          </Grid>
+          <Button  
                      onClick={()=>setEnable(!enable)}  
                       style={{
                         width:'120px',
                         color:"white",
                         position:"relative",
-                        left:"60px",
-                       backgroundColor:"#20ad96"
+                        top:" 10px  ",
+                        left:"20px",
+                       backgroundColor:"#20ad96",
+                      
                     }}>Submit</Button>
            
                 <Button  style={{
                   width:'220px',
                   color:"white",
                   position:"relative",
-                  left:"200px",
+                  top:" 10px  ",
+                  left:"40px",
                   backgroundColor:"#20ad96"}}>
                   Generate Excel Report</Button>
-                                      
-            </Box>
-            {enable===true?
-             
-            <Mcompoffhistory />:''  }
-       
-        </div>
-    )
+                  {enable===true?
+      <div>
+
+      
+     <MforgotSwipe />
+     
+    </div>:'' }
+    </Box>
+    </div>
+ 
+  
+  )
 }
+ 

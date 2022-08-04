@@ -18,6 +18,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
+ 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
     padding: theme.spacing(2),
@@ -98,7 +99,19 @@ export default function InOuttime() {
   };
   return (
     <div>
-         <Button    className="zoom"  variant="contained" style={{height:"40px",width:"130px",position:"relative",left:"40px",bottom:"860px"}} onClick={handleClickOpen}>
+         <Button    
+         style={{
+           height:"40px",
+           width:"180px",
+           position:"relative",
+           left:"40px",
+           bottom:"860px" ,
+           padding:"20px",
+           fontSize:"20px",
+           fontFamily: 'Raleway  Regular',
+           color:"white",
+           backgroundColor:"#57c4be"
+           }} onClick={handleClickOpen}>
          IN-OUT-TIME
       </Button>
       <BootstrapDialog
