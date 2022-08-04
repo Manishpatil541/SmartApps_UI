@@ -1,18 +1,31 @@
 import * as React from 'react';
  
 import Grid from '@mui/material/Grid'
+import { Button,TextField, Typography } from '@mui/material';
 export default function SimpleMediaQuery()
  {
  
   return(
-    <div>
-      <h1>sdds</h1>
-      <Grid lg={12} container spacing={2}>
-        <Grid item lg={3} sm={6} xs={12}><h1 style={{backgroundColor:"blue"}}>1</h1></Grid>
-        <Grid  item lg={3} sm={6} xs={12}><h1 style={{backgroundColor:"blue"}}>1</h1></Grid>
-        <Grid  item lg={3} sm={6} xs={12}><h1 style={{backgroundColor:"blue"}} >  1</h1></Grid>
-        <Grid  item lg={3} sm={6} xs={12}><h1 style={{backgroundColor:"blue"}}>1</h1></Grid>
-      </Grid>
-      </div>
-  )
+    <Grid container  direction="column"  alignItems="center" justify="center"  spacing={5} style={{minHeight:"100vh"}}> 
+    
+    <Grid item style={{border:"1px  solid gray",width:"200px",height:"200px"}}   className="SimpleMediaQuery">
+    <Login />
+    </Grid>
+ 
+ </Grid>
+  );
  }
+    const Login = ()=>
+    {
+      return(
+<Grid container  direction="column"  alignItems="center" justify="center" className="SimpleMediaQuery">
+        <TextField variant="outlined" label="Email" fullwidth style={{marginBottom:"10px"}}/>
+        <TextField variant="outlined" label="password" fullwidth style={{marginBottom:"10px"}}/>
+        <Button size="large" variant="contained" color="primary">ok</Button>
+      </Grid>
+      )
+    }
+     
+       
+      
+   

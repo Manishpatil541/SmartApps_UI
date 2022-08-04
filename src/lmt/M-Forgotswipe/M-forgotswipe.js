@@ -61,16 +61,16 @@ export default function MForgotSwipe()
                 fontWeight: "600",
               }}
             />
-      {/* <Box sx={{
+      <Box sx={{
          alignContent:"center", 
           borderRadius: "15px" ,
-          boxShadow:"2px 2px 2px 2px #888888",
+          border:"1px solid black",
           width:"1400px",
           position:"relative",
-          left:"80px",
+          left:"380px",
           bottom:"60px",
           height:"140px"
-          }}> */}
+          }}>
                 {/* <Grid container spacing={1}>
                     <Grid item xs={1.7} style={{position:"relative",left:"40px"}}>
                     <FormControl sx={{ m: 1, minWidth: 180   }}>
@@ -248,7 +248,7 @@ export default function MForgotSwipe()
 
  
                  <Grid lg={16} container spacing={1}  >
-        <Grid item lg={3} sm={6} xs={12}>
+        <Grid item lg={3} sm={6} xs={12}  style={{position:"relative",left:"40px",top:"20px"}}>
           
         <FormControl sx={{   minWidth: 180   }}>
             <InputLabel
@@ -278,7 +278,7 @@ export default function MForgotSwipe()
             </Select>
           </FormControl>
            </Grid>
-          <Grid  item lg={3} sm={6} xs={12} style={{position:"relative",left:"10px"}}>
+          <Grid  item lg={3} sm={6} xs={12}  style={{position:"relative",right:"100px",top:"20px"}}>
           <FormControl sx={{ minWidth: 180   }}>
             <InputLabel
               size="small"
@@ -307,7 +307,7 @@ export default function MForgotSwipe()
             </Select>
           </FormControl>
             </Grid>
-         <Grid  item lg={3} sm={6} xs={12} style={{position:"relative",left:"20px",top:"4px "}}>
+         <Grid  item lg={3} sm={4} xs={12} style={{position:"relative",right:"250px",top:"20px"}}>
          <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
@@ -322,7 +322,7 @@ export default function MForgotSwipe()
                 />
               </LocalizationProvider>
          </Grid>
-         <Grid  item lg={3} sm={6} xs={12} style={{position:"relative",left:"30px",top:"6px"}}> 
+         <Grid  item lg={3} sm={6} xs={12} style={{position:"relative",right:"330px",top:"20px"}}> 
          <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
@@ -337,7 +337,7 @@ export default function MForgotSwipe()
                 />
               </LocalizationProvider>
            </Grid>
-           <Grid  item lg={3} sm={6} xs={12} style={{position:"relative",left:"820px",bottom:"50px"}}> 
+           <Grid  item lg={3} sm={6} xs={12}style={{position:"relative",left:" 1000px",bottom:"40px"}}> 
            <FormControl sx={{ m: 1, minWidth: 180   }}>
             <InputLabel
               id="demo-simple-select-helper-label"
@@ -364,7 +364,7 @@ export default function MForgotSwipe()
             </Select>
           </FormControl>
            </Grid>   
-           <Grid  item lg={3} sm={6} xs={12} style={{position:"relative",left:"840px",bottom:"40px"}}> 
+           <Grid  item lg={3} sm={6} xs={12} style={{position:"relative",right:"320px ",top:"40px"}}> 
            <FormControl sx={{ minWidth: 200  }} >
             <InputLabel>   Swipe Status </InputLabel>
              
@@ -394,7 +394,8 @@ export default function MForgotSwipe()
                         width:'120px',
                         color:"white",
                         position:"relative",
-                        left:"60px",
+                        right:"400px",
+                        top:"40px",
                   
                        backgroundColor:"#20ad96",
                       
@@ -405,12 +406,14 @@ export default function MForgotSwipe()
                   width:'220px',
                   color:"white",
                   position:"relative",
-                  left:" ",
+                  right:"600px",
+                  top:"40px",
                   backgroundColor:"#20ad96"}}>
                   Generate Excel Report</Button>
                   </Grid>
+
       </Grid>   
-     
+     </Box>
       {enable===true?
       <div>
 
