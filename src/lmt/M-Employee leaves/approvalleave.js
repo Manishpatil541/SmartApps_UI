@@ -163,7 +163,7 @@ export default function Approvalleave() {
 
                     <Grid item xs={1.7} style={{position:"relative",right:"230px",bottom:"12px",top:"47px"}}>
                     <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
-            <InputLabel>   Swipe Status </InputLabel>
+            <InputLabel size="small">   Swipe Status </InputLabel>
              
 
             <Select
@@ -197,7 +197,7 @@ export default function Approvalleave() {
                                       
             </Box>
             <div>
-            <Approvalhistory/>
+            {/* <Approvalhistory/> */}
             </div>
         </div>
       

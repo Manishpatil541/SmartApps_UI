@@ -6,6 +6,8 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+import { Select, TextField } from '@mui/material';
+import TextareaAutosize from '@mui/material/TextareaAutosize';
 
 export default function Item(){
     return(
@@ -123,17 +125,60 @@ export default function Item(){
                         
                        
                         <TableRow>
-                            <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}  >In & Out</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>Forgot Swiping</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>Approved</TableCell>
+                            <TableCell sx={{ fontSize: "16px"  }}><Select id="outlined-basic"
+                                       variant="outlined" label=" "/></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} ><Select id="outlined-basic"
+                                       variant="outlined" label=" "/></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} ><Select id="outlined-basic"
+                                       variant="outlined" label=" "/></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}  ><Select id="outlined-basic"
+                                       variant="outlined" label=" "/></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}><TextField id="outlined-basic"
+                                       variant="outlined" label=" "/></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}><TextField id="outlined-basic"
+                                       variant="outlined" label=" "/></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}><TextField id="outlined-basic"
+                                       variant="outlined" label=" "/></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}><Select id="outlined-basic"
+                                       variant="outlined" label=" "/></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>
+                                          <TextareaAutosize
+                                         aria-label="minimum height"
+                                             minRows={3}
+                                         style={{ width: 100 }}
+                                           /></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}> <TextareaAutosize
+                                         aria-label="minimum height"
+                                             minRows={3}
+                                         style={{ width: 100 }}
+                                           /></TableCell>
                           
+                            <TableCell sx={{ fontSize: "16px" }}> <TextareaAutosize
+                                         aria-label="minimum height"
+                                             minRows={3}
+                                         style={{ width: 100 }}
+                                           /> </TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}> <TextareaAutosize
+                                         aria-label="minimum height"
+                                             minRows={3}
+                                         style={{ width: 100 }}
+                                           /> </TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}> <TextareaAutosize
+                                         aria-label="minimum height"
+                                             minRows={3}
+                                         style={{ width: 100 }}
+                                           /> </TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}> <TextareaAutosize
+                                         aria-label="minimum height"
+                                             minRows={3}
+                                         style={{ width: 100 }}
+                                           /></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}> <TextareaAutosize
+                                         aria-label="minimum height"
+                                             minRows={3}
+                                         style={{ width: 100 }}
+                                           /></TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>0</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
                             </TableRow>
                      </TableBody> 
