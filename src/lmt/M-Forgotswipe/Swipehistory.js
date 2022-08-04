@@ -22,9 +22,9 @@ export default function MforgotSwipe()
  
       <Box sx={{ width: '100%' }}>
  
-     <TableContainer component={Paper} style={{width:"1400px",marginTop:"140px",position:"relative",right:"60px"}}>
+     <TableContainer component={Paper} style={{ marginTop:"140px",position:"relative",right:"90px"}}>
         
-        <Table>
+        <Table style={{width:"1280px"}}>
           <TableHead>
             <TableRow style={{ backgroundColor: "#eceff1" }}>
                 <TableCell
