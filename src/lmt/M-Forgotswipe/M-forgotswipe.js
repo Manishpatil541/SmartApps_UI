@@ -34,7 +34,9 @@ export default function MForgotSwipe()
               label="Forgot Swipe"
               variant="outlined"
               style={{
-                marginLeft: "40%",
+                marginLeft: "50%",
+               position:"relative",
+               top:"70px",
                 width: "340px",
                 marginBottom: "100px ",
                 fontSize: "20px",
@@ -43,14 +45,8 @@ export default function MForgotSwipe()
             />
             
      <Grid container  direction="row"  alignItems="center" justify="center"  spacing={1}  > 
-    <div  style={ {boxshadow: "5px 10px 18px #888888"}}>
-
- 
-     
-     <Login /> 
-     </div>
-  
- </Grid>
+       <Login /> 
+     </Grid>
       
        
         </div>
@@ -63,7 +59,7 @@ const Login = ()=>
     const [projectName, setProjectName] = React.useState("");
     const [value, setValue] = React.useState(0);
     const [enable, setEnable] = React.useState(false);
-    console.log("asdfdf",enable);
+    
     const handleChange4 = (event, value) => {
       setValue(value);
     };
@@ -82,6 +78,8 @@ const Login = ()=>
     
   return(
     <div> 
+      <Box sx={{ padding: "40px", alignContent:"center",width:"1266px",  marginTop: "10px", backgroundColor: "#f5f5f5", borderRadius: "15px" ,position:"relative",left:"280px"}}>
+           
 <Grid container  direction="row"  alignItems="center" justify="center" >
 <FormControl  sx={{ m: 1, minWidth: 180   }} >
             <InputLabel
@@ -147,7 +145,7 @@ const Login = ()=>
                  
                   // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange1}
-                  renderInput={(params) => <TextField   size="small"   style={{width:"180px",marginLeft:"10px"}}{...params} />}
+                  renderInput={(params) => <TextField   size="small"   style={{width:"180px",position:"relative",left:"20px"}}{...params} />}
                   required
                 />
               </LocalizationProvider>
@@ -161,11 +159,11 @@ const Login = ()=>
                  
                   // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange2}
-                  renderInput={(params) => <TextField   size="small"   style={{width:"180px",marginLeft:"10px"}}{...params} />}
+                  renderInput={(params) => <TextField   size="small"   style={{width:"180px",position:"relative",left:"40px"}}{...params} />}
                   required
                 />
               </LocalizationProvider>
-              <FormControl sx={{ m: 1, minWidth: 180}} style={{width:"180px",position:"relative",left:"790px",bottom:"56px"}}>
+              <FormControl sx={{ m: 1, minWidth: 180}} style={{width:"180px",position:"relative",left:" 60px",bottom:" "}}>
             <InputLabel
               id="demo-simple-select-helper-label"
               size="small"
@@ -190,7 +188,7 @@ const Login = ()=>
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <FormControl sx={{ m: 1, minWidth: 200  }}  style={{width:"180px",position:"relative",left:"790px",bottom:"56px"}}>
+          <FormControl sx={{ m: 1, minWidth: 200  }}  style={{width:"180px",position:"relative",left:"60px ",bottom:" "}}>
             <InputLabel>   Swipe Status </InputLabel>
              
 
@@ -218,7 +216,7 @@ const Login = ()=>
                         width:'120px',
                         color:"white",
                         position:"relative",
-                        bottom:" 20px ",
+                        top:" 10px  ",
                         left:"20px",
                        backgroundColor:"#20ad96",
                       
@@ -228,7 +226,7 @@ const Login = ()=>
                   width:'220px',
                   color:"white",
                   position:"relative",
-                  bottom:" 20px ",
+                  top:" 10px  ",
                   left:"40px",
                   backgroundColor:"#20ad96"}}>
                   Generate Excel Report</Button>
@@ -239,6 +237,7 @@ const Login = ()=>
      <MforgotSwipe />
      
     </div>:'' }
+    </Box>
     </div>
  
   

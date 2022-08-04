@@ -6,11 +6,10 @@ export default function SimpleMediaQuery()
  {
  
   return(
-    <Grid container  direction="column"  alignItems="center" justify="center"  spacing={5} style={{minHeight:"100vh"}}> 
+    <Grid container  direction="column"  alignItems="center" justify="center"  spacing={5} style={{minHeight:"100vh"}} > 
     
-    <Grid item style={{border:"1px  solid gray",width:"200px",height:"200px"}}   className="SimpleMediaQuery">
-    <Login />
-    </Grid>
+     <Login />
+     
  
  </Grid>
   );
