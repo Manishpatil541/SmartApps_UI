@@ -42,8 +42,9 @@ export default function RequirementDialog() {
 
     return (
         <div>
-            <Fab onClick={handleClickOpen}
-                sx={{ marginTop: "0px", marginBottom: "8px" }}
+            <Fab
+                onClick={handleClickOpen}
+                sx={{ marginTop: "0px", marginBottom: "8px", zIndex: 0 }}
                 size='medium'
                 color="secondary"
                 variant="extended">
