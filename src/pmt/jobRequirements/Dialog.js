@@ -8,15 +8,12 @@ import DialogTitle from '@mui/material/DialogTitle';
 import Slide from '@mui/material/Slide';
 import Fab from '@mui/material/Fab';
 import AddIcon from '@mui/icons-material/Add';
-import { Typography } from '@mui/material';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 import { FormControl } from '@mui/material';
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-
 
 
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -45,8 +42,11 @@ export default function RequirementDialog() {
 
     return (
         <div>
-
-            <Fab onClick={handleClickOpen} sx={{ marginTop: "0px", marginBottom: "8px" }} size='medium' color="secondary" variant="extended">
+            <Fab onClick={handleClickOpen}
+                sx={{ marginTop: "0px", marginBottom: "8px" }}
+                size='medium'
+                color="secondary"
+                variant="extended">
                 <AddIcon sx={{ mr: 0.7 }} />
                 POST
             </Fab>
@@ -59,7 +59,15 @@ export default function RequirementDialog() {
                 aria-describedby="alert-dialog-slide-description"
             >
                 <Box sx={{ backgroundColor: " " }}>
-                    <DialogTitle sx={{ backgroundColor:"#d1c4e9", marginLeft:"22px", marginRight:"22px", marginTop:"10px", borderRadius:"15px" }} id="customized-dialog-title" onClose={handleClose}>
+                    <DialogTitle
+                        sx={{
+                            backgroundColor: "#d1c4e9",
+                            marginLeft: "22px",
+                            marginRight: "22px",
+                            marginTop: "10px",
+                            borderRadius: "15px"
+                        }} id="customized-dialog-title"
+                        onClose={handleClose}>
                         Requirement  Details
                     </DialogTitle>
 
@@ -99,7 +107,6 @@ export default function RequirementDialog() {
                             multiline
                             rows={2}
                             variant="outlined" />
-                        <TextField sx={{ marginTop: "10px" }} size='small' fullWidth id="outlined-basic" label="Date" variant="outlined" />
                         <FormControl sx={{ marginTop: "10px" }} fullWidth size="small">
                             <LocalizationProvider dateAdapter={AdapterDateFns}>
                                 <DateTimePicker

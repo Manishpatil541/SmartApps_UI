@@ -2,6 +2,7 @@
  [
     
     {
+        "id":"1",
         "title": "React JS Developper",
         "Recriter Details":"Smart Enovations India Pvt Ltd",
         "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs fdesign and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile appdesign and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile appor web and mobile apps",
@@ -9,27 +10,62 @@
         "date": "05-08-2022"
     },
     {
-        "title":"React JS Developper",
+        "id":"2",
+        "title":"UI/UX Developper",
         "Recriter Details":"Smart Enovations India Pvt Ltd",
         "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
         "tools": "React JS, HTML, CSS",
         "date":  "06-08-2022"
     },
     {
-        "title": "React JS Developper",
+        "id":"3",
+        "title": "Django Backend Developper",
         "Recriter Details":"Smart Enovations India Pvt Ltd",
         "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
         "tools": "React JS, HTML, CSS",
         "date": "07-08-2022"
     },
     {
+        "id":"4",
         "title":"React JS Developper",
         "Recriter Details":"Smart Enovations India Pvt Ltd",
         "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
         "tools": "React JS, HTML, CSS",
         "date":  "08-08-2022"
+    },
+    {
+        "id":"3",
+        "title": "UI/UX Developper",
+        "Recriter Details":"Smart Enovations India Pvt Ltd",
+        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
+        "tools": "React JS, HTML, CSS",
+        "date": "09-08-2022"
+    },
+    {
+        "id":"4",
+        "title":"React JS Developper",
+        "Recriter Details":"Smart Enovations India Pvt Ltd",
+        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
+        "tools": "React JS, HTML, CSS",
+        "date":  "10-08-2022"
+    }
+    ,
+    {
+        "id":"3",
+        "title": "React JS Developper",
+        "Recriter Details":"Smart Enovations India Pvt Ltd",
+        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
+        "tools": "React JS, HTML, CSS",
+        "date": "11-08-2022"
+    },
+    {
+        "id":"4",
+        "title":"Django Backend Developper",
+        "Recriter Details":"Smart Enovations India Pvt Ltd",
+        "description": "A React developer is responsible for the design and UI components using React, a front-end JavaScript library. They develop and maintain UIs for web and mobile apps",
+        "tools": "React JS, HTML, CSS",
+        "date":  "12-08-2022"
     }
 ]
-
 
 
