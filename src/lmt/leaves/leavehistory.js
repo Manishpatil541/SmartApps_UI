@@ -44,20 +44,7 @@ export default function LeaveHistory() {
         }}
       />
       <TableContainer component={Paper} style={{width:"1500px"}}>
-        {/* <Typography
-          style={{
-            padding: 5,
-            width: "15%",
-             textalign: "center",
-            marginLeft: "40%",
-            fontWeight: "600",
-            color: "black",
-          }}
-          gutterbottom
-          variant="h5"
-        >
-          Leave History
-        </Typography> */}
+       
 
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
