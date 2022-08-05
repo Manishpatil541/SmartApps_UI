@@ -14,11 +14,11 @@ import Chip from '@mui/material/Chip';
 export default function Timesheetemployee() {
  
   return (
-    <div  style={{position:"relative",left:"30px"}}>
-      <Card sx={{boxShadow:"2px 2px 2px 2px #888888",marginRight:"300px",width:"100%"}}>
+    <div>
+      {/* <Card sx={{boxShadow:"2px 2px 2px 2px #888888",marginRight:"300px",width:"100%"}}> */}
        <Chip label="Employee Timesheet" variant="outlined"  style={{marginLeft:"43%",width:"240px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600" }}/>
-      <TableContainer component={Paper} style={{width:"1970px"}}>
+      <TableContainer component={Paper} style={{width:"1570px"}}>
         
         <Table sx={{ minWidth: 850 }} aria-label="simple table">
           <TableHead>
@@ -110,7 +110,7 @@ export default function Timesheetemployee() {
           </TableHead>
         </Table>
       </TableContainer>
-      </Card>
+      {/* </Card> */}
     </div>
   );
 }

@@ -8,15 +8,14 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Link from "@mui/material/Link";
 import RemoveIcon from "@mui/icons-material/Remove";
-import SimpleMediaQuery from "../Forgotswipe/SimpleMediaQuery";
+import ButtonAppBar from "./Appbar";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 import { useNavigate } from "react-router-dom";
-import Grid from '@mui/material/Grid';
-import Paper from '@mui/material/Paper';
+
 
 
 
@@ -35,16 +34,12 @@ const navigate = useNavigate();
   const [eleaves, seteleaves] = useState(true);
  
   return (
-     
-       <Grid container >
-       <Grid item xs={12 } >
-       <SimpleMediaQuery   />
-        </Grid>
-        <Grid item xs={8}>
-        <Card
+    <div style={{ height: "936px" ,overflowY:"hidden"}}>
+      <ButtonAppBar />
+      <Card
         sx={{
           width: "270px",
-          height: "86%",
+          height: "100%",
           border: "2px solid #f3e5f5",
         
       
@@ -74,7 +69,7 @@ const navigate = useNavigate();
 
             <Button variant="Outlined" onClick={()=> navigate("/lmt/timesheet ")} style={{position:"relative",width:"180px"}}>Timesheet</Button>
 
-            <Button variant="Outlined" onClick={()=> navigate("/lmt/simpleMediaQuery")} style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
+            <Button variant="Outlined" onClick={()=> navigate("/lmt/india ")} style={{position:"relative",width:"180px",right:"10px"}}> Holiday</Button>
           </div>
         ) : (
           ""
@@ -99,12 +94,6 @@ const navigate = useNavigate();
           </div>
         ) :''}
       </Card>
-        </Grid>
-      
-         
-      </Grid>
-       
-       
-    
+    </div>
   );
 }

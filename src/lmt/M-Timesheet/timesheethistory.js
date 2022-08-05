@@ -15,12 +15,12 @@ import Button from '@mui/material/Button';
 export default function Timesheethistory()
 {
     return(
-       <div  className="compoffhistory">
+       <div>
  
       <Box sx={{ width: '90%' }}>
  
-     <TableContainer component={Paper} style={{width:"1400px",marginTop:"170px",
-     position:"relative",right:"140px"}}>
+     <TableContainer component={Paper} style={{width:"1400px",marginTop:"80px",
+     position:"relative",left:"20px"}}>
         
         <Table>
           <TableHead>

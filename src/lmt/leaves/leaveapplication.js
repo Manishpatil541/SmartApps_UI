@@ -55,7 +55,7 @@ export default function CreateLeaves() {
     <Box sx={{ width: "90%",left:"280px" ,position:"relative",bottom:"850px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
-          sx={{ marginLeft: "35%" }}
+          sx={{ left:"590px",position:"relative" }}
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
@@ -65,8 +65,8 @@ export default function CreateLeaves() {
           <Tab
             sx={{
               borderRadius: "15px",                  //#eceff1
-              marginRight: "10px",
-              fontWeight: "600px",
+              // marginRight: "10px",
+              // fontWeight: "600px",
                 }}
             label="Leave Application"
             {...a11yProps(0)}

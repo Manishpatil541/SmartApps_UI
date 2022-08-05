@@ -26,15 +26,17 @@ export default function LeaveHistory() {
   // console.log(res
 
   return (
-    <div style={{position:"relative",top:"100px",}}>
-       <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}> 
+    <div style={{}}>
+       {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
     
       <Chip
         label=" Leave History"
         
         variant="outlined"
         style={{
-          marginLeft: "38%",
+          // marginLeft: "38%",
+          left:"620px",
+          position:"relative",
           width: "240px",
           marginBottom: "10px",
           fontSize: "20px",
@@ -123,7 +125,7 @@ export default function LeaveHistory() {
           </TableBody>
         </Table>
       </TableContainer>
-       </Card> 
+       {/* </Card>  */}
     </div>
   );
 }

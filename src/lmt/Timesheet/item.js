@@ -11,7 +11,7 @@ import TextareaAutosize from '@mui/material/TextareaAutosize';
 
 export default function Item(){
     return(
-        <div>
+        <div style={{top:"20px",position:"relative"}}>
              <TableContainer component={Paper} sx={{width:"100%"}}>       
         
         <Table sx={{minWidth:900 }} >

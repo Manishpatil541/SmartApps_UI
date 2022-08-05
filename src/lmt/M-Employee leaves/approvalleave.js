@@ -197,7 +197,7 @@ export default function Approvalleave() {
                                       
             </Box>
             <div>
-            {/* <Approvalhistory/> */}
+            <Approvalhistory/>
             </div>
         </div>
       
