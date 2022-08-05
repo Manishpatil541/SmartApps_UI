@@ -51,7 +51,8 @@ export default function Leavereports() {
               label="Employee Leave Reports"
               variant="outlined"
               style={{
-                marginLeft: "40%",
+                position:"relative",
+                left:"540px",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",

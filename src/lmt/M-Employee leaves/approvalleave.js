@@ -52,7 +52,8 @@ export default function Approvalleave() {
           label="Employee Leave Approvals"
           variant="outlined"
           style={{
-            marginLeft: "40%",
+            position:"relative",
+            left:"490px",
             width: "340px",
             marginBottom: "10px",
             fontSize: "20px",

@@ -82,10 +82,10 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function Field() {
     return (
-        <Card style={{ maxWidth: 2000, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}>
+        // <Card style={{ maxWidth: 2000, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}>
         <Box sx={{ flexGrow: 1 }}>
       <Grid container spacing={1}>
-        <Grid item xs={1}>
+        <Grid item xs={1.5}>
           <Item>Leave Requested</Item>
         </Grid>
         <Grid item xs={0}>
@@ -97,7 +97,7 @@ export default function Field() {
         <Grid item xs={1}>
           <Item3>Hours Filled</Item3>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={1.5}>
           <Item4>Hours Not Filled</Item4>
         </Grid>
         <Grid item xs={0}>
@@ -114,7 +114,7 @@ export default function Field() {
         </Grid>
       </Grid>
     </Box>
-    </Card>
+    // </Card>
     )
 
     }

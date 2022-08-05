@@ -52,7 +52,7 @@ export default function CreateLeaves() {
 
   return (
     // <div className="leave1"> 
-    <Box sx={{ width: "90%",left:"280px" ,position:"relative",bottom:"850px" }}>
+    <Box sx={{ width: "90%",left:"280px" ,position:"relative",bottom:"420px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           sx={{ left:"590px",position:"relative" }}

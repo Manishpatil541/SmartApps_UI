@@ -39,7 +39,8 @@ export default function Wisetimesheet() {
               label="Employee wise sheet"
               variant="outlined"
               style={{
-                marginLeft: "40%",
+                position:"relative",
+                left:"530px",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",

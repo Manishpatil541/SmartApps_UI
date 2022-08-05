@@ -17,7 +17,7 @@ export default function Approvalhistory()
     return(
        <div>
  
-      <Box sx={{ width: '90%' }}>
+      <Box sx={{ width: '90%'}}>
  
      <TableContainer component={Paper} style={{width:"1400px",marginTop:"50px",
      position:"relative"}}>
@@ -33,37 +33,37 @@ export default function Approvalhistory()
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap" }}
               >
                 From Date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap" }}
               >
                 To Date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap"}}
               >
                Leave Requested By
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap" }}
               >
                Employee Id
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" ,whiteSpace:"nowrap"}}
               >
                 Leave Type
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap" }}
               >
                Leave Status
               </TableCell>
@@ -75,19 +75,19 @@ export default function Approvalhistory()
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap" }}
               >
                 User Comment
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap" }}
               >
                 Leave Ava
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap" }}
               >
                 Manager Comment
               </TableCell>

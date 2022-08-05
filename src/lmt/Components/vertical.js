@@ -34,7 +34,8 @@ const navigate = useNavigate();
   const [eleaves, seteleaves] = useState(true);
  
   return (
-    <div style={{ height: "936px" ,overflowY:"hidden"}}>
+    
+    <div style={{ height: "100%" ,overflow:"hidden",width:"100%",position: "relative"}}>
       <ButtonAppBar />
       <Card
         sx={{
@@ -61,7 +62,7 @@ const navigate = useNavigate();
         </Button>
         {enable == true ? (
           <div>
-            <Button     onClick={() => navigate("/lmt/createleaves" )}         variant="Outlined"   style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
+            <Button     onClick={() => navigate("/lmt/createleaves" )} variant="Outlined" style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
 
             <Button variant="Outlined"   onClick={() => navigate("/lmt/applycompoff" )}  style={{position:"relative",width:"180px",right:"5px"}} > Compoff </Button>
 

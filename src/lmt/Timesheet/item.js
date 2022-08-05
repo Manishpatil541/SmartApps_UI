@@ -12,9 +12,9 @@ import TextareaAutosize from '@mui/material/TextareaAutosize';
 export default function Item(){
     return(
         <div style={{top:"20px",position:"relative"}}>
-             <TableContainer component={Paper} sx={{width:"100%"}}>       
+             <TableContainer component={Paper} >       
         
-        <Table sx={{minWidth:900 }} >
+        <Table sx={{minWidth:1300 }} >
           <TableHead >
             <TableRow style={{ backgroundColor: "#eceff1" }}>
                 <TableCell
@@ -25,19 +25,19 @@ export default function Item(){
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", }}
+                sx={{ fontWeight: "600", color: "black",width:"300px",whiteSpace:"nowrap" }}
               >
                 project code
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", }}
+                sx={{ fontWeight: "600", color: "black",whiteSpace:"nowrap" }}
               >
                 part no
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", }}
+                sx={{ fontWeight: "600", color: "black" }}
               >
                activities
               </TableCell>
@@ -49,19 +49,19 @@ export default function Item(){
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600", color: "black",whiteSpace:"nowrap" }}
               >
                 start date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600", color: "black",whiteSpace:"nowrap" }}
               >
                end date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600", color: "black"}}
               >
                status
               </TableCell>

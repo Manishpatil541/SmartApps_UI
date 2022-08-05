@@ -39,7 +39,8 @@ export default function Timesheetreports() {
               label="Timesheet Reports"
               variant="outlined"
               style={{
-                marginLeft: "35%",
+                position:"relative",
+                left:"580px",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",

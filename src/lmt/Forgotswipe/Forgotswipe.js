@@ -63,7 +63,7 @@ export default function Swipe() {
        
         <TabPanel value={value} index={0}>
         <div className="row" 
-        style={{maxWidth:" %",position:"relative",left:" ",top:" "}}
+        style={{maxWidth:" %",position:"relative",}}
         >
           <div className=" row" style={{margin:"20px"}}>
              

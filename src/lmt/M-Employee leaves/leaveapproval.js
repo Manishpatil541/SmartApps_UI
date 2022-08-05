@@ -101,12 +101,12 @@ export default function Leaveapproval() {
         width: "80%",
         marginLeft: "280px",
         position: "relative",
-        bottom: "850px",
+        bottom: "430px",
       }}
     >
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
-          sx={{ marginLeft: "30%" }}
+          sx={{ position:"relative",left:"300px" }}
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
