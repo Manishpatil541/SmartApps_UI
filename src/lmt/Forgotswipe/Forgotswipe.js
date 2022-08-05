@@ -57,15 +57,15 @@ export default function Swipe() {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
+console.log("called")
   return (
     <div>
        
         <TabPanel value={value} index={0}>
         <div className="row" 
-        style={{maxWidth:" %",position:"relative",left:" ",top:" "}}
+       
         >
-          <div className=" row" style={{margin:"20px"}}>
+          <div className=" row" >
              
           
           <div className="col"

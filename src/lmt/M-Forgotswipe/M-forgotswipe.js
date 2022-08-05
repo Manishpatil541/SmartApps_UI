@@ -26,10 +26,10 @@ import Grid from '@mui/material/Grid';
 
 
 export default function MForgotSwipe() {
-
+  const [projectName, setProjectName] = React.useState("");
   return (
-    <div   >
-      <Chip
+    <div  style={{position:""}} >
+      {/* <Chip
         label="Forgot Swipe"
         variant="outlined"
         style={{
@@ -41,45 +41,10 @@ export default function MForgotSwipe() {
           fontSize: "20px",
           fontWeight: "600",
         }}
-      />
-
-      <Grid container direction="row" alignItems="center" justify="center" spacing={1}  >
-        <Login />
-      </Grid>
-
-
-    </div>
-  )
-}
-const Login = () => {
-  const [Fromdate, setFromdate] = useState(null);
-  const [Todate, setTodate] = useState(null);
-  const [projectName, setProjectName] = React.useState("");
-  const [value, setValue] = React.useState(0);
-  const [enable, setEnable] = React.useState(false);
-
-  const handleChange4 = (event, value) => {
-    setValue(value);
-  };
-
-
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
-  const handleChange1 = (newValue) => {
-    setFromdate(newValue);
-  };
-
-  const handleChange2 = (newValue) => {
-    setTodate(newValue);
-  };
-
-  return (
-    <div>
-      <Box sx={{ padding: "60px ", alignContent: "center", width: "100%", marginTop: "10px", backgroundColor: "#f5f5f5", borderRadius: "15px", position: "relative", left: "280px" }}>
-
-        <Grid container direction="row" alignItems="center" justify="center" >
-          <FormControl sx={{ m: 1, minWidth: 180 }} >
+      /> */}
+ <Grid container     >
+       <Grid item xs={2 }  >
+       <FormControl sx={{ m: 1, minWidth: 180 }} >
             <InputLabel
               size="small"
             >
@@ -106,7 +71,10 @@ const Login = () => {
               <MenuItem value={"ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <FormControl sx={{ m: 1, minWidth: 180 }}>
+         
+   </Grid>
+   <Grid item xs={1}>
+   <FormControl sx={{ m: 1, minWidth: 180 }}>
             <InputLabel
               size="small"
             >
@@ -133,110 +101,8 @@ const Login = () => {
               <MenuItem value={"ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-
-              variant="outlined"
-              size="small"
-              label="From Date"
-              value={Fromdate}
-
-              // onChange={(e) => setTodate(e.target.value)}
-              onChange={handleChange1}
-              renderInput={(params) => <TextField size="small" style={{ width: "180px", position: "relative", left: "20px" }}{...params} />}
-              required
-            />
-          </LocalizationProvider>
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-
-              variant="outlined"
-              size="small"
-              label="To Date"
-              value={Todate}
-
-              // onChange={(e) => setTodate(e.target.value)}
-              onChange={handleChange2}
-              renderInput={(params) => <TextField size="small" style={{ width: "180px", position: "relative", left: "40px" }}{...params} />}
-              required
-            />
-          </LocalizationProvider>
-          <FormControl sx={{ m: 1, minWidth: 180 }} style={{ width: "180px", position: "relative", left: " 60px", bottom: " " }}>
-            <InputLabel
-              id="demo-simple-select-helper-label"
-              size="small"
-            >
-              Select Employee
-            </InputLabel>
-
-            <Select
-              value={projectName}
-              label="Project Name"
-              size="small"
-              onChange={e => setProjectName(e.target.value)}
-
-            >
-
-              <MenuItem value=""></MenuItem>
-              <MenuItem value={"In-Time"} >In-Time</MenuItem>
-
-              <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
-
-              <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={"ODD"}>ODD</MenuItem>
-            </Select>
-          </FormControl>
-          <FormControl sx={{ m: 1, minWidth: 200 }} style={{ width: "180px", position: "relative", left: "60px ", bottom: " " }}>
-            <InputLabel>   Swipe Status </InputLabel>
-
-
-            <Select
-
-              value={projectName}
-
-              label="Project Name"
-              size="small"
-              onChange={e => setProjectName(e.target.value)}>
-
-              <MenuItem value=""></MenuItem>
-              <MenuItem value={"In-Time"} >In-Time</MenuItem>
-
-              <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
-
-              <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={"ODD"}>ODD</MenuItem>
-            </Select>
-          </FormControl>
-        </Grid>
-        <Button
-          onClick={() => setEnable(!enable)}
-          style={{
-            width: '120px',
-            color: "white",
-            position: "relative",
-            top: " 10px  ",
-            left: "20px",
-            backgroundColor: "#20ad96",
-
-          }}>Submit</Button>
-
-        <Button style={{
-          width: '220px',
-          color: "white",
-          position: "relative",
-          top: " 10px  ",
-          left: "40px",
-          backgroundColor: "#20ad96"
-        }}>
-          Generate Excel Report</Button>
-        {enable === true ?
-          <div>
-
-
-            <MforgotSwipe />
-
-          </div> : ''}
-      </Box>
+   </Grid>
+   </Grid>
     </div>
 
 
