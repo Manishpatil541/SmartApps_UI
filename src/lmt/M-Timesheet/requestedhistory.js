@@ -19,7 +19,7 @@ export default function Requestedhistory()
  
       <Box sx={{ width: '90%' }}>
  
-     <TableContainer component={Paper} style={{width:"1500px",marginTop:"170px",
+     <TableContainer component={Paper} style={{width:"1400px",marginTop:"170px",
      position:"relative",right:"150px"}}>
         
         <Table>

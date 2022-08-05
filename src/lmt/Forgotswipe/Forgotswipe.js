@@ -53,19 +53,19 @@ function a11yProps(index) {
 
 export default function Swipe() {
   const [value, setValue] = React.useState(0);
-
+ 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-console.log("called")
+
   return (
     <div>
        
-        <TabPanel value={value} index={0}>
+         <TabPanel value={value} index={0}>
         <div className="row" 
-       
+        style={{maxWidth:" %",position:"relative",left:" ",top:" "}}
         >
-          <div className=" row" >
+          <div className=" row" style={{margin:"20px"}}>
              
           
           <div className="col"
@@ -86,11 +86,12 @@ console.log("called")
           </div>
           </div> 
         
-        {/* <div style={{marginTop:20}}>
-     <LeaveHistory/>
-      { </div> */}
-  </div>
-      </TabPanel> 
+        <div style={{marginTop:20}}>
+     {/* <LeaveHistory/> */}
+    </div> 
+   </div>
+      </TabPanel>  
+      
    
     </div>
      

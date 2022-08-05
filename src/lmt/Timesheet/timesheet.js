@@ -6,6 +6,7 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Date from "./date"
 import Field from './field'
+import Item from './item'
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -61,7 +62,7 @@ function a11yProps(index) {
         <Date/>
       </TabPanel>
       <TabPanel value={value} index={1}>
-        Item Two
+        {/* <Item/> */}
       </TabPanel>
       <TabPanel value={value} index={2}>
         Item Three

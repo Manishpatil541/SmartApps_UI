@@ -22,11 +22,11 @@ export default function LeaveAvailability() {
   }, []);
   // console.log(res)
   return (
-    <div  style={{position:"relative",left:"70px"}}>
-      <Card sx={{boxShadow:"5px 10px 18px #888888",marginRight:"300px"}}>
-       <Chip label=" Leave Availability" variant="outlined"  style={{marginLeft:"43%",width:"240px",
-      marginBottom:"10px",fontSize:"20px",fontWeight:"600" }}/>
-      <TableContainer component={Paper} style={{width:"1370px"}}>
+    <div  style={{}}>
+      {/* <Card sx={{boxShadow:"5px 10px 18px #888888",marginRight:"300px"}}> */}
+       <Chip label=" Leave Availability" variant="outlined"  style={{width:"240px",left:"620px",
+     position:"relative", marginBottom:"10px",fontSize:"20px",fontWeight:"600" }}/>
+      <TableContainer component={Paper} style={{width:"1470px"}}>
         
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
@@ -83,7 +83,7 @@ export default function LeaveAvailability() {
           </TableBody>
         </Table>
       </TableContainer>
-      </Card>
+      {/* </Card> */}
     </div>
   );
 }

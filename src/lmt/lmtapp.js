@@ -62,12 +62,8 @@ import Compoffapply from './compoff/compoffapply'
 import Availcompoff from './compoff/availcompoff'
 import Compoffavailability from './compoff/compoffavailability'
 import Employeetimesheet from './M-Timesheet/employeetimesheet'
-
-
-
 import { Component } from "react";
 import MforgotSwipe from "./M-Forgotswipe/Swipehistory"
-import SimpleMediaQuery from "./Forgotswipe/SimpleMediaQuery"
 import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
 
@@ -83,9 +79,9 @@ function LmtApp() {
               {/* <Box sx={{ position: "absolute", top: 0, width: "100%" }}> */}
                 <Header />
               {/* </Box> */}
-              {/* <Box mt="62px" ml="20px"> */}
-                <Outlet />
-              {/* </Box> */}
+             <Box  sx={{position:"relative",bottom:"360px"}} ml="320px"> 
+                <Outlet    />
+                </Box> 
             </>
           }
         >
@@ -95,12 +91,11 @@ function LmtApp() {
           <Route path="timesheet" element={<Timesheet />} />
 
           <Route path="Swipe" element={<Swipe />} />
-          <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} />
+          <Route path="EmpolyeeSearch" element={<EmpolyeeSearch />} /> 
 
-          {/* <Route path="MForgotSwipe" element={<MForgotSwipe />} /> */}
+  
           <Route path="leaveapproval" element={<Leaveapproval />} />
-          {/* <Route path="Mcompoff" element={<Mcompoff />} /> */}
-          {/* <Route path="fullday" element={< Fullday />} /> */}
+ 
           <Route path="inTime" element={< InTime />} />
           <Route path="outtime" element={< Outtime />} />
           <Route path="inout" element={< InOuttime />} />
@@ -113,17 +108,15 @@ function LmtApp() {
           <Route path="Mcompoffleavereport" element={< Mcompoffleavereport />} />
           <Route path="employeetimesheet" element={<Employeetimesheet />} />
 
-          {/* <Route path="leave" element={<LeaveHistory />} /> */}
-          {/* <Route path="halfday" element={< Halfday />} /> */}
-          {/* <Route path="leaveavavailability" element={<LeaveAvailability />} /> */}
+     
           <Route path="compoffapply" element={<Compoffapply />} />
           <Route path="availcompoff" element={<Availcompoff />} />
           <Route path="compoffavailability" element={<Compoffavailability />} />
           <Route path="MforgotSwipe" element={<MforgotSwipe />} />
           <Route path="leaveHistory" element={<LeaveHistory />} />
-          {/* <Route path="Mcompoffhistory" element={<Mcompoffhistory />} /> */}
+ 
           <Route path="leaveHistory" element={<LeaveHistory />} />
-          <Route path="simpleMediaQuery" element={<SimpleMediaQuery />} />
+          
 
 
         </Route>

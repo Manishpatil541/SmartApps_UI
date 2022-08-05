@@ -87,13 +87,13 @@ export default function Leaveapproval() {
     setTodate(newValue);
   };
 
-  const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-    ...theme.typography.body2,
-    padding: theme.spacing(1),
-    textAlign: "center",
-    color: theme.palette.text.secondary,
-  }));
+  // const Item = styled(Paper)(({ theme }) => ({
+  //   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
+  //   ...theme.typography.body2,
+  //   padding: theme.spacing(1),
+  //   textAlign: "center",
+  //   color: theme.palette.text.secondary,
+  // }));
 
   return (
     <Box
@@ -102,6 +102,7 @@ export default function Leaveapproval() {
         marginLeft: "280px",
         position: "relative",
         bottom: "850px",
+        top:"100px"
       }}
     >
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -118,7 +119,7 @@ export default function Leaveapproval() {
       </Box>
       <TabPanel value={value} index={0}>
         <Approvalleave/>
-        <Approvalhistory />
+        
       </TabPanel>
       <TabPanel value={value} index={1}>
         <Leavereports />

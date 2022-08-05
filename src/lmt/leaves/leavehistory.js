@@ -14,7 +14,7 @@ import { Card } from "@mui/material";
 const leaveService = new LeaveService();
 
 export default function LeaveHistory() {
-  console.log("called")
+  console.log("calledfdd")
   const [Leavedetails, setLeaveDetails] = React.useState([]);
 
   React.useEffect(() => {
@@ -26,15 +26,17 @@ export default function LeaveHistory() {
   // console.log(res
 
   return (
-    <div style={{position:"relative",top:"100px",}}>
-       <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}> 
+    <div style={{}}>
+       {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
     
       <Chip
         label=" Leave History"
         
         variant="outlined"
         style={{
-          marginLeft: "38%",
+          // marginLeft: "38%",
+          left:"620px",
+          position:"relative",
           width: "240px",
           marginBottom: "10px",
           fontSize: "20px",
@@ -44,20 +46,7 @@ export default function LeaveHistory() {
         }}
       />
       <TableContainer component={Paper} style={{width:"1500px"}}>
-        {/* <Typography
-          style={{
-            padding: 5,
-            width: "15%",
-             textalign: "center",
-            marginLeft: "40%",
-            fontWeight: "600",
-            color: "black",
-          }}
-          gutterbottom
-          variant="h5"
-        >
-          Leave History
-        </Typography> */}
+       
 
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
@@ -136,7 +125,7 @@ export default function LeaveHistory() {
           </TableBody>
         </Table>
       </TableContainer>
-       </Card> 
+       {/* </Card>  */}
     </div>
   );
 }

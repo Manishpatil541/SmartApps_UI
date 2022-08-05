@@ -88,7 +88,7 @@ const Header = () => {
   // const end = <InputText placeholder="Search" type="text" />;
 
   return (
-    <div>
+    <div  >
        
         {/* <Menubar model={items} start={start}  /> */}
  
