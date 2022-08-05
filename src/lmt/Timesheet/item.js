@@ -19,103 +19,103 @@ export default function Item(){
             <TableRow style={{ backgroundColor: "#eceff1" }}>
                 <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", }}
               >
              project
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", }}
               >
                 project code
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", }}
               >
                 part no
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px",width:"50%" }}
+                sx={{ fontWeight: "600", color: "black", }}
               >
                activities
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black"}}
               >
                est.hours
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black" }}
               >
                 start date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black" }}
               >
                end date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black" }}
               >
                status
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black" }}
               >
                 monday
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black" }}
               >
                 tuesday
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black" }}
               >
                 wednesday
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black" }}
               >
                 thursday
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black",  }}
               >
                 friday
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black",  }}
               >
                 saturday
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", }}
               >
                 sunday
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", }}
               >
                 total
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black",}}
               >
                 Action
               </TableCell>
@@ -125,23 +125,23 @@ export default function Item(){
                         
                        
                         <TableRow>
-                            <TableCell sx={{ fontSize: "16px"  }}><Select id="outlined-basic"
+                            <TableCell ><Select id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} ><Select id="outlined-basic"
+                            <TableCell  ><Select id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} ><Select id="outlined-basic"
+                            <TableCell  ><Select id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}  ><Select id="outlined-basic"
+                            <TableCell  ><Select id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}><TextField id="outlined-basic"
+                            <TableCell ><TextField id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}><TextField id="outlined-basic"
+                            <TableCell ><TextField id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}><TextField id="outlined-basic"
+                            <TableCell ><TextField id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}><Select id="outlined-basic"
+                            <TableCell ><Select id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>
+                            <TableCell>
                                           <TextareaAutosize
                                          aria-label="minimum height"
                                              minRows={3}
