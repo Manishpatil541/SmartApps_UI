@@ -20,6 +20,7 @@ import { Container, Typography, TableContainer, TableHead, Button, FormControl }
 import { InputLabel, MenuItem, Select, TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import CompoffHistory from "../M_Compoff/compoffhistory"
+ 
 
  
 export default function Mcompoffleaveapprovals() 
@@ -47,10 +48,12 @@ const [projectName, setProjectName] = React.useState("");
   return (
     <div  > 
    
-    <Box sx={{ padding: "10px", alignContent:"center",  marginTop: "10px", borderRadius: "15px" ,boxShadow:"2px 2px 2px  2px #888888",width:"1000px",marginLeft:"100px"}}>
-                <Grid container spacing={1}>
-                    <Grid item xs={1.7} style={{position:"relative",left:"40px"}}>
-                    <Typography>Search Employee</Typography>
+   
+         <Box sx={{ flexGrow: 1 }}   >
+        <Grid container spacing={2} style={{   boxShadow: "5px 10px 18px #888888", height: "180px",width:"100%" }}>
+          <Grid item xs={2.8} >
+           
+         
               <TextField
                 sx={{ fullWidth: true }}
                 variant="outlined"
@@ -61,14 +64,15 @@ const [projectName, setProjectName] = React.useState("");
                 // onChange={(e) => setSelectType(e.target.value)}
                 required
               />
+
+      <h6  style={{position:"fixed",left:"580px",bottom:"530px"}}>or</h6>
+          </Grid>
            
-  
-                    </Grid>
-                    <h6 style={{textAlign:"center",position:"relative",top:" 40px",left:"50px"}}>or</h6>
-                    <Grid item xs={1.7}>
-                    <TextField
+          <Grid item xs={2.8}>
+      
+          <TextField
                 sx={{ fullWidth: true }}
-                style={{position:"relative",left:" ",top:" 26px",left:"60px"}}
+
                 variant="outlined"
                 size="small"
                 name="Search Employee"
@@ -77,47 +81,50 @@ const [projectName, setProjectName] = React.useState("");
                 // onChange={(e) => setSelectType(e.target.value)}
                 required
               />
-                    </Grid>
-
-                    <Grid item xs={1.7}        style={{position:"relative",left:"60px",top:"10px"}}>
-                    <Button  variant="outlined"  
+        
+          </Grid>
+          <Grid item xs={3}>
+             
+          <Button  variant="outlined"  
                       onClick={()=>setEnable(!enable)}  
                     style={{
-                      position:"relative",
-                      top:" 20px",
+                                        
                       width:"200px",
-                      left:"40px",
                       backgroundColor:"#20ad96",
                       color:"white"}}>Search</Button>
-             <Button  variant="outlined"
+           
+          </Grid>
+          <Grid item xs={2.8}>
+     
+          <Button  variant="outlined"
                style={{
-                 position:"relative",
-                 left:"280px",
-                 bottom:"18px",
+              
                  width:"200px" ,
                  backgroundColor:"#20ad96",
                  color:"white"}}>DownLoad</Button> 
-        
-                    </Grid>
+            
+          </Grid>
+          <Grid item xs={2.8}>
 
-                    <Grid item xs={1.7} style={{position:"relative",right:" 400px",top:" 80px"}}>
-                    <Typography>From Date</Typography>
+          
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
-                  sx={{ fullWidth: true }}
+                  sx={{ fullWidth: true,minWidth:"120px" }}
                   variant="outlined"
                   size="small"
                   label="From Date"
                   value={Fromdate}
                   // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange2}
-                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  renderInput={(params) => <TextField   size="small" style={{width:"210px"}}{...params} />}
                   required
                 />
               </LocalizationProvider>
-                    </Grid>
-                    <Grid item xs={1.7}  style={{position:"relative",right:" 360px",top:" 80px"}}>
-                    <Typography>To Date</Typography>
+
+
+          </Grid>
+          <Grid item xs={2.7}>
+        
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
@@ -127,14 +134,14 @@ const [projectName, setProjectName] = React.useState("");
                   value={Todate}
                   // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange2}
-                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  renderInput={(params) => <TextField   size="small" style={{width:"210px"}}{...params} />}
                   required
                 />
               </LocalizationProvider>
-                    </Grid>
 
-                    <Grid item xs={1.7} style={{position:"relative",right:" 330px",top:" 80px"}}>
-                    <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
+          </Grid>
+          <Grid item xs={3}>
+          <FormControl sx={{ m: 1, minWidth: 200  }}  >
             <InputLabel
               id="demo-simple-select-helper-label"
              
@@ -162,9 +169,10 @@ const [projectName, setProjectName] = React.useState("");
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-                    </Grid>
-                    <Grid item xs={1.7} style={{position:"relative",left:" 630px " }}>
-                    <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
+          </Grid>
+
+          <Grid item xs={2.2}>
+          <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
             <InputLabel
               id="demo-simple-select-helper-label"
              
@@ -192,21 +200,18 @@ const [projectName, setProjectName] = React.useState("");
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-                    </Grid>
-                </Grid>
+          </Grid>
+          <Grid item xs={12} style={{position:"relative",top:"40px",right:"40px"}}>
+          {enable === true ?
+          <div>
 
-                <Grid container spacing={1} sx={{ marginTop: "15px" }} >
-                </Grid>
-        
-            
-                {enable===true?
-      <div>
 
-      
-     <CompoffHistory />
-     
-    </div>:'' }
-         </Box>
+            <CompoffHistory />
+
+          </div> : ''}
+        </Grid>
+        </Grid>
+      </Box>
         </div>
   );
 }

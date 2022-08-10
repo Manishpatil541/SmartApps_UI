@@ -67,7 +67,7 @@ export default function Applycompoff() {
   };
 
   return (
-    <Box sx={{ width: "90%",marginLeft:"280px",position:"relative",bottom:"850px" }}>
+    <Box  >
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           sx={{ marginLeft: "35%" }}

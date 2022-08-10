@@ -78,8 +78,8 @@ export default function Mcompoff()
 }
 
   return (
-    <div style={{position:"relative"  ,bottom:"800px"}}> 
-    <Box sx={{ width: '80%' ,marginLeft:"300px",position:"relative",bottom:"60px"}}>
+    <div  > 
+    <Box  >
       <Box sx={{ borderBottom: 1, borderColor: 'divider'}}>
         <Tabs sx={{marginLeft:"30%"}} value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="Employee Compoff Approvals" {...a11yProps(0)} />

@@ -23,11 +23,11 @@ export default function LeaveHistory() {
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
-  // console.log(res
+  
 
   return (
-    <div style={{}}>
-       {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
+    <div  >
+      
     
       <Chip
         label=" Leave History"
@@ -115,8 +115,6 @@ export default function LeaveHistory() {
                   <TableCell align="left">{Leavedetail.to_date}</TableCell>
                   <TableCell align="left">{Leavedetail.leave}</TableCell>
                   <TableCell align="left">{Leavedetail.comment}</TableCell>
-
-                  
                   <TableCell align="left">{Leavedetail.comment}</TableCell>
                   <TableCell align="left">{Leavedetail.comment}</TableCell>
                 </TableRow>

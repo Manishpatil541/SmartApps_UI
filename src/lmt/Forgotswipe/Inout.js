@@ -105,7 +105,7 @@ export default function InOuttime() {
            width:"180px",
            position:"relative",
            left:"40px",
-           bottom:"860px" ,
+      
            padding:"20px",
            fontSize:"20px",
            fontFamily: 'Raleway  Regular',

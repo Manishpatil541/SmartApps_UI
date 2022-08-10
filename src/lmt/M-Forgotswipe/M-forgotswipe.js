@@ -7,7 +7,7 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import { Select } from "@mui/material";
-import { minWidth } from '@mui/system';
+import { minWidth, margin } from '@mui/system';
 import { useState } from 'react';
 import Button from "@mui/material/Button";
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
@@ -49,7 +49,12 @@ export default function MForgotSwipe() {
   };
 
   return (
-    <div    >
+//     xs, extra-small: 0px
+// sm, small: 600px
+// md, medium: 960px
+// lg, large: 1280px
+// xl, extra-large: 1920px
+    <div>
       <Box sx={{ flexGrow: 1 }}   >
         <Grid container spacing={2} style={{ backgroundColor: "#f2f2f2", height: "120px",width:"100%" }}>
           <Grid item xs={2.4} >
@@ -204,14 +209,16 @@ export default function MForgotSwipe() {
               }}> Generate Excel Report</Button>
 
           </Grid>
-        </Grid>
-        {enable === true ?
+          <Grid item xs={12} style={{position:"relative",top:"40px",right:"40px"}}>
+          {enable === true ?
           <div>
 
 
             <MforgotSwipe />
 
           </div> : ''}
+        </Grid>
+        </Grid>
       </Box>
     </div>
   );

@@ -49,10 +49,11 @@ export default function CreateLeaves() {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
+console.log("leave page called 1");
   return (
-    // <div className="leave1"> 
-    <Box sx={{ width: "90%",left:"280px" ,position:"relative",bottom:"850px" }}>
+    <div  > 
+       
+    <Box  >
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           sx={{ left:"590px",position:"relative" }}
@@ -96,6 +97,6 @@ export default function CreateLeaves() {
       </TabPanel>
       
     </Box>
-    // </div>
+    </div>
   );
 }

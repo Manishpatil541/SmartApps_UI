@@ -1,4 +1,4 @@
- import * as React from 'react';
+import * as React from 'react';
 import PropTypes from 'prop-types';
 import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
@@ -62,7 +62,7 @@ export default function InTime() {
   const [open, setOpen] = React.useState(false);
   const [Intime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
-  const [color,setColor]=useState("green");
+   
   
   const handleClickOpen = () => {
     setOpen(true);
@@ -105,7 +105,7 @@ export default function InTime() {
    width:"130px",
    position:"relative",
    left:"380px ",
-   bottom:"860px", 
+    
    fontFamily: 'Raleway  Regular',
    color:"white", 
    backgroundColor:"#57c4be"}} onClick={handleClickOpen}>

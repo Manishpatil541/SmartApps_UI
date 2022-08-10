@@ -99,7 +99,7 @@ export default function Outtime() {
            width:"130px",
            position:"relative",
            left:"200px",
-           bottom:"860px",
+       
            fontFamily: 'Raleway  Regular',
            fontSize:"20px",
            color:"white", 

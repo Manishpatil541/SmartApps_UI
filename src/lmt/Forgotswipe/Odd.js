@@ -103,7 +103,7 @@ export default function ODD() {
           width:"130px",
           position:"relative",
           right:"140px",
-          bottom:"860px", 
+          
            fontFamily: 'Raleway  Regular',
           fontSize:"20px",
           color:"white", 

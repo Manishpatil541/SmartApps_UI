@@ -13,12 +13,12 @@ import Button from '@mui/material/Button';
 export default function CompoffHistory()
 {
     return(
-      <div className="compoffhistory">
+      <div className=" ">
 
     
       <Box sx={{ width: '100%' }}>
  
-      <TableContainer component={Paper} style={{width:"1400px",marginTop:"248px",position:"relative",right:"60px"}}>
+      <TableContainer component={Paper} >
         
         <Table >
           <TableHead>

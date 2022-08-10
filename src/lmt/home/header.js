@@ -6,10 +6,10 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import "./header.css"
 import logo from "../../../src/assets/smartenovations.png"; 
-import Sidebar from '../Components/sidebar' 
+  
 import VerticalTabs from '../Components/vertical'
  
-
+import ButtonAppBar from "../Components/Appbar";
 const Header = () => {
   // const navigate = useNavigate();
   // const items = [
@@ -91,10 +91,9 @@ const Header = () => {
     <div  >
        
         {/* <Menubar model={items} start={start}  /> */}
- 
- {/* <PersistentDrawerLeft/> */}
-   {/* <Sidebar/> */}
-   <VerticalTabs/>
+  
+   {/* <VerticalTabs/> */}
+   <ButtonAppBar/>
     </div>
   );
 };

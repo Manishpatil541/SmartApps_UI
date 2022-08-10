@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -15,12 +15,12 @@ import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 import { useNavigate } from "react-router-dom";
-
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 
 
 export default function VerticalTabs() {
-
+  
 const navigate = useNavigate();
 
 
@@ -33,16 +33,23 @@ const navigate = useNavigate();
   const [manager, setManager] = useState(true);
   const [eleaves, seteleaves] = useState(true);
    
+ 
+   
+   
   return (
-    <div  >
-      <ButtonAppBar />
-      <Card
+ 
+ 
+ 
+    <div >
+      
+     {/* <ButtonAppBar/> */}
+         <Card              
         sx={{
           width: "270px",
           height: "100%",
           border: "2px solid #f3e5f5",
-        
-      
+          display: { xs: 'none', sm: 'block' ,md:'block' ,lg:'block',xl:'block'}
+          
         }}
       >
         <Typography
@@ -90,10 +97,15 @@ const navigate = useNavigate();
 
             <Button variant="Outlined" onClick={()=> navigate("/lmt/Employeetimesheet  ")}  style={{position:"relative",left:"23px"}}>Employee Timesheet</Button>
 
-            <Button variant="Outlined"  onClick={() => navigate("/lmt/simpleMediaQuery" )} style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
+            <Button variant="Outlined"  onClick={() => navigate("/lmt/MforgotSwipe" )} style={{position:"relative",left:"20px"}}>Employee swipe data</Button>
+            <Button variant="Outlined"  onClick={() => navigate("/lmt/responsive" )} style={{position:"relative",left:"20px"}}>Responsive</Button>
+    
           </div>
         ) :''}
-      </Card>
+            
+      </Card>  
+        
+ 
     </div>
   );
 }
