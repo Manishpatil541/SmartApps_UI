@@ -261,10 +261,9 @@ span .p-badge {
 } */
 }
 
-/* @media (max-width:900px){
-  .text
-  {
+ @media (max-width:1600px){
+  .select{
     position: relative;
-    /* right: 150px; */
-  /* }
-} */ 
+    left: 40px;
+  }
+} 

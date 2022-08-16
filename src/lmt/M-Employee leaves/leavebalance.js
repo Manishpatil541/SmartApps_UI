@@ -46,20 +46,20 @@ export default function Leavebalance() {
             /> */}
               <Box sx={{ flexGrow: 1,top:"50px",position:"relative" }} >
       <Grid container spacing={2} className='text'>
-        <Grid    item xs={12} sm={8}   lg={2} xl={2} >
-        <TextField id="outlined-basic" label="Fristname" 
+        <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
+        <TextField id="outlined-basic" label="Fristname/Id" 
                     variant="outlined"/> 
         </Grid>
-        <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
+        {/* <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
             <h6 style={{position:"relative",top:"15px",right:"15px"}}>or</h6>
         </Grid>
         <Grid item xs={12} sm={8} xl={2} lg={2}>
         <TextField  id="outlined-basic" label="Employee Id"
                variant="outlined" />
-        </Grid>
+        </Grid> */}
        
         
-        <Grid item xs={12} sm={8} xl={2} lg={2}  >
+        <Grid item xs={12} sm={8} xl={1.8} lg={2} sx={{top:"6px",position:"relative"}} >
         <FormControl sx={{ minWidth: 220  }}>
             <InputLabel size="small">   Select Leave Type </InputLabel>
              
@@ -82,7 +82,7 @@ export default function Leavebalance() {
             </Select>
           </FormControl>
         </Grid>
-        <Grid item xs={12} sm={8} xl={0.8} lg={1}>
+        <Grid item xs={12} sm={8} xl={2} lg={1} className='select'>
         <Button  
                     //  onClick={()=>setEnable(!enable)}  
                       style={{

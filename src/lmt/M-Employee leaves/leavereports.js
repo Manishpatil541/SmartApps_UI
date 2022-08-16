@@ -64,19 +64,19 @@ export default function Leavereports() {
             </Grid> */}
               <Box sx={{ flexGrow: 1,top:"50px",position:"relative" }}>
       <Grid container spacing={2}  className='text'>
-        <Grid    item xs={12} sm={8}   lg={2} xl={1.8} >
-        <TextField id="outlined-basic" label="Fristname" 
+        <Grid    item xs={12} sm={8}   lg={2} xl={2} >
+        <TextField id="outlined-basic" label="Fristname/Id" 
                     variant="outlined"/> 
         </Grid>
-        <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search2">
+        {/* <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search2">
             <h6 style={{position:"relative",top:"15px",right:"9px"}}>or</h6>
         </Grid>
         <Grid item xs={12} sm={8} xl={2} lg={2}>
-        <TextField  id="outlined-basic" label="Employee Id"
+        <TextField  id="outlined-basic" label="Employee  "
                variant="outlined" />
-        </Grid>
+        </Grid> */}
        
-        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"8px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.5} style={{top:"8px",position:"relative"}}>
         <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true}}
@@ -92,7 +92,7 @@ export default function Leavereports() {
                 />
               </LocalizationProvider>
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"8px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.5} style={{top:"8px",position:"relative"}}>
         <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
@@ -107,7 +107,7 @@ export default function Leavereports() {
                 />
               </LocalizationProvider>
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"5px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.5} style={{top:"5px",position:"relative"}}>
         <FormControl sx={{ minWidth: 220   }}>
             <InputLabel
               id="demo-simple-select-helper-label"
@@ -135,7 +135,7 @@ export default function Leavereports() {
           </FormControl>
 
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2}  >
+        <Grid item xs={12} sm={8} xl={2.8} lg={2} sx={{position:"relative",top:"5px"}} >
         <FormControl sx={{ minWidth: 220  }}>
             <InputLabel size="small">   Select Leave Type </InputLabel>
              
@@ -171,7 +171,7 @@ export default function Leavereports() {
                        top:"6px"
                     }}>Search</Button>
         </Grid>
-        <Grid item xs={12} sm={8} xl={0.8} lg={1}>
+        <Grid item xs={12} sm={8} xl={1} lg={2}>
         <Button  
                     //  onClick={()=>setEnable(!enable)}  
                       style={{

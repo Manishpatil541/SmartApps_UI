@@ -71,23 +71,14 @@ export default function Approvalleave() {
         <TextField id="outlined-basic" label="Fristname" 
                     variant="outlined"/> 
         </Grid>
-        <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
+        {/* <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
             <h6 style={{position:"relative",top:"15px",right:"5px"}}>or</h6>
         </Grid>
         <Grid item xs={12} sm={8} xl={1.7} lg={2}>
         <TextField  id="outlined-basic" label="Employee Id"
                variant="outlined" />
-        </Grid>
-        <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search">
-        <Button  
-                    //  onClick={()=>setEnable(!enable)}  
-                      style={{
-                        color:"white",
-                        position:"relative",
-                       backgroundColor:"#20ad96",
-                       top:"6px"
-                    }}>Search</Button>
-        </Grid>
+        </Grid> */}
+       
         <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"8px",position:"relative"}}>
         <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
@@ -130,7 +121,7 @@ export default function Approvalleave() {
 
             <Select
               value={projectName}
-              label="Project Name"
+              label="Select Employee"
               size="small"
               onChange={e => setProjectName(e.target.value)}
                
@@ -169,6 +160,16 @@ export default function Approvalleave() {
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search" sx={{bottom:"5px",position:"relative"}}>
+        <Button  
+                    //  onClick={()=>setEnable(!enable)}  
+                      style={{
+                        color:"white",
+                        position:"relative",
+                       backgroundColor:"#20ad96",
+                       top:"6px"
+                    }}>Search</Button>
         </Grid>
       </Grid>
     </Box>
