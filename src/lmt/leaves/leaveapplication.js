@@ -10,6 +10,18 @@ import HalfDay from "./halfday";
 import Fullday from "./fullday";
 import LeaveHistory from "./leavehistory";
 
+import { styled } from '@mui/material/styles';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: theme.palette.text.secondary,
+}));
+
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -51,10 +63,11 @@ export default function CreateLeaves() {
   };
 console.log("leave page called 1");
   return (
-    <div  > 
-       
-    <Box  >
+    // <div className="leave1"> 
+    <Box sx={{ width: "100%" ,position:"relative",top:"40px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={6} md={8} lg={10} xl={8}>
         <Tabs
           sx={{ left:"590px",position:"relative" }}
           value={value}
@@ -78,6 +91,8 @@ console.log("leave page called 1");
             {...a11yProps(1)}
           />
         </Tabs>
+        </Grid>
+        </Grid>
       </Box>
       <TabPanel value={value} index={0}>
           <div>
@@ -97,6 +112,6 @@ console.log("leave page called 1");
       </TabPanel>
       
     </Box>
-    </div>
+    
   );
 }

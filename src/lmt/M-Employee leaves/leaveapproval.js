@@ -96,26 +96,31 @@ export default function Leaveapproval() {
   // }));
 
   return (
-    <Box
+    <Box  
       sx={{
-        width: "80%",
-        marginLeft: "280px",
+        width: "100%",
+        // marginLeft:"220px",
+        top:"40px",
         position: "relative",
-        bottom: "850px",
-        top:"100px"
+    
       }}
     >
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="tab">
+       
         <Tabs
-          sx={{ marginLeft: "30%" }}
+    
+          sx={{ position:"relative",left:"450px" }}
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
+         
+        
         >
-          <Tab label="Employee Leaves Approvals" {...a11yProps(0)} />
-          <Tab label="Employee Leave Reports" {...a11yProps(1)} />
-          <Tab label="Employee Leaves Balance" {...a11yProps(2)} />
+          <Tab label="Employee Leaves Approvals" {...a11yProps(0)}   className="jv"/>
+          <Tab label="Employee Leave Reports" {...a11yProps(1)}  className="jv"/>
+          <Tab label="Employee Leaves Balance" {...a11yProps(2)}  className="jv" />
         </Tabs>
+         
       </Box>
       <TabPanel value={value} index={0}>
         <Approvalleave/>

@@ -192,7 +192,7 @@ export default function HalfDay() {
                 value={Fromdate}
                 // onChange={(e) => setFromdate(e.target.value)}
                 onChange={handleChange}
-                renderInput={(params) => <TextField {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>

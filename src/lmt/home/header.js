@@ -7,7 +7,8 @@ import { Link } from "react-router-dom";
 import "./header.css"
 import logo from "../../../src/assets/smartenovations.png"; 
   
-import VerticalTabs from '../Components/vertical'
+// import VerticalTabs from '../Components/vertical'
+// import MiniDrawer from '../Components/sidebar'
  
 import ButtonAppBar from "../Components/Appbar";
 const Header = () => {
@@ -91,9 +92,12 @@ const Header = () => {
     <div  >
        
         {/* <Menubar model={items} start={start}  /> */}
-  
+ 
+ <ButtonAppBar/>
+ {/* <PersistentDrawerLeft/> */}
+   {/* <Sidebar/> */}
    {/* <VerticalTabs/> */}
-   <ButtonAppBar/>
+   {/* <MiniDrawer/> */}
     </div>
   );
 };

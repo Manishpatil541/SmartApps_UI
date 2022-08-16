@@ -114,6 +114,7 @@ export default function ButtonAppBar() {
             sx={{ mr: 2, ...(open && { display: 'none' })  }}
             // sx = {{ display: {sm: 'block', xs: 'block', md: 'block', lg: 'none', xl: 'none' } }}
           >
+             {/* {enable == true ? <VerticalTabs /> : ''} */}
             <MenuIcon />
           </IconButton>
 
@@ -201,7 +202,7 @@ export default function ButtonAppBar() {
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/lmt/india")}>
+              <ListItemButton onClick={() => navigate("/lmt/responsive")}>
                 <ListItemIcon>
 
                 </ListItemIcon>
@@ -264,7 +265,7 @@ export default function ButtonAppBar() {
       <Main open={open}>
         <DrawerHeader />
       
-        <Box     style={{position:"relative",top:"100px"}} >  
+        <Box      style={{position:"relative",top:"60px"}} >  
       <Outlet/>
        
         </Box>

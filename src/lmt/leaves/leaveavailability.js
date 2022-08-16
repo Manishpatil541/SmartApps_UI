@@ -32,31 +32,37 @@ export default function LeaveAvailability() {
           <TableHead>
             <TableRow sx={{ backgroundColor: "#eceff1", fontWeight: "600" }}>
               <TableCell sx={{ fontWeight: "600", color: "black" }}>
-                ID
+                Leave Type
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                Duration
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                Employee name
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                Leave type
+                 Leave Duration
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                 Total Leaves
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                Availed Leaves
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                Available Leaves
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                Requested Leaves
               </TableCell>
               {/* <TableCell align="right">Requested Leaves</TableCell> */}
             </TableRow>
@@ -68,14 +74,17 @@ export default function LeaveAvailability() {
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
-                  <TableCell>{Leavedetail.id}</TableCell>
+                  <TableCell>{Leavedetail.leave_type}</TableCell>
                   <TableCell align="right">{Leavedetail.duration}</TableCell>
                   <TableCell align="right">
-                    {Leavedetail.employee_name}
-                  </TableCell>
-                  <TableCell align="right">{Leavedetail.leave_type}</TableCell>
-                  <TableCell align="right">
                     {Leavedetail.total_leaves}
+                  </TableCell>
+                  <TableCell align="right">{Leavedetail.availed_leave}</TableCell>
+                  <TableCell align="right">
+                    {Leavedetail.available_leave}
+                  </TableCell>
+                  <TableCell align="right">
+                    {Leavedetail.requested_leave}
                   </TableCell>
                 </TableRow>
               );

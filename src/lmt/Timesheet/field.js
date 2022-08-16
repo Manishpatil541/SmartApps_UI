@@ -82,39 +82,39 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function Field() {
     return (
-        <Card style={{ maxWidth: 2000, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}>
-        <Box sx={{ flexGrow: 1 }}>
-      <Grid container spacing={1}>
-        <Grid item xs={1}>
+        // <Card style={{ maxWidth: 2000, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}>
+        <Box sx={{ flexGrow: 1 ,position:"relative"}} className="grid">
+      <Grid container spacing={2}>
+      <Grid item xs={12} sm={8} xl={1.5} lg={2}  >
           <Item>Leave Requested</Item>
         </Grid>
-        <Grid item xs={0}>
+        <Grid item xs={12} sm={8} xl={1.5} lg={2}  >
           <Item1>Leave Approved</Item1>
         </Grid>
-        <Grid item xs={0}>
+        <Grid item xs={12} sm={8} xl={1.5} lg={2}  >
           <Item2>Half Day Leave Approved</Item2>
         </Grid>
-        <Grid item xs={1}>
+        <Grid item xs={12} sm={8} xl={1} lg={2}  >
           <Item3>Hours Filled</Item3>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={12} sm={8} xl={1.5} lg={2}  >
           <Item4>Hours Not Filled</Item4>
         </Grid>
-        <Grid item xs={0}>
+        <Grid item xs={12} sm={8} xl={0.8} lg={2}  >
           <Item5>Holiday</Item5>
         </Grid>
-        <Grid item xs={0}>
+        <Grid item xs={12} sm={8} xl={0.8} lg={2}  >
           <Item6>Weekend</Item6>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={12} sm={8} xl={1.7} lg={2}  >
           <Item7>Compoff Leave Requested</Item7>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={12} sm={8} xl={1.6} lg={2}  >
           <Item8>Compoff Leave Approved</Item8>
         </Grid>
       </Grid>
     </Box>
-    </Card>
+    // </Card>
     )
 
     }

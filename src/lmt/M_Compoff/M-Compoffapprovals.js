@@ -82,7 +82,7 @@ export default function Mcompoff() {
       <Box>
         
 
-        <Box sx={{ borderBottom: 1, borderColor: 'divider'}}    className="mcompofftab"  style={{position:"relative",bottom:"40px"}}>
+        <Box sx={{ borderBottom: 1, borderColor: 'divider'}}    className="mcompofftab"   >
 
 
           <Tabs value={value} onChange={handleChange} aria-label="basic tabs example"  style={{position:"relative",left:"340px"}}   >

@@ -71,10 +71,11 @@ export default function Holiday() {
   };
 
   return (
-    <Box sx={{ width: '90%', maxWidth: 600,  margin: "0 auto",
+    <Box sx={{ width: '90%', maxWidth: 600, position:"relative",left:"390px",
      boxShadow:"5px 10px 18px #888888" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example" sx={{marginLeft:"40%"}}>
+        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example" 
+        sx={{position:"relative",left:"235px"}}>
           <Tab label="2022" {...a11yProps(0)} />
           <Tab label="2021" {...a11yProps(1)} />
         </Tabs>

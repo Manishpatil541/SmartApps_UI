@@ -50,13 +50,13 @@ export default function Employeetimesheet() {
   };
 
   return (
-    <Box sx={{ width: '80%',marginLeft:"280px",position:"relative",bottom:"850px" }}>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange}  sx={{ marginLeft: "26%" }} aria-label="basic tabs example">
-          <Tab label="Employee Timesheet" {...a11yProps(0)} />
-          <Tab label="Requested Timesheets" {...a11yProps(1)} />
-          <Tab label="Employee wise sheet" {...a11yProps(2)} />
-          <Tab label="Timesheet reports" {...a11yProps(3)} />
+    <Box sx={{ width: '100%',position:"relative",top:"40px" }}>
+      <Box sx={{ borderBottom: 1, borderColor: 'divider' }} className="tab1">
+        <Tabs value={value} onChange={handleChange}  sx={{ position:"relative",left:"430px" }} aria-label="basic tabs example">
+          <Tab label="Employee Timesheet" {...a11yProps(0)}  className="jv1"/>
+          <Tab label="Requested Timesheets" {...a11yProps(1)}  className="jv1"/>
+          <Tab label="Employee wise sheet" {...a11yProps(2)}  className="jv1"/>
+          <Tab label="Timesheet reports" {...a11yProps(3)}  className="jv1"/>
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>

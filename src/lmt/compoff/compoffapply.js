@@ -151,6 +151,7 @@ export default function Compoffapply() {
             }}
           >
             <Chip
+             className="chipcompoff"
               label="Apply Compoff"
               variant="outlined"
               style={{
@@ -159,6 +160,7 @@ export default function Compoffapply() {
                 marginBottom: "10px",
                 fontSize: "20px",
                 fontWeight: "600",
+                
               }}
             />
           

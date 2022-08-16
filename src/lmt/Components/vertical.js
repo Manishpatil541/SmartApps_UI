@@ -46,7 +46,7 @@ const navigate = useNavigate();
          <Card              
         sx={{
           width: "270px",
-          height: "100%",
+          height: "100",
           border: "2px solid #f3e5f5",
           display: { xs: 'none', sm: 'block' ,md:'block' ,lg:'block',xl:'block'}
           
@@ -68,7 +68,7 @@ const navigate = useNavigate();
         </Button>
         {enable == true ? (
           <div>
-            <Button     onClick={() => navigate("/lmt/createleaves" )}         variant="Outlined"   style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
+            <Button     onClick={() => navigate("/lmt/createleaves" )} variant="Outlined" style={{position:"relative",width:"180px",right:"10px"}}>leaves </Button>
 
             <Button variant="Outlined"   onClick={() => navigate("/lmt/applycompoff" )}  style={{position:"relative",width:"180px",right:"5px"}} > Compoff </Button>
 

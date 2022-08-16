@@ -15,12 +15,12 @@ import Button from '@mui/material/Button';
 export default function Requestedhistory()
 {
     return(
-       <div  className="compoffhistory">
+       <div style={{}} className="table2">
  
-      <Box sx={{ width: '90%' }}>
+
  
-     <TableContainer component={Paper} style={{width:"1400px",marginTop:"170px",
-     position:"relative",right:"150px"}}>
+     <TableContainer className="table" component={Paper} style={{marginTop:"80px",
+     position:"relative"}}>
         
         <Table>
           <TableHead>
@@ -137,7 +137,7 @@ export default function Requestedhistory()
     <Button  variant="outlined" style={{borderColor:"blue",position:"relative",
     top:" 60px",left:"400px"}}>Generate Excel Report</Button>
   
-   </Box>
+  
    </div>
     )
 }

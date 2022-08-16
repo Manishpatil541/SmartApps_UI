@@ -8,36 +8,37 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Select, TextField } from '@mui/material';
 import TextareaAutosize from '@mui/material/TextareaAutosize';
+import Button from "@mui/material/Button";
 
 export default function Item(){
     return(
         <div style={{top:"20px",position:"relative"}}>
-             <TableContainer component={Paper} sx={{width:"100%"}}>       
+             <TableContainer component={Paper} sx={{width:"1550px"}} className="table3" >       
         
-        <Table sx={{minWidth:900 }} >
+        <Table >
           <TableHead >
             <TableRow style={{ backgroundColor: "#eceff1" }}>
                 <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", }}
+                sx={{ fontWeight: "600", color: "black",paddingLeft:"50px" }}
               >
              project
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", }}
+                sx={{ fontWeight: "600", color: "black",whiteSpace:"nowrap",paddingLeft:"40px"}}
               >
                 project code
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", }}
+                sx={{ fontWeight: "600", color: "black",whiteSpace:"nowrap",paddingLeft:"60px" }}
               >
                 part no
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", }}
+                sx={{ fontWeight: "600", color: "black",paddingLeft:"50px" }}
               >
                activities
               </TableCell>
@@ -49,19 +50,19 @@ export default function Item(){
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600", color: "black",whiteSpace:"nowrap" }}
               >
                 start date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600", color: "black",whiteSpace:"nowrap" }}
               >
                end date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600", color: "black",paddingLeft:"60px"}}
               >
                status
               </TableCell>
@@ -126,13 +127,17 @@ export default function Item(){
                        
                         <TableRow>
                             <TableCell ><Select id="outlined-basic"
-                                       variant="outlined" label=" "/></TableCell>
+                                       variant="outlined" label=" "
+                                       sx={{width:"150px"}}/></TableCell>
                             <TableCell  ><Select id="outlined-basic"
-                                       variant="outlined" label=" "/></TableCell>
+                                       variant="outlined" label=" "
+                                       sx={{width:"150px"}}/></TableCell>
                             <TableCell  ><Select id="outlined-basic"
-                                       variant="outlined" label=" "/></TableCell>
+                                       variant="outlined" label=" "
+                                       sx={{width:"150px"}}/></TableCell>
                             <TableCell  ><Select id="outlined-basic"
-                                       variant="outlined" label=" "/></TableCell>
+                                       variant="outlined" label=" "
+                                       sx={{width:"150px"}}/></TableCell>
                             <TableCell ><TextField id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
                             <TableCell ><TextField id="outlined-basic"
@@ -140,7 +145,8 @@ export default function Item(){
                             <TableCell ><TextField id="outlined-basic"
                                        variant="outlined" label=" "/></TableCell>
                             <TableCell ><Select id="outlined-basic"
-                                       variant="outlined" label=" "/></TableCell>
+                                       variant="outlined" label=" "
+                                       sx={{width:"150px"}}/></TableCell>
                             <TableCell>
                                           <TextareaAutosize
                                          aria-label="minimum height"
@@ -184,6 +190,23 @@ export default function Item(){
                      </TableBody> 
           </Table>
           </TableContainer>
+             <div style={{position:"relative",top:"20px"}}>
+          <Button variant="outlined"
+            style={{  left:"380px" }}
+          >
+            Add
+          </Button>
+          <Button variant="outlined"
+            style={{ marginLeft:"395px",width:"90px" }}
+          >
+            Save
+          </Button>
+          <Button variant="outlined"
+            style={{marginLeft:"20px",width:"200px" }}
+          >
+            Send for Approval
+          </Button>
+          </div>
  
         </div>
     )
