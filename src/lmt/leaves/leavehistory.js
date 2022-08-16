@@ -39,7 +39,7 @@ export default function LeaveHistory() {
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
-  // console.log(res
+  
 
   return (
     <div style={{}}>

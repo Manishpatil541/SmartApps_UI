@@ -100,10 +100,10 @@ export default function ODD() {
     <div>
          <Button  
           style={{height:"40px",
-          width:"130px",
+           
           position:"relative",
-          right:"140px",
-          bottom:"860px", 
+         
+          width:"180px",
            fontFamily: 'Raleway  Regular',
           fontSize:"20px",
           color:"white", 
@@ -130,7 +130,7 @@ export default function ODD() {
                 },
               }}
             >
-              <Chip label="ODD"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="ODD" className="chip"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
              
               <Typography>IN-TIME</Typography>
               
@@ -179,7 +179,7 @@ export default function ODD() {
                 onChange={(e) => setcomment(e.target.value)}
               />
                <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
-               <Button
+               <Button className="flex-container1"
             autoFocus
             onClick={handleClickClose}
             style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px"}}

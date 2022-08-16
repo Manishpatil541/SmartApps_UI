@@ -116,7 +116,8 @@ export default function Compoffapply() {
      
       <Button
         variant="contained"
-        // sx={{ width: "5%", height: "40px" }}
+        className="Ecompoffbtn"
+        
         onClick={handleClickOpen}
         style={{
           top: "38px",

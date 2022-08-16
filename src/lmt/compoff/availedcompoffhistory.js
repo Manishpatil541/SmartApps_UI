@@ -24,10 +24,10 @@ export default function Availedcompoffhistory() {
   // console.log(res)
   return (
     <div style={{position:"relative", top:"80px"}}>
-      <Card sx={{boxShadow:"5px 10px 18px #888888",padding:2,marginRight:"180px"}}>
+      <Card sx={{ marginRight:"180px"}}>
        <Chip label=" Availed Compoff History" variant="outlined"  style={{marginLeft:"37%",width:"270px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
-      <TableContainer component={Paper} style={{width:"1450px"}}>
+      <TableContainer component={Paper}  >
         {/* <Typography
           style={{ padding: 5,
           textalign:"center",fontWeight: "600",
@@ -37,14 +37,14 @@ export default function Availedcompoffhistory() {
         >
           Availed Compoff History
         </Typography> */}
-        <Table sx={{ minWidth: 1000 }} aria-label="simple table">
+        <Table    >
           <TableHead>
             <TableRow sx={{backgroundColor:"#eceff1"}}>
               {/* <TableCell>ID</TableCell> */}
               <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Total Leaves</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600" ,color:"black"}}>Compoff Status</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>comment</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Total Leaves</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600" ,color:"black"}}>Compoff Status</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>comment</TableCell>
             </TableRow>
           </TableHead>
 
@@ -58,9 +58,9 @@ export default function Availedcompoffhistory() {
                     {Compoffdetail.id}
                   </TableCell> */}
                   <TableCell align="left">{Compoffdetail.date}</TableCell>
-                  <TableCell align="right">{Compoffdetail.total_leaves}</TableCell>
-                  <TableCell align="right">{Compoffdetail.compoffc_status}</TableCell>
-                  <TableCell align="right">{Compoffdetail.comment}</TableCell>
+                  <TableCell align="left">{Compoffdetail.total_leaves}</TableCell>
+                  <TableCell align="left">{Compoffdetail.compoffc_status}</TableCell>
+                  <TableCell align="left">{Compoffdetail.comment}</TableCell>
                 </TableRow>
               );
             })}

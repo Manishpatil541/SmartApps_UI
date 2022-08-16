@@ -1,4 +1,4 @@
- import * as React from 'react';
+import * as React from 'react';
 import PropTypes from 'prop-types';
 import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
@@ -62,7 +62,7 @@ export default function InTime() {
   const [open, setOpen] = React.useState(false);
   const [Intime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
-  const [color,setColor]=useState("green");
+   
   
   const handleClickOpen = () => {
     setOpen(true);
@@ -102,10 +102,12 @@ export default function InTime() {
    <Button    
    style={{
    height:"40px",
-   width:"130px",
+  
    position:"relative",
-   left:"380px ",
-   bottom:"860px", 
+ 
+   width:"180px",
+   fontSize:"20px",
+   whiteSpace:"nowrap",
    fontFamily: 'Raleway  Regular',
    color:"white", 
    backgroundColor:"#57c4be"}} onClick={handleClickOpen}>
@@ -131,7 +133,7 @@ export default function InTime() {
                 },
               }}
             >
-              <Chip label="IN-TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="IN-TIME"  className="chip" style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
              
               <Typography>IN-TIME</Typography>
               
@@ -161,10 +163,10 @@ export default function InTime() {
                 onChange={(e) => setcomment(e.target.value)}
               />
                <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
-               <Button
+               <Button className="flex-container1"
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px"}}
+            style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px "}}
           >
             Cancel
           </Button>

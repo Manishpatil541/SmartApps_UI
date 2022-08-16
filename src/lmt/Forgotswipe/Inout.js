@@ -102,10 +102,9 @@ export default function InOuttime() {
          <Button    
          style={{
            height:"40px",
-           width:"180px",
+            width:"180px",
            position:"relative",
-           left:"40px",
-           bottom:"860px" ,
+           whiteSpace:"nowrap",
            padding:"20px",
            fontSize:"20px",
            fontFamily: 'Raleway  Regular',
@@ -134,7 +133,7 @@ export default function InOuttime() {
                 },
               }}
             >
-              <Chip label="IN-OUT TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="IN-OUT TIME" className="chip"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
              
               <Typography>IN-TIME</Typography>
               
@@ -183,7 +182,7 @@ export default function InOuttime() {
                 onChange={(e) => setcomment(e.target.value)}
               />
                <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
-               <Button
+               <Button className="flex-container1"
             autoFocus
             onClick={handleClickClose}
             style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px"}}

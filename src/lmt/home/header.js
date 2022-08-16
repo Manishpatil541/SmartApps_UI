@@ -6,11 +6,11 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import "./header.css"
 import logo from "../../../src/assets/smartenovations.png"; 
-import Sidebar from '../Components/sidebar' 
+  
 import VerticalTabs from '../Components/vertical'
 import MiniDrawer from '../Components/sidebar'
  
-
+import ButtonAppBar from "../Components/Appbar";
 const Header = () => {
   // const navigate = useNavigate();
   // const items = [
@@ -89,7 +89,7 @@ const Header = () => {
   // const end = <InputText placeholder="Search" type="text" />;
 
   return (
-    <div>
+    <div  >
        
         {/* <Menubar model={items} start={start}  /> */}
  
