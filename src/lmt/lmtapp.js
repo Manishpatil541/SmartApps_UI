@@ -76,9 +76,9 @@ function LmtApp() {
             
                 <Header />
              
-                <Box  sx={{position:"relative",bottom:" "}} ml="320px">    
-                <Outlet    />
-                    </Box>     
+                {/* <Box    ml=" 320px"style={{position:"relative",top:"160px"}} >     */}
+                {/* <Outlet    /> */}
+                    {/* </Box>      */}
             </>
           }
         >

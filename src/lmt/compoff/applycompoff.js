@@ -54,7 +54,7 @@ export default function Applycompoff() {
   const [value, setValue] = React.useState(0);
   const [Fromdate, setFromdate] = useState(null);
   const [Todate, setTodate] = useState(null);
-
+  const [enable, setEnable] = useState(true);
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -68,9 +68,9 @@ export default function Applycompoff() {
 
   return (
     <Box  >
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-        <Tabs
-          sx={{ marginLeft: "35%" }}
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }} style={{position:"relative",bottom:"40px"}} className="Ecompofftab" >
+        <Tabs    
+          sx={{ marginLeft: " 28%" }}
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
@@ -80,15 +80,15 @@ export default function Applycompoff() {
           <Tab sx={{ borderRadius: "15px" }} label="Compoff availability" {...a11yProps(2)}/>
         </Tabs>
       </Box>
-      <TabPanel value={value} index={0}>
+      <TabPanel value={value} index={0} style={{position: "relative",  right: "40px" ,bottom:"40px"}}>
         <Compoffapply />
         <Appliedcompoffhistory />
       </TabPanel>
-      <TabPanel value={value} index={1}>
+      <TabPanel value={value} index={1} style={{position: "relative",  right: "40px" ,bottom:"40px"}}>
         <Availcompoff />
         <Availedcompoffhistory />
       </TabPanel>
-      <TabPanel value={value} index={2}>
+      <TabPanel value={value} index={2} style={{position:"relative" ,right:"70px "}}>
         <Compoffavailability />
       </TabPanel>
     </Box>

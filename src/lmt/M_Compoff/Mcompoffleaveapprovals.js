@@ -47,171 +47,115 @@ const [projectName, setProjectName] = React.useState("");
    
   return (
     <div  > 
-   
-   
-         <Box sx={{ flexGrow: 1 }}   >
-        <Grid container spacing={2} style={{   boxShadow: "5px 10px 18px #888888", height: "180px",width:"100%" }}>
-          <Grid item xs={2.8} >
-           
-         
-              <TextField
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="Search Employee"
-                label="First Name"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
-                required
-              />
+     <Grid className=" " container spacing={2}      >
 
-      <h6  style={{position:"fixed",left:"580px",bottom:"530px"}}>or</h6>
-          </Grid>
-           
-          <Grid item xs={2.8}>
+<Grid item xs={12} sm={12} md={1} lg={2} xl={0} >
+   
+  <Typography>Search Employee</Typography>
+  <TextField
+    sx={{ fullWidth: true }}
+    variant="outlined"
+    size="small"
+    name="Search Employee 1"
+    label="First Namessss"
+    // value={SelectType}
+    // onChange={(e) => setSelectType(e.target.value)}
+    required
+  />
+</Grid>
+<Grid item xs={12} sm={12} md={1} lg={2} xl={0} >
+  <Typography>From Date</Typography>
+  <LocalizationProvider dateAdapter={AdapterDateFns}>
+    <DesktopDatePicker
+      sx={{ fullWidth: true }}
+      variant="outlined"
+      size="small"
+      label="From Date"
+      value={Fromdate}
+      // onChange={(e) => setTodate(e.target.value)}
+      onChange={handleChange2}
+      renderInput={(params) => <TextField size="small" style = {{ width: "180px",top:" " }} {...params} />}
+      required
+    />
+  </LocalizationProvider>
+
+</Grid>
+<Grid item xs={12} sm={12} md={1} lg={2} xl={0} >
+  <Typography>To Date</Typography>
+  <LocalizationProvider dateAdapter={AdapterDateFns}>
+    <DesktopDatePicker
+      sx={{ fullWidth: true }}
+      variant="outlined"
+      size="small"
+      label="TO Date"
+      value={Todate}
+      // onChange={(e) => setTodate(e.target.value)}
+      onChange={handleChange2}
+      renderInput={(params) => <TextField size="small" style = {{ width: "180px",top:" " }}  {...params} />}
+      required
+    />
+  </LocalizationProvider>
+
+</Grid>
+<Grid item xs={12} sm={12} md={1} lg={2} xl={0} >
+  <FormControl sx={{ m: 1, minWidth: 200 }} style={{ marginTop: "20px" }}>
+    <InputLabel
+      id="demo-simple-select-helper-label"
+
+    >
+      Swipe Status
+</InputLabel>
+
+    <Select
+      labelId="demo-simple-select-helper-label"
+      id="demo-simple-select-helper"
+      value={projectName}
+
+      label="Project Name"
+      size="small"
+      onChange={e => setProjectName(e.target.value)}
+
+    >
+
+      <MenuItem value=""></MenuItem>
+      <MenuItem value={"In-Time"} >In-Time</MenuItem>
+
+      <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
+
+      <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
+      <MenuItem value={"ODD"}>ODD</MenuItem>
+    </Select>
+  </FormControl>
+</Grid>
+<Grid item xs={12} sm={12} md={1} lg={2} xl={0} >
+  <Button
+    onClick={() => setEnable(!enable)}
+    style={{
+      position: "relative",
+      top: "20px",
+      left: "40px",
+      backgroundColor: "#20ad96",
+      color: "white"
+    }}>Search</Button>
+</Grid>
+<Grid item xs={12} sm={12} md={1} lg={2} xl={0} >
+  < Button variant="outlined" className="mcompoffbtn"
+    style={{
+      position: "relative",
+      top: "20px",
+      right: "60px",
+      backgroundColor: "#20ad96",
+      color: "white"
+    }}>DownLoad</Button>
+</Grid>
+</Grid>
+               {enable===true?
+      <div>
+
       
-          <TextField
-                sx={{ fullWidth: true }}
-
-                variant="outlined"
-                size="small"
-                name="Search Employee"
-                label="Employee id"
-                // value={SelectType}
-                // onChange={(e) => setSelectType(e.target.value)}
-                required
-              />
-        
-          </Grid>
-          <Grid item xs={3}>
-             
-          <Button  variant="outlined"  
-                      onClick={()=>setEnable(!enable)}  
-                    style={{
-                                        
-                      width:"200px",
-                      backgroundColor:"#20ad96",
-                      color:"white"}}>Search</Button>
-           
-          </Grid>
-          <Grid item xs={2.8}>
+     <CompoffHistory />
      
-          <Button  variant="outlined"
-               style={{
-              
-                 width:"200px" ,
-                 backgroundColor:"#20ad96",
-                 color:"white"}}>DownLoad</Button> 
-            
-          </Grid>
-          <Grid item xs={2.8}>
-
-          
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true,minWidth:"120px" }}
-                  variant="outlined"
-                  size="small"
-                  label="From Date"
-                  value={Fromdate}
-                  // onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange2}
-                  renderInput={(params) => <TextField   size="small" style={{width:"210px"}}{...params} />}
-                  required
-                />
-              </LocalizationProvider>
-
-
-          </Grid>
-          <Grid item xs={2.7}>
-        
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  label="TO Date"
-                  value={Todate}
-                  // onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange2}
-                  renderInput={(params) => <TextField   size="small" style={{width:"210px"}}{...params} />}
-                  required
-                />
-              </LocalizationProvider>
-
-          </Grid>
-          <Grid item xs={3}>
-          <FormControl sx={{ m: 1, minWidth: 200  }}  >
-            <InputLabel
-              id="demo-simple-select-helper-label"
-             
-            >
-              Select Employee
-            </InputLabel>
-
-            <Select
-              labelId="demo-simple-select-helper-label"
-              id="demo-simple-select-helper"
-              value={projectName}
-              
-              label="Project Name"
-              size="small"
-              onChange={e => setProjectName(e.target.value)}
-               
-            >
-        
-              <MenuItem value=""></MenuItem>
-              <MenuItem  value={ "In-Time"} >In-Time</MenuItem>
-               
-              <MenuItem value={ "Out-Time"}>Out-Time</MenuItem>
-               
-              <MenuItem value={ "In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={ "ODD"}>ODD</MenuItem>
-            </Select>
-          </FormControl>
-          </Grid>
-
-          <Grid item xs={2.2}>
-          <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
-            <InputLabel
-              id="demo-simple-select-helper-label"
-             
-            >
-             Swipe Status
-            </InputLabel>
-
-            <Select
-              labelId="demo-simple-select-helper-label"
-              id="demo-simple-select-helper"
-              value={projectName}
-              
-              label="Project Name"
-              size="small"
-              onChange={e => setProjectName(e.target.value)}
-               
-            >
-        
-              <MenuItem value=""></MenuItem>
-              <MenuItem  value={ "In-Time"} >In-Time</MenuItem>
-               
-              <MenuItem value={ "Out-Time"}>Out-Time</MenuItem>
-               
-              <MenuItem value={ "In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={ "ODD"}>ODD</MenuItem>
-            </Select>
-          </FormControl>
-          </Grid>
-          <Grid item xs={12} style={{position:"relative",top:"40px",right:"40px"}}>
-          {enable === true ?
-          <div>
-
-
-            <CompoffHistory />
-
-          </div> : ''}
-        </Grid>
-        </Grid>
-      </Box>
+    </div>:'' }
         </div>
   );
 }

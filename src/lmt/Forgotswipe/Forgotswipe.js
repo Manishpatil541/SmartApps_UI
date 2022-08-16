@@ -16,7 +16,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Card } from '@mui/material';
-
+import Grid from '@mui/material/Grid';
  
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -60,41 +60,21 @@ export default function Swipe() {
 
   return (
     <div>
-       
-        <TabPanel value={value} index={0}>
-        <div className="row" 
-        style={{maxWidth:" %",position:"relative",left:" ",top:" "}}
-        >
-          <div className=" row" style={{margin:"20px"}}>
-             
-          
-          <div className="col"
-           >
-          <Intime/>
-          </div>
-          <div className="col">
-          { <Outtime/> }
-          
-          </div>
-            <div className="col">
-          { <InOuttime/> }
-          
-          </div>
-           <div className="col">
-          { <ODD/> }
-          
-          </div>
-          </div> 
-        
-        {/* <div style={{marginTop:20}}>
-     <LeaveHistory/>
-      { </div> */}
-  </div>
-      </TabPanel> 
    
-    </div>
-     
- 
- 
+   <Grid    container spacing = { 1 }  className = "flex-container">  
+   <Grid item xs = { 12} sm = { 12 } md={1} lg = { 2 }xl = { 0 }   >
+   <Intime/>
+     </Grid>
+     <Grid item xs = { 12} sm = { 12 } md={1} lg = { 2 }xl = { 0 } >
+   <Outtime/> 
+     </Grid>
+     <Grid item xs = { 12} sm = { 12 } md={1} lg = { 2 }xl = { 0 } >
+   <InOuttime/>
+     </Grid>
+     <Grid item xs = { 12} sm = { 12 } md={1} lg = { 2 }xl = { 0 } >
+   <ODD/>
+     </Grid>
+     </Grid>
+     </div>
   );
 }

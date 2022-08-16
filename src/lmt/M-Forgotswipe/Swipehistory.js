@@ -22,7 +22,7 @@ export default function MforgotSwipehistory()
  
       <Box sx={{ width: '100%' }}>
  
-     <TableContainer component={Paper}   >
+     <TableContainer component={Paper} style={{position:"relative",right:"100px"}}   >
         
         <Table>
           <TableHead>

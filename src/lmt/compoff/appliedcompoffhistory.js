@@ -23,7 +23,7 @@ export default function Appliedcompoffhistory() {
   // console.log(res)
   return (
     <div style={{position:"relative", top:"80px"}}>
-      <Card sx={{boxShadow:"5px 10px 18px #888888",padding:2,marginRight:"180px"}}>
+      <Card  className="mcompofftab" >
       <Chip
         label=" Applied Compoff History"
         variant="outlined"
@@ -35,7 +35,7 @@ export default function Appliedcompoffhistory() {
           fontWeight: "600",
         }}
       />
-      <TableContainer component={Paper}  style={{width:"1450px"}}>
+      <TableContainer component={Paper}   >
         {/* <Typography
           style={{
            textalign:"center",fontWeight: "600",
@@ -50,13 +50,13 @@ export default function Appliedcompoffhistory() {
             <TableRow sx={{ backgroundColor: "#eceff1" }}>
               {/* <TableCell>ID</TableCell> */}
               <TableCell
-                align="left"
+                align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                 Leave Type
               </TableCell>
               <TableCell
-                align="left"
+                align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                 Compoff Status
@@ -97,8 +97,8 @@ export default function Appliedcompoffhistory() {
                   {/* <TableCell>
                     {Compoffdetail.id}
                   </TableCell> */}
-                  <TableCell align="left">{Compoffdetail.leave_type}</TableCell>
-                  <TableCell align="left">
+                  <TableCell align="right">{Compoffdetail.leave_type}</TableCell>
+                  <TableCell align="right">
                     {Compoffdetail.compoffc_status}
                   </TableCell>
                   <TableCell align="right">{Compoffdetail.date}</TableCell>

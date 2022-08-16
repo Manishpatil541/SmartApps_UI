@@ -18,7 +18,7 @@ export default function CompoffHistory()
     
       <Box sx={{ width: '100%' }}>
  
-      <TableContainer component={Paper} >
+      <TableContainer component={Paper}  style={{position:"relative",top:"100px",right:"60px"}}>
         
         <Table >
           <TableHead>
@@ -125,9 +125,9 @@ export default function CompoffHistory()
                      </TableBody> 
           </Table>
           </TableContainer> 
-          <Button  variant="outlined"  style={{borderColor:"green",position:"relative",left:"320px",top:"60px"}}>Approve Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",left:"360px",top:"60px"}}   >Reject Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"red",position:"relative",left:"400px",top:"60px"}}   >Reject Selected</Button>
+          <Button  variant="outlined"  style={{borderColor:"green",position:"relative",left:"320px",top:"120px"}}>Approve Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",left:"360px",top:"120px"}}   >Reject Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"red",position:"relative",left:"400px",top:"120px"}}   >Reject Selected</Button>
  
    </Box>
    </div>
