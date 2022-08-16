@@ -48,94 +48,79 @@ export default function Approvalleave() {
 
  return(
     <div>
-        <Chip 
+       {/* <Grid item xs={12} sm={8} xl={2} lg={2}></Grid>
+        <Chip className="chip"
           label="Employee Leave Approvals"
           variant="outlined"
           style={{
             position:"relative",
-            left:"490px",
+            left:"790px",
             width: "340px",
             marginBottom: "10px",
             fontSize: "20px",
             fontWeight: "600",
             // backgroundColor:"#056449"
           }}
-        /> 
+        />  */}
      
 
      
-        <Box sx={{
-         alignContent:"center", 
-          borderRadius: "15px" ,
-          boxShadow:"2px 2px 2px 2px #888888",
-          width:"1000px",
-          position:"relative",
-          left:"200px",
-          bottom:"60px",
-          height:"140px",
-          top:"20px"
-          }}>
-                <Grid container spacing={1}>
-                    <Grid item xs={1.7} style={{position:"relative",left:"90px",}}>
-                    <TextField id="outlined-basic" label="Fristname" 
+     <Box sx={{ flexGrow: 1,top:"50px",position:"relative", }} >
+      <Grid container spacing={2}  className="text">
+        <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
+        <TextField id="outlined-basic" label="Fristname" 
                     variant="outlined"/> 
-                      
-                    </Grid>
-                       <Grid item xs={1.7} style={{position:"relative",left:"60px"}}>
-                       <label  style={{position:"relative",left:"23px", top:"18px"}}>(OR)</label>
-
-              <TextField style={{bottom:"25px",left:"60px"}} id="outlined-basic" label="Employee Id"
+        </Grid>
+        <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
+            <h6 style={{position:"relative",top:"15px",right:"5px"}}>or</h6>
+        </Grid>
+        <Grid item xs={12} sm={8} xl={1.7} lg={2}>
+        <TextField  id="outlined-basic" label="Employee Id"
                variant="outlined" />
-         
-                    </Grid>
-
-                    <Button  
+        </Grid>
+        <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search">
+        <Button  
                     //  onClick={()=>setEnable(!enable)}  
                       style={{
-                        width:'120px',
                         color:"white",
                         position:"relative",
-                        left:"140px",
                        backgroundColor:"#20ad96",
-                       height:"40px",
-                       top:"15px"
+                       top:"6px"
                     }}>Search</Button>
-
-                    <Grid item xs={1.7} style={{position:"relative",right:"318px", top:"70px"}}>
-                    
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
+        </Grid>
+        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"8px",position:"relative"}}>
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true}}
                   variant="outlined"
                   size="small"
                   label="From Date"
                   value={Fromdate}
+                  
                   // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange1}
-                  renderInput={(params) => <TextField  size="small"{...params} />}
+                  renderInput={(params) => <TextField style={{width:"220px"}} size="small"{...params} />}
                   required
                 />
               </LocalizationProvider>
-                    </Grid>
-
-                    <Grid item xs={1.7}  style={{position:"relative",right:"300px",top:"70px"}}>
-                  
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
+        </Grid>
+        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"8px",position:"relative"}}>
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
                   variant="outlined"
                   size="small"
-                  label="TO Date"
+                  label="To Date"
                   value={Todate}
                   // onChange={(e) => setTodate(e.target.value)}
                   onChange={handleChange2}
-                  renderInput={(params) => <TextField   size="small"{...params} />}
+                  renderInput={(params) => <TextField style={{width:"220px"}}  size="small"{...params} />}
                   required
                 />
               </LocalizationProvider>
-                    </Grid>
-                    <Grid item xs={1.7}  style={{position:"relative",right:"290px",top:"60px"}}>
-                    <FormControl sx={{ m: 1, minWidth: 180   }}>
+        </Grid>
+        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"5px",position:"relative"}}>
+        <FormControl sx={{ minWidth: 220   }}>
             <InputLabel
               id="demo-simple-select-helper-label"
               size="small"
@@ -160,10 +145,10 @@ export default function Approvalleave() {
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-                    </Grid>
 
-                    <Grid item xs={1.7} style={{position:"relative",right:"230px",bottom:"12px",top:"47px"}}>
-                    <FormControl sx={{ m: 1, minWidth: 200  }} style={{marginTop:"20px"}}>
+        </Grid>
+        <Grid item xs={12} sm={8} xl={2} lg={2}  >
+        <FormControl sx={{ minWidth: 220  }}>
             <InputLabel size="small">   Swipe Status </InputLabel>
              
 
@@ -184,19 +169,9 @@ export default function Approvalleave() {
               <MenuItem value={ "ODD"}>ODD</MenuItem>
             </Select>
           </FormControl>
-                    </Grid>
-                    </Grid>
-                    
-           
-                {/* <Button  style={{
-                  width:'220px',
-                  color:"white",
-                  position:"relative",
-                  left:"200px",
-                  backgroundColor:"#20ad96"}}>
-                  Generate Excel Report</Button> */}
-                                      
-            </Box>
+        </Grid>
+      </Grid>
+    </Box>
             <div>
             <Approvalhistory/>
             </div>

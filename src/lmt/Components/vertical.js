@@ -35,15 +35,14 @@ const navigate = useNavigate();
  
   return (
     
-    <div style={{ height: "100%" ,overflow:"hidden",width:"100%",position: "relative"}}>
+    <div style={{height:"55vh",overflow:"hidden",width:"100%",position: "relative"}}>
       <ButtonAppBar />
       <Card
         sx={{
           width: "270px",
-          height: "100%",
+          height: "100",
           border: "2px solid #f3e5f5",
-        
-      
+          display: { xs: 'none', sm: 'block',xl:'block'}
         }}
       >
         <Typography

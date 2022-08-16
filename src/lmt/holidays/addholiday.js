@@ -1,0 +1,101 @@
+import React from 'react'
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import { Card, Select, TextareaAutosize, TextField, Typography, } from "@mui/material";
+import MenuItem from "@mui/material/MenuItem";
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { useState } from "react";
+import FormGroup from '@mui/material/FormGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
+import Button from "@mui/material/Button";
+
+const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
+
+
+function Addholiday() {
+    const [Fromdate, setFormdate] = useState(null);
+
+
+    const handleChange = (newValue) => {
+        setFormdate(newValue);
+      };
+
+    return (
+        <div>
+            <Card sx={{boxShadow:"5px 10px 18px #888888",width:"40%",
+            position:"relative",left:"390px",top:"30px"}}>
+           <Box
+            component="form"                            //#f3e5f5
+            sx={{
+              "& > :not(style)": {
+                m: 0,
+                width: "96%",
+                marginLeft: "1ch",
+                marginTop: "1ch",
+              },
+            }}
+          >
+               <Chip
+              label="Add holidays"
+              variant="outlined"
+              style={{
+                marginLeft: "25%",
+                width: "340px",
+            //   marginTop:"60px",
+                fontSize: "20px",
+                fontWeight: "600",
+              }}/>
+
+              <Typography>From Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="Form Date"
+                  value={Fromdate}
+                  //  onChange={(e) => setFormdate(e.target.value)}
+                  onChange={handleChange}
+                  renderInput={(params) => <TextField size="small" {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+
+              <Typography>Select Type</Typography>
+              <TextField
+              label="holiday"
+              />
+          <h6>Location</h6>
+   <FormGroup>
+      <FormControlLabel control={<Checkbox defaultChecked />} label="India" />
+      <FormControlLabel control={<Checkbox defaultChecked />} label="Europe" />
+      <FormControlLabel control={<Checkbox defaultChecked />} label="US" />
+      <FormControlLabel control={<Checkbox defaultChecked />} label="UK" />
+    </FormGroup>
+
+    
+    <Typography>Select to view Clients</Typography>
+            <Select
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              name="Select Type"
+              label="Select Type"
+            //   value={SelectType}
+            //   onChange={(e) => setSelectType(e.target.value)}
+              required
+            />
+
+            <Button variant="outlined"  style={{ backgroundColor: "#20ad96", color: "white"
+            ,marginLeft:"195px",width:"160px",padding:10}}>Add Holiday</Button>
+     
+          </Box>
+          </Card>
+        </div>
+    )
+}
+
+export default Addholiday

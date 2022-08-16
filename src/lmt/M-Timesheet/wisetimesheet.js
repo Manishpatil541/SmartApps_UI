@@ -35,7 +35,7 @@ export default function Wisetimesheet() {
 
     return (
         <div>
-            <Chip
+            {/* <Chip
               label="Employee wise sheet"
               variant="outlined"
               style={{
@@ -47,11 +47,10 @@ export default function Wisetimesheet() {
                 fontWeight: "600",
                 // backgroundColor:"#056449"
               }}
-            />
-              <Box sx={{ padding: "20px", marginTop: "10px",  borderRadius: "15px",
-            boxShadow:"1px 1px 2px 1px #888888",position:"relative",width:"900px",marginLeft:"270px"}}>
-                <Grid container spacing={2}>
-                <Grid item xs={1.7} sx={{position:"relative",bottom:"23px",marginLeft:"50px"}}>
+            /> */}
+              <Box sx={{ flexGrow: 1,top:"50px",position:"relative"}}>
+                <Grid container spacing={2} className="text1">
+                <Grid    item xs={12} sm={8}   lg={2} xl={1.5} sx={{position:"relative",bottom:"22px"}}>
                       <Typography sx={{width:"220px"}}>Search Employee</Typography> 
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
@@ -72,8 +71,10 @@ export default function Wisetimesheet() {
                         </Select>
                         </FormControl>
                     </Grid>
-                    <h6 style={{position:"relative",left:"78px",top:"24px"}}>or</h6>
-                    <Grid item xs={1.7} sx={{left:"70px",position:"relative"}}>
+                    <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
+            <h6 style={{position:"relative",top:"15px",right:"15px"}}>or</h6>
+        </Grid>
+                    <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
                       {/* <Typography>Search Employee</Typography>  */}
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
@@ -95,7 +96,7 @@ export default function Wisetimesheet() {
                         </FormControl>
                     </Grid>
 
-                        <Grid item xs={1.7} sx={{left:"140px",position:"relative"}}>
+                    <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
                          id="demo-simple-select-label">Select Employee</InputLabel>
@@ -117,15 +118,14 @@ export default function Wisetimesheet() {
 
                     
                     
-                     <div>
-                        <Button style={{height:"36px",left:"230px",backgroundColor: "#20ad96",
-                        color:"white",top:"15px"}}>Search</Button>
-                        {/* <Button style={{left:"70px",backgroundColor: "#20ad96",
-                        color:"white"}}>Generate Excel report</Button> */}
-                        </div>
-                        <div style={{top:"60px",position:"relative",right:"450px"}}>
+                    <Grid item xs={12} sm={8} xl={0.8} lg={1}>
+                        <Button style={{backgroundColor: "#20ad96",
+                        color:"white",}}>Search</Button>
+                      
+                        </Grid>
+                        {/* <div style={{top:"60px",position:"relative",right:"450px"}}>
                         <FormControlLabel control={<Checkbox defaultChecked />} label="Include Inactive Employees" />
-                        </div>
+                        </div> */}
                 </Grid>
 
                 

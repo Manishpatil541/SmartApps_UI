@@ -15,11 +15,8 @@ import Button from '@mui/material/Button';
 export default function Wisehistory()
 {
     return(
-       <div>
- 
-      <Box sx={{ width: '90%' }}>
- 
-     <TableContainer component={Paper} style={{width:"1400px",marginTop:"80px",
+       <div style={{position:"relative"}} className="table2">
+     <TableContainer className="table" component={Paper} style={{marginTop:"80px",
      position:"relative"}}>
         
         <Table>
@@ -107,7 +104,7 @@ export default function Wisehistory()
     <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
     <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
   
-   </Box>
+   
    </div>
     )
 }

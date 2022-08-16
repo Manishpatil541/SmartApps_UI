@@ -84,7 +84,7 @@ function LmtApp() {
                 <Header />
               {/* </Box> */}
               {/* <Box mt="62px" ml="20px"> */}
-                <Outlet />
+                {/* <Outlet /> */}
               {/* </Box> */}
             </>
           }

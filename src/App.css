@@ -158,3 +158,113 @@ span .p-badge {
   
   padding: 10px;
 }
+
+
+@media (max-width:600px)
+{
+  .tab
+  {
+    position: relative;
+    right: 430px;
+
+  }
+  .tab1
+  {
+    position: relative;
+    right: 450px;
+
+  }
+  .chip{
+    position: relative;
+    right: 800px;
+  
+  }
+
+  .text
+  {
+    position: relative;
+    left: 35px;
+  }
+  .text1
+  {
+    position: relative;
+    left: 40px;
+  }
+  
+  
+  .table
+  {
+    position: relative;
+    right: 20px; 
+     /* width: 300px; */
+  }
+
+   .table1 
+  {
+    position: relative;
+    right: 230px;
+  } 
+  .table2{
+    width: 330px;
+  }
+  .table3{
+    position: relative;
+    right: 50px;
+    /* width: 100px; */
+  }
+  .jv{
+    width: 20px;
+  }
+  .jv1{
+    width: 10px;
+  }
+  .paper{
+    position: relative;
+    right: 30px;
+    width: 350px;
+  }
+  .req{
+    position: relative;
+    left: 25px;
+    
+  }
+  .req2{
+    width: 250px;
+  }
+
+  /* .req1{
+    width: 50px;
+  } */
+  .search{
+    position: relative;
+    left: 70px;
+  }
+  .search1{
+    position: relative;
+    left: 110px;
+  }
+  .search2{
+    position: relative;
+    left: 120px;
+  }
+  .css-1h9z7r5-MuiButtonBase-root-MuiTab-root.Mui-selected {
+  
+    font-size: 10px;
+}
+.grid{
+  width: 200px;
+  position: relative;
+  left: 50px;
+}
+/* .css-1u7k0ks-MuiPaper-root-MuiTableContainer-root {
+  width: 314px;
+} */
+}
+
+/* @media (max-width:900px){
+  .text
+  {
+    position: relative;
+    /* right: 150px; */
+  /* }
+} */ 

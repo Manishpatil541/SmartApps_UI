@@ -5,6 +5,7 @@ import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Holiday from './holiday';
+import Addholiday from './addholiday'
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -47,7 +48,7 @@ export default function India() {
   };
 
   return (
-    <Box sx={{ width: '80%',left:"290px", position:"relative",bottom:"430px"}}>
+    <Box sx={{ width: '80%',left:"290px", position:"relative",top:"30px"}}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="India" {...a11yProps(0)} />
@@ -58,6 +59,7 @@ export default function India() {
       </Box>
       <TabPanel value={value} index={0}>
         <Holiday/>
+        <Addholiday/>
       </TabPanel>
       <TabPanel value={value} index={1}>
         Item Two

@@ -15,12 +15,11 @@ import Button from '@mui/material/Button';
 export default function Balancehistory()
 {
     return(
-       <div>
+       <div style={{position:"relative",top:"80px"}} className="table2">
  
-      <Box sx={{ width: '90%' }}>
+      
  
-     <TableContainer component={Paper} style={{width:"1400px",marginTop:"50px",
-     position:"relative"}}>
+     <TableContainer component={Paper} className="table">
         
         <Table>
           <TableHead>
@@ -84,7 +83,7 @@ export default function Balancehistory()
     <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
     <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
   
-   </Box>
+
    </div>
     )
 }

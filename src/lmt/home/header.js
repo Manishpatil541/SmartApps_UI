@@ -8,6 +8,7 @@ import "./header.css"
 import logo from "../../../src/assets/smartenovations.png"; 
 import Sidebar from '../Components/sidebar' 
 import VerticalTabs from '../Components/vertical'
+import MiniDrawer from '../Components/sidebar'
  
 
 const Header = () => {
@@ -94,7 +95,8 @@ const Header = () => {
  
  {/* <PersistentDrawerLeft/> */}
    {/* <Sidebar/> */}
-   <VerticalTabs/>
+   {/* <VerticalTabs/> */}
+   <MiniDrawer/>
     </div>
   );
 };

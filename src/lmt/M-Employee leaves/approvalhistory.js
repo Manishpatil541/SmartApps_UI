@@ -15,14 +15,13 @@ import Button from '@mui/material/Button';
 export default function Approvalhistory()
 {
     return(
-       <div>
+       <div  style={{top:"80px",
+       position:"relative"}} className="table2">
  
-      <Box sx={{ width: '90%'}}>
- 
-     <TableContainer component={Paper} style={{width:"1400px",marginTop:"50px",
-     position:"relative"}}>
+      {/* <Box className="table1">      */}
+     <TableContainer component={Paper}  className="table" >
         
-        <Table>
+        <Table >
           <TableHead>
             <TableRow style={{ backgroundColor: "#eceff1" }}>
                 <TableCell
@@ -113,11 +112,13 @@ export default function Approvalhistory()
                      </TableBody> 
           </Table>
           </TableContainer>
+          {/* </Box>  */}
+          
      <Button  variant="outlined"  style={{borderColor:"green",position:"relative",top:"60px ",left:"340px"}}>Approve Selected</Button>
     <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
     <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
   
-   </Box>
+   
    </div>
     )
 }

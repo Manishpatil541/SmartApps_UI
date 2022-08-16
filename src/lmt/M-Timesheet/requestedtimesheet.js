@@ -20,9 +20,9 @@ export default function Requestedtimesheet() {
 
   return (
     <Box sx={{ minWidth: 120,}}>
-      <FormControl fullWidth>
+      <FormControl sx={{width:"500px"}} className="req">
         <InputLabel>Requested timesheet</InputLabel>
-        <Select
+        <Select className="req2"
         sx={{ fullWidth: true }}
         variant="outlined"
         size="small"

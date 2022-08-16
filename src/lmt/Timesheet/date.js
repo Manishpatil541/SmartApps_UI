@@ -7,6 +7,7 @@ import Box from "@mui/material/Box";
 import Field from "./field";
 import { DataGrid } from "@mui/x-data-grid";
 import Item from './item'
+import Item2 from './item2'
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -69,7 +70,7 @@ export default function Date() {
         <Item/>
       </TabPanel>
       <TabPanel value={value} index={1}>
-        Item Two
+        {/* <Item2/> */}
       </TabPanel>
       <TabPanel value={value} index={2}>
         Item Three

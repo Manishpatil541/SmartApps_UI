@@ -6,15 +6,31 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-
+import Grid from '@mui/material/Grid';
 import LeaveService from "../lmtservices";
 import Chip from "@mui/material/Chip";
+import { styled } from '@mui/material/styles';
 import { Card } from "@mui/material";
+
+
+// xs, extra-small: 0px
+// sm, small: 600px
+// md, medium: 900px
+// lg, large: 1200px
+// xl, extra-large: 1536px
 
 const leaveService = new LeaveService();
 
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: theme.palette.text.secondary,
+}))
+
 export default function LeaveHistory() {
-  console.log("called")
+  // console.log("called")
   const [Leavedetails, setLeaveDetails] = React.useState([]);
 
   React.useEffect(() => {
@@ -28,7 +44,8 @@ export default function LeaveHistory() {
   return (
     <div style={{}}>
        {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
-    
+      <Grid container spacing={1}>
+        <Grid item xs={12} xl={12} sm={12} lg={12} md={12}>
       <Chip
         label=" Leave History"
         
@@ -45,7 +62,7 @@ export default function LeaveHistory() {
           
         }}
       />
-      <TableContainer component={Paper} style={{width:"1500px"}}>
+      <TableContainer component={Paper}  >
        
 
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
@@ -88,18 +105,7 @@ export default function LeaveHistory() {
               >
                 comment
               </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                comment1
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                comment2
-              </TableCell>
+             
             </TableRow>
           </TableHead>
 
@@ -115,17 +121,15 @@ export default function LeaveHistory() {
                   <TableCell align="left">{Leavedetail.to_date}</TableCell>
                   <TableCell align="left">{Leavedetail.leave}</TableCell>
                   <TableCell align="left">{Leavedetail.comment}</TableCell>
-
-                  
-                  <TableCell align="left">{Leavedetail.comment}</TableCell>
-                  <TableCell align="left">{Leavedetail.comment}</TableCell>
                 </TableRow>
               );
             })}
           </TableBody>
         </Table>
       </TableContainer>
+      </Grid>
        {/* </Card>  */}
+       </Grid>
     </div>
   );
 }
