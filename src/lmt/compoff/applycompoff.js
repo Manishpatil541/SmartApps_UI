@@ -67,29 +67,42 @@ export default function Applycompoff() {
   };
 
   return (
-    <Box >
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }} >
+    <Box sx={{ width: "100%" ,position:"relative",top:"40px" }} >
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }}style={{
+            display:"flex",
+            alignItems:"center",
+            justifyContent:"center"
+          }} >
+      
         <Tabs
-          sx={{ marginLeft: "35%" }}className="Ecompofftab"
+        className="applycompoff"
+           
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          <Tab   sx={{marginRight: "10px",borderRadius: "15px"}} label="Apply Compoff"{...a11yProps(0)}/>
+       
+          <Tab    sx={{marginRight: "10px",borderRadius: "15px"}} label="Apply Compoff"{...a11yProps(0)}/>
+        
+           
           <Tab   sx={{marginRight: "10px",borderRadius: "15px",}} label="Avail Compoff"{...a11yProps(1)}/>
+        
+          
           <Tab sx={{ borderRadius: "15px" }} label="Compoff availability" {...a11yProps(2)}/>
-        </Tabs>
+        
+               </Tabs>
+                
       </Box>
   
-      <TabPanel value={value} index={0} className="tabmove">
+      <TabPanel value={value} index={0}        >
         <Compoffapply />
         <Appliedcompoffhistory />
       </TabPanel>
-      <TabPanel value={value} index={1}>
+      <TabPanel value={value} index={1}         >
         <Availcompoff />
         <Availedcompoffhistory />
       </TabPanel>
-      <TabPanel value={value} index={2}>
+      <TabPanel value={value} index={2}         >
         <Compoffavailability />
       </TabPanel>
     </Box>

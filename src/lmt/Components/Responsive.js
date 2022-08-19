@@ -257,161 +257,202 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { TextField } from "@mui/material";
-<Link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
-
-</Link>
-
+import Box from '@mui/material/Box';
+import Chip from "@mui/material/Chip";
+import { display } from '@mui/system';
+ 
+    
+ 
+  
+ 
 function Responsive() {
 
   const navigate = useNavigate();
 
   return (
 
-
-
-
-    <div class="container-fluid mt-3">
+ <div>
+<Chip
+    className="reschip"
+        label=" FORGOT SWIPE"
+     
+        variant="outlined"
+        style={{
+           
       
-      <div class="row">
-        <div class="col-sm-2   ">
-          <FormControl sx={{ m: 1, minWidth: 180 }} >
-            <InputLabel
-              size="small"
-            >
-              Select Type
-       </InputLabel>
-
-            <Select
-              labelId="demo-simple-select-helper-label"
-              id="demo-simple-select-helper"
-              //  value={projectName}
-
-              label="Project Name"
-              size="small"
-            //  onChange={e => setProjectName(e.target.value)}
-
-            >
-
-              <MenuItem value=""></MenuItem>
-              <MenuItem value={"In-Time"} >In-Time</MenuItem>
-
-              <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
-
-              <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={"ODD"}>ODD</MenuItem>
-            </Select>
-          </FormControl>
-        </div>
-
-        <div class="col-sm-2   ">
-          <FormControl sx={{ m: 1, minWidth: 180 }} >
-            <InputLabel
-              size="small"
-            >
-              Select Type
-       </InputLabel>
-
-            <Select
-              labelId="demo-simple-select-helper-label"
-              id="demo-simple-select-helper"
-              //  value={projectName}
-
-              label="Project Name"
-              size="small"
-            //  onChange={e => setProjectName(e.target.value)}
-
-            >
-
-              <MenuItem value=""></MenuItem>
-              <MenuItem value={"In-Time"} >In-Time</MenuItem>
-
-              <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
-
-              <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={"ODD"}>ODD</MenuItem>
-            </Select>
-          </FormControl>
-        </div>
-        <div class="col-sm-2   mt-2 ">
-          <LocalizationProvider dateAdapter={AdapterDateFns} >
-
-            < DesktopDatePicker
-
-              variant="outlined"
-              size="small"
-              label="From Date"
-              // value={Fromdate}
-
-              // onChange={(e) => setTodate(e.target.value)}
-              // onChange={handleChange1}
-              renderInput={
-                (params) => < TextField size="small" style={{ width: "180px" }} {...params} />}
-              required />
-
-          </LocalizationProvider>
-        </div>
-        <div class="col-sm-2   mt-2 ">
-          <LocalizationProvider dateAdapter={AdapterDateFns} >
-
-            < DesktopDatePicker
-
-              variant="outlined"
-              size="small"
-              label="To Date"
-              // value={Fromdate}
-
-              // onChange={(e) => setTodate(e.target.value)}
-              // onChange={handleChange1}
-              renderInput={
-                (params) => < TextField size="small" style={{ width: "180px" }} {...params} />}
-              required />
-
-          </LocalizationProvider>
-        </div>
-        <div class="col-sm-2   ">
-          <FormControl sx={{ m: 1, minWidth: 180 }} >
-            <InputLabel
-              size="small"
-            >
-              Select Type
-       </InputLabel>
-
-            <Select
-              labelId="demo-simple-select-helper-label"
-              id="demo-simple-select-helper"
-              //  value={projectName}
-
-              label="Project Name"
-              size="small"
-            //  onChange={e => setProjectName(e.target.value)}
-
-            >
-
-              <MenuItem value=""></MenuItem>
-              <MenuItem value={"In-Time"} >In-Time</MenuItem>
-
-              <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
-
-              <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={"ODD"}>ODD</MenuItem>
-            </Select>
-          </FormControl>
-        </div>
+          position:"relative",
+          width: "240px",
+          top:"56px",
+          
+           
+          fontSize: "20px",
+          fontWeight: "600",
+          fontFamily:"sans-serif",
+          
+          
+        }}
+      />
+ 
+    <Box className="f1" style={{ width: "100%" ,position:"relative",top:"60px" }}
+      component="form"
+      sx={{
+        '& > :not(style)': { m: 1, width: '25ch' },
+      }}
+      noValidate
+      autoComplete="off"
+    >
         
+   
+     <FormControl sx={{ m: 1, minWidth: 180 }}   >
+        <InputLabel
+            size="small"
+           >
+             Select Type
+           </InputLabel>
+    
+           <Select
+             labelId="demo-simple-select-helper-label"
+             id="demo-simple-select-helper"
+            //  value={projectName}
+    
+             label="Project Name"
+             size="small"
+            //  onChange={e => setProjectName(e.target.value)}
+    
+           >
+    
+             <MenuItem value=""></MenuItem>
+             <MenuItem value={"In-Time"} >In-Time</MenuItem>
+    
+             <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
+    
+             <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
+             <MenuItem value={"ODD"}>ODD</MenuItem>
+           </Select>
+         </FormControl>
+    
+           
+    
+    
+    <FormControl sx={{ m: 1, minWidth: 180 }}>
+                <InputLabel
+                  size="small"
+                >
+                  Select Employee
+                </InputLabel>
+    
+                <Select
+                  labelId="demo-simple-select-helper-label"
+                  id="demo-simple-select-helper"
+                  // value={projectName}
+    
+                  label="Project Name"
+                  size="small"
+                  // onChange={e => setProjectName(e.target.value)}
+    
+                >
+    
+                  <MenuItem value=""></MenuItem>
+                  <MenuItem value={"In-Time"} >In-Time</MenuItem>
+    
+                  <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
+    
+                  <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
+                  <MenuItem value={"ODD"}>ODD</MenuItem>
+                </Select>
+              </FormControl>
+    
+    
+    
+                <LocalizationProvider dateAdapter = { AdapterDateFns } >
+    
+                < DesktopDatePicker
+    
+                variant = "outlined"
+                size = "small"
+                label = "From Date"
+                // value = { Fromdate }
+    
+                // onChange={(e) => setTodate(e.target.value)}
+                // onChange = { handleChange1 }
+                renderInput = {
+                    (params) => < TextField size = "small" style = {{ width: " " }} {...params} />}
+                    required />
+    
+                   </LocalizationProvider>
+    
                  
-      </div>
-      <Button sx={{margin:"20px"}}
-       // onClick = {() => setEnable(!enable)}
-     style = {{color: "white",backgroundColor: "#20ad96",width:"120px"}} > Submit </Button> 
-     <Button
-                 style = {{color: "white",backgroundColor: "#20ad96",whiteSpace:"nowrap"}}    
-               > Genrate Execl Report </Button> 
-
-    </div>
-
-
-
-
+                <LocalizationProvider dateAdapter = { AdapterDateFns } >
+    
+                < DesktopDatePicker
+    
+                variant = "outlined"
+                size = "small"
+                label = "To Date"
+                // value = { Todate }
+    
+                // onChange={(e) => setTodate(e.target.value)}
+                // onChange = { handleChange2 }
+                renderInput = {
+                    (params) => < TextField size = "small" style = {{ width: " " }} {...params} />}
+                    required />
+    
+                   </LocalizationProvider>
+                   
+                        <FormControl sx = {
+                            { minWidth: 180 }
+                        } >
+    
+                        <InputLabel
+                        size = "small" >
+                        Swipe Status 
+                       </InputLabel>
+    
+    
+                        <Select
+                        labelId = "demo-simple-select-helper-label"
+                        id = "demo-simple-select-helper"
+                        // value = { projectName }
+    
+                        label = "Project Name"
+                        size = "small"
+                        // onChange = { e => setProjectName(e.target.value) }
+    
+                        >
+    
+    
+                        <MenuItem value = "" > </MenuItem> 
+                        < MenuItem value = { "In-Time" } > In - Time </MenuItem>
+    
+    
+                        <MenuItem value = { "Out-Time" } > Out - Tim </MenuItem>
+    
+    
+                        <MenuItem value = { "In-Out Time" } > In - Out Time </MenuItem>
+                        <MenuItem value = { "ODD" } > ODD   </MenuItem>
+                       </Select>
+                        </FormControl> 
+                      
+                        <Button
+                        // onClick = {() => setEnable(!enable)}
+                        style = {{color: "white",backgroundColor: "#20ad96"}} > Submit </Button> 
+    
+                 
+                   <Button
+                     style = {{color: "white",backgroundColor: "#20ad96",whiteSpace:"nowrap"}}    
+                    > Genrate Execl Report </Button> 
+    
+                   
+       </Box>
+    
+</div>
+     
+           
+     
+    
+         
+    
+ 
 
 
   );

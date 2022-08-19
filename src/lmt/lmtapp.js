@@ -63,7 +63,7 @@ import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
 
 import Responsive from "./Components/Responsive"
-import VerticalTabs from "./Components/vertical"
+// import VerticalTabs from "./Components/vertical"
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -75,10 +75,7 @@ function LmtApp() {
               {" "}
             
                 <Header />
-             
-                {/* <Box    ml=" 320px"style={{position:"relative",top:"160px"}} >     */}
-                {/* <Outlet    /> */}
-                    {/* </Box>      */}
+              
             </>
           }
         >
@@ -109,7 +106,7 @@ function LmtApp() {
           
 
            <Route path="responsive" element={<Responsive />} /> 
-           <Route path="verticalTabs" element={<VerticalTabs />} /> 
+           {/* <Route path="verticalTabs" element={<VerticalTabs />} />  */}
         </Route>
       </Routes>
     </ScopedCssBaseline>

@@ -70,28 +70,26 @@ export default function Mcompoff() {
   const handleChange2 = (newValue) => {
     setTodate(newValue);
   };
-  function make() {
-    setEnable(false)
-    console.log("called", enable);
-  }
+   
 
   return (
-    <div>
+ 
+<Box sx={{ width: "100%" ,position:"relative",top:"40px" }} >
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }} >
+        <Tabs
+          sx={{ marginLeft: "35%" }}className="Ecompofftab"
+          value={value}
+          onChange={handleChange}
+          aria-label="basic tabs example"
+        >
+          <Tab   sx={{marginRight: "10px",borderRadius: "15px"}} label="Compoff Approvals"{...a11yProps(0)}/>
+          <Tab   sx={{marginRight: "10px",borderRadius: "15px",}} label="Compoff Leave Approvals"{...a11yProps(1)}/>
+           
+        </Tabs>
+      </Box>
+ 
 
-
-      <Box>
-        
-
-        <Box sx={{ borderBottom: 1, borderColor: 'divider'}}    className="mcompofftab"   >
-
-
-          <Tabs value={value} onChange={handleChange} aria-label="basic tabs example"  style={{position:"relative",left:"340px"}}   >
-            <Tab label=" Compoff Approvals" {...a11yProps(0)}  className="mcompofftab1"  />
-            <Tab onClick={() => make()} label=" Compoff Leave Approvals" {...a11yProps(1)}   className="mcompofftab1" />
-
-          </Tabs>
-
-        </Box>
+  
 
         <TabPanel value={value} index={0} style={{position: "relative",  right: "40px" }}>
 
@@ -214,7 +212,7 @@ export default function Mcompoff() {
           </div> : ''}
 
       </Box>
-    </div>
+   
   );
 }
 

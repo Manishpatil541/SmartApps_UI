@@ -50,7 +50,7 @@ export default function Wisetimesheet() {
             /> */}
               <Box sx={{ flexGrow: 1,top:"50px",position:"relative"}}>
                 <Grid container spacing={2} className="text1">
-                <Grid    item xs={12} sm={8}   lg={2} xl={1.5} sx={{position:"relative",bottom:"22px"}}>
+                <Grid    item xs={12} sm={8}   lg={2} xl={1.8} sx={{position:"relative",bottom:"22px"}}>
                       <Typography sx={{width:"220px"}}>Search Employee</Typography> 
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
@@ -71,12 +71,12 @@ export default function Wisetimesheet() {
                         </Select>
                         </FormControl>
                     </Grid>
-                    <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
+                    {/* <Grid item xs={12} sm={8} xl={2} lg={0.2} className="search1">
             <h6 style={{position:"relative",top:"15px",right:"15px"}}>or</h6>
         </Grid>
                     <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
                       {/* <Typography>Search Employee</Typography>  */}
-                        <FormControl size="small">
+                        {/* <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
                          id="demo-simple-select-label">Employee ID</InputLabel>
                         <Select
@@ -94,9 +94,9 @@ export default function Wisetimesheet() {
                             <MenuItem value={30}>Admin HR</MenuItem>
                         </Select>
                         </FormControl>
-                    </Grid>
+                    </Grid>  */}
 
-                    <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
+                    <Grid    item xs={12} sm={8}   lg={2} xl={1.8} >
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
                          id="demo-simple-select-label">Select Employee</InputLabel>

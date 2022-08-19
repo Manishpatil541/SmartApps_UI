@@ -111,10 +111,11 @@ export default function ButtonAppBar() {
             aria-label="open drawer"
             onClick={handleDrawerOpen}
             edge="start"
+       
             sx={{ mr: 2, ...(open && { display: 'none' })  }}
-            // sx = {{ display: {sm: 'block', xs: 'block', md: 'block', lg: 'none', xl: 'none' } }}
+             
           >
-             {/* {enable == true ? <VerticalTabs /> : ''} */}
+            
             <MenuIcon />
           </IconButton>
 
@@ -125,9 +126,10 @@ export default function ButtonAppBar() {
 
       </AppBar>
       <Drawer  
-  
+ 
         sx={{
-
+        
+ 
           width: drawerWidth,
           top:top,
           flexShrink: 0,
@@ -265,7 +267,7 @@ export default function ButtonAppBar() {
       <Main open={open}>
         <DrawerHeader />
       
-        <Box      style={{position:"relative",top:"60px"}} >  
+        <Box      style={{position:"relative",top:" "}} >  
       <Outlet/>
        
         </Box>

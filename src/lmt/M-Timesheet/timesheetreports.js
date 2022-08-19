@@ -70,7 +70,7 @@ export default function Timesheetreports() {
                       
 
                     </Grid>
-                    <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
+                    <Grid    item xs={12} sm={8}   lg={2} xl={1.8} >
                         {/* <InputLabel sx={{ color: "#000000" }}  id="demo-simple-select-label"> DOJ</InputLabel> */}
                         <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
@@ -87,7 +87,7 @@ export default function Timesheetreports() {
             </LocalizationProvider>
                     </Grid>
 
-                    <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
+                    <Grid    item xs={12} sm={8}   lg={2} xl={1.8} >
                         {/* <InputLabel sx={{ color: "#000000" }}  id="demo-simple-select-label"> Employee Grade</InputLabel> */}
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
@@ -109,7 +109,7 @@ export default function Timesheetreports() {
                         </FormControl>
                     </Grid>
 
-                    <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
+                    <Grid    item xs={12} sm={8}   lg={2} xl={1.8} >
                         {/* <InputLabel sx={{ color: "#000000" }}       id="demo-simple-select-label"> Period On Probation</InputLabel> */}
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
@@ -129,7 +129,7 @@ export default function Timesheetreports() {
                         </Select>
                         </FormControl>
                     </Grid>
-                    <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
+                    <Grid    item xs={12} sm={8}   lg={2} xl={1.8} >
                         {/* <InputLabel sx={{ color: "#000000" }} id="demo-simple-select-label"> Location</InputLabel> */}
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
@@ -150,7 +150,7 @@ export default function Timesheetreports() {
                         </FormControl>
                     </Grid>
 
-                    <Grid    item xs={12} sm={8}   lg={2} xl={4} >
+                    <Grid    item xs={12} sm={8}   lg={2} xl={3} >
                         {/* <InputLabel sx={{ color: "#000000" }}   id="demo-simple-select-label">Confirm Due Date</InputLabel> */}
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
@@ -175,7 +175,7 @@ export default function Timesheetreports() {
                         <Button variant="outlined" style={{
                         backgroundColor:"#20ad96",color:"white"}}>Search</Button>
                         </Grid>
-                        <Grid item xs={12} sm={8}   lg={2} xl={2} >
+                        <Grid item xs={12} sm={8}   lg={2} xl={3} >
                         <Button variant="outlined" style={{
                         backgroundColor:"#20ad96",color:"white"}}>Generate Excel report</Button>
                         </Grid>

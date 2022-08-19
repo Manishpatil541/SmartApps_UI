@@ -83,7 +83,7 @@ export default function InOuttime() {
       user_comment: comment
     };
     leaveService
-      .postInOut(data)
+      .postInOuttime(data)
       .then((_) => {
         setOpen("");
         setIntime("");
@@ -133,7 +133,7 @@ export default function InOuttime() {
                 },
               }}
             >
-              <Chip label="IN-OUT TIME" className="chip"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="IN-OUT TIME" className="chip"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px",position:"relative",right:"44px"}}/>
              
               <Typography>IN-TIME</Typography>
               
@@ -164,7 +164,7 @@ export default function InOuttime() {
                 label="OUT-TIME"
                 value={Outtime}
                 // onChange={(e) => setOuttime(e.target.value)}
-                onChange={handleChange1}
+                onChange={handleChange2}
                 renderInput={(params) => <TextField  TextField  size="small"{...params} />}
                 required
               />
@@ -181,11 +181,11 @@ export default function InOuttime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
-               <Button className="flex-container1"
+               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button  
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px"}}
+            style={{ backgroundColor: "#20ad96", color: "white" , position:"relative",top:"10px"}}
           >
             Cancel
           </Button>

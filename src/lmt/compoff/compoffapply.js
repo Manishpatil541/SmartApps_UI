@@ -112,11 +112,11 @@ export default function Compoffapply() {
   };
 
   return (
-    <div style={{}}>
+    <div     >
      
       <Button
         variant="contained"
-        className="Ecompoffbtn"
+         
         
         onClick={handleClickOpen}
         style={{
@@ -211,11 +211,12 @@ export default function Compoffapply() {
         {/* </DialogContent> */}
 
         <DialogActions>
-          <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
-            Cancel
-          </Button>
+           
           <Button  style={{ backgroundColor: "#20ad96", color: "white" }} onClick={onSubmitHandle}>
             Apply
+          </Button>
+          <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
+            Cancel
           </Button>
         </DialogActions>
         </Card>

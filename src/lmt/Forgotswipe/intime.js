@@ -60,9 +60,10 @@ BootstrapDialogTitle.propTypes = {
 const leaveService = new LeaveService();
 export default function InTime() {
   const [open, setOpen] = React.useState(false);
-  const [Intime,setIntime]= useState(null);
+  const [intime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
    
+
   
   const handleClickOpen = () => {
     setOpen(true);
@@ -78,7 +79,7 @@ export default function InTime() {
  
   const onSubmitHandle = () => {
     const data = {
-      intime:Intime,
+      intime:intime,
       
       user_comment: comment
     };
@@ -133,7 +134,7 @@ export default function InTime() {
                 },
               }}
             >
-              <Chip label="IN-TIME"  className="chip" style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="IN-TIME"  className="chip" style={{width:"160px",marginLeft:" 120px",fontSize:"20px",position:"relative",right:"44px"}}/>
              
               <Typography>IN-TIME</Typography>
               
@@ -143,9 +144,9 @@ export default function InTime() {
                 variant="outlined"
                 size="small"
                 label="IN-TIME"
-                value={Intime}
+                value={intime}
                 // onChange={(e) => setIntime(e.target.value)}
-                 onChange={handleChange1}
+                onChange={handleChange1}
                 renderInput={(params) => <TextField TextField  size="small"{...params} />}
                 required
               />
@@ -162,11 +163,11 @@ export default function InTime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
-               <Button className="flex-container1"
+               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button 
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px "}}
+            style={{ backgroundColor: "#20ad96", color: "white" , position:"relative",top:"10px "}}
           >
             Cancel
           </Button>

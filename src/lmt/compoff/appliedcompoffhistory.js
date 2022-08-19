@@ -28,7 +28,7 @@ export default function Appliedcompoffhistory() {
         label=" Applied Compoff History"
         variant="outlined"
         style={{
-          marginLeft: "40%",
+          // marginLeft: "40%",
           width: "270px",
           marginBottom: "10px",
           fontSize: "20px",

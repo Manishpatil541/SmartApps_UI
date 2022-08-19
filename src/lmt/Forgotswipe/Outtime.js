@@ -126,7 +126,7 @@ export default function Outtime() {
                 },
               }}
             >
-              <Chip label="OUT-TIME"   className="chip" style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="OUT-TIME"   className="chip" style={{width:"160px",marginLeft:" 120px",fontSize:"20px",position:"relative",right:"44px"}}/>
              
               <Typography>OUT-TIME</Typography>
               
@@ -155,11 +155,11 @@ export default function Outtime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
-               <Button className="flex-container1"
+               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button  
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px"}}
+            style={{ backgroundColor: "#20ad96", color: "white"  }}
           >
             Cancel
           </Button>
