@@ -75,16 +75,9 @@ export default function Fullday( ) {
   const [Todate, setTodate] = useState(null);
   const [comment, setcomment] = useState("");
 
-  var newDate = moment(Fromdate).utc().format("MM-DD-YYYY");
-  var newDate1 = moment(Todate).utc().format("MM-DD-YYYY");
+  var newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
+  var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
  
-  var total_seconds = Math.abs(Todate - Fromdate) / 1000;  
-   
-  var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
-  console.log("totaldays",days_difference+1)
- 
-  
-  
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
@@ -279,13 +272,7 @@ export default function Fullday( ) {
             Apply
           </Button>
         </Card>
-
-
-        {/* <LeaveHistory/>  */}
       </BootstrapDialog>
-      <UserContext.Provider value={days_difference+1}>
-         <LeaveHistory/>
-      </UserContext.Provider>
     </div>
   );
 }

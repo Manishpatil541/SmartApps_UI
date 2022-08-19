@@ -19,6 +19,13 @@ export default class LeaveService {
       });
   };
 
+  postHolidayDetails = (data) => {
+    return axios.post("api/holiday/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
   getLeaveOptions = () => {
       return axios
         .options("api/leave_application/leave-apply/")
@@ -32,6 +39,15 @@ export default class LeaveService {
   
     getCompoffOptions = () => {
           return axios.options("api/comp_off/avail_compoff/").then((response) => {
+            return {
+              options: response.data.actions.POST,
+              default: response.data.default,
+            };
+          });
+        }
+
+        getHolidayOptions = () => {
+          return axios.options("api/holiday/").then((response) => {
             return {
               options: response.data.actions.POST,
               default: response.data.default,

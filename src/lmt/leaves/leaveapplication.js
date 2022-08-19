@@ -61,7 +61,7 @@ export default function CreateLeaves() {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-console.log("leave page called 1");
+// console.log("leave page called 1");
   return (
     // <div className="leave1"> 
     <Box sx={{ width: "100%" ,position:"relative",top:"40px" }}>
@@ -104,9 +104,9 @@ console.log("leave page called 1");
           </div>
           </div>
 
-        {/* <div style={{ marginTop: 10 }}>
+        <div style={{ marginTop: 10 }}>
           <LeaveHistory />
-        </div> */}
+        </div>
       </TabPanel>
 
       <TabPanel value={value} index={1}>

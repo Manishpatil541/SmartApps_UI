@@ -11,13 +11,35 @@ import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import Button from "@mui/material/Button";
+import LeaveService from '../lmtservices'
 
 const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
 
-
+const leaveService = new LeaveService();
 function Addholiday() {
     const [Fromdate, setFormdate] = useState(null);
-
+    const [holiday, setHoliday] = useState("");
+    const [location, setLocation] = useState("");
+    
+    const onSubmitHandle = () => {
+      const data = {
+        date: Fromdate,
+        holiday: holiday,
+        location: location,
+        // comment: comment,
+      };
+      leaveService
+        .postLeaveDetails(data)
+        .then((_) => {
+          setFormdate("");
+          setHoliday("");
+          setLocation("");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+      // navigate("/lmt/createleaves");
+    };
 
     const handleChange = (newValue) => {
         setFormdate(newValue);
@@ -64,20 +86,31 @@ function Addholiday() {
                 />
               </LocalizationProvider>
 
-              <Typography>Select Type</Typography>
+              {/* <Typography>Select Type</Typography> */}
               <TextField
               label="holiday"
+              value={holiday}
+              onChange={(e) => setHoliday(e.target.value)}
               />
-          <h6>Location</h6>
-   <FormGroup>
-      <FormControlLabel control={<Checkbox defaultChecked />} label="India" />
-      <FormControlLabel control={<Checkbox defaultChecked />} label="Europe" />
-      <FormControlLabel control={<Checkbox defaultChecked />} label="US" />
-      <FormControlLabel control={<Checkbox defaultChecked />} label="UK" />
-    </FormGroup>
-
+          <Typography>Location</Typography>
+            <Select
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              name="Select Type"
+              label="Location"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              required
+            >
+              {/* {options.leave_type.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))} */}
+            </Select>
     
-    <Typography>Select to view Clients</Typography>
+    {/* <Typography>Select to view Clients</Typography>
             <Select
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -87,9 +120,9 @@ function Addholiday() {
             //   value={SelectType}
             //   onChange={(e) => setSelectType(e.target.value)}
               required
-            />
+            /> */}
 
-            <Button variant="outlined"  style={{ backgroundColor: "#20ad96", color: "white"
+            <Button variant="outlined" onClick={onSubmitHandle}  style={{ backgroundColor: "#20ad96", color: "white"
             ,marginLeft:"195px",width:"160px",padding:10}}>Add Holiday</Button>
      
           </Box>

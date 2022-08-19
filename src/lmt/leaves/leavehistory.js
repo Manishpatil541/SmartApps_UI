@@ -42,6 +42,7 @@ export default function LeaveHistory() {
       .catch((err) => console.error(err));
   }, []);
 
+
   return (
     <div style={{}} className="table2">
       {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
@@ -61,6 +62,7 @@ export default function LeaveHistory() {
               fontFamily: "raleway Regular",
             }}
           />
+
           <TableContainer component={Paper} className="table">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead>
@@ -113,6 +115,13 @@ export default function LeaveHistory() {
 
               <TableBody>
                 {Leavedetails.map((Leavedetail) => {
+ 
+                const  date = new Date(Leavedetail.from_date);
+                const date1 = new Date(Leavedetail.to_date);
+                 var total_seconds = Math.abs(date1- date) / 1000;  
+                 var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
+                 
+
                   return (
                     <TableRow className="a">
                       <TableCell align="left">
@@ -122,12 +131,7 @@ export default function LeaveHistory() {
                         {Leavedetail.from_date}
                       </TableCell>
                       <TableCell align="left">{Leavedetail.to_date}</TableCell>
-                      <UserContext.Consumer>
-                        {(user1) => {
-                          return <TableCell align="left">{user1}</TableCell>;
-                        }}
-                      </UserContext.Consumer>
-                      {/* <TableCell align="left">{ Leavedetail.user1}</TableCell> */}
+                      <TableCell align="left">{days_difference+1 }</TableCell>
                       <TableCell align="left">
                         {Leavedetail.leave_status}
                       </TableCell>
