@@ -1,4 +1,4 @@
- .App ul {
+ /* .App ul {
   list-style: none;
 }
 
@@ -30,7 +30,7 @@ button.descending::after {
 } 
 
 /* Set filter input in data table to take 100% width */
-.p-filter-column .p-inputtext {
+/* .p-filter-column .p-inputtext {
   width: 100%;
 }
 
@@ -157,7 +157,7 @@ span .p-badge {
   top: 30%;
   
   padding: 10px;
-}
+}  */
 
 
 @media (max-width:600px)
@@ -174,9 +174,26 @@ span .p-badge {
     right: 450px;
 
   }
+  .app{
+    position: relative;
+    right: 70px;
+  }
+  .css-gn961e-MuiButtonBase-root-MuiTab-root.Mui-selected {
+    font-size: 10px;
+}
+.css-gn961e-MuiButtonBase-root-MuiTab-root {
+  
+  font-size: 10px;
+
+}
+  .lv{
+    width: 10px;
+    font-size: 10px;
+  }
+  
   .chip{
     position: relative;
-    right: 800px;
+    right: 100px;
   
   }
 
@@ -256,14 +273,56 @@ span .p-badge {
   position: relative;
   left: 50px;
 }
-/* .css-1u7k0ks-MuiPaper-root-MuiTableContainer-root {
-  width: 314px;
-} */
+.button{
+  position:relative;
+  left: 50px;
+}
+.full{
+  position: relative;
+  right: 30px;
+}
 }
 
- @media (max-width:1600px){
+ /* @media (max-width:1600px){
   .select{
     position: relative;
     left: 40px;
   }
-} 
+}  */
+
+
+@media only screen and (max-width: 600px){
+  .git{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    right: 20px;
+  }
+}
+
+/* @media only screen and (min-width: 1200px){
+  .git{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    position: relative;
+    right: 20px;
+  }
+} */
+
+/* @media only screen and (min-width: 992px){
+  .git{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    position: relative;
+    right: 20px;
+  }
+} */

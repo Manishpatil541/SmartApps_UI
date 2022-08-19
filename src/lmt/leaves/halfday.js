@@ -188,7 +188,7 @@ export default function HalfDay() {
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="Form Date"
+                label="From Date"
                 value={Fromdate}
                 // onChange={(e) => setFromdate(e.target.value)}
                 onChange={handleChange}

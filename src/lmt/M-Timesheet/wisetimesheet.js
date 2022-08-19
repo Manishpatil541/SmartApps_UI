@@ -50,7 +50,7 @@ export default function Wisetimesheet() {
             /> */}
               <Box sx={{ flexGrow: 1,top:"50px",position:"relative"}}>
                 <Grid container spacing={2} className="text1">
-                <Grid    item xs={12} sm={8}   lg={2} xl={1.8} sx={{position:"relative",bottom:"22px"}}>
+                <Grid    item xs={12} sm={8}   lg={2.3} xl={1.8} sx={{position:"relative",bottom:"22px"}}>
                       <Typography sx={{width:"220px"}}>Search Employee</Typography> 
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
@@ -96,7 +96,7 @@ export default function Wisetimesheet() {
                         </FormControl>
                     </Grid>  */}
 
-                    <Grid    item xs={12} sm={8}   lg={2} xl={1.8} >
+                    <Grid    item xs={12} sm={8}   lg={2.3} xl={1.8} >
                         <FormControl size="small">
                         <InputLabel sx={{ color: "#000000", }}  
                          id="demo-simple-select-label">Select Employee</InputLabel>
@@ -118,7 +118,7 @@ export default function Wisetimesheet() {
 
                     
                     
-                    <Grid item xs={12} sm={8} xl={0.8} lg={1}>
+                    <Grid item xs={12} sm={8} xl={0.8} lg={1} className="button">
                         <Button style={{backgroundColor: "#20ad96",
                         color:"white",}}>Search</Button>
                       

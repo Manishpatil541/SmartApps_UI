@@ -65,18 +65,18 @@ console.log("leave page called 1");
   return (
     // <div className="leave1"> 
     <Box sx={{ width: "100%" ,position:"relative",top:"40px" }}>
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-        <Grid container spacing={2}>
-          <Grid item xs={12} sm={6} md={8} lg={10} xl={8}>
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="app">
+        {/* <Grid container spacing={2}>
+          <Grid item xs={12} sm={6} md={8} lg={10} xl={12}> */}
         <Tabs
-          sx={{ left:"590px",position:"relative" }}
+          sx={{marginLeft:"40%"}}
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
           textColor="secondary"
           indicatorColor="secondary"
         >
-          <Tab
+          <Tab className="lv"
             sx={{
               borderRadius: "15px",                  //#eceff1
               // marginRight: "10px",
@@ -85,26 +85,28 @@ console.log("leave page called 1");
             label="Leave Application"
             {...a11yProps(0)}
           />
-          <Tab
+          <Tab className="lv"
             sx={{ borderRadius: "15px", }}
             label="Leave Availability"
             {...a11yProps(1)}
           />
         </Tabs>
-        </Grid>
-        </Grid>
+        {/* </Grid>
+        </Grid> */}
       </Box>
       <TabPanel value={value} index={0}>
+        <div className="full">
           <div>
             <Fullday />
           </div>
           <div style={{position:"relative",left:"180px",bottom:"37px"}}>
             <HalfDay />
           </div>
+          </div>
 
-        <div style={{ marginTop: 10 }}>
+        {/* <div style={{ marginTop: 10 }}>
           <LeaveHistory />
-        </div>
+        </div> */}
       </TabPanel>
 
       <TabPanel value={value} index={1}>

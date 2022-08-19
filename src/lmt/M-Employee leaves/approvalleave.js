@@ -67,8 +67,8 @@ export default function Approvalleave() {
      
      <Box sx={{ flexGrow: 1,top:"50px",position:"relative", }} >
       <Grid container spacing={2}  className="text">
-        <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
-        <TextField id="outlined-basic" label="Fristname" 
+        <Grid    item xs={12} sm={8}   lg={2} xl={2} >
+        <TextField id="outlined-basic" label="Fristname/Id" 
                     variant="outlined"/> 
         </Grid>
         {/* <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
@@ -79,7 +79,7 @@ export default function Approvalleave() {
                variant="outlined" />
         </Grid> */}
        
-        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"8px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.5} style={{top:"8px",position:"relative"}}>
         <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true}}
@@ -95,7 +95,7 @@ export default function Approvalleave() {
                 />
               </LocalizationProvider>
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"8px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.5} style={{top:"8px",position:"relative"}}>
         <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
@@ -110,7 +110,7 @@ export default function Approvalleave() {
                 />
               </LocalizationProvider>
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"5px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.5} style={{top:"5px",position:"relative"}}>
         <FormControl sx={{ minWidth: 220   }}>
             <InputLabel
               id="demo-simple-select-helper-label"
@@ -138,7 +138,7 @@ export default function Approvalleave() {
           </FormControl>
 
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2}  >
+        <Grid item xs={12} sm={8} xl={2.2} lg={2} sx={{position:"relative",top:"5px"}} >
         <FormControl sx={{ minWidth: 220  }}>
             <InputLabel size="small">   Swipe Status </InputLabel>
              
@@ -161,7 +161,7 @@ export default function Approvalleave() {
             </Select>
           </FormControl>
         </Grid>
-        <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search" sx={{bottom:"5px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search" >
         <Button  
                     //  onClick={()=>setEnable(!enable)}  
                       style={{

@@ -17,15 +17,14 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 // import Select from '@mui/material/Select';
-import { Select, TextareaAutosize, TextField, Typography, } from "@mui/material";
+import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
 import moment from "moment";
 import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import { useNavigate } from "react-router-dom";
-
-
+import {  createContext, useContext } from "react";
 
 // import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -65,19 +64,27 @@ BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
   onClose: PropTypes.func.isRequired,
 };
-
+export const UserContext  = createContext();
 const leaveService = new LeaveService();
-export default function Fullday() {
-  const navigate = useNavigate();   
+export default function Fullday( ) { 
+ 
+  const navigate = useNavigate();
   const [open, setOpen] = React.useState(false);
   const [SelectType, setSelectType] = useState("");
   const [Fromdate, setFormdate] = useState(null);
   const [Todate, setTodate] = useState(null);
   const [comment, setcomment] = useState("");
 
-  let newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
-  let newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
-
+  var newDate = moment(Fromdate).utc().format("MM-DD-YYYY");
+  var newDate1 = moment(Todate).utc().format("MM-DD-YYYY");
+ 
+  var total_seconds = Math.abs(Todate - Fromdate) / 1000;  
+   
+  var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
+  console.log("totaldays",days_difference+1)
+ 
+  
+  
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
@@ -101,7 +108,7 @@ export default function Fullday() {
       .catch((err) => {
         console.error(err);
       });
-      navigate("/lmt/createleaves")
+    // navigate("/lmt/createleaves");
   };
 
   const getOptions = () => {
@@ -131,10 +138,12 @@ export default function Fullday() {
   const handleClickClose = () => {
     setOpen(false);
   };
+ 
 
   return (
     <div>
-       <Button
+       
+      <Button
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
@@ -148,11 +157,10 @@ export default function Fullday() {
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-      > 
-       
-      <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}  >
+      >
+        <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
           <Box
-            component="form"                            //#f3e5f5
+            component="form" //#f3e5f5
             sx={{
               "& > :not(style)": {
                 m: 0,
@@ -211,7 +219,7 @@ export default function Fullday() {
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="Form Date"
+                label="From Date"
                 value={Fromdate}
                 //  onChange={(e) => setFormdate(e.target.value)}
                 onChange={handleChange}
@@ -246,27 +254,38 @@ export default function Fullday() {
               onChange={(e) => setcomment(e.target.value)}
             />
           </Box>
-        
-          
+
           <Button
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white",left:"380px" }}
+            style={{
+              backgroundColor: "#20ad96",
+              color: "white",
+              left: "380px",
+            }}
           >
             Cancel
           </Button>
           <Button
             autoFocus
             onClick={onSubmitHandle}
-            style={{ backgroundColor: "#20ad96", color: "white",marginLeft:"395px",width:"90px" }}
+            style={{
+              backgroundColor: "#20ad96",
+              color: "white",
+              marginLeft: "395px",
+              width: "90px",
+            }}
           >
             Apply
           </Button>
-         
-          </Card>
-          
-          {/* <LeaveHistory/>  */}
-        </BootstrapDialog>
+        </Card>
+
+
+        {/* <LeaveHistory/>  */}
+      </BootstrapDialog>
+      <UserContext.Provider value={days_difference+1}>
+         <LeaveHistory/>
+      </UserContext.Provider>
     </div>
   );
 }

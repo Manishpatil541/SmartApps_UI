@@ -46,7 +46,7 @@ export default function Leavebalance() {
             /> */}
               <Box sx={{ flexGrow: 1,top:"50px",position:"relative" }} >
       <Grid container spacing={2} className='text'>
-        <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
+        <Grid    item xs={12} sm={8}   lg={2} xl={2} >
         <TextField id="outlined-basic" label="Fristname/Id" 
                     variant="outlined"/> 
         </Grid>
@@ -59,7 +59,7 @@ export default function Leavebalance() {
         </Grid> */}
        
         
-        <Grid item xs={12} sm={8} xl={1.8} lg={2} sx={{top:"6px",position:"relative"}} >
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.7} sx={{top:"6px",position:"relative"}} >
         <FormControl sx={{ minWidth: 220  }}>
             <InputLabel size="small">   Select Leave Type </InputLabel>
              
@@ -82,7 +82,7 @@ export default function Leavebalance() {
             </Select>
           </FormControl>
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={1} className='select'>
+        <Grid item xs={12} sm={8} xl={2} lg={1} className="search">
         <Button  
                     //  onClick={()=>setEnable(!enable)}  
                       style={{

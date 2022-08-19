@@ -192,12 +192,12 @@ export default function Item(){
           </TableContainer>
              <div style={{position:"relative",top:"20px"}}>
           <Button variant="outlined"
-            style={{  left:"380px" }}
+            style={{  left:"520px" }}
           >
             Add
           </Button>
           <Button variant="outlined"
-            style={{ marginLeft:"395px",width:"90px" }}
+            style={{ marginLeft:"540px",width:"90px" }}
           >
             Save
           </Button>

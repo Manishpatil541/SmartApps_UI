@@ -9,6 +9,7 @@ import Paper from "@mui/material/Paper";
 import { Card, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
+import Grid from '@mui/material/Grid';
 
 const leaveService = new LeaveService();
 export default function LeaveAvailability() {
@@ -22,11 +23,12 @@ export default function LeaveAvailability() {
   }, []);
   // console.log(res)
   return (
-    <div  style={{}}>
+    <div  style={{}}  className="table2">
       {/* <Card sx={{boxShadow:"5px 10px 18px #888888",marginRight:"300px"}}> */}
-       <Chip label=" Leave Availability" variant="outlined"  style={{width:"240px",left:"620px",
-     position:"relative", marginBottom:"10px",fontSize:"20px",fontWeight:"600" }}/>
-      <TableContainer component={Paper} style={{width:"1470px"}}>
+ 
+       <Chip label=" Leave Availability" variant="outlined"  style={{width:"240px",marginLeft: "40%",
+        marginBottom:"10px",fontSize:"20px",fontWeight:"600" }} className="chip"/>
+      <TableContainer component={Paper} >
         
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
@@ -92,6 +94,7 @@ export default function LeaveAvailability() {
           </TableBody>
         </Table>
       </TableContainer>
+      
       {/* </Card> */}
     </div>
   );
