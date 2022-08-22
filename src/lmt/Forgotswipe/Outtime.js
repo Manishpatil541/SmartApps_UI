@@ -62,6 +62,7 @@ export default function Outtime() {
   const [open, setOpen] = React.useState(false);
   const [Outtime,setOuttime]= useState(null);
   const [comment, setcomment] = useState("");
+  const [swipe_type, setswipe_type] = useState("Out time");
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -76,6 +77,7 @@ export default function Outtime() {
   const onSubmitHandle = () => {
     const data = {
       outtime:Outtime,
+      swipe_type:swipe_type,
       user_comment: comment
     };
     leaveService

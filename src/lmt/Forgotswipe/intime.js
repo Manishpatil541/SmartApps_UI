@@ -62,7 +62,7 @@ export default function InTime() {
   const [open, setOpen] = React.useState(false);
   const [intime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
-   
+  const [swipe_type, setswipe_type] = useState("In Time");
 
   
   const handleClickOpen = () => {
@@ -80,7 +80,7 @@ export default function InTime() {
   const onSubmitHandle = () => {
     const data = {
       intime:intime,
-      
+      swipe_type:swipe_type,
       user_comment: comment
     };
     leaveService
@@ -136,8 +136,7 @@ export default function InTime() {
             >
               <Chip label="IN-TIME"  className="chip" style={{width:"160px",marginLeft:" 120px",fontSize:"20px",position:"relative",right:"44px"}}/>
              
-              <Typography>IN-TIME</Typography>
-              
+              <Typography>IN-TIME</Typography> 
               <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
                 sx={{ fullWidth: true }}

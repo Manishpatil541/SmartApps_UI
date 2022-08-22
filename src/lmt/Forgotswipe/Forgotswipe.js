@@ -1,5 +1,5 @@
 import * as React from 'react';
-import PropTypes from 'prop-types';
+import PropTypes, { func } from 'prop-types';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
@@ -18,71 +18,58 @@ import Paper from "@mui/material/Paper";
 import { Card } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import LeaveService from "../lmtservices";
-
-function TabPanel(props) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && (
-        <Box sx={{ p: 3 }}>
-          <Typography>{children}</Typography>
-        </Box>
-      )}
-    </div>
-  );
-}
-
-TabPanel.propTypes = {
-  children: PropTypes.node,
-  index: PropTypes.number.isRequired,
-  value: PropTypes.number.isRequired,
-};
-
-function a11yProps(index) {
-  return {
-    id: `simple-tab-${index}`,
-    'aria-controls': `simple-tabpanel-${index}`,
-  };
-}
+import DeleteIcon from '@mui/icons-material/Delete';
+import IconButton from '@mui/material/IconButton';
+import axios from "../../axiosInstance";
+import Tooltip from '@mui/material/Tooltip';
 const leaveService = new LeaveService();
 export default function Swipe() {
+
   const [value, setValue] = React.useState(0);
   const [forgotswipe, setForgotswipe] = React.useState([]);
+  const [post, setdeleteRow] = React.useState([]);
+  console.log(forgotswipe)
+  const [name, setName] = React.useState(" ");
+  
+  console.log("name",name);
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
   React.useEffect(() => {
-    leaveService
-      .getfotgotswipe("api/forget_swipe/Forget_swipe/")
-      .then((res) => setForgotswipe(res))
-      .catch((err) => console.error(err));
+    getList();
   }, []);
-
+  function getList() {
+    leaveService
+    .getfotgotswipe("api/forget_swipe/Forget_swipe/")
+    .then((res) => setForgotswipe(res))
+    .catch((err) => console.error(err));
+  }
+   function deleteuser  (id)  {
+   
+      return axios.delete(`api/forget_swipe/Forget_swipe/${id}`)
+        .then((res) => {
+          getList();
+          return res.data;
+         
+        });
+    };
+ 
 
   return (
     <div>
 
-
-
       <Grid container spacing={1} sx={{ position: "relative", top: "60px" }}>
-        <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}     >
-          <Intime />
+        <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}      >
+          <Intime   />
         </Grid>
-        <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0} >
+        <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}  >
           <Outtime />
         </Grid>
-        <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0} >
+        <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}   >
           <InOuttime />
         </Grid>
-        <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0} >
+        <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}   >
           <ODD />
         </Grid>
       </Grid>
@@ -129,7 +116,8 @@ export default function Swipe() {
               >
                 Out Time
              </TableCell>
-              {/* <TableCell
+
+              <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
@@ -146,19 +134,19 @@ export default function Swipe() {
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
                 Manager Comment
-             </TableCell>*/}
+             </TableCell>
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
-                Manager Comment
-             </TableCell>
+                Action
 
+             </TableCell>
             </TableRow>
           </TableHead>
 
           <TableBody>
-            {forgotswipe.map((forgotswipe) => {
+            {forgotswipe.map((forgotswipe,i) => {
               var outime, outdate, intime, indate;
 
               if (forgotswipe.intime === null) {
@@ -177,17 +165,25 @@ export default function Swipe() {
                 outime = forgotswipe.outtime.substr(0, 10);
                 outdate = forgotswipe.outtime.substr(11, 14).split('+05:30');
               }
-
+ 
               return (
-                <TableRow className="a">
-
+                <TableRow className="a" key={i}>
+       
                   <TableCell align="left">{forgotswipe.swipe_type}</TableCell>
                   <TableCell align="left">{intime}</TableCell>
                   <TableCell align="left">{indate}</TableCell>
                   <TableCell align="left">{outime}</TableCell>
                   <TableCell align="left">{outdate}</TableCell>
                   <TableCell align="left">{forgotswipe.user_comment}</TableCell>
-
+                  <TableCell align="left">{forgotswipe.status}</TableCell>
+                  <TableCell align="left">{forgotswipe.manager_comment}</TableCell>
+                  <TableCell>
+                  <Tooltip title="Delete">
+                    <IconButton aria-label="delete" onClick={()=>deleteuser(forgotswipe.id)}>
+                    <DeleteIcon />
+                  </IconButton>
+                  </Tooltip>
+                  </TableCell>
                 </TableRow>
               );
             })}

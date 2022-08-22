@@ -63,6 +63,7 @@ export default function InOuttime() {
   const [Intime,setIntime]= useState(null);
   const [Outtime,setOuttime]= useState(null);
   const [comment, setcomment] = useState("");
+  const [swipe_type, setswipe_type] = useState("In and Out");
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -80,6 +81,7 @@ export default function InOuttime() {
     const data = {
       intime:Intime,
       outtime:Outtime,
+      swipe_type:swipe_type,
       user_comment: comment
     };
     leaveService

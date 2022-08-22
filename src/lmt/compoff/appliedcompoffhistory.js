@@ -50,6 +50,12 @@ export default function Appliedcompoffhistory() {
             <TableRow sx={{ backgroundColor: "#eceff1" }}>
               {/* <TableCell>ID</TableCell> */}
               <TableCell
+                align="center"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                 Date
+              </TableCell>
+              <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
@@ -59,57 +65,71 @@ export default function Appliedcompoffhistory() {
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                Compoff Status
+            Total Levaes
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                Date
+                Approve/Rejected By 
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                Date of Expiry
+               compoff status
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                Leave Collapsed
+                  date_of_expiry
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                comment
+               leave_collapsed
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                 comment
               </TableCell>
             </TableRow>
           </TableHead>
 
           <TableBody>
             {Compoffdetails.map((Compoffdetail) => {
+              console.log("date",typeof(Compoffdetail.from_date));
+              var d = new Date(Compoffdetail.from_date);
+              d.setMonth(d.getMonth() + 3);
+              console.log("dddddd",d);
+              console.log("dddddd",typeof(d));
+              var cc = JSON.stringify(d);
+              console.log("cccc",typeof(cc));
+              var result =cc.substr(1,10);
+
               return (
                 <TableRow
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  {/* <TableCell>
-                    {Compoffdetail.id}
-                  </TableCell> */}
-                  <TableCell align="right">{Compoffdetail.leave_type}</TableCell>
-                  <TableCell align="right">
-                    {Compoffdetail.compoffc_status}
-                  </TableCell>
-                  <TableCell align="right">{Compoffdetail.date}</TableCell>
-                  <TableCell align="right">
-                    {Compoffdetail.date_of_expiry}
-                  </TableCell>
-                  <TableCell align="right">
-                    {Compoffdetail.leave_collapsed}
-                  </TableCell>
-                  <TableCell align="right">{Compoffdetail.comment}</TableCell>
-                </TableRow>
+                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }} >
+                 
+                  <TableCell align="center">{Compoffdetail.from_date  + "      "+ "to"+ "      "+ Compoffdetail.to_date}</TableCell>
+                   
+               
+                  <TableCell align="center">{Compoffdetail.leave_type}</TableCell>
+                   
+                  <TableCell align="center">{ }</TableCell>
+                  <TableCell align="center">{ }</TableCell>
+                  <TableCell align="center">{Compoffdetail.compoffc_status}</TableCell>
+                  
+                  <TableCell align="center">{ result}</TableCell>
+                  <TableCell align="center">{Compoffdetail.leave_collapsed}</TableCell>
+                
+                  <TableCell align="center">{Compoffdetail.comment}</TableCell>
+                   
+                    </TableRow>
               );
             })}
           </TableBody>
