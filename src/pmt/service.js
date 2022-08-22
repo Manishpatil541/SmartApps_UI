@@ -8,7 +8,8 @@ export default class ProjectService {
   };
 
   postEditprojectDetails = (id,data) => {
-    return axios.put(`api/project_create/project-create/${id}/`, data).then((res) => {
+    return axios.put(`api/project_create/project-create/${id}/`, data)
+    .then((res) => {
       return res.data;
     });
   };

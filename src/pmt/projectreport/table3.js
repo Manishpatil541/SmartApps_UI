@@ -126,7 +126,7 @@ function CustomPagination() {
           { field: 'project_status', width:200 },
           { field: 'estimated_hours', width:300 },
         ]}
-        rows={projectDetail}
+        rows={projectDetails}
         components={{Toolbar: GridToolbar, Pagination: CustomPagination}}
         // components={{Pagination: CustomPagination, }}
         pageSize={6}

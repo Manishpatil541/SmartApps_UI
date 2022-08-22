@@ -33,9 +33,7 @@ function EditProject() {
       .catch((_) => ("There was an error fetching data"));
   };
 
-  React.useEffect(() => {
-    getOptions();
-  }, []);
+ 
 
   const handleOnChange = (e) => {
     setProjectDetails({...projectDetails,[e.target.name]: e.target.value})
