@@ -42,7 +42,9 @@ export default function Availedcompoffhistory() {
             <TableRow sx={{backgroundColor:"#eceff1"}}>
               {/* <TableCell>ID</TableCell> */}
               <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
               <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Total Leaves</TableCell>
+              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Approve/Rejected by</TableCell>
               <TableCell align="left" sx={{ fontWeight: "600" ,color:"black"}}>Compoff Status</TableCell>
               <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>comment</TableCell>
             </TableRow>

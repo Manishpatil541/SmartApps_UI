@@ -108,5 +108,23 @@ export default class LeaveService {
       });
   };
    
-}
 
+  getMforgotswipe  = () => {
+    return axios
+      .options("api/forget_swipe/Forget_swipe/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  };
+  
+
+  patchManagercomment = (id, data) => {
+    return axios.patch(`api/forget_swipe/Forget_swipe/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+}

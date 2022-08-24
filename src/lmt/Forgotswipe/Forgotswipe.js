@@ -28,10 +28,9 @@ export default function Swipe() {
   const [value, setValue] = React.useState(0);
   const [forgotswipe, setForgotswipe] = React.useState([]);
   const [post, setdeleteRow] = React.useState([]);
-  console.log(forgotswipe)
+ 
   const [name, setName] = React.useState(" ");
-  
-  console.log("name",name);
+ ;
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -86,6 +85,7 @@ export default function Swipe() {
               >
                 S.No
              </TableCell> */}
+              <TableCell>S.No</TableCell> 
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
@@ -155,7 +155,8 @@ export default function Swipe() {
 
               else {
                 intime = forgotswipe.intime.substr(0, 10);
-                indate = forgotswipe.intime.substr(11, 19).split('+05:30');
+                indate = forgotswipe.intime.substr(11, 8).split('+05:30');
+             
 
               }
               if (forgotswipe.outtime === null) {
@@ -163,12 +164,14 @@ export default function Swipe() {
               }
               else {
                 outime = forgotswipe.outtime.substr(0, 10);
-                outdate = forgotswipe.outtime.substr(11, 14).split('+05:30');
+                outdate = forgotswipe.outtime.substr(11, 8).split('+05:30');
+                 
               }
- 
+              console.log("forgotswipe.manager_comment",forgotswipe.manager_comment);
               return (
                 <TableRow className="a" key={i}>
        
+                  <TableCell align="left">{forgotswipe.id}</TableCell>
                   <TableCell align="left">{forgotswipe.swipe_type}</TableCell>
                   <TableCell align="left">{intime}</TableCell>
                   <TableCell align="left">{indate}</TableCell>

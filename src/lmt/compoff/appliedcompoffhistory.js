@@ -110,7 +110,11 @@ export default function Appliedcompoffhistory() {
               var cc = JSON.stringify(d);
               console.log("cccc",typeof(cc));
               var result =cc.substr(1,10);
-
+              const  date  =  new Date(Compoffdetail.from_date);
+              const  date1  =  new Date(Compoffdetail.to_date);
+              var totalseconds =  Math.abs(date1-date)/1000;
+              var days = Math.floor(totalseconds/(60*60*24));
+              
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }} >
@@ -120,7 +124,7 @@ export default function Appliedcompoffhistory() {
                
                   <TableCell align="center">{Compoffdetail.leave_type}</TableCell>
                    
-                  <TableCell align="center">{ }</TableCell>
+                  <TableCell align="center">{days+1}</TableCell>
                   <TableCell align="center">{ }</TableCell>
                   <TableCell align="center">{Compoffdetail.compoffc_status}</TableCell>
                   

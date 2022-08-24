@@ -12,39 +12,116 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { TextField } from "@mui/material";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
 import Box from '@mui/material/Box';
 import Chip from "@mui/material/Chip";
 import { display } from '@mui/system';
+import * as React from 'react';
+import MforgotSwipehistory from "./Swipehistory";
+import LeaveService from "../lmtservices";
+import DeleteIcon from '@mui/icons-material/Delete';
+import IconButton from '@mui/material/IconButton';
+import axios from "../../axiosInstance";
+import Tooltip from '@mui/material/Tooltip';
+import { Typography } from "@mui/material";
+import Paper from "@mui/material/Paper";
+import moment from "moment";
 
-
-
-
-
+const leaveService = new LeaveService();
 function MForgotSwipe() {
 
-  const navigate = useNavigate();
+  const [Fromdate, setFromdate] = React.useState("DD-MM-YYYY")
 
+  const [Todate, setTodate] = React.useState(null)
+  const [enable, setEnable] = React.useState(false);
+  const [mforgotswipe, setMforgotswipe] = React.useState([]);
+  const [SelectType, setSelectType] = React.useState("");
+  const [SelectEmp, setSelectEmp] = React.useState("");
+  const [Selectstatus, setStatus] = React.useState("");
+  const [manager_comment, setcomment] = React.useState("");
+  const [options, setOptions] = React.useState({
+    swipe_type: { choices: [] },
+    status: { choices: [] },
+
+  });
+  let newDate = moment(Fromdate).format("YYYY-MM-DD");
+  let newDate1 = moment(Todate).format("YYYY-MM-DD");
+ 
+  const handleChange1 = (newValue) => {
+    setFromdate(newValue);
+  };
+  const handleChange2 = (newValue) => {
+    setTodate(newValue);
+  };
+
+  const getOptions = () => {
+    leaveService
+      .getMforgotswipe()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+
+
+  React.useEffect(() => {
+    getOptions();
+
+  }, []);
+
+
+  function getList() {
+    leaveService
+      .getfotgotswipe("api/forget_swipe/Forget_swipe/")
+      .then((res) => setMforgotswipe(res))
+      .catch((err) => console.error(err));
+
+  }
+
+
+  React.useEffect(() => {
+    getList();
+
+  }, []);
+
+  const postManagercomment = (id ) => {
+    const data = {
+      manager_comment:manager_comment
+    };
+     
+    leaveService
+      .patchManagercomment(id, data)
+      .then((_) => {
+        setcomment("");
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+  
+
+   
   return (
 
     <div>
+
       <Chip
         className="reschip"
         label=" FORGOT SWIPE"
-
         variant="outlined"
         style={{
-
-
           position: "relative",
           width: "240px",
           top: "56px",
-
-
           fontSize: "20px",
           fontWeight: "600",
           fontFamily: "sans-serif",
-
-
         }}
       />
 
@@ -57,36 +134,30 @@ function MForgotSwipe() {
         autoComplete="off"
       >
 
-
-        <FormControl sx={{ m: 1, minWidth: 180 }}   >
+        <FormControl sx={{ m: 1, minWidth: 180 }}>
           <InputLabel
             size="small"
           >
             Select Type
-           </InputLabel>
-
+                </InputLabel>
           <Select
-            labelId="demo-simple-select-helper-label"
-            id="demo-simple-select-helper"
-            //  value={projectName}
-
-            label="Project Name"
+            sx={{ fullWidth: true }}
+            variant="outlined"
             size="small"
-          //  onChange={e => setProjectName(e.target.value)}
-
+            name="Select Type"
+            label="Select Type"
+            value={SelectType}
+            onChange={(e) => setSelectType(e.target.value)}
+            required
           >
-
-            <MenuItem value=""></MenuItem>
-            <MenuItem value={"In-Time"} >In-Time</MenuItem>
-
-            <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
-
-            <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
-            <MenuItem value={"ODD"}>ODD</MenuItem>
+            {options.swipe_type.choices.map((name) => (
+              <MenuItem key={name.value} value={name.value}>
+                {name.display_name}
+              </MenuItem>
+            ))}
           </Select>
+
         </FormControl>
-
-
 
 
         <FormControl sx={{ m: 1, minWidth: 180 }}>
@@ -99,21 +170,13 @@ function MForgotSwipe() {
           <Select
             labelId="demo-simple-select-helper-label"
             id="demo-simple-select-helper"
-            // value={projectName}
+            value={SelectEmp}
 
             label="Project Name"
             size="small"
-          // onChange={e => setProjectName(e.target.value)}
+            onChange={e => setSelectEmp(e.target.value)}
 
           >
-
-            <MenuItem value=""></MenuItem>
-            <MenuItem value={"In-Time"} >In-Time</MenuItem>
-
-            <MenuItem value={"Out-Time"}>Out-Time</MenuItem>
-
-            <MenuItem value={"In-Out Time"}>In-Out Time</MenuItem>
-            <MenuItem value={"ODD"}>ODD</MenuItem>
           </Select>
         </FormControl>
 
@@ -126,12 +189,12 @@ function MForgotSwipe() {
             variant="outlined"
             size="small"
             label="From Date"
-            // value = { Fromdate }
+            value={Fromdate}
 
             // onChange={(e) => setTodate(e.target.value)}
-            // onChange = { handleChange1 }
+            onChange={handleChange1}
             renderInput={
-              (params) => < TextField size="small" style={{ width: " " }} {...params} />}
+              (params) => < TextField size="small"   {...params} />}
             required />
 
         </LocalizationProvider>
@@ -144,12 +207,12 @@ function MForgotSwipe() {
             variant="outlined"
             size="small"
             label="To Date"
-            // value = { Todate }
+            value={Todate}
 
             // onChange={(e) => setTodate(e.target.value)}
-            // onChange = { handleChange2 }
+            onChange={handleChange2}
             renderInput={
-              (params) => < TextField size="small" style={{ width: " " }} {...params} />}
+              (params) => < TextField size="small"   {...params} />}
             required />
 
         </LocalizationProvider>
@@ -167,29 +230,24 @@ function MForgotSwipe() {
           <Select
             labelId="demo-simple-select-helper-label"
             id="demo-simple-select-helper"
-            // value = { projectName }
+            value = { Selectstatus }
 
             label="Project Name"
             size="small"
-          // onChange = { e => setProjectName(e.target.value) }
+         onChange = { e => setStatus(e.target.value) }
 
           >
+         {options.status.choices.map((name) => (
+              <MenuItem key={name.value} value={name.value}>
+                {name.display_name}
+              </MenuItem>
+            ))}
 
-
-            <MenuItem value="" > </MenuItem>
-            < MenuItem value={"In-Time"} > In - Time </MenuItem>
-
-
-            <MenuItem value={"Out-Time"} > Out - Tim </MenuItem>
-
-
-            <MenuItem value={"In-Out Time"} > In - Out Time </MenuItem>
-            <MenuItem value={"ODD"} > ODD   </MenuItem>
-          </Select>
+            </Select>
         </FormControl>
 
         <Button
-          // onClick = {() => setEnable(!enable)}
+          onClick={() => setEnable(!enable)}
           style={{ color: "white", backgroundColor: "#20ad96" }} > Submit </Button>
 
 
@@ -199,7 +257,139 @@ function MForgotSwipe() {
 
 
       </Box>
+      {enable === true ?
+        <div>
 
+
+          <TableContainer component={Paper} sx={{ position: "relative", top: "160px" }} >
+
+
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHead>
+                <TableRow style={{ backgroundColor: "#eceff1" }}>
+                   <TableCell>S.No</TableCell> 
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Employee Name
+     </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Swipe Type
+     </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    In Date
+     </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    In Time
+     </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Out Date
+     </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Out Time
+     </TableCell>
+
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    User Comment
+     </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Status
+     </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Manager Comment
+     </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Action
+
+     </TableCell>
+                </TableRow>
+              </TableHead>
+
+              <TableBody>
+
+                {mforgotswipe.map((forgotswipe, i) => {
+                  var outime, outdate, intime, indate;
+
+                  if (forgotswipe.intime === null) {
+                    intime = forgotswipe.intime;
+                  }
+
+                  else {
+                    intime = forgotswipe.intime.substr(0, 10);
+                    indate = forgotswipe.intime.substr(11, 8).split('+05:30');
+
+                  }
+                  if (forgotswipe.outtime === null) {
+                    outime = forgotswipe.outtime;
+                  }
+                  else {
+                    outime = forgotswipe.outtime.substr(0, 10);
+                    outdate = forgotswipe.outtime.substr(11, 8).split('+05:30');
+                  }
+
+                
+
+                  return (
+                    <TableRow className="a">
+                      {SelectType === forgotswipe.swipe_type || newDate === intime  ||newDate1 === outime  ? <>
+                        <TableCell align="left">{forgotswipe.id}</TableCell>
+                        <TableCell align="left">{forgotswipe.employee_name}</TableCell>
+                        <TableCell align="left">{forgotswipe.swipe_type}</TableCell>
+                        <TableCell align="left">{intime}</TableCell>
+                        <TableCell align="left">{indate}</TableCell>
+                        <TableCell align="left">{outime}</TableCell>
+                        <TableCell align="left">{outdate}</TableCell>
+                        <TableCell align="left">{forgotswipe.user_comment}</TableCell>
+                        <TableCell align="left">{forgotswipe.status}</TableCell>
+                        <TableCell align="left"><TextField onChange={(e) => setcomment(e.target.value)} /></TableCell>
+                        <TableCell align="left">
+                          <select onClick={()=>postManagercomment(forgotswipe.id)} >
+                            <option  > Select</option>
+                            <option> Approve</option>
+                            <option>Reject</option>
+                          </select>
+
+
+                        </TableCell>
+                      </> : ''}
+                    </TableRow>
+                  );
+                })}
+
+              </TableBody>
+
+            </Table>
+          </TableContainer>
+
+        </div> : ''}
     </div>
 
 
