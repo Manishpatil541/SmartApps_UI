@@ -7,6 +7,10 @@ import TableCell from "@mui/material/TableCell";
 import Table from "@mui/material/Table";
 import TableRow from "@mui/material/TableRow";
 import TableBody from "@mui/material/TableBody";
+import { OutlinedInput } from "@mui/material";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import {
   Container,
   Typography,
@@ -21,6 +25,9 @@ import Divider from "@mui/material/Divider";
 import "./empConfirmation.css";
 import { PDFDownloadLink, PDFViewer } from "@react-pdf/renderer";
 import IndiaTemplate from "./Templet";
+import ProjectService from "../service";
+
+const projectService = new ProjectService();
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
@@ -32,6 +39,41 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function EmployeeConfirmation() {
   const [age, setAge] = React.useState("");
+  const [employeeName, setEmployeeName] = React.useState("");
+  const [adherence, setAdherence] = React.useState("");
+  const [employeeConfirmationData, setEmployeeConfirmationData] = React.useState([]);
+  const [startDate, setStartDate] = React.useState(null);
+
+  const [options, setOptions] = React.useState({
+    level_2_approved_by: { choices: [] },
+    adherence_to_office_hour: { choices: [] },
+  });
+
+  console.log(employeeConfirmationData);
+
+  React.useEffect(() => {
+    projectService
+      .getEmployeeConfirmationData()
+      .then((res) => setEmployeeConfirmationData(res.data))
+      .catch((err) => console.error(err));
+  }, []);
+
+  const getOptions = () => {
+    projectService
+      .getConfirmationOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  React.useEffect(() => {
+    getOptions();
+  }, []);
+
+  const handleChange1 = (newValue) => {
+    setStartDate(newValue);
+  };
 
   const handleChange = (event) => {
     setAge(event.target.value);
@@ -59,6 +101,16 @@ export default function EmployeeConfirmation() {
         )}
       </div>
     );
+  };
+  const ITEM_HEIGHT = 48;
+  const ITEM_PADDING_TOP = 8;
+  const MenuProps = {
+    PaperProps: {
+      style: {
+        maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+        width: 180,
+      },
+    },
   };
 
   return (
@@ -94,29 +146,37 @@ export default function EmployeeConfirmation() {
               </InputLabel>
               <Select
                 labelId="demo-simple-select-label"
-                sx={{ width: "150px" }}
-                size="small"
                 id="demo-simple-select"
-                value={age}
-                label="Employee"
-                onChange={handleChange}
+                label="Select Employee"
+                sx={{ width: "150px" }}
+                value={employeeName}
+                onChange={(e) => setEmployeeName(e.target.value)}
+                input={<OutlinedInput label="Location" />}
+                MenuProps={MenuProps}
               >
-                <MenuItem value={10}>HR</MenuItem>
-                <MenuItem value={20}>User</MenuItem>
-                <MenuItem value={30}>Delivery Head</MenuItem>
-                <MenuItem value={30}>Admin HR</MenuItem>
+                {options.level_2_approved_by.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
           </Grid>
           <Grid item xs={1.7}>
             {/* <InputLabel sx={{ color: "#000000" }}  id="demo-simple-select-label"> DOJ</InputLabel> */}
-            <TextField
-              size="small"
-              sx={{ width: "150px" }}
-              id="outlined-basic"
-              label="Date of Joining"
-              variant="outlined"
-            />
+            <FormControl sx={{ width: "150px" }}>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DatePicker
+                  label="DOJ"
+                  value={startDate}
+                  // onChange={(e) => setStartDate(e.target.value)}
+                  onChange={handleChange1}
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
+                />
+              </LocalizationProvider>
+            </FormControl>
           </Grid>
 
           <Grid item xs={1.7}>
@@ -151,13 +211,31 @@ export default function EmployeeConfirmation() {
           </Grid>
 
           <Grid item xs={1.7}>
-            <TextField
-              size="small"
-              sx={{ width: "150px" }}
-              id="outlined-basic"
-              label="Adherence To office Hours"
-              variant="outlined"
-            />
+            <FormControl fullWidth size="small">
+              <InputLabel
+                sx={{ textAlign: "center", alignContent: "center" }}
+                id="demo-simple-select-label"
+              >
+                {" "}
+                Adherence 
+              </InputLabel>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                label=" Adherence"
+                sx={{ width: "150px" }}
+                value={adherence}
+                onChange={(e) => setAdherence(e.target.value)}
+                input={<OutlinedInput label="Location" />}
+                MenuProps={MenuProps}
+              >
+                {options.adherence_to_office_hour.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
           </Grid>
           <Grid item xs={1.7}>
             <TextField
@@ -179,10 +257,16 @@ export default function EmployeeConfirmation() {
           // marginRight: "50px",
           // marginLeft: "80px",
           padding: "20px",
-          overflow:"inherit"
+          overflow: "inherit",
         }}
       >
-        <Table sx={{ marginRight: "300px", padding: "50px", justifyContent:"center" }}>
+        <Table
+          sx={{
+            marginRight: "300px",
+            padding: "50px",
+            justifyContent: "center",
+          }}
+        >
           <TableHead>
             <TableRow
               style={{
@@ -264,7 +348,6 @@ export default function EmployeeConfirmation() {
                   <MenuItem value={30}>Trailing </MenuItem>
                 </Select>{" "}
               </TableCell>
-             
             </TableRow>
           </TableBody>
           <TableBody>
@@ -293,7 +376,6 @@ export default function EmployeeConfirmation() {
                   <MenuItem value={30}>Trailing </MenuItem>
                 </Select>{" "}
               </TableCell>
-             
             </TableRow>
           </TableBody>
         </Table>
@@ -346,10 +428,14 @@ export default function EmployeeConfirmation() {
           </Grid>
 
           <Grid item xs={2}>
-             
-            <Button sx={{ marginTop: "25px" }} variant="contained" size="small" onClick={renderFooter} >
-                            Submit
-                        </Button>
+            <Button
+              sx={{ marginTop: "25px" }}
+              variant="contained"
+              size="small"
+              onClick={renderFooter}
+            >
+              Submit
+            </Button>
           </Grid>
         </Grid>
       </Box>

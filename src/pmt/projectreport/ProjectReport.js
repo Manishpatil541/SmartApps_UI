@@ -35,8 +35,6 @@ function ProjectReport() {
   const [projectDetails, setProjectDetails] = React.useState([])
   const [projectDetail, setProjectDetail] = React.useState([])
 
-  console.log(projectDetail)
-  // console.log(toDate)
 
 
   React.useEffect(() => {
@@ -76,7 +74,6 @@ function ProjectReport() {
     let _filteredData = projectDetails
     let startdate = convertDate(startDate)
     let enddate = convertDate(projectDetails.endDate)
-    console.log(startdate)
     if (startdate) {
       _filteredData = _filteredData.filter((item) =>
         dayjs(item.po_confirm_date).isAfter(dayjs(startdate)))
@@ -98,6 +95,7 @@ function ProjectReport() {
     projectService
       .getAssignCodeOptions()
       .then((data) => {
+        console.log(data)
         setGetOptions(data.options);
       })
       .catch((_) => ("There was an error fetching data"));
@@ -139,17 +137,6 @@ function ProjectReport() {
   }, []);
 
 
-  //   React.useEffect(() => {
-  //     projectService
-  //         .getProjectDetails("/api/project_create/project-create/")
-  //         .then((res) =>
-  //             setProjectDetails(res))
-  //         .catch((err) => console.error(err));
-  // }, []);
-
-  //   React.useEffect(() => {
-  //     getroleOptions();
-  //   }, []);
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -248,14 +235,14 @@ function ProjectReport() {
                 input={<OutlinedInput label="Project Code" />}
                 MenuProps={MenuProps}
               >
-                {getoptions.project_code.choices.map((name) => (
+                {/* {getoptions.project_code.choices.map((name) => (
                   <MenuItem
                     key={name.value}
                     value={name.value}
                   >
                     {name.display_name}
                   </MenuItem>
-                ))}
+                ))} */}
               </Select>
             </FormControl>
            
