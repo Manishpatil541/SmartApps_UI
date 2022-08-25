@@ -116,38 +116,38 @@ export default function Approvalleave() {
               id="demo-simple-select-helper-label"
               size="small"
             >
-              Select Employee
+              Select Leave Status
             </InputLabel>
 
             <Select
               value={projectName}
-              label="Select Employee"
+              label="Select Leave Status"
               size="small"
               onChange={e => setProjectName(e.target.value)}
                
             >
         
               <MenuItem value=""></MenuItem>
-              <MenuItem  value={ "In-Time"} >In-Time</MenuItem>
+              <MenuItem  value={ "In-Time"} >Approve</MenuItem>
                
-              <MenuItem value={ "Out-Time"}>Out-Time</MenuItem>
+              <MenuItem value={ "Out-Time"}>Reject</MenuItem>
                
-              <MenuItem value={ "In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={ "ODD"}>ODD</MenuItem>
+              <MenuItem value={ "In-Out Time"}>Cancel</MenuItem>
+              {/* <MenuItem value={ "ODD"}>ODD</MenuItem> */}
             </Select>
           </FormControl>
 
         </Grid>
         <Grid item xs={12} sm={8} xl={2.2} lg={2} sx={{position:"relative",top:"5px"}} >
         <FormControl sx={{ minWidth: 220  }}>
-            <InputLabel size="small">   Swipe Status </InputLabel>
+            <InputLabel size="small">Select Employee</InputLabel>
              
 
             <Select
                
               value={projectName}
               
-              label="Project Name"
+              label="Select Employee"
               size="small"
               onChange={e => setProjectName(e.target.value)}>
            

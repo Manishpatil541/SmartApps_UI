@@ -11,6 +11,17 @@ export default class LeaveService {
     .then((res) => res.data);
   };
 
+  getHolidayDetails = (params) => {
+
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+
+  getTimesheetDetails = (params) => {
+
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+  
+
 
   postLeaveDetails = (data) => {
     return axios.post("api/leave_application/leave-apply/", data)
@@ -26,6 +37,8 @@ export default class LeaveService {
       });
   };
 
+
+ 
   getLeaveOptions = () => {
       return axios
         .options("api/leave_application/leave-apply/")
@@ -70,6 +83,20 @@ export default class LeaveService {
       });
   };
 
+  postTimesheet = (data) => {
+    return axios.post("api/timesheet/Timesheet_row/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+  postDataTimesheet = (data) => {
+    return axios.post("api/timesheet/TimesheetData/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
   getLeaveOptions = () => {
     return axios
       .options("api/leave_application/leave-apply/")
@@ -91,6 +118,28 @@ export default class LeaveService {
         };
       });
   };
+
+  getTimesheetOptions = () => {
+    return axios
+      .options("api/timesheet/Timesheet_row/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  };
+
+  // getDataTimesheetOptions = () => {
+  //   return axios
+  //     .options("api/timesheet/TimesheetData/")
+  //     .then((response) => {
+  //       return {
+  //         options: response.data.actions.POST,
+  //         default: response.data.default,
+  //       };
+  //     });
+  // };
 
   
 }

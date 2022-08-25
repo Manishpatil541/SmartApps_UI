@@ -12,16 +12,76 @@ import Chip from '@mui/material/Chip';
 import Grid from '@mui/material/Grid';
 
 const leaveService = new LeaveService();
-export default function LeaveAvailability() {
+export default function LeaveAvailability(props) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
-
+  const [Leavedetails1, setLeaveDetails1] = React.useState([]);
+  var days_difference ;
+  // var aviledleaves=0;
+  // var rsss;
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-availability/")
       .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
+      .catch((err) => console.error(err));  
   }, []);
   // console.log(res)
+
+  // let Leavedetail = Leavedetails.filter(data => data.leave_type === "Earned leave")
+  // console.log(Leavedetail)
+ 
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveDetails1(res))
+      .catch((err) => console.error(err));
+  }, []);
+ 
+  {Leavedetails1.map((Leavedetail1) => {
+    
+    console.log("Leavedetail1.leave_status",Leavedetail1.leave_status);
+      
+  
+  
+    const  date = new Date(Leavedetail1.from_date);
+    const date1 = new Date(Leavedetail1.to_date);
+     var total_seconds = Math.abs(date1- date) / 1000;  
+       days_difference = Math.floor (total_seconds / (60 * 60 * 24)); 
+       days_difference =days_difference+1
+     
+
+       
+
+  // if(Leavedetail1.leave_status===Leavedetail1.leave_status)
+  //   { 
+  //     rsss  = totalleaves1-days_difference;
+  //      console.log("requested",rsss);
+  //     //  console.log("avail",avail);
+  //   }
+
+    // else if(Leavedetail1.leave_status===Leavedetail1.leave_status)
+    // {
+    //   rsss=days_difference-totalleaves1
+    //   console.log("Appoved",rsss);
+    // }
+
+    
+    //         // let availedleaves=1;
+
+    //         // let result  = totalleaves1-availedleaves;
+    //         //     //  Leavedetail.available_leaves=   totalleaves-availedleaves;
+    //         //     console.log(result);
+    //         //     totalleaves1=   result;
+
+    //         //     console.log("totalleaves",totalleaves1);
+          
+       
+    // }
+
+   
+   
+   
+       })}
+ 
   return (
     <div  style={{}}  className="table2">
       {/* <Card sx={{boxShadow:"5px 10px 18px #888888",marginRight:"300px"}}> */}
@@ -71,26 +131,52 @@ export default function LeaveAvailability() {
           </TableHead>
 
           <TableBody>
+           
             {Leavedetails.map((Leavedetail) => {
+            // console.log(Leavedetail.leave_type)
+            // let availedleaves;
+
+            // availedleaves  = Leavedetail.available_leaves-availedleaves;
+            //      Leavedetail.available_leaves=   totalleaves-availedleaves;
+                // console.log(availedleaves);
+            //     totalleaves=   result
+             
+            let totalleaves;
+            let availedleaves;
+            let result;
+            if(Leavedetail.leave_type==='Earned leave'){
+              totalleaves=16;
+              availedleaves=4;
+              result=    Leavedetail.available_leaves-availedleaves ;
+               console.log(" Leavedetail.available_leaves", Leavedetail.available_leaves);
+               days_difference =days_difference+1;
+            }
+            else if(Leavedetail.leave_type==='Casual leave'){
+              totalleaves=5;
+             availedleaves=3;
+             result=Leavedetail.available_leaves-availedleaves ;
+            //  days_difference =days_difference+1;
+            }
+            
+
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
                   <TableCell>{Leavedetail.leave_type}</TableCell>
-                  <TableCell align="right">{Leavedetail.duration}</TableCell>
+                  <TableCell align="right">{Leavedetail.financial_year}</TableCell>
+                  <TableCell align="right"> {totalleaves} </TableCell>
+                  <TableCell align="right">{availedleaves}</TableCell>
                   <TableCell align="right">
-                    {Leavedetail.total_leaves}
-                  </TableCell>
-                  <TableCell align="right">{Leavedetail.availed_leave}</TableCell>
-                  <TableCell align="right">
-                    {Leavedetail.available_leave}
+                  {result}
                   </TableCell>
                   <TableCell align="right">
-                    {Leavedetail.requested_leave}
+                    {days_difference}
                   </TableCell>
                 </TableRow>
               );
             })}
+          
           </TableBody>
         </Table>
       </TableContainer>

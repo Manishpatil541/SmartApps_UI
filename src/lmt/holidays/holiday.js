@@ -12,9 +12,13 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import Card from "@mui/material/Card";
+import LeaveService from '../lmtservices'
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
+ 
+ 
+  
 
   return (
     <div
@@ -51,20 +55,31 @@ function createData(s_no,holiday, date, month, day ) {
   }
   
   const rows = [
-    createData(1, "Sankranti/pongal", 14, "January", "Friday"),
+    createData(1,),
     // createData(2, "MakarSankranti", 14, "January", "Thursday"),
-    createData(2, "RepublicDay", 26, "January", "Tuesday"),
-    createData(3, "GoodFriday", 2, "April", "Friday"),
-    createData(4, "Ramadan", 3, "may", "Tuesday"),
-    createData(5, "Independence Day", 15, "August", "Monday"),
-    createData(6, "Ganesh chaturthi", 31, "August", "Wednesday"),
-    createData(7, "Dasara", 5, "October", "Wednesday"),
-    createData(8, "Deepavali", 24, "October", "Monday"),
-    createData(9, "Kannada Rajyotsava", 1, "November", "Tuesday"),
+    createData(2,),
+    createData(3,),
+    createData(4, ),
+    createData(5,),
+    createData(6, ),
+    createData(7,),
+    createData(8, ),
+    createData(9,),
   ];
+const leaveService = new LeaveService();
+
   
 export default function Holiday() {
   const [value, setValue] = React.useState(0);
+  const [Leavedetails, setLeaveDetails] = React.useState([]);
+  // const [count,setCount]=React.useState(0);
+
+  React.useEffect(() => {
+    leaveService
+      .getHolidayDetails("api/holiday/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -81,11 +96,8 @@ export default function Holiday() {
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-      {/* <Card
-            style={{ maxWidth: 600, padding: "20px 5px", margin: "0 auto", boxShadow:"5px 10px 18px #888888"}}
-          > */}
-    <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 550 }} aria-label="simple table">
+    <TableContainer component={Paper}  >
+      <Table sx={{ minWidth: 550 }} aria-label="simple table" >
         <TableHead>
           <TableRow sx={{backgroundColor:"#eceff1"}}>
             <TableCell  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>S.NO</TableCell>
@@ -96,29 +108,35 @@ export default function Holiday() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row) => (
-            <TableRow
-              key={row.name}
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-            > 
+        {Leavedetails.map((Leavedetail) => {
+          console.log(Leavedetail.id);
+       
+          var date  = Leavedetail.date.substr(8,9);
+          var month  = Leavedetail.date.substr(5,2);
+          var day  = Leavedetail.date.substr(0,4);
+          var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+          var d = new Date(Leavedetail.date);
+          var dayName = days[d.getDay()];
+      
+           return (
+            <TableRow> 
               <TableCell component="th" scope="row">
-                {row.s_no}
+                { Leavedetail.id}
               </TableCell>
-              <TableCell align="right">{row.holiday}</TableCell>
-              <TableCell align="right">{row.date}</TableCell>
-              <TableCell align="right">{row.month}</TableCell>
-              <TableCell align="right">{row.day}</TableCell>
+              <TableCell align="right">{Leavedetail.holiday}</TableCell>
+              <TableCell align="right">{date}</TableCell>
+              <TableCell align="right">{month}</TableCell>
+              <TableCell align="right">{dayName}</TableCell>
             </TableRow>
-          ))}
+           )
+})}
         </TableBody> 
       </Table>
     </TableContainer>
     {/* </Card> */}
       </TabPanel>
       <TabPanel value={value} index={1}>
-      {/* <Card
-            style={{ maxWidth: 700, padding: "20px 5px", margin: "0 auto", }}
-          > */}
+
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 550 }} aria-label="simple table">
         <TableHead>

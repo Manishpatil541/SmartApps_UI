@@ -13,7 +13,7 @@ import { styled } from "@mui/material/styles";
 import { Card } from "@mui/material";
 import Fullday from "./fullday";
 import { UserContext } from "./fullday";
-
+import  LeaveAvailability from "./leaveavailability";
 // xs, extra-small: 0px
 // sm, small: 600px
 // md, medium: 900px
@@ -120,9 +120,10 @@ export default function LeaveHistory() {
                 const date1 = new Date(Leavedetail.to_date);
                  var total_seconds = Math.abs(date1- date) / 1000;  
                  var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
-                 
-
+                 <LeaveAvailability name={days_difference}/>
+                
                   return (
+             
                     <TableRow className="a">
                       <TableCell align="left">
                         {Leavedetail.leave_type}

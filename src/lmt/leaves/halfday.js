@@ -67,8 +67,10 @@ export default function HalfDay() {
   const [SelectType, setSelectType] = React.useState("");
   const [Fromdate, setFromdate] = React.useState(null);
   const [comment, setcomment] = React.useState("");
+  const [Todate, setTodate] = useState(null);
 
   let newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
+  var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
@@ -78,6 +80,7 @@ export default function HalfDay() {
     const data = {
       leave_type: SelectType,
       from_date: newDate,
+      to_date: newDate1,
       comment: comment,
     };
     leaveService
@@ -86,6 +89,7 @@ export default function HalfDay() {
         setOpen("");
         setSelectType("");
         setFromdate("");
+        setTodate("");
         setcomment("");
       })
       .catch((err) => {
@@ -108,6 +112,7 @@ export default function HalfDay() {
 
   const handleChange = (newValue) => {
     setFromdate(newValue);
+    setTodate(newValue);
   };
 
   const handleClickOpen = () => {
@@ -196,6 +201,22 @@ export default function HalfDay() {
                 required
               />
             </LocalizationProvider>
+
+            <Typography>To Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="To Date"
+                value={Todate}
+                // onChange={(e) => setFromdate(e.target.value)}
+                onChange={handleChange}
+                renderInput={(params) => <TextField size="small" {...params} />}
+                required
+              />
+            </LocalizationProvider>
+
             <Typography>Comment</Typography>
             <TextareaAutosize
               label="Hardware Requirement"

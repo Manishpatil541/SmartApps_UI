@@ -64,7 +64,7 @@ BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
   onClose: PropTypes.func.isRequired,
 };
-export const UserContext  = createContext();
+
 const leaveService = new LeaveService();
 export default function Fullday( ) { 
  

@@ -12,24 +12,30 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import Button from "@mui/material/Button";
 import LeaveService from '../lmtservices'
-
-const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
+import moment from "moment";
 
 const leaveService = new LeaveService();
 function Addholiday() {
     const [Fromdate, setFormdate] = useState(null);
     const [holiday, setHoliday] = useState("");
     const [location, setLocation] = useState("");
+     
+console.log("fromdate",Fromdate)
+    let newDate = moment(Fromdate).format("YYYY-MM-DD");
+
+    const [options, setOptions] = useState({
+      location: { choices: [] },
+    });
     
     const onSubmitHandle = () => {
       const data = {
-        date: Fromdate,
+        date: newDate,
         holiday: holiday,
         location: location,
         // comment: comment,
       };
       leaveService
-        .postLeaveDetails(data)
+        .postHolidayDetails(data)
         .then((_) => {
           setFormdate("");
           setHoliday("");
@@ -44,6 +50,20 @@ function Addholiday() {
     const handleChange = (newValue) => {
         setFormdate(newValue);
       };
+
+      const getOptions = () => {
+        leaveService
+          .getHolidayOptions()
+          .then((data) => {
+            setOptions(data.options);
+          })
+          .catch((_) => "There was an error fetching data");
+      };
+    
+      React.useEffect(() => {
+        getOptions();
+      }, []);
+
 
     return (
         <div>
@@ -103,11 +123,11 @@ function Addholiday() {
               onChange={(e) => setLocation(e.target.value)}
               required
             >
-              {/* {options.leave_type.choices.map((name) => (
+              {options.location.choices.map((name) => (
                 <MenuItem key={name.value} value={name.value}>
                   {name.display_name}
                 </MenuItem>
-              ))} */}
+              ))}
             </Select>
     
     {/* <Typography>Select to view Clients</Typography>
