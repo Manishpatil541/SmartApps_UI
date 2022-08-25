@@ -20,7 +20,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Box from '@mui/material/Box';
 import Chip from "@mui/material/Chip";
-import { display } from '@mui/system';
+import { display, Stack } from '@mui/system';
 import * as React from 'react';
 import MforgotSwipehistory from "./Swipehistory";
 import LeaveService from "../lmtservices";
@@ -35,7 +35,7 @@ import moment from "moment";
 const leaveService = new LeaveService();
 function MForgotSwipe() {
 
-  const [Fromdate, setFromdate] = React.useState("DD-MM-YYYY")
+  const [Fromdate, setFromdate] = React.useState(null)
 
   const [Todate, setTodate] = React.useState(null)
   const [enable, setEnable] = React.useState(false);
@@ -44,14 +44,18 @@ function MForgotSwipe() {
   const [SelectEmp, setSelectEmp] = React.useState("");
   const [Selectstatus, setStatus] = React.useState("");
   const [manager_comment, setcomment] = React.useState("");
+  const [name, setName] = React.useState(null);
+
   const [options, setOptions] = React.useState({
     swipe_type: { choices: [] },
     status: { choices: [] },
+    employee_name: { choices: [] },
 
   });
+ 
   let newDate = moment(Fromdate).format("YYYY-MM-DD");
   let newDate1 = moment(Todate).format("YYYY-MM-DD");
- 
+
   const handleChange1 = (newValue) => {
     setFromdate(newValue);
   };
@@ -64,6 +68,7 @@ function MForgotSwipe() {
       .getMforgotswipe()
       .then((data) => {
         setOptions(data.options);
+        console.log("swipetype",data.options);
       })
       .catch((_) => "There was an error fetching data");
   };
@@ -90,11 +95,14 @@ function MForgotSwipe() {
 
   }, []);
 
-  const postManagercomment = (id ) => {
+  const postManagercomment = (id) => {
+
     const data = {
-      manager_comment:manager_comment
+      manager_comment: manager_comment,
+      status: manager_comment,
     };
-     
+
+    console.log(data)
     leaveService
       .patchManagercomment(id, data)
       .then((_) => {
@@ -104,9 +112,9 @@ function MForgotSwipe() {
         console.error(err);
       });
   };
-  
 
-   
+
+
   return (
 
     <div>
@@ -177,13 +185,16 @@ function MForgotSwipe() {
             onChange={e => setSelectEmp(e.target.value)}
 
           >
+          {options.employee_name.choices.map((name) => (
+            <MenuItem key={name.value} value={name.value}>
+              {name.display_name}
+            </MenuItem>
+          ))}
           </Select>
         </FormControl>
 
-
-
+  
         <LocalizationProvider dateAdapter={AdapterDateFns} >
-
           < DesktopDatePicker
 
             variant="outlined"
@@ -230,20 +241,20 @@ function MForgotSwipe() {
           <Select
             labelId="demo-simple-select-helper-label"
             id="demo-simple-select-helper"
-            value = { Selectstatus }
+            value={Selectstatus}
 
             label="Project Name"
             size="small"
-         onChange = { e => setStatus(e.target.value) }
+            onChange={e => setStatus(e.target.value)}
 
           >
-         {options.status.choices.map((name) => (
+            {options.status.choices.map((name) => (
               <MenuItem key={name.value} value={name.value}>
                 {name.display_name}
               </MenuItem>
             ))}
 
-            </Select>
+          </Select>
         </FormControl>
 
         <Button
@@ -267,7 +278,7 @@ function MForgotSwipe() {
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
-                   <TableCell>S.No</TableCell> 
+                  <TableCell>S.No</TableCell>
                   <TableCell
                     align="left"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
@@ -355,31 +366,35 @@ function MForgotSwipe() {
                     outdate = forgotswipe.outtime.substr(11, 8).split('+05:30');
                   }
 
-                
+
 
                   return (
                     <TableRow className="a">
-                      {SelectType === forgotswipe.swipe_type || newDate === intime  ||newDate1 === outime  ? <>
-                        <TableCell align="left">{forgotswipe.id}</TableCell>
-                        <TableCell align="left">{forgotswipe.employee_name}</TableCell>
-                        <TableCell align="left">{forgotswipe.swipe_type}</TableCell>
-                        <TableCell align="left">{intime}</TableCell>
-                        <TableCell align="left">{indate}</TableCell>
-                        <TableCell align="left">{outime}</TableCell>
-                        <TableCell align="left">{outdate}</TableCell>
-                        <TableCell align="left">{forgotswipe.user_comment}</TableCell>
-                        <TableCell align="left">{forgotswipe.status}</TableCell>
-                        <TableCell align="left"><TextField onChange={(e) => setcomment(e.target.value)} /></TableCell>
-                        <TableCell align="left">
-                          <select onClick={()=>postManagercomment(forgotswipe.id)} >
+                      {SelectType === forgotswipe.swipe_type || newDate === intime || newDate1 === outime
+                        || Selectstatus === forgotswipe.status ? <>
+                          <TableCell align="left">{forgotswipe.id}</TableCell>
+                          <TableCell align="left">{forgotswipe.employee_name}</TableCell>
+                          <TableCell align="left">{forgotswipe.swipe_type}</TableCell>
+                          <TableCell align="left" style={{ whiteSpace: "nowrap" }}>{intime}</TableCell>
+                          <TableCell align="left">{indate}</TableCell>
+                          <TableCell align="left">{outime}</TableCell>
+                          <TableCell align="left">{outdate}</TableCell>
+                          <TableCell align="left">{forgotswipe.user_comment}</TableCell>
+                          <TableCell align="left">{forgotswipe.status}</TableCell>
+                          <TableCell align="left"><TextField label="  Manager Comment" onChange={(e) => setcomment(e.target.value)} /></TableCell>
+                          <TableCell align="left">
+                            {/* <select onClick={()=>postManagercomment(forgotswipe.id)} >
                             <option  > Select</option>
                             <option> Approve</option>
                             <option>Reject</option>
                           </select>
-
-
-                        </TableCell>
-                      </> : ''}
+                            */}
+                            <div>
+                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ width: "80px" }}>Approve</button>
+                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
+                            </div>
+                          </TableCell>
+                        </> : ''}
                     </TableRow>
                   );
                 })}

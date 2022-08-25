@@ -62,7 +62,7 @@ import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
 import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
 
-import Responsive from "./Components/Responsive"
+// import Responsive from "./Components/Responsive"
 // import VerticalTabs from "./Components/vertical"
 function LmtApp() {
   return (
@@ -104,8 +104,8 @@ function LmtApp() {
            <Route path="leaveHistory" element={<LeaveHistory />} />
          
           
-
-           <Route path="responsive" element={<Responsive />} /> 
+{/* 
+           <Route path="responsive" element={<Responsive />} />  */}
            {/* <Route path="verticalTabs" element={<VerticalTabs />} />  */}
         </Route>
       </Routes>

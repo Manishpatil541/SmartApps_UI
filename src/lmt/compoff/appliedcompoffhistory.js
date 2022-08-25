@@ -16,7 +16,7 @@ export default function Appliedcompoffhistory() {
 
   React.useEffect(() => {
     compoffservice
-      .getCompoffDetails("api/comp_off/applied_compoff_history/")
+      .getCompoffDetails("api/comp_off/apply_compoff/")
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
@@ -48,7 +48,7 @@ export default function Appliedcompoffhistory() {
         <Table sx={{ minWidth: 800 }} aria-label="simple table">
           <TableHead>
             <TableRow sx={{ backgroundColor: "#eceff1" }}>
-              {/* <TableCell>ID</TableCell> */}
+               <TableCell>S.No</TableCell> 
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
@@ -102,22 +102,23 @@ export default function Appliedcompoffhistory() {
 
           <TableBody>
             {Compoffdetails.map((Compoffdetail) => {
-              console.log("date",typeof(Compoffdetail.from_date));
+              
               var d = new Date(Compoffdetail.from_date);
               d.setMonth(d.getMonth() + 3);
-              console.log("dddddd",d);
-              console.log("dddddd",typeof(d));
+               
               var cc = JSON.stringify(d);
-              console.log("cccc",typeof(cc));
+     
               var result =cc.substr(1,10);
               const  date  =  new Date(Compoffdetail.from_date);
               const  date1  =  new Date(Compoffdetail.to_date);
               var totalseconds =  Math.abs(date1-date)/1000;
               var days = Math.floor(totalseconds/(60*60*24));
-              
+               
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }} >
+                 
+                 <TableCell align="center">{Compoffdetail.id}</TableCell>
                  
                   <TableCell align="center">{Compoffdetail.from_date  + "      "+ "to"+ "      "+ Compoffdetail.to_date}</TableCell>
                    

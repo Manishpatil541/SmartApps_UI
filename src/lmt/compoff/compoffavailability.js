@@ -36,6 +36,8 @@ export default function Compoffavailability() {
               <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Availed Compoffs</TableCell>
               <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Available Compoffs</TableCell>
               <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Requested Compoffs</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Collapsed Compoffs</TableCell>
+           
             </TableRow>
           </TableHead>
 

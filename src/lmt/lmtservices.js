@@ -120,9 +120,24 @@ export default class LeaveService {
       });
   };
   
-
+  getmanagercompoff  = () => {
+    return axios
+      .options("api/comp_off/apply_compoff/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  };
   patchManagercomment = (id, data) => {
     return axios.patch(`api/forget_swipe/Forget_swipe/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+  patchManagercompoffcomment = (id, data) => {
+    return axios.patch(`api/comp_off/apply_compoff/${id}/`,data)
       .then((res) => {
         return res.data;
       });
