@@ -38,18 +38,26 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 export default function EmployeeConfirmation() {
+
   const [age, setAge] = React.useState("");
   const [employeeName, setEmployeeName] = React.useState("");
   const [adherence, setAdherence] = React.useState("");
   const [employeeConfirmationData, setEmployeeConfirmationData] = React.useState([]);
   const [startDate, setStartDate] = React.useState(null);
+  const [confirmationduedate, setconfirmationduedate] = React.useState(null);
+  const [grade, setGrade] = React.useState('');
+  const [probationPeriod, setProbationPeriod] = React.useState('');
+  const [ activity, setActivity] = React.useState('');
+  const [ location, setLocation] = React.useState('');
+  const [ overallhealth, setOverallHealth] = React.useState('');
+
 
   const [options, setOptions] = React.useState({
-    level_2_approved_by: { choices: [] },
+    employee_name: { choices: [] },
     adherence_to_office_hour: { choices: [] },
+    overall_health: { choices: [] },
   });
 
-  console.log(employeeConfirmationData);
 
   React.useEffect(() => {
     projectService
@@ -74,9 +82,13 @@ export default function EmployeeConfirmation() {
   const handleChange1 = (newValue) => {
     setStartDate(newValue);
   };
+  
+  const handleChange = (newValue) => {
+    setAge(newValue);
+  };
 
-  const handleChange = (event) => {
-    setAge(event.target.value);
+  const handleChange2 = (newValue) => {
+    setconfirmationduedate(newValue);
   };
 
   const label = { inputProps: { "aria-label": "Checkbox demo" } };
@@ -113,6 +125,43 @@ export default function EmployeeConfirmation() {
     },
   };
 
+  function convertDate(endDate) {
+    let date = new Date(endDate),
+      month = ("0" + (date.getMonth() + 1)).slice(-2),
+      day = ("0" + date.getDate()).slice(-2);
+    return [date.getFullYear(), month, day].join("-");
+
+  }
+
+  const onSubmitHandle = () => {
+    convertDate()
+    const data = {
+      employee_name: employeeName,
+      employee_grade:grade, 
+      location:location,
+      doj:startDate ? convertDate(startDate) : "",
+      confirmation_due_date: confirmationduedate ? convertDate(startDate) : "",
+      adherence_to_office_hour: adherence,
+      period_on_probation: probationPeriod,
+      overall_health: overallhealth
+    };
+    projectService
+      .postConfirmationData(data)
+      .then((_) => {
+        setAdherence("")
+        setEmployeeName("")
+        setGrade("")
+        setLocation("")
+        setStartDate(null)
+        setOverallHealth("")
+        setconfirmationduedate("")
+        setconfirmationduedate(null)
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }
+  
   return (
     <div>
       <Typography
@@ -127,7 +176,7 @@ export default function EmployeeConfirmation() {
 
       <Box
         sx={{
-          padding: "40px",
+          padding: "20px",
           alignContent: "center",
           marginTop: "10px",
           backgroundColor: "#f5f5f5",
@@ -135,7 +184,7 @@ export default function EmployeeConfirmation() {
         }}
       >
         <Grid container spacing={1}>
-          <Grid item xs={1.7}>
+          <Grid item xs={1.4}>
             <FormControl fullWidth size="small">
               <InputLabel
                 sx={{ textAlign: "center", alignContent: "center" }}
@@ -148,13 +197,13 @@ export default function EmployeeConfirmation() {
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
                 label="Select Employee"
-                sx={{ width: "150px" }}
+                sx={{ width: "140px" }}
                 value={employeeName}
                 onChange={(e) => setEmployeeName(e.target.value)}
                 input={<OutlinedInput label="Location" />}
                 MenuProps={MenuProps}
               >
-                {options.level_2_approved_by.choices.map((name) => (
+                {options.employee_name.choices.map((name) => (
                   <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
@@ -162,14 +211,12 @@ export default function EmployeeConfirmation() {
               </Select>
             </FormControl>
           </Grid>
-          <Grid item xs={1.7}>
-            {/* <InputLabel sx={{ color: "#000000" }}  id="demo-simple-select-label"> DOJ</InputLabel> */}
-            <FormControl sx={{ width: "150px" }}>
+          <Grid item xs={1.5}>
+            <FormControl sx={{ width: "140px" }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="DOJ"
                   value={startDate}
-                  // onChange={(e) => setStartDate(e.target.value)}
                   onChange={handleChange1}
                   renderInput={(params) => (
                     <TextField size="small" {...params} />
@@ -179,38 +226,57 @@ export default function EmployeeConfirmation() {
             </FormControl>
           </Grid>
 
-          <Grid item xs={1.7}>
+          <Grid item xs={1.5}>
             <TextField
               size="small"
-              sx={{ width: "150px" }}
+              value={grade}
+              sx={{ width: "140px" }}
               id="outlined-basic"
+              onChange={(e) => setGrade(e.target.value)}
               label="Grade"
               variant="outlined"
             />
           </Grid>
-
-          <Grid item xs={1.7}>
-            {/* <InputLabel sx={{ color: "#000000" }}       id="demo-simple-select-label"> Period On Probation</InputLabel> */}
+          <Grid item xs={1.6}>
             <TextField
               size="small"
-              sx={{ width: "150px" }}
+              disabled
+              value={probationPeriod}
+              sx={{ width: "140px" }}
               id="outlined-basic"
-              label="Activity"
+              onChange={(e) => setProbationPeriod(e.target.value)}
+              label="Period on Probation"
               variant="outlined"
             />
           </Grid>
-          <Grid item xs={1.7}>
-            {/* <InputLabel sx={{ color: "#000000" }} id="demo-simple-select-label"> Location</InputLabel> */}
+
+          <Grid item xs={1.5}>
+            <FormControl sx={{ width: "140px" }}>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DatePicker
+                  label=" Confirm Due date"
+                  value={confirmationduedate}
+                  onChange={handleChange2}
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
+                />
+              </LocalizationProvider>
+            </FormControl>
+          </Grid>
+          <Grid item xs={1.5}>
             <TextField
               size="small"
-              sx={{ width: "150px" }}
+              sx={{ width: "140px" }}
               id="outlined-basic"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
               label="Location"
               variant="outlined"
             />
           </Grid>
 
-          <Grid item xs={1.7}>
+          <Grid item xs={1.5}>
             <FormControl fullWidth size="small">
               <InputLabel
                 sx={{ textAlign: "center", alignContent: "center" }}
@@ -223,10 +289,10 @@ export default function EmployeeConfirmation() {
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
                 label=" Adherence"
-                sx={{ width: "150px" }}
+                sx={{ width: "140px" }}
                 value={adherence}
                 onChange={(e) => setAdherence(e.target.value)}
-                input={<OutlinedInput label="Location" />}
+                input={<OutlinedInput label="Adherence" />}
                 MenuProps={MenuProps}
               >
                 {options.adherence_to_office_hour.choices.map((name) => (
@@ -237,17 +303,34 @@ export default function EmployeeConfirmation() {
               </Select>
             </FormControl>
           </Grid>
-          <Grid item xs={1.7}>
-            <TextField
-              size="small"
-              sx={{ width: "150px" }}
-              id="outlined-basic"
-              label="Over All Health"
-              variant="outlined"
-            />
+          <Grid item xs={1.5}>
+          <FormControl fullWidth size="small">
+              <InputLabel
+                sx={{ textAlign: "center", alignContent: "center" }}
+                id="demo-simple-select-label"
+              >
+                {" "}
+                Overall Health 
+              </InputLabel>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                label="Overall Health "
+                sx={{ width: "140px" }}
+                value={overallhealth}
+                onChange={(e) => setOverallHealth(e.target.value)}
+                input={<OutlinedInput label="Overall Health " />}
+                MenuProps={MenuProps}
+              >
+                {options.overall_health.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
           </Grid>
         </Grid>
-
         <Grid container spacing={1} sx={{ marginTop: "15px" }}></Grid>
       </Box>
 
@@ -432,7 +515,7 @@ export default function EmployeeConfirmation() {
               sx={{ marginTop: "25px" }}
               variant="contained"
               size="small"
-              onClick={renderFooter}
+              onClick={onSubmitHandle}
             >
               Submit
             </Button>

@@ -178,5 +178,17 @@ export default class ProjectService {
     deleteActivityRow = (id) => {
       return axios.delete(`api/activity/ts-activity/${id}`)
     }
+
+    postConfirmationData = (data) => {
+      return axios.post("api/activity/confirm/", data)
+      .then((res) => {
+       return res.data
+      });
+
+    }
+
+    getProjectDetailData = () => {
+      return axios.get("api/timesheet/Project_report/").then((res) => res);
+    };
 }
 

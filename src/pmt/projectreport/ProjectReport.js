@@ -5,7 +5,6 @@ import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography';
 import { OutlinedInput } from "@mui/material";
 import { FormControl} from '@mui/material';
-
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
@@ -14,11 +13,9 @@ import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import ProjectService from '../service';
 import DataTableCrudDemo from './ExcelReport';
 import Box from '@mui/material/Box';
-import { Dropdown } from "primereact/dropdown";
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 import dayjs from "dayjs"
-// import { Divider } from 'primereact/divider';
 import Table3 from './table3';
 import "./ProjectReport.css"
 
@@ -33,8 +30,8 @@ function ProjectReport() {
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
   const [projectDetails, setProjectDetails] = React.useState([])
+  const [projectDetailsData, setProjectDetailsData] = React.useState([])
   const [projectDetail, setProjectDetail] = React.useState([])
-
 
 
   React.useEffect(() => {
@@ -42,6 +39,14 @@ function ProjectReport() {
       .getProjectDetails("/api/project_create/project-create/")
       .then((res) =>
         setProjectDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+  React.useEffect(() => {
+    projectService
+      .getProjectDetailData()
+      .then((res) =>
+      setProjectDetailsData(res.data))
       .catch((err) => console.error(err));
   }, []);
 
@@ -95,7 +100,6 @@ function ProjectReport() {
     projectService
       .getAssignCodeOptions()
       .then((data) => {
-        console.log(data)
         setGetOptions(data.options);
       })
       .catch((_) => ("There was an error fetching data"));
