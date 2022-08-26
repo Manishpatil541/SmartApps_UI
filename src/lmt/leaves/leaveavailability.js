@@ -42,36 +42,15 @@ export default function LeaveAvailability(props) {
        days_difference = Math.floor (total_seconds / (60 * 60 * 24)); 
        days_difference =days_difference+1
      
-
+       console.log("requested",Leavedetails1);
        
-    //    if(Leavedetail1.leave_status==="Requested")
-    //    { 
-    //   result  = result-days_difference+1;
-    //   console.log("requested",result);
-    //  //  console.log("avail",avail);
-    //   }
-  
+       if(Leavedetail1.leave_status==="Approved")
+       { 
+        days_difference =days_difference+1
+      }else if(Leavedetail1.leave_type==="Casual leave"){
+        days_difference =days_difference+1
+      }
 
-    // else if(Leavedetail1.leave_status===Leavedetail1.leave_status)
-    // {
-    //   rsss=days_difference-totalleaves1
-    //   console.log("Appoved",rsss);
-    // }
-
-    
-    //         // let availedleaves=1;
-
-    //         // let result  = totalleaves1-availedleaves;
-    //         //     //  Leavedetail.available_leaves=   totalleaves-availedleaves;
-    //         //     console.log(result);
-    //         //     totalleaves1=   result;
-
-    //         //     console.log("totalleaves",totalleaves1);
-          
-       
-    // }
-
-   
    
    
        })}
@@ -127,29 +106,28 @@ export default function LeaveAvailability(props) {
           <TableBody>
            
             {Leavedetails.map((Leavedetail) => {
-            
+            // console.log("suresh",Leavedetails)
              
             let totalleaves;
             let availedleaves;
             let result;
             if(Leavedetail.leave_type==='Earned leave'){
               totalleaves=16;
-              availedleaves=3;
-              result=    Leavedetail.available_leaves-availedleaves ;
-               console.log(" Leavedetail.available_leaves", Leavedetail.available_leaves);
-               days_difference =days_difference;
+              availedleaves=0;
+              result=Leavedetail.available_leaves-days_difference ;
+              days_difference =days_difference
             }
-            else if(Leavedetail.leave_type==='Casual leave'){
-              totalleaves=5;
-             availedleaves=3;
-             result=Leavedetail.available_leaves-availedleaves ;
-            //  days_difference =days_difference;
-            }
+            // else if(Leavedetail.leave_type==='Casual leave'){
+            //   totalleaves=5;
+            //  availedleaves=3;
+            //  result=    Leavedetail.available_leaves-days_difference ;
+            //  days_difference =days_difference
+            // }
 
+            // if(Leavedetail.leave_type==='Earned leave'&& days_difference){
 
-            
-            
-console.log("Leavedetail.leave_type",Leavedetail.leave_type);
+            // }
+
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
