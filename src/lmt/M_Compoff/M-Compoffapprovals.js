@@ -139,22 +139,23 @@ const[Filtreddata,setFiltreddata]=React.useState( );
 
  Compoffdetails.map((compofff)=>{
   console.log(compofff.from_date);
-  })
-  // const handlefilterdate = () => {
-  //   let _filteredate = Compoffdetail.from_date;
-  //   if (Fromdate) {
-  //     _filteredate = _filteredate.filter((item) =>
-  //       dayjs(item.date).isAfter(dayjs(Fromdate))
-  //     );
-  //   }
-  //   if (Todate) {
-  //     _filteredate = _filteredate.filter((item) =>
-  //       dayjs(item.date).isBefore(dayjs(Todate) + 1)
-  //     );
-  //     setFiltreddata(_filteredate);
+  
+ 
+  const handlefilterdate = () => {
+    let _filteredate = Compoffdetails.from_date;
+    if (Fromdate) {
+      _filteredate = _filteredate.filter((item) =>
+        dayjs(item.date).isAfter(dayjs(Fromdate))
+      );
+    }
+    if (Todate) {
+      _filteredate = _filteredate.filter((item) =>
+        dayjs(item.date).isBefore(dayjs(Todate) + 1)
+      );
+      setFiltreddata(_filteredate);
       
-  //   };
-  // }
+    };
+  } })
   return (
 
     <Box sx={{ width: "100%", position: "relative", top: "40px" }} >

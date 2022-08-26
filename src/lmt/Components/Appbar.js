@@ -198,7 +198,8 @@ export default function ButtonAppBar() {
             <ListItemButton onClick={handleClick} >
 
               <ListItemText primary="Employee" />
-              {open1 ? <ArrowDropDownCircleIcon /> : <PlayArrowIcon />}
+              {open1 ? <ExpandLess /> : <ExpandMore />}
+              
             </ListItemButton>
           </ListItem>
           <Collapse in={open1} timeout="auto" unmountOnExit>
@@ -253,7 +254,7 @@ export default function ButtonAppBar() {
             <ListItemButton onClick={handleClick1} >
 
               <ListItemText primary="Manager" sx={{ fontSize: "20px" }} />
-              {open2 ? <ArrowDropDownCircleIcon /> : <PlayArrowIcon />}
+              {open2 ? <ExpandLess /> : <ExpandMore />}
             </ListItemButton>
           </ListItem>
           <Collapse in={open2} timeout="auto" unmountOnExit>
@@ -275,7 +276,7 @@ export default function ButtonAppBar() {
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/lmt/Employeetimesheet")}>
+              <ListItemButton onClick={() => navigate("/lmt/Employeetimesheet")} style={{whiteSpace:"nowrap"}}>
                 <ListItemIcon>
 
                 </ListItemIcon>
@@ -304,7 +305,7 @@ export default function ButtonAppBar() {
         <Box      style={{position:"relative",top:" "}} >  
       <Outlet/>
        
-        </Box>
+         </Box> 
       
       </Main>
     </Box>

@@ -163,6 +163,7 @@
         width:100%
 
   
+  list-style: none;
 }
 
 .text_center {
@@ -236,7 +237,22 @@ button.descending::after {
   content: " \2193";
 }  */
 
- 
+/* Set filter input in data table to take 100% width */
+/* .p-filter-column .p-inputtext {
+  width: 100%;
+}
+
+datatable cell overflow wrap  .p-datatable-tbody > tr > td {
+  overflow-wrap: break-word;
+} 
+
+ .p-tabview-nav {
+  justify-content: center;
+}
+.p-tabview-nav-link {
+  color: white !important;
+  background-color: rgb(134, 134, 134) !important;
+}
 
  
 
@@ -320,6 +336,16 @@ button.descending::after {
   padding: 10px; */
  
  
+ 
+.SimpleMediaQuery
+{
+  position: absolute;
+   left:4%;
+  top: 30%;
+  
+  padding: 10px;
+}   
+
 
 /* 
 @media (max-width:600px)
@@ -336,9 +362,26 @@ button.descending::after {
     right: 450px;
 
   }
+  .app{
+    position: relative;
+    right: 70px;
+  }
+  .css-gn961e-MuiButtonBase-root-MuiTab-root.Mui-selected {
+    font-size: 10px;
+}
+.css-gn961e-MuiButtonBase-root-MuiTab-root {
+  
+  font-size: 10px;
+
+}
+  .lv{
+    width: 10px;
+    font-size: 10px;
+  }
+  
   .chip{
     position: relative;
-    right: 800px;
+    right: 100px;
   
   }
 
@@ -416,14 +459,19 @@ button.descending::after {
 .grid{
   width: 200px;
   position: relative;
-  left: 50px; */
- 
+  left: 50px;
+}
+.button{
+  position:relative;
+  left: 50px;
+}
+.full{
+  position: relative;
+  right: 30px;
+}
+}
 
- 
-
-/* }
-  
- @media (max-width:1600px){
+ /* @media (max-width:1600px){
   .select{
     position: relative;
     left: 40px;
@@ -477,3 +525,51 @@ button.descending::after {
     font-size: 10px;
   }
  }
+  
+
+
+@media only screen and (max-width: 600px){
+  .git{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    right: 20px;
+  }
+}
+
+/* @media only screen and (min-width: 1200px){
+  .git{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    position: relative;
+    right: 20px;
+  }
+} */
+
+/* @media only screen and (min-width: 992px){
+  .git{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    position: relative;
+    right: 20px;
+  }
+} */
+
+.table22 {
+  counter-reset: rowNumber;
+}table22 tr::before {
+  display: table-cell;
+  counter-increment: rowNumber;
+  content: counter(rowNumber) ".";
+  padding-right: 0.3em;
+  text-align: right;
+}

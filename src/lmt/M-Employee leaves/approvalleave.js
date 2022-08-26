@@ -21,8 +21,9 @@ import {
   } from "@mui/material";
   import { InputLabel } from "@mui/material";
   import Approvalhistory from "./approvalhistory";
+  import LeaveService from "../lmtservices";
   
-
+  const leaveService = new LeaveService();
 export default function Approvalleave() {
     const [Fromdate,setFromdate]= useState(null);
     const [Todate, setTodate]= useState(null);
@@ -30,14 +31,10 @@ export default function Approvalleave() {
     const [value, setValue] = React.useState(0);
     const [enable, setEnable] = React.useState(false);
      
-    const handleChange4 = (event, value) => {
-      setValue(value);
-    };
-    
-  
-    const handleChange = (event, newValue) => {
-      setValue(newValue);
-    };
+    const [options, setOptions] = useState({
+      leave_status: { choices: [] },
+    });
+
     const handleChange1 = (newValue) => {
       setFromdate(newValue);
     };
@@ -46,6 +43,18 @@ export default function Approvalleave() {
       setTodate(newValue);
     };
 
+    const getOptions = () => {
+      leaveService
+        .getLeaveOptions()
+        .then((data) => {
+          setOptions(data.options);
+        })
+        .catch((_) => "There was an error fetching data");
+    };
+ 
+    React.useEffect(() => {
+      getOptions();
+    }, []);
  return(
     <div>
        {/* <Grid item xs={12} sm={8} xl={2} lg={2}></Grid>
@@ -67,8 +76,8 @@ export default function Approvalleave() {
      
      <Box sx={{ flexGrow: 1,top:"50px",position:"relative", }} >
       <Grid container spacing={2}  className="text">
-        <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
-        <TextField id="outlined-basic" label="Fristname" 
+        <Grid    item xs={12} sm={8}   lg={2} xl={2} >
+        <TextField id="outlined-basic" label="Fristname/Id" 
                     variant="outlined"/> 
         </Grid>
         {/* <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
@@ -79,7 +88,7 @@ export default function Approvalleave() {
                variant="outlined" />
         </Grid> */}
        
-        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"8px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.5} style={{top:"8px",position:"relative"}}>
         <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true}}
@@ -95,7 +104,7 @@ export default function Approvalleave() {
                 />
               </LocalizationProvider>
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"8px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.5} style={{top:"8px",position:"relative"}}>
         <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
@@ -110,44 +119,42 @@ export default function Approvalleave() {
                 />
               </LocalizationProvider>
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2} style={{top:"5px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.5} style={{top:"5px",position:"relative"}}>
         <FormControl sx={{ minWidth: 220   }}>
             <InputLabel
               id="demo-simple-select-helper-label"
               size="small"
             >
-              Select Employee
+              Select Leave Status
             </InputLabel>
 
             <Select
               value={projectName}
-              label="Select Employee"
+              label="Select Leave Status"
               size="small"
               onChange={e => setProjectName(e.target.value)}
                
             >
         
-              <MenuItem value=""></MenuItem>
-              <MenuItem  value={ "In-Time"} >In-Time</MenuItem>
-               
-              <MenuItem value={ "Out-Time"}>Out-Time</MenuItem>
-               
-              <MenuItem value={ "In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={ "ODD"}>ODD</MenuItem>
+                 {options.leave_status.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
 
         </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2}  >
+        <Grid item xs={12} sm={8} xl={2.2} lg={2} sx={{position:"relative",top:"5px"}} >
         <FormControl sx={{ minWidth: 220  }}>
-            <InputLabel size="small">   Swipe Status </InputLabel>
+            <InputLabel size="small">Select Employee</InputLabel>
              
 
             <Select
                
               value={projectName}
               
-              label="Project Name"
+              label="Select Employee"
               size="small"
               onChange={e => setProjectName(e.target.value)}>
            
@@ -161,7 +168,7 @@ export default function Approvalleave() {
             </Select>
           </FormControl>
         </Grid>
-        <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search" sx={{bottom:"5px",position:"relative"}}>
+        <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search" >
         <Button  
                     //  onClick={()=>setEnable(!enable)}  
                       style={{

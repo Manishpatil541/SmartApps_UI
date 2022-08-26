@@ -89,8 +89,8 @@ export default function Reporthistory()
                         <TableRow>
                             <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
                             <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}  >In & Out</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >Jnanesh</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}  >T60095</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
