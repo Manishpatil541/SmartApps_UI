@@ -6,6 +6,9 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Date from "./date"
 import Field from './field'
+import Item from './item'
+import Item2 from './item2'
+import ColorTabs from './item3'
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -48,11 +51,11 @@ function a11yProps(index) {
   };
 
   return (
-    <Box sx={{ width: '80%',marginLeft:"16%",position:"relative",bottom:"850px" }}>
+    <Box sx={{ width: '100%',position:"relative",top:"40px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="Jnanesh V's Timesheet" {...a11yProps(0)} />
-          {/* <Tab label="Item Two" {...a11yProps(1)} /> */}
+          <Tab label="Item Two" {...a11yProps(1)} />
           {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
         </Tabs>
       </Box>
@@ -61,11 +64,11 @@ function a11yProps(index) {
         <Date/>
       </TabPanel>
       <TabPanel value={value} index={1}>
-        Item Two
+        <Item2/>
       </TabPanel>
-      <TabPanel value={value} index={2}>
-        Item Three
-      </TabPanel>
+      <TabPanel value={value} index={2}> 
+        <ColorTabs/>
+       </TabPanel>
     </Box>
   );
 }

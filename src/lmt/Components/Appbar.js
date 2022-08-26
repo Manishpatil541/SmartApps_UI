@@ -1,32 +1,313 @@
 import * as React from 'react';
-import AppBar from '@mui/material/AppBar';
+import { styled, useTheme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
+import Drawer from '@mui/material/Drawer';
+import CssBaseline from '@mui/material/CssBaseline';
+import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
+import List from '@mui/material/List';
 import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import InboxIcon from '@mui/icons-material/MoveToInbox';
+import MailIcon from '@mui/icons-material/Mail';
+import { useNavigate, Outlet } from "react-router-dom";
+import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import { useState, useEffect } from "react";
+import Tooltip from '@mui/material/Tooltip';
+import ExpandLess from '@mui/icons-material/ExpandLess';
+import ExpandMore from '@mui/icons-material/ExpandMore';
+import Collapse from '@mui/material/Collapse';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import ArrowDropDownCircleIcon from '@mui/icons-material/ArrowDropDownCircle';
+import Grid from '@mui/material/Grid';
+
+import Applycompoff from "../compoff/applycompoff";
+const drawerWidth = 240;
+const top =66;
+const Main = styled('main', { shouldForwardProp: (prop) => prop !== 'open' })(
+  ({ theme, open }) => ({
+    flexGrow: 1,
+    padding: theme.spacing(3),
+    transition: theme.transitions.create('margin', {
+      easing: theme.transitions.easing.sharp,
+      duration: theme.transitions.duration.leavingScreen,
+    }),
+    marginLeft: `-${drawerWidth}px`,
+    marginTop: `-${top}px`,
+    ...(open && {
+      transition: theme.transitions.create('margin', {
+        easing: theme.transitions.easing.easeOut,
+        duration: theme.transitions.duration.enteringScreen,
+      }),
+      marginLeft: 0,
+    }),
+  }),
+);
+
+const AppBar = styled(MuiAppBar, {
+  shouldForwardProp: (prop) => prop !== 'open',
+})(({ theme, open }) => ({
+  transition: theme.transitions.create(['margin', 'width'], {
+    easing: theme.transitions.easing.sharp,
+    duration: theme.transitions.duration.leavingScreen,
+  }),
+  ...(open && {
+    // width: `calc(100% - ${drawerWidth}px)`,
+    marginLeft: `${drawerWidth}px`,
+    transition: theme.transitions.create(['margin', 'width'], {
+      easing: theme.transitions.easing.easeOut,
+      duration: theme.transitions.duration.enteringScreen,
+    }),
+  }),
+}));
+
+const DrawerHeader = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  padding: theme.spacing(0, 1),
+  // necessary for content to be below app bar
+  ...theme.mixins.toolbar,
+  justifyContent: 'flex-end',
+}));
 
 export default function ButtonAppBar() {
+ 
+  const theme = useTheme();
+  const [open, setOpen] = React.useState(true);
+ 
+  const [open1, setOpen1] = React.useState(false);
+  const [open2, setOpen2] = React.useState(false);
+  const navigate = useNavigate();
+  const handleDrawerOpen = () => {
+    setOpen(true);
+  };
+
+  const handleDrawerClose = () => {
+    setOpen(false);
+  };
+  const handleClick = () => {
+    setOpen1(!open1);
+  };
+  const handleClick1 = () => {
+    setOpen2(!open2);
+  };
+
+   
+  const items = [
+    {
+      // label: "Home",
+      icon: "pi pi-th-large",
+      items: [
+        {
+          label: "Smart_CRM",
+           
+          command: () => navigate("/crm"),
+        },
+        {
+          label: "Smart_LMT",
+           
+          command: () => navigate("/lmt"),
+        },
+       
+        {
+          label: "Miscellaneous Tools",
+           
+          // command: () => navigate("/lmt"),
+        },
+      ],
+    },
+  ];
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
+    <Box sx={{ display: 'flex' }}  >
+      <CssBaseline />
+      <AppBar position="fixed" open={open}>
+
         <Toolbar>
           <IconButton
-            size="large"
-            edge="start"
             color="inherit"
-            aria-label="menu"
-            sx={{ mr: 2 }}
+            aria-label="open drawer"
+            onClick={handleDrawerOpen}
+            edge="start"
+       
+            sx={{ mr: 2, ...(open && { display: 'none' })  }}
+             
           >
+            
             <MenuIcon />
           </IconButton>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1, }}>
-            Smart enovations
+
+          <Typography variant="h6" noWrap component="div"  >
+            Smart LMT
           </Typography>
-          {/* <Button color="inherit">Login</Button> */}
         </Toolbar>
+
       </AppBar>
+      <Drawer  
+ 
+        sx={{
+        
+ 
+          width: drawerWidth,
+          top:top,
+          flexShrink: 0,
+          '& .MuiDrawer-paper': {
+            width: drawerWidth,
+            boxSizing: 'border-box',
+            top:top
+          },
+        }}
+        variant="persistent"
+        anchor="left"
+        open={open}
+    
+      >
+ 
+        <DrawerHeader     >
+        
+          <Tooltip title="Close">
+            <IconButton onClick={handleDrawerClose}  >
+
+              {theme.direction === 'ltr' ? <HighlightOffIcon /> : <ChevronRightIcon />}
+            </IconButton>
+          </Tooltip>
+        </DrawerHeader>
+
+
+
+        <Divider />
+
+        <List   >
+
+        <ListItem disablePadding>
+              <ListItemButton   onClick={() => navigate("/")}    >
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Home Page" style={{ whiteSpace: "nowrap" }} />
+              </ListItemButton>
+            </ListItem>
+          <ListItem disablePadding>
+            <ListItemButton onClick={handleClick} >
+
+              <ListItemText primary="Employee" />
+              {open1 ? <ExpandLess /> : <ExpandMore />}
+              
+            </ListItemButton>
+          </ListItem>
+          <Collapse in={open1} timeout="auto" unmountOnExit>
+
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/createLeaves")}>
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Leaves" />
+              </ListItemButton>
+            </ListItem>
+            <ListItem disablePadding>
+              <ListItemButton  onClick={() => navigate("/lmt/applycompoff")}   >
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText   primary="Compoff" />
+              </ListItemButton>
+            </ListItem>
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/Swipe")}>
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Forgot Swipe" />
+              </ListItemButton>
+            </ListItem>
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/timesheet")}>
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="TimeSheet" />
+              </ListItemButton>
+            </ListItem>
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/india")}>
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Holidays" />
+              </ListItemButton>
+            </ListItem>
+          </Collapse>
+        </List>
+
+
+        <List>
+          <ListItem disablePadding>
+
+            <ListItemButton onClick={handleClick1} >
+
+              <ListItemText primary="Manager" sx={{ fontSize: "20px" }} />
+              {open2 ? <ExpandLess /> : <ExpandMore />}
+            </ListItemButton>
+          </ListItem>
+          <Collapse in={open2} timeout="auto" unmountOnExit>
+
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/leaveapproval")}>
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Employee Leaves" />
+              </ListItemButton>
+            </ListItem>
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/ManagerCompoff")}>
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Employee compoff" />
+              </ListItemButton>
+            </ListItem>
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/Employeetimesheet")} style={{whiteSpace:"nowrap"}}>
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Employee Timesheet" />
+              </ListItemButton>
+            </ListItem>
+        
+            <ListItem disablePadding>
+              <ListItemButton   onClick={() => navigate("/lmt/MforgotSwipe")}    >
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Employee swipe data" style={{ whiteSpace: "nowrap" }} />
+              </ListItemButton>
+            </ListItem>
+             
+          </Collapse>
+          
+        </List>
+        <Divider />
+
+      </Drawer>
+      <Main open={open}>
+        <DrawerHeader />
+      
+        <Box      style={{position:"relative",top:" "}} >  
+      <Outlet/>
+       
+         </Box> 
+      
+      </Main>
     </Box>
   );
 }

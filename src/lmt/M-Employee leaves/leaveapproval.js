@@ -87,38 +87,44 @@ export default function Leaveapproval() {
     setTodate(newValue);
   };
 
-  const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-    ...theme.typography.body2,
-    padding: theme.spacing(1),
-    textAlign: "center",
-    color: theme.palette.text.secondary,
-  }));
+  // const Item = styled(Paper)(({ theme }) => ({
+  //   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
+  //   ...theme.typography.body2,
+  //   padding: theme.spacing(1),
+  //   textAlign: "center",
+  //   color: theme.palette.text.secondary,
+  // }));
 
   return (
-    <Box
+    <Box  
       sx={{
-        width: "80%",
-        marginLeft: "280px",
+        width: "100%",
+        // marginLeft:"220px",
+        top:"40px",
         position: "relative",
-        bottom: "850px",
+    
       }}
     >
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="tab">
+       
         <Tabs
-          sx={{ marginLeft: "30%" }}
+    
+          sx={{ position:"relative",left:"450px", flexWrap: 'wrap', }}
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
+         
+        
         >
-          <Tab label="Employee Leaves Approvals" {...a11yProps(0)} />
-          <Tab label="Employee Leave Reports" {...a11yProps(1)} />
-          <Tab label="Employee Leaves Balance" {...a11yProps(2)} />
+          <Tab label="Employee Leaves Approvals" {...a11yProps(0)}   className="jv"/>
+          <Tab label="Employee Leave Reports" {...a11yProps(1)}  className="jv"/>
+          <Tab label="Employee Leaves Balance" {...a11yProps(2)}  className="jv" />
         </Tabs>
+         
       </Box>
       <TabPanel value={value} index={0}>
         <Approvalleave/>
-        <Approvalhistory />
+        
       </TabPanel>
       <TabPanel value={value} index={1}>
         <Leavereports />
@@ -131,135 +137,5 @@ export default function Leaveapproval() {
   );
 }
 
-{
-  /* <Card  style={{ maxWidth: 500, padding: "10px 5px", margin: "60px auto",
-boxShadow:"5px 10px 18px #888888" }}>
-<Box
-      component="form"
-      sx={{
-        "& > :not(style)": {
-          m: 0,
-          width: "96%",
-          marginLeft: "1ch",
-          marginTop: "1ch",
-        },
-      }}
-    > */
-}
-//   <Chip
-//   label="Employee Leave Approvals"
-//   variant="outlined"
-//   style={{
-//     marginLeft: "15%",
-//     width: "340px",
-//     marginBottom: "10px",
-//     fontSize: "20px",
-//     fontWeight: "600",
-//     // backgroundColor:"#056449"
-//   }}
-// />
-{
-  /* <Typography
-        style={{
-          padding: 10,
-          backgroundColor: "#f57f17",
-           textalign: "center",
-          color: "white",
-        }}
-        gutterbottom
-        variant="h5"
-      >
-        Employee Leave Approvals
-      </Typography> */
-}
-//   <div>
-// <Typography>Search Employee</Typography>
-// <TextField
-//   sx={{ fullWidth: true }}
-//   variant="outlined"
-//   size="small"
-//   name="Search Employee"
-//   label="First Name"
-//   // value={SelectType}
-//   // onChange={(e) => setSelectType(e.target.value)}
-//   required
-// />
 
-//  <Button  variant="outlined" sx={{marginLeft:"50px"}}>Search</Button>
-//   </div>
-
-//     <h6 style={{ textalign:"center"}}>or</h6>
-//    <TextField
-//     sx={{ fullWidth: true }}
-//     variant="outlined"
-//     size="small"
-//     name="Search Employee"
-//     label="Employee id"
-//     // value={SelectType}
-//     // onChange={(e) => setSelectType(e.target.value)}
-//     required
-//   />
-
-{
-  /* <Button variant="outlined">search</Button>  */
-}
-
-// <Typography>From Date</Typography>
-// <LocalizationProvider dateAdapter={AdapterDateFns}>
-//   <DesktopDatePicker
-//     sx={{ fullWidth: true }}
-//     variant="outlined"
-//     size="small"
-//     name="Form Date"
-//     label="Form Date"
-//     type="date"
-//     value={Fromdate}
-//     //  onChange={(e) => setFormdate(e.target.value)}
-//     onChange={handleChange1}
-//     renderInput={(params) => <TextField size="small" {...params} />}
-//     required
-//   />
-// </LocalizationProvider>
-
-// <Typography>To Date</Typography>
-// <LocalizationProvider dateAdapter={AdapterDateFns}>
-//   <DesktopDatePicker
-//     sx={{ fullWidth: true }}
-//     variant="outlined"
-//     size="small"
-//     label="To Date"
-//     value={Todate}
-//     // onChange={(e) => setTodate(e.target.value)}
-//     onChange={handleChange2}
-//     renderInput={(params) => <TextField size="small" {...params} />}
-//     required
-//   />
-// </LocalizationProvider>
-
-// <Typography>Select Leave Status</Typography>
-// <Select
-//   sx={{ fullWidth: true }}
-//   variant="outlined"
-//   size="small"
-//   name="Select Leave Status"
-//   label="Select Leave Status"
-//   // value={SelectType}
-//   // onChange={(e) => setSelectType(e.target.value)}
-//   required
-// >
-// </Select>
-
-//   <Typography>Select Employee</Typography>
-//   <Select
-//     sx={{ fullWidth: true }}
-//     variant="outlined"
-//     size="small"
-//     name="Select Employee"
-//     label="Select Employee"
-//     // value={SelectType}
-//     // onChange={(e) => setSelectType(e.target.value)}
-//     required
-//   >
-//   </Select>
-// </Box>
-// </Card>
+ 

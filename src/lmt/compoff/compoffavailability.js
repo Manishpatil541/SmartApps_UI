@@ -22,20 +22,22 @@ export default function Compoffavailability() {
   }, []);
   // console.log(res)
   return (
-    <div  style={{position:"relative",left:"80px"}}>
-      <Card sx={{boxShadow:"5px 10px 18px #888888",marginRight:"260px"}}>
+    <div  >
+      <Card >
        <Chip label=" Compoff Availability" variant="outlined"  style={{marginLeft:"40%",width:"270px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
     
-      <TableContainer component={Paper} style={{width:"1400px"}} >
-      
-        <Table sx={{ minWidth: 500, }} aria-label="simple table">
+      <TableContainer component={Paper}   >
+ 
+        <Table   aria-label="simple table">
           <TableHead>
             <TableRow sx={{backgroundColor:"#eceff1"}}>
-              <TableCell sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
+              <TableCell align="right"sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
               <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Availed Compoffs</TableCell>
               <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Available Compoffs</TableCell>
               <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Requested Compoffs</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Collapsed Compoffs</TableCell>
+           
             </TableRow>
           </TableHead>
 

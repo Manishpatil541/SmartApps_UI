@@ -15,12 +15,11 @@ import Button from '@mui/material/Button';
 export default function Balancehistory()
 {
     return(
-       <div  className="compoffhistory">
+       <div style={{position:"relative",top:"80px"}} className="table2">
  
-      <Box sx={{ width: '90%' }}>
+      
  
-     <TableContainer component={Paper} style={{width:"1400px",marginTop:"170px",
-     position:"relative",right:"90px"}}>
+     <TableContainer component={Paper} className="table">
         
         <Table>
           <TableHead>
@@ -71,8 +70,8 @@ export default function Balancehistory()
                         <TableRow>
                             <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
                             <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}  >In & Out</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >Jnanesh</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}  >T60095</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
                             
@@ -84,7 +83,7 @@ export default function Balancehistory()
     <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
     <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
   
-   </Box>
+
    </div>
     )
 }

@@ -31,95 +31,73 @@ export default function Leavebalance() {
 }));
     return (
         <div>
-            <Chip
+            {/* <Chip
               label="Employee Leave Balance"
               variant="outlined"
               style={{
-                marginLeft: "40%",
+                position:"relative",
+                left:"790px",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",
                 fontWeight: "600",
                 // backgroundColor:"#056449"
               }}
-            />
-              <Box sx={{ padding: "20px", marginTop: "10px",  borderRadius: "15px",
-            boxShadow:"1px 1px 2px 1px #888888",position:"relative",width:"900px",marginLeft:"270px"}}>
-                <Grid container spacing={2}>
-                <Grid item xs={1.7} sx={{position:"relative",bottom:"23px",marginLeft:"50px"}}>
-                      <Typography sx={{width:"220px"}}>Search Employee</Typography> 
-                        <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">First Name</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
-                            sx={{ width: "180px", height: "35px" }}
-                            id="demo-simple-select"
-                            value={age}
-                            label="First Name"
-                            size="small"
-                            onChange={handleChange1}
-                        >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
-                        </FormControl>
-                    </Grid>
-                    <h6 style={{position:"relative",left:"78px",top:"24px"}}>or</h6>
-                    <Grid item xs={1.7} sx={{left:"70px",position:"relative"}}>
-                      {/* <Typography>Search Employee</Typography>  */}
-                        <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">Employee ID</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
-                            sx={{ width: "180px", height: "35px" }}
-                            id="demo-simple-select"
-                            value={age}
-                            label="Employee ID"
-                            size="small"
-                            onChange={handleChange1}
-                        >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
-                        </FormControl>
-                    </Grid>
+            /> */}
+              <Box sx={{ flexGrow: 1,top:"50px",position:"relative" }} >
+      <Grid container spacing={2} className='text'>
+        <Grid    item xs={12} sm={8}   lg={2} xl={2} >
+        <TextField id="outlined-basic" label="Fristname/Id" 
+                    variant="outlined"/> 
+        </Grid>
+        {/* <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
+            <h6 style={{position:"relative",top:"15px",right:"15px"}}>or</h6>
+        </Grid>
+        <Grid item xs={12} sm={8} xl={2} lg={2}>
+        <TextField  id="outlined-basic" label="Employee Id"
+               variant="outlined" />
+        </Grid> */}
+       
+        
+        <Grid item xs={12} sm={8} xl={2.2} lg={2.7} sx={{top:"6px",position:"relative"}} >
+        <FormControl sx={{ minWidth: 220  }}>
+            <InputLabel size="small">   Select Leave Type </InputLabel>
+             
 
-                        <Grid item xs={1.7} sx={{left:"140px",position:"relative"}}>
-                        <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">Select Leave Type</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
-                            sx={{ width: "180px", height: "35px" }}
-                            id="demo-simple-select"
-                            value={age}
-                            label=" Select Employee"
-                            onChange={handleChange1}
-                        >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
-                        </FormControl>
-                    </Grid>
-
-                    
-                    
-                     <div>
-                        <Button style={{height:"36px",left:"230px",backgroundColor: "#20ad96",
-                        color:"white",top:"15px"}}>Submit</Button>
-                        {/* <Button style={{left:"70px",backgroundColor: "#20ad96",
-                        color:"white"}}>Generate Excel report</Button> */}
-                        </div>
-                </Grid>
-            </Box>
+            <Select
+               
+              value={age}
+              
+              label="Project Name"
+              size="small"
+              >
+           
+              <MenuItem value=""></MenuItem>
+              <MenuItem  value={ "In-Time"} >In-Time</MenuItem>
+               
+              <MenuItem value={ "Out-Time"}>Out-Time</MenuItem>
+               
+              <MenuItem value={ "In-Out Time"}>In-Out Time</MenuItem>
+              <MenuItem value={ "ODD"}>ODD</MenuItem>
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={8} xl={2} lg={1} className="search">
+        <Button  
+                    //  onClick={()=>setEnable(!enable)}  
+                      style={{
+                    //     width:'120px',
+                        color:"white",
+                        position:"relative",
+                    //     left:"140px",
+                       backgroundColor:"#20ad96",
+                    //    height:"40px",
+                       top:"6px"
+                    }}>Submit</Button>
+        </Grid>
+        
+      </Grid>
+    </Box>
             <Balancehistory/>
         </div>
     )

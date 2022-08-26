@@ -112,11 +112,12 @@ export default function Compoffapply() {
   };
 
   return (
-    <div style={{}}>
+    <div     >
      
       <Button
         variant="contained"
-        // sx={{ width: "5%", height: "40px" }}
+         
+        
         onClick={handleClickOpen}
         style={{
           top: "38px",
@@ -150,6 +151,7 @@ export default function Compoffapply() {
             }}
           >
             <Chip
+             className="chipcompoff"
               label="Apply Compoff"
               variant="outlined"
               style={{
@@ -158,6 +160,7 @@ export default function Compoffapply() {
                 marginBottom: "10px",
                 fontSize: "20px",
                 fontWeight: "600",
+                
               }}
             />
           
@@ -208,11 +211,12 @@ export default function Compoffapply() {
         {/* </DialogContent> */}
 
         <DialogActions>
-          <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
-            Cancel
-          </Button>
+           
           <Button  style={{ backgroundColor: "#20ad96", color: "white" }} onClick={onSubmitHandle}>
             Apply
+          </Button>
+          <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
+            Cancel
           </Button>
         </DialogActions>
         </Card>

@@ -62,6 +62,7 @@ export default function Outtime() {
   const [open, setOpen] = React.useState(false);
   const [Outtime,setOuttime]= useState(null);
   const [comment, setcomment] = useState("");
+  const [swipe_type, setswipe_type] = useState("Out time");
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -76,6 +77,7 @@ export default function Outtime() {
   const onSubmitHandle = () => {
     const data = {
       outtime:Outtime,
+      swipe_type:swipe_type,
       user_comment: comment
     };
     leaveService
@@ -96,10 +98,10 @@ export default function Outtime() {
     <div>
            <Button    
            style={{height:"40px",
-           width:"130px",
+         
            position:"relative",
-           left:"200px",
-           bottom:"860px",
+           width:"180px",
+            whiteSpace:"nowrap",
            fontFamily: 'Raleway  Regular',
            fontSize:"20px",
            color:"white", 
@@ -126,7 +128,7 @@ export default function Outtime() {
                 },
               }}
             >
-              <Chip label="OUT-TIME"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="OUT-TIME"   className="chip" style={{width:"160px",marginLeft:" 120px",fontSize:"20px",position:"relative",right:"44px"}}/>
              
               <Typography>OUT-TIME</Typography>
               
@@ -155,11 +157,11 @@ export default function Outtime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
-               <Button
+               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button  
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px"}}
+            style={{ backgroundColor: "#20ad96", color: "white"  }}
           >
             Cancel
           </Button>

@@ -115,11 +115,11 @@ export default function TimeSheetActivity() {
                 input={<OutlinedInput label="Location" />}
                 MenuProps={MenuProps}
               >
-                {/* {options.user_type.choices.map((name) => (
+                {options.user_type.choices.map((name) => (
                   <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
-                ))} */}
+                ))}
               </Select>
             </FormControl>
           </Grid>

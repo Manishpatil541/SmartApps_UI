@@ -61,6 +61,7 @@ export default function ODD() {
   const [Intime,setIntime]= useState(null);
   const [Outtime,setOuttime]= useState(null);
   const [comment, setcomment] = useState("");
+  const [swipe_type, setswipe_type] = useState("ODD");
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -79,6 +80,7 @@ export default function ODD() {
     const data = {
       intime:Intime,
       outtime:Outtime,
+      swipe_type:swipe_type,
       user_comment: comment
     };
     leaveService
@@ -100,10 +102,10 @@ export default function ODD() {
     <div>
          <Button  
           style={{height:"40px",
-          width:"130px",
+           
           position:"relative",
-          right:"140px",
-          bottom:"860px", 
+         
+          width:"180px",
            fontFamily: 'Raleway  Regular',
           fontSize:"20px",
           color:"white", 
@@ -130,7 +132,7 @@ export default function ODD() {
                 },
               }}
             >
-              <Chip label="ODD"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px"}}/>
+              <Chip label="ODD" className="chip"  style={{width:"160px",marginLeft:" 120px",fontSize:"20px",position:"relative",right:"44px"}}/>
              
               <Typography>IN-TIME</Typography>
               
@@ -161,7 +163,7 @@ export default function ODD() {
                 label="OUT-TIME"
                 value={Outtime}
                 // onChange={(e) => setOuttime(e.target.value)}
-                onChange={handleChange1}
+                onChange={handleChange2}
                 renderInput={(params) => <TextField  TextField  size="small"{...params} />}
                 required
               />
@@ -178,11 +180,11 @@ export default function ODD() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{width:'180px',color:"white",marginLeft:"60px",backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
-               <Button
+               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button  
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white" ,width:"100px",position:"relative",top:"10px"}}
+            style={{ backgroundColor: "#20ad96", color: "white" ,position:"relative",top:"10px"}}
           >
             Cancel
           </Button>

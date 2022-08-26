@@ -15,12 +15,12 @@ import Button from '@mui/material/Button';
 export default function Timesheethistory()
 {
     return(
-       <div  className="compoffhistory">
+       <div className="table" className="table2">
  
-      <Box sx={{ width: '90%' }}>
+      
  
-     <TableContainer component={Paper} style={{width:"1400px",marginTop:"170px",
-     position:"relative",right:"140px"}}>
+     <TableContainer component={Paper} style={{marginTop:"80px",
+     position:"relative",}}>
         
         <Table>
           <TableHead>
@@ -107,7 +107,6 @@ export default function Timesheethistory()
     <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
     <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
   
-   </Box>
    </div>
     )
 }

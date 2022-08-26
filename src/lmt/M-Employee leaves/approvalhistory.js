@@ -10,19 +10,28 @@ import Chip from '@mui/material/Chip';
 import Typography from "@mui/material/Typography"
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import LeaveService from '../lmtservices'
 
 
-export default function Approvalhistory()
-{
+const leaveService = new LeaveService();
+export default function Approvalhistory(){
+  const [Leavedetails, setLeaveDetails] = React.useState([]);
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+
     return(
-       <div  className="compoffhistory">
+       <div  style={{top:"80px",
+       position:"relative"}} className="table2">
  
-      <Box sx={{ width: '90%' }}>
- 
-     <TableContainer component={Paper} style={{width:"1600px",marginTop:"170px",
-     position:"relative",right:"90px"}}>
+      {/* <Box className="table1">      */}
+     <TableContainer component={Paper}  className="table" >
         
-        <Table>
+        <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
             <TableRow style={{ backgroundColor: "#eceff1" }}>
                 <TableCell
@@ -33,33 +42,33 @@ export default function Approvalhistory()
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px", }}
               >
                 From Date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
                 To Date
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
                Leave Requested By
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" ,}}
               >
-               Employee Id
+                Employee ID
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
-                Leave Type
+               Leave Type
               </TableCell>
               <TableCell
                 align="left"
@@ -69,55 +78,70 @@ export default function Approvalhistory()
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px", }}
               >
-               Total
+                Total
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
-                User Comment
+                user Comment
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
-                Leave Ava
+                Leave Avail
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px", }}
               >
                 Manager Comment
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
+              >
+                Action
               </TableCell>
             </TableRow>
           </TableHead>
            <TableBody>
-                        
-                       
+           {Leavedetails.map((Leavedetail) => {
+             const  date = new Date(Leavedetail.from_date);
+             const date1 = new Date(Leavedetail.to_date);
+              var total_seconds = Math.abs(date1- date) / 1000;  
+              var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
+              
+                       return(
                         <TableRow>
                             <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}  >In & Out</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>Forgot Swiping</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >{Leavedetail.from_date}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}  >-</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>T60095</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_type}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_status}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{days_difference+1}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.comment}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>3</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>-</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>Approved</TableCell>
-                          
-                            <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
                             </TableRow>
+                            )
+                               })}
                      </TableBody> 
           </Table>
           </TableContainer>
+          {/* </Box>  */}
+          
      <Button  variant="outlined"  style={{borderColor:"green",position:"relative",top:"60px ",left:"340px"}}>Approve Selected</Button>
     <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
     <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
   
-   </Box>
+   
    </div>
     )
 }
