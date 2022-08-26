@@ -121,7 +121,7 @@ export default function Approvalhistory(){
                             <TableCell sx={{ fontSize: "16px" }} >{Leavedetail.from_date}</TableCell>
                             <TableCell sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}  >-</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>T60095</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_type}</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_status}</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>{days_difference+1}</TableCell>

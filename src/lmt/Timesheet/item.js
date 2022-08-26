@@ -39,13 +39,27 @@ export default function Item() {
   const [friday1, setFriday1] = useState("");
   const [saturday1, setSaturday1] = useState("");
   const [sunday1, setSunday1] = useState("");
-  const [enable, setEnable] = useState(0);
+  const [monday2, setMonday2] = useState("");
+  const [tuesday2, setTuesday2] = useState("");
+  const [wednesday2, setWednesday2] = useState("");
+  const [thursday2, setThursday2] = useState("");
+  const [friday2, setFriday2] = useState("");
+  const [saturday2, setSaturday2] = useState("");
+  const [sunday2, setSunday2] = useState("");
+  const [date1, setDate1] = useState("");
+  const [date2, setDate2] = useState("");
+  const [date3, setDate3] = useState("");
+  const [date4, setDate4] = useState("");
+  const [date5, setDate5] = useState("");
+  const [date6, setDate6] = useState("");
+  const [date7, setDate7] = useState("");
+  const [enable, setEnable] = useState(true);
 
   // var newDate = moment(startdate).utc().format("YYYY-MM-DD");
   // var newDate1 = moment(enddate).utc().format("YYYY-MM-DD");
 
   function addbutton(){
-    setEnable(enable+1);
+    setEnable(!enable);
   }
 
   const [options, setOptions] = useState({
@@ -230,44 +244,115 @@ export default function Item() {
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "35px" }}
+                value={monday2}
+                onChange={(e) => setMonday2(e.target.value)}
               >
                 monday
+                <TextField sx={{width:"140px",position:"relative",right:"40px"}}
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="date"
+                  label=" "
+                  value={date1}
+                  onChange={(e) => setDate1(e.target.value)}
+                />
               </TableCell>
+              
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "35px" }}
+                value={tuesday2}
+                onChange={(e) => setTuesday2(e.target.value)}
               >
                 tuesday
+                <TextField sx={{width:"140px",position:"relative",right:"40px"}}
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="date"
+                  label=" "
+                  value={date2}
+                  onChange={(e) => setDate2(e.target.value)}
+                />
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
+                value={wednesday2}
+                onChange={(e) => setWednesday2(e.target.value)}
               >
                 wednesday
+                <TextField sx={{width:"140px"}}
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="date"
+                  label=" "
+                  value={date3}
+                  onChange={(e) => setDate3(e.target.value)}
+                />
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
+                value={thursday2}
+                onChange={(e) => setThursday2(e.target.value)}
               >
                 thursday
+                <TextField sx={{width:"140px"}}
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="date"
+                  label=" "
+                  value={date4}
+                  onChange={(e) => setDate4(e.target.value)}
+                />
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
+                value={friday2}
+                onChange={(e) => setFriday2(e.target.value)}
               >
                 friday
+                <TextField sx={{width:"140px"}}
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="date"
+                  label=" "
+                  value={date5}
+                  onChange={(e) => setDate5(e.target.value)}
+                />
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
+                value={saturday2}
+                onChange={(e) => setSaturday2(e.target.value)}
               >
                 saturday
+                <TextField sx={{width:"140px"}}
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="date"
+                  label=" "
+                  value={date6}
+                  onChange={(e) => setDate6(e.target.value)}
+                />
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
+                value={sunday2}
+                onChange={(e) => setSunday2(e.target.value)}
               >
                 sunday
+                <TextField sx={{width:"140px"}}
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="date"
+                  label=" "
+                  value={date7}
+                  onChange={(e) => setDate7(e.target.value)}
+                />
               </TableCell>
               <TableCell
                 align="center"
@@ -361,7 +446,7 @@ export default function Item() {
                 />
               </TableCell>
               <TableCell>
-                <TextField
+                <TextField sx={{width:"150px"}}
                   id="outlined-basic"
                   variant="outlined"
                   type="datetime-local"
@@ -371,7 +456,7 @@ export default function Item() {
                 />
               </TableCell>
               <TableCell>
-                <TextField
+                <TextField sx={{width:"150px"}}
                   id="outlined-basic"
                   variant="outlined"
                   type="datetime-local"
@@ -401,7 +486,7 @@ export default function Item() {
               <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={monday}
                   onChange={(e) => setMonday(e.target.value)}
                 />
@@ -419,7 +504,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={tuesday}
                   onChange={(e) => setTuesday(e.target.value)}
                 />
@@ -437,7 +522,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={wednesday}
                   onChange={(e) => setWednesday(e.target.value)}
                 />
@@ -454,7 +539,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={thursday}
                   onChange={(e) => setThursday(e.target.value)}
                 />
@@ -471,7 +556,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={friday}
                   onChange={(e) => setFriday(e.target.value)}
                 />
@@ -489,7 +574,7 @@ export default function Item() {
                  disabled
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={saturday}
                   onChange={(e) => setSaturday(e.target.value)}
                 />
@@ -507,7 +592,7 @@ export default function Item() {
                   disabled
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={sunday}
                   onChange={(e) => setSunday(e.target.value)}  
                 />
@@ -524,11 +609,8 @@ export default function Item() {
             </TableRow>
             {/* })} */}
           </TableBody>
-        </Table>
-      </TableContainer>
-        
-        {enable?
-        <div style={{width:"100px",position:"relative",top:"10px"}}>
+          {enable?
+      
       <TableBody>
             <TableRow >
               <TableCell>
@@ -646,7 +728,7 @@ export default function Item() {
               <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={monday}
                   onChange={(e) => setMonday(e.target.value)}
                 />
@@ -664,7 +746,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={tuesday}
                   onChange={(e) => setTuesday(e.target.value)}
                 />
@@ -682,7 +764,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={wednesday}
                   onChange={(e) => setWednesday(e.target.value)}
                 />
@@ -699,7 +781,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={thursday}
                   onChange={(e) => setThursday(e.target.value)}
                 />
@@ -716,7 +798,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={friday}
                   onChange={(e) => setFriday(e.target.value)}
                 />
@@ -733,7 +815,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={saturday}
                   onChange={(e) => setSaturday(e.target.value)}
                 />
@@ -750,7 +832,7 @@ export default function Item() {
                 <TextField
                   label=" "
                   type="number"
-                  sx={{width:"60px",margin:1}}
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={sunday}
                   onChange={(e) => setSunday(e.target.value)}  
                 />
@@ -765,7 +847,11 @@ export default function Item() {
               <TableCell sx={{ fontSize: "16px" }}>0</TableCell>
               <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
             </TableRow>
-          </TableBody> </div>:""}
+          </TableBody> :""}
+        </Table>
+      </TableContainer>
+        
+        
           
       <div style={{ position: "relative", top: "20px" }}>
         <Button variant="outlined" style={{ left: "520px" }}  onClick={addbutton}>

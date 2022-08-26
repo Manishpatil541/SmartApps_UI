@@ -21,8 +21,9 @@ import {
   } from "@mui/material";
   import { InputLabel } from "@mui/material";
   import Approvalhistory from "./approvalhistory";
+  import LeaveService from "../lmtservices";
   
-
+  const leaveService = new LeaveService();
 export default function Approvalleave() {
     const [Fromdate,setFromdate]= useState(null);
     const [Todate, setTodate]= useState(null);
@@ -30,14 +31,10 @@ export default function Approvalleave() {
     const [value, setValue] = React.useState(0);
     const [enable, setEnable] = React.useState(false);
      
-    const handleChange4 = (event, value) => {
-      setValue(value);
-    };
-    
-  
-    const handleChange = (event, newValue) => {
-      setValue(newValue);
-    };
+    const [options, setOptions] = useState({
+      leave_status: { choices: [] },
+    });
+
     const handleChange1 = (newValue) => {
       setFromdate(newValue);
     };
@@ -46,6 +43,18 @@ export default function Approvalleave() {
       setTodate(newValue);
     };
 
+    const getOptions = () => {
+      leaveService
+        .getLeaveOptions()
+        .then((data) => {
+          setOptions(data.options);
+        })
+        .catch((_) => "There was an error fetching data");
+    };
+ 
+    React.useEffect(() => {
+      getOptions();
+    }, []);
  return(
     <div>
        {/* <Grid item xs={12} sm={8} xl={2} lg={2}></Grid>
@@ -127,13 +136,11 @@ export default function Approvalleave() {
                
             >
         
-              <MenuItem value=""></MenuItem>
-              <MenuItem  value={ "In-Time"} >Approve</MenuItem>
-               
-              <MenuItem value={ "Out-Time"}>Reject</MenuItem>
-               
-              <MenuItem value={ "In-Out Time"}>Cancel</MenuItem>
-              {/* <MenuItem value={ "ODD"}>ODD</MenuItem> */}
+                 {options.leave_status.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
 

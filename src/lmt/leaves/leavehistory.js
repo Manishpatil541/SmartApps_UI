@@ -120,7 +120,9 @@ export default function LeaveHistory() {
                 const date1 = new Date(Leavedetail.to_date);
                  var total_seconds = Math.abs(date1- date) / 1000;  
                  var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
-                 <LeaveAvailability name={days_difference}/>
+                //  <LeaveAvailability>
+                //      <p>{days_difference+1}</p> 
+                //    </LeaveAvailability>
                 
                   return (
              
