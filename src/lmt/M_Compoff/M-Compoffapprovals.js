@@ -24,7 +24,9 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Container, Typography, Button, FormControl, InputLabel } from "@mui/material";
 import moment from "moment";
-import dayjs from 'dayjs'
+import dayjs from 'dayjs' 
+import Fuse from "fuse.js";
+
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -61,7 +63,7 @@ function a11yProps(index) {
 const leaveService = new LeaveService();
 export default function Mcompoff() {
 
-  const [Filtreddata, setFiltreddata] = React.useState(null);
+const[Filtreddata,setFiltreddata]=React.useState( );
   const [enable, setEnable] = React.useState(false);
   const [manager_comment, setcomment] = React.useState("");
   const [Selectstatus, setStatus] = React.useState("");
@@ -70,6 +72,9 @@ export default function Mcompoff() {
   const [Todate, setTodate] = useState(null);
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
   const [name, setName] = React.useState("Rejected");
+  const [projectDetailsData, setProjectDetailsData] = React.useState([]);
+  const [filteredData, setfilteredData] = React.useState([]);
+  const [query, setQuery] = React.useState("");
   const [options, setOptions] = React.useState({
     level1_compoffc_status: { choices: [] },
 
@@ -103,7 +108,10 @@ export default function Mcompoff() {
       .catch((_) => "There was an error fetching data");
   };
 
+  React.useEffect(() => {
+    getOptions();
 
+  }, []);
 
 
   React.useEffect(() => {
@@ -117,7 +125,7 @@ export default function Mcompoff() {
 
 
   const postManagercompoffcomment = (id) => {
-     
+
     const data = {
       // manager_comment: manager_comment,
       level1_compoffc_status: manager_comment,
@@ -133,34 +141,42 @@ export default function Mcompoff() {
         console.error(err);
       });
   };
-   
-  Compoffdetails.map((compofff) => {
-    let _filteredate = compofff.from_date;
 
-     console.log()
-      })
-       
-  // const handlefilterdate = () => {
-  //   let _filteredate = Compoffdetails.from_date;
-
-  //   console.log("Filtreddata",_filteredate);
-  //   if (Fromdate) {
-  //     _filteredate = _filteredate.filter((item) =>
-  //       dayjs(item.date).isAfter(dayjs(Fromdate))
-  //     );
-  //   }
-  //   if (Todate) {
-  //     _filteredate = _filteredate.filter((item) =>
-  //       dayjs(item.date).isBefore(dayjs(Todate) + 1)
-  //     );
-  //     setFiltreddata(_filteredate);
-
-  //   };
-  // } 
+  const handleFilterDate = () => {
+    let _filteredData = Compoffdetails;
+    if (Fromdate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.from_date).isAfter(dayjs(Fromdate))
+      );
+    }
+    if (Todate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.from_date).isBefore(dayjs(Todate) + 1)
+      );
+    }
+    setfilteredData(_filteredData);
+  };
   React.useEffect(() => {
-    getOptions();
-    // handlefilterdate();
-  }, []);
+    handleFilterDate();
+  }, [ Fromdate,Todate ]);
+
+  
+  const fuse = new Fuse(filteredData,   {
+    keys: ["employee_name_user", "employee_name "],
+  }); 
+
+  const results = fuse.search(query);
+  const characherResults = query
+    ? results.map((character) => character.item)
+    : filteredData;
+
+  function hadleOnSearch({ currentTarget }) {
+    setQuery(currentTarget.value);
+  }
+
+
+
+
   return (
 
     <Box sx={{ width: "100%", position: "relative", top: "40px" }} >
@@ -191,6 +207,8 @@ export default function Mcompoff() {
               sx={{ fullWidth: true }}
               variant="outlined"
               size="small"
+              value={query}
+              onChange={hadleOnSearch}
               name="Search Employee"
               label="First Name"
 
@@ -361,7 +379,7 @@ export default function Mcompoff() {
               </TableHead>
 
               <TableBody>
-                {Compoffdetails.map((Compoffdetail) => {
+                {characherResults.map((Compoffdetail) => {
 
                   var d = new Date(Compoffdetail.from_date);
                   d.setMonth(d.getMonth() + 3);
@@ -374,33 +392,33 @@ export default function Mcompoff() {
                   var totalseconds = Math.abs(date1 - date) / 1000;
                   var days = Math.floor(totalseconds / (60 * 60 * 24));
                   var name = Compoffdetail.employee_name_user.split('@gmail.com');
+               
 
-
-
+                    
                   return (
 
                     <TableRow className="a">
 
 
-                      {newDate === Compoffdetail.from_date || newDate1 == Compoffdetail.to_date || Selectstatus === Compoffdetail.level1_compoffc_status ? <>
+                      {Selectstatus===Compoffdetail.level1_compoffc_status?  <>
+                    
+                      <TableCell align="left">{Compoffdetail.id}</TableCell>
+                      <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
+                      <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
 
-                        <TableCell align="left">{Compoffdetail.id}</TableCell>
-                        <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
-                        <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
+                      <TableCell align="center">{name}</TableCell>
 
-                        <TableCell align="center">{name}</TableCell>
+                      <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
+                      <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
+                      <TableCell align="center">{days + 1}</TableCell>
 
-                        <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
-                        <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
-                        <TableCell align="center">{days + 1}</TableCell>
+                      <TableCell align="center">{Compoffdetail.comment}</TableCell>
+                      <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
 
-                        <TableCell align="center">{Compoffdetail.comment}</TableCell>
-                        <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
-
-                        <TableCell align="center"><div>
-                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px" }}>Approve</button>
-                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
-                        </div></TableCell>
+                      <TableCell align="center"><div>
+                        <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px" }}>Approve</button>
+                        <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
+                      </div></TableCell>
                       </> : ''}
                     </TableRow>
                   );
@@ -415,5 +433,4 @@ export default function Mcompoff() {
 
   );
 }
-
 

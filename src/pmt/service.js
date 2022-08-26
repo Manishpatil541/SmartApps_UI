@@ -8,12 +8,12 @@ export default class ProjectService {
   };
 
   postEditprojectDetails = (id,data) => {
-    return axios.put(`api/project_create/project-create/${id}/`, data).then((res) => {
+    return axios.put(`api/project_create/project-create/${id}/`, data)
+    .then((res) => {
       return res.data;
     });
   };
 
-  // postprojectDetails
 
   postprojectDetails = (data) => {
     return axios.post("api/project_create/project-create/", data).then((res) => {
@@ -140,6 +140,55 @@ export default class ProjectService {
       });
 
     }
+
+    postTimeSheetActivity = (data) => {
+      return axios.post("api/activity/ts-activity/", data)
+      .then((res) => {
+       return res.data
+      });
+
+    }
+
+    getTimeSheetActivityOptions= () => {
+      return axios.options("api/activity/ts-activity/").then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+    }
+
+    getConfirmationOptions= () => {
+      return axios.options("api/activity/confirm/").then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+    }
   
+    getTimeSheetActivityData = () => {
+      return axios.get("api/activity/ts-activity/").then((res) => res);
+    };
+
+    getEmployeeConfirmationData = () => {
+      return axios.get("api/activity/confirm/").then((res) => res);
+    };
+
+    deleteActivityRow = (id) => {
+      return axios.delete(`api/activity/ts-activity/${id}`)
+    }
+
+    postConfirmationData = (data) => {
+      return axios.post("api/activity/confirm/", data)
+      .then((res) => {
+       return res.data
+      });
+
+    }
+
+    getProjectDetailData = () => {
+      return axios.get("api/timesheet/Project_report/").then((res) => res);
+    };
 }
 

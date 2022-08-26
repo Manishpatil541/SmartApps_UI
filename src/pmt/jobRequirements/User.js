@@ -144,68 +144,7 @@ export default function User() {
             </Typography>
           </Item>
         </Grid>
-{/* 
-        <Grid sx={{ marginRight: 2 }} item xs={3}>
 
-          <Item>
-            <RequirementDialog />
-
-            <Container sx={{ width: "350px", marginBottom: "10px" }} maxWidth="sm">
-              <TextField
-                sx={{ marginTop: "5px" }}
-                size='small'
-                fullWidth id="outlined-basic"
-                label="Title"
-                multiline
-                variant="outlined" />
-
-              <TextField
-                sx={{ marginTop: "10px" }}
-                size='small'
-                fullWidth
-                id="outlined-basic"
-                multiline
-                rows={2}
-                label="Skil/Tools Required" variant="outlined" />
-              <TextField
-                sx={{ marginTop: "10px" }}
-                size='small'
-                fullWidth
-                id="outlined-basic"
-                multiline
-                rows={5}
-                label="Roles & Responsibilities"
-                variant="outlined" />
-              <TextField
-                //  InputProps={ }
-                sx={{ marginTop: "10px" }}
-                size='small'
-                fullWidth
-                id="outlined-basic"
-                label="Recriter Details"
-                multiline
-                rows={2}
-                variant="outlined" />
-              <FormControl sx={{ marginTop: "10px" }} fullWidth size="small">
-                <LocalizationProvider dateAdapter={AdapterDateFns}>
-                  <DateTimePicker
-                    label="Start Date "
-                    sx={{ backgroundColor: "white" }}
-                    value={toDate}
-                    onChange={(newValue) => {
-                      setToDate(newValue);
-                    }}
-                    renderInput={(params) => <TextField size='small' {...params} />}
-                  />
-                </LocalizationProvider>
-              </FormControl>
-
-            </Container>
-            <Button onClick={handleClose}>Close</Button>
-            <Button onClick={handleClose}>Post</Button>
-
-          </Item>
-        </Grid> */}
 
       </Grid>
     </Box>

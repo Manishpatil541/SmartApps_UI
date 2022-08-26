@@ -129,35 +129,8 @@ function dictionary(n){
 
         <Grid item xs={5}>
           <Item >
-            <Typography paragraph>
-              <Typography sx={{ marginTop: "50px", backgroundColor: "#e1bee7", borderRadius: "18px" }} variant="h4" component="div">
-                React JS Developper
-              </Typography>
-              <Typography variant="h6" component="div">
-                volutpat ac tincidunt. Ornare suspendisse sed nisi lacus sed viverra
-                tellus. Purus sit amet volutpat consequat mauris. Elementum eu facilisis
-                sed odio morbi. Euismod lacinia at quis risus sed vulputate odio.{bull} Dev
-              </Typography>
-              <Divider>
-                <Chip sx={{ backgroundColor: "#b2dfdb", borderRadius: "18px" }} label="Details" />
-              </Divider>
-              Consequat mauris nunc congue nisi vitae suscipit. Fringilla est ullamcorper
-              eget nulla facilisi etiam dignissim diam. Pulvinar elementum integer enim
-              neque volutpat ac tincidunt. Ornare suspendisse sed nisi lacus sed viverra
-              tellus. Purus sit amet volutpat consequat mauris. Elementum eu facilisis
-              sed odio morbi. Euismod lacinia at quis risus sed vulputate odio. Morbi
-              tincidunt ornare massa eget egestas purus viverra accumsan in. In hendrerit
-              gravida rutrum quisque non tellus orci ac. Pellentesque nec nam aliquam sem
-
-            </Typography>
-            <Divider>
-              <Chip sx={{ backgroundColor: "#b2dfdb", borderRadius: "35px" }} label="Details" />
-            </Divider>
-            <Typography variant="h6" component="div">
-              volutpat ac tincidunt. Ornare suspendisse sed nisi lacus sed viverra
-              tellus. Purus sit amet volutpat consequat mauris. Elementum eu facilisis
-              sed odio morbi. Euismod lacinia at quis risus sed vulputate odio.{bull} Dev
-            </Typography>
+            <DetailPage/>
+           
           </Item>
         </Grid>
 
@@ -166,7 +139,7 @@ function dictionary(n){
           <Item>
           <RequirementDialog />
 
-            <Container sx={{ width: "350px", marginBottom:"10px" }} maxWidth="sm">
+            <Container sx={{  marginBottom:"10px" }}>
               <TextField
                 sx={{ marginTop: "5px" }}
                 size='small'

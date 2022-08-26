@@ -145,7 +145,7 @@ export default function ButtonAppBar() {
           </IconButton>
 
           <Typography variant="h6" noWrap component="div"  >
-            Smart Enovations
+            Smart LMT
           </Typography>
         </Toolbar>
 
@@ -237,7 +237,7 @@ export default function ButtonAppBar() {
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/lmt/responsive")}>
+              <ListItemButton onClick={() => navigate("/lmt/india")}>
                 <ListItemIcon>
 
                 </ListItemIcon>
