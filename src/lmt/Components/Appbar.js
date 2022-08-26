@@ -79,12 +79,13 @@ const DrawerHeader = styled('div')(({ theme }) => ({
 }));
 
 export default function ButtonAppBar() {
-  const navigate = useNavigate();
+ 
   const theme = useTheme();
   const [open, setOpen] = React.useState(true);
  
   const [open1, setOpen1] = React.useState(false);
   const [open2, setOpen2] = React.useState(false);
+  const navigate = useNavigate();
   const handleDrawerOpen = () => {
     setOpen(true);
   };
@@ -100,6 +101,30 @@ export default function ButtonAppBar() {
   };
 
    
+  const items = [
+    {
+      // label: "Home",
+      icon: "pi pi-th-large",
+      items: [
+        {
+          label: "Smart_CRM",
+           
+          command: () => navigate("/crm"),
+        },
+        {
+          label: "Smart_LMT",
+           
+          command: () => navigate("/lmt"),
+        },
+       
+        {
+          label: "Miscellaneous Tools",
+           
+          // command: () => navigate("/lmt"),
+        },
+      ],
+    },
+  ];
   return (
     <Box sx={{ display: 'flex' }}  >
       <CssBaseline />
@@ -161,7 +186,14 @@ export default function ButtonAppBar() {
 
         <List   >
 
+        <ListItem disablePadding>
+              <ListItemButton   onClick={() => navigate("/")}    >
+                <ListItemIcon>
 
+                </ListItemIcon>
+                <ListItemText primary="Home Page" style={{ whiteSpace: "nowrap" }} />
+              </ListItemButton>
+            </ListItem>
           <ListItem disablePadding>
             <ListItemButton onClick={handleClick} >
 
@@ -259,7 +291,9 @@ export default function ButtonAppBar() {
                 <ListItemText primary="Employee swipe data" style={{ whiteSpace: "nowrap" }} />
               </ListItemButton>
             </ListItem>
+             
           </Collapse>
+          
         </List>
         <Divider />
 

@@ -127,7 +127,7 @@ export default function Appliedcompoffhistory() {
                    
                   <TableCell align="center">{days+1}</TableCell>
                   <TableCell align="center">{ }</TableCell>
-                  <TableCell align="center">{Compoffdetail.compoffc_status}</TableCell>
+                  <TableCell align="center">{Compoffdetail.level1_compoffc_status}</TableCell>
                   
                   <TableCell align="center">{ result}</TableCell>
                   <TableCell align="center">{Compoffdetail.leave_collapsed}</TableCell>

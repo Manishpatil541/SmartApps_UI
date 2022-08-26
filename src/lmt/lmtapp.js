@@ -61,6 +61,8 @@ import { Component } from "react";
 import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
 import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
+ 
+ 
 
 // import Responsive from "./Components/Responsive"
 // import VerticalTabs from "./Components/vertical"
@@ -102,7 +104,7 @@ function LmtApp() {
            <Route path="compoffavailability" element={<Compoffavailability />} />
           <Route path="MforgotSwipe" element={<MForgotSwipe />} /> 
            <Route path="leaveHistory" element={<LeaveHistory />} />
-         
+           
           
 {/* 
            <Route path="responsive" element={<Responsive />} />  */}
