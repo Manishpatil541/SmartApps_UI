@@ -29,7 +29,6 @@ export default function TimeSheetActivity() {
   const [activityData, setActivityData] = React.useState([]);
   const [user, setUser] = React.useState("");
 
-  console.log(activityData);
 
   const [options, setOptions] = React.useState({
     user_type: { choices: [] },
@@ -51,11 +50,15 @@ export default function TimeSheetActivity() {
       });
   };
 
-  React.useEffect(() => {
+  const getData = () => {
     projectService
-      .getTimeSheetActivityData()
-      .then((res) => setActivityData(res.data))
-      .catch((err) => console.error(err));
+    .getTimeSheetActivityData()
+    .then((res) => setActivityData(res.data))
+    .catch((err) => console.error(err));
+  }
+
+  React.useEffect(() => {
+    getData()
   }, []);
 
   const getOptions = () => {
@@ -84,7 +87,7 @@ export default function TimeSheetActivity() {
 
   const deleteActivity = (id) => {
    projectService.deleteActivityRow(id)
-    
+    getData()
   }
 
   return (
@@ -112,11 +115,11 @@ export default function TimeSheetActivity() {
                 input={<OutlinedInput label="Location" />}
                 MenuProps={MenuProps}
               >
-                {options.user_type.choices.map((name) => (
+                {/* {options.user_type.choices.map((name) => (
                   <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
-                ))}
+                ))} */}
               </Select>
             </FormControl>
           </Grid>

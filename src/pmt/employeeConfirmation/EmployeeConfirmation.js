@@ -169,6 +169,7 @@ export default function EmployeeConfirmation() {
         variant="h5"
         id="tableTitle"
         padding="10px"
+        align="center"
       >
         Employee Confirmation
       </Typography>
@@ -254,7 +255,7 @@ export default function EmployeeConfirmation() {
             <FormControl sx={{ width: "140px" }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
-                  label=" Confirm Due date"
+                  label="Due date"
                   value={confirmationduedate}
                   onChange={handleChange2}
                   renderInput={(params) => (

@@ -59,12 +59,36 @@ const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
   },
 }));
 
-export default function Table3(projectName) {
+export default function Table3(projectName, toDate, startDate) {
   const [projectDetails, setProjectDetails] = React.useState([]);
   const [projectDetailsData, setProjectDetailsData] = React.useState([]);
+  const [filteredData, setfilteredData] = React.useState([]);
 
-  // console.log(projectDetails);
+
+  console.log(filteredData);
   // console.log(projectDetailsData);
+
+
+  const handleFilterDate = () => {
+    let _filteredData = projectDetailsData;
+    if (startDate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.date).isAfter(dayjs(startDate))
+      );
+    }
+    if (toDate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.date).isBefore(dayjs(toDate) + 1)
+      );
+    }
+    setfilteredData(_filteredData);
+  };
+
+  React.useEffect(() => {
+    handleFilterDate();
+  }, [projectDetailsData, startDate, toDate]);
+
+
 
   function convertDate(endDate) {
     let date = new Date(endDate),
@@ -125,7 +149,7 @@ export default function Table3(projectName) {
       }}
     >
       <StyledDataGrid
-        getRowId={() => "timesheet_row_id.project_id"}
+        // getRowId={() => "timesheet_row_id.project_id"}
         columns={[
           { field: "entry_date",   headerName: "Date", width: 150 },
           { field: "entry_day", width: 150 },
