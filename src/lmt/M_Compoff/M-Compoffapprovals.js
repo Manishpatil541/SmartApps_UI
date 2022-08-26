@@ -137,7 +137,9 @@ const[Filtreddata,setFiltreddata]=React.useState( );
       });
   };
 
-  console.log(Compoffdetails)
+ Compoffdetails.map((compofff)=>{
+  console.log(compofff.from_date);
+  })
   // const handlefilterdate = () => {
   //   let _filteredate = Compoffdetail.from_date;
   //   if (Fromdate) {
