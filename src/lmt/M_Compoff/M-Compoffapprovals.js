@@ -24,7 +24,7 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Container, Typography, Button, FormControl, InputLabel } from "@mui/material";
 import moment from "moment";
-import dayjs from 'dayjs' 
+import dayjs from 'dayjs'
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -61,7 +61,7 @@ function a11yProps(index) {
 const leaveService = new LeaveService();
 export default function Mcompoff() {
 
-const[Filtreddata,setFiltreddata]=React.useState( );
+  const [Filtreddata, setFiltreddata] = React.useState(null);
   const [enable, setEnable] = React.useState(false);
   const [manager_comment, setcomment] = React.useState("");
   const [Selectstatus, setStatus] = React.useState("");
@@ -103,10 +103,7 @@ const[Filtreddata,setFiltreddata]=React.useState( );
       .catch((_) => "There was an error fetching data");
   };
 
-  React.useEffect(() => {
-    getOptions();
 
-  }, []);
 
 
   React.useEffect(() => {
@@ -120,7 +117,7 @@ const[Filtreddata,setFiltreddata]=React.useState( );
 
 
   const postManagercompoffcomment = (id) => {
-
+     
     const data = {
       // manager_comment: manager_comment,
       level1_compoffc_status: manager_comment,
@@ -136,26 +133,34 @@ const[Filtreddata,setFiltreddata]=React.useState( );
         console.error(err);
       });
   };
+   
+  Compoffdetails.map((compofff) => {
+    let _filteredate = compofff.from_date;
 
- Compoffdetails.map((compofff)=>{
-  console.log(compofff.from_date);
-  
- 
-  const handlefilterdate = () => {
-    let _filteredate = Compoffdetails.from_date;
-    if (Fromdate) {
-      _filteredate = _filteredate.filter((item) =>
-        dayjs(item.date).isAfter(dayjs(Fromdate))
-      );
-    }
-    if (Todate) {
-      _filteredate = _filteredate.filter((item) =>
-        dayjs(item.date).isBefore(dayjs(Todate) + 1)
-      );
-      setFiltreddata(_filteredate);
-      
-    };
-  } })
+     console.log()
+      })
+       
+  // const handlefilterdate = () => {
+  //   let _filteredate = Compoffdetails.from_date;
+
+  //   console.log("Filtreddata",_filteredate);
+  //   if (Fromdate) {
+  //     _filteredate = _filteredate.filter((item) =>
+  //       dayjs(item.date).isAfter(dayjs(Fromdate))
+  //     );
+  //   }
+  //   if (Todate) {
+  //     _filteredate = _filteredate.filter((item) =>
+  //       dayjs(item.date).isBefore(dayjs(Todate) + 1)
+  //     );
+  //     setFiltreddata(_filteredate);
+
+  //   };
+  // } 
+  React.useEffect(() => {
+    getOptions();
+    // handlefilterdate();
+  }, []);
   return (
 
     <Box sx={{ width: "100%", position: "relative", top: "40px" }} >
@@ -369,33 +374,33 @@ const[Filtreddata,setFiltreddata]=React.useState( );
                   var totalseconds = Math.abs(date1 - date) / 1000;
                   var days = Math.floor(totalseconds / (60 * 60 * 24));
                   var name = Compoffdetail.employee_name_user.split('@gmail.com');
-               
 
-                    
+
+
                   return (
 
                     <TableRow className="a">
 
 
-                      {newDate===Compoffdetail.from_date || newDate1==Compoffdetail.to_date || Selectstatus===Compoffdetail.level1_compoffc_status?  <>
-                    
-                      <TableCell align="left">{Compoffdetail.id}</TableCell>
-                      <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
-                      <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
+                      {newDate === Compoffdetail.from_date || newDate1 == Compoffdetail.to_date || Selectstatus === Compoffdetail.level1_compoffc_status ? <>
 
-                      <TableCell align="center">{name}</TableCell>
+                        <TableCell align="left">{Compoffdetail.id}</TableCell>
+                        <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
+                        <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
 
-                      <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
-                      <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
-                      <TableCell align="center">{days + 1}</TableCell>
+                        <TableCell align="center">{name}</TableCell>
 
-                      <TableCell align="center">{Compoffdetail.comment}</TableCell>
-                      <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
+                        <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
+                        <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
+                        <TableCell align="center">{days + 1}</TableCell>
 
-                      <TableCell align="center"><div>
-                        <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px" }}>Approve</button>
-                        <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
-                      </div></TableCell>
+                        <TableCell align="center">{Compoffdetail.comment}</TableCell>
+                        <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
+
+                        <TableCell align="center"><div>
+                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px" }}>Approve</button>
+                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
+                        </div></TableCell>
                       </> : ''}
                     </TableRow>
                   );
