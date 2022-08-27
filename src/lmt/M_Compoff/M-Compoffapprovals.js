@@ -63,8 +63,9 @@ function a11yProps(index) {
 const leaveService = new LeaveService();
 export default function Mcompoff() {
 
-const[Filtreddata,setFiltreddata]=React.useState( );
+ 
   const [enable, setEnable] = React.useState(false);
+ 
   const [manager_comment, setcomment] = React.useState("");
   const [Selectstatus, setStatus] = React.useState("");
   const [value, setValue] = React.useState(0);
@@ -161,18 +162,7 @@ const[Filtreddata,setFiltreddata]=React.useState( );
   }, [ Fromdate,Todate ]);
 
   
-  const fuse = new Fuse(filteredData,   {
-    keys: ["employee_name_user", "employee_name "],
-  }); 
-
-  const results = fuse.search(query);
-  const characherResults = query
-    ? results.map((character) => character.item)
-    : filteredData;
-
-  function hadleOnSearch({ currentTarget }) {
-    setQuery(currentTarget.value);
-  }
+   
 
 
 
@@ -188,7 +178,7 @@ const[Filtreddata,setFiltreddata]=React.useState( );
           aria-label="basic tabs example"
         >
           <Tab sx={{ marginRight: "10px", borderRadius: "15px" }} label="Compoff Approvals"{...a11yProps(0)} />
-          <Tab sx={{ marginRight: "10px", borderRadius: "15px", }} label="Compoff Leave Approvals"{...a11yProps(1)} />
+          <Tab    sx={{ marginRight: "10px", borderRadius: "15px", }} label="Compoff Leave Approvals"{...a11yProps(1)} />
 
         </Tabs>
       </Box>
@@ -207,8 +197,8 @@ const[Filtreddata,setFiltreddata]=React.useState( );
               sx={{ fullWidth: true }}
               variant="outlined"
               size="small"
-              value={query}
-              onChange={hadleOnSearch}
+              // value={query}
+              // onChange={hadleOnSearch}
               name="Search Employee"
               label="First Name"
 
@@ -300,17 +290,9 @@ const[Filtreddata,setFiltreddata]=React.useState( );
               }}>DownLoad</Button>
           </Grid>
         </Grid>
-      </TabPanel>
-
-
-
-      <TabPanel value={value} index={1} style={{ position: "relative", top: " ", right: "40px" }}  >
-
-        <Mcompoffleaveapprovals />
-      </TabPanel>
-      {enable === true ?
+        {enable === true ?
         <div>
-
+       {}
           <TableContainer component={Paper}   >
             <Table sx={{ minWidth: 800 }} aria-label="simple table">
               <TableHead>
@@ -379,7 +361,7 @@ const[Filtreddata,setFiltreddata]=React.useState( );
               </TableHead>
 
               <TableBody>
-                {characherResults.map((Compoffdetail) => {
+                {filteredData.map((Compoffdetail) => {
 
                   var d = new Date(Compoffdetail.from_date);
                   d.setMonth(d.getMonth() + 3);
@@ -426,9 +408,18 @@ const[Filtreddata,setFiltreddata]=React.useState( );
               </TableBody>
             </Table>
           </TableContainer>
-
+ 
         </div> : ''}
 
+      </TabPanel>
+
+
+
+      <TabPanel     value={value} index={1} style={{ position: "relative", top: " ", right: "40px" }}  >
+
+        <Mcompoffleaveapprovals />
+      </TabPanel>
+      
     </Box>
 
   );

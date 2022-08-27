@@ -31,12 +31,14 @@ import Tooltip from '@mui/material/Tooltip';
 import { Typography } from "@mui/material";
 import Paper from "@mui/material/Paper";
 import moment from "moment";
+import dayjs from 'dayjs' 
+import Fuse from "fuse.js";
 
 const leaveService = new LeaveService();
 function MForgotSwipe() {
-
+ 
+  const [filteredData, setfilteredData] = React.useState([]);
   const [Fromdate, setFromdate] = React.useState(null)
-
   const [Todate, setTodate] = React.useState(null)
   const [enable, setEnable] = React.useState(false);
   const [mforgotswipe, setMforgotswipe] = React.useState([]);
@@ -113,8 +115,25 @@ function MForgotSwipe() {
       });
   };
 
+  const handleFilterDate = () => {
+    let _filteredData = mforgotswipe;
+    if (Fromdate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.from_date).isAfter(dayjs(Fromdate))
+      );
+    }
+    if (Todate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.from_date).isBefore(dayjs(Todate) + 1)
+      );
+    }
+    setfilteredData(_filteredData);
+  };
+  React.useEffect(() => {
+    handleFilterDate();
+  }, [ Fromdate,Todate ]);
 
-
+  console.log("ForgotswipefilteredData",filteredData);
   return (
 
     <div>
@@ -346,7 +365,7 @@ function MForgotSwipe() {
 
               <TableBody>
 
-                {mforgotswipe.map((forgotswipe, i) => {
+                {filteredData.map((forgotswipe) => {
                   var outime, outdate, intime, indate;
 
                   if (forgotswipe.intime === null) {
@@ -366,14 +385,12 @@ function MForgotSwipe() {
                     outdate = forgotswipe.outtime.substr(11, 8).split('+05:30');
                   }
 
-
-
+                  var name = forgotswipe.employee_name_user.split('@gmail.com');
                   return (
                     <TableRow className="a">
-                      {SelectType === forgotswipe.swipe_type || newDate === intime || newDate1 === outime
-                        || Selectstatus === forgotswipe.status ? <>
+                       {SelectType===forgotswipe.swipe_type &&  Selectstatus===forgotswipe.status ?<> 
                           <TableCell align="left">{forgotswipe.id}</TableCell>
-                          <TableCell align="left">{forgotswipe.employee_name}</TableCell>
+                          <TableCell align="left">{name}</TableCell>
                           <TableCell align="left">{forgotswipe.swipe_type}</TableCell>
                           <TableCell align="left" style={{ whiteSpace: "nowrap" }}>{intime}</TableCell>
                           <TableCell align="left">{indate}</TableCell>
@@ -383,18 +400,13 @@ function MForgotSwipe() {
                           <TableCell align="left">{forgotswipe.status}</TableCell>
                           <TableCell align="left"><TextField label="  Manager Comment" onChange={(e) => setcomment(e.target.value)} /></TableCell>
                           <TableCell align="left">
-                            {/* <select onClick={()=>postManagercomment(forgotswipe.id)} >
-                            <option  > Select</option>
-                            <option> Approve</option>
-                            <option>Reject</option>
-                          </select>
-                            */}
+                           
                             <div>
                               <button onClick={() => postManagercomment(forgotswipe.id)} style={{ width: "80px" }}>Approve</button>
                               <button onClick={() => postManagercomment(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
                             </div>
                           </TableCell>
-                        </> : ''}
+                        </>  :''}
                     </TableRow>
                   );
                 })}
