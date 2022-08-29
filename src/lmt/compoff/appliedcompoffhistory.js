@@ -9,18 +9,33 @@ import Paper from "@mui/material/Paper";
 import { Card, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
 import Chip from "@mui/material/Chip";
-
+import DeleteIcon from '@mui/icons-material/Delete';
+import IconButton from '@mui/material/IconButton';
+import axios from "../../axiosInstance";
+import Tooltip from '@mui/material/Tooltip';
 const compoffservice = new LeaveService();
 export default function Appliedcompoffhistory() {
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
 
   React.useEffect(() => {
+    getList() ;
+  }, []);
+
+  function getList() {
     compoffservice
       .getCompoffDetails("api/comp_off/apply_compoff/")
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
-  }, []);
-  // console.log(res)
+  }
+  function deleteuser  (id)  {
+   
+    return axios.delete(`api/comp_off/apply_compoff/${id}`)
+      .then((res) => {
+        getList();
+        return res.data;
+       
+      });
+  };
   return (
     <div style={{position:"relative", top:"80px"}}>
       <Card  className="mcompofftab" >
@@ -113,7 +128,11 @@ export default function Appliedcompoffhistory() {
               const  date1  =  new Date(Compoffdetail.to_date);
               var totalseconds =  Math.abs(date1-date)/1000;
               var days = Math.floor(totalseconds/(60*60*24));
-               
+              
+              if(Compoffdetail.level1_compoffc_status==='Approved')
+              {
+                Compoffdetail.level1_compoffc_status="Pending"
+              }
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }} >
@@ -132,7 +151,16 @@ export default function Appliedcompoffhistory() {
                   <TableCell align="center">{ result}</TableCell>
                   <TableCell align="center">{Compoffdetail.leave_collapsed}</TableCell>
                 
-                  <TableCell align="center">{Compoffdetail.comment}</TableCell>
+                  <TableCell align="center">
+                  
+                  {Compoffdetail.comment}
+                  
+                  <Tooltip title="Delete">
+                    <IconButton aria-label="delete" onClick={()=>deleteuser(Compoffdetail.id)}>
+                    <DeleteIcon />
+                  </IconButton>
+                  </Tooltip>
+                  </TableCell>
                    
                     </TableRow>
               );
