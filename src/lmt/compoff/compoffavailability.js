@@ -22,8 +22,8 @@ export default function Compoffavailability() {
   }, []);
   // console.log(res)
   return (
-    <div  style={{position:"relative",left:"80px"}}>
-      <Card sx={{ marginRight:"260px"}}>
+    <div  >
+      <Card >
        <Chip label=" Compoff Availability" variant="outlined"  style={{marginLeft:"40%",width:"270px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
     
@@ -36,6 +36,8 @@ export default function Compoffavailability() {
               <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Availed Compoffs</TableCell>
               <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Available Compoffs</TableCell>
               <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Requested Compoffs</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Collapsed Compoffs</TableCell>
+           
             </TableRow>
           </TableHead>
 

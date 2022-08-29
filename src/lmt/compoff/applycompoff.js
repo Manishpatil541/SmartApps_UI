@@ -54,7 +54,7 @@ export default function Applycompoff() {
   const [value, setValue] = React.useState(0);
   const [Fromdate, setFromdate] = useState(null);
   const [Todate, setTodate] = useState(null);
-  const [enable, setEnable] = useState(true);
+
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -67,28 +67,42 @@ export default function Applycompoff() {
   };
 
   return (
-    <Box  >
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }} style={{position:"relative",bottom:"40px"}} className="Ecompofftab" >
-        <Tabs    
-          sx={{ marginLeft: " 28%" }}
+    <Box sx={{ width: "100%" ,position:"relative",top:"40px" }} >
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }}style={{
+            display:"flex",
+            alignItems:"center",
+            justifyContent:"center"
+          }} >
+      
+        <Tabs
+        className="applycompoff"
+           
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          <Tab sx={{marginRight: "10px",borderRadius: "15px"}} label="Apply Compoff"{...a11yProps(0)}/>
-          <Tab sx={{marginRight: "10px",borderRadius: "15px",}} label="Avail Compoff"{...a11yProps(1)}/>
+       
+          <Tab    sx={{marginRight: "10px",borderRadius: "15px"}} label="Apply Compoff"{...a11yProps(0)}/>
+        
+           
+          <Tab   sx={{marginRight: "10px",borderRadius: "15px",}} label="Avail Compoff"{...a11yProps(1)}/>
+        
+          
           <Tab sx={{ borderRadius: "15px" }} label="Compoff availability" {...a11yProps(2)}/>
-        </Tabs>
+        
+               </Tabs>
+                
       </Box>
-      <TabPanel value={value} index={0} style={{position: "relative",  right: "40px" ,bottom:"40px"}}>
+  
+      <TabPanel value={value} index={0}        >
         <Compoffapply />
         <Appliedcompoffhistory />
       </TabPanel>
-      <TabPanel value={value} index={1} style={{position: "relative",  right: "40px" ,bottom:"40px"}}>
+      <TabPanel value={value} index={1}         >
         <Availcompoff />
         <Availedcompoffhistory />
       </TabPanel>
-      <TabPanel value={value} index={2} style={{position:"relative" ,right:"70px "}}>
+      <TabPanel value={value} index={2}         >
         <Compoffavailability />
       </TabPanel>
     </Box>

@@ -61,9 +61,11 @@ import { Component } from "react";
 import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
 import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
-
+ 
  
 
+// import Responsive from "./Components/Responsive"
+// import VerticalTabs from "./Components/vertical"
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -75,14 +77,7 @@ function LmtApp() {
               {" "}
             
                 <Header />
-              {/* </Box> */}
-              {/* <Box mt="62px" ml="20px"> */}
-                {/* <Outlet /> */}
-              {/* </Box> */}
-             
-                {/* <Box    ml=" 320px"style={{position:"relative",top:"160px"}} >     */}
-                {/* <Outlet    /> */}
-                    {/* </Box>      */}
+              
             </>
           }
         >
@@ -109,10 +104,11 @@ function LmtApp() {
            <Route path="compoffavailability" element={<Compoffavailability />} />
           <Route path="MforgotSwipe" element={<MForgotSwipe />} /> 
            <Route path="leaveHistory" element={<LeaveHistory />} />
-         
+           
           
-
-      
+{/* 
+           <Route path="responsive" element={<Responsive />} />  */}
+           {/* <Route path="verticalTabs" element={<VerticalTabs />} />  */}
         </Route>
       </Routes>
     </ScopedCssBaseline>

@@ -16,7 +16,7 @@ export default function Appliedcompoffhistory() {
 
   React.useEffect(() => {
     compoffservice
-      .getCompoffDetails("api/comp_off/applied_compoff_history/")
+      .getCompoffDetails("api/comp_off/apply_compoff/")
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
@@ -28,7 +28,7 @@ export default function Appliedcompoffhistory() {
         label=" Applied Compoff History"
         variant="outlined"
         style={{
-          marginLeft: "40%",
+          // marginLeft: "40%",
           width: "270px",
           marginBottom: "10px",
           fontSize: "20px",
@@ -48,7 +48,13 @@ export default function Appliedcompoffhistory() {
         <Table sx={{ minWidth: 800 }} aria-label="simple table">
           <TableHead>
             <TableRow sx={{ backgroundColor: "#eceff1" }}>
-              {/* <TableCell>ID</TableCell> */}
+               <TableCell>S.No</TableCell> 
+              <TableCell
+                align="center"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                 Date
+              </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
@@ -59,57 +65,76 @@ export default function Appliedcompoffhistory() {
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                Compoff Status
+            Total Levaes
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                Date
+                Approve/Rejected By 
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                Date of Expiry
+               compoff status
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                Leave Collapsed
+                  date_of_expiry
               </TableCell>
               <TableCell
                 align="right"
                 sx={{ fontWeight: "600", color: "black" }}
               >
-                comment
+               leave_collapsed
+              </TableCell>
+              <TableCell
+                align="right"
+                sx={{ fontWeight: "600", color: "black" }}
+              >
+                 comment
               </TableCell>
             </TableRow>
           </TableHead>
 
           <TableBody>
             {Compoffdetails.map((Compoffdetail) => {
+              
+              var d = new Date(Compoffdetail.from_date);
+              d.setMonth(d.getMonth() + 3);
+               
+              var cc = JSON.stringify(d);
+     
+              var result =cc.substr(1,10);
+              const  date  =  new Date(Compoffdetail.from_date);
+              const  date1  =  new Date(Compoffdetail.to_date);
+              var totalseconds =  Math.abs(date1-date)/1000;
+              var days = Math.floor(totalseconds/(60*60*24));
+               
               return (
                 <TableRow
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  {/* <TableCell>
-                    {Compoffdetail.id}
-                  </TableCell> */}
-                  <TableCell align="right">{Compoffdetail.leave_type}</TableCell>
-                  <TableCell align="right">
-                    {Compoffdetail.compoffc_status}
-                  </TableCell>
-                  <TableCell align="right">{Compoffdetail.date}</TableCell>
-                  <TableCell align="right">
-                    {Compoffdetail.date_of_expiry}
-                  </TableCell>
-                  <TableCell align="right">
-                    {Compoffdetail.leave_collapsed}
-                  </TableCell>
-                  <TableCell align="right">{Compoffdetail.comment}</TableCell>
-                </TableRow>
+                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }} >
+                 
+                 <TableCell align="center">{Compoffdetail.id}</TableCell>
+                 
+                  <TableCell align="center">{Compoffdetail.from_date  + "      "+ "to"+ "      "+ Compoffdetail.to_date}</TableCell>
+                   
+               
+                  <TableCell align="center">{Compoffdetail.leave_type}</TableCell>
+                   
+                  <TableCell align="center">{days+1}</TableCell>
+                  <TableCell align="center">{ }</TableCell>
+                  <TableCell align="center">{Compoffdetail.level1_compoffc_status}</TableCell>
+                  
+                  <TableCell align="center">{ result}</TableCell>
+                  <TableCell align="center">{Compoffdetail.leave_collapsed}</TableCell>
+                
+                  <TableCell align="center">{Compoffdetail.comment}</TableCell>
+                   
+                    </TableRow>
               );
             })}
           </TableBody>

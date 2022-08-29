@@ -89,34 +89,52 @@ export default function Compoffapply() {
     return [date.getFullYear(), month, day].join("-");
   }
 
+  
+     
+  
+   
   const onSubmitHandle = () => {
     convertDate();
-    const data = {
-      to_date: todate ? convertDate(todate) : "",
-      from_date: fromdate ? convertDate(fromdate) : "",
-      comment: comment,
+    console.log("fromdate",fromdate);
+    var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var d = new Date(fromdate);
+    var dayName = days[d.getDay()];
+  
+    console.log("dayName",dayName);
+     if(dayName==='Monday'||dayName==='Tuesday'||dayName==='Wednesday'||dayName==='Thursday'||dayName==='Friday')
+     {
+       alert("Please choose different day ,because you have selected working day(s)");
+     }
+     else
+     {
+      const data = {
+        to_date: todate ? convertDate(todate) : "",
+        from_date: fromdate ? convertDate(fromdate) : "",
+        comment: comment,
+      };
+      console.log(data);
+  
+      leaveService
+        .postCompoff(data)
+        .then((_) => {
+          setComment("");
+          setTodate("");
+          setFromdate("");
+          convertDate();
+        })
+        .catch((err) => {
+          console.error(err);
+        });
     };
-    console.log(data);
-
-    leaveService
-      .postCompoff(data)
-      .then((_) => {
-        setComment("");
-        setTodate("");
-        setFromdate("");
-        convertDate();
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
+     }
+     
 
   return (
-    <div style={{}}>
+    <div     >
      
       <Button
         variant="contained"
-        className="Ecompoffbtn"
+         
         
         onClick={handleClickOpen}
         style={{
@@ -151,6 +169,7 @@ export default function Compoffapply() {
             }}
           >
             <Chip
+             className="chipcompoff"
               label="Apply Compoff"
               variant="outlined"
               style={{
@@ -159,6 +178,7 @@ export default function Compoffapply() {
                 marginBottom: "10px",
                 fontSize: "20px",
                 fontWeight: "600",
+                
               }}
             />
           
@@ -209,11 +229,12 @@ export default function Compoffapply() {
         {/* </DialogContent> */}
 
         <DialogActions>
-          <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
-            Cancel
-          </Button>
+           
           <Button  style={{ backgroundColor: "#20ad96", color: "white" }} onClick={onSubmitHandle}>
             Apply
+          </Button>
+          <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
+            Cancel
           </Button>
         </DialogActions>
         </Card>

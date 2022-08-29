@@ -71,22 +71,22 @@ const Header = () => {
       label: "Employee Confirmation",
       command: () => navigate("/pmt/employeeconfirmation"),
     },
-    {
-      label: "Job Requirements",
-      // command: () => navigate("/pmt/blog"),
-      items: [
-        {
-          label: "Post Job",
+    // {
+    //   label: "Job Requirements",
+    //   // command: () => navigate("/pmt/blog"),
+    //   items: [
+    //     {
+    //       label: "Post Job",
            
-          command: () =>  navigate("/pmt/blog"),
-        },
-        {
-          label: "User",
+    //       command: () =>  navigate("/pmt/blog"),
+    //     },
+    //     {
+    //       label: "User",
            
-          command: () =>  navigate("/pmt/user"),
-        }
-      ]
-    },
+    //       command: () =>  navigate("/pmt/user"),
+    //     }
+    //   ]
+    // },
   ];
 
   const start = (

@@ -1,5 +1,6 @@
 import axios from "../axiosInstance";
 
+const EMPLOYEE_API_BASE_URL = "api/forget_swipe/Forget_swipe/";
 export default class LeaveService {
   getLeaveDetails = (params) => {
 
@@ -119,6 +120,37 @@ export default class LeaveService {
       });
   };
 
+  postIntime = (data) => {
+    return axios.post("api/forget_swipe/Forget_swipe/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+  postOuttime = (data) => {
+    return axios.post("api/forget_swipe/Forget_swipe/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+  postInOuttime = (data) => {
+    return axios.post("api/forget_swipe/Forget_swipe/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+  postOdd = (data) => {
+    return axios.post("api/forget_swipe/Forget_swipe/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+  getfotgotswipe = (data) => {
+    return axios.get("api/forget_swipe/Forget_swipe/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+   
   getTimesheetOptions = () => {
     return axios
       .options("api/timesheet/Timesheet_row/")
@@ -142,5 +174,39 @@ export default class LeaveService {
   // };
 
   
-}
+ 
 
+  getMforgotswipe  = () => {
+    return axios
+      .options("api/forget_swipe/Forget_swipe/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  };
+  
+  getmanagercompoff  = () => {
+    return axios
+      .options("api/comp_off/apply_compoff/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  };
+  patchManagercomment = (id, data) => {
+    return axios.patch(`api/forget_swipe/Forget_swipe/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+  patchManagercompoffcomment = (id, data) => {
+    return axios.patch(`api/comp_off/apply_compoff/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+}
