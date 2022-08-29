@@ -14,7 +14,7 @@ import LeaveService from '../lmtservices'
 
 
 const leaveService = new LeaveService();
-export default function Approvalhistory(){
+export default function Approvalhistory(props){
   const [Leavedetails, setLeaveDetails] = React.useState([]);
 
   React.useEffect(() => {
@@ -23,7 +23,7 @@ export default function Approvalhistory(){
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
-
+ 
     return(
        <div  style={{top:"80px",
        position:"relative"}} className="table2">
@@ -121,7 +121,7 @@ export default function Approvalhistory(){
                             <TableCell sx={{ fontSize: "16px" }} >{Leavedetail.from_date}</TableCell>
                             <TableCell sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}  >-</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>T60095</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.id}</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_type}</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_status}</TableCell>
                             <TableCell sx={{ fontSize: "16px" }}>{days_difference+1}</TableCell>
