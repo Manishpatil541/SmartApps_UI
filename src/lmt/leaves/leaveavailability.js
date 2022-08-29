@@ -117,7 +117,7 @@ export default function LeaveAvailability(props) {
               result= Leavedetail.available_leaves-days_difference ;
               
               availedleaves=days_difference;
-              days_difference=0;
+              // days_difference=0;
 
             }
         
@@ -140,7 +140,7 @@ export default function LeaveAvailability(props) {
               result= Leavedetail.available_leaves-days_difference ;
               
               availedleaves=days_difference;
-              days_difference=0;
+              // days_difference=0;
 
             }
           }
