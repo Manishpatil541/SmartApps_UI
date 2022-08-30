@@ -101,30 +101,7 @@ export default function ButtonAppBar() {
   };
 
    
-  const items = [
-    {
-      // label: "Home",
-      icon: "pi pi-th-large",
-      items: [
-        {
-          label: "Smart_CRM",
-           
-          command: () => navigate("/crm"),
-        },
-        {
-          label: "Smart_LMT",
-           
-          command: () => navigate("/lmt"),
-        },
-       
-        {
-          label: "Miscellaneous Tools",
-           
-          // command: () => navigate("/lmt"),
-        },
-      ],
-    },
-  ];
+  
   return (
     <Box sx={{ display: 'flex' }}  >
       <CssBaseline />
@@ -242,6 +219,14 @@ export default function ButtonAppBar() {
 
                 </ListItemIcon>
                 <ListItemText primary="Holidays" />
+              </ListItemButton>
+            </ListItem>
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/empolyeeSearch")}>
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Employee  Search" />
               </ListItemButton>
             </ListItem>
           </Collapse>

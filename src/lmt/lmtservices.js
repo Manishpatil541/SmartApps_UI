@@ -209,4 +209,11 @@ export default class LeaveService {
         return res.data;
       });
   };
+
+  getEmplyeesearch = (data) => {
+    return axios.get("api/employee_search/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
 }
