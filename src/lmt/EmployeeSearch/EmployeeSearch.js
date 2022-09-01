@@ -14,7 +14,7 @@ import Fuse from "fuse.js";
 import   { useState } from 'react';
 import { func } from 'prop-types';
 const leaveService = new LeaveService();
-function EmpolyeeSearch(details)
+function EmpolyeeSearch( )
 {
   const [searchField, setSearchField] = useState("");
   const [query, setQuery] = React.useState("");
@@ -39,53 +39,48 @@ function EmpolyeeSearch(details)
  
    
     return(
-    <div style={{marginTop:"100px"}}> 
 
- 
+      
+    <div style={{marginTop:"100px" }}> 
+
+ <h1>Employee Search</h1>
    
  <TextField
  label="search employee"
-     onChange = {handleChange}
+ onChange = {handleChange}
  />
   
  
 {EmpolyeeSearch.map((forgotswipe)=>{
-  if(searchField===forgotswipe.username)
+  if(searchField===forgotswipe.username )
      {
+       if(searchField===forgotswipe.id)
+       {
+        console.log("searchField",searchField);
+        console.log("forgotswipe.id",forgotswipe.id);
+       }
+      
        return(
  
        <>
-      
-      <p style={{display:"block"}}>ID:{forgotswipe.id}</p>
-      <p style={{display:"block"}}>NAME:{forgotswipe.username}</p>
-      <p style={{display:"block"}}>BLOOD_GROUP:{forgotswipe.blood_group}</p>
-      <p style={{display:"block"}}>REPORT_TO:{forgotswipe.reports_to}</p>
-      <p style={{display:"block"}}>EMAIL:{forgotswipe.email}</p> </>);
+      <Box style={{position:"relative",top:"140px",backgroundColor:"#f2f2f2" }}>
+      <p style={{display:"block"}}>Employee ID:{forgotswipe.id}</p>
+      <p style={{display:"block"}}>Name:{forgotswipe.username}</p>
+      <p style={{display:"block"}}>Blood Group:{forgotswipe.blood_group}</p>
+      <p style={{display:"block"}}>Reporting Manager:{forgotswipe.reports_to}</p>
+      <p style={{display:"block"}}>Location:{"India"}</p>
+      <p style={{display:"block"}}>Employee Email:{forgotswipe.email}</p>
+      <p style={{display:"block"}}>Contact  No:{forgotswipe.email}</p>
+      </Box> </>);
      }
   
-       
-      
-     
  
 })}
-{EmpolyeeSearch.map((forgotswipe1)=>{
-  if(searchField===forgotswipe1.username)
-  {
-    return(
-
-    <>
-   
-   <select>
-  <option>{forgotswipe1.username} </option>
-</select>
-<Button style={{position:"fixed"}}>search</Button> </>);
-  }
-  
-})}``
+ 
 
 </div>
- 
+); 
         
-    )
+     
 }
 export default EmpolyeeSearch

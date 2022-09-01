@@ -37,8 +37,7 @@ import FrontPage from "./login/frontpage";
 import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
 import LmtApp from './lmt/lmtapp';
-import Search from "./lmt/Components/Search"
-import initialDetails from './lmt/Components/initialDetails';
+ 
 function App() {
  
   return (

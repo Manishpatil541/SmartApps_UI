@@ -47,6 +47,8 @@ function MForgotSwipe() {
   const [Selectstatus, setStatus] = React.useState("");
   const [manager_comment, setcomment] = React.useState("");
   const [name, setName] = React.useState(null);
+  const [Approved, setApproved] = React.useState("Approved ");
+ 
 
   const [options, setOptions] = React.useState({
     swipe_type: { choices: [] },
@@ -99,9 +101,10 @@ function MForgotSwipe() {
 
   const postManagercomment = (id) => {
 
+     
     const data = {
       manager_comment: manager_comment,
-      status: manager_comment,
+      status: Approved ,
     };
 
     console.log(data)
@@ -133,7 +136,7 @@ function MForgotSwipe() {
     handleFilterDate();
   }, [ Fromdate,Todate ]);
 
-  console.log("ForgotswipefilteredData",filteredData);
+ 
   return (
 
     <div>
@@ -402,8 +405,8 @@ function MForgotSwipe() {
                           <TableCell align="left">
                            
                             <div>
-                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ width: "80px" }}>Approve</button>
-                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
+                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ width: "80px" }} value={Approved}>Approve</button>
+                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px" }}value={Approved}>Reject</button>
                             </div>
                           </TableCell>
                         </>  :''}
