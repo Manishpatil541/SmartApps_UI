@@ -100,11 +100,12 @@ export default function Holiday() {
       <Table sx={{ minWidth: 550 }} aria-label="simple table" >
         <TableHead>
           <TableRow sx={{backgroundColor:"#eceff1"}}>
-            <TableCell  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>S.NO</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Holiday</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Date</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Month</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Day</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>S.NO</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px"}}>
+              Holiday</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px"}}>Date</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Month</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Day</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -120,13 +121,13 @@ export default function Holiday() {
       
            return (
             <TableRow> 
-              <TableCell component="th" scope="row">
+              <TableCell align="center">
                 { Leavedetail.id}
               </TableCell>
-              <TableCell align="right">{Leavedetail.holiday}</TableCell>
-              <TableCell align="right">{date}</TableCell>
-              <TableCell align="right">{month}</TableCell>
-              <TableCell align="right">{dayName}</TableCell>
+              <TableCell align="center">{Leavedetail.holiday}</TableCell>
+              <TableCell align="center">{date}</TableCell>
+              <TableCell align="center">{month}</TableCell>
+              <TableCell align="center">{dayName}</TableCell>
             </TableRow>
            )
 })}

@@ -13,7 +13,7 @@ import { styled } from "@mui/material/styles";
 import { Card } from "@mui/material";
 import Fullday from "./fullday";
 import { UserContext } from "./fullday";
-import  LeaveAvailability from "./leaveavailability";
+import LeaveAvailability from "./leaveavailability";
 // xs, extra-small: 0px
 // sm, small: 600px
 // md, medium: 900px
@@ -31,8 +31,6 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 export default function LeaveHistory() {
-  // console.log("called")
-
   const [Leavedetails, setLeaveDetails] = React.useState([]);
 
   React.useEffect(() => {
@@ -41,7 +39,6 @@ export default function LeaveHistory() {
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
-
 
   return (
     <div style={{}} className="table2">
@@ -62,50 +59,43 @@ export default function LeaveHistory() {
               fontFamily: "raleway Regular",
             }}
           />
-
+          
           <TableContainer component={Paper} className="table">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
-                  {/* <TableCell>Employee Name</TableCell> */}
-                  {/* <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Employee Name
-              </TableCell> */}
                   <TableCell
-                    align="left"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                   >
                     Leave Type
                   </TableCell>
                   <TableCell
-                    align="left"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                   >
                     From Date
                   </TableCell>
                   <TableCell
-                    align="left"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                   >
                     To Date
                   </TableCell>
                   <TableCell
-                    align="left"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                   >
                     Total Leaves
                   </TableCell>
                   <TableCell
-                    align="left"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px"}}
                   >
                     Leave Status
                   </TableCell>
                   <TableCell
-                    align="left"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                   >
                     comment
@@ -115,30 +105,28 @@ export default function LeaveHistory() {
 
               <TableBody>
                 {Leavedetails.map((Leavedetail) => {
- 
-                const  date = new Date(Leavedetail.from_date);
-                const date1 = new Date(Leavedetail.to_date);
-                 var total_seconds = Math.abs(date1- date) / 1000;  
-                 var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
-                //  <LeaveAvailability>
-                //      <p>{days_difference+1}</p> 
-                //    </LeaveAvailability>
-                
+                  const date = new Date(Leavedetail.from_date);
+                  const date1 = new Date(Leavedetail.to_date);
+                  var total_seconds = Math.abs(date1 - date) / 1000;
+                  var days_difference = Math.floor(
+                    total_seconds / (60 * 60 * 24)
+                  );
+                  
                   return (
-             
                     <TableRow className="a">
-                      <TableCell align="left">
+                      <TableCell align="center">
                         {Leavedetail.leave_type}
                       </TableCell>
-                      <TableCell align="left">
+                      <TableCell align="center">
                         {Leavedetail.from_date}
                       </TableCell>
-                      <TableCell align="left">{Leavedetail.to_date}</TableCell>
-                      <TableCell align="left">{days_difference+1 }</TableCell>
-                      <TableCell align="left">
+                      <TableCell align="center">{Leavedetail.to_date}</TableCell>
+                      <TableCell align="center" >
+                        {days_difference + 1}</TableCell>
+                      <TableCell align="center" >
                         {Leavedetail.leave_status}
                       </TableCell>
-                      <TableCell align="left">{Leavedetail.comment}</TableCell>
+                      <TableCell align="center" >{Leavedetail.comment}</TableCell>
                     </TableRow>
                   );
                 })}
@@ -146,7 +134,6 @@ export default function LeaveHistory() {
             </Table>
           </TableContainer>
         </Grid>
-        {/* </Card>  */}
       </Grid>
     </div>
   );
