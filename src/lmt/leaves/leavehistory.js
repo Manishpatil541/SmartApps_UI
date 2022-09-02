@@ -13,7 +13,7 @@ import { styled } from "@mui/material/styles";
 import { Card } from "@mui/material";
 import Fullday from "./fullday";
 import { UserContext } from "./fullday";
-import  LeaveAvailability from "./leaveavailability";
+import LeaveAvailability from "./leaveavailability";
 // xs, extra-small: 0px
 // sm, small: 600px
 // md, medium: 900px
@@ -64,7 +64,7 @@ export default function LeaveHistory() {
           />
 
           <TableContainer component={Paper} className="table">
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <Table sx={{ minWidth: 650 }} aria-label="simple table" id="myTable">
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
                   {/* <TableCell>Employee Name</TableCell> */}
@@ -115,17 +115,16 @@ export default function LeaveHistory() {
 
               <TableBody>
                 {Leavedetails.map((Leavedetail) => {
- 
-                const  date = new Date(Leavedetail.from_date);
-                const date1 = new Date(Leavedetail.to_date);
-                 var total_seconds = Math.abs(date1- date) / 1000;  
-                 var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
-                //  <LeaveAvailability>
-                //      <p>{days_difference+1}</p> 
-                //    </LeaveAvailability>
-                
+
+                  const date = new Date(Leavedetail.from_date);
+                  const date1 = new Date(Leavedetail.to_date);
+                  var total_seconds = Math.abs(date1 - date) / 1000;
+                  var days_difference = Math.floor(total_seconds / (60 * 60 * 24));
+
+               
+                   
                   return (
-             
+
                     <TableRow className="a">
                       <TableCell align="left">
                         {Leavedetail.leave_type}
@@ -134,7 +133,7 @@ export default function LeaveHistory() {
                         {Leavedetail.from_date}
                       </TableCell>
                       <TableCell align="left">{Leavedetail.to_date}</TableCell>
-                      <TableCell align="left">{days_difference+1 }</TableCell>
+                      <TableCell align="left">{days_difference + 1}</TableCell>
                       <TableCell align="left">
                         {Leavedetail.leave_status}
                       </TableCell>

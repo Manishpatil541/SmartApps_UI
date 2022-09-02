@@ -19,6 +19,7 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
 import { blue } from '@mui/material/colors';
+import { useNavigate, Outlet } from "react-router-dom";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
     padding: theme.spacing(2),
@@ -63,8 +64,8 @@ export default function InTime() {
   const [intime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
   const [swipe_type, setswipe_type] = useState("In Time");
-
-  
+  const [swipe_type1, setswipe_type1] = useState("InTime1");
+  const navigate = useNavigate();
   const handleClickOpen = () => {
     setOpen(true);
      
@@ -75,9 +76,10 @@ export default function InTime() {
   const handleChange1 = (newValue) => {
     setIntime(newValue);
   };
-
- 
+  
+  
   const onSubmitHandle = () => {
+    window.location.reload( )  
     const data = {
       intime:intime,
       swipe_type:swipe_type,
@@ -93,10 +95,13 @@ export default function InTime() {
       .catch((err) => {
         console.error(err);
       });
+      
   };
   const handleClickClose = () => {
     setOpen(false);
   };
+
+   
   return (
     <div   >
    
@@ -162,7 +167,7 @@ export default function InTime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle}    >Send for Approval</Button>
                <Button 
             autoFocus
             onClick={handleClickClose}

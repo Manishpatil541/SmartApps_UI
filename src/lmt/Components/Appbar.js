@@ -31,7 +31,7 @@ import Grid from '@mui/material/Grid';
 
 import Applycompoff from "../compoff/applycompoff";
 const drawerWidth = 240;
-const top =66;
+const top = 66;
 const Main = styled('main', { shouldForwardProp: (prop) => prop !== 'open' })(
   ({ theme, open }) => ({
     flexGrow: 1,
@@ -79,12 +79,13 @@ const DrawerHeader = styled('div')(({ theme }) => ({
 }));
 
 export default function ButtonAppBar() {
- 
+
   const theme = useTheme();
   const [open, setOpen] = React.useState(true);
- 
+
   const [open1, setOpen1] = React.useState(false);
   const [open2, setOpen2] = React.useState(false);
+  const [open3, setOpen3] = React.useState(false);
   const navigate = useNavigate();
   const handleDrawerOpen = () => {
     setOpen(true);
@@ -99,9 +100,11 @@ export default function ButtonAppBar() {
   const handleClick1 = () => {
     setOpen2(!open2);
   };
+  const handleClick2 = () => {
+    setOpen3(!open3);
+  };
 
-   
-  
+
   return (
     <Box sx={{ display: 'flex' }}  >
       <CssBaseline />
@@ -113,11 +116,11 @@ export default function ButtonAppBar() {
             aria-label="open drawer"
             onClick={handleDrawerOpen}
             edge="start"
-       
-            sx={{ mr: 2, ...(open && { display: 'none' })  }}
-             
+
+            sx={{ mr: 2, ...(open && { display: 'none' }) }}
+
           >
-            
+
             <MenuIcon />
           </IconButton>
 
@@ -127,28 +130,28 @@ export default function ButtonAppBar() {
         </Toolbar>
 
       </AppBar>
-      <Drawer  
- 
+      <Drawer
+
         sx={{
-        
- 
+
+
           width: drawerWidth,
-          top:top,
+          top: top,
           flexShrink: 0,
           '& .MuiDrawer-paper': {
             width: drawerWidth,
             boxSizing: 'border-box',
-            top:top
+            top: top
           },
         }}
         variant="persistent"
         anchor="left"
         open={open}
-    
+
       >
- 
+
         <DrawerHeader     >
-        
+
           <Tooltip title="Close">
             <IconButton onClick={handleDrawerClose}  >
 
@@ -163,20 +166,20 @@ export default function ButtonAppBar() {
 
         <List   >
 
-        <ListItem disablePadding>
-              <ListItemButton   onClick={() => navigate("/")}    >
-                <ListItemIcon>
+          <ListItem disablePadding>
+            <ListItemButton onClick={() => navigate("/")}    >
+              <ListItemIcon>
 
-                </ListItemIcon>
-                <ListItemText primary="Home Page" style={{ whiteSpace: "nowrap" }} />
-              </ListItemButton>
-            </ListItem>
+              </ListItemIcon>
+              <ListItemText primary="Home Page" style={{ whiteSpace: "nowrap" }} />
+            </ListItemButton>
+          </ListItem>
           <ListItem disablePadding>
             <ListItemButton onClick={handleClick} >
 
               <ListItemText primary="Employee" />
               {open1 ? <ExpandLess /> : <ExpandMore />}
-              
+
             </ListItemButton>
           </ListItem>
           <Collapse in={open1} timeout="auto" unmountOnExit>
@@ -190,11 +193,11 @@ export default function ButtonAppBar() {
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
-              <ListItemButton  onClick={() => navigate("/lmt/applycompoff")}   >
+              <ListItemButton onClick={() => navigate("/lmt/applycompoff")}   >
                 <ListItemIcon>
 
                 </ListItemIcon>
-                <ListItemText   primary="Compoff" />
+                <ListItemText primary="Compoff" />
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
@@ -261,37 +264,55 @@ export default function ButtonAppBar() {
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/lmt/Employeetimesheet")} style={{whiteSpace:"nowrap"}}>
+              <ListItemButton onClick={() => navigate("/lmt/Employeetimesheet")} style={{ whiteSpace: "nowrap" }}>
                 <ListItemIcon>
 
                 </ListItemIcon>
                 <ListItemText primary="Employee Timesheet" />
               </ListItemButton>
             </ListItem>
-        
+
             <ListItem disablePadding>
-              <ListItemButton   onClick={() => navigate("/lmt/MforgotSwipe")}    >
+              <ListItemButton onClick={() => navigate("/lmt/MforgotSwipe")}    >
                 <ListItemIcon>
 
                 </ListItemIcon>
                 <ListItemText primary="Employee swipe data" style={{ whiteSpace: "nowrap" }} />
               </ListItemButton>
             </ListItem>
-             
+
           </Collapse>
-          
+          <ListItem disablePadding>
+
+            <ListItemButton onClick={handleClick2} >
+
+              <ListItemText primary="CEO" sx={{ fontSize: "20px" }} />
+              {open3 ? <ExpandLess /> : <ExpandMore />}
+            </ListItemButton>
+          </ListItem>
+          <Collapse in={open3} timeout="auto" unmountOnExit>
+          <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/ManagerCompoff")}>
+                <ListItemIcon>
+
+                </ListItemIcon>
+                <ListItemText primary="Employee compoff" />
+              </ListItemButton>
+            </ListItem>
+          </Collapse>
         </List>
+
         <Divider />
 
       </Drawer>
       <Main open={open}>
         <DrawerHeader />
-      
-        <Box      style={{position:"relative",top:" "}} >  
-      <Outlet/>
-       
-         </Box> 
-      
+
+        <Box style={{ position: "relative", top: " " }} >
+          <Outlet />
+
+        </Box>
+
       </Main>
     </Box>
   );

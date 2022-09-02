@@ -19,7 +19,7 @@ export default function Appliedcompoffhistory() {
 
   React.useEffect(() => {
     getList() ;
-  }, []);
+  }, [Compoffdetails]);
 
   function getList() {
     compoffservice

@@ -94,13 +94,14 @@ export default function Compoffapply() {
   
    
   const onSubmitHandle = () => {
+    window.location.reload( );
     convertDate();
-    console.log("fromdate",fromdate);
+     
     var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     var d = new Date(fromdate);
     var dayName = days[d.getDay()];
   
-    console.log("dayName",dayName);
+    
      if(dayName==='Monday'||dayName==='Tuesday'||dayName==='Wednesday'||dayName==='Thursday'||dayName==='Friday')
      {
        alert("Please choose different day ,because you have selected working day(s)");

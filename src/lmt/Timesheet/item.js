@@ -30,29 +30,23 @@ export default function Item() {
   const [wednesday, setWednesday] = useState("");
   const [thursday, setThursday] = useState("");
   const [friday, setFriday] = useState("");
-  const [saturday, setSaturday] = useState("");
-  const [sunday, setSunday] = useState("");
+  // const [saturday, setSaturday] = useState("");
+  // const [sunday, setSunday] = useState("");
   const [monday1, setMonday1] = useState("");
   const [tuesday1, setTuesday1] = useState("");
   const [wednesday1, setWednesday1] = useState("");
   const [thursday1, setThursday1] = useState("");
   const [friday1, setFriday1] = useState("");
-  const [saturday1, setSaturday1] = useState("");
-  const [sunday1, setSunday1] = useState("");
-  const [monday2, setMonday2] = useState("");
-  const [tuesday2, setTuesday2] = useState("");
-  const [wednesday2, setWednesday2] = useState("");
-  const [thursday2, setThursday2] = useState("");
-  const [friday2, setFriday2] = useState("");
-  const [saturday2, setSaturday2] = useState("");
-  const [sunday2, setSunday2] = useState("");
+  // const [saturday1, setSaturday1] = useState("");
+  // const [sunday1, setSunday1] = useState("");
+
   const [date1, setDate1] = useState("");
   const [date2, setDate2] = useState("");
   const [date3, setDate3] = useState("");
   const [date4, setDate4] = useState("");
   const [date5, setDate5] = useState("");
-  const [date6, setDate6] = useState("");
-  const [date7, setDate7] = useState("");
+  // const [date6, setDate6] = useState("");
+  // const [date7, setDate7] = useState("");
   const [enable, setEnable] = useState(true);
 
   // var newDate = moment(startdate).utc().format("YYYY-MM-DD");
@@ -111,15 +105,22 @@ export default function Item() {
         entry_hour:wednesday,
         entry_hour:thursday,
         entry_hour:friday,
-        entry_hour:saturday,
-        entry_hour:sunday,
+        // entry_hour:saturday,
+        // entry_hour:sunday,
         entry_description:monday1,
         entry_description:tuesday1,
         entry_description:wednesday1,
         entry_description:thursday1,
         entry_description:friday1,
-        entry_description:saturday1,
-        entry_description:sunday1,
+        // entry_description:saturday1,
+        // entry_description:sunday1,
+        entry_date:date1,
+        entry_date:date2,
+        entry_date:date3,
+        entry_date:date4,
+        entry_date:date5,
+        // entry_date:date6,
+        // entry_date:date7,
       };
       leaveService
       .postDataTimesheet(data)
@@ -129,15 +130,20 @@ export default function Item() {
         setWednesday("");
         setThursday("");
         setFriday("");
-        setSaturday("");
-        setSunday("");
+        // setSaturday("");
+        // setSunday("");
         setMonday1("");
         setTuesday1("");
         setWednesday1("");
         setThursday1("");
         setFriday1("");
-        setSaturday1("");
-        setSunday1("");
+        // setSaturday1("");
+        // setSunday1("");
+        setDate1("");
+        setDate2("");
+        setDate3("");
+        setDate4("");
+        setDate5("");
       })
       .catch((err) => {
         console.error(err);
@@ -244,8 +250,8 @@ export default function Item() {
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "35px" }}
-                value={monday2}
-                onChange={(e) => setMonday2(e.target.value)}
+                // value={monday2}
+                // onChange={(e) => setMonday2(e.target.value)}
               >
                 monday
                 <TextField sx={{width:"140px",position:"relative",right:"40px"}}
@@ -261,8 +267,8 @@ export default function Item() {
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "35px" }}
-                value={tuesday2}
-                onChange={(e) => setTuesday2(e.target.value)}
+                // value={tuesday2}
+                // onChange={(e) => setTuesday2(e.target.value)}
               >
                 tuesday
                 <TextField sx={{width:"140px",position:"relative",right:"40px"}}
@@ -277,8 +283,8 @@ export default function Item() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                value={wednesday2}
-                onChange={(e) => setWednesday2(e.target.value)}
+                // value={wednesday2}
+                // onChange={(e) => setWednesday2(e.target.value)}
               >
                 wednesday
                 <TextField sx={{width:"140px"}}
@@ -293,8 +299,8 @@ export default function Item() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                value={thursday2}
-                onChange={(e) => setThursday2(e.target.value)}
+                // value={thursday2}
+                // onChange={(e) => setThursday2(e.target.value)}
               >
                 thursday
                 <TextField sx={{width:"140px"}}
@@ -309,8 +315,8 @@ export default function Item() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                value={friday2}
-                onChange={(e) => setFriday2(e.target.value)}
+                // value={friday2}
+                // onChange={(e) => setFriday2(e.target.value)}
               >
                 friday
                 <TextField sx={{width:"140px"}}
@@ -325,33 +331,35 @@ export default function Item() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                value={saturday2}
-                onChange={(e) => setSaturday2(e.target.value)}
+                // value={saturday2}
+                // onChange={(e) => setSaturday2(e.target.value)}
               >
                 saturday
                 <TextField sx={{width:"140px"}}
+                disabled
                   id="outlined-basic"
                   variant="outlined"
                   type="date"
                   label=" "
-                  value={date6}
-                  onChange={(e) => setDate6(e.target.value)}
+                  // value={date6}
+                  // onChange={(e) => setDate6(e.target.value)}
                 />
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                value={sunday2}
-                onChange={(e) => setSunday2(e.target.value)}
+                // value={sunday2}
+                // onChange={(e) => setSunday2(e.target.value)}
               >
                 sunday
                 <TextField sx={{width:"140px"}}
+                 disabled
                   id="outlined-basic"
                   variant="outlined"
                   type="date"
                   label=" "
-                  value={date7}
-                  onChange={(e) => setDate7(e.target.value)}
+                  // value={date7}
+                  // onChange={(e) => setDate7(e.target.value)}
                 />
               </TableCell>
               <TableCell
@@ -370,6 +378,248 @@ export default function Item() {
           </TableHead>
           <TableBody>
           {/* {Leavedetails.map((Leavedetail) => { */}
+            <TableRow>
+              <TableCell>
+                <Select
+                  id="outlined-basic"
+                  variant="outlined"
+                  label=" "
+                  value={project}
+                  onChange={(e) => setProject(e.target.value)}
+                  sx={{ width: "150px" }}
+                >
+                  {options.project_id.choices.map((name) => (
+                    <MenuItem key={name.value} value={name.value}>
+                      {name.display_name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </TableCell>
+              <TableCell>
+                <Select
+                  id="outlined-basic"
+                  variant="outlined"
+                  label=" "
+                  value={projectcode}
+                  onChange={(e) => setProjectcode(e.target.value)}
+                  sx={{ width: "150px" }}
+                >
+                  {options.project_code_assign_id.choices.map((name) => (
+                    <MenuItem key={name.value} value={name.value}>
+                      {name.display_name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </TableCell>
+              <TableCell>
+                <Select
+                  id="outlined-basic"
+                  variant="outlined"
+                  label=" "
+                  sx={{ width: "150px" }}
+                  value={projectid}
+                  onChange={(e) => setProjectid(e.target.value)}
+                >
+                    {options.project_part_id.choices.map((name) => (
+                    <MenuItem key={name.value} value={name.value}>
+                      {name.display_name}
+                    </MenuItem>
+                  ))}
+                  </Select>
+              </TableCell>
+              <TableCell>
+                <Select
+                  id="outlined-basic"
+                  variant="outlined"
+                  label=" "
+                  sx={{ width: "150px" }}
+                  value={activity}
+                  onChange={(e) => setActivity(e.target.value)}
+                >
+                   {options.activity.choices.map((name) => (
+                    <MenuItem key={name.value} value={name.value}>
+                      {name.display_name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </TableCell>
+              <TableCell>
+                <TextField
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="number"
+                  label=" "
+                  value={hours}
+                  onChange={(e) => setHours(e.target.value)}
+                />
+              </TableCell>
+              <TableCell>
+                <TextField sx={{width:"180px"}}
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="datetime-local"
+                  label=" "
+                  value={startdate}
+                  onChange={(e) => setStartdate(e.target.value)}
+                />
+              </TableCell>
+              <TableCell>
+                <TextField sx={{width:"180px"}}
+                  id="outlined-basic"
+                  variant="outlined"
+                  type="datetime-local"
+                  label=" "
+                  value={enddate}
+                  onChange={(e) => setEnddate(e.target.value)}
+                />
+              </TableCell>
+              <TableCell>
+                <Select
+                  id="outlined-basic"
+                  variant="outlined"
+                  label=" "
+                  sx={{ width: "150px" }}
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value)}
+                >
+                  {options.status.choices.map((name) => (
+                    <MenuItem key={name.value} value={name.value}>
+                      {name.display_name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </TableCell>
+              <TableCell sx={{ fontSize: "16px" }}>
+              {" "}
+              <TextField
+                  label=" "
+                  type="number"
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
+                  value={monday}
+                  onChange={(e) => setMonday(e.target.value)}
+                />
+                <TextareaAutosize
+                  aria-label="minimum height"
+                  minRows={3}
+                  style={{ width: 100 }}
+                  value={monday1}
+                  onChange={(e) => setMonday1(e.target.value)}
+                />
+              </TableCell>
+              
+              <TableCell sx={{ fontSize: "16px" }}>
+                {" "}
+                <TextField
+                  label=" "
+                  type="number"
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
+                  value={tuesday}
+                  onChange={(e) => setTuesday(e.target.value)}
+                />
+                <TextareaAutosize
+                  aria-label="minimum height"
+                  minRows={3}
+                  style={{ width: 100 }}
+                  value={tuesday1}
+                  onChange={(e) => setTuesday1(e.target.value)}
+                />
+              </TableCell>
+
+              <TableCell sx={{ fontSize: "16px" }}>
+                {" "}
+                <TextField
+                  label=" "
+                  type="number"
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
+                  value={wednesday}
+                  onChange={(e) => setWednesday(e.target.value)}
+                />
+                <TextareaAutosize
+                  aria-label="minimum height"
+                  minRows={3}
+                  style={{ width: 100 }}
+                  value={wednesday1}
+                  onChange={(e) => setWednesday1(e.target.value)}
+                />{" "}
+              </TableCell>
+              <TableCell sx={{ fontSize: "16px" }}>
+                {" "}
+                <TextField
+                  label=" "
+                  type="number"
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
+                  value={thursday}
+                  onChange={(e) => setThursday(e.target.value)}
+                />
+                <TextareaAutosize
+                  aria-label="minimum height"
+                  minRows={3}
+                  style={{ width: 100 }}
+                  value={thursday1}
+                  onChange={(e) => setThursday1(e.target.value)}
+                />{" "}
+              </TableCell>
+              <TableCell sx={{ fontSize: "16px" }}>
+                {" "}
+                <TextField
+                  label=" "
+                  type="number"
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
+                  value={friday}
+                  onChange={(e) => setFriday(e.target.value)}
+                />
+                <TextareaAutosize
+                  aria-label="minimum height"
+                  minRows={3}
+                  style={{ width: 100 }}
+                  value={friday1}
+                  onChange={(e) => setFriday1(e.target.value)}
+                />{" "}
+              </TableCell>
+              <TableCell sx={{ fontSize: "16px" }}>
+                {" "}
+                <TextField
+                 disabled
+                  label=" "
+                  type="number"
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
+                  // value={saturday}
+                  // onChange={(e) => setSaturday(e.target.value)}
+                />
+                <TextareaAutosize
+                  aria-label="minimum height"
+                  minRows={3}
+                  style={{ width: 100 }}
+                  // value={saturday1}
+                  // onChange={(e) => setSaturday1(e.target.value)}
+                />
+              </TableCell>
+              <TableCell sx={{ fontSize: "16px" }}>
+                {" "}
+                <TextField
+                  disabled
+                  label=" "
+                  type="number"
+                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
+                  // value={sunday}
+                  // onChange={(e) => setSunday(e.target.value)}  
+                />
+                <TextareaAutosize
+                  aria-label="minimum height"
+                  minRows={3}
+                  style={{ width: 100 }}
+                  // value={sunday1}
+                  // onChange={(e) => setSunday1(e.target.value)} 
+                />
+              </TableCell>
+              <TableCell sx={{ fontSize: "16px" }}>{total}</TableCell>
+              <TableCell sx={{ fontSize: "16px" }}>* </TableCell>
+            </TableRow>
+            {/* })} */}
+          </TableBody>
+          {enable?
+      
+      <TableBody>
             <TableRow>
               <TableCell>
                 <Select
@@ -575,15 +825,15 @@ export default function Item() {
                   label=" "
                   type="number"
                   sx={{width:"60px",margin:1,marginLeft:"17px"}}
-                  value={saturday}
-                  onChange={(e) => setSaturday(e.target.value)}
+                  // value={saturday}
+                  // onChange={(e) => setSaturday(e.target.value)}
                 />
                 <TextareaAutosize
                   aria-label="minimum height"
                   minRows={3}
                   style={{ width: 100 }}
-                  value={saturday1}
-                  onChange={(e) => setSaturday1(e.target.value)}
+                  // value={saturday1}
+                  // onChange={(e) => setSaturday1(e.target.value)}
                 />
               </TableCell>
               <TableCell sx={{ fontSize: "16px" }}>
@@ -593,259 +843,19 @@ export default function Item() {
                   label=" "
                   type="number"
                   sx={{width:"60px",margin:1,marginLeft:"17px"}}
-                  value={sunday}
-                  onChange={(e) => setSunday(e.target.value)}  
+                  // value={sunday}
+                  // onChange={(e) => setSunday(e.target.value)}  
                 />
                 <TextareaAutosize
                   aria-label="minimum height"
                   minRows={3}
                   style={{ width: 100 }}
-                  value={sunday1}
-                  onChange={(e) => setSunday1(e.target.value)} 
+                  // value={sunday1}
+                  // onChange={(e) => setSunday1(e.target.value)} 
                 />
               </TableCell>
               <TableCell sx={{ fontSize: "16px" }}>{total}</TableCell>
               <TableCell sx={{ fontSize: "16px" }}>* </TableCell>
-            </TableRow>
-            {/* })} */}
-          </TableBody>
-          {enable?
-      
-      <TableBody>
-            <TableRow >
-              <TableCell>
-                <Select
-                  id="outlined-basic"
-                  variant="outlined"
-                  label=" "
-                  value={project}
-                  onChange={(e) => setProject(e.target.value)}
-                  sx={{ width: "150px" }}
-                >
-                  {options.project_id.choices.map((name) => (
-                    <MenuItem key={name.value} value={name.value}>
-                      {name.display_name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </TableCell>
-              <TableCell>
-                <Select
-                  id="outlined-basic"
-                  variant="outlined"
-                  label=" "
-                  value={projectcode}
-                  onChange={(e) => setProjectcode(e.target.value)}
-                  sx={{ width: "150px" }}
-                >
-                  {options.project_code_assign_id.choices.map((name) => (
-                    <MenuItem key={name.value} value={name.value}>
-                      {name.display_name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </TableCell>
-              <TableCell>
-                <Select
-                  id="outlined-basic"
-                  variant="outlined"
-                  label=" "
-                  sx={{ width: "150px" }}
-                  value={projectid}
-                  onChange={(e) => setProjectid(e.target.value)}
-                >
-                    {options.project_part_id.choices.map((name) => (
-                    <MenuItem key={name.value} value={name.value}>
-                      {name.display_name}
-                    </MenuItem>
-                  ))}
-                  </Select>
-              </TableCell>
-              <TableCell>
-                <Select
-                  id="outlined-basic"
-                  variant="outlined"
-                  label=" "
-                  sx={{ width: "150px" }}
-                  value={activity}
-                  onChange={(e) => setActivity(e.target.value)}
-                >
-                   {options.activity.choices.map((name) => (
-                    <MenuItem key={name.value} value={name.value}>
-                      {name.display_name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </TableCell>
-              <TableCell>
-                <TextField
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="number"
-                  label=" "
-                  value={hours}
-                  onChange={(e) => setHours(e.target.value)}
-                />
-              </TableCell>
-              <TableCell>
-                <TextField
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="datetime-local"
-                  label=" "
-                  value={startdate}
-                  onChange={(e) => setStartdate(e.target.value)}
-                />
-              </TableCell>
-              <TableCell>
-                <TextField
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="datetime-local"
-                  label=" "
-                  value={enddate}
-                  onChange={(e) => setEnddate(e.target.value)}
-                />
-              </TableCell>
-              <TableCell>
-                <Select
-                  id="outlined-basic"
-                  variant="outlined"
-                  label=" "
-                  sx={{ width: "150px" }}
-                  value={status}
-                  onChange={(e) => setStatus(e.target.value)}
-                >
-                  {options.status.choices.map((name) => (
-                    <MenuItem key={name.value} value={name.value}>
-                      {name.display_name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </TableCell>
-              <TableCell sx={{ fontSize: "16px" }}>
-              {" "}
-              <TextField
-                  label=" "
-                  type="number"
-                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
-                  value={monday}
-                  onChange={(e) => setMonday(e.target.value)}
-                />
-                <TextareaAutosize
-                  aria-label="minimum height"
-                  minRows={3}
-                  style={{ width: 100 }}
-                  value={monday1}
-                  onChange={(e) => setMonday1(e.target.value)}
-                />
-              </TableCell>
-              
-              <TableCell sx={{ fontSize: "16px" }}>
-                {" "}
-                <TextField
-                  label=" "
-                  type="number"
-                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
-                  value={tuesday}
-                  onChange={(e) => setTuesday(e.target.value)}
-                />
-                <TextareaAutosize
-                  aria-label="minimum height"
-                  minRows={3}
-                  style={{ width: 100 }}
-                  value={tuesday1}
-                  onChange={(e) => setTuesday1(e.target.value)}
-                />
-              </TableCell>
-
-              <TableCell sx={{ fontSize: "16px" }}>
-                {" "}
-                <TextField
-                  label=" "
-                  type="number"
-                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
-                  value={wednesday}
-                  onChange={(e) => setWednesday(e.target.value)}
-                />
-                <TextareaAutosize
-                  aria-label="minimum height"
-                  minRows={3}
-                  style={{ width: 100 }}
-                  value={wednesday1}
-                  onChange={(e) => setWednesday1(e.target.value)}
-                />{" "}
-              </TableCell>
-              <TableCell sx={{ fontSize: "16px" }}>
-                {" "}
-                <TextField
-                  label=" "
-                  type="number"
-                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
-                  value={thursday}
-                  onChange={(e) => setThursday(e.target.value)}
-                />
-                <TextareaAutosize
-                  aria-label="minimum height"
-                  minRows={3}
-                  style={{ width: 100 }}
-                  value={thursday1}
-                  onChange={(e) => setThursday1(e.target.value)}
-                />{" "}
-              </TableCell>
-              <TableCell sx={{ fontSize: "16px" }}>
-                {" "}
-                <TextField
-                  label=" "
-                  type="number"
-                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
-                  value={friday}
-                  onChange={(e) => setFriday(e.target.value)}
-                />
-                <TextareaAutosize
-                  aria-label="minimum height"
-                  minRows={3}
-                  style={{ width: 100 }}
-                  value={friday1}
-                  onChange={(e) => setFriday1(e.target.value)}
-                />{" "}
-              </TableCell>
-              <TableCell sx={{ fontSize: "16px" }}>
-                {" "}
-                <TextField
-                  label=" "
-                  type="number"
-                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
-                  value={saturday}
-                  onChange={(e) => setSaturday(e.target.value)}
-                />
-                <TextareaAutosize
-                  aria-label="minimum height"
-                  minRows={3}
-                  style={{ width: 100 }}
-                  value={saturday1}
-                  onChange={(e) => setSaturday1(e.target.value)}
-                />
-              </TableCell>
-              <TableCell sx={{ fontSize: "16px" }}>
-                {" "}
-                <TextField
-                  label=" "
-                  type="number"
-                  sx={{width:"60px",margin:1,marginLeft:"17px"}}
-                  value={sunday}
-                  onChange={(e) => setSunday(e.target.value)}  
-                />
-                <TextareaAutosize
-                  aria-label="minimum height"
-                  minRows={3}
-                  style={{ width: 100 }}
-                  value={sunday1}
-                  onChange={(e) => setSunday1(e.target.value)} 
-                />
-              </TableCell>
-              <TableCell sx={{ fontSize: "16px" }}>0</TableCell>
-              <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
             </TableRow>
           </TableBody> :""}
         </Table>

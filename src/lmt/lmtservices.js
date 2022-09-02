@@ -203,6 +203,7 @@ export default class LeaveService {
         return res.data;
       });
   };
+  
   patchManagercompoffcomment = (id, data) => {
     return axios.patch(`api/comp_off/apply_compoff/${id}/`,data)
       .then((res) => {

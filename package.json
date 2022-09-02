@@ -60,7 +60,7 @@
     "file-loader": "^6.2.0",
     "flag-icon-css": "^3.5.0",
     "fs-extra": "^10.0.0",
-    "fuse.js": "^2.2.0",
+    "fuse.js": "^2.7.4",
     "html-webpack-plugin": "^5.5.0",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^27.4.3",

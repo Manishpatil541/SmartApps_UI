@@ -10,6 +10,7 @@ import { Card, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
 import Grid from '@mui/material/Grid';
+import Approvalhistory from '../M-Employee leaves/approvalhistory'
 
 const leaveService = new LeaveService();
 export default function LeaveAvailability(props) {
@@ -22,11 +23,7 @@ export default function LeaveAvailability(props) {
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));  
   }, []);
-  // console.log(res)
-  // console.log("jnanesh",props.name)
-
-  // let Leavedetail = Leavedetails.filter(data => data.leave_type === "Earned leave")
-  // console.log(Leavedetail)
+ 
  
   React.useEffect(() => {
     leaveService
@@ -41,40 +38,10 @@ export default function LeaveAvailability(props) {
      var total_seconds = Math.abs(date1- date) / 1000;  
        days_difference = Math.floor (total_seconds / (60 * 60 * 24)); 
        days_difference =days_difference+1
-     
-
-       
-    //    if(Leavedetail1.leave_status==="Requested")
-    //    { 
-    //   result  = result-days_difference+1;
-    //   console.log("requested",result);
-    //  //  console.log("avail",avail);
-    //   }
-  
-
-    // else if(Leavedetail1.leave_status===Leavedetail1.leave_status)
-    // {
-    //   rsss=days_difference-totalleaves1
-    //   console.log("Appoved",rsss);
-    // }
-
-    
-    //         // let availedleaves=1;
-
-    //         // let result  = totalleaves1-availedleaves;
-    //         //     //  Leavedetail.available_leaves=   totalleaves-availedleaves;
-    //         //     console.log(result);
-    //         //     totalleaves1=   result;
-
-    //         //     console.log("totalleaves",totalleaves1);
-          
-       
-    // }
-
-   
-   
-   
        })}
+
+      //  <Approvalhistory name="result"/>
+      //  console.log("mmmmmmmmmm",name)
  
   return (
     <div  style={{}}  className="table2">
@@ -127,29 +94,62 @@ export default function LeaveAvailability(props) {
           <TableBody>
            
             {Leavedetails.map((Leavedetail) => {
-            
+              console.log(Leavedetails)
+             
              
             let totalleaves;
             let availedleaves;
             let result;
-            if(Leavedetail.leave_type==='Earned leave'){
-              totalleaves=16;
-              availedleaves=3;
-              result=    Leavedetail.available_leaves-availedleaves ;
-               console.log(" Leavedetail.available_leaves", Leavedetail.available_leaves);
-               days_difference =days_difference;
-            }
-            else if(Leavedetail.leave_type==='Casual leave'){
-              totalleaves=5;
-             availedleaves=3;
-             result=Leavedetail.available_leaves-availedleaves ;
-            //  days_difference =days_difference;
+            // let days_difference1=0;
+           
+            if(Leavedetail.leave_type==='Earned leave')
+            totalleaves=16;
+            availedleaves=0;
+            // result=Leavedetail.available_leaves;
+            // result= Leavedetail.available_leaves-days_difference ;
+            {
+              {Leavedetails1.map((Leavedetail1) => {
+                if(Leavedetail1.leave_status==='Requested'){
+                  result= Leavedetail.available_leaves-days_difference ;
             }
 
+            if(Leavedetail1.leave_status==='Approved'){
+              result= Leavedetail.available_leaves-days_difference ;
+              
+              availedleaves=days_difference;
+              // days_difference=0;
 
+            }
+        
+            })}
+            }
+
+            if(Leavedetail.leave_type==='Casual leave')
+            totalleaves=5;
+            availedleaves=0;
+            // result=Leavedetail.available_leaves;
+            // result= Leavedetail.available_leaves-days_difference ;
+            {
+              {Leavedetails1.map((Leavedetail1) => {
+                if(Leavedetail1.leave_type==='Casual leave'){
+                if(Leavedetail1.leave_status==='Requested'){
+                  result= Leavedetail.available_leaves-days_difference ;
+            }
+
+            if(Leavedetail1.leave_status==='Approved'){
+              result= Leavedetail.available_leaves-days_difference ;
+              
+              availedleaves=days_difference;
+              // days_difference=0;
+
+            }
+          }
+        
+            })}
+            }
+          
+          
             
-            
-console.log("Leavedetail.leave_type",Leavedetail.leave_type);
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
@@ -162,7 +162,7 @@ console.log("Leavedetail.leave_type",Leavedetail.leave_type);
                   {result}
                   </TableCell>
                   <TableCell align="right">
-                    {days_difference}
+                    { days_difference }
                   </TableCell>
                 </TableRow>
               );
@@ -176,3 +176,26 @@ console.log("Leavedetail.leave_type",Leavedetail.leave_type);
     </div>
   );
 }
+
+
+
+
+
+
+
+    //  {Leavedetails1.map((Leavedetail1) => {
+           
+            //     if(Leavedetail1.leave_status==='Approved')
+            //     {
+                     
+            //         days_difference =days_difference;
+
+            //         days_difference1=0;
+            //     }
+            //     if(Leavedetail1.leave_status==='Requested')
+            //     {
+                    
+          
+            //         days_difference1= days_difference;
+            //         days_difference=0;
+            //     }

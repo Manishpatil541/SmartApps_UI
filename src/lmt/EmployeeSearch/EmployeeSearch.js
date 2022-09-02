@@ -54,11 +54,7 @@ function EmpolyeeSearch( )
 {EmpolyeeSearch.map((forgotswipe)=>{
   if(searchField===forgotswipe.username )
      {
-       if(searchField===forgotswipe.id)
-       {
-        console.log("searchField",searchField);
-        console.log("forgotswipe.id",forgotswipe.id);
-       }
+        
       
        return(
  
