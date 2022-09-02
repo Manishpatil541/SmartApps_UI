@@ -50,22 +50,6 @@ function a11yProps(index) {
   };
 }
 
-function createData(s_no,holiday, date, month, day ) {
-    return { s_no, holiday, date, month, day };
-  }
-  
-  const rows = [
-    createData(1,),
-    // createData(2, "MakarSankranti", 14, "January", "Thursday"),
-    createData(2,),
-    createData(3,),
-    createData(4, ),
-    createData(5,),
-    createData(6, ),
-    createData(7,),
-    createData(8, ),
-    createData(9,),
-  ];
 const leaveService = new LeaveService();
 
   
@@ -110,7 +94,7 @@ export default function Holiday() {
         </TableHead>
         <TableBody>
         {Leavedetails.map((Leavedetail) => {
-          console.log(Leavedetail.id);
+          // console.log(Leavedetail.id);
        
           var date  = Leavedetail.date.substr(8,9);
           var month  = Leavedetail.date.substr(5,2);

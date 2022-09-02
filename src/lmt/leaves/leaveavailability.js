@@ -55,36 +55,36 @@ export default function LeaveAvailability(props) {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
             <TableRow sx={{ backgroundColor: "#eceff1", fontWeight: "600" }}>
-              <TableCell align="center" sx={{ fontWeight: "600", color: "black" }}>
+              <TableCell align="center" sx={{ fontWeight: "600"}}>
                 Leave Type
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600"}}
               >
                  Leave Duration
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600"}}
               >
                 Total Leaves
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600" }}
               >
                 Availed Leaves
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600" }}
               >
                 Available Leaves
               </TableCell>
               <TableCell
                 align="center"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600"}}
               >
                 Requested Leaves
               </TableCell>
@@ -99,15 +99,16 @@ export default function LeaveAvailability(props) {
              
              
             let totalleaves;
-            let availedleaves;
+         
             let result;
-            let days_difference1=0;
+            let Requestleave=0;
            
             if(Leavedetail.leave_type==='Earned leave')
             totalleaves=16;
-            availedleaves=0;
+          
             // result=Leavedetail.available_leaves;
              result= Leavedetail.available_leaves-days_difference ;
+             console.log('kkkkkkkk',result)
            
             {
               {Leavedetails1.map((Leavedetail1) => {
@@ -116,42 +117,45 @@ export default function LeaveAvailability(props) {
                 {
                      
                     days_difference =days_difference;
+                    
 
-                    days_difference1=0;
+                    Requestleave=0;
                 }
                 if(Leavedetail1.leave_status==='Requested')
                 {
                     
           
-                    days_difference1= days_difference;
+                  Requestleave= days_difference;
                     days_difference=0;
                 }
             })}
             }
 
-            if(Leavedetail.leave_type==='Casual leave')
-            totalleaves=5;
-            availedleaves=0;
-            // result=Leavedetail.available_leaves;
-            // result= Leavedetail.available_leaves-days_difference ;
-            {
-              {Leavedetails1.map((Leavedetail1) => {
-                if(Leavedetail1.leave_type==='Casual leave'){
-                if(Leavedetail1.leave_status==='Requested'){
-                  result= Leavedetail.available_leaves-days_difference ;
-            }
+            // if(Leavedetail.leave_type==='Casual leave')
+            // totalleaves=5;
+            // availedleaves=0;
+            // // result=Leavedetail.available_leaves;
+            //  result= Leavedetail.available_leaves-days_difference ;
+           
+            // {
+            //   {Leavedetails1.map((Leavedetail1) => {
+                
+            //     if(Leavedetail1.leave_status==='Approved')
+            //     {
+                     
+            //         days_difference =days_difference;
 
-            if(Leavedetail1.leave_status==='Approved'){
-              result= Leavedetail.available_leaves-days_difference 
-              
-              availedleaves=days_difference;
-              days_difference=0;
- 
-            }
-          }
-        
-            })}
-            }
+            //         days_difference1=0;
+            //     }
+            //     if(Leavedetail1.leave_status==='Requested')
+            //     {
+                    
+          
+            //         days_difference1= days_difference;
+            //         days_difference=0;
+            //     }
+            // })}
+            // }
           
               return (
                 <TableRow
@@ -165,7 +169,7 @@ export default function LeaveAvailability(props) {
                   {result}
                   </TableCell>
                   <TableCell align="center">
-                    {days_difference1}
+                    {Requestleave}
                   </TableCell>
                 </TableRow>
               );
@@ -174,8 +178,6 @@ export default function LeaveAvailability(props) {
           </TableBody>
         </Table>
       </TableContainer>
-      
-      {/* </Card> */}
     </div>
   );
 }

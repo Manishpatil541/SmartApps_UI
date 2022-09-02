@@ -66,37 +66,37 @@ export default function LeaveHistory() {
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
                   <TableCell
                     align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    sx={{ fontWeight: "600"}}
                   >
                     Leave Type
                   </TableCell>
                   <TableCell
                     align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    sx={{ fontWeight: "600"}}
                   >
                     From Date
                   </TableCell>
                   <TableCell
                     align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    sx={{ fontWeight: "600"}}
                   >
                     To Date
                   </TableCell>
                   <TableCell
                     align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    sx={{ fontWeight: "600"}}
                   >
                     Total Leaves
                   </TableCell>
                   <TableCell
                     align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px"}}
+                    sx={{ fontWeight: "600"}}
                   >
                     Leave Status
                   </TableCell>
                   <TableCell
                     align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    sx={{ fontWeight: "600"}}
                   >
                     comment
                   </TableCell>
@@ -108,9 +108,8 @@ export default function LeaveHistory() {
                   const date = new Date(Leavedetail.from_date);
                   const date1 = new Date(Leavedetail.to_date);
                   var total_seconds = Math.abs(date1 - date) / 1000;
-                  var days_difference = Math.floor(
-                    total_seconds / (60 * 60 * 24)
-                  );
+                  var days_difference = Math.floor( total_seconds / (60 * 60 * 24));
+                  // console.log("jjjjjjjj",days_difference+1)
                   
                   return (
                     <TableRow className="a">
@@ -121,12 +120,12 @@ export default function LeaveHistory() {
                         {Leavedetail.from_date}
                       </TableCell>
                       <TableCell align="center">{Leavedetail.to_date}</TableCell>
-                      <TableCell align="center" >
+                      <TableCell align="center">
                         {days_difference + 1}</TableCell>
-                      <TableCell align="center" >
+                      <TableCell align="center">
                         {Leavedetail.leave_status}
                       </TableCell>
-                      <TableCell align="center" >{Leavedetail.comment}</TableCell>
+                      <TableCell align="center">{Leavedetail.comment}</TableCell>
                     </TableRow>
                   );
                 })}

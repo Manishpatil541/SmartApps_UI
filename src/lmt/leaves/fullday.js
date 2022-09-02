@@ -174,19 +174,6 @@ export default function Fullday( ) {
                 fontWeight: "600",
               }}
             />
-            {/* <Typography
-                style={{
-                  padding: 10,
-                  backgroundColor: "#e0e0e0",
-                   textalign: "center",
-                  color: "black",
-                  borderRadius:"15px"
-                }}
-                gutterbottom
-                variant="h5"
-              >
-                Full Day Leave Application
-              </Typography> */}
 
             <Typography>Select Type</Typography>
             <Select

@@ -37,6 +37,7 @@ export default function Leavereports() {
     const [filteredData, setfilteredData] = React.useState([]);
     const [options, setOptions] = useState({
       leave_status: { choices: [] },
+      leave_type: { choices: [] },
     });
 
   // React.useEffect(() => {
@@ -189,13 +190,11 @@ export default function Leavereports() {
               size="small"
               >
            
-              <MenuItem value=""></MenuItem>
-              <MenuItem  value={ "In-Time"} >In-Time</MenuItem>
-               
-              <MenuItem value={ "Out-Time"}>Out-Time</MenuItem>
-               
-              <MenuItem value={ "In-Out Time"}>In-Out Time</MenuItem>
-              <MenuItem value={ "ODD"}>ODD</MenuItem>
+           {options.leave_type.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                  ))}
             </Select>
           </FormControl>
         </Grid>
