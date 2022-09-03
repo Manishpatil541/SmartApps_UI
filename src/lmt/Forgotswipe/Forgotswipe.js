@@ -22,7 +22,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import IconButton from '@mui/material/IconButton';
 import axios from "../../axiosInstance";
 import Tooltip from '@mui/material/Tooltip';
-import MForgotSwipe from '../M-Forgotswipe/M-forgotswipe';
+import MForgotSwipe from '../ManagerForgotswipe/M-forgotswipe';
 const leaveService = new LeaveService();
 export default function Swipe() {
 
@@ -36,7 +36,7 @@ export default function Swipe() {
     setValue(newValue);
   };
  
-
+ 
  
   React.useEffect(() => {
     getList();
@@ -82,7 +82,7 @@ export default function Swipe() {
       <TableContainer component={Paper} sx={{ position: "relative", top: "160px" }} >
 
  
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
+        <Table sx={{ minWidth: 650 }} aria-label="simple table"  >
           <TableHead>
             <TableRow style={{ backgroundColor: "#eceff1" }}>
 

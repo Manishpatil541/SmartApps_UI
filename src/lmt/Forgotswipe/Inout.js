@@ -111,7 +111,7 @@ export default function InOuttime() {
            fontSize:"20px",
            fontFamily: 'Raleway  Regular',
            color:"white",
-           backgroundColor:"#57c4be"
+           backgroundColor:"#57C4BE"
            }} onClick={handleClickOpen}>
          IN-OUT-TIME
       </Button>

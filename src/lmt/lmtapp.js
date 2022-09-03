@@ -45,27 +45,23 @@ import LeaveAvailability from './leaves/leaveavailability'
 import Swipe from './Forgotswipe/Forgotswipe';
 import Timesheet from './Timesheet/timesheet'
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
-import Mcompoff from "./M_Compoff/M-Compoffapprovals"
+import Mcompoff from "./ManagerCompoff/M-Compoffapprovals"
 import InTime from "./Forgotswipe/intime";
 import Outtime from "./Forgotswipe/Outtime";
 import InOuttime from "./Forgotswipe/Inout";
 import ODD from "./Forgotswipe/Odd";
-import CompoffHistory from "./M_Compoff/compoffhistory"
-import Mcompoffleaveapprovals from "./M_Compoff/Mcompoffleaveapprovals"
- 
+import Mcompoffleaveapprovals from "./ManagerCompoff/Mcompoffleaveapprovals"
 import Compoffapply from './compoff/compoffapply'
 import Availcompoff from './compoff/availcompoff'
 import Compoffavailability from './compoff/compoffavailability'
 import Employeetimesheet from './M-Timesheet/employeetimesheet'
 import { Component } from "react";
-import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
+import MForgotSwipe from "./ManagerForgotswipe/M-forgotswipe"
 import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
- 
- import CompoffLeaveapprovals from "./CEO/CompoffLeaveapprovals"
+import CompoffLeaveapprovals from "./CEO/CompoffLeaveapprovals"
 
-// import Responsive from "./Components/Responsive"
-// import VerticalTabs from "./Components/vertical"
+ 
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -75,40 +71,34 @@ function LmtApp() {
           element={
             <>
               {" "}
-            
-                <Header />
-              
+
+              <Header />
+
             </>
           }
         >
-           <Route path="createleaves" element={<CreateLeaves />} />
+          <Route path="createleaves" element={<CreateLeaves />} />
           <Route path="applycompoff" element={<Applycompoff />} />
           <Route path="india" element={<India />} />
-          <Route path="timesheet" element={<Timesheet />} /> 
+          <Route path="timesheet" element={<Timesheet />} />
           <Route path="Swipe" element={<Swipe />} />
-          <Route path="empolyeeSearch" element={<EmpolyeeSearch />} /> 
-           <Route path="leaveapproval" element={<Leaveapproval />} /> 
-           <Route path="inTime" element={< InTime />} />
+          <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
+          <Route path="leaveapproval" element={<Leaveapproval />} />
+          <Route path="inTime" element={< InTime />} />
           <Route path="outtime" element={< Outtime />} />
           <Route path="inout" element={< InOuttime />} />
           <Route path="odd" element={< ODD />} />
-           <Route path="applycompoff" element={< Compoffapply />} />
-         
-           <Route path="ManagerCompoff" element={< Mcompoff />} />
-          <Route path="CompoffHistory" element={< CompoffHistory />} />
+          <Route path="applycompoff" element={< Compoffapply />} />
+          <Route path="ManagerCompoff" element={< Mcompoff />} />
           <Route path="Mcompoffleaveapprovals" element={< Mcompoffleaveapprovals />} />
-      
           <Route path="employeetimesheet" element={<Employeetimesheet />} />
           <Route path="compoffapply" element={<Compoffapply />} />
           <Route path="availcompoff" element={<Availcompoff />} />
-           <Route path="compoffavailability" element={<Compoffavailability />} />
-          <Route path="MforgotSwipe" element={<MForgotSwipe />} /> 
-           <Route path="leaveHistory" element={<LeaveHistory />} />
-           
-           <Route path="compoffLeaveapprovals" element={<CompoffLeaveapprovals />} />
-{/* 
-           <Route path="responsive" element={<Responsive />} />  */}
-           {/* <Route path="verticalTabs" element={<VerticalTabs />} />  */}
+          <Route path="compoffavailability" element={<Compoffavailability />} />
+          <Route path="MforgotSwipe" element={<MForgotSwipe />} />
+          <Route path="leaveHistory" element={<LeaveHistory />} />
+          <Route path="compoffLeaveapprovals" element={<CompoffLeaveapprovals />} />
+     
         </Route>
       </Routes>
     </ScopedCssBaseline>

@@ -94,7 +94,7 @@ export default function Compoffapply() {
   
    
   const onSubmitHandle = () => {
-    window.location.reload( );
+    
     convertDate();
      
     var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -107,7 +107,8 @@ export default function Compoffapply() {
        alert("Please choose different day ,because you have selected working day(s)");
      }
      else
-     {
+     { 
+       window.location.reload( );
       const data = {
         to_date: todate ? convertDate(todate) : "",
         from_date: fromdate ? convertDate(fromdate) : "",

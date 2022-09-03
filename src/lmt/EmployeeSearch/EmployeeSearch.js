@@ -10,9 +10,9 @@ import FormControl from "@mui/material/FormControl"
  
 import axios from "../../axiosInstance";
 import LeaveService from "../lmtservices";
-import Fuse from "fuse.js";
+ 
 import   { useState } from 'react';
-import { func } from 'prop-types';
+ 
 const leaveService = new LeaveService();
 function EmpolyeeSearch( )
 {

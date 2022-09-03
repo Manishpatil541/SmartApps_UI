@@ -105,7 +105,7 @@ export default function Outtime() {
            fontFamily: 'Raleway  Regular',
            fontSize:"20px",
            color:"white", 
-           backgroundColor:"#57c4be"}} onClick={handleClickOpen}>
+           backgroundColor:"#57C4BE"}} onClick={handleClickOpen}>
            OUT-TIME
       </Button>
       <BootstrapDialog

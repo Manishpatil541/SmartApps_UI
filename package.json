@@ -110,6 +110,8 @@
     "style-loader": "^3.3.1",
     "styled-components": "^5.3.5",
     "terser-webpack-plugin": "^5.2.5",
+    "toast": "^0.3.47",
+    "toastr": "^2.1.4",
     "tslib": "^2.3.1",
     "util": "^0.12.4",
     "web-vitals": "^2.1.4",

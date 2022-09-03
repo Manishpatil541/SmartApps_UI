@@ -19,7 +19,8 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
 import { blue } from '@mui/material/colors';
-import { useNavigate, Outlet } from "react-router-dom";
+ import Swipe  from './Forgotswipe';  
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
     padding: theme.spacing(2),
@@ -64,10 +65,11 @@ export default function InTime() {
   const [intime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
   const [swipe_type, setswipe_type] = useState("In Time");
-  const [swipe_type1, setswipe_type1] = useState("InTime1");
-  const navigate = useNavigate();
+ 
+   
   const handleClickOpen = () => {
     setOpen(true);
+     
      
   };
   const handleClose = () => {
@@ -77,9 +79,9 @@ export default function InTime() {
     setIntime(newValue);
   };
   
-  
+ 
   const onSubmitHandle = () => {
-    window.location.reload( )  
+    // window.location.reload( )  
     const data = {
       intime:intime,
       swipe_type:swipe_type,
@@ -103,8 +105,9 @@ export default function InTime() {
 
    
   return (
+    
     <div   >
-   
+     
    <Button    
    style={{
    height:"40px",
@@ -116,7 +119,7 @@ export default function InTime() {
    whiteSpace:"nowrap",
    fontFamily: 'Raleway  Regular',
    color:"white", 
-   backgroundColor:"#57c4be"}} onClick={handleClickOpen}>
+   backgroundColor:"#57C4BE"}} onClick={handleClickOpen}  >
           IN-TIME
       </Button>
       <BootstrapDialog

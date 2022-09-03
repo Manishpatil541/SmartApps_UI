@@ -13,7 +13,7 @@ import { Select, TextareaAutosize, TextField } from "@mui/material";
 import Mcompoffleaveapprovals from "./Mcompoffleaveapprovals"
 import Chip from "@mui/material/Chip";
 import Grid from '@mui/material/Grid';
-import CompoffHistory from "../M_Compoff/compoffhistory"
+ 
 import LeaveService from "../lmtservices";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -267,18 +267,10 @@ export default function Mcompoff() {
               }}>DownLoad</Button>
           </Grid>
         </Grid>
-      </TabPanel>
-
-
-
-      <TabPanel value={value} index={1} style={{ position: "relative", top: " ", right: "40px" }}  >
-
-        <Mcompoffleaveapprovals />
-      </TabPanel>
-      {enable === true ?
+        {enable === true ?
         <div>
 
-          <TableContainer component={Paper}   >
+          <TableContainer component={Paper}  style={{position:"relative",top:"40px"}} >
             <Table sx={{ minWidth: 800 }} aria-label="simple table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#eceff1" }}>
@@ -400,6 +392,16 @@ export default function Mcompoff() {
           </TableContainer>
 
         </div> : ''}
+      </TabPanel>
+
+
+
+      <TabPanel value={value} index={1} style={{ position: "relative", top: " ", right: "40px" }}  >
+
+        <Mcompoffleaveapprovals />
+         
+      </TabPanel>
+       
 
     </Box>
 
