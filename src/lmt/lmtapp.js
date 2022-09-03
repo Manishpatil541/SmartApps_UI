@@ -62,7 +62,7 @@ import MForgotSwipe from "./M-Forgotswipe/M-forgotswipe"
 import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
  
- 
+ import CompoffLeaveapprovals from "./CEO/CompoffLeaveapprovals"
 
 // import Responsive from "./Components/Responsive"
 // import VerticalTabs from "./Components/vertical"
@@ -105,7 +105,7 @@ function LmtApp() {
           <Route path="MforgotSwipe" element={<MForgotSwipe />} /> 
            <Route path="leaveHistory" element={<LeaveHistory />} />
            
-          
+           <Route path="compoffLeaveapprovals" element={<CompoffLeaveapprovals />} />
 {/* 
            <Route path="responsive" element={<Responsive />} />  */}
            {/* <Route path="verticalTabs" element={<VerticalTabs />} />  */}

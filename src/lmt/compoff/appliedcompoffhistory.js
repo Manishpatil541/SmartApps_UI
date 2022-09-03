@@ -19,7 +19,7 @@ export default function Appliedcompoffhistory() {
 
   React.useEffect(() => {
     getList() ;
-  }, [Compoffdetails]);
+  }, [ ]);
 
   function getList() {
     compoffservice
@@ -117,7 +117,7 @@ export default function Appliedcompoffhistory() {
 
           <TableBody>
             {Compoffdetails.map((Compoffdetail) => {
-              
+              console.log("Compoffdetails",Compoffdetails);
               var d = new Date(Compoffdetail.from_date);
               d.setMonth(d.getMonth() + 3);
                
@@ -132,6 +132,10 @@ export default function Appliedcompoffhistory() {
               if(Compoffdetail.level1_compoffc_status==='Approved')
               {
                 Compoffdetail.level1_compoffc_status="Pending"
+              }
+              if(Compoffdetail.level2_compoffc_status==='Approved')
+              {
+                Compoffdetail.level1_compoffc_status="Approved"
               }
               return (
                 <TableRow

@@ -71,7 +71,7 @@ export default function Mcompoff() {
   const [Fromdate, setFormdate] = useState(null);
   const [Todate, setTodate] = useState(null);
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
-  const [name, setName] = React.useState("Rejected");
+  // const [name, setName] = React.useState("Rejected");
   const [projectDetailsData, setProjectDetailsData] = React.useState([]);
   const [filteredData, setfilteredData] = React.useState([]);
   const [query, setQuery] = React.useState("");
@@ -163,10 +163,6 @@ export default function Mcompoff() {
 
         </Tabs>
       </Box>
-
-
-
-
       <TabPanel value={value} index={0} style={{ position: "relative", right: "40px" }}>
 
         <Grid className=" " container spacing={2}      >

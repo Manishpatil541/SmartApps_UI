@@ -292,11 +292,11 @@ export default function ButtonAppBar() {
           </ListItem>
           <Collapse in={open3} timeout="auto" unmountOnExit>
           <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/lmt/ManagerCompoff")}>
+              <ListItemButton onClick={() => navigate("/lmt/compoffLeaveapprovals")}>
                 <ListItemIcon>
 
                 </ListItemIcon>
-                <ListItemText primary="Employee compoff" />
+                <ListItemText primary="Employee compoff Levae Approvals" />
               </ListItemButton>
             </ListItem>
           </Collapse>

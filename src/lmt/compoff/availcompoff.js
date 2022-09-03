@@ -68,7 +68,7 @@ export default function Availcompoff() {
   const [Fromdate, setFromdate] = useState(null);
   const [Todate, setTodate] = useState(null);
   const [comment, setComment] = useState("");
-
+  const [Compoffdetails, setCompoffDetails] = React.useState([]);
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -94,10 +94,22 @@ export default function Availcompoff() {
       day = ("0" + date.getDate()).slice(-2);
     return [date.getFullYear(), month, day].join("-");
   }
+  React.useEffect(() => {
+    leaveService
+      .getCompoffavailabelDetails("api/comp_off/compoff_availability/")
+      .then((res) => setCompoffDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+   
 
   const onSubmitHandle = () => {
     convertDate();
-    const data = {
+
+    {Compoffdetails.map((Compoffdetail) => {
+
+   if(Compoffdetail.available_compoff>=1)
+ {
+       const data = {
       leave_type: selectType,
       to_date: Todate ? convertDate(Todate) : "",
       from_date: Fromdate ? convertDate(Fromdate) : "",
@@ -118,7 +130,13 @@ export default function Availcompoff() {
       .catch((err) => {
         console.error(err);
       });
-  };
+  }
+  else
+  {
+    alert("Sorry, You don't have any compoff!!!!");
+  }
+})};
+  }
 
   const getOptions = () => {
     leaveService

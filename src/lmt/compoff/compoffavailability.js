@@ -16,11 +16,11 @@ export default function Compoffavailability() {
 
   React.useEffect(() => {
     compoffservice
-      .getCompoffDetails("api/comp_off/compoff_availability/")
+      .getCompoffavailabelDetails("api/comp_off/compoff_availability/")
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
-  // console.log(res)
+  console.log(Compoffdetails)
   return (
     <div  >
       <Card >
@@ -32,28 +32,31 @@ export default function Compoffavailability() {
         <Table   aria-label="simple table">
           <TableHead>
             <TableRow sx={{backgroundColor:"#eceff1"}}>
-              <TableCell align="right"sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Availed Compoffs</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Available Compoffs</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Requested Compoffs</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "600",color:"black" }}>Collapsed Compoffs</TableCell>
+              <TableCell align="center"sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Availed Compoffs</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Available Compoffs</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Requested Compoffs</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Collapsed Compoffs</TableCell>
            
             </TableRow>
           </TableHead>
 
           <TableBody>
             {Compoffdetails.map((Compoffdetail) => {
+               
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell>
-                    {Compoffdetail.leave_type}
+                  
+              >
+                  <TableCell align="center">
+                    Compoff
                   </TableCell>
-                  {/* <TableCell align="left">{Compoffdetail.leave_type}</TableCell> */}
-                  <TableCell align="right">{Compoffdetail.applied_compoff}</TableCell>
-                  <TableCell align="right">{Compoffdetail. available_Compoffs}</TableCell>
-                  <TableCell align="right">{Compoffdetail.requested_compoff}</TableCell>
+                 
+                  <TableCell align="center">{Compoffdetail.availed_compoff}</TableCell>
+                  <TableCell align="center">{Compoffdetail. available_compoff}</TableCell>
+                  <TableCell align="center">{Compoffdetail.requested_compoff}</TableCell>
+                  <TableCell align="center">{Compoffdetail.collapsed_compoff}</TableCell>
                 </TableRow>
               );
             })}

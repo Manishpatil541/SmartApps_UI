@@ -93,7 +93,7 @@ export default function Mcompoffleaveapprovals() {
 
     console.log(data)
     leaveService
-      .patchManagercompoffcomment(id, data)
+      .patchManagercompoffstatus(id, data)
       .then((_) => {
         setcomment("");
       })
@@ -102,23 +102,7 @@ export default function Mcompoffleaveapprovals() {
       });
   };
 
-  const handleFilterDate = () => {
-    let _filteredData = Compoffdetails;
-    if (Fromdate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.from_date).isAfter(dayjs(Fromdate))
-      );
-    }
-    if (Todate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.from_date).isBefore(dayjs(Todate) + 1)
-      );
-    }
-    setfilteredData(_filteredData);
-  };
-  React.useEffect(() => {
-    handleFilterDate();
-  }, [Fromdate, Todate]);
+  
 
   return (
     <div  >
@@ -225,7 +209,7 @@ export default function Mcompoffleaveapprovals() {
       {enable === true ?
         <div>
       
-          <TableContainer component={Paper}   >
+          <TableContainer component={Paper}   style={{position:"relative",top:"20px"}} >
             <Table sx={{ minWidth: 800 }} aria-label="simple table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#eceff1" }}>
@@ -293,7 +277,7 @@ export default function Mcompoffleaveapprovals() {
               </TableHead>
 
               <TableBody>
-                {filteredData.map((Compoffdetail) => {
+                {Compoffdetails.map((Compoffdetail) => {
 
                   var d = new Date(Compoffdetail.from_date);
                   d.setMonth(d.getMonth() + 3);

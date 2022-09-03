@@ -7,11 +7,24 @@ export default class LeaveService {
     return axios.get(`${params}`).then((res) => res.data);
   };
   
-  getCompoffDetails = (params) => {
-    return axios.get(`${params}`)
-    .then((res) => res.data);
-  };
-
+  getCompoffDetails = (data) => {
+    return axios.get("api/comp_off/apply_compoff/", data)
+      .then((res) => {
+        return res.data;
+      });
+  }
+  getCompoffavailabelDetails = (data) => {
+    return axios.get("api/comp_off/compoff_availability/", data)
+      .then((res) => {
+        return res.data;
+      });
+  }
+  getCompoffavaliedlDetails = (data) => {
+    return axios.get("api/comp_off/availed_compff_history/", data)
+      .then((res) => {
+        return res.data;
+      });
+  }
   getHolidayDetails = (params) => {
 
     return axios.get(`${params}`).then((res) => res.data);
@@ -211,6 +224,12 @@ export default class LeaveService {
       });
   };
 
+  patchManagercompoffstatus = (id, data) => {
+    return axios.patch(`api/comp_off/availed_compff_history/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
   getEmplyeesearch = (data) => {
     return axios.get("api/employee_search/", data)
       .then((res) => {
