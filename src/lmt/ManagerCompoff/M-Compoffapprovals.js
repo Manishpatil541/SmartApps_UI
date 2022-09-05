@@ -113,10 +113,11 @@ export default function Mcompoff() {
 
   React.useEffect(() => {
     leaveService
-      .getCompoffDetails("api/comp_off/apply_compoff/")
+      .getCompoffDetails()
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, [])
+  console.log()
 
 
   const postManagercompoffcomment = (id) => {
@@ -353,12 +354,7 @@ export default function Mcompoff() {
                   var name = Compoffdetail.employee_name_user.split('@gmail.com');
 
 
-                  console.log("searchField", searchField);
-
-                  console.log("name", name);
-                  if (searchField === Compoffdetail.employee_name_user) {
-                    console.log("sdsdsdsa");
-                  }
+                   
                   return (
 
                     <TableRow className="a">
@@ -380,8 +376,8 @@ export default function Mcompoff() {
                         <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
 
                         <TableCell align="center"><div>
-                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px" }}>Approve</button>
-                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
+                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px",backgroundColor:"# " }}>Approve</button>
+                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px",backgroundColor:"# " }}>Reject</button>
                         </div></TableCell>
                       </> : ''}
                     </TableRow>

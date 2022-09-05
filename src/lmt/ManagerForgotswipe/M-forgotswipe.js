@@ -408,8 +408,8 @@ console.log("")
                           <TableCell align="center">
                            
                             <div>
-                              <button onClick={() => postManagercomment(forgotswipe.id)}   style={{ width: "80px" }}  >Approve</button>
-                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px" }}  >Reject</button>
+                              <button onClick={() => postManagercomment(forgotswipe.id)}   style={{ width: "80px",backgroundColor:"# " }}  >Approve</button>
+                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px",backgroundColor:"# " }}  >Reject</button>
                             </div>
                           </TableCell>
                         </>  :''}

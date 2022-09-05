@@ -20,7 +20,8 @@ import LeaveService from "../lmtservices";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import Appliedcompoffhistory from './appliedcompoffhistory'
-
+ 
+import Alert from '@mui/material/Alert';
 const leaveService = new LeaveService();
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -104,7 +105,8 @@ export default function Compoffapply() {
     
      if(dayName==='Monday'||dayName==='Tuesday'||dayName==='Wednesday'||dayName==='Thursday'||dayName==='Friday')
      {
-       alert("Please choose different day ,because you have selected working day(s)");
+        alert("Please choose different day ,because you have selected working day(s)");
+
      }
      else
      { 

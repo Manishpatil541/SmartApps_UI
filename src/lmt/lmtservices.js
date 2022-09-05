@@ -13,6 +13,12 @@ export default class LeaveService {
         return res.data;
       });
   }
+  getCompoffDetails1 = (data) => {
+    return axios.get("api/comp_off/avail_compoff/", data)
+      .then((res) => {
+        return res.data;
+      });
+  }
   getCompoffavailabelDetails = (data) => {
     return axios.get("api/comp_off/compoff_availability/", data)
       .then((res) => {
@@ -20,7 +26,7 @@ export default class LeaveService {
       });
   }
   getCompoffavaliedlDetails = (data) => {
-    return axios.get("api/comp_off/availed_compff_history/", data)
+    return axios.get("api/comp_off/avail_compoff/", data)
       .then((res) => {
         return res.data;
       });
@@ -224,8 +230,16 @@ export default class LeaveService {
       });
   };
 
-  patchManagercompoffstatus = (id, data) => {
-    return axios.patch(`api/comp_off/availed_compff_history/${id}/`,data)
+  patchManagerLeaveApproval = (id, data) => {
+    return axios.patch(`api/comp_off/avail_compoff/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+
+  patchCEOcompoffstatus = (id, data) => {
+    return axios.patch(`api/comp_off/apply_compoff/${id}/`,data)
       .then((res) => {
         return res.data;
       });

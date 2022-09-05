@@ -76,13 +76,13 @@ export default function Mcompoffleaveapprovals() {
 
   React.useEffect(() => {
     leaveService
-      .getCompoffDetails("api/comp_off/apply_compoff/")
+      .getCompoffDetails1()
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, [])
 
 
-
+console.log(Compoffdetails)
 
   const postManagercompoffcomment = (id) => {
 
@@ -93,7 +93,7 @@ export default function Mcompoffleaveapprovals() {
 
     console.log(data)
     leaveService
-      .patchManagercompoffstatus(id, data)
+      .patchManagerLeaveApproval(id, data)
       .then((_) => {
         setcomment("");
       })
@@ -227,47 +227,47 @@ export default function Mcompoffleaveapprovals() {
                     To Date
               </TableCell>
                   <TableCell
-                    align="right"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black" }}
                     style={{ whiteSpace: "nowrap" }}
                   >
                     Compoff Requested By
               </TableCell>
                   <TableCell
-                    align="right"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black" }}
                     style={{ whiteSpace: "nowrap" }}
                   >
                     Employee Id
               </TableCell>
                   <TableCell
-                    align="right"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black" }}
                     style={{ whiteSpace: "nowrap" }}
                   >
                     CompOff Status
               </TableCell>
                   <TableCell
-                    align="right"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black" }}
                     style={{ whiteSpace: "nowrap" }}
                   >
                     Total Days
               </TableCell>
                   <TableCell
-                    align="right"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black" }}
                     style={{ whiteSpace: "nowrap" }}
                   >User Comment
               </TableCell>
                   <TableCell
-                    align="right"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black" }}
                   >
                     Manager Comment
               </TableCell>
                   <TableCell
-                    align="right"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black" }}
                   >
                     Action
@@ -300,7 +300,7 @@ export default function Mcompoffleaveapprovals() {
 
                       {Selectstatus===Compoffdetail.level1_compoffc_status?  <>
                     
-                      <TableCell align="left">{Compoffdetail.id}</TableCell>
+                      <TableCell align="center">{Compoffdetail.id}</TableCell>
                       <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
                       <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
 

@@ -92,7 +92,7 @@ export default function CompoffLeaveapprovals() {
 
     console.log(data)
     leaveService
-      .patchManagercompoffcomment(id, data)
+      .patchCEOcompoffstatus(id, data)
       .then((_) => {
         setcomment("");
       })
@@ -101,23 +101,7 @@ export default function CompoffLeaveapprovals() {
       });
   };
 
-  const handleFilterDate = () => {
-    let _filteredData = Compoffdetails;
-    if (Fromdate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.from_date).isAfter(dayjs(Fromdate))
-      );
-    }
-    if (Todate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.from_date).isBefore(dayjs(Todate) + 1)
-      );
-    }
-    setfilteredData(_filteredData);
-  };
-  React.useEffect(() => {
-    handleFilterDate();
-  }, [Fromdate, Todate]);
+  
 
   return (
     <div  style={{position:"relative",top:"78px"}}>
@@ -292,7 +276,7 @@ export default function CompoffLeaveapprovals() {
               </TableHead>
 
               <TableBody>
-                {filteredData.map((Compoffdetail) => {
+                {Compoffdetails.map((Compoffdetail) => {
 
                   var d = new Date(Compoffdetail.from_date);
                   d.setMonth(d.getMonth() + 3);

@@ -17,7 +17,7 @@ export default function Availedcompoffhistory() {
 
   React.useEffect(() => {
     compoffservice
-      .getCompoffavaliedlDetails("api/comp_off/availed_compff_history/")
+      .getCompoffavaliedlDetails("api/comp_off/avail_compoff/")
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
@@ -32,7 +32,7 @@ export default function Availedcompoffhistory() {
         <Table    >
           <TableHead>
             <TableRow sx={{backgroundColor:"#eceff1"}}>
-            <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>S.No</TableCell>
+            <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>ID</TableCell>
               <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
               <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
               <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Total Leaves</TableCell>
@@ -44,6 +44,10 @@ export default function Availedcompoffhistory() {
 
           <TableBody>
             {Compoffdetails.map((Compoffdetail) => {
+               const  date  =  new Date(Compoffdetail.from_date);
+               const  date1  =  new Date(Compoffdetail.to_date);
+               var totalseconds =  Math.abs(date1-date)/1000;
+               var days = Math.floor(totalseconds/(60*60*24));
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
@@ -52,8 +56,9 @@ export default function Availedcompoffhistory() {
                
                   <TableCell align="center">{Compoffdetail.from_date + "to"+ Compoffdetail.to_date}</TableCell>
                   <TableCell align="center">{Compoffdetail.leave_type}</TableCell>
+                  <TableCell align="center">{days+1} </TableCell>
                   <TableCell align="center">{Compoffdetail.total_leaves_t}</TableCell>
-                  <TableCell align="center"> </TableCell>
+                 
                   <TableCell align="center">{Compoffdetail.level1_compoffc_status}</TableCell>
                   <TableCell align="center">{Compoffdetail.comment}</TableCell>
                 </TableRow>

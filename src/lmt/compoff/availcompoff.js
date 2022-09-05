@@ -100,42 +100,42 @@ export default function Availcompoff() {
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
-   
+
 
   const onSubmitHandle = () => {
     convertDate();
 
-    {Compoffdetails.map((Compoffdetail) => {
+    {
+      Compoffdetails.map((Compoffdetail) => {
 
-   if(Compoffdetail.available_compoff>=1)
- {
-       const data = {
-      leave_type: selectType,
-      to_date: Todate ? convertDate(Todate) : "",
-      from_date: Fromdate ? convertDate(Fromdate) : "",
-      comment: comment,
-    };
-    console.log(data);
+        if (Compoffdetail.available_compoff >= 1) {
+          const data = {
+            leave_type: selectType,
+            to_date: Todate ? convertDate(Todate) : "",
+            from_date: Fromdate ? convertDate(Fromdate) : "",
+            comment: comment,
+          };
+          console.log(data);
 
-    leaveService
-      .postAvail(data)
-      .then((_) => {
-        setOpen("");
-        setSelectType("");
-        setComment("");
-        setTodate("");
-        setFromdate("");
-        convertDate();
+          leaveService
+            .postAvail(data)
+            .then((_) => {
+              setOpen("");
+              setSelectType("");
+              setComment("");
+              setTodate("");
+              setFromdate("");
+              convertDate();
+            })
+            .catch((err) => {
+              console.error(err);
+            });
+        }
+        else {
+          alert("Sorry, You don't have any compoff!!!!");
+        }
       })
-      .catch((err) => {
-        console.error(err);
-      });
-  }
-  else
-  {
-    alert("Sorry, You don't have any compoff!!!!");
-  }
-})};
+    };
   }
 
   const getOptions = () => {
@@ -153,12 +153,12 @@ export default function Availcompoff() {
 
   return (
     <div style={{}}>
-    
+
       <Button
         variant="contained"
         sx={{ width: "5%" }}
         onClick={handleClickOpen}
-        // style={{position:"relative",top:"48px"}}
+
         style={{
           top: "38px",
           width: "190px",
@@ -176,16 +176,8 @@ export default function Availcompoff() {
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-        {/* <DialogContent dividers> */}
-          {/* <Card
-            style={{
-              maxWidth: 700,
-              padding: "20px 5px",
-              margin: "0 auto",
-            
-            }}
-          > */}
-          <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
+
+        <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
           <Box                                          //boxShadow:"5px 10px 18px #888888"
             component="form"
             sx={{
@@ -208,18 +200,6 @@ export default function Availcompoff() {
                 fontWeight: "600",
               }}
             />
-            {/* <Typography
-                style={{
-                  padding: 5,
-                  backgroundColor: "#f57f17",
-                   textalign: "center",
-                  color: "white",
-                }}
-                gutterbottom
-                variant="h5"
-              >
-                Avail Compoff
-              </Typography> */}
 
             <Typography>Select Type</Typography>
             <Select
@@ -232,9 +212,12 @@ export default function Availcompoff() {
               onChange={(e) => setSelectType(e.target.value)}
               required
             >
+
               {options.leave_type.choices.map((name) => (
                 <MenuItem value={name.value}>{name.display_name}</MenuItem>
               ))}
+
+
             </Select>
 
             <Typography>From Date</Typography>
@@ -262,7 +245,7 @@ export default function Availcompoff() {
                 value={Todate}
                 onChange={(e) => setTodate(e.target.value)}
                 onChange={handleChange2}
-                renderInput={(params) => <TextField  size="small" {...params} />}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
@@ -279,22 +262,22 @@ export default function Availcompoff() {
               onChange={(e) => setComment(e.target.value)}
             />
             <DialogActions>
-            <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white",left:"249px" }}>
-            Cancel
+              <Button autoFocus onClick={handleClickClose} style={{ backgroundColor: "#20ad96", color: "white", left: "249px" }}>
+                Cancel
           </Button>
-          <Button  style={{  backgroundColor: "#20ad96", color: "white",marginLeft:"269px",width:"100px"  }}
-           onClick={onSubmitHandle}>
-            Apply
+              <Button style={{ backgroundColor: "#20ad96", color: "white", marginLeft: "269px", width: "100px" }}
+                onClick={onSubmitHandle}>
+                Apply
           </Button>
-          </DialogActions>
+            </DialogActions>
           </Box>
-          </Card>
-          </BootstrapDialog>
-        {/* </DialogContent> */}
-        
-         
-      
-      
+        </Card>
+      </BootstrapDialog>
+      {/* </DialogContent> */}
+
+
+
+
     </div>
   );
 }
