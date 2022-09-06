@@ -105,18 +105,6 @@ export default function LeaveHistory() {
 
               <TableBody>
                 {Leavedetails.map((Leavedetail) => {
-<<<<<<< HEAD
-
-                  const date = new Date(Leavedetail.from_date);
-                  const date1 = new Date(Leavedetail.to_date);
-                  var total_seconds = Math.abs(date1 - date) / 1000;
-                  var days_difference = Math.floor(total_seconds / (60 * 60 * 24));
-
-               
-                   
-                  return (
-
-=======
                   const date = new Date(Leavedetail.from_date);
                   const date1 = new Date(Leavedetail.to_date);
                   var total_seconds = Math.abs(date1 - date) / 1000;
@@ -124,7 +112,6 @@ export default function LeaveHistory() {
                   // console.log("jjjjjjjj",days_difference+1)
                   
                   return (
->>>>>>> 4cb9b043187db5e82ebe77ffb1223d0d7b0f6706
                     <TableRow className="a">
                       <TableCell align="center">
                         {Leavedetail.leave_type}
@@ -132,16 +119,10 @@ export default function LeaveHistory() {
                       <TableCell align="center">
                         {Leavedetail.from_date}
                       </TableCell>
-<<<<<<< HEAD
-                      <TableCell align="left">{Leavedetail.to_date}</TableCell>
-                      <TableCell align="left">{days_difference + 1}</TableCell>
-                      <TableCell align="left">
-=======
                       <TableCell align="center">{Leavedetail.to_date}</TableCell>
                       <TableCell align="center">
                         {days_difference + 1}</TableCell>
                       <TableCell align="center">
->>>>>>> 4cb9b043187db5e82ebe77ffb1223d0d7b0f6706
                         {Leavedetail.leave_status}
                       </TableCell>
                       <TableCell align="center">{Leavedetail.comment}</TableCell>
