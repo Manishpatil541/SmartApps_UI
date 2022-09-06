@@ -33,7 +33,8 @@ import Paper from "@mui/material/Paper";
 import moment from "moment";
 import dayjs from 'dayjs' 
 import Fuse from "fuse.js";
- 
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 const leaveService = new LeaveService();
 function MForgotSwipe() {
  
@@ -47,7 +48,9 @@ function MForgotSwipe() {
   const [Selectstatus, setStatus] = React.useState("");
   const [manager_comment, setcomment] = React.useState("");
   const [name, setName] = React.useState(null);
-   
+  const [Approved, setApproved] = React.useState("Approved");
+  const [Rejeted, setRejected] = React.useState("Rejected");
+  const toast = useContext(ToastContext);
   const [options, setOptions] = React.useState({
     swipe_type: { choices: [] },
     status: { choices: [] },
@@ -100,7 +103,7 @@ console.log("")
   const postManagercomment = (id) => {
         const data = {
       manager_comment: manager_comment,
-      status: manager_comment ,
+      status: Approved ,
     };
 
     console.log(data)
@@ -109,30 +112,25 @@ console.log("")
       .then((_) => {
         setcomment("");
       })
-      .catch((err) => {
-        console.error(err);
-      });
+      toast.showSuccess("Approved Succssfull");
   };
+  const postManagercomment1 = (id) => {
+    const data = {
+  manager_comment: manager_comment,
+  status: Rejeted ,
+};
+
+console.log(data)
+leaveService
+  .patchManagercomment(id, data)
+  .then((_) => {
+    setcomment("");
+  })
+  toast.showError("Rejected Succssfull");
+};
 
   
-
-  // const handleFilterDate = () => {
-  //   let _filteredData = mforgotswipe;
-  //   if (Fromdate) {
-  //     _filteredData = _filteredData.filter((item) =>
-  //       dayjs(item.from_date).isAfter(dayjs(Fromdate))
-  //     );
-  //   }
-  //   if (Todate) {
-  //     _filteredData = _filteredData.filter((item) =>
-  //       dayjs(item.from_date).isBefore(dayjs(Todate) + 1)
-  //     );
-  //   }
-  //   setfilteredData(_filteredData);
-  // };
-  // React.useEffect(() => {
-  //   handleFilterDate();
-  // }, [ Fromdate,Todate ]);
+ 
 
  
   return (
@@ -408,8 +406,8 @@ console.log("")
                           <TableCell align="center">
                            
                             <div>
-                              <button onClick={() => postManagercomment(forgotswipe.id)}   style={{ width: "80px",backgroundColor:"# " }}  >Approve</button>
-                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px",backgroundColor:"# " }}  >Reject</button>
+                              <button onClick={() => postManagercomment(forgotswipe.id)}   style={{ width: "80px" }} value={Approved}  >Approve</button>
+                              <button onClick={() => postManagercomment1(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px" }}value={Rejeted}  >Reject</button>
                             </div>
                           </TableCell>
                         </>  :''}

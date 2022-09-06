@@ -21,7 +21,8 @@ import LeaveService from "../lmtservices";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import Availedcompoffhistory from './availedcompoffhistory'
-
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -69,6 +70,7 @@ export default function Availcompoff() {
   const [Todate, setTodate] = useState(null);
   const [comment, setComment] = useState("");
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
+  const toast = useContext(ToastContext);
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -127,12 +129,10 @@ export default function Availcompoff() {
               setFromdate("");
               convertDate();
             })
-            .catch((err) => {
-              console.error(err);
-            });
+            toast.showSuccess("CompOff Applied   Succssfully !!!!");
         }
         else {
-          alert("Sorry, You don't have any compoff!!!!");
+          toast.showError("Sorry , you don't have any compoff to apply  !!!!");
         }
       })
     };

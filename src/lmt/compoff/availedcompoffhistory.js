@@ -17,7 +17,7 @@ export default function Availedcompoffhistory() {
 
   React.useEffect(() => {
     compoffservice
-      .getCompoffavaliedlDetails("api/comp_off/avail_compoff/")
+      .getCompoffavaliedlDetails( )
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
@@ -57,7 +57,7 @@ export default function Availedcompoffhistory() {
                   <TableCell align="center">{Compoffdetail.from_date + "to"+ Compoffdetail.to_date}</TableCell>
                   <TableCell align="center">{Compoffdetail.leave_type}</TableCell>
                   <TableCell align="center">{days+1} </TableCell>
-                  <TableCell align="center">{Compoffdetail.total_leaves_t}</TableCell>
+                  <TableCell align="center">{Compoffdetail.level1_approve_or_reject_by}</TableCell>
                  
                   <TableCell align="center">{Compoffdetail.level1_compoffc_status}</TableCell>
                   <TableCell align="center">{Compoffdetail.comment}</TableCell>

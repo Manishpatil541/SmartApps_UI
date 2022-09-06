@@ -8,7 +8,7 @@ export default class LeaveService {
   };
   
   getCompoffDetails = (data) => {
-    return axios.get("api/comp_off/apply_compoff/", data)
+    return axios.get("api/comp_off/applied_compoff_history/", data)
       .then((res) => {
         return res.data;
       });
@@ -26,7 +26,7 @@ export default class LeaveService {
       });
   }
   getCompoffavaliedlDetails = (data) => {
-    return axios.get("api/comp_off/avail_compoff/", data)
+    return axios.get("api/comp_off/availed_compff_history/", data)
       .then((res) => {
         return res.data;
       });

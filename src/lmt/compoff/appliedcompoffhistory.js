@@ -23,7 +23,7 @@ export default function Appliedcompoffhistory() {
 
   function getList() {
     compoffservice
-      .getCompoffDetails("api/comp_off/apply_compoff/")
+      .getCompoffDetails()
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }
@@ -142,7 +142,7 @@ export default function Appliedcompoffhistory() {
                   <TableCell align="center">{Compoffdetail.leave_type}</TableCell>
                    
                   <TableCell align="center">{days+1}</TableCell>
-                  <TableCell align="center">{ }</TableCell>
+                  <TableCell align="center">{Compoffdetail.level1_approve_or_reject_by}</TableCell>
                   <TableCell align="center">{Compoffdetail.level1_compoffc_status}</TableCell>
                   
                   <TableCell align="center">{ result}</TableCell>

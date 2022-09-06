@@ -21,7 +21,8 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import Appliedcompoffhistory from './appliedcompoffhistory'
  
-import Alert from '@mui/material/Alert';
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 const leaveService = new LeaveService();
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -67,7 +68,7 @@ export default function Compoffapply() {
   const [fromdate, setFromdate] = useState(null);
   const [todate, setTodate] = useState(null);
   const [comment, setComment] = useState(null);
-
+  const toast = useContext(ToastContext);
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -126,9 +127,7 @@ export default function Compoffapply() {
           setFromdate("");
           convertDate();
         })
-        .catch((err) => {
-          console.error(err);
-        });
+        toast.showSuccess("CompOff Applied   Succssfully !!!!");
   
  
         setOpen(false);
