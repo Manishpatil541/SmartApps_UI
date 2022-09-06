@@ -51,19 +51,12 @@ export default function Appliedcompoffhistory() {
         }}
       />
       <TableContainer component={Paper}   >
-        {/* <Typography
-          style={{
-           textalign:"center",fontWeight: "600",
-          color:"black"}}
-          gutterbottom
-          variant="h5"
-        >
-          Applied Compoff History
-        </Typography> */}
+         
         <Table sx={{ minWidth: 800 }} aria-label="simple table">
           <TableHead>
             <TableRow sx={{ backgroundColor: "#eceff1" }}>
-               <TableCell>S.No</TableCell> 
+               <TableCell   align="center"
+                sx={{ fontWeight: "600", color: "black" }}>Emp ID</TableCell> 
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
@@ -71,43 +64,43 @@ export default function Appliedcompoffhistory() {
                  Date
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                 Leave Type
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
             Total Levaes
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                 Approve/Rejected By 
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                compoff status
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                   date_of_expiry
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                leave_collapsed
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                  comment
@@ -117,7 +110,7 @@ export default function Appliedcompoffhistory() {
 
           <TableBody>
             {Compoffdetails.map((Compoffdetail) => {
-              console.log("Compoffdetails",Compoffdetails);
+              
               var d = new Date(Compoffdetail.from_date);
               d.setMonth(d.getMonth() + 3);
                

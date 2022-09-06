@@ -21,7 +21,7 @@ export default function Availedcompoffhistory() {
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
-  // console.log(res)
+ 
   return (
     <div style={{position:"relative", top:"80px"}}>
       <Card sx={{ marginRight:"180px"}}>
@@ -32,7 +32,7 @@ export default function Availedcompoffhistory() {
         <Table    >
           <TableHead>
             <TableRow sx={{backgroundColor:"#eceff1"}}>
-            <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>ID</TableCell>
+            <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Emp ID</TableCell>
               <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
               <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
               <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Total Leaves</TableCell>

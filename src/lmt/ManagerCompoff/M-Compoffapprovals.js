@@ -13,7 +13,7 @@ import { Select, TextareaAutosize, TextField } from "@mui/material";
 import Mcompoffleaveapprovals from "./Mcompoffleaveapprovals"
 import Chip from "@mui/material/Chip";
 import Grid from '@mui/material/Grid';
- 
+
 import LeaveService from "../lmtservices";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -26,7 +26,8 @@ import { Container, Typography, Button, FormControl, InputLabel } from "@mui/mat
 import moment from "moment";
 import dayjs from 'dayjs'
 import Fuse from "fuse.js";
-
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -76,6 +77,7 @@ export default function Mcompoff() {
   const [filteredData, setfilteredData] = React.useState([]);
   const [query, setQuery] = React.useState("");
   const [searchField, setSearchField] = useState("");
+  const toast = useContext(ToastContext);
   const [options, setOptions] = React.useState({
     level1_compoffc_status: { choices: [] },
 
@@ -102,6 +104,7 @@ export default function Mcompoff() {
       .getmanagercompoff()
       .then((data) => {
         setOptions(data.options);
+        
 
       })
       .catch((_) => "There was an error fetching data");
@@ -125,8 +128,9 @@ export default function Mcompoff() {
     const data = {
       manager_comment: manager_comment,
       level1_compoffc_status: manager_comment,
+      
     };
-
+ 
     console.log(data)
     leaveService
       .patchManagercompoffcomment(id, data)
@@ -136,6 +140,7 @@ export default function Mcompoff() {
       .catch((err) => {
         console.error(err);
       });
+  alert("Approved Successfully");
   };
 
 
@@ -147,7 +152,7 @@ export default function Mcompoff() {
   };
 
 
-
+   
 
   return (
 
@@ -164,6 +169,7 @@ export default function Mcompoff() {
 
         </Tabs>
       </Box>
+      
       <TabPanel value={value} index={0} style={{ position: "relative", right: "40px" }}>
 
         <Grid className=" " container spacing={2}      >
@@ -269,125 +275,127 @@ export default function Mcompoff() {
           </Grid>
         </Grid>
         {enable === true ?
-        <div>
+          <div>
 
-          <TableContainer component={Paper}  style={{position:"relative",top:"40px"}} >
-            <Table sx={{ minWidth: 800 }} aria-label="simple table">
-              <TableHead>
-                <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell>S.No</TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black" }}
-                  >
-                    From Date
+            <TableContainer component={Paper} style={{ position: "relative", top: "40px" }} >
+              <Table sx={{ minWidth: 800 }} aria-label="simple table">
+                <TableHead>
+                  <TableRow sx={{ backgroundColor: "#eceff1" }}>
+                    <TableCell>S.No</TableCell>
+                    <TableCell
+                      align="center"
+                      sx={{ fontWeight: "600", color: "black" }}
+                    >
+                      From Date
                 </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black" }}
-                  >
-                    To Date
+                    <TableCell
+                      align="center"
+                      sx={{ fontWeight: "600", color: "black" }}
+                    >
+                      To Date
               </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black" }}
-                    style={{ whiteSpace: "nowrap" }}
-                  >
-                    Compoff Requested By
+                    <TableCell
+                      align="center"
+                      sx={{ fontWeight: "600", color: "black" }}
+                      style={{ whiteSpace: "nowrap" }}
+                    >
+                      Compoff Requested By
               </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black" }}
-                    style={{ whiteSpace: "nowrap" }}
-                  >
-                    Employee Id
+                    <TableCell
+                      align="center"
+                      sx={{ fontWeight: "600", color: "black" }}
+                      style={{ whiteSpace: "nowrap" }}
+                    >
+                      Employee Id
               </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black" }}
-                    style={{ whiteSpace: "nowrap" }}
-                  >
-                    CompOff Status
+                    <TableCell
+                      align="center"
+                      sx={{ fontWeight: "600", color: "black" }}
+                      style={{ whiteSpace: "nowrap" }}
+                    >
+                      CompOff Status
               </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black" }}
-                    style={{ whiteSpace: "nowrap" }}
-                  >
-                    Total Days
+                    <TableCell
+                      align="center"
+                      sx={{ fontWeight: "600", color: "black" }}
+                      style={{ whiteSpace: "nowrap" }}
+                    >
+                      Total Days
               </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black" }}
-                    style={{ whiteSpace: "nowrap" }}
-                  >User Comment
+                    <TableCell
+                      align="center"
+                      sx={{ fontWeight: "600", color: "black" }}
+                      style={{ whiteSpace: "nowrap" }}
+                    >User Comment
               </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black" }}
-                  >
-                    Manager Comment
+                    <TableCell
+                      align="center"
+                      sx={{ fontWeight: "600", color: "black" }}
+                    >
+                      Manager Comment
               </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black" }}
-                  >
-                    Action
+                    <TableCell
+                      align="center"
+                      sx={{ fontWeight: "600", color: "black" }}
+                    >
+                      Action
               </TableCell>
 
-                </TableRow>
-              </TableHead>
+                  </TableRow>
+                </TableHead>
 
-              <TableBody>
-                {Compoffdetails.map((Compoffdetail) => {
+                <TableBody>
+                  {Compoffdetails.map((Compoffdetail) => {
 
-                  var d = new Date(Compoffdetail.from_date);
-                  d.setMonth(d.getMonth() + 3);
+                    var d = new Date(Compoffdetail.from_date);
+                    d.setMonth(d.getMonth() + 3);
 
-                  var cc = JSON.stringify(d);
+                    var cc = JSON.stringify(d);
 
-                  var result = cc.substr(1, 10);
-                  const date = new Date(Compoffdetail.from_date);
-                  const date1 = new Date(Compoffdetail.to_date);
-                  var totalseconds = Math.abs(date1 - date) / 1000;
-                  var days = Math.floor(totalseconds / (60 * 60 * 24));
-                  var name = Compoffdetail.employee_name_user.split('@gmail.com');
-
-
-                   
-                  return (
-
-                    <TableRow className="a">
+                    var result = cc.substr(1, 10);
+                    const date = new Date(Compoffdetail.from_date);
+                    const date1 = new Date(Compoffdetail.to_date);
+                    var totalseconds = Math.abs(date1 - date) / 1000;
+                    var days = Math.floor(totalseconds / (60 * 60 * 24));
+                    var name = Compoffdetail.employee_name_user.split('@gmail.com');
 
 
-                      {searchField === Compoffdetail.employee_name_user && Selectstatus === Compoffdetail.level1_compoffc_status ? <>
 
-                        <TableCell align="center">{Compoffdetail.id}</TableCell>
-                        <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
-                        <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
+                    return (
 
-                        <TableCell align="center">{name}</TableCell>
+                      <TableRow className="a">
 
-                        <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
-                        <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
-                        <TableCell align="center">{days + 1}</TableCell>
 
-                        <TableCell align="center">{Compoffdetail.comment}</TableCell>
-                        <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
+                        {searchField === Compoffdetail.employee_name_user && Selectstatus === Compoffdetail.level1_compoffc_status ? <>
 
-                        <TableCell align="center"><div>
-                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px",backgroundColor:"# " }}>Approve</button>
-                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px",backgroundColor:"# " }}>Reject</button>
-                        </div></TableCell>
-                      </> : ''}
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
+                          <TableCell align="center">{Compoffdetail.id}</TableCell>
+                          <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
+                          <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
 
-        </div> : ''}
+                          <TableCell align="center">{name}</TableCell>
+
+                          <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
+                          <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
+                          <TableCell align="center">{days + 1}</TableCell>
+
+                          <TableCell align="center">{Compoffdetail.comment}</TableCell>
+                          <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
+
+                          <TableCell align="center"><div>
+                            <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px", backgroundColor: "# " }}>Approve</button>
+
+
+                            <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px", backgroundColor: "# " }}>Reject</button>
+                          </div></TableCell>
+                        </> : ''}
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </TableContainer>
+
+          </div> : ''}
       </TabPanel>
 
 
@@ -395,9 +403,9 @@ export default function Mcompoff() {
       <TabPanel value={value} index={1} style={{ position: "relative", top: " ", right: "40px" }}  >
 
         <Mcompoffleaveapprovals />
-         
+
       </TabPanel>
-       
+
 
     </Box>
 

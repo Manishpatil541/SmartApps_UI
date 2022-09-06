@@ -106,11 +106,11 @@ export default function Compoffapply() {
      if(dayName==='Monday'||dayName==='Tuesday'||dayName==='Wednesday'||dayName==='Thursday'||dayName==='Friday')
      {
         alert("Please choose different day ,because you have selected working day(s)");
-
+       
      }
      else
      { 
-       window.location.reload( );
+      
       const data = {
         to_date: todate ? convertDate(todate) : "",
         from_date: fromdate ? convertDate(fromdate) : "",
@@ -129,7 +129,11 @@ export default function Compoffapply() {
         .catch((err) => {
           console.error(err);
         });
-    };
+  
+ 
+        setOpen(false);
+      };
+ 
      }
      
 
