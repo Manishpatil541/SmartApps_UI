@@ -112,22 +112,21 @@ export default function LeaveAvailability(props) {
            
             {
               {Leavedetails1.map((Leavedetail1) => {
+
+                if(Leavedetail1.leave_status==='Requested')
+                {
+                    
+                  Requestleave= days_difference;
+                    days_difference=0;
+                }
                 
                 if(Leavedetail1.leave_status==='Approved')
                 {
                      
                     days_difference =days_difference;
-                    
-
                     Requestleave=0;
                 }
-                if(Leavedetail1.leave_status==='Requested')
-                {
-                    
-          
-                  Requestleave= days_difference;
-                    days_difference=0;
-                }
+               
             })}
             }
 
