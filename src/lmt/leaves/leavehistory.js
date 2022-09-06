@@ -59,45 +59,27 @@ export default function LeaveHistory() {
               fontFamily: "raleway Regular",
             }}
           />
-          
+
           <TableContainer component={Paper} className="table">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600"}}
-                  >
+                  <TableCell align="center" sx={{ fontWeight: "600" }}>
                     Leave Type
                   </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600"}}
-                  >
+                  <TableCell align="center" sx={{ fontWeight: "600" }}>
                     From Date
                   </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600"}}
-                  >
+                  <TableCell align="center" sx={{ fontWeight: "600" }}>
                     To Date
                   </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600"}}
-                  >
+                  <TableCell align="center" sx={{ fontWeight: "600" }}>
                     Total Leaves
                   </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600"}}
-                  >
+                  <TableCell align="center" sx={{ fontWeight: "600" }}>
                     Leave Status
                   </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600"}}
-                  >
+                  <TableCell align="center" sx={{ fontWeight: "600" }}>
                     comment
                   </TableCell>
                 </TableRow>
@@ -108,9 +90,19 @@ export default function LeaveHistory() {
                   const date = new Date(Leavedetail.from_date);
                   const date1 = new Date(Leavedetail.to_date);
                   var total_seconds = Math.abs(date1 - date) / 1000;
-                  var days_difference = Math.floor( total_seconds / (60 * 60 * 24));
-                  // console.log("jjjjjjjj",days_difference+1)
-                  
+                  var days_difference = Math.floor(
+                    total_seconds / (60 * 60 * 24)
+                  );
+                 
+                  var sum = 0;
+
+                  for (var i = 0; i < Leavedetails.length; i++) {
+                    sum += parseInt(Leavedetails[i]);
+                  }
+
+                  console.log("sum",sum);
+                  // console.log("sum", days_difference.length);
+
                   return (
                     <TableRow className="a">
                       <TableCell align="center">
@@ -119,13 +111,18 @@ export default function LeaveHistory() {
                       <TableCell align="center">
                         {Leavedetail.from_date}
                       </TableCell>
-                      <TableCell align="center">{Leavedetail.to_date}</TableCell>
                       <TableCell align="center">
-                        {days_difference + 1}</TableCell>
+                        {Leavedetail.to_date}
+                      </TableCell>
+                      <TableCell align="center">
+                        {days_difference + 1}
+                      </TableCell>
                       <TableCell align="center">
                         {Leavedetail.leave_status}
                       </TableCell>
-                      <TableCell align="center">{Leavedetail.comment}</TableCell>
+                      <TableCell align="center">
+                        {Leavedetail.comment}
+                      </TableCell>
                     </TableRow>
                   );
                 })}

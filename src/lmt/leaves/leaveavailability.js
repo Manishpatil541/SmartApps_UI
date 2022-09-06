@@ -38,11 +38,21 @@ export default function LeaveAvailability(props) {
      var total_seconds = Math.abs(date1- date) / 1000;  
        days_difference = Math.floor (total_seconds / (60 * 60 * 24));
        days_difference = days_difference+1;
-       })}
+      
+        
+      
+      })}
       //  console.log("days_difference",days_difference)
       
       //  <Approvalhistory name="result"/>
       //  console.log("mmmmmmmmmm",name)
+      const sum = Leavedetails1.reduce((accumulator, object) => {
+        return accumulator + object.days_difference;
+      }, 0)
+
+      console.log("ooooo",Leavedetails1.length)
+
+       
  
   return (
     <div  style={{}}  className="table2">
@@ -163,7 +173,8 @@ export default function LeaveAvailability(props) {
                   <TableCell align="center">{Leavedetail.leave_type}</TableCell>
                   <TableCell align="center">{Leavedetail.financial_year}</TableCell>
                   <TableCell align="center" > {totalleaves} </TableCell>
-                  <TableCell align="center" >{days_difference }</TableCell>
+                  <TableCell align="center" >{days_difference}</TableCell>
+                 
                   <TableCell align="center">
                   {result}
                   </TableCell>
