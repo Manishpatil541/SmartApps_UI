@@ -155,6 +155,7 @@ function ProjectReport() {
   React.useEffect(() => {
     handleFilterDate();
   }, [projectDetailsData, startDate,toDate ]);
+  
 
   const fuse = new Fuse(filteredData,   {
     keys: ["timesheet_row_id.project_name", "timesheet_row_id.project_id"],

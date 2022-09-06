@@ -23,7 +23,7 @@ export default function CustomerCountGraph() {
     customers: [],
     filteredCustomer: [],
   });
-
+ console.log(state)
   useEffect(() => {
     customerService
       .getCustomerWonDateWiseCount()

@@ -50,22 +50,6 @@ function a11yProps(index) {
   };
 }
 
-function createData(s_no,holiday, date, month, day ) {
-    return { s_no, holiday, date, month, day };
-  }
-  
-  const rows = [
-    createData(1,),
-    // createData(2, "MakarSankranti", 14, "January", "Thursday"),
-    createData(2,),
-    createData(3,),
-    createData(4, ),
-    createData(5,),
-    createData(6, ),
-    createData(7,),
-    createData(8, ),
-    createData(9,),
-  ];
 const leaveService = new LeaveService();
 
   
@@ -100,16 +84,17 @@ export default function Holiday() {
       <Table sx={{ minWidth: 550 }} aria-label="simple table" >
         <TableHead>
           <TableRow sx={{backgroundColor:"#eceff1"}}>
-            <TableCell  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>S.NO</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Holiday</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Date</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Month</TableCell>
-            <TableCell align="right"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Day</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>S.NO</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px"}}>
+              Holiday</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px"}}>Date</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Month</TableCell>
+            <TableCell align="center"  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}>Day</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
         {Leavedetails.map((Leavedetail) => {
-          console.log(Leavedetail.id);
+          // console.log(Leavedetail.id);
        
           var date  = Leavedetail.date.substr(8,9);
           var month  = Leavedetail.date.substr(5,2);
@@ -120,13 +105,13 @@ export default function Holiday() {
       
            return (
             <TableRow> 
-              <TableCell component="th" scope="row">
+              <TableCell align="center">
                 { Leavedetail.id}
               </TableCell>
-              <TableCell align="right">{Leavedetail.holiday}</TableCell>
-              <TableCell align="right">{date}</TableCell>
-              <TableCell align="right">{month}</TableCell>
-              <TableCell align="right">{dayName}</TableCell>
+              <TableCell align="center">{Leavedetail.holiday}</TableCell>
+              <TableCell align="center">{date}</TableCell>
+              <TableCell align="center">{month}</TableCell>
+              <TableCell align="center">{dayName}</TableCell>
             </TableRow>
            )
 })}
