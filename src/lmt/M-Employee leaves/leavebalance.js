@@ -13,9 +13,23 @@ import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import MenuItem from "@mui/material/MenuItem";
 import Balancehistory from './balancehistory'
+import LeaveService from "../lmtservices";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableRow from "@mui/material/TableRow";
 
+const leaveService = new LeaveService();
 export default function Leavebalance() {
   const [age, setAge] = React.useState('');
+  const [Leavedetails, setLeaveDetails] = React.useState([]);
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
 
   const handleChange1 = (event) => {
       setAge(event.target.value);
@@ -50,25 +64,17 @@ export default function Leavebalance() {
         <TextField id="outlined-basic" label="Fristname/Id" 
                     variant="outlined"/> 
         </Grid>
-        {/* <Grid item xs={12} sm={8} xl={0.1} lg={0.2} className="search1">
-            <h6 style={{position:"relative",top:"15px",right:"15px"}}>or</h6>
-        </Grid>
-        <Grid item xs={12} sm={8} xl={2} lg={2}>
-        <TextField  id="outlined-basic" label="Employee Id"
-               variant="outlined" />
-        </Grid> */}
-       
         
         <Grid item xs={12} sm={8} xl={2.2} lg={2.7} sx={{top:"6px",position:"relative"}} >
         <FormControl sx={{ minWidth: 220  }}>
-            <InputLabel size="small">   Select Leave Type </InputLabel>
+            <InputLabel size="small">Select Employee</InputLabel>
              
 
             <Select
                
               value={age}
               
-              label="Project Name"
+              label="Select Employee"
               size="small"
               >
            
@@ -86,19 +92,87 @@ export default function Leavebalance() {
         <Button  
                     //  onClick={()=>setEnable(!enable)}  
                       style={{
-                    //     width:'120px',
                         color:"white",
                         position:"relative",
-                    //     left:"140px",
                        backgroundColor:"#20ad96",
-                    //    height:"40px",
                        top:"6px"
-                    }}>Submit</Button>
+                    }}>Search</Button>
         </Grid>
         
       </Grid>
     </Box>
-            <Balancehistory/>
+    <div style={{position:"relative",top:"80px"}} className="table2">
+ 
+ <TableContainer component={Paper} className="table">
+    
+    <Table>
+      <TableHead>
+        <TableRow style={{ backgroundColor: "#eceff1" }}>
+           
+          <TableCell
+            align="center"
+            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+          >
+            From Date
+          </TableCell>
+          <TableCell
+            align="center"
+            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+          >
+            To Date
+          </TableCell>
+          <TableCell
+            align="center"
+            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+          >
+           Employee Name
+          </TableCell>
+          <TableCell
+            align="center"
+            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+          >
+           Employee Id
+          </TableCell>
+          <TableCell
+            align="center"
+            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+          >
+            Leave Type
+          </TableCell>
+          <TableCell
+            align="center"
+            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+          >
+           Leave Available
+          </TableCell>
+
+        </TableRow>
+      </TableHead>
+       <TableBody>
+         
+       {Leavedetails.map((Leavedetail) => {
+         return(
+                   
+                    <TableRow>
+                        <TableCell  align="center" sx={{ fontSize: "16px"  }}>{Leavedetail.from_date}</TableCell>
+                        <TableCell  align="center" sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
+                        <TableCell  align="center" sx={{ fontSize: "16px" }} >{Leavedetail.employee_name}</TableCell>
+                        <TableCell  align="center" sx={{ fontSize: "16px" }}  >{Leavedetail.id}</TableCell>
+                        <TableCell  align="center" sx={{ fontSize: "16px" }}>{Leavedetail.leave_type}</TableCell>
+                        <TableCell  align="center" sx={{ fontSize: "16px" }}>2</TableCell>
+                        
+                        </TableRow>
+                        )
+                          })}
+                 </TableBody> 
+      </Table>
+      </TableContainer>
+ <Button  variant="outlined"  style={{borderColor:"green",position:"relative",top:"60px ",left:"340px"}}>Approve Selected</Button>
+<Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
+<Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
+
+
+</div>
         </div>
     )
 }

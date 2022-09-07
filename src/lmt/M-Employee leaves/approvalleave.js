@@ -29,6 +29,7 @@ import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import Fuse from "fuse.js";
+
 const leaveService = new LeaveService();
 export default function Approvalleave() {
   const [query, setQuery] = React.useState("");
@@ -38,7 +39,7 @@ export default function Approvalleave() {
   const [value, setValue] = React.useState(0);
   const [enable, setEnable] = React.useState(false);
   const [mleavedetails, setMLeavedetails] = React.useState([]);
-  const [Leavedetails, setLeaveDetails] = React.useState([]);
+  // const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [manager_comment, setcomment] = React.useState("");
   
   const [filteredData, setfilteredData] = React.useState([]);
@@ -55,12 +56,12 @@ export default function Approvalleave() {
     setTodate(newValue);
   };
 
-  React.useEffect(() => {
-    leaveService
-      .getLeaveDetails("api/leave_application/leave-history/")
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
-  }, []);
+  // React.useEffect(() => {
+  //   leaveService
+  //     .getLeaveDetails("api/leave_application/leave-history/")
+  //     .then((res) => setLeaveDetails(res))
+  //     .catch((err) => console.error(err));
+  // }, []);
  
   const postManagercomment = (id) => {
 
@@ -68,8 +69,8 @@ export default function Approvalleave() {
       manager_comment: manager_comment,
       leave_status: manager_comment,
     };
-
     console.log(data)
+
     leaveService
       .patchManagerLeavescomment(id, data)
       .then((_) => {
@@ -106,6 +107,7 @@ export default function Approvalleave() {
     getList();
 
   }, []);
+
   const handleFilterDate = () => {
     let _filteredData = mleavedetails;
     if (Fromdate) {
@@ -138,8 +140,6 @@ export default function Approvalleave() {
  
   return (
     <div>
-       
-
       <Box sx={{ flexGrow: 1, top: "50px", position: "relative" }}>
         <Grid container spacing={2} className="text">
           <Grid item xs={12} sm={8} lg={2} xl={2}>
@@ -284,61 +284,61 @@ export default function Approvalleave() {
           <TableHead>
             <TableRow style={{ backgroundColor: "#eceff1" }}>
                 <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
              Select
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px", }}
               >
                 From Date
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
                 To Date
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
                Leave Requested By
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" ,}}
               >
                 Employee ID
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
                Leave Type
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
                Leave Status
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px", }}
               >
                 Total
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
                 user Comment
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
                 Leave Avail
@@ -350,7 +350,7 @@ export default function Approvalleave() {
                 Manager Comment
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
               >
                 Action
@@ -368,21 +368,21 @@ export default function Approvalleave() {
                         <TableRow>
                           {projectName===Leavedetail.leave_status  ?<> 
                     
-                            <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >{Leavedetail.from_date}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}  >-</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.id}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_type}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_status}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>{days_difference+1}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.comment}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>3</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}><TextField label="comment"  onChange={(e) => setcomment(e.target.value)}/></TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px"  }}>-</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }} >{Leavedetail.from_date}</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }}  >{Leavedetail.employee_name}</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }}>{Leavedetail.id}</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }}>{Leavedetail.leave_type}</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }}>{Leavedetail.leave_status}</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }}>{days_difference+1}</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }}>{Leavedetail.comment}</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }}>3</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px" }}><TextField label="comment"  onChange={(e) => setcomment(e.target.value)}/></TableCell>
                            <TableCell>
                             <div>
-                              <button onClick={() => postManagercomment(Leavedetail.id)} style={{ width: "80px" }}>Approve</button>
-                              <button onClick={() => postManagercomment(Leavedetail.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
+                              <button onClick={() => postManagercomment(Leavedetail.id)} style={{ width: "80px",position:"relative",left:"40px" }}>Approve</button>
+                              <button onClick={() => postManagercomment(Leavedetail.id)} style={{ position: "relative", top: 10, width: "80px",position:"relative",left:"40px" }}>Reject</button>
                             </div>
                           </TableCell>
                           </>  :''}
@@ -398,8 +398,6 @@ export default function Approvalleave() {
     <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
     <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
   
-   
-   
       </div>
   );
 }

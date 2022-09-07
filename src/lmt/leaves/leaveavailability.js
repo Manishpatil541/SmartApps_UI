@@ -36,12 +36,23 @@ export default function LeaveAvailability(props) {
     const  date = new Date(Leavedetail1.from_date);
     const date1 = new Date(Leavedetail1.to_date);
      var total_seconds = Math.abs(date1- date) / 1000;  
-       days_difference = Math.floor (total_seconds / (60 * 60 * 24)); 
-       days_difference =days_difference+1
-       })}
-
+       days_difference = Math.floor (total_seconds / (60 * 60 * 24));
+       days_difference = days_difference+1;
+      
+        
+      
+      })}
+      //  console.log("days_difference",days_difference)
+      
       //  <Approvalhistory name="result"/>
       //  console.log("mmmmmmmmmm",name)
+      const sum = Leavedetails1.reduce((accumulator, object) => {
+        return accumulator + object.days_difference;
+      }, 0)
+
+      console.log("ooooo",Leavedetails1.length)
+
+       
  
   return (
     <div  style={{}}  className="table2">
@@ -54,36 +65,36 @@ export default function LeaveAvailability(props) {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
             <TableRow sx={{ backgroundColor: "#eceff1", fontWeight: "600" }}>
-              <TableCell sx={{ fontWeight: "600", color: "black" }}>
+              <TableCell align="center" sx={{ fontWeight: "600"}}>
                 Leave Type
               </TableCell>
               <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
+                align="center"
+                sx={{ fontWeight: "600"}}
               >
                  Leave Duration
               </TableCell>
               <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
+                align="center"
+                sx={{ fontWeight: "600"}}
               >
                 Total Leaves
               </TableCell>
               <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
+                align="center"
+                sx={{ fontWeight: "600" }}
               >
                 Availed Leaves
               </TableCell>
               <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
+                align="center"
+                sx={{ fontWeight: "600" }}
               >
                 Available Leaves
               </TableCell>
               <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
+                align="center"
+                sx={{ fontWeight: "600"}}
               >
                 Requested Leaves
               </TableCell>
@@ -98,71 +109,77 @@ export default function LeaveAvailability(props) {
              
              
             let totalleaves;
-            let availedleaves;
+         
             let result;
-            // let days_difference1=0;
+            let Requestleave=0;
            
             if(Leavedetail.leave_type==='Earned leave')
             totalleaves=16;
-            availedleaves=0;
+          
             // result=Leavedetail.available_leaves;
-            // result= Leavedetail.available_leaves-days_difference ;
+             result= Leavedetail.available_leaves-days_difference ;
+             console.log('kkkkkkkk',result)
+           
             {
               {Leavedetails1.map((Leavedetail1) => {
-                if(Leavedetail1.leave_status==='Requested'){
-                  result= Leavedetail.available_leaves-days_difference ;
-            }
 
-            if(Leavedetail1.leave_status==='Approved'){
-              result= Leavedetail.available_leaves-days_difference ;
-              
-              availedleaves=days_difference;
-              // days_difference=0;
-
-            }
-        
+                if(Leavedetail1.leave_status==='Requested')
+                {
+                    
+                  Requestleave= days_difference;
+                    days_difference=0;
+                }
+                
+                if(Leavedetail1.leave_status==='Approved')
+                {
+                     
+                    days_difference =days_difference;
+                    Requestleave=0;
+                }
+               
             })}
             }
 
-            if(Leavedetail.leave_type==='Casual leave')
-            totalleaves=5;
-            availedleaves=0;
-            // result=Leavedetail.available_leaves;
-            // result= Leavedetail.available_leaves-days_difference ;
-            {
-              {Leavedetails1.map((Leavedetail1) => {
-                if(Leavedetail1.leave_type==='Casual leave'){
-                if(Leavedetail1.leave_status==='Requested'){
-                  result= Leavedetail.available_leaves-days_difference ;
-            }
+            // if(Leavedetail.leave_type==='Casual leave')
+            // totalleaves=5;
+            // availedleaves=0;
+            // // result=Leavedetail.available_leaves;
+            //  result= Leavedetail.available_leaves-days_difference ;
+           
+            // {
+            //   {Leavedetails1.map((Leavedetail1) => {
+                
+            //     if(Leavedetail1.leave_status==='Approved')
+            //     {
+                     
+            //         days_difference =days_difference;
 
-            if(Leavedetail1.leave_status==='Approved'){
-              result= Leavedetail.available_leaves-days_difference ;
-              
-              availedleaves=days_difference;
-              // days_difference=0;
-
-            }
-          }
-        
-            })}
-            }
+            //         days_difference1=0;
+            //     }
+            //     if(Leavedetail1.leave_status==='Requested')
+            //     {
+                    
           
+            //         days_difference1= days_difference;
+            //         days_difference=0;
+            //     }
+            // })}
+            // }
           
-            
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
-                  <TableCell>{Leavedetail.leave_type}</TableCell>
-                  <TableCell align="right">{Leavedetail.financial_year}</TableCell>
-                  <TableCell align="right"> {totalleaves} </TableCell>
-                  <TableCell align="right">{availedleaves}</TableCell>
-                  <TableCell align="right">
+                  <TableCell align="center">{Leavedetail.leave_type}</TableCell>
+                  <TableCell align="center">{Leavedetail.financial_year}</TableCell>
+                  <TableCell align="center" >{totalleaves}</TableCell>
+                  <TableCell align="center" >{days_difference}</TableCell>
+                 
+                  <TableCell align="center">
                   {result}
                   </TableCell>
-                  <TableCell align="right">
-                    { days_difference }
+                  <TableCell align="center">
+                    {Requestleave}
                   </TableCell>
                 </TableRow>
               );
@@ -171,8 +188,6 @@ export default function LeaveAvailability(props) {
           </TableBody>
         </Table>
       </TableContainer>
-      
-      {/* </Card> */}
     </div>
   );
 }
