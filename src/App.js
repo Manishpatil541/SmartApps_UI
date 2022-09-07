@@ -42,8 +42,8 @@ function App() {
  
   return (
    
-       
-  
+       <>
+    
     
    
     <Provider store={store}>
@@ -69,7 +69,7 @@ function App() {
         </UserProvider>
       </ToastProvider>
     </Provider>
- 
+ </>
   );
 }
 

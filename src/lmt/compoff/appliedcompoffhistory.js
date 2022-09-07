@@ -9,18 +9,33 @@ import Paper from "@mui/material/Paper";
 import { Card, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
 import Chip from "@mui/material/Chip";
-
+import DeleteIcon from '@mui/icons-material/Delete';
+import IconButton from '@mui/material/IconButton';
+import axios from "../../axiosInstance";
+import Tooltip from '@mui/material/Tooltip';
 const compoffservice = new LeaveService();
 export default function Appliedcompoffhistory() {
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
 
   React.useEffect(() => {
+    getList() ;
+  }, [ ]);
+
+  function getList() {
     compoffservice
-      .getCompoffDetails("api/comp_off/apply_compoff/")
+      .getCompoffDetails()
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
-  }, []);
-  // console.log(res)
+  }
+  function deleteuser  (id)  {
+   
+    return axios.delete(`api/comp_off/apply_compoff/${id}`)
+      .then((res) => {
+        getList();
+        return res.data;
+       
+      });
+  };
   return (
     <div style={{position:"relative", top:"80px"}}>
       <Card  className="mcompofftab" >
@@ -36,19 +51,12 @@ export default function Appliedcompoffhistory() {
         }}
       />
       <TableContainer component={Paper}   >
-        {/* <Typography
-          style={{
-           textalign:"center",fontWeight: "600",
-          color:"black"}}
-          gutterbottom
-          variant="h5"
-        >
-          Applied Compoff History
-        </Typography> */}
+         
         <Table sx={{ minWidth: 800 }} aria-label="simple table">
           <TableHead>
             <TableRow sx={{ backgroundColor: "#eceff1" }}>
-               <TableCell>S.No</TableCell> 
+               <TableCell   align="center"
+                sx={{ fontWeight: "600", color: "black" }}>Emp ID</TableCell> 
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
@@ -56,43 +64,43 @@ export default function Appliedcompoffhistory() {
                  Date
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                 Leave Type
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
             Total Levaes
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                 Approve/Rejected By 
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                compoff status
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                   date_of_expiry
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                leave_collapsed
               </TableCell>
               <TableCell
-                align="right"
+                align="center"
                 sx={{ fontWeight: "600", color: "black" }}
               >
                  comment
@@ -113,7 +121,15 @@ export default function Appliedcompoffhistory() {
               const  date1  =  new Date(Compoffdetail.to_date);
               var totalseconds =  Math.abs(date1-date)/1000;
               var days = Math.floor(totalseconds/(60*60*24));
-               
+              
+              if(Compoffdetail.level1_compoffc_status==='Approved')
+              {
+                Compoffdetail.level1_compoffc_status="Pending"
+              }
+              if(Compoffdetail.level2_compoffc_status==='Approved')
+              {
+                Compoffdetail.level1_compoffc_status="Approved"
+              }
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }} >
@@ -126,13 +142,22 @@ export default function Appliedcompoffhistory() {
                   <TableCell align="center">{Compoffdetail.leave_type}</TableCell>
                    
                   <TableCell align="center">{days+1}</TableCell>
-                  <TableCell align="center">{ }</TableCell>
+                  <TableCell align="center">{Compoffdetail.level1_approve_or_reject_by}</TableCell>
                   <TableCell align="center">{Compoffdetail.level1_compoffc_status}</TableCell>
                   
                   <TableCell align="center">{ result}</TableCell>
                   <TableCell align="center">{Compoffdetail.leave_collapsed}</TableCell>
                 
-                  <TableCell align="center">{Compoffdetail.comment}</TableCell>
+                  <TableCell align="center">
+                  
+                  {Compoffdetail.comment}
+                  
+                  <Tooltip title="Delete">
+                    <IconButton aria-label="delete" onClick={()=>deleteuser(Compoffdetail.id)}>
+                    <DeleteIcon />
+                  </IconButton>
+                  </Tooltip>
+                  </TableCell>
                    
                     </TableRow>
               );

@@ -33,7 +33,8 @@ import Paper from "@mui/material/Paper";
 import moment from "moment";
 import dayjs from 'dayjs' 
 import Fuse from "fuse.js";
-
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 const leaveService = new LeaveService();
 function MForgotSwipe() {
  
@@ -47,7 +48,9 @@ function MForgotSwipe() {
   const [Selectstatus, setStatus] = React.useState("");
   const [manager_comment, setcomment] = React.useState("");
   const [name, setName] = React.useState(null);
-
+  const [Approved, setApproved] = React.useState("Approved");
+  const [Rejeted, setRejected] = React.useState("Rejected");
+  const toast = useContext(ToastContext);
   const [options, setOptions] = React.useState({
     swipe_type: { choices: [] },
     status: { choices: [] },
@@ -57,7 +60,7 @@ function MForgotSwipe() {
  
   let newDate = moment(Fromdate).format("YYYY-MM-DD");
   let newDate1 = moment(Todate).format("YYYY-MM-DD");
-
+console.log("")
   const handleChange1 = (newValue) => {
     setFromdate(newValue);
   };
@@ -70,7 +73,7 @@ function MForgotSwipe() {
       .getMforgotswipe()
       .then((data) => {
         setOptions(data.options);
-        console.log("swipetype",data.options);
+     
       })
       .catch((_) => "There was an error fetching data");
   };
@@ -95,13 +98,12 @@ function MForgotSwipe() {
   React.useEffect(() => {
     getList();
 
-  }, []);
-
+  }, [ ]);
+ 
   const postManagercomment = (id) => {
-
-    const data = {
+        const data = {
       manager_comment: manager_comment,
-      status: manager_comment,
+      status: Approved ,
     };
 
     console.log(data)
@@ -110,30 +112,27 @@ function MForgotSwipe() {
       .then((_) => {
         setcomment("");
       })
-      .catch((err) => {
-        console.error(err);
-      });
+      toast.showSuccess("Approved Succssfull");
   };
+  const postManagercomment1 = (id) => {
+    const data = {
+  manager_comment: manager_comment,
+  status: Rejeted ,
+};
 
-  const handleFilterDate = () => {
-    let _filteredData = mforgotswipe;
-    if (Fromdate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.from_date).isAfter(dayjs(Fromdate))
-      );
-    }
-    if (Todate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.from_date).isBefore(dayjs(Todate) + 1)
-      );
-    }
-    setfilteredData(_filteredData);
-  };
-  React.useEffect(() => {
-    handleFilterDate();
-  }, [ Fromdate,Todate ]);
+console.log(data)
+leaveService
+  .patchManagercomment(id, data)
+  .then((_) => {
+    setcomment("");
+  })
+  toast.showError("Rejected Succssfull");
+};
 
-  console.log("ForgotswipefilteredData",filteredData);
+  
+ 
+
+ 
   return (
 
     <div>
@@ -297,64 +296,65 @@ function MForgotSwipe() {
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
-                  <TableCell>S.No</TableCell>
+                  <TableCell align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}>S.No</TableCell>
                   <TableCell
-                    align="left"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap" }}
                   >
                     Employee Name
      </TableCell>
                   <TableCell
-                    align="left"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px",whiteSpace:"nowrap"  }}
                   >
                     Swipe Type
      </TableCell>
                   <TableCell
-                    align="left"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                   >
                     In Date
      </TableCell>
                   <TableCell
-                    align="left"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" ,whiteSpace:"nowrap" }}
                   >
                     In Time
      </TableCell>
                   <TableCell
-                    align="left"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" ,whiteSpace:"nowrap" }}
                   >
                     Out Date
      </TableCell>
                   <TableCell
-                    align="left"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" ,whiteSpace:"nowrap" }}
                   >
                     Out Time
      </TableCell>
 
                   <TableCell
-                    align="left"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" ,whiteSpace:"nowrap" }}
                   >
                     User Comment
      </TableCell>
                   <TableCell
-                    align="left"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                   >
                     Status
      </TableCell>
                   <TableCell
-                    align="left"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                   >
                     Manager Comment
      </TableCell>
                   <TableCell
-                    align="left"
+                    align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                   >
                     Action
@@ -365,7 +365,7 @@ function MForgotSwipe() {
 
               <TableBody>
 
-                {filteredData.map((forgotswipe) => {
+                {mforgotswipe.map((forgotswipe) => {
                   var outime, outdate, intime, indate;
 
                   if (forgotswipe.intime === null) {
@@ -385,25 +385,29 @@ function MForgotSwipe() {
                     outdate = forgotswipe.outtime.substr(11, 8).split('+05:30');
                   }
 
-                  var name = forgotswipe.employee_name_user.split('@gmail.com');
+
+             var name = forgotswipe.employee_name_user.split('@gmail.com');
+
+               
                   return (
                     <TableRow className="a">
+                      
                        {SelectType===forgotswipe.swipe_type &&  Selectstatus===forgotswipe.status ?<> 
-                          <TableCell align="left">{forgotswipe.id}</TableCell>
-                          <TableCell align="left">{name}</TableCell>
-                          <TableCell align="left">{forgotswipe.swipe_type}</TableCell>
-                          <TableCell align="left" style={{ whiteSpace: "nowrap" }}>{intime}</TableCell>
-                          <TableCell align="left">{indate}</TableCell>
-                          <TableCell align="left">{outime}</TableCell>
-                          <TableCell align="left">{outdate}</TableCell>
-                          <TableCell align="left">{forgotswipe.user_comment}</TableCell>
-                          <TableCell align="left">{forgotswipe.status}</TableCell>
-                          <TableCell align="left"><TextField label="  Manager Comment" onChange={(e) => setcomment(e.target.value)} /></TableCell>
-                          <TableCell align="left">
+                          <TableCell align="center">{forgotswipe.id}</TableCell>
+                          <TableCell align="center">{name}</TableCell>
+                          <TableCell align="center">{forgotswipe.swipe_type}</TableCell>
+                          <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{intime}</TableCell>
+                          <TableCell align="center">{indate}</TableCell>
+                          <TableCell align="center">{outime}</TableCell>
+                          <TableCell align="center">{outdate}</TableCell>
+                          <TableCell align="center">{forgotswipe.user_comment}</TableCell>
+                          <TableCell align="center">{forgotswipe.status}</TableCell>
+                          <TableCell align="center"><TextField label=" " onChange={(e) => setcomment(e.target.value)} /></TableCell>
+                          <TableCell align="center">
                            
                             <div>
-                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ width: "80px" }}>Approve</button>
-                              <button onClick={() => postManagercomment(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
+                              <button onClick={() => postManagercomment(forgotswipe.id)}   style={{ width: "80px" }} value={Approved}  >Approve</button>
+                              <button onClick={() => postManagercomment1(forgotswipe.id)} style={{ position: "relative", top: 10, width: "80px" }}value={Rejeted}  >Reject</button>
                             </div>
                           </TableCell>
                         </>  :''}

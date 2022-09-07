@@ -7,11 +7,30 @@ export default class LeaveService {
     return axios.get(`${params}`).then((res) => res.data);
   };
   
-  getCompoffDetails = (params) => {
-    return axios.get(`${params}`)
-    .then((res) => res.data);
-  };
-
+  getCompoffDetails = (data) => {
+    return axios.get("api/comp_off/applied_compoff_history/", data)
+      .then((res) => {
+        return res.data;
+      });
+  }
+  getCompoffDetails1 = (data) => {
+    return axios.get("api/comp_off/avail_compoff/", data)
+      .then((res) => {
+        return res.data;
+      });
+  }
+  getCompoffavailabelDetails = (data) => {
+    return axios.get("api/comp_off/compoff_availability/", data)
+      .then((res) => {
+        return res.data;
+      });
+  }
+  getCompoffavaliedlDetails = (data) => {
+    return axios.get("api/comp_off/availed_compff_history/", data)
+      .then((res) => {
+        return res.data;
+      });
+  }
   getHolidayDetails = (params) => {
 
     return axios.get(`${params}`).then((res) => res.data);
@@ -203,24 +222,32 @@ export default class LeaveService {
         return res.data;
       });
   };
+  
   patchManagercompoffcomment = (id, data) => {
     return axios.patch(`api/comp_off/apply_compoff/${id}/`,data)
       .then((res) => {
         return res.data;
       });
   };
-  patchManagerLeavescomment = (id, data) => {
-    return axios.patch(`api/leave_application/leave-apply/${id}/`,data)
+
+  patchManagerLeaveApproval = (id, data) => {
+    return axios.patch(`api/comp_off/avail_compoff/${id}/`,data)
       .then((res) => {
         return res.data;
       });
   };
 
-  getmanagerleaves = (data) => {
-    return axios.get("api/leave_application/leave-apply/", data)
+
+  patchCEOcompoffstatus = (id, data) => {
+    return axios.patch(`api/comp_off/apply_compoff/${id}/`,data)
       .then((res) => {
         return res.data;
       });
   };
-   
+  getEmplyeesearch = (data) => {
+    return axios.get("api/employee_search/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
 }

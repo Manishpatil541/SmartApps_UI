@@ -17,52 +17,50 @@ export default function Availedcompoffhistory() {
 
   React.useEffect(() => {
     compoffservice
-      .getCompoffDetails("api/comp_off/availed_compff_history/")
+      .getCompoffavaliedlDetails( )
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
-  // console.log(res)
+ 
   return (
     <div style={{position:"relative", top:"80px"}}>
       <Card sx={{ marginRight:"180px"}}>
        <Chip label=" Availed Compoff History" variant="outlined"  style={{marginLeft:"37%",width:"270px",
       marginBottom:"10px",fontSize:"20px",fontWeight:"600"}}/>
       <TableContainer component={Paper}  >
-        {/* <Typography
-          style={{ padding: 5,
-          textalign:"center",fontWeight: "600",
-          color:"black"}}
-          gutterbottom
-          variant="h5"
-        >
-          Availed Compoff History
-        </Typography> */}
+         
         <Table    >
           <TableHead>
             <TableRow sx={{backgroundColor:"#eceff1"}}>
-              {/* <TableCell>ID</TableCell> */}
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Total Leaves</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>Approve/Rejected by</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600" ,color:"black"}}>Compoff Status</TableCell>
-              <TableCell align="left" sx={{ fontWeight: "600",color:"black" }}>comment</TableCell>
+            <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Emp ID</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Date</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Leave Type</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Total Leaves</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>Approve/Rejected by</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600" ,color:"black"}}>Compoff Status</TableCell>
+              <TableCell align="center" sx={{ fontWeight: "600",color:"black" }}>comment</TableCell>
             </TableRow>
           </TableHead>
 
           <TableBody>
             {Compoffdetails.map((Compoffdetail) => {
+               const  date  =  new Date(Compoffdetail.from_date);
+               const  date1  =  new Date(Compoffdetail.to_date);
+               var totalseconds =  Math.abs(date1-date)/1000;
+               var days = Math.floor(totalseconds/(60*60*24));
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
-                  {/* <TableCell>
-                    {Compoffdetail.id}
-                  </TableCell> */}
-                  <TableCell align="left">{Compoffdetail.date}</TableCell>
-                  <TableCell align="left">{Compoffdetail.total_leaves}</TableCell>
-                  <TableCell align="left">{Compoffdetail.compoffc_status}</TableCell>
-                  <TableCell align="left">{Compoffdetail.comment}</TableCell>
+                   <TableCell align="center">{Compoffdetail.id}</TableCell>
+               
+                  <TableCell align="center">{Compoffdetail.from_date + "to"+ Compoffdetail.to_date}</TableCell>
+                  <TableCell align="center">{Compoffdetail.leave_type}</TableCell>
+                  <TableCell align="center">{days+1} </TableCell>
+                  <TableCell align="center">{Compoffdetail.level1_approve_or_reject_by}</TableCell>
+                 
+                  <TableCell align="center">{Compoffdetail.level1_compoffc_status}</TableCell>
+                  <TableCell align="center">{Compoffdetail.comment}</TableCell>
                 </TableRow>
               );
             })}

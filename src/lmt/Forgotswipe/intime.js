@@ -19,6 +19,9 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
 import { blue } from '@mui/material/colors';
+import Swipe  from './Forgotswipe';  
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
     padding: theme.spacing(2),
@@ -63,10 +66,11 @@ export default function InTime() {
   const [intime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
   const [swipe_type, setswipe_type] = useState("In Time");
-
-  
+  const toast = useContext(ToastContext);
+   
   const handleClickOpen = () => {
     setOpen(true);
+     
      
   };
   const handleClose = () => {
@@ -75,9 +79,10 @@ export default function InTime() {
   const handleChange1 = (newValue) => {
     setIntime(newValue);
   };
-
+  
  
   const onSubmitHandle = () => {
+    // window.location.reload( )  
     const data = {
       intime:intime,
       swipe_type:swipe_type,
@@ -90,16 +95,18 @@ export default function InTime() {
         setIntime("");
         setcomment("");
       })
-      .catch((err) => {
-        console.error(err);
-      });
+      toast.showSuccess("In Time Applied Succssfully");
+      
   };
   const handleClickClose = () => {
     setOpen(false);
   };
-  return (
-    <div   >
+
    
+  return (
+    
+    <div   >
+     
    <Button    
    style={{
    height:"40px",
@@ -111,7 +118,7 @@ export default function InTime() {
    whiteSpace:"nowrap",
    fontFamily: 'Raleway  Regular',
    color:"white", 
-   backgroundColor:"#57c4be"}} onClick={handleClickOpen}>
+   backgroundColor:"#57C4BE"}} onClick={handleClickOpen}  >
           IN-TIME
       </Button>
       <BootstrapDialog
@@ -162,7 +169,7 @@ export default function InTime() {
                 value={comment}
                 onChange={(e) => setcomment(e.target.value)}
               />
-               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
+               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle}    >Send for Approval</Button>
                <Button 
             autoFocus
             onClick={handleClickClose}

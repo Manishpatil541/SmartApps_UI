@@ -7,71 +7,76 @@ import MenuItem from "@mui/material/MenuItem";
 import InputLabel from "@mui/material/InputLabel";
 import Card from "@mui/material/Card";
 import FormControl from "@mui/material/FormControl"
-function EmpolyeeSearch()
+ 
+import axios from "../../axiosInstance";
+import LeaveService from "../lmtservices";
+ 
+import   { useState } from 'react';
+ 
+const leaveService = new LeaveService();
+function EmpolyeeSearch( )
 {
-    const [projectName, setProjectName] = React.useState("");
-    const [input, setInput] = React.useState("");
-    
-    console.log("input "+input)
+  const [searchField, setSearchField] = useState("");
+  const [query, setQuery] = React.useState("");
+  const [EmpolyeeSearch, setEmpolyeeSearch] = React.useState([]);
+  const [filteredData, setfilteredData] = React.useState([]);
+  React.useEffect(() => {
+    getList();
+  }, []);
+  function getList() {
+      leaveService
+    .getEmplyeesearch("api/employee_search/")
+    .then((res) => setEmpolyeeSearch(res))
+    .catch((err) => console.error(err));
+  } 
+
+  console.log("searchField",searchField);
+  const handleChange = e => {
+    setSearchField(e.target.value);
+  };
+ 
+   
+ 
+   
     return(
-        <div>
 
-<Card
-        style={{
-          maxWidth: 340,
-          padding: "20px 5px",
-          margin: "40px auto",
-         backgroundColor:"#f5f5f5"
-        }}
-      >
-        <Box
-          component="form"
-          sx={{
-            "& > :not(style)": {
-              m: 0,
-              width: "96%",
-              marginLeft: "1ch",
-              marginTop: "2ch"
-            }
-          }}
-        > 
- 
+      
+    <div style={{marginTop:"100px" }}> 
+
+ <h1>Employee Search</h1>
+   
+ <TextField
+ label="search employee"
+ onChange = {handleChange}
+ />
   
-      <TextField id="outlined-basic" label="Search Employee" variant="outlined"  onChange={(e) => setInput(e.target.value)} />
-      <Button  variant="contained" color="primary" >Search</Button>
-      <FormControl sx={{ m: 1, minWidth: 100 }}>
-            <InputLabel
-              id="demo-simple-select-helper-label"
-             
-            >
-              Select Employee
-            </InputLabel>
-
-            <Select
-              labelId="demo-simple-select-helper-label"
-              id="demo-simple-select-helper"
-              value={projectName}
-              
-              label="Project Name"
-              size="small"
-              onChange={e => setProjectName(e.target.value)}
-               
-            >
-        
-              <MenuItem value=""></MenuItem>
-              <MenuItem  value={input} ></MenuItem>
-               
-              <MenuItem ></MenuItem>
-               
-              <MenuItem ></MenuItem>
-              <MenuItem ></MenuItem>
-            </Select>
-          </FormControl>
-          </Box>
-      </Card>
- </div>
  
+{EmpolyeeSearch.map((forgotswipe)=>{
+  if(searchField===forgotswipe.username )
+     {
         
-    )
+      
+       return(
+ 
+       <>
+      <Box style={{position:"relative",top:"140px",backgroundColor:"#f2f2f2" }}>
+      <p style={{display:"block"}}>Employee ID:{forgotswipe.id}</p>
+      <p style={{display:"block"}}>Name:{forgotswipe.username}</p>
+      <p style={{display:"block"}}>Blood Group:{forgotswipe.blood_group}</p>
+      <p style={{display:"block"}}>Reporting Manager:{forgotswipe.reports_to}</p>
+      <p style={{display:"block"}}>Location:{"India"}</p>
+      <p style={{display:"block"}}>Employee Email:{forgotswipe.email}</p>
+      <p style={{display:"block"}}>Contact  No:{forgotswipe.email}</p>
+      </Box> </>);
+     }
+  
+ 
+})}
+ 
+
+</div>
+); 
+        
+     
 }
 export default EmpolyeeSearch

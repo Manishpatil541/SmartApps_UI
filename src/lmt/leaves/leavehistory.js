@@ -61,7 +61,7 @@ export default function LeaveHistory() {
           />
 
           <TableContainer component={Paper} className="table">
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <Table sx={{ minWidth: 650 }} aria-label="simple table" id="myTable">
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
                   <TableCell align="center" sx={{ fontWeight: "600" }}>
