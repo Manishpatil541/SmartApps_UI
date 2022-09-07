@@ -97,7 +97,7 @@ export default function LeaveHistory() {
                   var sum = 0;
 
                   for (var i = 0; i < Leavedetails.length; i++) {
-                    sum += parseInt(Leavedetails[i]);
+                    sum += parseInt(days_difference[i]);
                   }
 
                   console.log("sum",sum);

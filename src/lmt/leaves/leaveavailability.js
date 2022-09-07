@@ -172,7 +172,7 @@ export default function LeaveAvailability(props) {
                 >
                   <TableCell align="center">{Leavedetail.leave_type}</TableCell>
                   <TableCell align="center">{Leavedetail.financial_year}</TableCell>
-                  <TableCell align="center" > {totalleaves} </TableCell>
+                  <TableCell align="center" >{totalleaves}</TableCell>
                   <TableCell align="center" >{days_difference}</TableCell>
                  
                   <TableCell align="center">
