@@ -11,7 +11,7 @@ import TextareaAutosize from "@mui/material/TextareaAutosize";
 import Button from "@mui/material/Button";
 import LeaveService from "../lmtservices";
 import moment from "moment";
-
+import Chip from "@mui/material/Chip"
 
 const leaveService = new LeaveService();
 export default function Item() {
@@ -179,7 +179,27 @@ export default function Item() {
 
   // console.log("total",total)
   
+  var curr = new Date; // get current date
+  var first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
+  var last = first + 7; // last day is the first day + 6
+  
+  var firstday = new Date(curr.setDate(first+1)).toUTCString();
+  var seconday = new Date(curr.setDate(first+2)).toUTCString();
+  var thirday = new Date(curr.setDate(first+3)).toUTCString();
+  var fourth = new Date(curr.setDate(first+4)).toUTCString();
+  var fifth = new Date(curr.setDate(first+5)).toUTCString();
+  var sixth = new Date(curr.setDate(first+6)).toUTCString();
 
+  var seventh = new Date(curr.setDate(first+7)).toUTCString();
+
+
+  var mondays = firstday.substr(5,12);
+  var tuesdays = seconday.substr(5,12);
+  var wednesdays = thirday.substr(5,12);
+   var thursdays = fourth.substr(5,12);
+  var fridays = fifth.substr(5,12);
+  var saturdays = sixth.substr(5,12);
+  var sundays = seventh.substr(5,12);
   return (
     <div style={{ top: "20px", position: "relative" }}>
       <TableContainer
@@ -259,119 +279,62 @@ export default function Item() {
                 status
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "35px" }}
                 // value={monday2}
                 // onChange={(e) => setMonday2(e.target.value)}
               >
-                monday
-                <TextField sx={{width:"140px",position:"relative",right:"40px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date1}
-                  onChange={(e) => setDate1(e.target.value)}
-                />
+                mon 
+                <p style={{whiteSpace:"nowrap"}}>{mondays}</p>
               </TableCell>
               
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "35px" }}
-                // value={tuesday2}
-                // onChange={(e) => setTuesday2(e.target.value)}
+               
               >
-                tuesday
-                <TextField sx={{width:"140px",position:"relative",right:"40px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date2}
-                  onChange={(e) => setDate2(e.target.value)}
-                />
+                tues 
+                 <p style={{whiteSpace:"nowrap"}}>{tuesdays}</p>
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={wednesday2}
-                // onChange={(e) => setWednesday2(e.target.value)}
+                
               >
-                wednesday
-                <TextField sx={{width:"140px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date3}
-                  onChange={(e) => setDate3(e.target.value)}
-                />
+                wed 
+                <p style={{whiteSpace:"nowrap"}}>{wednesdays}</p>
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={thursday2}
-                // onChange={(e) => setThursday2(e.target.value)}
+               
               >
-                thursday
-                <TextField sx={{width:"140px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date4}
-                  onChange={(e) => setDate4(e.target.value)}
-                />
+                thu 
+                <p style={{whiteSpace:"nowrap"}}>{thursdays}</p>
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={friday2}
-                // onChange={(e) => setFriday2(e.target.value)}
+              
               >
-                friday
-                <TextField sx={{width:"140px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date5}
-                  onChange={(e) => setDate5(e.target.value)}
-                />
+                fri 
+                <p style={{whiteSpace:"nowrap"}}>{fridays}</p>
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={saturday2}
-                // onChange={(e) => setSaturday2(e.target.value)}
+               
               >
-                saturday
-                <TextField sx={{width:"140px"}}
-                disabled
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  // value={date6}
-                  // onChange={(e) => setDate6(e.target.value)}
-                />
+                sat 
+                <p style={{whiteSpace:"nowrap"}}>{saturdays}</p>
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={sunday2}
-                // onChange={(e) => setSunday2(e.target.value)}
+       
               >
-                sunday
-                <TextField sx={{width:"140px"}}
-                 disabled
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  // value={date7}
-                  // onChange={(e) => setDate7(e.target.value)}
-                />
+                sun 
+                <p style={{whiteSpace:"nowrap"}}>{sundays}</p>
               </TableCell>
               <TableCell
                 align="center"
