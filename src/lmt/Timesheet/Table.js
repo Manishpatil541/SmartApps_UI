@@ -4,10 +4,9 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import Field from "./field";
+import Field from "./ColorBox";
 import { DataGrid } from "@mui/x-data-grid";
-import Item from './item'
-import Item2 from './item2'
+import TimeSheetTable from './TimeSheetTable'
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -42,9 +41,21 @@ function a11yProps(index) {
   };
 }
 
+var curr = new Date; // get current date
+
+var first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
+
+var last = first + 7; // last day is the first day + 6
+
+var firstday = new Date(curr.setDate(first+1)).toUTCString();
+var seventh = new Date(curr.setDate(first+7)).toUTCString();
+
+var sundays = seventh.substr(5,12);
+var mondays = firstday.substr(5,12);
 
 
-export default function Date() {
+
+export default function Table() {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -59,7 +70,7 @@ export default function Date() {
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          <Tab label="04/02/2022 to 10/07/2022" {...a11yProps(0)} />
+          <Tab label={mondays+"-"+"to"+"-"+ sundays} {...a11yProps(0)} />
           {/* <Tab label="Item Two" {...a11yProps(1)} /> */}
           {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
         </Tabs>
@@ -67,13 +78,7 @@ export default function Date() {
 
       <TabPanel value={value} index={0}>
         <Field />
-        <Item/>
-      </TabPanel>
-      <TabPanel value={value} index={1}>
-        {/* <Item2/> */}
-      </TabPanel>
-      <TabPanel value={value} index={2}>
-        Item Three
+        <TimeSheetTable/>
       </TabPanel>
     </Box>
   );

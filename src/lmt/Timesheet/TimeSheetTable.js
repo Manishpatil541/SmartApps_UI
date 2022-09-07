@@ -14,7 +14,7 @@ import moment from "moment";
 
 
 const leaveService = new LeaveService();
-export default function Item() {
+export default function TimeSheetTable() {
   // const [Leavedetails, setLeaveDetails] = React.useState([]);
 
   const [project, setProject] = useState("");
@@ -141,15 +141,7 @@ export default function Item() {
         setWednesday("");
         setThursday("");
         setFriday("");
-        // setSaturday("");
-        // setSunday("");
-        // setMonday1("");
-        // setTuesday1("");
-        // setWednesday1("");
-        // // setThursday1("");
-        // setFriday1("");
-        // setSaturday1("");
-        // setSunday1("");
+        
         setDate1("");
         setDate2("");
         setDate3("");
@@ -179,6 +171,63 @@ export default function Item() {
 
   // console.log("total",total)
   
+ 
+
+var curr = new Date; // get current date
+
+
+var first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
+
+
+var last = first + 7; // last day is the first day + 6
+
+
+ 
+
+
+var firstday = new Date(curr.setDate(first+1)).toUTCString();
+
+
+var seconday = new Date(curr.setDate(first+2)).toUTCString();
+
+
+var thirday = new Date(curr.setDate(first+3)).toUTCString();
+
+
+var fourth = new Date(curr.setDate(first+4)).toUTCString();
+
+
+var fifth = new Date(curr.setDate(first+5)).toUTCString();
+
+
+var sixth = new Date(curr.setDate(first+6)).toUTCString();
+
+ 
+
+var seventh = new Date(curr.setDate(first+7)).toUTCString();
+
+ 
+
+var mondays = firstday.substr(5,12);
+
+
+var tuesdays = seconday.substr(5,12);
+
+
+var wednesdays = thirday.substr(5,12);
+
+
+var thursdays = fourth.substr(5,12);
+
+
+var fridays = fifth.substr(5,12);
+
+
+var saturdays = sixth.substr(5,12);
+
+
+var sundays = seventh.substr(5,12);
+  
 
   return (
     <div style={{ top: "20px", position: "relative" }}>
@@ -189,7 +238,7 @@ export default function Item() {
       >
         <Table>
           <TableHead>
-            <TableRow style={{ backgroundColor: "#eceff1" }}>
+            <TableRow  sx={{height:"60px" }}  style={{ backgroundColor: "#eceff1" }}>
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "50px" }}
@@ -259,37 +308,29 @@ export default function Item() {
                 status
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "35px" }}
                 // value={monday2}
                 // onChange={(e) => setMonday2(e.target.value)}
               >
-                monday
-                <TextField sx={{width:"140px",position:"relative",right:"40px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date1}
-                  onChange={(e) => setDate1(e.target.value)}
-                />
+                Monday
+                <p style={{whiteSpace:"nowrap"}}>
+                {mondays}
+                </p>
+                
               </TableCell>
               
               <TableCell
-                align="left"
+                align="center"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "35px" }}
                 // value={tuesday2}
                 // onChange={(e) => setTuesday2(e.target.value)}
               >
-                tuesday
-                <TextField sx={{width:"140px",position:"relative",right:"40px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date2}
-                  onChange={(e) => setDate2(e.target.value)}
-                />
+                Tuesday
+                <p style={{whiteSpace:"nowrap"}}>
+                {tuesdays}
+                </p>
+                
               </TableCell>
               <TableCell
                 align="center"
@@ -297,15 +338,11 @@ export default function Item() {
                 // value={wednesday2}
                 // onChange={(e) => setWednesday2(e.target.value)}
               >
-                wednesday
-                <TextField sx={{width:"140px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date3}
-                  onChange={(e) => setDate3(e.target.value)}
-                />
+                Wednesday
+                <p>
+                {wednesdays}
+                </p>
+               
               </TableCell>
               <TableCell
                 align="center"
@@ -314,14 +351,10 @@ export default function Item() {
                 // onChange={(e) => setThursday2(e.target.value)}
               >
                 thursday
-                <TextField sx={{width:"140px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date4}
-                  onChange={(e) => setDate4(e.target.value)}
-                />
+                <p>
+                {thursdays}
+                </p>
+               
               </TableCell>
               <TableCell
                 align="center"
@@ -330,14 +363,10 @@ export default function Item() {
                 // onChange={(e) => setFriday2(e.target.value)}
               >
                 friday
-                <TextField sx={{width:"140px"}}
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  value={date5}
-                  onChange={(e) => setDate5(e.target.value)}
-                />
+                <p>
+                {fridays}
+                </p>
+               
               </TableCell>
               <TableCell
                 align="center"
@@ -346,15 +375,10 @@ export default function Item() {
                 // onChange={(e) => setSaturday2(e.target.value)}
               >
                 saturday
-                <TextField sx={{width:"140px"}}
-                disabled
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  // value={date6}
-                  // onChange={(e) => setDate6(e.target.value)}
-                />
+                <p>
+                {saturdays}
+                </p>
+               
               </TableCell>
               <TableCell
                 align="center"
@@ -363,15 +387,10 @@ export default function Item() {
                 // onChange={(e) => setSunday2(e.target.value)}
               >
                 sunday
-                <TextField sx={{width:"140px"}}
-                 disabled
-                  id="outlined-basic"
-                  variant="outlined"
-                  type="date"
-                  label=" "
-                  // value={date7}
-                  // onChange={(e) => setDate7(e.target.value)}
-                />
+                <p>
+                {sundays}
+                </p>
+                
               </TableCell>
               <TableCell
                 align="center"
@@ -396,6 +415,7 @@ export default function Item() {
               <TableCell>
                 <Select
                   id="outlined-basic"
+                  size="small"
                   variant="outlined"
                   label=" "
                   value={project}
@@ -413,6 +433,7 @@ export default function Item() {
                 <Select
                   id="outlined-basic"
                   variant="outlined"
+                  size="small"
                   label=" "
                   value={projectcode}
                   onChange={(e) => setProjectcode(e.target.value)}
@@ -428,6 +449,7 @@ export default function Item() {
               <TableCell>
                 <Select
                   id="outlined-basic"
+                  size="small"
                   variant="outlined"
                   label=" "
                   sx={{ width: "150px" }}
@@ -444,6 +466,7 @@ export default function Item() {
               <TableCell>
                 <Select
                   id="outlined-basic"
+                  size="small"
                   variant="outlined"
                   label=" "
                   sx={{ width: "150px" }}
@@ -461,6 +484,7 @@ export default function Item() {
                 <TextField
                   id="outlined-basic"
                   variant="outlined"
+                  size="small"
                   type="number"
                   label=" "
                   value={hours}
@@ -471,6 +495,7 @@ export default function Item() {
                 <TextField sx={{width:"180px"}}
                   id="outlined-basic"
                   variant="outlined"
+                  size="small"
                   type="datetime-local"
                   label=" "
                   value={startdate}
@@ -480,6 +505,7 @@ export default function Item() {
               <TableCell>
                 <TextField sx={{width:"180px"}}
                   id="outlined-basic"
+                  size="small"
                   variant="outlined"
                   type="datetime-local"
                   label=" "
@@ -490,6 +516,7 @@ export default function Item() {
               <TableCell>
                 <Select
                   id="outlined-basic"
+                  size="small"
                   variant="outlined"
                   label=" "
                   sx={{ width: "150px" }}
@@ -507,6 +534,7 @@ export default function Item() {
               {" "}
               <TextField
                   label=" "
+                  size="small"
                   type="number"
                   sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={monday}
@@ -515,6 +543,8 @@ export default function Item() {
                 <TextareaAutosize
                   aria-label="minimum height"
                   minRows={3}
+                  size="small"
+
                   style={{ width: 100 }}
                   value={monday1}
                   onChange={(e) => setMonday1(e.target.value)}
@@ -525,6 +555,7 @@ export default function Item() {
                 {" "}
                 <TextField
                   label=" "
+                  size="small"
                   type="number"
                   sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={tuesday}
@@ -543,6 +574,7 @@ export default function Item() {
                 {" "}
                 <TextField
                   label=" "
+                  size="small"
                   type="number"
                   sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={wednesday}
@@ -560,6 +592,7 @@ export default function Item() {
                 {" "}
                 <TextField
                   label=" "
+                  size="small"
                   type="number"
                   sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={thursday}
@@ -577,6 +610,7 @@ export default function Item() {
                 {" "}
                 <TextField
                   label=" "
+                  size="small"
                   type="number"
                   sx={{width:"60px",margin:1,marginLeft:"17px"}}
                   value={friday}
@@ -594,6 +628,7 @@ export default function Item() {
                 {" "}
                 <TextField
                  disabled
+                 size="small"
                   label=" "
                   type="number"
                   sx={{width:"60px",margin:1,marginLeft:"17px"}}
@@ -611,6 +646,7 @@ export default function Item() {
               <TableCell sx={{ fontSize: "16px" }}>
                 {" "}
                 <TextField
+                  size="small"
                   disabled
                   label=" "
                   type="number"
@@ -618,6 +654,7 @@ export default function Item() {
                   // value={sunday}
                   // onChange={(e) => setSunday(e.target.value)}  
                 />
+                
                 <TextareaAutosize
                   aria-label="minimum height"
                   minRows={3}
