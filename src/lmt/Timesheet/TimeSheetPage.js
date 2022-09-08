@@ -46,11 +46,14 @@ function a11yProps(index) {
     setValue(newValue);
   };
 
+  var name = window.name.split("@vivek.com")
+  let dd = "'S TimeSheet"
+  console.log(name);
   return (
     <Box sx={{ width: '100%',position:"relative",top:"40px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label="Jnanesh V's Timesheet" {...a11yProps(0)} />
+          <Tab label={name.concat(dd)} {...a11yProps(0)} />
          
         </Tabs>
       </Box>

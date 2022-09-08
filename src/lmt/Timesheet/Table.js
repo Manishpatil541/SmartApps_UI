@@ -41,11 +41,11 @@ function a11yProps(index) {
   };
 }
 
-var curr = new Date; // get current date
+var curr = new Date;  
 
-var first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
+var first = curr.getDate() - curr.getDay();  
 
-var last = first + 7; // last day is the first day + 6
+var last = first + 7;  
 
 var firstday = new Date(curr.setDate(first+1)).toUTCString();
 var seventh = new Date(curr.setDate(first+7)).toUTCString();

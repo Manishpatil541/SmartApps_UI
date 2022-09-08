@@ -19,7 +19,7 @@ const ProfileDetail = ({ user }) => {
   const [editedProfile, setEditedProfile] = useState({});
   const [profileOptions, setProfileOptions] = useState([]);
   const [disabled, setDisabled] = useState(true);
-
+   
   const toast = useContext(ToastContext);
 
   const getProfile = useCallback(() => {

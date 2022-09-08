@@ -33,7 +33,7 @@ const Login = ({ login, isAuthenticated }) => {
     toast.showSuccess("Login Successfully");
     return <Navigate to="/" />;
   }
-
+ 
   return (
     <>
       <FrontPageHeader />
