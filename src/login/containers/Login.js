@@ -14,6 +14,12 @@ const Login = ({ login, isAuthenticated }) => {
   const toast = useContext(ToastContext);
   const { email, password } = formData;
 
+
+ 
+  window.name = email;
+
+   
+
   const onChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
 

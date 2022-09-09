@@ -21,6 +21,7 @@ export default function TimeSheetTable() {
 
   const [project, setProject] = useState("");
   const [projectcode, setProjectcode] = useState("");
+  const [partNumber, setPartNumber] = useState("");
   const [projectid, setProjectid] = useState("");
   const [activity, setActivity] = useState("");
   const [status, setStatus] = useState("");
@@ -32,22 +33,30 @@ export default function TimeSheetTable() {
   const [wednesday, setWednesday] = useState("");
   const [thursday, setThursday] = useState("");
   const [friday, setFriday] = useState("");
- 
+
   const [monday1, setMonday1] = useState("");
   const [tuesday1, setTuesday1] = useState("");
   const [wednesday1, setWednesday1] = useState("");
   const [thursday1, setThursday1] = useState("");
   const [friday1, setFriday1] = useState("");
-  
 
   const [date1, setDate1] = useState("");
   const [date2, setDate2] = useState("");
   const [date3, setDate3] = useState("");
   const [date4, setDate4] = useState("");
   const [date5, setDate5] = useState("");
-  
-  const [enable, setEnable] = useState([]);
 
+  const [enable, setEnable] = useState([]);
+  const [Leavedetails, setLeaveDetails] = React.useState([]);
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+  console.log("Leavedetails", Leavedetails);
   function row() {
     const abc = [...enable, [1]];
     setEnable(abc);
@@ -58,8 +67,6 @@ export default function TimeSheetTable() {
     deletenable.splice(i, 1);
     setEnable(deletenable);
   }
-
-  
 
   const [options, setOptions] = useState({
     project_id: { choices: [] },
@@ -110,16 +117,14 @@ export default function TimeSheetTable() {
       // entry_hour: wednesday,
       // entry_hour: thursday,
       entry_hour: friday,
-     
-     
+
       entry_description: friday1,
-      
+
       // entry_date: date1,
       // entry_date: date2,
       // entry_date: date3,
       // entry_date: date4,
       entry_date: date5,
-     
     };
     leaveService
       .postDataTimesheet(data)
@@ -207,8 +212,122 @@ export default function TimeSheetTable() {
       },
     },
   };
-  
-  let col = "red"
+
+  let mondayColor, tuesdayColor,wednesdayColor,thursdayColor,fridayColor;
+  {
+    Leavedetails.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (dayName === "Monday" && Leavedetail.leave_status === "Approved") {
+        mondayColor = "#ffee58";
+      }
+      if (dayName === "Monday" && Leavedetail.leave_status === "Requested") {
+        mondayColor = "#ffb74d";
+      }
+
+     
+    });
+  }
+
+  {
+    Leavedetails.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (dayName === "Tuesday" && Leavedetail.leave_status === "Approved") {
+        tuesdayColor = "#ffee58";
+      }
+      if (dayName === "Tuesday" && Leavedetail.leave_status === "Requested") {
+        tuesdayColor = "#ffb74d";
+      }
+    });
+  }
+  {
+    Leavedetails.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (dayName === "Wednesday" && Leavedetail.leave_status === "Approved") {
+        wednesdayColor = "#ffee58";
+      }
+      if (dayName === "Wednesday" && Leavedetail.leave_status === "Requested") {
+        wednesdayColor = "#ffb74d";
+      }
+    });
+  }
+  {
+    Leavedetails.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (dayName === "Thursday" && Leavedetail.leave_status === "Approved") {
+        thursdayColor = "#ffee58";
+      }
+      if (dayName === "Thursday" && Leavedetail.leave_status === "Requested") {
+        thursdayColor = "#ffb74d";
+      }
+    });
+  }
+  {
+    Leavedetails.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (dayName === "Friday" && Leavedetail.leave_status === "Approved") {
+        fridayColor = "#ffee58";
+      }
+      if (dayName === "Friday" && Leavedetail.leave_status === "Requested") {
+        fridayColor = "#ffb74d";
+      }
+    });
+  }
+
 
   return (
     <div style={{ top: "20px", position: "relative" }}>
@@ -400,7 +519,6 @@ export default function TimeSheetTable() {
                     </FormControl>
                   </TableCell>
                   <TableCell>
-                    
                     <FormControl fullWidth size="small">
                       <InputLabel
                         sx={{ textAlign: "center", alignContent: "center" }}
@@ -414,8 +532,8 @@ export default function TimeSheetTable() {
                         id="demo-simple-select"
                         label=" Project Code"
                         sx={{ width: "140px" }}
-                        value={project}
-                        onChange={(e) => setProject(e.target.value)}
+                        value={projectcode}
+                        onChange={(e) => setProjectcode(e.target.value)}
                         input={<OutlinedInput label=" Project Code" />}
                         MenuProps={MenuProps}
                       >
@@ -441,8 +559,8 @@ export default function TimeSheetTable() {
                         id="demo-simple-select"
                         label="Part No"
                         sx={{ width: "140px" }}
-                        value={project}
-                        onChange={(e) => setProject(e.target.value)}
+                        value={partNumber}
+                        onChange={(e) => setPartNumber(e.target.value)}
                         input={<OutlinedInput label="Part No" />}
                         MenuProps={MenuProps}
                       >
@@ -455,7 +573,6 @@ export default function TimeSheetTable() {
                     </FormControl>
                   </TableCell>
                   <TableCell>
-                    
                     <FormControl fullWidth size="small">
                       <InputLabel
                         sx={{ textAlign: "center", alignContent: "center" }}
@@ -469,8 +586,8 @@ export default function TimeSheetTable() {
                         id="demo-simple-select"
                         label="Activity"
                         sx={{ width: "140px" }}
-                        value={project}
-                        onChange={(e) => setProject(e.target.value)}
+                        value={activity}
+                        onChange={(e) => setActivity(e.target.value)}
                         input={<OutlinedInput label="Activity" />}
                         MenuProps={MenuProps}
                       >
@@ -516,7 +633,6 @@ export default function TimeSheetTable() {
                     />
                   </TableCell>
                   <TableCell>
-                   
                     <FormControl fullWidth size="small">
                       <InputLabel
                         sx={{ textAlign: "center", alignContent: "center" }}
@@ -530,8 +646,8 @@ export default function TimeSheetTable() {
                         id="demo-simple-select"
                         label=" Status"
                         sx={{ width: "140px" }}
-                        value={project}
-                        onChange={(e) => setProject(e.target.value)}
+                        value={status}
+                        onChange={(e) => setStatus(e.target.value)}
                         input={<OutlinedInput label=" Status" />}
                         MenuProps={MenuProps}
                       >
@@ -548,9 +664,12 @@ export default function TimeSheetTable() {
                     <TextField
                       label="Hrs "
                       size="small"
-                      sx={{ width: "60px", margin: 1,
-                       marginLeft: "17px",
-                       backgroundColor:col }}
+                      sx={{
+                        width: "60px",
+                        margin: 1,
+                        marginLeft: "17px",
+                        backgroundColor: mondayColor,
+                      }}
                       value={monday}
                       onChange={(e) => setMonday(e.target.value)}
                     />
@@ -570,7 +689,13 @@ export default function TimeSheetTable() {
                       label="Hrs "
                       size="small"
                       // type="number"
-                      sx={{ width: "60px", margin: 1, marginLeft: "17px" }}
+                      
+                      sx={{
+                        width: "60px",
+                        margin: 1,
+                        marginLeft: "17px",
+                        backgroundColor: tuesdayColor,
+                      }}
                       value={tuesday}
                       onChange={(e) => setTuesday(e.target.value)}
                     />
@@ -589,7 +714,7 @@ export default function TimeSheetTable() {
                       label="Hrs "
                       size="small"
                       // type="number"
-                      sx={{ width: "60px", margin: 1, marginLeft: "17px" }}
+                      sx={{ width: "60px", margin: 1, marginLeft: "17px",    backgroundColor: wednesdayColor, }}
                       value={wednesday}
                       onChange={(e) => setWednesday(e.target.value)}
                     />
@@ -607,7 +732,7 @@ export default function TimeSheetTable() {
                       label="Hrs "
                       size="small"
                       // type="number"
-                      sx={{ width: "60px", margin: 1, marginLeft: "17px" }}
+                      sx={{ width: "60px", margin: 1, marginLeft: "17px" ,    backgroundColor: thursdayColor,}}
                       value={thursday}
                       onChange={(e) => setThursday(e.target.value)}
                     />
@@ -625,7 +750,7 @@ export default function TimeSheetTable() {
                       label="Hrs "
                       size="small"
                       // type="number"
-                      sx={{ width: "60px", margin: 1, marginLeft: "17px" }}
+                      sx={{ width: "60px", margin: 1, marginLeft: "17px",    backgroundColor: fridayColor, }}
                       value={friday}
                       onChange={(e) => setFriday(e.target.value)}
                     />

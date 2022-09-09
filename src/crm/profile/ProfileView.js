@@ -9,10 +9,15 @@ import ProfileService from "./service";
 import { ToastContext } from "../../providers/ToastProvider";
 import Avatar, { Edit } from "./Avatar";
 
+ 
 const profileService = new ProfileService();
 
 const ProfileDetail = ({ user }) => {
   const [profileDetail, setProfileDetail] = useState({});
+
+  window.name = profileDetail.username
+  // console.log(window.name)
+
   const [imgData, setImgData] = useState({
     imgPreviewUrl: null,
   });

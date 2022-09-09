@@ -250,4 +250,8 @@ export default class LeaveService {
         return res.data;
       });
   };
+
+  getProfileDetails = ( ) => {
+    return axios.get(`api/profile/`).then((res) => res.data);
+  };
 }

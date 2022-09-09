@@ -5,6 +5,10 @@ import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Table from "./Table"
+import LeaveService from '../lmtservices';
+
+
+const leaveService = new LeaveService();
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -26,6 +30,9 @@ function TabPanel(props) {
   );
 }
 
+
+
+
 TabPanel.propTypes = {
   children: PropTypes.node,
   index: PropTypes.number.isRequired,
@@ -39,21 +46,39 @@ function a11yProps(index) {
   };
 }
 
-  function Timesheet() {
+  function Timesheet({user}) {
+
   const [value, setValue] = React.useState(0);
+  const [profileDetail, setProfileDetail] = React.useState({});
+  
+//  console.log(profileDetail)
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  var name = window.name.split("@vivek.com")
-  let dd = "'S TimeSheet"
-  console.log(name);
+  // const getProfile = React.useCallback(() => {
+  //     leaveService
+  //       .getProfileDetails( )
+  //       .then((response) => setProfileDetail(response))
+  //       .catch((err) => console.error(err));
+  // }, [ ]);
+  
+
+  // React.useEffect(() => {
+  //   getProfile();
+  // }, [getProfile]);
+  
+
+
+  var name = window.name.split("@smartenovations.com");
+console.log(name)
+
   return (
     <Box sx={{ width: '100%',position:"relative",top:"40px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label={name.concat(dd)} {...a11yProps(0)} />
+          <Tab label={name} {...a11yProps(0)} />
          
         </Tabs>
       </Box>
