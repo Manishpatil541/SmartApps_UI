@@ -68,7 +68,7 @@ export default function HalfDay() {
   const [Fromdate, setFromdate] = React.useState(null);
   const [comment, setcomment] = React.useState("");
   const [Todate, setTodate] = useState(null);
-
+  const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
   let newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
   var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
 
@@ -80,8 +80,9 @@ export default function HalfDay() {
     const data = {
       leave_type: SelectType,
       from_date: newDate,
-      to_date: newDate1,
+      // to_date: newDate1,
       comment: comment,
+      leave:HalfLeave
     };
     leaveService
       .postLeaveDetails(data)
@@ -202,7 +203,7 @@ export default function HalfDay() {
               />
             </LocalizationProvider>
 
-            <Typography>To Date</Typography>
+            {/* <Typography>To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -215,7 +216,7 @@ export default function HalfDay() {
                 renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
-            </LocalizationProvider>
+            </LocalizationProvider> */}
 
             <Typography>Comment</Typography>
             <TextareaAutosize

@@ -74,6 +74,7 @@ export default function Fullday( ) {
   const [Fromdate, setFormdate] = useState(null);
   const [Todate, setTodate] = useState(null);
   const [comment, setcomment] = useState("");
+  const [fullday, setFullday] = useState("Fullday_Leave");
 
   var newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
   var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
@@ -88,6 +89,7 @@ export default function Fullday( ) {
       from_date: newDate,
       to_date: newDate1,
       comment: comment,
+       leave :fullday,
     };
     leaveService
       .postLeaveDetails(data)

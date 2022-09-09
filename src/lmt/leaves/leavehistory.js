@@ -40,6 +40,59 @@ export default function LeaveHistory() {
       .catch((err) => console.error(err));
   }, []);
 
+  const finalData = React.useMemo(() => {
+
+
+    return Leavedetails.map((d) => ({
+
+
+      ...d,
+
+
+      total:
+
+
+        (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1,
+
+
+    }));
+
+
+  }, [Leavedetails]);
+
+ 
+
+  console.log("hhhhh",finalData)
+
+
+  const totalLeaves = React.useMemo(() => {
+
+
+    // return finalData.reduce((total, data) => total + data.total, 0);
+
+ 
+
+    let sum = 0;
+
+
+    for (let i =0; i < finalData.length; i++) {
+
+
+      sum += finalData[i].total
+
+
+    }
+
+ 
+
+    return sum
+
+
+  }, [finalData]);
+
+
+  window.name=totalLeaves;
+
   return (
     <div style={{}} className="table2">
       {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
@@ -64,6 +117,9 @@ export default function LeaveHistory() {
             <Table sx={{ minWidth: 650 }} aria-label="simple table" id="myTable">
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
+                <TableCell align="center" sx={{ fontWeight: "600" }}>
+                    Leave  
+                  </TableCell>
                   <TableCell align="center" sx={{ fontWeight: "600" }}>
                     Leave Type
                   </TableCell>
@@ -84,27 +140,18 @@ export default function LeaveHistory() {
                   </TableCell>
                 </TableRow>
               </TableHead>
-
+                
               <TableBody>
-                {Leavedetails.map((Leavedetail) => {
-                  const date = new Date(Leavedetail.from_date);
-                  const date1 = new Date(Leavedetail.to_date);
-                  var total_seconds = Math.abs(date1 - date) / 1000;
-                  var days_difference = Math.floor(
-                    total_seconds / (60 * 60 * 24)
-                  );
-                 
-                  var sum = 0;
-
-                  for (var i = 0; i < Leavedetails.length; i++) {
-                    sum += parseInt(days_difference[i]);
+                {finalData.map((Leavedetail) => {
+                  if(Leavedetail.leave==='Halfday_Leave')
+                  {
+                    Leavedetail.total=0.5;
                   }
-
-                  console.log("sum",sum);
-                  // console.log("sum", days_difference.length);
-
                   return (
                     <TableRow className="a">
+                      <TableCell align="center">
+                        {Leavedetail.leave}
+                      </TableCell>
                       <TableCell align="center">
                         {Leavedetail.leave_type}
                       </TableCell>
@@ -115,7 +162,7 @@ export default function LeaveHistory() {
                         {Leavedetail.to_date}
                       </TableCell>
                       <TableCell align="center">
-                        {days_difference + 1}
+                        {Leavedetail.total}
                       </TableCell>
                       <TableCell align="center">
                         {Leavedetail.leave_status}
