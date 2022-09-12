@@ -57,22 +57,9 @@ function a11yProps(index) {
     setValue(newValue);
   };
 
-  // const getProfile = React.useCallback(() => {
-  //     leaveService
-  //       .getProfileDetails( )
-  //       .then((response) => setProfileDetail(response))
-  //       .catch((err) => console.error(err));
-  // }, [ ]);
-  
-
-  // React.useEffect(() => {
-  //   getProfile();
-  // }, [getProfile]);
-  
-
+ 
 
   var name = window.name.split("@smartenovations.com");
-console.log(name)
 
   return (
     <Box sx={{ width: '100%',position:"relative",top:"40px" }}>

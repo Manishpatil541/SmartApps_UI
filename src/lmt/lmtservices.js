@@ -254,4 +254,8 @@ export default class LeaveService {
   getProfileDetails = ( ) => {
     return axios.get(`api/profile/`).then((res) => res.data);
   };
+
+  getHolidayData = ()=>{
+    return axios.get(`api/holiday/`).then((res)=> res.data);
+  } 
 }
