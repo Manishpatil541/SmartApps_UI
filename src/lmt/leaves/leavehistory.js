@@ -41,57 +41,70 @@ export default function LeaveHistory() {
   }, []);
 
   const finalData = React.useMemo(() => {
-
-
     return Leavedetails.map((d) => ({
-
-
       ...d,
 
-
       total:
-
-
         (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1,
-
-
     }));
-
-
   }, [Leavedetails]);
 
+  console.log("finalData",finalData)
+
+
+  // const totalLeaves = React.useMemo(() => {
+  //   // return finalData.reduce((total, data) => total + data.total, 0);
+  //     let sum;
+  //   sum = 0;
+  //   for (let i =0; i < finalData.length; i++) {
+  //     if(finalData[i].leave_status==='Approved'){
+  //       sum += finalData[i].total
+  //     console.log("sumapproved --,",sum)
+
+  //       } }
  
+  //       for (let i =0; i < finalData.length; i++) {
+  //       if(finalData[i].leave_status==='Requested'){
+  //         console.log("oppp",finalData[i].total)
+  //         sum += finalData[i].total
+  //         console.log("sumrequested --,",sum)
 
-  console.log("hhhhh",finalData)
+  //           }}
+   
 
-
-  const totalLeaves = React.useMemo(() => {
-
-
-    // return finalData.reduce((total, data) => total + data.total, 0);
-
+  //   return sum
+  // }, [finalData]);
  
+  // const [Approvedsum, Requestedsum] = totalLeaves()
 
-    let sum = 0;
+  const ApprovedLeaves = React.useMemo(() => {
+    let Approvedsum = 0;
 
-
-    for (let i =0; i < finalData.length; i++) {
-
-
-      sum += finalData[i].total
-
-
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Approved"&&finalData[i].leave_type==="Earned leave") {
+        Approvedsum += finalData[i].total;
+        console.log("Approved Sum --,", Approvedsum);
+      }
     }
-
- 
-
-    return sum
-
-
+    return Approvedsum;
   }, [finalData]);
 
+  let Requestedsum = 0;
+  const RequestedLeaves = React.useMemo(() => {
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Requested"&&finalData[i].leave_type==="Earned leave") {
+        Requestedsum += finalData[i].total;
+        console.log("Requestedsum Sum --,", Requestedsum);
+      }
+    }
+    return Requestedsum;
+  }, [finalData]);
 
-  window.name=totalLeaves;
+  // const dict = { ApprovedLeaves, RequestedLeaves };
+  window.name = ApprovedLeaves;
+  window.name1 = RequestedLeaves;
+
+  // window.name=RequestedLeaves;
 
   return (
     <div style={{}} className="table2">
@@ -114,11 +127,15 @@ export default function LeaveHistory() {
           />
 
           <TableContainer component={Paper} className="table">
-            <Table sx={{ minWidth: 650 }} aria-label="simple table" id="myTable">
+            <Table
+              sx={{ minWidth: 650 }}
+              aria-label="simple table"
+              id="myTable"
+            >
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
-                <TableCell align="center" sx={{ fontWeight: "600" }}>
-                    Leave  
+                  <TableCell align="center" sx={{ fontWeight: "600" }}>
+                    Leave
                   </TableCell>
                   <TableCell align="center" sx={{ fontWeight: "600" }}>
                     Leave Type
@@ -140,18 +157,15 @@ export default function LeaveHistory() {
                   </TableCell>
                 </TableRow>
               </TableHead>
-                
+
               <TableBody>
                 {finalData.map((Leavedetail) => {
-                  if(Leavedetail.leave==='Halfday_Leave')
-                  {
-                    Leavedetail.total=0.5;
+                  if (Leavedetail.leave === "Halfday_Leave") {
+                    Leavedetail.total = 0.5;
                   }
                   return (
                     <TableRow className="a">
-                      <TableCell align="center">
-                        {Leavedetail.leave}
-                      </TableCell>
+                      <TableCell align="center">{Leavedetail.leave}</TableCell>
                       <TableCell align="center">
                         {Leavedetail.leave_type}
                       </TableCell>
@@ -161,9 +175,7 @@ export default function LeaveHistory() {
                       <TableCell align="center">
                         {Leavedetail.to_date}
                       </TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.total}
-                      </TableCell>
+                      <TableCell align="center">{Leavedetail.total}</TableCell>
                       <TableCell align="center">
                         {Leavedetail.leave_status}
                       </TableCell>
