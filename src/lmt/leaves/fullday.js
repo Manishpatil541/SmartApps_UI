@@ -24,8 +24,10 @@ import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import { useNavigate } from "react-router-dom";
-import {  createContext, useContext } from "react";
-
+import {  createContext} from "react";
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
+ 
 // import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -75,6 +77,7 @@ export default function Fullday( ) {
   const [Todate, setTodate] = useState(null);
   const [comment, setcomment] = useState("");
   const [fullday, setFullday] = useState("Fullday_Leave");
+  const toast = useContext(ToastContext)
 
   var newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
   var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
@@ -99,9 +102,11 @@ export default function Fullday( ) {
         setFormdate("");
         setTodate("");
         setcomment("");
+        toast.showSuccess("Fullday Leave Applied Succssfully");
       })
       .catch((err) => {
         console.error(err);
+       
       });
     // navigate("/lmt/createleaves");
   };

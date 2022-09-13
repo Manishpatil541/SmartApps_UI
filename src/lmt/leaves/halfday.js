@@ -22,6 +22,8 @@ import LeaveService from "../lmtservices";
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -69,8 +71,10 @@ export default function HalfDay() {
   const [comment, setcomment] = React.useState("");
   const [Todate, setTodate] = useState(null);
   const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
+  const toast = useContext(ToastContext)
+
   let newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
-  var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
+  // var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
@@ -92,6 +96,7 @@ export default function HalfDay() {
         setFromdate("");
         setTodate("");
         setcomment("");
+        toast.showSuccess("Halfday Leave Applied Succssfully");
       })
       .catch((err) => {
         console.error(err);

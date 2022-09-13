@@ -13,7 +13,7 @@ import Grid from "@mui/material/Grid";
 import Approvalhistory from "../M-Employee leaves/approvalhistory";
 
 const leaveService = new LeaveService();
-var requstedLeave, availedLeave,casualrequstedLeave,casualapprovedleave;
+var requstedLeave, availedLeave,casualrequstedLeave,casualapprovedleave,optionalRequestedLeave,optionalApprovedLeave;
 export default function LeaveAvailability(props) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
@@ -36,6 +36,9 @@ export default function LeaveAvailability(props) {
 
   casualrequstedLeave = window.CasualRequestedLeaves;
   casualapprovedleave= window.CasualApprovedLeaves;
+
+  optionalRequestedLeave=window.OptionalRequestedLeaves;
+  optionalApprovedLeave=window.OptionalApprovedLeaves;
 
   {
     Leavedetails1.map((Leavedetail1) => {
@@ -101,6 +104,17 @@ export default function LeaveAvailability(props) {
               if (Leavedetail.leave_type === "Earned leave") {
                 totalleaves = 16;
                 result =Leavedetail.available_leaves - availedLeave - requstedLeave;
+                {Leavedetails1.map((Leavedetail1) => {
+                   
+                   
+                  if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Earned leave"&&Leavedetail1.leave === "Halfday_Leave")
+                  {
+                    
+                   result = Leavedetail.available_leaves+window;
+                  }
+
+                })};
+            
               }
               if (Leavedetail.leave_type === "Casual leave") {
                 totalleaves = 5;
@@ -120,6 +134,47 @@ export default function LeaveAvailability(props) {
                     result =Leavedetail.available_leaves - window.CasualRequestedLeaves - availedLeave;
              
                 }
+
+                if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Casual leave"&&Leavedetail1.leave === "Halfday_Leave")
+                 {
+                  result = Leavedetail.available_leaves+window.CasualRequestedLeaves;
+                 }
+                 if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Casual leave"&&Leavedetail1.leave === "Fullday_Leave")
+                 {
+                   
+                  result = Leavedetail.available_leaves+window.CasualApprovedLeaves;
+                 }
+                 
+                 })};
+              }
+              if (Leavedetail.leave_type === "optional leave") {
+                totalleaves = 2;
+                result =Leavedetail.available_leaves - window.OptionalApprovedLeaves - window.OptionalRequestedLeaves;
+                 availedLeave= window.OptionalApprovedLeaves;
+                 requstedLeave=window.OptionalRequestedLeaves;
+
+                 {Leavedetails1.map((Leavedetail1) => {
+                    if ( Leavedetail1.leave === "Halfday_Leave" &&Leavedetail1.leave_status === "Requested"
+                    &&Leavedetail1.leave_type==="optional leave") {
+                      requstedLeave = window.OptionalRequestedLeaves - 0.5;
+                      result =Leavedetail.available_leaves - window.OptionalApprovedLeaves - requstedLeave;
+               
+                  }
+                  if ( Leavedetail1.leave === "Halfday_Leave" &&Leavedetail1.leave_status === "Approved"
+                  &&Leavedetail1.leave_type==="optional leave") {
+                    availedLeave = window.OptionalApprovedLeaves - 0.5;
+                    result =Leavedetail.available_leaves - window.OptionalRequestedLeaves - availedLeave;
+             
+                }
+                if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="optional leave"&&Leavedetail1.leave === "Halfday_Leave")
+                 {
+                  result = Leavedetail.available_leaves+window.OptionalRequestedLeaves;
+                 }
+                 if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="optional leave"&&Leavedetail1.leave === "Fullday_Leave")
+                 {
+                  result = Leavedetail.available_leaves+window.OptionalApprovedLeaves;
+                 }
+                 
 
                  })};
               }

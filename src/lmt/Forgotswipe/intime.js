@@ -94,8 +94,12 @@ export default function InTime() {
         setOpen("");
         setIntime("");
         setcomment("");
+         toast.showSuccess("In Time Applied Succssfully");
       })
-      toast.showSuccess("In Time Applied Succssfully");
+      .catch((err) => {
+        console.error(err);
+       
+      });
       
   };
   const handleClickClose = () => {

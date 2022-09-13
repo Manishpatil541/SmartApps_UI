@@ -51,32 +51,6 @@ export default function LeaveHistory() {
 
   console.log("finalData",finalData)
 
-
-  // const totalLeaves = React.useMemo(() => {
-  //   // return finalData.reduce((total, data) => total + data.total, 0);
-  //     let sum;
-  //   sum = 0;
-  //   for (let i =0; i < finalData.length; i++) {
-  //     if(finalData[i].leave_status==='Approved'){
-  //       sum += finalData[i].total
-  //     console.log("sumapproved --,",sum)
-
-  //       } }
- 
-  //       for (let i =0; i < finalData.length; i++) {
-  //       if(finalData[i].leave_status==='Requested'){
-  //         console.log("oppp",finalData[i].total)
-  //         sum += finalData[i].total
-  //         console.log("sumrequested --,",sum)
-
-  //           }}
-   
-
-  //   return sum
-  // }, [finalData]);
- 
-  // const [Approvedsum, Requestedsum] = totalLeaves()
-
   const ApprovedLeaves = React.useMemo(() => {
     let Approvedsum = 0;
 
@@ -132,9 +106,34 @@ export default function LeaveHistory() {
   
   window.CasualApprovedLeaves = CasualApprovedLeaves;
   window.CasualRequestedLeaves = CasualRequestedLeaves;
+
+  const OptionalApprovedLeaves = React.useMemo(() => {
+    let Approvedsum2 = 0;
+
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Approved"&&finalData[i].leave_type==="optional leave") {
+        Approvedsum2 += finalData[i].total;
+        console.log("Approved Sum --,", Approvedsum2);
+      }
+    }
+    return Approvedsum2;
+  }, [finalData]);
+
+  let Requestedsum2 = 0;
+  const OptionalRequestedLeaves = React.useMemo(() => {
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Requested"&&finalData[i].leave_type==="optional leave") {
+        Requestedsum2 += finalData[i].total;
+        console.log("casual requested --,", Requestedsum2);
+      }
+    }
+    return Requestedsum2;
+  }, [finalData]);
+
+  window.OptionalApprovedLeaves = OptionalApprovedLeaves;
+  window.OptionalRequestedLeaves = OptionalRequestedLeaves;
   return (
     <div style={{}} className="table2">
-      {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
       <Grid container spacing={1}>
         <Grid item xs={12} xl={12} sm={12} lg={12} md={12}>
           <Chip
@@ -143,7 +142,6 @@ export default function LeaveHistory() {
             variant="outlined"
             style={{
               marginLeft: "40%",
-
               width: "240px",
               marginBottom: "10px",
               fontSize: "20px",
