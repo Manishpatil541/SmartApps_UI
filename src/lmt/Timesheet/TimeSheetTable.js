@@ -50,12 +50,24 @@ export default function TimeSheetTable() {
   const [enable, setEnable] = useState([1]);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
+  const [timesheetDataweekwise, setTimesheetData1] = React.useState([]);
+
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
+
+
+  React.useEffect(() => {
+    leaveService
+      .getTimeSheetdata("api/timesheet/TimesheetData/")
+      .then((res) => setTimesheetData1(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+ 
 
   function getHoliday() {
     leaveService
@@ -96,7 +108,7 @@ export default function TimeSheetTable() {
     const data = {
       project_id: project,
       project_code_assign_id: projectcode,
-      project_part_id: projectid,
+      project_part_id:  8,
       activity: activity,
       status: status,
       estimated_hour: hours,
@@ -123,19 +135,9 @@ export default function TimeSheetTable() {
 
   const onSubmitHandle2 = () => {
     const data = {
-      // entry_hour: monday,
-      // entry_hour: tuesday,
-      // entry_hour: wednesday,
-      // entry_hour: thursday,
       entry_hour: friday,
-
       entry_description: friday1,
-
-      // entry_date: date1,
-      // entry_date: date2,
-      // entry_date: date3,
-      // entry_date: date4,
-      entry_date: date5,
+      entry_date: moment(fridays).format("YYYY-MM-DD")
     };
     leaveService
       .postDataTimesheet(data)
@@ -224,10 +226,9 @@ export default function TimeSheetTable() {
     },
   };
 
-  let mondayColor, tuesdayColor, wednesdayColor, thursdayColor, fridayColor;
+  let mondayColor, tuesdayColor, wednesdayColor, thursdayColor, fridayColor,saturdayColor;
     
    let newData = Leavedetails.concat(holidaysData)
-   console.log(newData)
   
   {
     newData.map((Leavedetail) => {
@@ -242,8 +243,17 @@ export default function TimeSheetTable() {
         "Saturday",
       ];
 
+
+      var sat = new Date(saturdays);
+      var dayName1 = days[sat.getDay()];
+      
+      if(dayName1==="Saturday"|| dayName1==="sundays")
+      {
+        saturdayColor="#e0e0e0";;
+      }
+    
+
       var d = new Date(Leavedetail.from_date);
-      console.log(Leavedetail.date);
 
       var dayName = days[d.getDay()];
        
@@ -265,7 +275,7 @@ export default function TimeSheetTable() {
   }
 
   {
-    Leavedetails.map((Leavedetail) => {
+    newData.map((Leavedetail) => {
       var days = [
         "Sunday",
         "Monday",
@@ -288,14 +298,16 @@ export default function TimeSheetTable() {
       if (dayName === "Tuesday" && Leavedetail.leave_status === "Requested"  && Leavedetail.from_date === tuesday1 ) {
         tuesdayColor = "#ffb74d";
       }
-      
+      else if (Leavedetail.date === tuesday1) {
+        mondayColor = "#7e57c2";
+      }
        
     });
    
    
   }
   {
-    Leavedetails.map((Leavedetail) => {
+    newData.map((Leavedetail) => {
       var days = [
         "Sunday",
         "Monday",
@@ -316,10 +328,13 @@ export default function TimeSheetTable() {
       if (dayName === "Wednesday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === wednesday1 ) {
         wednesdayColor = "#ffb74d";
       }
+      else if (Leavedetail.date === wednesday1) {
+        mondayColor = "#7e57c2";
+      }
     });
   }
   {
-    Leavedetails.map((Leavedetail) => {
+    newData.map((Leavedetail) => {
       var days = [
         "Sunday",
         "Monday",
@@ -339,10 +354,13 @@ export default function TimeSheetTable() {
       if (dayName === "Thursday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === thursday1 ) {
         thursdayColor = "#ffb74d";
       }
+      else if (Leavedetail.date === thursday1) {
+        thursdayColor = "#7e57c2";
+      }
     });
   }
   {
-    Leavedetails.map((Leavedetail) => {
+    newData.map((Leavedetail) => {
       var days = [
         "Sunday",
         "Monday",
@@ -362,9 +380,13 @@ export default function TimeSheetTable() {
       if (dayName === "Friday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === friday1 ) {
         fridayColor = "#ffb74d";
       }
+      else if (Leavedetail.date === friday1) {
+        fridayColor = "#7e57c2";
+      }
+       
     });
   }
-
+  
   return (
     <div style={{ top: "20px", position: "relative" }}>
       <TableContainer
@@ -525,6 +547,8 @@ export default function TimeSheetTable() {
           <TableBody>
             {/* {Leavedetails.map((Leavedetail) => { */}
             {enable.map((i) => {
+
+ 
               return (
                 <TableRow>
                   <TableCell>
@@ -696,7 +720,7 @@ export default function TimeSheetTable() {
                     </FormControl>
                   </TableCell>
                   <TableCell sx={{ fontSize: "16px" }}>
-                    {" "}
+                    {""}
                     <TextField
                       label="Hrs "
                       size="small"
@@ -715,7 +739,7 @@ export default function TimeSheetTable() {
                       minRows={3}
                       size="small"
                       style={{ width: 100 }}
-                      value={monday1}
+                      value={timesheetDataweekwise[3].entry_description}
                       onChange={(e) => setMonday1(e.target.value)}
                     />
                   </TableCell>
@@ -821,7 +845,7 @@ export default function TimeSheetTable() {
                       size="small"
                       label="Hrs "
                       // type="number"
-                      sx={{ width: "60px", margin: 1, marginLeft: "17px" }}
+                      sx={{ width: "60px", margin: 1, marginLeft: "17px",backgroundColor:saturdayColor }}
                       // value={saturday}
                       // onChange={(e) => setSaturday(e.target.value)}
                     />
@@ -860,6 +884,8 @@ export default function TimeSheetTable() {
                 </TableRow>
               );
             })}
+
+            
           </TableBody>
         </Table>
       </TableContainer>

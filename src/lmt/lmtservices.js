@@ -258,4 +258,9 @@ export default class LeaveService {
   getHolidayData = ()=>{
     return axios.get(`api/holiday/`).then((res)=> res.data);
   } 
+
+  getTimeSheetdata = (params) => {
+
+    return axios.get(`${params}`).then((res) => res.data);
+  };
 }
