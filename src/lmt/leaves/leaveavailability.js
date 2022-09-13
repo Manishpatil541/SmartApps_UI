@@ -13,7 +13,7 @@ import Grid from "@mui/material/Grid";
 import Approvalhistory from "../M-Employee leaves/approvalhistory";
 
 const leaveService = new LeaveService();
-var requstedLeave, availedLeave;
+var requstedLeave, availedLeave,casualrequstedLeave,casualapprovedleave;
 export default function LeaveAvailability(props) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
@@ -34,6 +34,9 @@ export default function LeaveAvailability(props) {
   requstedLeave = window.name1;
   availedLeave = window.name;
 
+  casualrequstedLeave = window.CasualRequestedLeaves;
+  casualapprovedleave= window.CasualApprovedLeaves;
+
   {
     Leavedetails1.map((Leavedetail1) => {
       if ( Leavedetail1.leave === "Halfday_Leave" &&Leavedetail1.leave_status === "Requested"
@@ -45,17 +48,13 @@ export default function LeaveAvailability(props) {
       &&Leavedetail1.leave_type==="Earned leave") {
         availedLeave = window.name - 0.5;
       }
-      if(Leavedetail1.leave_status === "Requested"&&Leavedetail1.leave_type==="Casual leave"
-      &&Leavedetail1.leave === "Fullday_Leave"){
-        console.log("window.name4",window.name1)
-        requstedLeave = window.name1 ;
-        
-      }
+       
     });
   }
 
   return (
     <div className="table2">
+       
       <Chip
         label=" Leave Availability"
         variant="outlined"
@@ -105,8 +104,26 @@ export default function LeaveAvailability(props) {
               }
               if (Leavedetail.leave_type === "Casual leave") {
                 totalleaves = 5;
-                // result =Leavedetail.available_leaves - availedLeave - requstedLeave;
+                result =Leavedetail.available_leaves - window.CasualApprovedLeaves - window.CasualRequestedLeaves;
+                 availedLeave= window.CasualApprovedLeaves;
+                 requstedLeave=window.CasualRequestedLeaves;
+                 {Leavedetails1.map((Leavedetail1) => {
+                    if ( Leavedetail1.leave === "Halfday_Leave" &&Leavedetail1.leave_status === "Requested"
+                    &&Leavedetail1.leave_type==="Casual leave") {
+                      requstedLeave = window.CasualRequestedLeaves - 0.5;
+                      result =Leavedetail.available_leaves - window.CasualApprovedLeaves - requstedLeave;
+               
+                  }
+                  if ( Leavedetail1.leave === "Halfday_Leave" &&Leavedetail1.leave_status === "Approved"
+                  &&Leavedetail1.leave_type==="Casual leave") {
+                    availedLeave = window.CasualApprovedLeaves - 0.5;
+                    result =Leavedetail.available_leaves - window.CasualRequestedLeaves - availedLeave;
+             
+                }
+
+                 })};
               }
+
 
               return (
                 <TableRow

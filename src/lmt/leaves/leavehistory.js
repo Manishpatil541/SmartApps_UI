@@ -99,13 +99,39 @@ export default function LeaveHistory() {
     }
     return Requestedsum;
   }, [finalData]);
-
-  // const dict = { ApprovedLeaves, RequestedLeaves };
+ 
   window.name = ApprovedLeaves;
   window.name1 = RequestedLeaves;
 
-  // window.name=RequestedLeaves;
+ 
+  const CasualApprovedLeaves = React.useMemo(() => {
+    let Approvedsum1 = 0;
 
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Approved"&&finalData[i].leave_type==="Casual leave") {
+        Approvedsum1 += finalData[i].total;
+        console.log("Approved Sum --,", Approvedsum1);
+      }
+    }
+    return Approvedsum1;
+  }, [finalData]);
+
+
+
+  let Requestedsum1 = 0;
+  const CasualRequestedLeaves = React.useMemo(() => {
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Requested"&&finalData[i].leave_type==="Casual leave") {
+        Requestedsum1 += finalData[i].total;
+        console.log("casual requested --,", Requestedsum1);
+      }
+    }
+    return Requestedsum1;
+  }, [finalData]);
+
+  
+  window.CasualApprovedLeaves = CasualApprovedLeaves;
+  window.CasualRequestedLeaves = CasualRequestedLeaves;
   return (
     <div style={{}} className="table2">
       {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
