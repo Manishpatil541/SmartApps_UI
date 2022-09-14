@@ -18,6 +18,8 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react"; 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
     padding: theme.spacing(2),
@@ -62,6 +64,7 @@ export default function ODD() {
   const [Outtime,setOuttime]= useState(null);
   const [comment, setcomment] = useState("");
   const [swipe_type, setswipe_type] = useState("ODD");
+  const toast = useContext(ToastContext);
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -91,9 +94,7 @@ export default function ODD() {
         setOuttime("");
         setcomment("");
       })
-      .catch((err) => {
-        console.error(err);
-      });
+      toast.showSuccess("ODD Applied Succssfully");
   };
   const handleClickClose = () => {
     setOpen(false);

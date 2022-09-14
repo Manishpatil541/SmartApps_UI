@@ -51,7 +51,9 @@ export default function TimeSheetTable() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [timesheetDataweekwise, setTimesheetData1] = React.useState([]);
-
+  const [Compoffdetails, setCompoffDetails] = React.useState([]);
+  
+   
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -67,7 +69,21 @@ export default function TimeSheetTable() {
       .catch((err) => console.error(err));
   }, []);
 
- 
+
+
+  React.useEffect(() => {
+    leaveService
+      .getCompoffavaliedlDetails( )
+      .then((res) => setCompoffDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
 
   function getHoliday() {
     leaveService
@@ -123,7 +139,7 @@ export default function TimeSheetTable() {
     const data =  {
       project_id: project,
       project_code_assign_id: projectcode,
-      project_part_id:  8,
+      project_part_id: 8,
       activity: activity,
       status: status,
       estimated_hour: hours,
@@ -246,6 +262,7 @@ export default function TimeSheetTable() {
     getOptions();
   }, []);
 
+
   let total =
     parseInt(mondayhrs) +
     parseInt(tuesdayhrs) +
@@ -298,16 +315,18 @@ export default function TimeSheetTable() {
         width: 180,
       },
     },
-  };
+  }; ;
 
-  let mondayColor, tuesdayColor, wednesdayColor, thursdayColor, fridayColor,saturdayColor;
-    
-   let newData = Leavedetails.concat(holidaysData)
+  let mondayColor, tuesdayColor, wednesdayColor, thursdayColor, fridayColor, saturdayColor, sundayColor;
+
+  let newData = Leavedetails.concat(holidaysData,Compoffdetails)
+ 
+  
+ 
   
   {
     newData.map((Leavedetail) => {
-
-      var days = [
+          var days = [
         "Sunday",
         "Monday",
         "Tuesday",
@@ -320,33 +339,45 @@ export default function TimeSheetTable() {
 
       var sat = new Date(saturdays);
       var dayName1 = days[sat.getDay()];
-      
-      if(dayName1==="Saturday"|| dayName1==="sundays")
-      {
-        saturdayColor="#e0e0e0";;
+
+      var sun = new Date(sundays);
+      var dayName2 = days[sun.getDay()];
+
+      if (dayName1 === "Saturday" || dayName2 === "sundays") {
+        saturdayColor = "#e0e0e0";
+        sundayColor = "#e0e0e0";
       }
-    
-
+ 
       var d = new Date(Leavedetail.from_date);
-
       var dayName = days[d.getDay()];
-       
       var mondays1 = moment(firstday).format("YYYY-MM-DD");
       {
-          if ( dayName === "Monday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === mondays1)
-           {
-            mondayColor = "#ffee58";
-          }
-         if (dayName === "Monday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === mondays1 ) 
-         {
-            mondayColor = "#ffb74d";
-          }
+        if (dayName === "Monday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === mondays1) {
+          mondayColor = "#ffee58";
+        }
+        if (dayName === "Monday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === mondays1) {
+          mondayColor = "#ffb74d";
+        }
         else if (Leavedetail.date === mondays1) {
-            mondayColor = "#7e57c2";
-          }
+          mondayColor = "#7e57c2";
+        }
+
+        else if (Compoffdetails.level1_compoffc_status === "Requested" && dayName === "Monday" ) {
+          mondayColor = "#f48fb1";
+        }
+        else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Monday" ) {
+          mondayColor = "#64ffda";
+        }
+
+        else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Monday"  &&  Leavedetail.leave_status==="Approved") {
+          mondayColor = "#64b5f6";
+          
+        }
       }
     });
   }
+
+ 
 
   {
     newData.map((Leavedetail) => {
@@ -361,24 +392,34 @@ export default function TimeSheetTable() {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
+       
 
       var tuesday1 = moment(seconday).format("YYYY-MM-DD");
- 
-         
-      if (dayName === "Tuesday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === tuesday1 ) 
-      {
+
+
+      if (dayName === "Tuesday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === tuesday1) {
         tuesdayColor = "#ffee58";
       }
-      if (dayName === "Tuesday" && Leavedetail.leave_status === "Requested"  && Leavedetail.from_date === tuesday1 ) {
+      if (dayName === "Tuesday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === tuesday1) {
         tuesdayColor = "#ffb74d";
       }
       else if (Leavedetail.date === tuesday1) {
-        mondayColor = "#7e57c2";
+        tuesdayColor = "#7e57c2";
       }
-       
+      else if (Leavedetail.level1_compoffc_status === "Requested" && dayName === "Tuesday" ) {
+        tuesdayColor = "#f48fb1";
+      }
+      else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Tuesday" ) {
+        tuesdayColor = "#64ffda";
+      }
+      else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Tuesday"  &&  Leavedetail.leave_status==="Approved") {
+        tuesdayColor = "#64b5f6";
+        
+      }
+
     });
-   
-   
+
+
   }
   {
     newData.map((Leavedetail) => {
@@ -393,17 +434,29 @@ export default function TimeSheetTable() {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-      var wednesday1 = moment(thirday).format("YYYY-MM-DD");
  
+      var wednesday1 = moment(thirday).format("YYYY-MM-DD");
 
-      if (dayName === "Wednesday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === wednesday1 ) {
+
+      if (dayName === "Wednesday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === wednesday1) {
         wednesdayColor = "#ffee58";
       }
-      if (dayName === "Wednesday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === wednesday1 ) {
+      if (dayName === "Wednesday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === wednesday1) {
         wednesdayColor = "#ffb74d";
       }
       else if (Leavedetail.date === wednesday1) {
-        mondayColor = "#7e57c2";
+        wednesdayColor = "#7e57c2";
+      }
+
+      else if (Leavedetail.level1_compoffc_status === "Requested" && dayName === "Wednesday" ) {
+        wednesdayColor = "#f48fb1";
+      }
+      else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Wednesday" ) {
+        wednesdayColor = "#64ffda";
+      }
+      else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Wednesday"  &&  Leavedetail.leave_status==="Approved") {
+        wednesdayColor = "#64b5f6";
+        
       }
     });
   }
@@ -420,17 +473,30 @@ export default function TimeSheetTable() {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
+       
       var thursday1 = moment(fourth).format("YYYY-MM-DD");
-
-      if (dayName === "Thursday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === thursday1 ) {
+      
+      if (dayName === "Thursday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === thursday1) {
         thursdayColor = "#ffee58";
       }
-      if (dayName === "Thursday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === thursday1 ) {
+      if (dayName === "Thursday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === thursday1) {
         thursdayColor = "#ffb74d";
       }
       else if (Leavedetail.date === thursday1) {
         thursdayColor = "#7e57c2";
       }
+      else if (Leavedetail.level1_compoffc_status === "Requested" && dayName === "Thursday" ) {
+    
+        thursdayColor = "#f48fb1";
+      }
+      
+      else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Thursday" ) {
+        thursdayColor = "#64ffda";
+      }
+      else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Thursday"  &&  Leavedetail.leave_status==="Approved") {
+        thursdayColor = "#64b5f6";
+        
+      }
     });
   }
   {
@@ -446,23 +512,39 @@ export default function TimeSheetTable() {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
+
+    
+
+
       var friday1 = moment(fifth).format("YYYY-MM-DD");
 
-      if (dayName === "Friday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === friday1 ) {
+      if (dayName === "Friday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === friday1) {
         fridayColor = "#ffee58";
       }
-      if (dayName === "Friday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === friday1 ) {
+      if (dayName === "Friday" && Leavedetail.leave_status === "Requested" && Leavedetail.from_date === friday1) {
         fridayColor = "#ffb74d";
       }
       else if (Leavedetail.date === friday1) {
         fridayColor = "#7e57c2";
       }
-       
+      else if (Leavedetail.level1_compoffc_status === "Requested" && dayName === "Friday" ) {
+        fridayColor = "#f48fb1";
+      }
+      else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Friday" ) {
+        fridayColor = "#64ffda";
+      }
+      else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Friday"  &&  Leavedetail.leave_status==="Approved") {
+        fridayColor = "#64b5f6";
+        
+      }
+
     });
   }
-  
+
   return (
     <div style={{ top: "20px", position: "relative" }}>
+
+
       <TableContainer
         component={Paper}
         sx={{ width: "1550px" }}
@@ -553,8 +635,8 @@ export default function TimeSheetTable() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black", paddingLeft: "35px" }}
-                // value={tuesday2}
-                // onChange={(e) => setTuesday2(e.target.value)}
+              // value={tuesday2}
+              // onChange={(e) => setTuesday2(e.target.value)}
               >
                 Tuesday
                 <p style={{ whiteSpace: "nowrap" }}>{tuesdays}</p>
@@ -562,8 +644,8 @@ export default function TimeSheetTable() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={wednesday2}
-                // onChange={(e) => setWednesday2(e.target.value)}
+              // value={wednesday2}
+              // onChange={(e) => setWednesday2(e.target.value)}
               >
                 Wednesday
                 <p>{wednesdays}</p>
@@ -571,8 +653,8 @@ export default function TimeSheetTable() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={thursday2}
-                // onChange={(e) => setThursday2(e.target.value)}
+              // value={thursday2}
+              // onChange={(e) => setThursday2(e.target.value)}
               >
                 thursday
                 <p>{thursdays}</p>
@@ -580,8 +662,8 @@ export default function TimeSheetTable() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={friday2}
-                // onChange={(e) => setFriday2(e.target.value)}
+              // value={friday2}
+              // onChange={(e) => setFriday2(e.target.value)}
               >
                 friday
                 <p>{fridays}</p>
@@ -589,8 +671,8 @@ export default function TimeSheetTable() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={saturday2}
-                // onChange={(e) => setSaturday2(e.target.value)}
+              // value={saturday2}
+              // onChange={(e) => setSaturday2(e.target.value)}
               >
                 saturday
                 <p>{saturdays}</p>
@@ -598,8 +680,8 @@ export default function TimeSheetTable() {
               <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black" }}
-                // value={sunday2}
-                // onChange={(e) => setSunday2(e.target.value)}
+              // value={sunday2}
+              // onChange={(e) => setSunday2(e.target.value)}
               >
                 sunday
                 <p>{sundays}</p>
@@ -622,7 +704,7 @@ export default function TimeSheetTable() {
             {/* {Leavedetails.map((Leavedetail) => { */}
             {enable.map((i) => {
 
- 
+
               return (
                 <TableRow>
                   <TableCell>
@@ -813,7 +895,6 @@ export default function TimeSheetTable() {
                       minRows={3}
                       size="small"
                       style={{ width: 100 }}
-                      // value={timesheetDataweekwise[3].entry_description}
                       value={mondaycmmt}
                       onChange={(e) => setMondaycmmt(e.target.value)}
                     />
@@ -920,17 +1001,17 @@ export default function TimeSheetTable() {
                       size="small"
                       label="Hrs "
                       // type="number"
-                      sx={{ width: "60px", margin: 1, marginLeft: "17px", backgroundColor:saturdayColor }}
-                      // value={saturday}
-                      // onChange={(e) => setSaturday(e.target.value)}
+                      sx={{ width: "60px", margin: 1, marginLeft: "17px", backgroundColor: saturdayColor }}
+                    // value={saturday}
+                    // onChange={(e) => setSaturday(e.target.value)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       disabled
                       minRows={3}
                       style={{ width: 100 }}
-                      // value={saturday1}
-                      // onChange={(e) => setSaturday1(e.target.value)}
+                    // value={saturday1}
+                    // onChange={(e) => setSaturday1(e.target.value)}
                     />
                   </TableCell>
                   <TableCell sx={{ fontSize: "16px" }}>
@@ -940,17 +1021,17 @@ export default function TimeSheetTable() {
                       disabled
                       label="Hrs "
                       // type="number"
-                      sx={{ width: "60px", margin: 1, marginLeft: "17px",backgroundColor:saturdayColor }}
-                      // value={sunday}
-                      // onChange={(e) => setSunday(e.target.value)}
+                      sx={{ width: "60px", margin: 1, marginLeft: "17px", backgroundColor: sundayColor }}
+                    // value={sunday}
+                    // onChange={(e) => setSunday(e.target.value)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       disabled
                       minRows={3}
                       style={{ width: 100 }}
-                      // value={sunday1}
-                      // onChange={(e) => setSunday1(e.target.value)}
+                    // value={sunday1}
+                    // onChange={(e) => setSunday1(e.target.value)}
                     />
                   </TableCell>
                   <TableCell sx={{ fontSize: "16px" }}>{total}</TableCell>
@@ -962,7 +1043,7 @@ export default function TimeSheetTable() {
               );
             })}
 
-            
+
           </TableBody>
         </Table>
       </TableContainer>

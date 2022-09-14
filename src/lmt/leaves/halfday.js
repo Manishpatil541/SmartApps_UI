@@ -22,6 +22,8 @@ import LeaveService from "../lmtservices";
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -68,9 +70,11 @@ export default function HalfDay() {
   const [Fromdate, setFromdate] = React.useState(null);
   const [comment, setcomment] = React.useState("");
   const [Todate, setTodate] = useState(null);
+  const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
+  const toast = useContext(ToastContext)
 
   let newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
-  var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
+  // var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
@@ -80,8 +84,9 @@ export default function HalfDay() {
     const data = {
       leave_type: SelectType,
       from_date: newDate,
-      to_date: newDate1,
+      // to_date: newDate1,
       comment: comment,
+      leave:HalfLeave
     };
     leaveService
       .postLeaveDetails(data)
@@ -91,6 +96,7 @@ export default function HalfDay() {
         setFromdate("");
         setTodate("");
         setcomment("");
+        toast.showSuccess("Halfday Leave Applied Succssfully");
       })
       .catch((err) => {
         console.error(err);
@@ -202,7 +208,7 @@ export default function HalfDay() {
               />
             </LocalizationProvider>
 
-            <Typography>To Date</Typography>
+            {/* <Typography>To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -215,7 +221,7 @@ export default function HalfDay() {
                 renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
-            </LocalizationProvider>
+            </LocalizationProvider> */}
 
             <Typography>Comment</Typography>
             <TextareaAutosize

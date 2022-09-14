@@ -12,7 +12,7 @@ const leaveService = new LeaveService();
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
-
+ 
   return (
     <div
       role="tabpanel"
@@ -53,6 +53,7 @@ function a11yProps(index) {
   
 //  console.log(profileDetail)
 
+   
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -62,6 +63,8 @@ function a11yProps(index) {
   var name = window.name.split("@smartenovations.com");
 
   return (
+    <>
+    
     <Box sx={{ width: '100%',position:"relative",top:"40px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
@@ -75,6 +78,8 @@ function a11yProps(index) {
       
      
     </Box>
+    </>
   );
+  
 }
 export default  Timesheet

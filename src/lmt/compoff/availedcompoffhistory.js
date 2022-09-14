@@ -17,10 +17,11 @@ export default function Availedcompoffhistory() {
 
   React.useEffect(() => {
     compoffservice
-      .getCompoffavaliedlDetails("api/comp_off/avail_compoff/")
+      .getCompoffavaliedlDetails( )
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, []);
+ 
  
   return (
     <div style={{position:"relative", top:"80px"}}>
@@ -48,6 +49,9 @@ export default function Availedcompoffhistory() {
                const  date1  =  new Date(Compoffdetail.to_date);
                var totalseconds =  Math.abs(date1-date)/1000;
                var days = Math.floor(totalseconds/(60*60*24));
+
+     
+          
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
@@ -57,7 +61,7 @@ export default function Availedcompoffhistory() {
                   <TableCell align="center">{Compoffdetail.from_date + "to"+ Compoffdetail.to_date}</TableCell>
                   <TableCell align="center">{Compoffdetail.leave_type}</TableCell>
                   <TableCell align="center">{days+1} </TableCell>
-                  <TableCell align="center">{Compoffdetail.total_leaves_t}</TableCell>
+                  <TableCell align="center">{Compoffdetail.level1_approve_or_reject_by}</TableCell>
                  
                   <TableCell align="center">{Compoffdetail.level1_compoffc_status}</TableCell>
                   <TableCell align="center">{Compoffdetail.comment}</TableCell>

@@ -77,6 +77,8 @@ export default function Mcompoff() {
   const [filteredData, setfilteredData] = React.useState([]);
   const [query, setQuery] = React.useState("");
   const [searchField, setSearchField] = useState("");
+  const [Approved, setApproved] = useState("Approved");
+  const [Rejeted, setRejected] = useState("Rejected");
   const toast = useContext(ToastContext);
   const [options, setOptions] = React.useState({
     level1_compoffc_status: { choices: [] },
@@ -107,7 +109,7 @@ export default function Mcompoff() {
         
 
       })
-      .catch((_) => "There was an error fetching data");
+       
   };
   React.useEffect(() => {
     getOptions();
@@ -124,25 +126,35 @@ export default function Mcompoff() {
 
 
   const postManagercompoffcomment = (id) => {
-
     const data = {
       manager_comment: manager_comment,
-      level1_compoffc_status: manager_comment,
+      level1_compoffc_status: Approved,
       
     };
- 
-    console.log(data)
+     console.log(data)
     leaveService
       .patchManagercompoffcomment(id, data)
       .then((_) => {
         setcomment("");
       })
-      .catch((err) => {
-        console.error(err);
-      });
-  alert("Approved Successfully");
+      toast.showSuccess("Approved Succssfull");
   };
 
+  const postManagercompoffcomment1 = (id) => {
+    const data = {
+      manager_comment: manager_comment,
+      level1_compoffc_status: Rejeted,
+      
+    };
+     console.log(data)
+    leaveService
+      .patchManagercompoffcomment(id, data)
+      .then((_) => {
+        setcomment("");
+      })
+      
+    toast.showError("Rejected Succssfull");
+  };
 
   const handleChanges = () => {
     setfilteredData(projectDetailsData)
@@ -357,22 +369,19 @@ export default function Mcompoff() {
                     const date1 = new Date(Compoffdetail.to_date);
                     var totalseconds = Math.abs(date1 - date) / 1000;
                     var days = Math.floor(totalseconds / (60 * 60 * 24));
-                    var name = Compoffdetail.employee_name_user.split('@gmail.com');
-
-
-
+                    
                     return (
 
                       <TableRow className="a">
 
 
-                        {searchField === Compoffdetail.employee_name_user && Selectstatus === Compoffdetail.level1_compoffc_status ? <>
+                        {searchField === Compoffdetail.employee_name_user || Selectstatus === Compoffdetail.level1_compoffc_status ? <>
 
                           <TableCell align="center">{Compoffdetail.id}</TableCell>
                           <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
                           <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
 
-                          <TableCell align="center">{name}</TableCell>
+                          <TableCell align="center">{Compoffdetail.employee_name_user}</TableCell>
 
                           <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
                           <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
@@ -382,10 +391,10 @@ export default function Mcompoff() {
                           <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
 
                           <TableCell align="center"><div>
-                            <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px", backgroundColor: "# " }}>Approve</button>
+                            <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px"}} value={Approved}>Approve</button>
 
 
-                            <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px", backgroundColor: "# " }}>Reject</button>
+                            <button onClick={() => postManagercompoffcomment1(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px"}} value={Rejeted}>Reject</button>
                           </div></TableCell>
                         </> : ''}
                       </TableRow>

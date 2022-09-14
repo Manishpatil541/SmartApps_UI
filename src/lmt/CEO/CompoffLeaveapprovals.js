@@ -23,7 +23,8 @@ import LeaveService from "../lmtservices";
 import moment from "moment";
 import dayjs from 'dayjs'
 import Fuse from "fuse.js";
-
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 
 const leaveService = new LeaveService();
 export default function CompoffLeaveapprovals() {
@@ -31,11 +32,13 @@ export default function CompoffLeaveapprovals() {
   const [filteredData, setfilteredData] = React.useState([]);
   const [manager_comment, setcomment] = React.useState("");
   const [enable, setEnable] = React.useState(false);
-
   const [value, setValue] = React.useState(0);
   const [Fromdate, setFormdate] = useState(null);
   const [Todate, setTodate] = useState(null);
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
+  const [Approved, setApproved] = useState("Approved");
+  const [Rejeted, setRejected] = useState("Rejeted");
+  const toast = useContext(ToastContext);
   const [options, setOptions] = React.useState({
     level1_compoffc_status: { choices: [] },
 
@@ -80,27 +83,32 @@ export default function CompoffLeaveapprovals() {
       .catch((err) => console.error(err));
   }, [])
 
-
-
-
-  const postManagercompoffcomment = (id) => {
-
+ const postManagercompoffcomment = (id) => {
     const data = {
       // manager_comment: manager_comment,
-      level2_compoffc_status: manager_comment,
+      level2_compoffc_status: Approved,
     };
-
     console.log(data)
     leaveService
       .patchCEOcompoffstatus(id, data)
       .then((_) => {
         setcomment("");
       })
-      .catch((err) => {
-        console.error(err);
-      });
+      toast.showSuccess("Approved Succssfull");
   };
-
+  const postManagercompoffcomment1 = (id) => {
+    const data = {
+      // manager_comment: manager_comment,
+      level2_compoffc_status: Rejeted,
+    };
+    console.log(data)
+    leaveService
+      .patchCEOcompoffstatus(id, data)
+      .then((_) => {
+        setcomment("");
+      })
+      toast.showError("Rejected Succssfull");
+  };
   
 
   return (
@@ -288,7 +296,7 @@ export default function CompoffLeaveapprovals() {
                   const date1 = new Date(Compoffdetail.to_date);
                   var totalseconds = Math.abs(date1 - date) / 1000;
                   var days = Math.floor(totalseconds / (60 * 60 * 24));
-                  var name = Compoffdetail.employee_name_user.split('@gmail.com');
+                   
                
 
                     
@@ -303,7 +311,7 @@ export default function CompoffLeaveapprovals() {
                       <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
                       <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
 
-                      <TableCell align="center">{name}</TableCell>
+                      <TableCell align="center">{Compoffdetail.employee_name_user}</TableCell>
 
                       <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
                       <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
@@ -313,8 +321,8 @@ export default function CompoffLeaveapprovals() {
                       <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
 
                       <TableCell align="center"><div>
-                        <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px" }}>Approve</button>
-                        <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px" }}>Reject</button>
+                        <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px" }} value={Approved}>Approve</button>
+                        <button onClick={() => postManagercompoffcomment1(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px" }} value={Rejeted}>Reject</button>
                       </div></TableCell>
                       </> : ''}
                     </TableRow>

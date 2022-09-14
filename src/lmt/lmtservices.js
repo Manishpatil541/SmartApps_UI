@@ -8,7 +8,7 @@ export default class LeaveService {
   };
   
   getCompoffDetails = (data) => {
-    return axios.get("api/comp_off/apply_compoff/", data)
+    return axios.get("api/comp_off/applied_compoff_history/", data)
       .then((res) => {
         return res.data;
       });
@@ -26,7 +26,7 @@ export default class LeaveService {
       });
   }
   getCompoffavaliedlDetails = (data) => {
-    return axios.get("api/comp_off/avail_compoff/", data)
+    return axios.get("api/comp_off/availed_compff_history/", data)
       .then((res) => {
         return res.data;
       });
@@ -41,7 +41,10 @@ export default class LeaveService {
     return axios.get(`${params}`).then((res) => res.data);
   };
   
+  getmanagerleaves = (params) => {
 
+    return axios.get(`${params}`).then((res) => res.data);
+  };
 
   postLeaveDetails = (data) => {
     return axios.post("api/leave_application/leave-apply/", data)
@@ -216,6 +219,14 @@ export default class LeaveService {
         };
       });
   };
+  
+  patchManagerLeavescomment = (id, data) => {
+    return axios.patch(`api/leave_application/leave-apply/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
   patchManagercomment = (id, data) => {
     return axios.patch(`api/forget_swipe/Forget_swipe/${id}/`,data)
       .then((res) => {

@@ -19,8 +19,9 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
 import { blue } from '@mui/material/colors';
- import Swipe  from './Forgotswipe';  
-
+import Swipe  from './Forgotswipe';  
+import { ToastContext } from "../../providers/ToastProvider";
+import {  useContext   } from "react";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
     padding: theme.spacing(2),
@@ -65,7 +66,7 @@ export default function InTime() {
   const [intime,setIntime]= useState(null);
   const [comment, setcomment] = useState("");
   const [swipe_type, setswipe_type] = useState("In Time");
- 
+  const toast = useContext(ToastContext);
    
   const handleClickOpen = () => {
     setOpen(true);
@@ -93,9 +94,11 @@ export default function InTime() {
         setOpen("");
         setIntime("");
         setcomment("");
+         toast.showSuccess("In Time Applied Succssfully");
       })
       .catch((err) => {
         console.error(err);
+       
       });
       
   };

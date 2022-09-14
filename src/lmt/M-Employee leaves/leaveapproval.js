@@ -73,8 +73,6 @@ export default function Leaveapproval() {
     setAge(event.target.value);
   };
 
-  const label = { inputProps: { "aria-label": "Checkbox demo" } };
-
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -87,13 +85,6 @@ export default function Leaveapproval() {
     setTodate(newValue);
   };
 
-  // const Item = styled(Paper)(({ theme }) => ({
-  //   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-  //   ...theme.typography.body2,
-  //   padding: theme.spacing(1),
-  //   textAlign: "center",
-  //   color: theme.palette.text.secondary,
-  // }));
 
   return (
     <Box  
