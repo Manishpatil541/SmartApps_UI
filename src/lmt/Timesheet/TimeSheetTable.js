@@ -52,6 +52,8 @@ export default function TimeSheetTable() {
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [timesheetDataweekwise, setTimesheetData1] = React.useState([]);
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
+  
+   
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -71,8 +73,15 @@ export default function TimeSheetTable() {
 
   React.useEffect(() => {
     leaveService
-      .getCompoffavaliedlDetails()
+      .getCompoffavaliedlDetails( )
       .then((res) => setCompoffDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
 
@@ -232,17 +241,18 @@ export default function TimeSheetTable() {
         width: 180,
       },
     },
-  };
+  }; ;
 
   let mondayColor, tuesdayColor, wednesdayColor, thursdayColor, fridayColor, saturdayColor, sundayColor;
 
-  let newData = Leavedetails.concat(holidaysData, Compoffdetails)
-
-
+  let newData = Leavedetails.concat(holidaysData,Compoffdetails)
+ 
+  
+ 
+  
   {
     newData.map((Leavedetail) => {
-
-      var days = [
+          var days = [
         "Sunday",
         "Monday",
         "Tuesday",
@@ -263,14 +273,9 @@ export default function TimeSheetTable() {
         saturdayColor = "#e0e0e0";
         sundayColor = "#e0e0e0";
       }
-
-
+ 
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-      
-
-      
-
       var mondays1 = moment(firstday).format("YYYY-MM-DD");
       {
         if (dayName === "Monday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === mondays1) {
@@ -283,15 +288,22 @@ export default function TimeSheetTable() {
           mondayColor = "#7e57c2";
         }
 
-        else if (Leavedetail.level1_compoffc_status === "Requested" && dayName === "Monday" ) {
+        else if (Compoffdetails.level1_compoffc_status === "Requested" && dayName === "Monday" ) {
           mondayColor = "#f48fb1";
         }
         else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Monday" ) {
           mondayColor = "#64ffda";
         }
+
+        else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Monday"  &&  Leavedetail.leave_status==="Approved") {
+          mondayColor = "#64b5f6";
+          
+        }
       }
     });
   }
+
+ 
 
   {
     newData.map((Leavedetail) => {
@@ -325,6 +337,10 @@ export default function TimeSheetTable() {
       }
       else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Tuesday" ) {
         tuesdayColor = "#64ffda";
+      }
+      else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Tuesday"  &&  Leavedetail.leave_status==="Approved") {
+        tuesdayColor = "#64b5f6";
+        
       }
 
     });
@@ -364,6 +380,10 @@ export default function TimeSheetTable() {
       else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Wednesday" ) {
         wednesdayColor = "#64ffda";
       }
+      else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Wednesday"  &&  Leavedetail.leave_status==="Approved") {
+        wednesdayColor = "#64b5f6";
+        
+      }
     });
   }
   {
@@ -379,10 +399,9 @@ export default function TimeSheetTable() {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-      var compoffdate = new Date(window.Compoffdetail_from_date);
-      var dayNameCompoff = days[compoffdate.getDay()];
+       
       var thursday1 = moment(fourth).format("YYYY-MM-DD");
-
+      
       if (dayName === "Thursday" && Leavedetail.leave_status === "Approved" && Leavedetail.from_date === thursday1) {
         thursdayColor = "#ffee58";
       }
@@ -393,10 +412,16 @@ export default function TimeSheetTable() {
         thursdayColor = "#7e57c2";
       }
       else if (Leavedetail.level1_compoffc_status === "Requested" && dayName === "Thursday" ) {
+    
         thursdayColor = "#f48fb1";
       }
+      
       else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Thursday" ) {
         thursdayColor = "#64ffda";
+      }
+      else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Thursday"  &&  Leavedetail.leave_status==="Approved") {
+        thursdayColor = "#64b5f6";
+        
       }
     });
   }
@@ -414,8 +439,8 @@ export default function TimeSheetTable() {
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
 
-      var compoffdate = new Date(window.Compoffdetail_from_date);
-      var dayNameCompoff = days[compoffdate.getDay()];
+    
+
 
       var friday1 = moment(fifth).format("YYYY-MM-DD");
 
@@ -433,6 +458,10 @@ export default function TimeSheetTable() {
       }
       else if (Leavedetail.level1_compoffc_status == "Approved" && dayName === "Friday" ) {
         fridayColor = "#64ffda";
+      }
+      else if (Leavedetail.leave== "Halfday_Leave" && dayName === "Friday"  &&  Leavedetail.leave_status==="Approved") {
+        fridayColor = "#64b5f6";
+        
       }
 
     });

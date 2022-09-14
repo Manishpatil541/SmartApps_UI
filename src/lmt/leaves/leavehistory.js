@@ -39,10 +39,101 @@ export default function LeaveHistory() {
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
+
+  const finalData = React.useMemo(() => {
+    return Leavedetails.map((d) => ({
+      ...d,
+
+      total:
+        (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1,
+    }));
+  }, [Leavedetails]);
+
+  console.log("finalData",finalData)
+
+  const ApprovedLeaves = React.useMemo(() => {
+    let Approvedsum = 0;
+
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Approved"&&finalData[i].leave_type==="Earned leave") {
+        Approvedsum += finalData[i].total;
+        console.log("Approved Sum --,", Approvedsum);
+      }
+    }
+    return Approvedsum;
+  }, [finalData]);
+
+  let Requestedsum = 0;
+  const RequestedLeaves = React.useMemo(() => {
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Requested"&&finalData[i].leave_type==="Earned leave") {
+        Requestedsum += finalData[i].total;
+        console.log("Requestedsum Sum --,", Requestedsum);
+      }
+    }
+    return Requestedsum;
+  }, [finalData]);
  
+  window.ApprovedLeaves = ApprovedLeaves;
+  window.RequestedLeaves = RequestedLeaves;
+
+ 
+  const CasualApprovedLeaves = React.useMemo(() => {
+    let Approvedsum1 = 0;
+
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Approved"&&finalData[i].leave_type==="Casual leave") {
+        Approvedsum1 += finalData[i].total;
+        console.log("Approved Sum --,", Approvedsum1);
+      }
+    }
+    return Approvedsum1;
+  }, [finalData]);
+
+
+
+  let Requestedsum1 = 0;
+  const CasualRequestedLeaves = React.useMemo(() => {
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Requested"&&finalData[i].leave_type==="Casual leave") {
+        Requestedsum1 += finalData[i].total;
+        console.log("casual requested --,", Requestedsum1);
+      }
+    }
+    return Requestedsum1;
+  }, [finalData]);
+
+  
+  window.CasualApprovedLeaves = CasualApprovedLeaves;
+  window.CasualRequestedLeaves = CasualRequestedLeaves;
+
+  const OptionalApprovedLeaves = React.useMemo(() => {
+    let Approvedsum2 = 0;
+
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Approved"&&finalData[i].leave_type==="optional leave") {
+        Approvedsum2 += finalData[i].total;
+        console.log("Approved Sum --,", Approvedsum2);
+      }
+    }
+    return Approvedsum2;
+  }, [finalData]);
+
+  let Requestedsum2 = 0;
+  const OptionalRequestedLeaves = React.useMemo(() => {
+    for (let i = 0; i < finalData.length; i++) {
+      if (finalData[i].leave_status === "Requested"&&finalData[i].leave_type==="optional leave") {
+        Requestedsum2 += finalData[i].total;
+        console.log("casual requested --,", Requestedsum2);
+      }
+    }
+    return Requestedsum2;
+  }, [finalData]);
+
+  window.OptionalApprovedLeaves = OptionalApprovedLeaves;
+  window.OptionalRequestedLeaves = OptionalRequestedLeaves;
   return (
     <div style={{}} className="table2">
-      {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
       <Grid container spacing={1}>
         <Grid item xs={12} xl={12} sm={12} lg={12} md={12}>
           <Chip
@@ -51,7 +142,6 @@ export default function LeaveHistory() {
             variant="outlined"
             style={{
               marginLeft: "40%",
-
               width: "240px",
               marginBottom: "10px",
               fontSize: "20px",
@@ -61,9 +151,16 @@ export default function LeaveHistory() {
           />
 
           <TableContainer component={Paper} className="table">
-            <Table sx={{ minWidth: 650 }} aria-label="simple table" id="myTable">
+            <Table
+              sx={{ minWidth: 650 }}
+              aria-label="simple table"
+              id="myTable"
+            >
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
+                  <TableCell align="center" sx={{ fontWeight: "600" }}>
+                    Leave
+                  </TableCell>
                   <TableCell align="center" sx={{ fontWeight: "600" }}>
                     Leave Type
                   </TableCell>
@@ -86,19 +183,13 @@ export default function LeaveHistory() {
               </TableHead>
 
               <TableBody>
-                {Leavedetails.map((Leavedetail) => {
-                  const date = new Date(Leavedetail.from_date);
-                  const date1 = new Date(Leavedetail.to_date);
-                  var total_seconds = Math.abs(date1 - date) / 1000;
-                  var days_difference = Math.floor(
-                    total_seconds / (60 * 60 * 24)
-                  );
-                 
-                 
-                  
+                {finalData.map((Leavedetail) => {
+                  if (Leavedetail.leave === "Halfday_Leave") {
+                    Leavedetail.total = 0.5;
+                  }
                   return (
                     <TableRow className="a">
-                      
+                      <TableCell align="center">{Leavedetail.leave}</TableCell>
                       <TableCell align="center">
                         {Leavedetail.leave_type}
                       </TableCell>
@@ -109,9 +200,7 @@ export default function LeaveHistory() {
                       <TableCell align="center">
                         {Leavedetail.to_date}
                       </TableCell>
-                      <TableCell align="center">
-                        {days_difference + 1}
-                      </TableCell>
+                      <TableCell align="center">{Leavedetail.total}</TableCell>
                       <TableCell align="center">
                         {Leavedetail.leave_status}
                       </TableCell>
