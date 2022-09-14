@@ -4,10 +4,9 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import Field from "./field";
+import Field from "./ColorBox";
 import { DataGrid } from "@mui/x-data-grid";
-import Item from './item'
-import Item2 from './item2'
+import TimeSheetTable from './TimeSheetTable'
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -42,9 +41,21 @@ function a11yProps(index) {
   };
 }
 
+var curr = new Date;  
+
+var first = curr.getDate() - curr.getDay();  
+
+var last = first + 7;  
+
+var firstday = new Date(curr.setDate(first+1)).toUTCString();
+var seventh = new Date(curr.setDate(first+7)).toUTCString();
+
+var sundays = seventh.substr(5,12);
+var mondays = firstday.substr(5,12);
 
 
-export default function Timesheetdates() {
+
+export default function Table() {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -87,37 +98,22 @@ export default function Timesheetdates() {
   return (
 
     <Box sx={{ width: "100%" }}>
+      
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          
-          <Tab label={mondays + " " + "to" + " " + sundays}   {...a11yProps(0)} /> 
-            
-          <Tab label={mondays1 + " " + "to" + " " + sundays1}  {...a11yProps(1)} />   
-          <Tab label={mondays2 + " " + "to" + " " + sundays2}  {...a11yProps(2)} />
-          <Tab label={mondays3 + " " + "to" + " " + sundays3}  {...a11yProps(3)} />
-  
+          <Tab label={mondays+"-"+"to"+"-"+ sundays} {...a11yProps(0)} />
+          {/* <Tab label="Item Two" {...a11yProps(1)} /> */}
+          {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
         </Tabs>
       </Box>
 
       <TabPanel value={value} index={0}>
         <Field />
-        <Item />
-      </TabPanel>
-      <TabPanel value={value} index={1}>
-        <Field />
-        <Item />
-      </TabPanel>
-      <TabPanel value={value} index={2}>
-        <Field />
-        <Item />
-      </TabPanel>
-      <TabPanel value={value} index={3}>
-        <Field />
-        <Item />
+        <TimeSheetTable/>
       </TabPanel>
     </Box>
   );

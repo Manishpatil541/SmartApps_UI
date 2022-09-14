@@ -250,4 +250,17 @@ export default class LeaveService {
         return res.data;
       });
   };
+
+  getProfileDetails = ( ) => {
+    return axios.get(`api/profile/`).then((res) => res.data);
+  };
+
+  getHolidayData = ()=>{
+    return axios.get(`api/holiday/`).then((res)=> res.data);
+  } 
+
+  getTimeSheetdata = (params) => {
+
+    return axios.get(`${params}`).then((res) => res.data);
+  };
 }

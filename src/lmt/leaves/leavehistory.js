@@ -32,17 +32,7 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function LeaveHistory() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
-  const [demo, setDemo] = React.useState({
-
-    name:"sdsd",
-    age:78,
-  },{
-
-    name:"sdsd",
-    age:78,
-  }
-  
-  );
+   
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -50,19 +40,6 @@ export default function LeaveHistory() {
       .catch((err) => console.error(err));
   }, []);
  
-
-  const  copy = {...demo,name:"raju",age:80,job:"React"};
-  console.log(demo);
-  console.log(copy);
-
-  console.log(Leavedetails.length);
-                   for(let i=1;i<=Leavedetails.TableCell;i++)
-                   {
-
-                   var s=0;
-                   s=+window.name;
-                   console.log("ssssssssssssssssss",s);
-                   }
   return (
     <div style={{}} className="table2">
       {/* <Card style={{marginRight:"160px",boxShadow:"5px 10px 18px #888888"}}>  */}
@@ -118,9 +95,7 @@ export default function LeaveHistory() {
                   );
                  
                  
-                  var array = [];
-                  array = days_difference+1;
-                console.log("array",typeof(array));
+                  
                   return (
                     <TableRow className="a">
                       
@@ -130,6 +105,7 @@ export default function LeaveHistory() {
                       <TableCell align="center">
                         {Leavedetail.from_date}
                       </TableCell>
+                      <TableCell align="center">{Leavedetail.to_date}</TableCell>
                       <TableCell align="center">
                         {Leavedetail.to_date}
                       </TableCell>
