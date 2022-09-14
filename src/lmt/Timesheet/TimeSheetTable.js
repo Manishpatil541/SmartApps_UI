@@ -29,17 +29,17 @@ export default function TimeSheetTable() {
   const [hours, setHours] = useState("");
   const [startdate, setStartdate] = useState("");
   const [enddate, setEnddate] = useState("");
-  const [monday, setMonday] = useState("");
-  const [tuesday, setTuesday] = useState("");
-  const [wednesday, setWednesday] = useState("");
-  const [thursday, setThursday] = useState("");
-  const [friday, setFriday] = useState("");
+  const [mondayhrs, setMondayhrs] = useState("");
+  const [tuesdayhrs, setTuesdayhrs] = useState("");
+  const [wednesdayhrs, setWednesdayhrs] = useState("");
+  const [thursdayhrs, setThursdayhrs] = useState("");
+  const [fridayhrs, setFridayhrs] = useState("");
 
-  const [monday1, setMonday1] = useState("");
-  const [tuesday1, setTuesday1] = useState("");
-  const [wednesday1, setWednesday1] = useState("");
-  const [thursday1, setThursday1] = useState("");
-  const [friday1, setFriday1] = useState("");
+  const [mondaycmmt, setMondaycmmt] = useState("");
+  const [tuesdaycmmt, setTuesdaycmmt] = useState("");
+  const [wednesdaycmmt, setWednesdaycmmt] = useState("");
+  const [thursdaycmmt, setThursdaycmmt] = useState("");
+  const [fridaycmmt, setFridaycmmt] = useState("");
 
   const [date1, setDate1] = useState("");
   const [date2, setDate2] = useState("");
@@ -101,11 +101,26 @@ export default function TimeSheetTable() {
 
   const onSubmitHandle = () => {
     onSubmitHandle1();
-    onSubmitHandle2();
+    onSubmitHandleFir();
+    onSubmitHandleThu();
+    onSubmitHandleWed();
+    onSubmitHandleTue();
+    onSubmitHandleMon();
+  };
+
+  const Projectdata = {
+    project_id: project,
+    project_code_assign_id: projectcode,
+    project_part_id:  8,
+    activity: activity,
+    status: status,
+    estimated_hour: hours,
+    startdate: startdate,
+    enddate: enddate,
   };
 
   const onSubmitHandle1 = () => {
-    const data = {
+    const data =  {
       project_id: project,
       project_code_assign_id: projectcode,
       project_part_id:  8,
@@ -115,7 +130,6 @@ export default function TimeSheetTable() {
       startdate: startdate,
       enddate: enddate,
     };
-
     leaveService
       .postTimesheet(data)
       .then((_) => {
@@ -133,26 +147,86 @@ export default function TimeSheetTable() {
       });
   };
 
-  const onSubmitHandle2 = () => {
+  const onSubmitHandleMon = () => {
     const data = {
-      entry_hour: friday,
-      entry_description: friday1,
+      entry_hour: mondayhrs,
+      entry_description: mondaycmmt,
+      entry_date: moment(mondays).format("YYYY-MM-DD")
+    };
+    leaveService
+      .postDataTimesheet(data)
+      .then((_) => {
+        setMondayhrs("");
+        setMondaycmmt("")
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  const onSubmitHandleTue = () => {
+    const data = {
+      entry_hour: tuesdayhrs,
+      entry_description: tuesdaycmmt,
+      entry_date: moment(tuesdays).format("YYYY-MM-DD")
+    };
+    leaveService
+      .postDataTimesheet(data)
+      .then((_) => {
+        setTuesdayhrs("");
+        setTuesdaycmmt("")
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  const onSubmitHandleWed = () => {
+    const data = {
+      entry_hour: wednesdayhrs,
+      entry_description: wednesdaycmmt,
+      entry_date: moment(wednesdays).format("YYYY-MM-DD")
+    };
+    leaveService
+      .postDataTimesheet(data)
+      .then((_) => {
+        setWednesdayhrs("");
+        setWednesdaycmmt("")
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  const onSubmitHandleThu = () => {
+    const data = {
+      entry_hour: thursdayhrs,
+      entry_description: thursdaycmmt,
+      entry_date: moment(thursdays).format("YYYY-MM-DD")
+    };
+    leaveService
+      .postDataTimesheet(data)
+      .then((_) => {
+        setThursdayhrs("");
+        setThursdaycmmt("")
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+
+  const onSubmitHandleFir = () => {
+    const data = {
+      entry_hour: fridayhrs,
+      entry_description: fridaycmmt,
       entry_date: moment(fridays).format("YYYY-MM-DD")
     };
     leaveService
       .postDataTimesheet(data)
       .then((_) => {
-        setMonday("");
-        setTuesday("");
-        setWednesday("");
-        setThursday("");
-        setFriday("");
-
-        setDate1("");
-        setDate2("");
-        setDate3("");
-        setDate4("");
-        setDate5("");
+        setFridayhrs("");
+        setFridaycmmt("")
       })
       .catch((err) => {
         console.error(err);
@@ -173,11 +247,11 @@ export default function TimeSheetTable() {
   }, []);
 
   let total =
-    parseInt(monday) +
-    parseInt(tuesday) +
-    parseInt(wednesday) +
-    parseInt(thursday) +
-    parseInt(friday);
+    parseInt(mondayhrs) +
+    parseInt(tuesdayhrs) +
+    parseInt(wednesdayhrs) +
+    parseInt(thursdayhrs) +
+    parseInt(fridayhrs);
 
   // console.log("total",total)
 
@@ -731,16 +805,17 @@ export default function TimeSheetTable() {
                         backgroundColor: mondayColor,
                         //  backgroundColor: mondayss === "Monday" ? 'black' : null
                       }}
-                      value={monday}
-                      onChange={(e) => setMonday(e.target.value)}
+                      value={mondayhrs}
+                      onChange={(e) => setMondayhrs(e.target.value)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
                       size="small"
                       style={{ width: 100 }}
-                      value={timesheetDataweekwise[3].entry_description}
-                      onChange={(e) => setMonday1(e.target.value)}
+                      // value={timesheetDataweekwise[3].entry_description}
+                      value={mondaycmmt}
+                      onChange={(e) => setMondaycmmt(e.target.value)}
                     />
                   </TableCell>
 
@@ -757,15 +832,15 @@ export default function TimeSheetTable() {
                         marginLeft: "17px",
                         backgroundColor: tuesdayColor,
                       }}
-                      value={tuesday}
-                      onChange={(e) => setTuesday(e.target.value)}
+                      value={tuesdayhrs}
+                      onChange={(e) => setTuesdayhrs(e.target.value)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
                       style={{ width: 100 }}
-                      value={tuesday1}
-                      onChange={(e) => setTuesday1(e.target.value)}
+                      value={tuesdaycmmt}
+                      onChange={(e) => setTuesdaycmmt(e.target.value)}
                     />
                   </TableCell>
 
@@ -781,15 +856,15 @@ export default function TimeSheetTable() {
                         marginLeft: "17px",
                         backgroundColor: wednesdayColor,
                       }}
-                      value={wednesday}
-                      onChange={(e) => setWednesday(e.target.value)}
+                      value={wednesdayhrs}
+                      onChange={(e) => setWednesdayhrs(e.target.value)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
                       style={{ width: 100 }}
-                      value={wednesday1}
-                      onChange={(e) => setWednesday1(e.target.value)}
+                      value={wednesdaycmmt}
+                      onChange={(e) => setWednesdaycmmt(e.target.value)}
                     />{" "}
                   </TableCell>
                   <TableCell sx={{ fontSize: "16px" }}>
@@ -804,15 +879,15 @@ export default function TimeSheetTable() {
                         marginLeft: "17px",
                         backgroundColor: thursdayColor,
                       }}
-                      value={thursday}
-                      onChange={(e) => setThursday(e.target.value)}
+                      value={thursdayhrs}
+                      onChange={(e) => setThursdayhrs(e.target.value)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
                       style={{ width: 100 }}
-                      value={thursday1}
-                      onChange={(e) => setThursday1(e.target.value)}
+                      value={thursdaycmmt}
+                      onChange={(e) => setThursdaycmmt(e.target.value)}
                     />{" "}
                   </TableCell>
                   <TableCell sx={{ fontSize: "16px" }}>
@@ -827,15 +902,15 @@ export default function TimeSheetTable() {
                         marginLeft: "17px",
                         backgroundColor: fridayColor,
                       }}
-                      value={friday}
-                      onChange={(e) => setFriday(e.target.value)}
+                      value={fridayhrs}
+                      onChange={(e) => setFridayhrs(e.target.value)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
                       style={{ width: 100 }}
-                      value={friday1}
-                      onChange={(e) => setFriday1(e.target.value)}
+                      value={fridaycmmt}
+                      onChange={(e) => setFridaycmmt(e.target.value)}
                     />{" "}
                   </TableCell>
                   <TableCell sx={{ fontSize: "16px" }}>
@@ -845,12 +920,13 @@ export default function TimeSheetTable() {
                       size="small"
                       label="Hrs "
                       // type="number"
-                      sx={{ width: "60px", margin: 1, marginLeft: "17px",backgroundColor:saturdayColor }}
+                      sx={{ width: "60px", margin: 1, marginLeft: "17px", backgroundColor:saturdayColor }}
                       // value={saturday}
                       // onChange={(e) => setSaturday(e.target.value)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
+                      disabled
                       minRows={3}
                       style={{ width: 100 }}
                       // value={saturday1}
@@ -864,12 +940,13 @@ export default function TimeSheetTable() {
                       disabled
                       label="Hrs "
                       // type="number"
-                      sx={{ width: "60px", margin: 1, marginLeft: "17px" }}
+                      sx={{ width: "60px", margin: 1, marginLeft: "17px",backgroundColor:saturdayColor }}
                       // value={sunday}
                       // onChange={(e) => setSunday(e.target.value)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
+                      disabled
                       minRows={3}
                       style={{ width: 100 }}
                       // value={sunday1}
