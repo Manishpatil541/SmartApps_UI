@@ -52,9 +52,9 @@ export default function Timesheetdates() {
   }
 
 
-  var curr = new Date; // get current date
-  var first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
-  var last = first + 7; // last day is the first day + 6
+  var curr = new Date;  
+  var first = curr.getDate() - curr.getDay();  
+  var last = first + 7;  
   var firstday = new Date(curr.setDate(first + 1)).toUTCString();
   var seventh = new Date(curr.setDate(first + 7)).toUTCString();
   var mondays = firstday.substr(5, 12);
@@ -93,12 +93,13 @@ export default function Timesheetdates() {
           onChange={handleChange}
           aria-label="basic tabs example"
         >
-          <Tab label={mondays + " " + "to" + " " + sundays}   {...a11yProps(0)} />
-          {/* {sundays1>today?  */}
-          <Tab label={mondays1 + " " + "to" + " " + sundays1}  {...a11yProps(1)} /> {/* :''} */}
+          
+          <Tab label={mondays + " " + "to" + " " + sundays}   {...a11yProps(0)} /> 
+            
+          <Tab label={mondays1 + " " + "to" + " " + sundays1}  {...a11yProps(1)} />   
           <Tab label={mondays2 + " " + "to" + " " + sundays2}  {...a11yProps(2)} />
           <Tab label={mondays3 + " " + "to" + " " + sundays3}  {...a11yProps(3)} />
-          {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
+  
         </Tabs>
       </Box>
 

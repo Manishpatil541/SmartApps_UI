@@ -13,6 +13,7 @@ import Grid from '@mui/material/Grid';
 import Approvalhistory from '../M-Employee leaves/approvalhistory'
 
 const leaveService = new LeaveService();
+var result;
 export default function LeaveAvailability(props) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
@@ -37,20 +38,14 @@ export default function LeaveAvailability(props) {
     const date1 = new Date(Leavedetail1.to_date);
      var total_seconds = Math.abs(date1- date) / 1000;  
        days_difference = Math.floor (total_seconds / (60 * 60 * 24));
-       days_difference = days_difference+1;
+     
       
-        
+
+      
+       
       
       })}
-      //  console.log("days_difference",days_difference)
-      
-      //  <Approvalhistory name="result"/>
-      //  console.log("mmmmmmmmmm",name)
-      const sum = Leavedetails1.reduce((accumulator, object) => {
-        return accumulator + object.days_difference;
-      }, 0)
-
-      console.log("ooooo",Leavedetails1.length)
+       
 
        
  
@@ -105,81 +100,23 @@ export default function LeaveAvailability(props) {
           <TableBody>
            
             {Leavedetails.map((Leavedetail) => {
-              console.log(Leavedetails)
-             
-             
-            let totalleaves;
-         
-            let result;
-            let Requestleave=0;
-           
-            if(Leavedetail.leave_type==='Earned leave')
-            totalleaves=16;
-          
-            // result=Leavedetail.available_leaves;
-             result= Leavedetail.available_leaves-days_difference ;
-             console.log('kkkkkkkk',result)
-           
-            {
-              {Leavedetails1.map((Leavedetail1) => {
-
-                if(Leavedetail1.leave_status==='Requested')
-                {
-                    
-                  Requestleave= days_difference;
-                    days_difference=0;
-                }
-                
-                if(Leavedetail1.leave_status==='Approved')
-                {
-                     
-                    days_difference =days_difference;
-                    Requestleave=0;
-                }
-               
-            })}
-            }
-
-            // if(Leavedetail.leave_type==='Casual leave')
-            // totalleaves=5;
-            // availedleaves=0;
-            // // result=Leavedetail.available_leaves;
-            //  result= Leavedetail.available_leaves-days_difference ;
-           
-            // {
-            //   {Leavedetails1.map((Leavedetail1) => {
-                
-            //     if(Leavedetail1.leave_status==='Approved')
-            //     {
-                     
-            //         days_difference =days_difference;
-
-            //         days_difference1=0;
-            //     }
-            //     if(Leavedetail1.leave_status==='Requested')
-            //     {
-                    
-          
-            //         days_difference1= days_difference;
-            //         days_difference=0;
-            //     }
-            // })}
-            // }
-          
+ 
+                  
+              
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
                   <TableCell align="center">{Leavedetail.leave_type}</TableCell>
                   <TableCell align="center">{Leavedetail.financial_year}</TableCell>
-                  <TableCell align="center" >{totalleaves}</TableCell>
-                  <TableCell align="center" >{days_difference}</TableCell>
+                  <TableCell align="center" >{ }</TableCell>
+                  <TableCell align="center" >{ }</TableCell>
                  
                   <TableCell align="center">
-                  {result}
+                  { Leavedetail.available_leaves}
                   </TableCell>
                   <TableCell align="center">
-                    {Requestleave}
+                    { }
                   </TableCell>
                 </TableRow>
               );
@@ -198,19 +135,4 @@ export default function LeaveAvailability(props) {
 
 
 
-    //  {Leavedetails1.map((Leavedetail1) => {
-           
-            //     if(Leavedetail1.leave_status==='Approved')
-            //     {
-                     
-            //         days_difference =days_difference;
-
-            //         days_difference1=0;
-            //     }
-            //     if(Leavedetail1.leave_status==='Requested')
-            //     {
-                    
-          
-            //         days_difference1= days_difference;
-            //         days_difference=0;
-            //     }
+     
