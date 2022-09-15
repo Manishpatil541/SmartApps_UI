@@ -143,10 +143,6 @@ function QuarterlyPlanning() {
         target: 0,
       },
     ]);
-    //  let newOptions = {...options};
-    //  console.log(newOptions)
-    // newOptions.splice(idx, 1);
-    // setOptions(newOptions)
   };
 
   const addEditDepartment = () => {
