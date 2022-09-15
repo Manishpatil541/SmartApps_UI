@@ -510,20 +510,21 @@ export default function TimeSheetTable() {
                   fontWeight: "600",
                   color: "black",
                   whiteSpace: "nowrap",
-                  paddingLeft: "60px",
+                  paddingLeft: "100px",
                 }}
               >
                 part no
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", paddingLeft: "50px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", paddingLeft: "50px"  }}
+                 
               >
-                activities
+               <p style={{position:"relative",left:"60px"}}>activities</p>  
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black" }}
+                sx={{ fontWeight: "600", color: "black" ,paddingLeft:"60px"}}
               >
                 est.hours
               </TableCell>
@@ -689,11 +690,12 @@ export default function TimeSheetTable() {
                         ))}
                       </Select>
                     </FormControl>
-                    <div style={{ width: "140px", backgroundColor: "#99b6d1", height: "40px", textAlign: 'center',position:"relative",top:"50px" ,right:"140px" }} >{ }</div>
-
-                  </TableCell>
+                    <div style={{ width: "140px", backgroundColor: "#99b6d1", height: "40px", textAlign: 'center',position:"relative",top:"50px" ,right:"140px" }} ></div>
+                                       </TableCell>
+                  <div style={{borderLeft:"1px solid #99b6d1",  height: "200px",position:"relative",right:"140px"}}></div>
+                  
                   <TableCell>
-                    <FormControl fullWidth size="small">
+                    <FormControl fullWidth size="small" style={{position:"relative", right:"260px" }}>
                       <InputLabel
                         sx={{ textAlign: "center", alignContent: "center" }}
                         id="demo-simple-select-label"
@@ -718,11 +720,13 @@ export default function TimeSheetTable() {
                         ))}
                       </Select>
                     </FormControl>
-                    <div style={{ width: "140px", backgroundColor: "#99b6d1", height: "40px", textAlign: 'center' ,position:"relative",top:"50px" }} >{ }</div>
+                    <div style={{ width: "140px", backgroundColor: "#99b6d1", height: "40px", textAlign: 'center' ,position:"relative",top:"50px" ,right:"260px"}} >{ }</div>
 
                   </TableCell>
+                  <div style={{borderLeft:"1px solid #99b6d1",  height: "200px",position:"relative",right:"260px"}}></div>
+                   
                   <TableCell>
-                    <FormControl fullWidth size="small">
+                    <FormControl fullWidth size="small" style={{position:"relative", right:"390px" }}>
                       <InputLabel
                         sx={{ textAlign: "center", alignContent: "center" }}
                         id="demo-simple-select-label"
@@ -747,7 +751,7 @@ export default function TimeSheetTable() {
                         ))}
                       </Select>
                     </FormControl>
-                    <div style={{ width: "140px", backgroundColor: "#99b6d1", height: "40px", textAlign: 'center',position:"relative",top:"50px"  }} >{ }</div>
+                    <div style={{ width: "140px", backgroundColor: "#99b6d1", height: "40px", textAlign: 'center',position:"relative",top:"50px" ,right:"390px" }} >{ }</div>
 
                   </TableCell>
                   <TableCell>
@@ -755,11 +759,15 @@ export default function TimeSheetTable() {
                       label="Hrs "
                       size="small"
                       sx={{ width: "60px", margin: 1, marginLeft: "17px" }}
+                      style={{position:"relative", right:"370px" }}
                       value={hours}
                       onChange={(e) => setHours(e.target.value)}
-                    /><div   style={{width:"140px",backgroundColor:"#99b6d1",height:"40px",textAlign:'center',position:"relative",top:"42px"  }} >{ }</div>
+                    />
+                    <div   style={{width:"140px",backgroundColor:"#99b6d1",height:"40px",textAlign:'center',position:"relative",top:"42px"  }} >{ }</div>
                 
                   </TableCell>
+                  <div style={{borderLeft:"1px solid #99b6d1",  height: "200px",position:"relative",right:"540px"}}></div>
+                 
                   <TableCell>
                     <TextField
                       sx={{ width: "180px" }}
