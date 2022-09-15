@@ -766,6 +766,8 @@ export default function TimeSheetTable() {
                     <div style={{ width: "140px", backgroundColor: "#99b6d1", height: "40px", textAlign: 'center',position:"relative",top:"50px" ,right:"140px" }} >{ }</div>
 
                   </TableCell>
+                  <div style={{borderLeft:"1px solid #99b6d1", position: "relative", right:"140px",  height: "200px"}}></div>
+
                   <TableCell>
                     <FormControl fullWidth size="small">
                       <InputLabel
@@ -888,7 +890,9 @@ export default function TimeSheetTable() {
                         ))}
                       </Select>
                     </FormControl>
-                    <div style={{ width: "140px", backgroundColor: "#99b6d1", height: "40px", textAlign: 'center',position:"relative",top:"50px"  }} >{ }</div>
+                    <div style={{ width: "140px", 
+                    backgroundColor: "#99b6d1", height: "40px",
+                     textAlign: 'center',position:"relative",top:"50px"  }} >{ }</div>
 
                   </TableCell>
                   <TableCell sx={{ fontSize: "16px" }}>
