@@ -42,19 +42,28 @@ export default function TimeSheetTable() {
   const [thursdaycmmt, setThursdaycmmt] = useState("");
   const [fridaycmmt, setFridaycmmt] = useState("");
 
-  const [date1, setDate1] = useState("");
-  const [date2, setDate2] = useState("");
-  const [date3, setDate3] = useState("");
-  const [date4, setDate4] = useState("");
-  const [date5, setDate5] = useState("");
-
   const [enable, setEnable] = useState([1]);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [timesheetDataweekwise, setTimesheetData1] = React.useState([]);
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
-  const [idData, setaidData] = React.useState([]);
-  console.log(idData);
+  const [formValues, setFormValues] = useState([
+    {
+      project: "",
+      projectcode: "",
+      partNumber: "",
+      activity: "",
+      status: "",
+      hours: "",
+      startdate: "",
+      enddate: "",
+      mondayhrs: "",
+      tuesdayhrs: "",
+      wednesdayhrs: "",
+      thursdayhrs: "",
+      fridayhrs: "",
+    },
+  ]);
 
   React.useEffect(() => {
     leaveService
@@ -114,20 +123,26 @@ export default function TimeSheetTable() {
     status: { choices: [] },
   });
 
-  const onSubmitHandle = () => {
-    onSubmitHandle1();
-  };
+  //   let handleSubmit = (event) => {
+  //     event.preventDefault();
+  //     alert(JSON.stringify(formValues));
+  // }
 
-  const onSubmitHandle1 = () => {
+  const onSubmitHandle = () => {
+    // handleSubmit();
+    onSubmitHandleTu();
+  };
+  console.log(formValues)
+  const handleSubmit = () => {
     const data = {
-      project_id: project,
-      project_code_assign_id: projectcode,
+      project_id: formValues.project,
+      project_code_assign_id:formValues.projectcode,
       project_part_id: 8,
-      activity: activity,
-      status: status,
-      estimated_hour: hours,
-      startdate: startdate,
-      enddate: enddate,
+      activity:formValues.activity,
+      status:formValues.status,
+      estimated_hour: formValues.hours,
+      startdate: formValues.startdate,
+      enddate: formValues.enddate,
     };
     leaveService
       .postTimesheet(data)
@@ -140,11 +155,12 @@ export default function TimeSheetTable() {
         setStatus("");
         setStartdate("");
         setEnddate("");
-        onSubmitHandleFir(res.id);
-        onSubmitHandleThu(res.id);
-        onSubmitHandleWed(res.id);
-        onSubmitHandleTue(res.id);
-        onSubmitHandleMon(res.id);
+        onSubmitHandleTu(res.id)
+        // onSubmitHandleFir(res.id);
+        // onSubmitHandleThu(res.id);
+        // onSubmitHandleWed(res.id);
+        // onSubmitHandleTue(res.id);
+        // onSubmitHandleMon(res.id);
       })
       .catch((err) => {
         console.error(err);
@@ -204,6 +220,22 @@ export default function TimeSheetTable() {
         console.error(err);
       });
   };
+
+  const days = ["mondays", "tuesdays", "wednesdays", "thursdays", "fridays"];
+
+
+  let onSubmitHandleTu = (id) => {
+  days.forEach((day) =>
+  leaveService
+    .postDataTimesheet({ 
+      entry_hour: formValues[`${day}hrs`],
+      entry_description: formValues[`${day}cmmt`],
+      entry_date: moment(thursdays).format("YYYY-MM-DD"),
+      timesheet_row_id:  id
+    
+    })
+  );
+};
 
   const onSubmitHandleThu = (id) => {
     const data = {
@@ -583,6 +615,44 @@ export default function TimeSheetTable() {
     });
   }
 
+  let handleChange = (i, e) => {
+    let newFormValues = [...formValues];
+    newFormValues[i][e.target.name] = e.target.value;
+    setFormValues(newFormValues);
+  };
+
+  let addFormFields = () => {
+    setFormValues([
+      ...formValues,
+      {
+        project: "",
+        projectcode: "",
+        partNumber: "",
+        activity: "",
+        status: "",
+        hours: "",
+        startdate: "",
+        enddate: "",
+        mondayhrs: "",
+        tuesdayhrs: "",
+        wednesdayhrs: "",
+        thursdayhrs: "",
+        fridayhrs: "",
+      },
+    ]);
+  };
+
+  // let handleSubmit = () => {
+  //   // alert(JSON.stringify(formValues));
+  //   console.log(JSON.stringify(formValues));
+  // };
+
+  let removeFormFields = (i) => {
+    let newFormValues = [...formValues];
+    newFormValues.splice(i, 1);
+    setFormValues(newFormValues);
+  };
+
   return (
     <div style={{ top: "30px", position: "relative", alignContent: "center" }}>
       <TableContainer
@@ -790,9 +860,9 @@ export default function TimeSheetTable() {
           </TableHead>
           <TableBody>
             {/* {Leavedetails.map((Leavedetail) => { */}
-            {enable.map((i) => {
+            {formValues.map((element, index) => {
               return (
-                <TableRow>
+                <TableRow key={index}>
                   <TableCell>
                     <FormControl fullWidth size="small">
                       <InputLabel
@@ -806,9 +876,10 @@ export default function TimeSheetTable() {
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label=" Project"
+                        name="project"
                         sx={{ width: "140px" }}
-                        value={project}
-                        onChange={(e) => setProject(e.target.value)}
+                        value={element.project || ""}
+                        onChange={(e) => handleChange(index, e)}
                         input={<OutlinedInput label=" Project" />}
                         MenuProps={MenuProps}
                       >
@@ -855,9 +926,10 @@ export default function TimeSheetTable() {
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label=" Project Code"
+                        name="projectcode"
                         sx={{ width: "140px" }}
-                        value={projectcode}
-                        onChange={(e) => setProjectcode(e.target.value)}
+                        value={element.projectcode || ""}
+                        onChange={(e) => handleChange(index, e)}
                         input={<OutlinedInput label=" Project Code" />}
                         MenuProps={MenuProps}
                       >
@@ -906,9 +978,10 @@ export default function TimeSheetTable() {
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label="Part No"
+                        name="partNumber"
                         sx={{ width: "140px" }}
-                        value={partNumber}
-                        onChange={(e) => setPartNumber(e.target.value)}
+                        value={element.partNumber || ""}
+                        onChange={(e) => handleChange(index, e)}
                         input={<OutlinedInput label="Part No" />}
                         MenuProps={MenuProps}
                       >
@@ -959,9 +1032,10 @@ export default function TimeSheetTable() {
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label="Activity"
+                        name="activity"
                         sx={{ width: "140px" }}
-                        value={activity}
-                        onChange={(e) => setActivity(e.target.value)}
+                        value={element.activity || ""}
+                        onChange={(e) => handleChange(index, e)}
                         input={<OutlinedInput label="Activity" />}
                         MenuProps={MenuProps}
                       >
@@ -987,28 +1061,17 @@ export default function TimeSheetTable() {
                     </div>
                   </TableCell>
                   <TableCell>
-                   
-                    {/* <TextField
-                      label="Size"
-                      id="outlined-size-small"
-                      defaultValue="Small"
-                      style={{
-                        position: "relative",
-                        right: "400px",
-                        width: "60px",
-                      }}
-                      size="small"
-                    /> */}
                     <TextField
                       label="Hrs"
                       size="small"
+                      name="hours"
                       style={{
                         position: "relative",
                         right: "400px",
                         width: "140px",
                       }}
-                      value={hours}
-                      onChange={(e) => setHours(e.target.value)}
+                      value={element.hours || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <div
                       style={{
@@ -1037,10 +1100,11 @@ export default function TimeSheetTable() {
                       id="outlined-basic"
                       variant="outlined"
                       size="small"
+                      name="startdate"
                       type="datetime-local"
                       label=" "
-                      value={startdate}
-                      onChange={(e) => setStartdate(e.target.value)}
+                      value={element.startdate || ""}
+                      onChange={(e) => handleChange(index, e)}
                       style={{ position: "relative", right: "520px" }}
                     />
                     <div
@@ -1070,10 +1134,11 @@ export default function TimeSheetTable() {
                       id="outlined-basic"
                       size="small"
                       variant="outlined"
+                      name="enddate"
                       type="datetime-local"
                       label=" "
-                      value={enddate}
-                      onChange={(e) => setEnddate(e.target.value)}
+                      value={element.enddate || ""}
+                      onChange={(e) => handleChange(index, e)}
                       style={{ position: "relative", right: "640px" }}
                     />
                     <div
@@ -1114,9 +1179,10 @@ export default function TimeSheetTable() {
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label=" Status"
+                        name="status"
                         sx={{ width: "140px" }}
-                        value={status}
-                        onChange={(e) => setStatus(e.target.value)}
+                        value={element.status || ""}
+                        onChange={(e) => handleChange(index, e)}
                         input={<OutlinedInput label=" Status" />}
                         MenuProps={MenuProps}
                       >
@@ -1164,16 +1230,18 @@ export default function TimeSheetTable() {
                         marginLeft: "17px",
                         backgroundColor: mondayColor,
                       }}
-                      value={mondayhrs}
-                      onChange={(e) => setMondayhrs(e.target.value)}
+                      name="mondayhrs"
+                      value={element.mondayhrs || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
+                      name="mondaycmmt"
                       size="small"
                       style={{ width: 100 }}
-                      value={mondaycmmt}
-                      onChange={(e) => setMondaycmmt(e.target.value)}
+                      value={element.mondaycmmt || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <div
                       style={{
@@ -1182,9 +1250,7 @@ export default function TimeSheetTable() {
                         height: "40px",
                         textAlign: "center",
                       }}
-                    >
-                      
-                    </div>
+                    ></div>
                   </TableCell>
                   <div
                     style={{
@@ -1206,24 +1272,25 @@ export default function TimeSheetTable() {
                       label="  "
                       size="small"
                       // type="number"
-
+                      name="tuesdayhrs"
                       sx={{
                         width: "60px",
                         margin: 1,
                         marginLeft: "17px",
                         backgroundColor: tuesdayColor,
                       }}
-                      value={tuesdayhrs}
-                      onChange={(e) => setTuesdayhrs(e.target.value)}
+                      value={element.tuesdayhrs || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
 
                     <TextareaAutosize
                       aria-label="minimum height"
                       // minRows={3}
                       maxRows={3}
+                      name="tuesdaycmmt"
                       style={{ width: 100, height: "70px" }}
-                      value={tuesdaycmmt}
-                      onChange={(e) => setTuesdaycmmt(e.target.value)}
+                      value={element.tuesdaycmmt || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <div
                       style={{
@@ -1256,6 +1323,7 @@ export default function TimeSheetTable() {
                     <TextField
                       label=" Hrs "
                       size="small"
+                      name="wednesdayhrs"
                       // type="number"
                       sx={{
                         width: "60px",
@@ -1263,15 +1331,16 @@ export default function TimeSheetTable() {
                         marginLeft: "17px",
                         backgroundColor: wednesdayColor,
                       }}
-                      value={wednesdayhrs}
-                      onChange={(e) => setWednesdayhrs(e.target.value)}
+                      value={element.wednesdayhrs || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
+                      name="wednesdaycmmt"
                       style={{ width: 100 }}
-                      value={wednesdaycmmt}
-                      onChange={(e) => setWednesdaycmmt(e.target.value)}
+                      value={element.wednesdaycmmt || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <div
                       style={{
@@ -1304,22 +1373,23 @@ export default function TimeSheetTable() {
                     <TextField
                       label=" Hrs "
                       size="small"
-                      // type="number"
+                      name="thursdayhrs"
                       sx={{
                         width: "60px",
                         margin: 1,
                         marginLeft: "17px",
                         backgroundColor: thursdayColor,
                       }}
-                      value={thursdayhrs}
-                      onChange={(e) => setThursdayhrs(e.target.value)}
+                      value={element.thursdayhrs || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
+                      name="thursdaycmmt"
                       style={{ width: 100 }}
-                      value={thursdaycmmt}
-                      onChange={(e) => setThursdaycmmt(e.target.value)}
+                      value={element.thursdaycmmt || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <div
                       style={{
@@ -1351,22 +1421,23 @@ export default function TimeSheetTable() {
                     <TextField
                       label="  "
                       size="small"
-                      // type="number"
+                      name="fridayhrs"
                       sx={{
                         width: "60px",
                         margin: 1,
                         marginLeft: "17px",
                         backgroundColor: fridayColor,
                       }}
-                      value={fridayhrs}
-                      onChange={(e) => setFridayhrs(e.target.value)}
+                      value={element.fridayhrs || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
+                      name="fridaycmmt"
                       style={{ width: 100 }}
-                      value={fridaycmmt}
-                      onChange={(e) => setFridaycmmt(e.target.value)}
+                      value={element.fridaycmmt || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <div
                       style={{
@@ -1501,7 +1572,7 @@ export default function TimeSheetTable() {
                       right: "940px",
                     }}
                   >
-                    <Button onClick={() => handledelete(i)}>X</Button>{" "}
+                    <Button onClick={() => removeFormFields(index)}>X</Button>{" "}
                   </TableCell>
                   <div
                     style={{
@@ -1532,13 +1603,13 @@ export default function TimeSheetTable() {
         <Button
           variant="outlined"
           style={{ left: "520px" }}
-          onClick={addTimeSheetRow}
+          onClick={() => onSubmitHandle()}
         >
           Add
         </Button>
         <Button
           variant="outlined"
-          onClick={onSubmitHandle}
+          onClick={handleSubmit}
           style={{ marginLeft: "540px", width: "90px" }}
         >
           Save
