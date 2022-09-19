@@ -25,7 +25,7 @@ export default function TimeSheetTable() {
   const [projectcode, setProjectcode] = useState("");
   const [partNumber, setPartNumber] = useState("");
   const [projectid, setProjectid] = useState("");
-  const [activity, setActivity] = useState("");
+  // const [activity, setActivity] = useState("");
   const [status, setStatus] = useState("");
   const [hours, setHours] = useState("");
   const [startdate, setStartdate] = useState("");
@@ -49,7 +49,7 @@ export default function TimeSheetTable() {
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
   const [formValues, setFormValues] = useState([
     {
-      project: "",
+      project_id: "",
       projectcode: "",
       partNumber: "",
       activity: "",
@@ -62,6 +62,11 @@ export default function TimeSheetTable() {
       wednesdayhrs: "",
       thursdayhrs: "",
       fridayhrs: "",
+      mondaycmmt: "",
+      tuesdaycmmt: "",
+      wednesdaycmmt: "",
+      thursdaycmmt: "",
+      fridaycmmt: "",
     },
   ]);
 
@@ -123,151 +128,80 @@ export default function TimeSheetTable() {
     status: { choices: [] },
   });
 
-  //   let handleSubmit = (event) => {
-  //     event.preventDefault();
-  //     alert(JSON.stringify(formValues));
-  // }
+  
 
-  const onSubmitHandle = () => {
-    // handleSubmit();
-    onSubmitHandleTu();
-  };
-  console.log(formValues)
   const handleSubmit = () => {
+    formValues.map((dt) => {
+      let data = {
+        // project_name: dt.project_id,
+        project_id: dt.project_id,
+        project_code_assign_id: dt.projectcode,
+        project_part_id: dt.partNumber,
+        activity: dt.activity,
+        status: dt.status,
+        estimated_hour: dt.hours,
+        startdate: dt.startdate,
+        enddate: dt.enddate,
+      };
+      leaveService
+        .postTimesheet(data)
+        .then((res) => {
+          console.log(res);
+          onSubmitHandleRowData(res.id);
+          // setFormValues("");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    });
+  };
+
+
+  const onSubmitHandleRowData = (id) => {
+    const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+      formValues.forEach(value => {
+        days.forEach((day) =>
+          leaveService.postDataTimesheet({
+            entry_hour: value[`${day}hrs`],
+            entry_description: value[`${day}cmmt`],
+            entry_date: moment(thursdays).format("YYYY-MM-DD"),
+            timesheet_row_id: id,
+          })
+        );
+      })
+  };
+
+  
+
+  const handleSubmit1 = () => {
     const data = {
       project_id: formValues.project,
-      project_code_assign_id:formValues.projectcode,
+      project_code_assign_id: formValues.projectcode,
       project_part_id: 8,
-      activity:formValues.activity,
-      status:formValues.status,
+      activity: formValues.activity,
+      status: formValues.status,
       estimated_hour: formValues.hours,
       startdate: formValues.startdate,
       enddate: formValues.enddate,
     };
     leaveService
       .postTimesheet(data)
-      .then((res) => {
-        setProject("");
-        setProjectcode("");
-        setProjectid("");
-        setActivity("");
-        setHours("");
-        setStatus("");
-        setStartdate("");
-        setEnddate("");
-        onSubmitHandleTu(res.id)
-        // onSubmitHandleFir(res.id);
-        // onSubmitHandleThu(res.id);
-        // onSubmitHandleWed(res.id);
-        // onSubmitHandleTue(res.id);
-        // onSubmitHandleMon(res.id);
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
-
-  const onSubmitHandleMon = (id) => {
-    const data = {
-      entry_hour: mondayhrs,
-      timesheet_row_id: id,
-      entry_description: mondaycmmt,
-      entry_date: moment(mondays).format("YYYY-MM-DD"),
-    };
-    leaveService
-      .postDataTimesheet(data)
-      .then((_) => {
-        setMondayhrs("");
-        setMondaycmmt("");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
-
-  const onSubmitHandleTue = (id) => {
-    const data = {
-      entry_hour: tuesdayhrs,
-      timesheet_row_id: id,
-      entry_description: tuesdaycmmt,
-      entry_date: moment(tuesdays).format("YYYY-MM-DD"),
-    };
-    leaveService
-      .postDataTimesheet(data)
-      .then((_) => {
-        setTuesdayhrs("");
-        setTuesdaycmmt("");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
-
-  const onSubmitHandleWed = (id) => {
-    const data = {
-      entry_hour: wednesdayhrs,
-      timesheet_row_id: id,
-      entry_description: wednesdaycmmt,
-      entry_date: moment(wednesdays).format("YYYY-MM-DD"),
-    };
-    leaveService
-      .postDataTimesheet(data)
-      .then((_) => {
-        setWednesdayhrs("");
-        setWednesdaycmmt("");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
-
-  const days = ["mondays", "tuesdays", "wednesdays", "thursdays", "fridays"];
-
-
-  let onSubmitHandleTu = (id) => {
-  days.forEach((day) =>
-  leaveService
-    .postDataTimesheet({ 
-      entry_hour: formValues[`${day}hrs`],
-      entry_description: formValues[`${day}cmmt`],
-      entry_date: moment(thursdays).format("YYYY-MM-DD"),
-      timesheet_row_id:  id
-    
-    })
-  );
-};
-
-  const onSubmitHandleThu = (id) => {
-    const data = {
-      entry_hour: thursdayhrs,
-      timesheet_row_id: id,
-      entry_description: thursdaycmmt,
-      entry_date: moment(thursdays).format("YYYY-MM-DD"),
-    };
-    leaveService
-      .postDataTimesheet(data)
-      .then((_) => {
-        setThursdayhrs("");
-        setThursdaycmmt("");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
-
-  const onSubmitHandleFir = (id) => {
-    const data = {
-      entry_hour: fridayhrs,
-      timesheet_row_id: id,
-      entry_description: fridaycmmt,
-      entry_date: moment(fridays).format("YYYY-MM-DD"),
-    };
-    leaveService
-      .postDataTimesheet(data)
-      .then((_) => {
-        setFridayhrs("");
-        setFridaycmmt("");
-      })
+      // .then((res) => {
+      //   setProject("");
+      //   setProjectcode("");
+      //   setProjectid("");
+      //   setActivity("");
+      //   setHours("");
+      //   setStatus("");
+      //   setStartdate("");
+      //   setEnddate("");
+      //   onSubmitHandleTu(res.id)
+      //   // onSubmitHandleFir(res.id);
+      //   // onSubmitHandleThu(res.id);
+      //   // onSubmitHandleWed(res.id);
+      //   // onSubmitHandleTue(res.id);
+      //   // onSubmitHandleMon(res.id);
+      // })
       .catch((err) => {
         console.error(err);
       });
@@ -625,7 +559,7 @@ export default function TimeSheetTable() {
     setFormValues([
       ...formValues,
       {
-        project: "",
+        project_name: "",
         projectcode: "",
         partNumber: "",
         activity: "",
@@ -876,9 +810,9 @@ export default function TimeSheetTable() {
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label=" Project"
-                        name="project"
+                        name="project_id"
                         sx={{ width: "140px" }}
-                        value={element.project || ""}
+                        value={element.project_id || ""}
                         onChange={(e) => handleChange(index, e)}
                         input={<OutlinedInput label=" Project" />}
                         MenuProps={MenuProps}
@@ -1603,7 +1537,7 @@ export default function TimeSheetTable() {
         <Button
           variant="outlined"
           style={{ left: "520px" }}
-          onClick={() => onSubmitHandle()}
+          onClick={() => addFormFields()}
         >
           Add
         </Button>
