@@ -28,8 +28,8 @@ import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
-import Fuse from "fuse.js";
-
+import {  useContext   } from "react";
+import { ToastContext } from "../../providers/ToastProvider";
 const leaveService = new LeaveService();
 export default function Approvalleave() {
   const [query, setQuery] = React.useState("");
@@ -40,6 +40,9 @@ export default function Approvalleave() {
   const [enable, setEnable] = React.useState(false);
   const [mleavedetails, setMLeavedetails] = React.useState([]);
   // const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const [Approved, setApproved] = React.useState("Approved");
+  const [Rejeted, setRejected] = React.useState("Rejected");
+  const toast = useContext(ToastContext);
   const [manager_comment, setcomment] = React.useState("");
   
   const [filteredData, setfilteredData] = React.useState([]);
@@ -56,30 +59,36 @@ export default function Approvalleave() {
     setTodate(newValue);
   };
 
-  // React.useEffect(() => {
-  //   leaveService
-  //     .getLeaveDetails("api/leave_application/leave-history/")
-  //     .then((res) => setLeaveDetails(res))
-  //     .catch((err) => console.error(err));
-  // }, []);
+ 
  
   const postManagercomment = (id) => {
-
     const data = {
-      manager_comment: manager_comment,
-      leave_status: manager_comment,
-    };
-    console.log(data)
+  manager_comment: manager_comment,
+  leave_status: Approved ,
+};
 
-    leaveService
-      .patchManagerLeavescomment(id, data)
-      .then((_) => {
-        setcomment("");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
+console.log(data)
+leaveService
+  .patchManagerLeavecomment(id, data)
+  .then((_) => {
+    setcomment("");
+  })
+  toast.showSuccess("Approved Succssfull");
+};
+  const postManagercomment1 = (id) => {
+    const data = {
+  manager_comment: manager_comment,
+  leave_status: Rejeted ,
+};
+
+console.log(data)
+leaveService
+  .patchManagerLeavecomment(id, data)
+  .then((_) => {
+    setcomment("");
+  })
+  toast.showError("Rejected Succssfull");
+};
 
   const getOptions = () => {
     leaveService
@@ -108,35 +117,9 @@ export default function Approvalleave() {
 
   }, []);
 
-  const handleFilterDate = () => {
-    let _filteredData = mleavedetails;
-    if (Fromdate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.from_date).isAfter(dayjs(Fromdate))
-      );
-    }
-    if (Todate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.from_date).isBefore(dayjs(Todate) + 1)
-      );
-    }
-    setfilteredData(_filteredData);
-  };
-  React.useEffect(() => {
-    handleFilterDate();
-  }, [Fromdate, Todate]);
-  const fuse = new Fuse(filteredData,   {
-    keys: ["id"],
-  });
+  
 
-  const results = fuse.search(query);
-  const characherResults = query
-    ? results.map((character) => character.item)
-    : filteredData;
-
-  function hadleOnSearch({ currentTarget }) {
-    setQuery(currentTarget.value);
-  }
+ 
  
   return (
     <div>
@@ -147,8 +130,7 @@ export default function Approvalleave() {
               id="outlined-basic"
               label="Fristname/Id"
               variant="outlined"
-              value={query}
-              onChange={hadleOnSearch}
+               
             />
           </Grid>
            
@@ -283,6 +265,12 @@ export default function Approvalleave() {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
             <TableRow style={{ backgroundColor: "#eceff1" }}>
+            <TableCell
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+              >
+             ID
+             </TableCell>
                 <TableCell
                 align="center"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
@@ -358,17 +346,20 @@ export default function Approvalleave() {
             </TableRow>
           </TableHead>
            <TableBody>
-           {characherResults.map((Leavedetail) => {
+           {mleavedetails.map((Leavedetail) => {
              const  date = new Date(Leavedetail.from_date);
              const date1 = new Date(Leavedetail.to_date);
               var total_seconds = Math.abs(date1- date) / 1000;  
               var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
               
+              console.log(projectName)
+              console.log(Leavedetail.leave_status)
+              console.log(Leavedetail.id)
                        return(
                         <TableRow>
                           {projectName===Leavedetail.leave_status  ?<> 
                     
-                            <TableCell align="center" sx={{ fontSize: "16px"  }}>-</TableCell>
+                            <TableCell align="center" sx={{ fontSize: "16px"  }}>{Leavedetail.id}</TableCell>
                             <TableCell align="center" sx={{ fontSize: "16px" }} >{Leavedetail.from_date}</TableCell>
                             <TableCell align="center" sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
                             <TableCell align="center" sx={{ fontSize: "16px" }}  >{Leavedetail.employee_name}</TableCell>
@@ -381,9 +372,10 @@ export default function Approvalleave() {
                             <TableCell align="center" sx={{ fontSize: "16px" }}><TextField label="comment"  onChange={(e) => setcomment(e.target.value)}/></TableCell>
                            <TableCell>
                             <div>
-                              <button onClick={() => postManagercomment(Leavedetail.id)} style={{ width: "80px",position:"relative",left:"40px" }}>Approve</button>
-                              <button onClick={() => postManagercomment(Leavedetail.id)} style={{ position: "relative", top: 10, width: "80px",position:"relative",left:"40px" }}>Reject</button>
-                            </div>
+                              <button onClick={() => postManagercomment(Leavedetail.id)} style={{ width: "80px",position:"relative",left:"40px" }} value={Approved} >Approve</button>
+                              <button onClick={() => postManagercomment1(Leavedetail.id)} style={{ position: "relative", top: 10, width: "80px" }}value={Rejeted}  >Reject</button>
+                          
+                                 </div>
                           </TableCell>
                           </>  :''}
                             </TableRow>

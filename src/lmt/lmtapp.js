@@ -62,8 +62,12 @@ import { Box } from "@mui/material";
 import CompoffLeaveapprovals from "./CEO/CompoffLeaveapprovals"
 
  
+ 
 function LmtApp() {
+ 
   return (
+    
+    
     <ScopedCssBaseline>
       <Routes>
         <Route
@@ -102,7 +106,8 @@ function LmtApp() {
         </Route>
       </Routes>
     </ScopedCssBaseline>
-  );
+   );
+  
 }
 
 export default LmtApp;

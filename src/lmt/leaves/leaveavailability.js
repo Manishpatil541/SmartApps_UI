@@ -43,12 +43,12 @@ export default function LeaveAvailability(props) {
   {
     Leavedetails1.map((Leavedetail1) => {
       if ( Leavedetail1.leave === "Halfday_Leave" &&Leavedetail1.leave_status === "Requested"
-      &&Leavedetail1.leave_type==="Earned leave") {
+      &&Leavedetail1.leave_type==="Earned Leave") {
         requstedLeave = window.RequestedLeaves - 0.5;
       }
 
       if ( Leavedetail1.leave === "Halfday_Leave" &&Leavedetail1.leave_status === "Approved"
-      &&Leavedetail1.leave_type==="Earned leave") {
+      &&Leavedetail1.leave_type==="Earned Leave") {
         availedLeave = window.ApprovedLeaves - 0.5;
       }
        
@@ -101,27 +101,27 @@ export default function LeaveAvailability(props) {
              
              
               let totalleaves;
-              let result;
-              if (Leavedetail.leave_type === "Earned leave") {
+              let result; 
+              if (Leavedetail.leave_type === "1") {
                 totalleaves = 16;
                 result =Leavedetail.available_leaves - availedLeave - requstedLeave;
             
-                
+                console.log("requstedLeave",requstedLeave)
                 
                 {Leavedetails1.map((Leavedetail1) => {
                    
                    
-                  if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Earned leave"&&Leavedetail1.leave === "Halfday_Leave")
+                  if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Earned Leave"&&Leavedetail1.leave === "Halfday_Leave")
                   {
                     
-                   result = Leavedetail.available_leaves+window;
+                   result = Leavedetail.available_leaves+requstedLeave;
                    
                   }
 
                 })};
             
               }
-              if (Leavedetail.leave_type === "Casual leave") {
+              if (Leavedetail.leave_type === "Casual Leave") {
                 totalleaves = 5;
                 result =Leavedetail.available_leaves - window.CasualApprovedLeaves - window.CasualRequestedLeaves;
                  availedLeave= window.CasualApprovedLeaves;
@@ -140,11 +140,11 @@ export default function LeaveAvailability(props) {
              
                 }
 
-                if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Casual leave"&&Leavedetail1.leave === "Halfday_Leave")
+                if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Casual Leave"&&Leavedetail1.leave === "Halfday_Leave")
                  {
                   result = Leavedetail.available_leaves+window.CasualRequestedLeaves;
                  }
-                 if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Casual leave"&&Leavedetail1.leave === "Fullday_Leave")
+                 if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Casual Leave"&&Leavedetail1.leave === "Fullday_Leave")
                  {
                    
                   result = Leavedetail.available_leaves+window.CasualApprovedLeaves;
@@ -152,7 +152,7 @@ export default function LeaveAvailability(props) {
                  
                  })};
               }
-              if (Leavedetail.leave_type === "optional leave") {
+              if (Leavedetail.leave_type === "optional Leave") {
                 totalleaves = 2;
                 result =Leavedetail.available_leaves - window.OptionalApprovedLeaves - window.OptionalRequestedLeaves;
                  availedLeave= window.OptionalApprovedLeaves;
@@ -166,7 +166,7 @@ export default function LeaveAvailability(props) {
                
                   }
                   if ( Leavedetail1.leave === "Halfday_Leave" &&Leavedetail1.leave_status === "Approved"
-                  &&Leavedetail1.leave_type==="optional leave") {
+                  &&Leavedetail1.leave_type==="optional Leave") {
                     availedLeave = window.OptionalApprovedLeaves - 0.5;
                     result =Leavedetail.available_leaves - window.OptionalRequestedLeaves - availedLeave;
              
@@ -175,7 +175,7 @@ export default function LeaveAvailability(props) {
                  {
                   result = Leavedetail.available_leaves+window.OptionalRequestedLeaves;
                  }
-                 if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="optional leave"&&Leavedetail1.leave === "Fullday_Leave")
+                 if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="optional Leave"&&Leavedetail1.leave === "Fullday_Leave")
                  {
                   result = Leavedetail.available_leaves+window.OptionalApprovedLeaves;
                  }

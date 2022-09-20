@@ -234,6 +234,12 @@ export default class LeaveService {
       });
   };
   
+  patchManagerLeavecomment = (id, data) => {
+    return axios.patch(`api/leave_application/leave-apply/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
   patchManagercompoffcomment = (id, data) => {
     return axios.patch(`api/comp_off/apply_compoff/${id}/`,data)
       .then((res) => {

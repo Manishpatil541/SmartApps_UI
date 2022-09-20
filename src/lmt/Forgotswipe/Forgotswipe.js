@@ -23,9 +23,11 @@ import IconButton from '@mui/material/IconButton';
 import axios from "../../axiosInstance";
 import Tooltip from '@mui/material/Tooltip';
 import MForgotSwipe from '../ManagerForgotswipe/M-forgotswipe';
+import globeVar from "../EmployeeSearch/EmployeeSearch"
+import { UserContext } from '../EmployeeSearch/EmployeeSearch';
 const leaveService = new LeaveService();
 export default function Swipe() {
-
+   
   const [value, setValue] = React.useState(0);
   const [forgotswipe, setForgotswipe] = React.useState([]);
   const [post, setdeleteRow] = React.useState([]);
@@ -61,10 +63,12 @@ export default function Swipe() {
       });
   };
  
+ 
   return (
 
     <div>
-
+  
+   
       <Grid container spacing={1} sx={{ position: "relative", top: "60px", display: "flex", justifyContent: "center", alignItems: "center" }}>
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}      >
           <Intime />
