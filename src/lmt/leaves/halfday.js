@@ -72,15 +72,25 @@ export default function HalfDay() {
   const [Todate, setTodate] = useState(null);
   const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
   const toast = useContext(ToastContext)
+  const [Leavedetails, setLeaveDetails] = React.useState([]);
 
-  let newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
+  let newDate = moment(Fromdate).format("YYYY-MM-DD");
   // var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-availability/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
 
   const onSubmitHandle = () => {
+    {Leavedetails.map((Leavedetail) => {
+      if (Leavedetail.available_leaves <= 0) {
     const data = {
       leave_type: SelectType,
       from_date: newDate,
@@ -101,6 +111,11 @@ export default function HalfDay() {
       .catch((err) => {
         console.error(err);
       });
+    }
+    else {
+      toast.showError("Sorry , you don't have any Leave to apply  !!!!");
+    }
+    })}
   };
 
   const getOptions = () => {

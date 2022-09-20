@@ -110,7 +110,7 @@ export default function LeaveAvailability(props) {
                   if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Earned leave"&&Leavedetail1.leave === "Halfday_Leave")
                   {
                     
-                   result = Leavedetail.available_leaves+window;
+                   result = Leavedetail.available_leaves+window.name1;
                   }
 
                 })};
