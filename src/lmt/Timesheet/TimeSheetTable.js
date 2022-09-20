@@ -14,6 +14,7 @@ import moment from "moment";
 import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
 import { OutlinedInput } from "@mui/material";
+import Divider from '@mui/material/Divider';
 import { right } from "@popperjs/core";
 
 const leaveService = new LeaveService();
@@ -67,6 +68,11 @@ export default function TimeSheetTable() {
       wednesdaycmmt: "",
       thursdaycmmt: "",
       fridaycmmt: "",
+      mondaydate:moment(mondays).format("YYYY-MM-DD"),
+      tuesdaydate:moment(tuesdays).format("YYYY-MM-DD"),
+      wednesdaydate: moment(wednesdays).format("YYYY-MM-DD"),
+      thursdaydate: moment(thursdays).format("YYYY-MM-DD"),
+      fridaydate:moment(fridays).format("YYYY-MM-DD")
     },
   ]);
 
@@ -109,127 +115,7 @@ export default function TimeSheetTable() {
     getHoliday();
   }, []);
 
-  function addTimeSheetRow() {
-    const abc = [...enable, [1]];
-    setEnable(abc);
-  }
-
-  function handledelete(i) {
-    const deletenable = [...enable];
-    deletenable.splice(i, 1);
-    setEnable(deletenable);
-  }
-
-  const [options, setOptions] = useState({
-    project_id: { choices: [] },
-    project_code_assign_id: { choices: [] },
-    project_part_id: { choices: [] },
-    activity: { choices: [] },
-    status: { choices: [] },
-  });
-
   
-
-  const handleSubmit = () => {
-    formValues.map((dt) => {
-      let data = {
-        // project_name: dt.project_id,
-        project_id: dt.project_id,
-        project_code_assign_id: dt.projectcode,
-        project_part_id: dt.partNumber,
-        activity: dt.activity,
-        status: dt.status,
-        estimated_hour: dt.hours,
-        startdate: dt.startdate,
-        enddate: dt.enddate,
-      };
-      leaveService
-        .postTimesheet(data)
-        .then((res) => {
-          console.log(res);
-          onSubmitHandleRowData(res.id);
-          // setFormValues("");
-        })
-        .catch((err) => {
-          console.error(err);
-        });
-    });
-  };
-
-
-  const onSubmitHandleRowData = (id) => {
-    const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
-      formValues.forEach(value => {
-        days.forEach((day) =>
-          leaveService.postDataTimesheet({
-            entry_hour: value[`${day}hrs`],
-            entry_description: value[`${day}cmmt`],
-            entry_date: moment(thursdays).format("YYYY-MM-DD"),
-            timesheet_row_id: id,
-          })
-        );
-      })
-  };
-
-  
-
-  const handleSubmit1 = () => {
-    const data = {
-      project_id: formValues.project,
-      project_code_assign_id: formValues.projectcode,
-      project_part_id: 8,
-      activity: formValues.activity,
-      status: formValues.status,
-      estimated_hour: formValues.hours,
-      startdate: formValues.startdate,
-      enddate: formValues.enddate,
-    };
-    leaveService
-      .postTimesheet(data)
-      // .then((res) => {
-      //   setProject("");
-      //   setProjectcode("");
-      //   setProjectid("");
-      //   setActivity("");
-      //   setHours("");
-      //   setStatus("");
-      //   setStartdate("");
-      //   setEnddate("");
-      //   onSubmitHandleTu(res.id)
-      //   // onSubmitHandleFir(res.id);
-      //   // onSubmitHandleThu(res.id);
-      //   // onSubmitHandleWed(res.id);
-      //   // onSubmitHandleTue(res.id);
-      //   // onSubmitHandleMon(res.id);
-      // })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
-
-  const getOptions = () => {
-    leaveService
-      .getTimesheetOptions()
-      .then((data) => {
-        setOptions(data.options);
-      })
-      .catch((_) => "There was an error fetching data");
-  };
-
-  React.useEffect(() => {
-    getOptions();
-  }, []);
-
-  let total = 0.0;
-  total =
-    parseInt(mondayhrs) +
-    parseInt(tuesdayhrs) +
-    parseInt(wednesdayhrs) +
-    parseInt(thursdayhrs) +
-    parseInt(fridayhrs);
-
-  // console.log("total",total)
-
   var curr = new Date(); // get current date
 
   var first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
@@ -263,6 +149,83 @@ export default function TimeSheetTable() {
   var saturdays = sixth.substr(5, 12);
 
   var sundays = seventh.substr(5, 12);
+
+ 
+
+  const [options, setOptions] = useState({
+    project_id: { choices: [] },
+    project_code_assign_id: { choices: [] },
+    project_part_id: { choices: [] },
+    activity: { choices: [] },
+    status: { choices: [] },
+  });
+
+
+  const handleSubmit = () => {
+    formValues.map((dt) => {
+      let data = {
+        project_id: dt.project_id,
+        project_code_assign_id: dt.projectcode,
+        project_part_id: dt.partNumber,
+        activity: dt.activity,
+        status: dt.status,
+        estimated_hour: dt.hours,
+        startdate: dt.startdate,
+        enddate: dt.enddate,
+      };
+      leaveService
+        .postTimesheet(data)
+        .then((res) => {
+          console.log(res);
+          onSubmitHandleRowData(dt, res.id);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    });
+  };
+
+  const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+
+   console.log( moment(fridays).format("YYYY-MM-DD"))
+
+  const onSubmitHandleRowData = (formValue, id) => {
+    const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+        days.forEach((day) =>
+          leaveService.postDataTimesheet({
+            entry_hour: formValue[`${day}hrs`],
+            entry_description: formValue[`${day}cmmt`],
+            // entry_date: moment(thursdays).format("YYYY-MM-DD"),
+            entry_date: formValue[`${day}date`],
+            timesheet_row_id: id,
+          })
+        );
+  };
+  
+
+  const getOptions = () => {
+    leaveService
+      .getTimesheetOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  React.useEffect(() => {
+    getOptions();
+  }, []);
+
+  let total = 0.0;
+  total =
+    parseInt(mondayhrs) +
+    parseInt(tuesdayhrs) +
+    parseInt(wednesdayhrs) +
+    parseInt(thursdayhrs) +
+    parseInt(fridayhrs);
+
+  // console.log("total",total)
+
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -576,11 +539,7 @@ export default function TimeSheetTable() {
     ]);
   };
 
-  // let handleSubmit = () => {
-  //   // alert(JSON.stringify(formValues));
-  //   console.log(JSON.stringify(formValues));
-  // };
-
+ 
   let removeFormFields = (i) => {
     let newFormValues = [...formValues];
     newFormValues.splice(i, 1);
@@ -591,7 +550,7 @@ export default function TimeSheetTable() {
     <div style={{ top: "30px", position: "relative", alignContent: "center" }}>
       <TableContainer
         component={Paper}
-        sx={{ width: "1500px" }}
+        sx={{ width: "1750px" }}
         className="table3"
       >
         <Table sx={{ width: "1500px" }}>
@@ -1203,7 +1162,7 @@ export default function TimeSheetTable() {
                     }}
                   >
                     <TextField
-                      label="  "
+                      label=" Hrs "
                       size="small"
                       // type="number"
                       name="tuesdayhrs"
@@ -1353,7 +1312,7 @@ export default function TimeSheetTable() {
                     }}
                   >
                     <TextField
-                      label="  "
+                      label=" Hrs "
                       size="small"
                       name="fridayhrs"
                       sx={{
@@ -1530,7 +1489,9 @@ export default function TimeSheetTable() {
               );
             })}
           </TableBody>
+          
         </Table>
+        
       </TableContainer>
 
       <div style={{ position: "relative", top: "20px" }}>
