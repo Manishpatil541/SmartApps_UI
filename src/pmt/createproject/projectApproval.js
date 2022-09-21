@@ -110,7 +110,7 @@ function ProjectApproval() {
 
 
   return (
-    <Card sx={{ boxShadow: "5px 10px 18px #bdbdbd" }}>
+    <Card  >
       <TableContainer component={Paper}  >
         <div className="float" style={{ display: "flex", height: "fitContent" }}>
           <Typography

@@ -197,7 +197,7 @@ export default function Fullday( ) {
               }}
             />
 
-            <Typography>Select Type</Typography>
+            <Typography>*Select Type</Typography>
             <Select
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -206,7 +206,7 @@ export default function Fullday( ) {
               label="Select Type"
               value={SelectType}
               onChange={(e) => setSelectType(e.target.value)}
-              required
+          
             >
               {options.leave_type.choices.map((name) => (
                 <MenuItem key={name.value} value={name.value}>
@@ -215,7 +215,7 @@ export default function Fullday( ) {
               ))}
             </Select>
 
-            <Typography>From Date</Typography>
+            <Typography>*From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -230,7 +230,7 @@ export default function Fullday( ) {
               />
             </LocalizationProvider>
 
-            <Typography>To Date</Typography>
+            <Typography>*To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -244,7 +244,7 @@ export default function Fullday( ) {
                 required
               />
             </LocalizationProvider>
-            <Typography>Comment</Typography>
+            <Typography>*Comment</Typography>
             <TextareaAutosize
               label="Hardware Requirement"
               aria-label="minimum height"

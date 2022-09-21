@@ -4,15 +4,15 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import Date from "./date"
-import Field from './field'
-import Item from './item'
-import Item2 from './item2'
-import ColorTabs from './item3'
+import Table from "./Table"
+import LeaveService from '../lmtservices';
+
+
+const leaveService = new LeaveService();
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
-
+ 
   return (
     <div
       role="tabpanel"
@@ -30,6 +30,9 @@ function TabPanel(props) {
   );
 }
 
+
+
+
 TabPanel.propTypes = {
   children: PropTypes.node,
   index: PropTypes.number.isRequired,
@@ -43,33 +46,40 @@ function a11yProps(index) {
   };
 }
 
-  function Timesheet() {
-  const [value, setValue] = React.useState(0);
+  function Timesheet({user}) {
 
+  const [value, setValue] = React.useState(0);
+  const [profileDetail, setProfileDetail] = React.useState({});
+  
+//  console.log(profileDetail)
+
+   
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
+ 
+
+  var name = window.name.split("@smartenovations.com");
+
   return (
+    <>
+    
     <Box sx={{ width: '100%',position:"relative",top:"40px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label="Jnanesh V's Timesheet" {...a11yProps(0)} />
-          <Tab label="Item Two" {...a11yProps(1)} />
-          {/* <Tab label="Item Three" {...a11yProps(2)} /> */}
+          <Tab label={name} {...a11yProps(0)} />
+         
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        {/* <Field/> */}
-        <Date/>
+        <Table/>
       </TabPanel>
-      <TabPanel value={value} index={1}>
-        <Item2/>
-      </TabPanel>
-      <TabPanel value={value} index={2}> 
-        <ColorTabs/>
-       </TabPanel>
+      
+     
     </Box>
+    </>
   );
+  
 }
 export default  Timesheet

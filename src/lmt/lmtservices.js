@@ -234,6 +234,12 @@ export default class LeaveService {
       });
   };
   
+  patchManagerLeavecomment = (id, data) => {
+    return axios.patch(`api/leave_application/leave-apply/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
   patchManagercompoffcomment = (id, data) => {
     return axios.patch(`api/comp_off/apply_compoff/${id}/`,data)
       .then((res) => {
@@ -260,5 +266,18 @@ export default class LeaveService {
       .then((res) => {
         return res.data;
       });
+  };
+
+  getProfileDetails = ( ) => {
+    return axios.get(`api/profile/`).then((res) => res.data);
+  };
+
+  getHolidayData = ()=>{
+    return axios.get(`api/holiday/`).then((res)=> res.data);
+  } 
+
+  getTimeSheetdata = (params) => {
+
+    return axios.get(`${params}`).then((res) => res.data);
   };
 }

@@ -5,14 +5,23 @@ import { login } from "../actions/auth";
 import Header from "../../crm/home/Header/Header";
 import { ToastContext } from "../../providers/ToastProvider";
 import FrontPageHeader from "../frontPageHeader";
-
+import EmpolyeeSearch from "../../lmt/EmployeeSearch/EmployeeSearch";
+ 
+export const UserContext = React.createContext();
 const Login = ({ login, isAuthenticated }) => {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
+ 
   const toast = useContext(ToastContext);
   const { email, password } = formData;
+
+
+ 
+  window.name = email;
+
+   
 
   const onChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -33,9 +42,10 @@ const Login = ({ login, isAuthenticated }) => {
     toast.showSuccess("Login Successfully");
     return <Navigate to="/" />;
   }
-
+ 
   return (
-    <>
+   
+   <> 
       <FrontPageHeader />
       <div className="container text_center mt-5">
         <h1 className="mb-5">Log In</h1>

@@ -129,7 +129,9 @@ leaveService
   toast.showError("Rejected Succssfull");
 };
 
-  
+  const execlReport = ()=>{
+    console.log(mforgotswipe)
+  }
  
 
  
@@ -203,11 +205,11 @@ leaveService
             onChange={e => setSelectEmp(e.target.value)}
 
           >
-          {options.employee_name.choices.map((name) => (
+          {/* {options.employee_name.choices.map((name) => (
             <MenuItem key={name.value} value={name.value}>
               {name.display_name}
             </MenuItem>
-          ))}
+          ))} */}
           </Select>
         </FormControl>
 
@@ -280,7 +282,7 @@ leaveService
           style={{ color: "white", backgroundColor: "#20ad96" }} > Submit </Button>
 
 
-        <Button
+        <Button onClick={execlReport}
           style={{ color: "white", backgroundColor: "#20ad96", whiteSpace: "nowrap" }}
         > Genrate Execl Report </Button>
 
@@ -293,7 +295,7 @@ leaveService
           <TableContainer component={Paper} sx={{ position: "relative", top: "160px" }} >
 
 
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <Table sx={{ minWidth: 0 }} aria-label="simple table">
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
                   <TableCell align="center"

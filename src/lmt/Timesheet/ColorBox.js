@@ -80,7 +80,7 @@ const Item = styled(Paper)(({ theme }) => ({
   }));
 
 
-export default function Field() {
+export default function ColorBox() {
     return (
         // <Card style={{ maxWidth: 2000, padding: "20px 5px", margin: "0 auto",border:"1px solid black" }}>
         <Box sx={{ flexGrow: 1 ,position:"relative"}} className="grid">
@@ -114,18 +114,8 @@ export default function Field() {
         </Grid>
       </Grid>
     </Box>
-    // </Card>
     )
 
     }
 
 
-// const rows = [
-//     {
-//       id: 1,
-//       username: '@MUI',
-//       age: 20,
-//     },
-//   ];
-
-    

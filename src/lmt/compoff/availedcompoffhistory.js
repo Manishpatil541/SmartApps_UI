@@ -22,6 +22,7 @@ export default function Availedcompoffhistory() {
       .catch((err) => console.error(err));
   }, []);
  
+ 
   return (
     <div style={{position:"relative", top:"80px"}}>
       <Card sx={{ marginRight:"180px"}}>
@@ -48,6 +49,9 @@ export default function Availedcompoffhistory() {
                const  date1  =  new Date(Compoffdetail.to_date);
                var totalseconds =  Math.abs(date1-date)/1000;
                var days = Math.floor(totalseconds/(60*60*24));
+
+     
+          
               return (
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
