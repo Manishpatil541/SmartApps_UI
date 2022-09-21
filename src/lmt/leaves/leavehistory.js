@@ -14,11 +14,8 @@ import { Card } from "@mui/material";
 import Fullday from "./fullday";
 import { UserContext } from "./fullday";
 import LeaveAvailability from "./leaveavailability";
-// xs, extra-small: 0px
-// sm, small: 600px
-// md, medium: 900px
-// lg, large: 1200px
-// xl, extra-large: 1536px
+import Button from "@mui/material/Button";
+import { comment } from "postcss";
 
 const leaveService = new LeaveService();
 
@@ -32,6 +29,7 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function LeaveHistory() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const [enable,setEnable]=React.useState();
 
   React.useEffect(() => {
     leaveService
@@ -130,6 +128,8 @@ export default function LeaveHistory() {
     return Requestedsum2;
   }, [finalData]);
 
+
+
   window.OptionalApprovedLeaves = OptionalApprovedLeaves;
   window.OptionalRequestedLeaves = OptionalRequestedLeaves;
   return (
@@ -158,7 +158,7 @@ export default function LeaveHistory() {
             >
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
-                  <TableCell align="center" sx={{ fontWeight: "600" }}>
+                  <TableCell align="center" sx={{ fontWeight: "600" }} sorting>
                     Leave
                   </TableCell>
                   <TableCell align="center" sx={{ fontWeight: "600" }}>
@@ -203,9 +203,11 @@ export default function LeaveHistory() {
                       <TableCell align="center">
                         {Leavedetail.leave_status}
                       </TableCell>
+                      <Button>cancel
                       <TableCell align="center">
                         {Leavedetail.comment}
-                      </TableCell>
+                      </TableCell></Button>
+                      
                     </TableRow>
                   );
                 })}

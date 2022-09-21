@@ -13,7 +13,7 @@ import Grid from "@mui/material/Grid";
 import Approvalhistory from "../M-Employee leaves/approvalhistory";
 
 const leaveService = new LeaveService();
-var requstedLeave, availedLeave,casualrequstedLeave,casualapprovedleave,optionalRequestedLeave,optionalApprovedLeave;
+let requstedLeave, availedLeave,casualrequstedLeave,casualapprovedleave,optionalRequestedLeave,optionalApprovedLeave;
 export default function LeaveAvailability(props) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
@@ -101,7 +101,7 @@ export default function LeaveAvailability(props) {
               console.log("Leavedetails",Leavedetails)
               let totalleaves;
               let result;
-              if (Leavedetail.leave_type === "Earned leave") {
+              if (Leavedetail.leave_type_leave === "Earned leave") {
                 totalleaves = 16;
                 result =Leavedetail.available_leaves - availedLeave - requstedLeave;
                 {Leavedetails1.map((Leavedetail1) => {
@@ -116,7 +116,7 @@ export default function LeaveAvailability(props) {
                 })};
             
               }
-              if (Leavedetail.leave_type === "Casual leave") {
+              if (Leavedetail.leave_type_leave === "Casual leave") {
                 totalleaves = 5;
                 result =Leavedetail.available_leaves - window.CasualApprovedLeaves - window.CasualRequestedLeaves;
                  availedLeave= window.CasualApprovedLeaves;
@@ -147,7 +147,7 @@ export default function LeaveAvailability(props) {
                  
                  })};
               }
-              if (Leavedetail.leave_type === "optional leave") {
+              if (Leavedetail.leave_type_leave === "optional leave") {
                 totalleaves = 2;
                 result =Leavedetail.available_leaves - window.OptionalApprovedLeaves - window.OptionalRequestedLeaves;
                  availedLeave= window.OptionalApprovedLeaves;
@@ -184,9 +184,9 @@ export default function LeaveAvailability(props) {
                 <TableRow
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
-                  <TableCell align="center">{Leavedetail.leave_type}</TableCell>
+                  <TableCell align="center">{Leavedetail.leave_type_leave}</TableCell>
                   <TableCell align="center">
-                    {Leavedetail.financial_year}
+                    {Leavedetail.financial_year_year}
                   </TableCell>
                   <TableCell align="center">{totalleaves}</TableCell>
                   <TableCell align="center">{availedLeave}</TableCell>

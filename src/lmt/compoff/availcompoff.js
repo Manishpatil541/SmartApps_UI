@@ -275,9 +275,6 @@ export default function Availcompoff() {
       </BootstrapDialog>
       {/* </DialogContent> */}
 
-
-
-
     </div>
   );
 }

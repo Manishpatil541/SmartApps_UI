@@ -96,7 +96,8 @@ export default function Fullday( ) {
 
   const onSubmitHandle = () => {
     {Leavedetails.map((Leavedetail) => {
-      if (Leavedetail.available_leaves <= 0) {
+      console.log("leave111",Leavedetail.available_leaves.Leavedetail.leave_type_leave)
+      if (Leavedetail.available_leaves > 0 && Leavedetail.leave_type_leave==='Earned leave') {
     const data = {
       leave_type: SelectType,
       from_date: newDate,
@@ -120,7 +121,7 @@ export default function Fullday( ) {
       });
     }
     else {
-      toast.showError("Sorry , you don't have any Leave to apply  !!!!");
+      toast.showError("Sorry , you don't have select type of   Leave to apply  !!!!");
     }
     })}
   };
@@ -251,6 +252,7 @@ export default function Fullday( ) {
               //   placeholder="Hardware Requirement"
               style={{ width: "96%" }}
               variant="outlined"
+              required
               value={comment}
               onChange={(e) => setcomment(e.target.value)}
             />
