@@ -31,8 +31,6 @@ function TabPanel(props) {
 }
 
 
-
-
 TabPanel.propTypes = {
   children: PropTypes.node,
   index: PropTypes.number.isRequired,
@@ -51,32 +49,24 @@ function a11yProps(index) {
   const [value, setValue] = React.useState(0);
   const [profileDetail, setProfileDetail] = React.useState({});
   
-//  console.log(profileDetail)
-
    
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
- 
-
   var name = window.name.split("@smartenovations.com");
 
   return (
     <>
-    
     <Box sx={{ width: '100%',position:"relative",top:"40px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label={name} {...a11yProps(0)} />
-         
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
         <Table/>
       </TabPanel>
-      
-     
     </Box>
     </>
   );

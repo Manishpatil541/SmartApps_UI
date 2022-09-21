@@ -255,6 +255,7 @@ export default class LeaveService {
         return res.data;
       });
   };
+
   getEmplyeesearch = (data) => {
     return axios.get("api/employee_search/", data)
       .then((res) => {
@@ -270,8 +271,22 @@ export default class LeaveService {
     return axios.get(`api/holiday/`).then((res)=> res.data);
   } 
 
-  getTimeSheetdata = (params) => {
+  // getTimeSheetdata = (params) => {
 
-    return axios.get(`${params}`).then((res) => res.data);
+  //   return axios.get(`${params}`).then((res) => res.data);
+  // };
+
+  getTimeSheetRowdata = (data) => {
+    return axios.get("api/timesheet/Timesheet_row/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+  getTimeSheetdata = (data) => {
+    return axios.get("api/timesheet/TimesheetData/", data)
+      .then((res) => {
+        return res.data;
+      });
   };
 }

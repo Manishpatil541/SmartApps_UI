@@ -316,33 +316,7 @@ function ProjectReport() {
             </FormControl> 
           </Grid>
 
-          {/* <Grid item xs={2}>
-            <FormControl fullWidth size="small">
-              <InputLabel
-                sx={{ textAlign: "center", alignContent: "center" }}
-                id="demo-simple-select-label"
-              >
-                {" "}
-                Employee Name
-              </InputLabel>
-              <Select
-                labelId="demo-select-small"
-                id="demo-select-small"
-                label="Employee Name"
-                sx={{ width: "200px", height: "35px" }}
-                value={employeeName}
-                onChange={(e) => setEmployeeName(e.target.value)}
-                input={<OutlinedInput label="Employee Name" />}
-                MenuProps={MenuProps}
-              >
-                {options.user.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Grid> */}
+         
 
           <Grid item xs={2}>
             <FormControl fullWidth size="small">
@@ -379,18 +353,7 @@ function ProjectReport() {
           </Grid>
 
           <Grid item xs={2}>
-            {/* <Button
-              // type="submit"
-              onClick={handleChange}
-              align="left"
-              sx={{ marginTop: "1px" }}
-              variant="outlined"
-              color="primary"
-            >
-              Reset
-            </Button> */}
-
-            {/* <DataTableCrudDemo /> */}
+           
           </Grid>
         </Grid>
       </Box>

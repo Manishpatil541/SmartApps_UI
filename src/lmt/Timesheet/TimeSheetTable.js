@@ -14,39 +14,62 @@ import moment from "moment";
 import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
 import { OutlinedInput } from "@mui/material";
-import Divider from '@mui/material/Divider';
 import { right } from "@popperjs/core";
+import dayjs from "dayjs";
+
 
 const leaveService = new LeaveService();
 export default function TimeSheetTable() {
   // const [Leavedetails, setLeaveDetails] = React.useState([]);
 
-  var mondayss;
-  const [project, setProject] = useState("");
-  const [projectcode, setProjectcode] = useState("");
-  const [partNumber, setPartNumber] = useState("");
-  const [projectid, setProjectid] = useState("");
-  // const [activity, setActivity] = useState("");
-  const [status, setStatus] = useState("");
-  const [hours, setHours] = useState("");
-  const [startdate, setStartdate] = useState("");
-  const [enddate, setEnddate] = useState("");
-  const [mondayhrs, setMondayhrs] = useState("");
-  const [tuesdayhrs, setTuesdayhrs] = useState("");
-  const [wednesdayhrs, setWednesdayhrs] = useState("");
-  const [thursdayhrs, setThursdayhrs] = useState("");
-  const [fridayhrs, setFridayhrs] = useState("");
-
-  const [mondaycmmt, setMondaycmmt] = useState("");
-  const [tuesdaycmmt, setTuesdaycmmt] = useState("");
-  const [wednesdaycmmt, setWednesdaycmmt] = useState("");
-  const [thursdaycmmt, setThursdaycmmt] = useState("");
-  const [fridaycmmt, setFridaycmmt] = useState("");
-
   const [enable, setEnable] = useState([1]);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
-  const [timesheetDataweekwise, setTimesheetData1] = React.useState([]);
+  const [timesheetRowData, setTimesheetRowData] = React.useState([]);
+  const [timesheetData, setTimesheetData] = React.useState([]);
+  const [filteredData, setfilteredData] = React.useState([]);
+  const [filteredTimeSheetData, setfilteredTimeSheetData] = React.useState([]);
+
+ console.log(filteredData)
+
+  let curr = new Date(); // get current date
+
+  let first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
+
+  let last = first + 7; // last day is the first day + 6
+
+  let firstday = new Date(curr.setDate(first + 1)).toUTCString();
+
+  let seconday = new Date(curr.setDate(first + 2)).toUTCString();
+
+  let thirday = new Date(curr.setDate(first + 3)).toUTCString();
+
+  let fourth = new Date(curr.setDate(first + 4)).toUTCString();
+
+  let fifth = new Date(curr.setDate(first + 5)).toUTCString();
+
+  let sixth = new Date(curr.setDate(first + 6)).toUTCString();
+
+  let seventh = new Date(curr.setDate(first + 7)).toUTCString();
+
+  let mondays = firstday.substr(5, 12);
+
+  let tuesdays = seconday.substr(5, 12);
+
+  let wednesdays = thirday.substr(5, 12);
+
+  let thursdays = fourth.substr(5, 12);
+
+  let fridays = fifth.substr(5, 12);
+
+  let saturdays = sixth.substr(5, 12);
+
+  let sundays = seventh.substr(5, 12);
+   
+  let  date1 = moment(mondays).format("YYYY-MM-DDT00:00:00.000Z");
+  let date2 = moment(sundays).format("YYYY-MM-DDT00:00:00.000Z");
+
+
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
   const [formValues, setFormValues] = useState([
     {
@@ -68,13 +91,53 @@ export default function TimeSheetTable() {
       wednesdaycmmt: "",
       thursdaycmmt: "",
       fridaycmmt: "",
-      mondaydate:moment(mondays).format("YYYY-MM-DD"),
-      tuesdaydate:moment(tuesdays).format("YYYY-MM-DD"),
+      mondaydate: moment(mondays).format("YYYY-MM-DD"),
+      tuesdaydate: moment(tuesdays).format("YYYY-MM-DD"),
       wednesdaydate: moment(wednesdays).format("YYYY-MM-DD"),
       thursdaydate: moment(thursdays).format("YYYY-MM-DD"),
-      fridaydate:moment(fridays).format("YYYY-MM-DD")
+      fridaydate: moment(fridays).format("YYYY-MM-DD"),
     },
   ]);
+
+  // console.log(formValues);
+  const handleFilterDate = () => {
+    let _filteredData = timesheetRowData;
+    if (date1) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.startdate).isAfter(dayjs(date1))
+      );
+    }
+    if (date2) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.enddate).isBefore(dayjs(date2) + 1)
+      );
+    }
+    setfilteredData(_filteredData);
+    setFormValues(_filteredData);
+  };
+
+  const handleFilterTimeSheetDate = () => {
+    let _filteredData = timesheetData;
+    if (date1) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.entry_date).isAfter(dayjs(date1))
+      );
+    }
+    if (date2) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.entry_date).isBefore(dayjs(date2) + 1)
+      );
+    }
+    setfilteredTimeSheetData(_filteredData);
+  };
+
+  React.useEffect(() => {
+    handleFilterTimeSheetDate();
+  }, [timesheetRowData  ]);
+
+  React.useEffect(() => {
+    handleFilterDate();
+  }, [timesheetData  ]);
 
   React.useEffect(() => {
     leaveService
@@ -85,8 +148,16 @@ export default function TimeSheetTable() {
 
   React.useEffect(() => {
     leaveService
-      .getTimeSheetdata("api/timesheet/TimesheetData/")
-      .then((res) => setTimesheetData1(res))
+      .getTimeSheetRowdata()
+      .then((res) => setTimesheetRowData(res))
+      .catch((err) => console.error(err));
+  }, []);
+  
+
+  React.useEffect(() => {
+    leaveService
+      .getTimeSheetdata()
+      .then((res) => setTimesheetData(res))
       .catch((err) => console.error(err));
   }, []);
 
@@ -115,43 +186,6 @@ export default function TimeSheetTable() {
     getHoliday();
   }, []);
 
-  
-  var curr = new Date(); // get current date
-
-  var first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
-
-  var last = first + 7; // last day is the first day + 6
-
-  var firstday = new Date(curr.setDate(first + 1)).toUTCString();
-
-  var seconday = new Date(curr.setDate(first + 2)).toUTCString();
-
-  var thirday = new Date(curr.setDate(first + 3)).toUTCString();
-
-  var fourth = new Date(curr.setDate(first + 4)).toUTCString();
-
-  var fifth = new Date(curr.setDate(first + 5)).toUTCString();
-
-  var sixth = new Date(curr.setDate(first + 6)).toUTCString();
-
-  var seventh = new Date(curr.setDate(first + 7)).toUTCString();
-
-  var mondays = firstday.substr(5, 12);
-
-  var tuesdays = seconday.substr(5, 12);
-
-  var wednesdays = thirday.substr(5, 12);
-
-  var thursdays = fourth.substr(5, 12);
-
-  var fridays = fifth.substr(5, 12);
-
-  var saturdays = sixth.substr(5, 12);
-
-  var sundays = seventh.substr(5, 12);
-
- 
-
   const [options, setOptions] = useState({
     project_id: { choices: [] },
     project_code_assign_id: { choices: [] },
@@ -159,7 +193,6 @@ export default function TimeSheetTable() {
     activity: { choices: [] },
     status: { choices: [] },
   });
-
 
   const handleSubmit = () => {
     formValues.map((dt) => {
@@ -187,21 +220,18 @@ export default function TimeSheetTable() {
 
   const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
 
-   console.log( moment(fridays).format("YYYY-MM-DD"))
-
   const onSubmitHandleRowData = (formValue, id) => {
     const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
-        days.forEach((day) =>
-          leaveService.postDataTimesheet({
-            entry_hour: formValue[`${day}hrs`],
-            entry_description: formValue[`${day}cmmt`],
-            // entry_date: moment(thursdays).format("YYYY-MM-DD"),
-            entry_date: formValue[`${day}date`],
-            timesheet_row_id: id,
-          })
-        );
+    days.forEach((day) =>
+      leaveService.postDataTimesheet({
+        entry_hour: formValue[`${day}hrs`],
+        entry_description: formValue[`${day}cmmt`],
+        // entry_date: moment(thursdays).format("YYYY-MM-DD"),
+        entry_date: formValue[`${day}date`],
+        timesheet_row_id: id,
+      })
+    );
   };
-  
 
   const getOptions = () => {
     leaveService
@@ -217,15 +247,14 @@ export default function TimeSheetTable() {
   }, []);
 
   let total = 0.0;
-  total =
-    parseInt(mondayhrs) +
-    parseInt(tuesdayhrs) +
-    parseInt(wednesdayhrs) +
-    parseInt(thursdayhrs) +
-    parseInt(fridayhrs);
+  // total =
+  //   parseInt(mondayhrs) +
+  //   parseInt(tuesdayhrs) +
+  //   parseInt(wednesdayhrs) +
+  //   parseInt(thursdayhrs) +
+  //   parseInt(fridayhrs);
 
   // console.log("total",total)
-
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -539,7 +568,6 @@ export default function TimeSheetTable() {
     ]);
   };
 
- 
   let removeFormFields = (i) => {
     let newFormValues = [...formValues];
     newFormValues.splice(i, 1);
@@ -771,7 +799,7 @@ export default function TimeSheetTable() {
                         label=" Project"
                         name="project_id"
                         sx={{ width: "140px" }}
-                        value={element.project_id || ""}
+                        value={filteredData ? filteredData.project_name :"" }
                         onChange={(e) => handleChange(index, e)}
                         input={<OutlinedInput label=" Project" />}
                         MenuProps={MenuProps}
@@ -1192,9 +1220,7 @@ export default function TimeSheetTable() {
                         height: "40px",
                         textAlign: "center",
                       }}
-                    >
-                      {tuesdayhrs}
-                    </div>
+                    ></div>
                   </TableCell>
 
                   <div
@@ -1242,9 +1268,7 @@ export default function TimeSheetTable() {
                         height: "40px",
                         textAlign: "center",
                       }}
-                    >
-                      {wednesdaycmmt}
-                    </div>
+                    ></div>
                   </TableCell>
 
                   <div
@@ -1291,9 +1315,7 @@ export default function TimeSheetTable() {
                         height: "40px",
                         textAlign: "center",
                       }}
-                    >
-                      {thursdaycmmt}
-                    </div>
+                    ></div>
                   </TableCell>
                   <div
                     style={{
@@ -1339,9 +1361,7 @@ export default function TimeSheetTable() {
                         height: "40px",
                         textAlign: "center",
                       }}
-                    >
-                      {fridaycmmt}
-                    </div>
+                    ></div>
                   </TableCell>
                   <div
                     style={{
@@ -1383,9 +1403,7 @@ export default function TimeSheetTable() {
                         height: "40px",
                         textAlign: "center",
                       }}
-                    >
-                      {mondayhrs}
-                    </div>
+                    ></div>
                   </TableCell>
                   <div
                     style={{
@@ -1427,9 +1445,7 @@ export default function TimeSheetTable() {
                         height: "40px",
                         textAlign: "center",
                       }}
-                    >
-                      {mondayhrs}
-                    </div>
+                    ></div>
                   </TableCell>
                   <div
                     style={{
@@ -1489,9 +1505,7 @@ export default function TimeSheetTable() {
               );
             })}
           </TableBody>
-          
         </Table>
-        
       </TableContainer>
 
       <div style={{ position: "relative", top: "20px" }}>
