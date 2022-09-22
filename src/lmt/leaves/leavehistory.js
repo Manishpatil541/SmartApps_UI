@@ -10,6 +10,9 @@ import Grid from "@mui/material/Grid";
 import LeaveService from "../lmtservices";
 import Chip from "@mui/material/Chip";
 import { styled } from "@mui/material/styles";
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import ClearIcon from '@mui/icons-material/Clear';
 import { Card } from "@mui/material";
 import Fullday from "./fullday";
 import { UserContext } from "./fullday";
@@ -32,13 +35,25 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function LeaveHistory() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const [cancel, setCancel] = React.useState("Cancelled");
 
   React.useEffect(() => {
     leaveService
-      .getLeaveDetails("api/leave_application/leave-history/")
+      .getLeaveDetails("api/leave_application/leave-history")
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
+
+  const postManagercomment = (id) => {
+    const data = {
+      leave_status: cancel,
+    };
+    console.log("data",data);
+
+    leaveService
+    .patchManagerLeavehistory(id, data)
+    .then((_) => {});
+  };
 
   const finalData = React.useMemo(() => {
     return Leavedetails.map((d) => ({
@@ -49,13 +64,16 @@ export default function LeaveHistory() {
     }));
   }, [Leavedetails]);
 
-  console.log("finalData",finalData)
+  console.log("finalData", finalData);
 
   const ApprovedLeaves = React.useMemo(() => {
     let Approvedsum = 0;
 
     for (let i = 0; i < finalData.length; i++) {
-      if (finalData[i].leave_status === "Approved"&&finalData[i].leave_type==="Earned leave") {
+      if (
+        finalData[i].leave_status === "Approved" &&
+        finalData[i].leave_type === "Earned leave"
+      ) {
         Approvedsum += finalData[i].total;
         console.log("Approved Sum --,", Approvedsum);
       }
@@ -66,23 +84,28 @@ export default function LeaveHistory() {
   let Requestedsum = 0;
   const RequestedLeaves = React.useMemo(() => {
     for (let i = 0; i < finalData.length; i++) {
-      if (finalData[i].leave_status === "Requested"&&finalData[i].leave_type==="Earned leave") {
+      if (
+        finalData[i].leave_status === "Requested" &&
+        finalData[i].leave_type === "Earned leave"
+      ) {
         Requestedsum += finalData[i].total;
         console.log("Requestedsum Sum --,", Requestedsum);
       }
     }
     return Requestedsum;
   }, [finalData]);
- 
+
   window.name = ApprovedLeaves;
   window.name1 = RequestedLeaves;
 
- 
   const CasualApprovedLeaves = React.useMemo(() => {
     let Approvedsum1 = 0;
 
     for (let i = 0; i < finalData.length; i++) {
-      if (finalData[i].leave_status === "Approved"&&finalData[i].leave_type==="Casual leave") {
+      if (
+        finalData[i].leave_status === "Approved" &&
+        finalData[i].leave_type === "Casual leave"
+      ) {
         Approvedsum1 += finalData[i].total;
         console.log("Approved Sum --,", Approvedsum1);
       }
@@ -90,12 +113,13 @@ export default function LeaveHistory() {
     return Approvedsum1;
   }, [finalData]);
 
-
-
   let Requestedsum1 = 0;
   const CasualRequestedLeaves = React.useMemo(() => {
     for (let i = 0; i < finalData.length; i++) {
-      if (finalData[i].leave_status === "Requested"&&finalData[i].leave_type==="Casual leave") {
+      if (
+        finalData[i].leave_status === "Requested" &&
+        finalData[i].leave_type === "Casual leave"
+      ) {
         Requestedsum1 += finalData[i].total;
         console.log("casual requested --,", Requestedsum1);
       }
@@ -103,7 +127,6 @@ export default function LeaveHistory() {
     return Requestedsum1;
   }, [finalData]);
 
-  
   window.CasualApprovedLeaves = CasualApprovedLeaves;
   window.CasualRequestedLeaves = CasualRequestedLeaves;
 
@@ -111,7 +134,10 @@ export default function LeaveHistory() {
     let Approvedsum2 = 0;
 
     for (let i = 0; i < finalData.length; i++) {
-      if (finalData[i].leave_status === "Approved"&&finalData[i].leave_type==="optional leave") {
+      if (
+        finalData[i].leave_status === "Approved" &&
+        finalData[i].leave_type === "optional leave"
+      ) {
         Approvedsum2 += finalData[i].total;
         console.log("Approved Sum --,", Approvedsum2);
       }
@@ -122,7 +148,10 @@ export default function LeaveHistory() {
   let Requestedsum2 = 0;
   const OptionalRequestedLeaves = React.useMemo(() => {
     for (let i = 0; i < finalData.length; i++) {
-      if (finalData[i].leave_status === "Requested"&&finalData[i].leave_type==="optional leave") {
+      if (
+        finalData[i].leave_status === "Requested" &&
+        finalData[i].leave_type === "optional leave"
+      ) {
         Requestedsum2 += finalData[i].total;
         console.log("casual requested --,", Requestedsum2);
       }
@@ -158,7 +187,7 @@ export default function LeaveHistory() {
             >
               <TableHead>
                 <TableRow style={{ backgroundColor: "#eceff1" }}>
-                <TableCell align="center" sx={{ fontWeight: "600" }}>
+                  <TableCell align="center" sx={{ fontWeight: "600" }}>
                     ID
                   </TableCell>
                   <TableCell align="center" sx={{ fontWeight: "600" }}>
@@ -209,6 +238,19 @@ export default function LeaveHistory() {
                       </TableCell>
                       <TableCell align="center">
                         {Leavedetail.comment}
+                        {Leavedetail.leave_status === "Cancel" ? (" ") : (
+                          <Tooltip title="Cancel">
+                            <IconButton
+                              aria-label="Cancel"
+                              onClick={() =>
+                                postManagercomment(Leavedetail.id)
+                              }
+                              value={cancel}
+                            >
+                              <ClearIcon />
+                            </IconButton>
+                          </Tooltip>
+                        )}
                       </TableCell>
                     </TableRow>
                   );

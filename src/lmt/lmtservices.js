@@ -240,6 +240,14 @@ export default class LeaveService {
         return res.data;
       });
   };
+
+  patchManagerLeavehistory = (id, data) => {
+    return axios.patch(`api/leave_application/leave-history/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
   patchManagercompoffcomment = (id, data) => {
     return axios.patch(`api/comp_off/apply_compoff/${id}/`,data)
       .then((res) => {

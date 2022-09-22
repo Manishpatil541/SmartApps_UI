@@ -190,7 +190,7 @@ export default function HalfDay() {
                 Half Day Leave Application
               </Typography> */}
 
-            <Typography>Select Type</Typography>
+            <Typography>*Select Type</Typography>
             <Select
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -208,7 +208,7 @@ export default function HalfDay() {
               ))}
             </Select>
 
-            <Typography>Form Date</Typography>
+            <Typography>*Form Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -238,7 +238,7 @@ export default function HalfDay() {
               />
             </LocalizationProvider> */}
 
-            <Typography>Comment</Typography>
+            <Typography>*Comment</Typography>
             <TextareaAutosize
               label="Hardware Requirement"
               aria-label="minimum height"

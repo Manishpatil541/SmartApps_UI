@@ -27,6 +27,7 @@ import { useNavigate } from "react-router-dom";
 import {  createContext} from "react";
 import { ToastContext } from "../../providers/ToastProvider";
 import {  useContext   } from "react";
+import * as yup from 'yup';
  
 // import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -94,10 +95,31 @@ export default function Fullday( ) {
     leave_type: { choices: [] },
   });
 
+  // const validationSchema =yup.object({
+  //   from_date:yup.string().required('Required'),
+  //   to_date:yup.string().required('Required'),
+  //   comment:yup.string().required('Required'),
+  // })
+  function validate(){
+    if( Fromdate === null ){
+      alert("please enter the formdate");
+    }
+    else if( Todate === null ){
+      alert("please enter the Todate");
+    }
+    else if( comment === "" ){
+      alert("please enter the comment");
+    }
+  }
+  // || Todate === null || comment === null || SelectType === null 
+
   const onSubmitHandle = () => {
-    {Leavedetails.map((Leavedetail) => {
-      console.log("leave111",Leavedetail.available_leaves.Leavedetail.leave_type_leave)
-      if (Leavedetail.available_leaves > 0 && Leavedetail.leave_type_leave==='Earned leave') {
+    validate();
+    // validationSchema();
+    // {Leavedetails.map((Leavedetail) => {
+    //   console.log("leave111",Leavedetail.available_leaves.Leavedetail.leave_type_leave)
+    //   if (Leavedetail.available_leaves > 0 ) {
+    
     const data = {
       leave_type: SelectType,
       from_date: newDate,
@@ -114,17 +136,18 @@ export default function Fullday( ) {
         setTodate("");
         setcomment("");
         toast.showSuccess("Fullday Leave Applied Succssfully");
+        
       })
       .catch((err) => {
         console.error(err);
        
       });
     }
-    else {
-      toast.showError("Sorry , you don't have select type of   Leave to apply  !!!!");
-    }
-    })}
-  };
+  //   else {
+  //     toast.showError("Sorry , you don't have select type of Leave to apply  !!!!");
+  //   }
+  //   })}
+  // };
 
   const getOptions = () => {
     leaveService
@@ -206,7 +229,6 @@ export default function Fullday( ) {
               label="Select Type"
               value={SelectType}
               onChange={(e) => setSelectType(e.target.value)}
-          
             >
               {options.leave_type.choices.map((name) => (
                 <MenuItem key={name.value} value={name.value}>
@@ -226,7 +248,6 @@ export default function Fullday( ) {
                 //  onChange={(e) => setFormdate(e.target.value)}
                 onChange={handleChange}
                 renderInput={(params) => <TextField size="small" {...params} />}
-                required
               />
             </LocalizationProvider>
 
@@ -241,18 +262,16 @@ export default function Fullday( ) {
                 // onChange={(e) => setTodate(e.target.value)}
                 onChange={handleChange1}
                 renderInput={(params) => <TextField size="small" {...params} />}
-                required
               />
             </LocalizationProvider>
             <Typography>*Comment</Typography>
             <TextareaAutosize
-              label="Hardware Requirement"
+              label="Comment"
               aria-label="minimum height"
               minRows={3}
               //   placeholder="Hardware Requirement"
               style={{ width: "96%" }}
               variant="outlined"
-              required
               value={comment}
               onChange={(e) => setcomment(e.target.value)}
             />
