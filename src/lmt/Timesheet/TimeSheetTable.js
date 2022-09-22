@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -17,15 +17,16 @@ import { OutlinedInput } from "@mui/material";
 import dayjs from "dayjs";
 
 const leaveService = new LeaveService();
-export default function TimeSheetTable() {
+export default function TimeSheetTable({user}) {
   // const [Leavedetails, setLeaveDetails] = React.useState([]);
 
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [timesheetRowData, setTimesheetRowData] = React.useState([]);
   const [timesheetData, setTimesheetData] = React.useState([]);
-  const [filteredData, setfilteredData] = React.useState([]);
+  const [filteredRowData, setfilteredRowData] = React.useState([]);
   const [filteredTimeSheetData, setfilteredTimeSheetData] = React.useState([]);
+  const [profileDetail, setProfileDetail] = React.useState([]);
 
   let curr = new Date(); // get current date
 
@@ -90,20 +91,13 @@ export default function TimeSheetTable() {
       fridaydate: moment(fridays).format("YYYY-MM-DD"),
     },
   ]);
-
-  console.log(formValues);
-
-
-  // for (let  i in input) {
-  //   var datum = input[i];
-  //   d[datum.key] = datum.val;
-  // }
+  
 
   const handleFilterDate = () => {
     let _filteredData = timesheetRowData;
     if (date1) {
       _filteredData = _filteredData.filter((item) =>
-        dayjs(item.startdate).isAfter(dayjs(date1))
+        dayjs(item.startdate).isAfter(dayjs(date1)-1)
       );
     }
     if (date2) {
@@ -111,15 +105,78 @@ export default function TimeSheetTable() {
         dayjs(item.enddate).isBefore(dayjs(date2) + 1)
       );
     }
-    setfilteredData(_filteredData);
-    setFormValues(_filteredData);
+    setfilteredRowData(_filteredData);
+    
   };
+
+
+  const assignRowData = () => {
+    setFormValues(filteredRowData.map(d => ({
+      project_id: d.project_id,
+      projectcode:d.project_code_assign_id ,
+      partNumber: d.project_part_id,
+      activity:d.activity,
+      status:d.status,
+      hours:d.estimated_hour,
+      startdate: d.startdate,
+      enddate: d.enddate
+    })))
+  }
+
+ 
+
+//   var rockets = [
+//     { country:'Russia', launches:32 },
+//     { country:'US', launches:23 },
+//     { country:'China', launches:16 },
+//     { country:'Europe(ESA)', launches:7 },
+//     { country:'India', launches:4 },
+//     { country:'Japan', launches:3 }
+// ];
+// rockets.map((itm) => {
+//     itm.launches += 10
+//     return itm
+// })
+// console.log(rockets)
+
+console.log(filteredTimeSheetData );
+console.log(  );
+
+
+  const assignTimeSheetData = () => {
+    setFormValues(formValues.map(d => {
+      let mondayData = filteredTimeSheetData.find(dt => dt.entry_date ===  moment(mondays).format("YYYY-MM-DD") )
+      let tuesdayData = filteredTimeSheetData.find(dt => dt.entry_date ===  moment(mondays).format("YYYY-MM-DD") )
+      let wednesdayData = filteredTimeSheetData.find(dt => dt.entry_date ===  moment(mondays).format("YYYY-MM-DD") )
+      let thursdayData = filteredTimeSheetData.find(dt => dt.entry_date ===  moment(mondays).format("YYYY-MM-DD") )
+      let fridayData = filteredTimeSheetData.find(dt => dt.entry_date ===  moment(mondays).format("YYYY-MM-DD") )
+      return({
+        ...d,
+      mondayhrs: mondayData.entry_hour,
+      tuesdayhrs: "",
+      wednesdayhrs: "",
+      thursdayhrs: "",
+      fridayhrs: "",
+      mondaycmmt:mondayData.entry_description,
+      tuesdaycmmt: "",
+      wednesdaycmmt: "",
+      thursdaycmmt: "",
+      fridaycmmt: "",
+    })
+    }))
+  }
+
+
+  React.useEffect(() => {
+    assignRowData();
+    assignTimeSheetData();
+  }, [filteredRowData, filteredTimeSheetData ]);
 
   const handleFilterTimeSheetDate = () => {
     let _filteredData = timesheetData;
     if (date1) {
       _filteredData = _filteredData.filter((item) =>
-        dayjs(item.entry_date).isAfter(dayjs(date1))
+        dayjs(item.entry_date).isAfter(dayjs(date1)-1)
       );
     }
     if (date2) {
@@ -151,6 +208,18 @@ export default function TimeSheetTable() {
       .then((res) => setTimesheetRowData(res))
       .catch((err) => console.error(err));
   }, []);
+
+
+  
+
+  React.useEffect(() => {
+    if (user){
+    leaveService
+      .getProfileDetails()
+      .then((res) => setProfileDetail(res))
+      .catch((err) => console.error(err));
+    }
+  }, [user]);
 
   React.useEffect(() => {
     leaveService
@@ -218,12 +287,12 @@ export default function TimeSheetTable() {
 
   const onSubmitHandleRowData = (formValue, id) => {
     const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+    console.log(formValue[`${days}date`]);
     days.forEach((day) =>
       leaveService.postDataTimesheet({
         entry_hour: formValue[`${day}hrs`],
         entry_description: formValue[`${day}cmmt`],
-        entry_date: moment(thursdays).format("YYYY-MM-DD"),
-        // entry_date: formValue[`${day}date`],
+        entry_date: formValue[`${day}date`],
         timesheet_row_id: id,
       })
     );

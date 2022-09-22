@@ -14,9 +14,7 @@ const profileService = new ProfileService();
 
 const ProfileDetail = ({ user }) => {
   const [profileDetail, setProfileDetail] = useState({});
-
-  window.name = profileDetail.username
-  // console.log(window.name)
+ console.log(profileDetail)
 
   const [imgData, setImgData] = useState({
     imgPreviewUrl: null,
