@@ -14,15 +14,12 @@ import moment from "moment";
 import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
 import { OutlinedInput } from "@mui/material";
-import { right } from "@popperjs/core";
 import dayjs from "dayjs";
-
 
 const leaveService = new LeaveService();
 export default function TimeSheetTable() {
   // const [Leavedetails, setLeaveDetails] = React.useState([]);
 
-  const [enable, setEnable] = useState([1]);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [timesheetRowData, setTimesheetRowData] = React.useState([]);
@@ -30,13 +27,9 @@ export default function TimeSheetTable() {
   const [filteredData, setfilteredData] = React.useState([]);
   const [filteredTimeSheetData, setfilteredTimeSheetData] = React.useState([]);
 
- console.log(filteredData)
-
   let curr = new Date(); // get current date
 
   let first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
-
-  let last = first + 7; // last day is the first day + 6
 
   let firstday = new Date(curr.setDate(first + 1)).toUTCString();
 
@@ -65,10 +58,9 @@ export default function TimeSheetTable() {
   let saturdays = sixth.substr(5, 12);
 
   let sundays = seventh.substr(5, 12);
-   
-  let  date1 = moment(mondays).format("YYYY-MM-DDT00:00:00.000Z");
-  let date2 = moment(sundays).format("YYYY-MM-DDT00:00:00.000Z");
 
+  let date1 = moment(mondays).format("YYYY-MM-DDT00:00:00.000Z");
+  let date2 = moment(sundays).format("YYYY-MM-DDT00:00:00.000Z");
 
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
   const [formValues, setFormValues] = useState([
@@ -99,7 +91,14 @@ export default function TimeSheetTable() {
     },
   ]);
 
-  // console.log(formValues);
+  console.log(formValues);
+
+
+  // for (let  i in input) {
+  //   var datum = input[i];
+  //   d[datum.key] = datum.val;
+  // }
+
   const handleFilterDate = () => {
     let _filteredData = timesheetRowData;
     if (date1) {
@@ -133,11 +132,11 @@ export default function TimeSheetTable() {
 
   React.useEffect(() => {
     handleFilterTimeSheetDate();
-  }, [timesheetRowData  ]);
+  }, [timesheetRowData]);
 
   React.useEffect(() => {
     handleFilterDate();
-  }, [timesheetData  ]);
+  }, [timesheetData]);
 
   React.useEffect(() => {
     leaveService
@@ -152,7 +151,6 @@ export default function TimeSheetTable() {
       .then((res) => setTimesheetRowData(res))
       .catch((err) => console.error(err));
   }, []);
-  
 
   React.useEffect(() => {
     leaveService
@@ -218,16 +216,14 @@ export default function TimeSheetTable() {
     });
   };
 
-  const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
-
   const onSubmitHandleRowData = (formValue, id) => {
     const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
     days.forEach((day) =>
       leaveService.postDataTimesheet({
         entry_hour: formValue[`${day}hrs`],
         entry_description: formValue[`${day}cmmt`],
-        // entry_date: moment(thursdays).format("YYYY-MM-DD"),
-        entry_date: formValue[`${day}date`],
+        entry_date: moment(thursdays).format("YYYY-MM-DD"),
+        // entry_date: formValue[`${day}date`],
         timesheet_row_id: id,
       })
     );
@@ -779,8 +775,8 @@ export default function TimeSheetTable() {
               </TableCell>
             </TableRow>
           </TableHead>
+
           <TableBody>
-            {/* {Leavedetails.map((Leavedetail) => { */}
             {formValues.map((element, index) => {
               return (
                 <TableRow key={index}>
@@ -799,7 +795,7 @@ export default function TimeSheetTable() {
                         label=" Project"
                         name="project_id"
                         sx={{ width: "140px" }}
-                        value={filteredData ? filteredData.project_name :"" }
+                        value={element.project_id || ""}
                         onChange={(e) => handleChange(index, e)}
                         input={<OutlinedInput label=" Project" />}
                         MenuProps={MenuProps}
@@ -1134,7 +1130,6 @@ export default function TimeSheetTable() {
                       right: "920px",
                     }}
                   ></div>
-
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1143,7 +1138,7 @@ export default function TimeSheetTable() {
                     }}
                   >
                     <TextField
-                      label="  "
+                      label=" Hrs "
                       size="small"
                       sx={{
                         width: "60px",
