@@ -60,7 +60,7 @@ import MForgotSwipe from "./ManagerForgotswipe/M-forgotswipe"
 import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
 import CompoffLeaveapprovals from "./CEO/CompoffLeaveapprovals"
-
+import BasicExampleDataGrid from "./EmployeeSearch/BasicExampleDataGrid"
  
  
 function LmtApp() {
@@ -102,7 +102,8 @@ function LmtApp() {
           <Route path="MforgotSwipe" element={<MForgotSwipe />} />
           <Route path="leaveHistory" element={<LeaveHistory />} />
           <Route path="compoffLeaveapprovals" element={<CompoffLeaveapprovals />} />
-     
+          <Route path="BasicExampleDataGrid" element={<BasicExampleDataGrid />} />
+         
         </Route>
       </Routes>
     </ScopedCssBaseline>
