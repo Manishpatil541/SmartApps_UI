@@ -263,8 +263,8 @@ export default class LeaveService {
       });
   };
 
-  getProfileDetails = ( ) => {
-    return axios.get(`api/profile/`).then((res) => res.data);
+  getProfileDetails = (data ) => {
+    return axios.get(`api/profile/`,data).then((res) => res.data);
   };
 
   getHolidayData = ()=>{
