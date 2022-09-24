@@ -33,6 +33,7 @@ export default function LeaveAvailability(props) {
 
   requstedLeave = window.name1;
   availedLeave = window.name;
+  console.log("window.name1",requstedLeave)
 
   casualrequstedLeave = window.CasualRequestedLeaves;
   casualapprovedleave= window.CasualApprovedLeaves;
@@ -55,6 +56,7 @@ export default function LeaveAvailability(props) {
     });
   }
 
+  
   return (
     <div className="table2">
        
@@ -101,15 +103,16 @@ export default function LeaveAvailability(props) {
               console.log("Leavedetails",Leavedetails)
               let totalleaves;
               let result;
+          
               if (Leavedetail.leave_type_leave === "Earned leave") {
                 totalleaves = 16;
                 result =Leavedetail.available_leaves - availedLeave - requstedLeave;
+                window.result=result;
+                console.log("mansoon",result)
                 {Leavedetails1.map((Leavedetail1) => {
                    
                    
-                  if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Earned leave"&&Leavedetail1.leave === "Halfday_Leave")
-                  {
-                    
+                  if(Leavedetail1.leave_status==="Rejected"&&Leavedetail1.leave_type==="Earned leave"&&Leavedetail1.leave === "Halfday_Leave"){
                    result = Leavedetail.available_leaves+window.name1;
                   }
 
@@ -119,6 +122,8 @@ export default function LeaveAvailability(props) {
               if (Leavedetail.leave_type_leave === "Casual leave") {
                 totalleaves = 5;
                 result =Leavedetail.available_leaves - window.CasualApprovedLeaves - window.CasualRequestedLeaves;
+                window.result1=result;
+                console.log("result1",window.result1)
                  availedLeave= window.CasualApprovedLeaves;
                  requstedLeave=window.CasualRequestedLeaves;
                  {Leavedetails1.map((Leavedetail1) => {
@@ -150,6 +155,8 @@ export default function LeaveAvailability(props) {
               if (Leavedetail.leave_type_leave === "optional leave") {
                 totalleaves = 2;
                 result =Leavedetail.available_leaves - window.OptionalApprovedLeaves - window.OptionalRequestedLeaves;
+                window.result2=result;
+                console.log("result2",window.result2)
                  availedLeave= window.OptionalApprovedLeaves;
                  requstedLeave=window.OptionalRequestedLeaves;
 

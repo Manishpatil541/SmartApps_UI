@@ -73,13 +73,17 @@ export default function Fullday( ) {
  
   const navigate = useNavigate();
   const [open, setOpen] = React.useState(false);
-  const [SelectType, setSelectType] = useState("");
+  const [SelectType, setSelectType] = useState(null);
   const [Fromdate, setFormdate] = useState(null);
   const [Todate, setTodate] = useState(null);
-  const [comment, setcomment] = useState("");
+  const [comment, setcomment] = useState(null);
   const [fullday, setFullday] = useState("Fullday_Leave");
   const toast = useContext(ToastContext)
   const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const initialValues = {  from_date: "", to_date: "", comments: "" ,leave_type:" ",};
+  const [formValues, setFormValues] = useState(initialValues);
+  const [formErrors, setFormErrors] = useState({});
+  const [isSubmit, setIsSubmit] = useState(false);
 
   var newDate = moment(Fromdate).format("YYYY-MM-DD");
   var newDate1 = moment(Todate).format("YYYY-MM-DD");
@@ -95,31 +99,24 @@ export default function Fullday( ) {
     leave_type: { choices: [] },
   });
 
-  // const validationSchema =yup.object({
-  //   from_date:yup.string().required('Required'),
-  //   to_date:yup.string().required('Required'),
-  //   comment:yup.string().required('Required'),
-  // })
-  function validate(){
-    if( Fromdate === null ){
-      alert("please enter the formdate");
+  function aviled(){
+    {Leavedetails.map((Leavedetail) => {
+    if(Leavedetail.leave_type_leave==="Earned leave" && Leavedetail.available_leaves>=1){
+      toast.showSuccess("Fullday Leave Applied Succssfully");
     }
-    else if( Todate === null ){
-      alert("please enter the Todate");
+    else {
+      toast.showError("Sorry , you don't have select type of Leave to apply  !!!!");
     }
-    else if( comment === "" ){
-      alert("please enter the comment");
-    }
+  })};
   }
-  // || Todate === null || comment === null || SelectType === null 
 
   const onSubmitHandle = () => {
-    validate();
-    // validationSchema();
     // {Leavedetails.map((Leavedetail) => {
-    //   console.log("leave111",Leavedetail.available_leaves.Leavedetail.leave_type_leave)
-    //   if (Leavedetail.available_leaves > 0 ) {
-    
+    //   console.log(Leavedetails)
+
+    //   if (Leavedetail.leave_type_leave==="Earned leave"&&window.result>=1)
+    //   {
+        
     const data = {
       leave_type: SelectType,
       from_date: newDate,
@@ -135,19 +132,51 @@ export default function Fullday( ) {
         setFormdate("");
         setTodate("");
         setcomment("");
-        toast.showSuccess("Fullday Leave Applied Succssfully");
-        
       })
-      .catch((err) => {
-        console.error(err);
-       
-      });
     }
   //   else {
   //     toast.showError("Sorry , you don't have select type of Leave to apply  !!!!");
   //   }
-  //   })}
-  // };
+  //   })};
+  // }
+
+  
+
+ 
+  const handleSubmit = (e) => {
+
+    e.preventDefault();
+    setFormErrors(validate(formValues));
+    setIsSubmit(true);
+    aviled();
+  };
+
+  React.useEffect(() => {
+    console.log(formErrors);
+    if (Object.keys(formErrors).length === 0 && isSubmit) {
+      console.log(formValues);
+    }
+  }, [formErrors]);
+
+  const validate = (values) => {
+    const errors = {};
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+    if (!values.comments) {
+      errors.comments = "Comment       is required!";
+    }
+    if (!values.from_date) {
+      errors.from_date = "From_Date is required!";
+    }
+    if (!values.to_date) {
+      errors.to_date = "To_Date is required!";
+    }
+    if (!values.leave_type) {
+      errors.leave_type = "leave_type is required!";
+    }
+    onSubmitHandle();
+
+    return errors;
+  };
 
   const getOptions = () => {
     leaveService
@@ -177,7 +206,7 @@ export default function Fullday( ) {
     setOpen(false);
   };
  
-
+console.log(SelectType)
   return (
     <div>
        
@@ -196,6 +225,7 @@ export default function Fullday( ) {
         aria-labelledby="customized-dialog-title"
         open={open}
       >
+        <form>
         <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
           <Box
             component="form" //#f3e5f5
@@ -219,6 +249,7 @@ export default function Fullday( ) {
                 fontWeight: "600",
               }}
             />
+ {SelectType === null ? <p style={{ color: "red" }}>{formErrors.leave_type}</p> : ''}
 
             <Typography>*Select Type</Typography>
             <Select
@@ -236,7 +267,7 @@ export default function Fullday( ) {
                 </MenuItem>
               ))}
             </Select>
-
+            
             <Typography>*From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
@@ -250,6 +281,7 @@ export default function Fullday( ) {
                 renderInput={(params) => <TextField size="small" {...params} />}
               />
             </LocalizationProvider>
+            {Fromdate === null ? <p style={{ color: "red" }}>{formErrors.from_date}</p> : ''}
 
             <Typography>*To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -264,6 +296,8 @@ export default function Fullday( ) {
                 renderInput={(params) => <TextField size="small" {...params} />}
               />
             </LocalizationProvider>
+            {Todate === null ? <p style={{ color: "red" }}>{formErrors.to_date}</p> : ''}
+
             <Typography>*Comment</Typography>
             <TextareaAutosize
               label="Comment"
@@ -275,6 +309,7 @@ export default function Fullday( ) {
               value={comment}
               onChange={(e) => setcomment(e.target.value)}
             />
+             {comment === null ? <p style={{ color: "red" }}>{formErrors.comments}</p> : ''}
           </Box>
 
           <Button
@@ -290,7 +325,7 @@ export default function Fullday( ) {
           </Button>
           <Button
             autoFocus
-            onClick={onSubmitHandle}
+            onClick={handleSubmit}
             style={{
               backgroundColor: "#20ad96",
               color: "white",
@@ -301,6 +336,7 @@ export default function Fullday( ) {
             Apply
           </Button>
         </Card>
+        </form>
       </BootstrapDialog>
     </div>
   );

@@ -134,8 +134,7 @@ export default function Availcompoff() {
         else {
           toast.showError("Sorry , you don't have any compoff to apply  !!!!");
         }
-      })
-    };
+      })};
   }
 
   const getOptions = () => {

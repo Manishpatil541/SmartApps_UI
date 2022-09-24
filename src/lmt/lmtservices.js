@@ -242,7 +242,7 @@ export default class LeaveService {
   };
 
   patchManagerLeavehistory = (id, data) => {
-    return axios.patch(`api/leave_application/leave-history/${id}/`,data)
+    return axios.patch(`api/leave_application/leave-apply/${id}/`,data)
       .then((res) => {
         return res.data;
       });

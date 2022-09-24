@@ -238,19 +238,18 @@ export default function LeaveHistory() {
                       </TableCell>
                       <TableCell align="center">
                         {Leavedetail.comment}
-                        {Leavedetail.leave_status === "Cancel" ? (" ") : (
-                          <Tooltip title="Cancel">
+                        {Leavedetail.leave_status === "Cancelled"||Leavedetail.leave_status === "Approved"
+                        ||Leavedetail.leave_status === "Rejected" ? " ": 
+                          <Tooltip title="Cancelled">
                             <IconButton
-                              aria-label="Cancel"
-                              onClick={() =>
-                                postManagercomment(Leavedetail.id)
-                              }
+                              aria-label="Cancelled"
+                              onClick={() =>postManagercomment(Leavedetail.id)}
                               value={cancel}
                             >
                               <ClearIcon />
                             </IconButton>
                           </Tooltip>
-                        )}
+                        }
                       </TableCell>
                     </TableRow>
                   );
