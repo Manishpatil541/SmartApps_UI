@@ -28,24 +28,23 @@ const TimeSheetTable = ({ user }) => {
   const [filteredTimeSheetData, setfilteredTimeSheetData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
 
-  // console.log(profileDetail)
-  let curr = new Date(); // get current date
+  let currentDate = new Date(); // get currentDate date
 
-  let first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
+  let first = currentDate.getDate() - currentDate.getDay(); // First day is the day of the month - the day of the week
 
-  let firstday = new Date(curr.setDate(first + 1)).toUTCString();
+  let firstday = new Date(currentDate.setDate(first + 1)).toUTCString();
 
-  let seconday = new Date(curr.setDate(first + 2)).toUTCString();
+  let seconday = new Date(currentDate.setDate(first + 2)).toUTCString();
 
-  let thirday = new Date(curr.setDate(first + 3)).toUTCString();
+  let thirday = new Date(currentDate.setDate(first + 3)).toUTCString();
 
-  let fourth = new Date(curr.setDate(first + 4)).toUTCString();
+  let fourth = new Date(currentDate.setDate(first + 4)).toUTCString();
 
-  let fifth = new Date(curr.setDate(first + 5)).toUTCString();
+  let fifth = new Date(currentDate.setDate(first + 5)).toUTCString();
 
-  let sixth = new Date(curr.setDate(first + 6)).toUTCString();
+  let sixth = new Date(currentDate.setDate(first + 6)).toUTCString();
 
-  let seventh = new Date(curr.setDate(first + 7)).toUTCString();
+  let seventh = new Date(currentDate.setDate(first + 7)).toUTCString();
 
   let mondays = firstday.substr(5, 12);
 
@@ -93,8 +92,12 @@ const TimeSheetTable = ({ user }) => {
     },
   ]);
 
-  const handleFilterDate = () => {
-    let _filteredData = timesheetRowData;
+  //  React.useEffect(() => {
+  //   handleFilterDate();
+  // }, [timesheetData]);
+
+  const handleFilterDate = (rowData) => {
+    let _filteredData = rowData;
     if (date1) {
       _filteredData = _filteredData.filter((item) =>
         dayjs(item.startdate).isAfter(dayjs(date1) - 1)
@@ -107,14 +110,6 @@ const TimeSheetTable = ({ user }) => {
     }
     setfilteredRowData(_filteredData);
   };
-
-  React.useEffect(() => {
-    console.log(filteredRowData, filteredTimeSheetData, "js");
-    assignRowData();
-    // assignTimeSheetData();
-  }, [filteredRowData, filteredTimeSheetData]);
-
-  console.log(filteredRowData);
 
   const assignRowData = () => {
     setFormValues(
@@ -130,22 +125,6 @@ const TimeSheetTable = ({ user }) => {
       }))
     );
   };
-
-  // const assignTimeSheetDat = () => {
-  //   setFormValues(filteredRowData.map(d => {
-  //     return({
-  //       project_id: d.project_id,
-  //       projectcode:d.project_code_assign_id ,
-  //       partNumber: d.project_part_id,
-  //       activity:d.activity,
-  //       status:d.status,
-  //       hours:d.estimated_hour,
-  //       startdate: d.startdate,
-  //       enddate: d.enddate
-  //   })
-  //   }))
-  // }
-  // console.log( formValues );
 
   const assignTimeSheetData = () => {
     setFormValues(
@@ -182,28 +161,9 @@ const TimeSheetTable = ({ user }) => {
     );
   };
 
-  const handleFilterTimeSheetDate = () => {
-    let _filteredData = timesheetData;
-    if (date1) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.entry_date).isAfter(dayjs(date1) - 1)
-      );
-    }
-    if (date2) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.entry_date).isBefore(dayjs(date2) + 1)
-      );
-    }
-    setfilteredTimeSheetData(_filteredData);
-  };
+ 
 
-  React.useEffect(() => {
-    handleFilterTimeSheetDate();
-  }, [timesheetRowData]);
-
-  React.useEffect(() => {
-    handleFilterDate();
-  }, [timesheetData]);
+ 
 
   React.useEffect(() => {
     leaveService
@@ -217,41 +177,61 @@ const TimeSheetTable = ({ user }) => {
       .getTimeSheetRowdata()
       .then((rowData) => {
         leaveService.getTimeSheetdata().then((timeSheetData) => {
-          theBigFunction(rowData, timesheetData)
+          assignTimeSheetRowData(rowData, timeSheetData);
         });
       })
+
       .catch((err) => console.error(err));
   }, []);
 
-  const theBigFunction = (rowData, timesheetData) => {
 
+  const assignTimeSheetRowData = (rowData, timesheetData) => {
     // filter rowData -> filterRowData
     // filter timesheetData -> filteredTimesheeData
-
     // const formV = filterRowData.map(d => {
-            // d.id // 85 // 89
-            // let rowData = filterTimeshe.filter(ts => ts.timesheet_row_id === d.id)
+    handleFilterDate(rowData);
+    const formvalue = filteredRowData.map((d) => {
+      // let rowData = filterTimeshe.filter(ts => ts.timesheet_row_id === d.id)
+      let mondayData1 = timesheetData.find(dt => dt.timesheet_row_id ===  d.id);
+      console.log(mondayData1)
+      let mondayData = timesheetData.find(dt => dt.entry_date === moment(mondays).format("YYYY-MM-DD"));
 
-            // take monfsadlkfjasldk data from rowData
-            // return {
-            //   ...d,
-            //   mondayhrs: mondayData?.entry_hour || "",
-            //   tuesdayhrs: tuesdayData?.entry_hour || "",
-            //   wednesdayhrs: wednesdayData?.entry_hour || "",
-            //   thursdayhrs: thursdayData?.entry_hour || "",
-            //   fridayhrs: fridayData?.entry_hour || "",
-            //   mondaycmmt: mondayData?.entry_description || "",
-            //   tuesdaycmmt: tuesdayData?.entry_description || "",
-            //   wednesdaycmmt: wednesdayData?.entry_description || "",
-            //   thursdaycmmt: thursdayData?.entry_description || "",
-            //   fridaycmmt: fridayData?.entry_description || "",
-            // };
-    // }) 
-    
-    // set it formvalues 
-    // setFormValues(formvalues)
+      let tuesdayData = timesheetData?.find(
+        (dt) => dt.entry_date === moment(tuesdays).format("YYYY-MM-DD")
+      );
+      let wednesdayData = timesheetData?.find(
+        (dt) => dt.entry_date === moment(wednesdays).format("YYYY-MM-DD")
+      );
+      let thursdayData = timesheetData?.find(
+        (dt) => dt.entry_date === moment(thursdays).format("YYYY-MM-DD")
+      );
+      let fridayData = timesheetData?.find(
+        (dt) => dt.entry_date === moment(fridays).format("YYYY-MM-DD")
+      );
 
-  }
+      return {
+        project_id: d.project_id,
+        projectcode: d.project_code_assign_id,
+        partNumber: d.project_part_id,
+        activity: d.activity,
+        status: d.status,
+        hours: d.estimated_hour,
+        startdate: d.startdate,
+        enddate: d.enddate,
+        mondayhrs: mondayData?.entry_hour || "",
+        tuesdayhrs: tuesdayData?.entry_hour || "",
+        wednesdayhrs: wednesdayData?.entry_hour || "",
+        thursdayhrs: thursdayData?.entry_hour || "",
+        fridayhrs: fridayData?.entry_hour || "",
+        mondaycmmt: mondayData?.entry_description || "",
+        tuesdaycmmt: tuesdayData?.entry_description || "",
+        wednesdaycmmt: wednesdayData?.entry_description || "",
+        thursdaycmmt: thursdayData?.entry_description || "",
+        fridaycmmt: fridayData?.entry_description || "",
+      };
+    });
+    setFormValues(formvalue);
+  };
 
   React.useEffect(() => {
     getHoliday();

@@ -47,7 +47,6 @@ const Timesheet = ({ user }) => {
   const [value, setValue] = React.useState(0);
   const [profileDetail, setProfileDetail] = React.useState({});
 
-  console.log(user);
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
