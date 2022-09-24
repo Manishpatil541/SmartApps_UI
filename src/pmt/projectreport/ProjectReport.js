@@ -425,7 +425,7 @@ function ProjectReport() {
                 valueGetter: (params) => {
                   return params.row.timesheet_row_id?.project_name;
                 },
-                headerName: "Project Name",
+                headerName: "Project Names",
                 width: 200,
               },
               {

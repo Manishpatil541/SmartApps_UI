@@ -20,9 +20,10 @@ import LeaveService from "../lmtservices";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import Appliedcompoffhistory from './appliedcompoffhistory'
- 
+
 import { ToastContext } from "../../providers/ToastProvider";
-import {  useContext   } from "react";
+import { useContext } from "react";
+import { useForm, Controller } from "react-hook-form";
 const leaveService = new LeaveService();
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -69,6 +70,12 @@ export default function Compoffapply() {
   const [todate, setTodate] = useState(null);
   const [comment, setComment] = useState(null);
   const toast = useContext(ToastContext);
+  const initialValues = { from_date: "", to_date: "", comments: "" };
+  const [formValues, setFormValues] = useState(initialValues);
+  const [formErrors, setFormErrors] = useState({});
+  const [isSubmit, setIsSubmit] = useState(false);
+
+
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -91,58 +98,89 @@ export default function Compoffapply() {
     return [date.getFullYear(), month, day].join("-");
   }
 
-  
-     
-  
-   
+
   const onSubmitHandle = () => {
-    
+
     convertDate();
+
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const d = new Date(fromdate );
      
-    var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    var d = new Date(fromdate);
-    var dayName = days[d.getDay()];
-  
-    
-     if(dayName==='Monday'||dayName==='Tuesday'||dayName==='Wednesday'||dayName==='Thursday'||dayName==='Friday')
-     {
-        alert("Please choose different day ,because you have selected working day(s)");
-       
-     }
-     else
-     { 
-      
+    const dayName   = days[d.getDay()];
+     
+
+    if (dayName === 'Monday' || dayName === 'Tuesday' || dayName === 'Wednesday' || dayName === 'Thursday' || dayName === 'Friday') {
+      toast.showSuccess("Please choose different day ,because you have selected working day(s)");
+    }
+     
+    else {
+
       const data = {
         to_date: todate ? convertDate(todate) : "",
         from_date: fromdate ? convertDate(fromdate) : "",
         comment: comment,
       };
       console.log(data);
-  
+
       leaveService
         .postCompoff(data)
         .then((_) => {
+          setOpen("")
           setComment("");
           setTodate("");
           setFromdate("");
           convertDate();
+          toast.showSuccess("CompOff Applied   Succssfully !!!!");
         })
-        toast.showSuccess("CompOff Applied   Succssfully !!!!");
-  
- 
-        setOpen(false);
-      };
- 
-     }
-     
+
+        .catch((err) => {
+          console.error(err);
+
+        });
+
+
+    };
+
+  }
+
+  const handleSubmit = (e) => {
+
+    e.preventDefault();
+    setFormErrors(validate(formValues));
+    setIsSubmit(true);
+
+  };
+
+  React.useEffect(() => {
+    console.log(formErrors);
+    if (Object.keys(formErrors).length === 0 && isSubmit) {
+      console.log(formValues);
+    }
+  }, [formErrors]);
+
+  const validate = (values) => {
+    const errors = {};
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+    if (!values.comments) {
+      errors.comments = "Comment       is required!";
+    }
+    if (!values.from_date) {
+      errors.from_date = "From_Date is required!";
+    }
+    if (!values.to_date) {
+      errors.to_date = "To_Date is required!";
+    }
+    onSubmitHandle();
+
+    return errors;
+  };
+
 
   return (
     <div     >
-     
+
       <Button
         variant="contained"
-         
-        
         onClick={handleClickOpen}
         style={{
           top: "38px",
@@ -163,91 +201,107 @@ export default function Compoffapply() {
         open={open}
       >
         {/* <DialogContent dividers> */}
-        <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
-          <Box
-            component="form"
-            sx={{
-              "& > :not(style)": {
-                m: 0,
-                width: "96%",
-                marginLeft: "1ch",
-                marginTop: "1ch",
-              },
-            }}
-          >
-            <Chip
-             className="chipcompoff"
-              label="Apply Compoff"
-              variant="outlined"
-              style={{
-                marginLeft: "27%",
-                width: "240px",
-                marginBottom: "10px",
-                fontSize: "20px",
-                fontWeight: "600",
-                
-              }}
-            />
-          
-            <Typography>From Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="From Date"
-                value={fromdate}
-                onChange={(newValue) => {
-                  setFromdate(newValue);
-                }}
-                // onChange={handleChange1}
-                renderInput={(params) => <TextField size="small" {...params} />}
-                required
-              />
-            </LocalizationProvider>
-            <Typography>To Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="To Date"
-                value={todate}
-                onChange={(newValue) => {
-                  setTodate(newValue);
-                }}
-                // onChange={handleChange2}
-                renderInput={(params) => <TextField size="small" {...params} />}
-                required
-              />
-            </LocalizationProvider>
-            <Typography>Comment</Typography>
-            <TextareaAutosize
-              label="Comment"
-              aria-label="minimum height"
-              onChange={(e) => setComment(e.target.value)}
-              value={comment}
-              minRows={3}
-              style={{ width: "96%" }}
-              variant="outlined"
-            />
-          </Box>
-         
-        {/* </DialogContent> */}
 
-        <DialogActions>
-           
-          <Button  style={{ backgroundColor: "#20ad96", color: "white" }} onClick={onSubmitHandle}>
-            Apply
+        <form  >
+          <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }} >
+            <Box
+              component="form"
+              sx={{
+                "& > :not(style)": {
+                  m: 0,
+                  width: "96%",
+                  marginLeft: "1ch",
+                  marginTop: "1ch",
+                },
+              }}
+            >
+
+              <Chip
+                className="chipcompoff"
+                label="Apply Compoff"
+                variant="outlined"
+                style={{
+                  marginLeft: "27%",
+                  width: "240px",
+                  marginBottom: "10px",
+                  fontSize: "20px",
+                  fontWeight: "600",
+
+                }}
+              />
+
+              <Typography>From Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="From Date"
+                  value={fromdate}
+                  name="from_date"
+                  onChange={(newValue) => {
+                    setFromdate(newValue);
+                  }}
+                  // onChange={handleChange1}
+                  renderInput={(params) => <TextField size="small" {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+              {fromdate === null ? <p style={{ color: "red" }}>{formErrors.from_date}</p> : ''}
+              <Typography>To Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="To Date"
+                  value={todate}
+                  name="to_date"
+                  onChange={(newValue) => {
+                    setTodate(newValue);
+                  }}
+                  // onChange={handleChange2}
+                  renderInput={(params) => <TextField size="small" {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+              {todate === null ? <p style={{ color: "red" }}>{formErrors.to_date}</p> : ''}
+
+
+              <Typography>Comment</Typography>
+              <TextareaAutosize
+                label="Comment"
+                aria-label="minimum height"
+                onChange={(e) => setComment(e.target.value)}
+                value={comment}
+                name="comments"
+                style={{ width: "96%" }}
+                variant="outlined"
+                maxRows={4}
+
+              />
+              {comment === null ? <p style={{ color: "red" }}>{formErrors.comments}</p> : ''}
+
+            </Box>
+
+
+
+            <DialogActions>
+
+              <Button style={{ backgroundColor: "#20ad96", color: "white" }} onClick={handleSubmit}>
+                Apply
           </Button>
-          <Button autoFocus onClick={handleClickClose}  style={{ backgroundColor: "#20ad96", color: "white" }}>
-            Cancel
+              <Button autoFocus onClick={handleClickClose} style={{ backgroundColor: "#20ad96", color: "white" }}>
+                Cancel
           </Button>
-        </DialogActions>
-        </Card>
+
+            </DialogActions>
+
+          </Card>
+        </form>
       </BootstrapDialog>
-     
-      
+
+
     </div>
   );
 }
