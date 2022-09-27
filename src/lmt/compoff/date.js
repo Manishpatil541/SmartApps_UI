@@ -105,90 +105,19 @@ const LeavesExp = () => {
 
     const validateForm = () => {
 
-
-        // return true if valid else false
-
-
-
         let isValid = true;
-
-
         let errors = {};
 
-
-
-        console.log(leaveHistory, formValues, errorValues, errors, "aad");
-
-
         if (!formValues.fromDate) {
-
-
             errors.fromDate = "From Date is required";
-
-
             isValid = false;
+       }
 
-
-        }
-
-
-
-        if (!formValues.toDate) {
-
-
-            errors.toDate = "To Date is required";
-
-
-            isValid = false;
-
-
-        }
-
-
-        if (!formValues.comment) {
-
-
-            errors.comment = "comment is required";
-
-
-            isValid = false;
-
-
-        }
-
-
-
-        if (
-
-
-            formValues.fromDate &&
-
-
-            formValues.toDate &&
-
-
-            formValues.fromDate <= formValues.toDate
-
-
-        ) {
-
+        if ( formValues.fromDate && formValues.toDate && formValues.fromDate <= formValues.toDate  ) {
 
             const isNewDateNotValid = leaveHistory.some((leaveData) =>
 
-
-                isNotValidDate(
-
-
-                    new Date(leaveData.from_date),
-
-
-                    new Date(leaveData.to_date),
-
-
-                    formValues.fromDate,
-
-
-                    formValues.toDate
+                isNotValidDate(  new Date(leaveData.from_date),  new Date(leaveData.to_date), formValues.fromDate,  formValues.toDate
 
 
                 )

@@ -59,24 +59,30 @@ BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
   onClose: PropTypes.func.isRequired,
 };
+const DEFAULT_FORM_VALUES = {
+  fromDate: null,
+  toDate: null,
+  type: "",
+  comment: "",
+};
+const DEFAULT_ERROR_VALUES = {
+  fromDate: "",
+  toDate: "",
+  type: "",
+  comment: "",
+  formError: "",
 
+
+};
 
 const compoffservice = new LeaveService();
-let fromdate_applied = [], todate_applied;
+let newDate, newDate1;
 export default function Compoffapply({ refreshTableData }) {
   const [open, setOpen] = useState(false);
-  const [fromdate, setFromdate] = useState(null);
-  const [todate, setTodate] = useState(null);
-  const [comment, setComment] = useState(null);
   const toast = useContext(ToastContext);
-  const initialValues = { from_date: "", to_date: "", comments: "" };
-  const [formValues, setFormValues] = useState(initialValues);
-  const [formErrors, setFormErrors] = useState({});
-  const [isSubmit, setIsSubmit] = useState(false);
   const [compOffDetails, setCompoffDetails] = useState([]);
-  const newDate = moment(fromdate).format("YYYY-MM-DD");
-  const newDate1 = moment(todate).format("YYYY-MM-DD");
-
+  const [formValues, setFormValues] = React.useState(DEFAULT_FORM_VALUES);
+  const [errorValues, setErrorValues] = React.useState(DEFAULT_ERROR_VALUES);
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -85,22 +91,16 @@ export default function Compoffapply({ refreshTableData }) {
   };
 
 
-  function convertDate(endDate) {
-    let date = new Date(endDate),
-      month = ("0" + (date.getMonth() + 1)).slice(-2),
-      day = ("0" + date.getDate()).slice(-2);
-    return [date.getFullYear(), month, day].join("-");
+  function convertDate() {
+    newDate = moment(formValues.fromDate).format("YYYY-MM-DD");
+    newDate1 = moment(formValues.toDate).format("YYYY-MM-DD");
   }
 
+ 
   const displayErrorfromdate = () => {
     toast.current.show({ severity: 'error', summary: 'You have already applied for this date choose some other date to apply' });
 
   }
-
-
-  useEffect(() => {
-
-  }, [fromdate])
 
   function getList() {
     compoffservice
@@ -111,102 +111,122 @@ export default function Compoffapply({ refreshTableData }) {
 
   useEffect(() => {
     getList();
-   
+
   }, []);
 
-  const validateForm = () => {
 
-  }
-  const onSubmitHandle = () => {
-    
-    convertDate();
-    if (validateForm()) {
-     console.log("posting the data",);
-  } else {
-      console.log("form has error");
-
-
-  }
-
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const day = fromdate === null ? null : new Date(fromdate)
-    const dayName = day === null ? "" : days[day.getDay()];
-
-
-    if (dayName === 'Monday' || dayName === 'Tuesday' || dayName === 'Wednesday' || dayName === 'Thursday' || dayName === 'Friday') {
-      displayErrorDayname();
-    }
-    else {
-
-      const data = {
-        to_date: todate ? convertDate(todate) : "",
-        from_date: fromdate ? convertDate(fromdate) : "",
-        comment: comment,
-      };
-      console.log(data);
-
-      compoffservice
-        .postCompoff(data)
-        .then((_) => {
-          setOpen("")
-          setComment("");
-          setTodate("");
-          setFromdate("");
-          convertDate();
-          toast.showSuccess("CompOff Applied   Succssfully !!!!");
-          refreshTableData()
-        })
-        .catch((err) => {
-          console.error(err);
-        });
-    };
-  }
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFormErrors(validate(formValues));
-    setIsSubmit(true);
-
-  };
-
-  useEffect(() => {
-    // console.log(formErrors);
-    if (Object.keys(formErrors).length === 0 && isSubmit) {
-      // console.log(formValues);
-    }
-  }, [formErrors]);
-
-
-
-  const validate = (values) => {
-    const errors = {};
-
-    compOffDetails.map((compOffDetail) => {
-      fromdate_applied = compOffDetail.from_date;
-      todate_applied = compOffDetail.to_date;
-
-
+  const handleFormValueChange = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value,
     });
 
-    if (newDate === fromdate_applied && newDate1 === todate_applied) {
-      displayError();
 
-    }
-     
-
-   if (!values.comments) {
-      errors.comments = "Comment  is required!";
-    }
-    if (!values.from_date) {
-      errors.from_date = "From_Date is required!";
-    }
-    if (!values.to_date) {
-      errors.to_date = "To_Date is required!";
-    }
-
-
-    return errors;
   };
+  const removeTimezoneOffset = (date) => {
+    var userTimezoneOffset = date.getTimezoneOffset() * 60000;
+    return new Date(date.getTime() + userTimezoneOffset);
+  };
+  const isNotValidDate = (
+    leaveHistoryFromDate,
+    leaveHistoryToDate,
+    formValueFromDate,
+    formValueToDate
+  ) => {
+
+    leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
+    leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
+
+    return !(
+      (formValueFromDate < leaveHistoryFromDate &&
+        formValueToDate < leaveHistoryFromDate) ||
+      (formValueFromDate > leaveHistoryToDate &&
+        formValueToDate > leaveHistoryToDate)
+    );
+  };
+  const FieldError = ({ errorText = "" }) => {
+    if (errorText) {
+      return <p style={{ color: "red" }}>{errorText}</p>;
+    }
+    return null;
+  };
+  const validateForm = () => {
+
+    let isValid = true;
+    let errors = {};
+
+    if (!formValues.fromDate) {
+      errors.fromDate = "From Date is required";
+      isValid = false;
+    }
+    if (!formValues.toDate) {
+      errors.toDate = "To  Date is required";
+      isValid = false;
+    }
+    if (!formValues.comment) {
+      errors.comment = "comment is required";
+      isValid = false;
+    }
+    if (formValues.fromDate && formValues.toDate && formValues.fromDate <= formValues.toDate) {
+
+      const isNewDateNotValid = compOffDetails.some((leaveData) =>
+
+        isNotValidDate(new Date(leaveData.from_date), new Date(leaveData.to_date), formValues.fromDate, formValues.toDate)
+
+      );
+
+      if (isNewDateNotValid) {
+        isValid = false;
+        displayErrorfromdate();
+      }
+    }
+
+    setErrorValues(errors);
+    return isValid;
+  }
+  const onSubmitHandle = () => {
+    convertDate();
+
+    if (validateForm()) {
+
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const day = formValues.fromDate === null ? null : new Date(formValues.fromDate)
+      const dayName = day === null ? "" : days[day.getDay()];
+
+
+      if (dayName === 'Monday' || dayName === 'Tuesday' || dayName === 'Wednesday' || dayName === 'Thursday' || dayName === 'Friday') {
+        displayErrorDayname();
+      }
+      else {
+
+        const data = {
+          to_date: newDate1,
+          from_date: newDate,
+          comment: formValues.comment,
+        };
+        console.log(data);
+
+        compoffservice
+          .postCompoff(data)
+          .then((_) => {
+            setOpen("")
+            setFormValues(DEFAULT_FORM_VALUES)
+            toast.showSuccess("CompOff Applied   Succssfully !!!!");
+            refreshTableData()
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      };
+    }
+
+
+
+
+
+
+  }
+
 
   const displayError = () => {
     toast.current.show({ severity: 'error', summary: 'select some other day because you have already applied for this date' });
@@ -246,7 +266,7 @@ export default function Compoffapply({ refreshTableData }) {
         open={open}
 
       >
-        {/* <DialogContent dividers> */}
+
 
         <form  >
           <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }} >
@@ -283,51 +303,43 @@ export default function Compoffapply({ refreshTableData }) {
                   variant="outlined"
                   size="small"
                   label="From Date"
-                  value={fromdate}
-                  name="from_date"
-                  onChange={(newValue) => {
-                    setFromdate(newValue);
-                  }}
-                  // onChange={handleChange1}
+                  value={formValues.fromDate}
+                  onChange={(value) => handleFormValueChange({ target: { name: "fromDate", value: value }, })}
                   renderInput={(params) => <TextField size="small" {...params} />}
-                  required
+
+
                 />
+                <FieldError errorText={errorValues.fromDate} />
               </LocalizationProvider>
-              {fromdate === null ? <p style={{ color: "red" }}>{formErrors.from_date}</p> : ''}
               <Typography>To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
                   variant="outlined"
                   size="small"
-                  label="To Date"
-                  value={todate}
-                  name="to_date"
-                  onChange={(newValue) => {
-                    setTodate(newValue);
-                  }}
-                  // onChange={handleChange2}
+                  label="TO Date"
+                  value={formValues.toDate}
+                  onChange={(value) => handleFormValueChange({ target: { name: "toDate", value: value }, })}
                   renderInput={(params) => <TextField size="small" {...params} />}
-                  required
-                />
-              </LocalizationProvider>
-              {todate === null ? <p style={{ color: "red" }}>{formErrors.to_date}</p> : ''}
 
+
+                />
+                <FieldError errorText={errorValues.toDate} />
+              </LocalizationProvider>
 
               <Typography>Comment</Typography>
               <TextareaAutosize
                 label="Comment"
                 aria-label="minimum height"
-                onChange={(e) => setComment(e.target.value)}
-                value={comment}
-                name="comments"
+                minRows={3}
+                name="comment"
                 style={{ width: "96%" }}
                 variant="outlined"
-                maxRows={4}
-
+                onChange={handleFormValueChange}
+                value={formValues.comment}
               />
-              {comment === null ? <p style={{ color: "red" }}>{formErrors.comments}</p> : ''}
-
+              <FieldError key="comment" errorText={errorValues.comment} />
+              <FieldError key="formError" errorText={errorValues.formError} />
             </Box>
 
 
@@ -335,7 +347,7 @@ export default function Compoffapply({ refreshTableData }) {
             <DialogActions>
               <Toast ref={toast} />
 
-              <Button style={{ backgroundColor: "#20ad96", color: "white" }} onClick={handleSubmit}>
+              <Button style={{ backgroundColor: "#20ad96", color: "white" }} onClick={onSubmitHandle}>
                 Apply
           </Button>
               <Button autoFocus onClick={handleClickClose} style={{ backgroundColor: "#20ad96", color: "white" }}>
