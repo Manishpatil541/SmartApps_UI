@@ -18,11 +18,10 @@ import dayjs from "dayjs";
 import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
-// export default function TimeSheetTable() {
+
 const TimeSheetTable = ({ user }) => {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
-  const [timesheetRowData, setTimesheetRowData] = React.useState([]);
   const [timesheetData, setTimesheetData] = React.useState([]);
   const [filteredRowData, setfilteredRowData] = React.useState([]);
   const [filteredTimeSheetData, setfilteredTimeSheetData] = React.useState([]);
@@ -31,7 +30,6 @@ const TimeSheetTable = ({ user }) => {
   let currentDate = new Date(); // get currentDate date
 
   let first = currentDate.getDate() - currentDate.getDay(); // First day is the day of the month - the day of the week
-
   let firstday = new Date(currentDate.setDate(first + 1)).toUTCString();
 
   let seconday = new Date(currentDate.setDate(first + 2)).toUTCString();
@@ -47,7 +45,6 @@ const TimeSheetTable = ({ user }) => {
   let seventh = new Date(currentDate.setDate(first + 7)).toUTCString();
 
   let mondays = firstday.substr(5, 12);
-
   let tuesdays = seconday.substr(5, 12);
 
   let wednesdays = thirday.substr(5, 12);
@@ -62,6 +59,7 @@ const TimeSheetTable = ({ user }) => {
 
   let date1 = moment(mondays).format("YYYY-MM-DDT00:00:00.000Z");
   let date2 = moment(sundays).format("YYYY-MM-DDT00:00:00.000Z");
+  let date3 = moment(sundays).format("YYYY-MM-DD");
 
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
   const [disable, setDisable] = React.useState(false);
@@ -90,11 +88,13 @@ const TimeSheetTable = ({ user }) => {
       wednesdaydate: moment(wednesdays).format("YYYY-MM-DD"),
       thursdaydate: moment(thursdays).format("YYYY-MM-DD"),
       fridaydate: moment(fridays).format("YYYY-MM-DD"),
+      week_startd_date: moment(mondays).format("YYYY-MM-DD"),
     },
   ]);
 
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
+
     if (date1) {
       _filteredData = _filteredData.filter((item) =>
         dayjs(item.startdate).isAfter(dayjs(date1) - 1)
@@ -105,7 +105,7 @@ const TimeSheetTable = ({ user }) => {
         dayjs(item.enddate).isBefore(dayjs(date2) + 1)
       );
     }
-    return _filteredData
+    return _filteredData;
   };
 
   React.useEffect(() => {
@@ -115,7 +115,6 @@ const TimeSheetTable = ({ user }) => {
       .catch((err) => console.error(err));
   }, []);
 
-  // const getBackendData = () => {
   React.useEffect(() => {
     leaveService
       .getTimeSheetRowdata()
@@ -125,40 +124,38 @@ const TimeSheetTable = ({ user }) => {
         });
       })
       .catch((err) => console.error(err));
-  }, [  ]);
-
-
-
+  }, []);
 
   const assignTimeSheetRowData = (rowData, timesheetData) => {
-     let timesheetRowData =   handleFilterDate(rowData);
-    //  console.log(timesheetRowData)
+    let timesheetRowData = handleFilterDate(rowData);
+
     const formvalue = timesheetRowData.map((d) => {
       let mondayData = timesheetData.find(
         (dt) =>
-          dt.entry_date === moment(mondays).format("YYYY-MM-DD") &&
-          dt.timesheet_row_id === d.id
+          dt.timesheet_row_id === d.id &&
+          dt.entry_date === moment(mondays).format("YYYY-MM-DD")
       );
+      console.log(mondayData);
 
       let tuesdayData = timesheetData?.find(
         (dt) =>
-          dt.entry_date === moment(tuesdays).format("YYYY-MM-DD") &&
-          dt.timesheet_row_id === d.id
+          dt.timesheet_row_id === d.id &&
+          dt.entry_date === moment(tuesdays).format("YYYY-MM-DD")
       );
       let wednesdayData = timesheetData?.find(
         (dt) =>
-          dt.entry_date === moment(wednesdays).format("YYYY-MM-DD") &&
-          dt.timesheet_row_id === d.id
+          dt.timesheet_row_id === d.id &&
+          dt.entry_date === moment(wednesdays).format("YYYY-MM-DD")
       );
       let thursdayData = timesheetData?.find(
         (dt) =>
-          dt.entry_date === moment(thursdays).format("YYYY-MM-DD") &&
-          dt.timesheet_row_id === d.id
+          dt.timesheet_row_id === d.id &&
+          dt.entry_date === moment(thursdays).format("YYYY-MM-DD")
       );
       let fridayData = timesheetData?.find(
         (dt) =>
-          dt.entry_date === moment(fridays).format("YYYY-MM-DD") &&
-          dt.timesheet_row_id === d.id
+          dt.timesheet_row_id === d.id &&
+          dt.entry_date === moment(fridays).format("YYYY-MM-DD")
       );
 
       return {
@@ -187,6 +184,7 @@ const TimeSheetTable = ({ user }) => {
         fridaydate: fridayData?.entry_date || "",
       };
     });
+    
     setFormValues(formvalue);
   };
 
@@ -203,13 +201,6 @@ const TimeSheetTable = ({ user }) => {
         .catch((err) => console.error(err));
     }
   }, [user]);
-  // React.useEffect(() => {
-  //   leaveService
-  //     .getProfileDetails()
-  //     .then((res) => setProfileDetail(res))
-  //     .catch((err) => console.error(err));
-
-  // }, [ ]);
 
   React.useEffect(() => {
     leaveService
@@ -222,13 +213,6 @@ const TimeSheetTable = ({ user }) => {
     leaveService
       .getCompoffavaliedlDetails()
       .then((res) => setCompoffDetails(res))
-      .catch((err) => console.error(err));
-  }, []);
-
-  React.useEffect(() => {
-    leaveService
-      .getLeaveDetails("api/leave_application/leave-history/")
-      .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
 
@@ -249,6 +233,7 @@ const TimeSheetTable = ({ user }) => {
 
   const handleSubmit = () => {
     formValues.map((dt) => {
+      console.log(dt);
       let data = {
         project_id: dt.project_id,
         project_code_assign_id: dt.projectcode,
@@ -258,13 +243,14 @@ const TimeSheetTable = ({ user }) => {
         estimated_hour: dt.hours,
         startdate: dt.startdate,
         enddate: dt.enddate,
+        week_startd_date: dt.week_startd_date
       };
       leaveService
         .postTimesheet(data)
         .then((res) => {
           // console.log(res);
           onSubmitHandleRowData(dt, res.id);
-          // getBackendData();
+          setDisable(true);
         })
         .catch((err) => {
           console.error(err);
@@ -274,11 +260,12 @@ const TimeSheetTable = ({ user }) => {
 
   const onSubmitHandleRowData = (dt, id) => {
     const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+    console.log(dt);
     days.forEach((day) =>
       leaveService.postDataTimesheet({
         entry_hour: dt[`${day}hrs`],
         entry_description: dt[`${day}cmmt`],
-        entry_day: "monday",
+        entry_day: "",
         entry_date: dt[`${day}date`],
         timesheet_row_id: id,
       })
@@ -297,16 +284,6 @@ const TimeSheetTable = ({ user }) => {
   React.useEffect(() => {
     getOptions();
   }, []);
-
-  let total = 0.0;
-  // total =
-  //   parseInt(mondayhrs) +
-  //   parseInt(tuesdayhrs) +
-  //   parseInt(wednesdayhrs) +
-  //   parseInt(thursdayhrs) +
-  //   parseInt(fridayhrs);
-
-  // console.log("total",total)
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -596,10 +573,12 @@ const TimeSheetTable = ({ user }) => {
   let handleChange = (i, e) => {
     let newFormValues = [...formValues];
     newFormValues[i][e.target.name] = e.target.value;
+
     setFormValues(newFormValues);
   };
 
   let addFormFields = () => {
+
     setFormValues([
       ...formValues,
       {
@@ -616,6 +595,12 @@ const TimeSheetTable = ({ user }) => {
         wednesdayhrs: "",
         thursdayhrs: "",
         fridayhrs: "",
+        week_startd_date: "",
+        mondaydate: "",
+        tuesdaydate: "",
+        wednesdaydate: "",
+        thursdaydate: "",
+        fridaydate: "",
       },
     ]);
   };
@@ -623,6 +608,7 @@ const TimeSheetTable = ({ user }) => {
   let removeFormFields = (i) => {
     let newFormValues = [...formValues];
     newFormValues.splice(i, 1);
+
     setFormValues(newFormValues);
   };
 
@@ -1513,9 +1499,7 @@ const TimeSheetTable = ({ user }) => {
                       position: "relative",
                       right: "940px",
                     }}
-                  >
-                    {total}
-                  </TableCell>
+                  ></TableCell>
                   <div
                     style={{
                       borderLeft: "1px solid #99b6d1",
@@ -1569,7 +1553,7 @@ const TimeSheetTable = ({ user }) => {
           Add
         </Button>
         <Button
-          disabled={!formValues}
+          // disabled={disable}
           variant="outlined"
           onClick={handleSubmit}
           style={{ marginLeft: "540px", width: "90px" }}

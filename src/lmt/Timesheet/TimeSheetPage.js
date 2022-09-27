@@ -36,33 +36,15 @@ TabPanel.propTypes = {
   value: PropTypes.number.isRequired,
 };
 
-function a11yProps(index) {
+const mapStateToProps = (state) => {
   return {
-    id: `simple-tab-${index}`,
-    "aria-controls": `simple-tabpanel-${index}`,
+    user: state.user || { user: { username: "" } },
   };
-}
-
+};
 const Timesheet = ({ user }) => {
   const [value, setValue] = React.useState(0);
   const [profileDetail, setProfileDetail] = React.useState({});
 
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
-
-  React.useEffect(() => {
-    getProfile();
-  }, []);
-
-  const getProfile = React.useCallback(() => {
-    if (user) {
-      leaveService
-        .getProfileDetails(user)
-        .then((response) => setProfileDetail(response))
-        .catch((err) => console.error(err));
-    }
-  }, [user]);
   var name = "'s data";
 
   return (
@@ -71,10 +53,13 @@ const Timesheet = ({ user }) => {
         <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
           <Tabs
             value={value}
-            onChange={handleChange}
+            // onChange={handleChange}
             aria-label="basic tabs example"
           >
-            <Tab label={user.username + name} {...a11yProps(0)} />
+            <Tab
+              label={user.username + name}
+              //  {...a11yProps(0)}
+            />
           </Tabs>
         </Box>
         <TabPanel value={value} index={0}>
@@ -83,11 +68,6 @@ const Timesheet = ({ user }) => {
       </Box>
     </>
   );
-};
-const mapStateToProps = (state) => {
-  return {
-    user: state.user || {user: {username: ""}},
-  };
 };
 
 export default connect(mapStateToProps)(Timesheet);
