@@ -1,15 +1,13 @@
-import * as React from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import Typography from "@mui/material/Typography";
-import { useState } from "react";
 import { Select, TextareaAutosize, TextField } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
@@ -19,12 +17,10 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import LeaveService from "../lmtservices";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
-import Appliedcompoffhistory from './appliedcompoffhistory'
-
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
-import { useForm, Controller } from "react-hook-form";
-const leaveService = new LeaveService();
+import moment from "moment";
+import { Toast } from 'primereact/toast';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -64,8 +60,11 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired,
 };
 
-export default function Compoffapply() {
-  const [open, setOpen] = React.useState(false);
+
+const compoffservice = new LeaveService();
+let fromdate_applied = [], todate_applied;
+export default function Compoffapply({ refreshTableData }) {
+  const [open, setOpen] = useState(false);
   const [fromdate, setFromdate] = useState(null);
   const [todate, setTodate] = useState(null);
   const [comment, setComment] = useState(null);
@@ -74,7 +73,9 @@ export default function Compoffapply() {
   const [formValues, setFormValues] = useState(initialValues);
   const [formErrors, setFormErrors] = useState({});
   const [isSubmit, setIsSubmit] = useState(false);
-
+  const [compOffDetails, setCompoffDetails] = useState([]);
+  const newDate = moment(fromdate).format("YYYY-MM-DD");
+  const newDate1 = moment(todate).format("YYYY-MM-DD");
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -83,13 +84,6 @@ export default function Compoffapply() {
     setOpen(false);
   };
 
-  const handleChange1 = (newValue) => {
-    setFromdate(newValue);
-  };
-
-  const handleChange2 = (newValue) => {
-    setTodate(newValue);
-  };
 
   function convertDate(endDate) {
     let date = new Date(endDate),
@@ -98,21 +92,50 @@ export default function Compoffapply() {
     return [date.getFullYear(), month, day].join("-");
   }
 
+  const displayErrorfromdate = () => {
+    toast.current.show({ severity: 'error', summary: 'You have already applied for this date choose some other date to apply' });
 
+  }
+
+
+  useEffect(() => {
+
+  }, [fromdate])
+
+  function getList() {
+    compoffservice
+      .getCompoffDetails()
+      .then((data) => setCompoffDetails(data))
+      .catch((err) => console.error(err));
+  }
+
+  useEffect(() => {
+    getList();
+   
+  }, []);
+
+  const validateForm = () => {
+
+  }
   const onSubmitHandle = () => {
-
+    
     convertDate();
+    if (validateForm()) {
+     console.log("posting the data",);
+  } else {
+      console.log("form has error");
+
+
+  }
 
     const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const d = new Date(fromdate );
-     
-    const dayName   = days[d.getDay()];
-     
+    const day = fromdate === null ? null : new Date(fromdate)
+    const dayName = day === null ? "" : days[day.getDay()];
+
 
     if (dayName === 'Monday' || dayName === 'Tuesday' || dayName === 'Wednesday' || dayName === 'Thursday' || dayName === 'Friday') {
-      toast.showSuccess("Please choose different day ,because you have selected working day(s)");
+      displayErrorDayname();
     }
-     
     else {
 
       const data = {
@@ -122,7 +145,7 @@ export default function Compoffapply() {
       };
       console.log(data);
 
-      leaveService
+      compoffservice
         .postCompoff(data)
         .then((_) => {
           setOpen("")
@@ -131,38 +154,48 @@ export default function Compoffapply() {
           setFromdate("");
           convertDate();
           toast.showSuccess("CompOff Applied   Succssfully !!!!");
+          refreshTableData()
         })
-
         .catch((err) => {
           console.error(err);
-
         });
-
-
     };
-
   }
 
   const handleSubmit = (e) => {
-
     e.preventDefault();
     setFormErrors(validate(formValues));
     setIsSubmit(true);
 
   };
 
-  React.useEffect(() => {
-    console.log(formErrors);
+  useEffect(() => {
+    // console.log(formErrors);
     if (Object.keys(formErrors).length === 0 && isSubmit) {
-      console.log(formValues);
+      // console.log(formValues);
     }
   }, [formErrors]);
 
+
+
   const validate = (values) => {
     const errors = {};
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
-    if (!values.comments) {
-      errors.comments = "Comment       is required!";
+
+    compOffDetails.map((compOffDetail) => {
+      fromdate_applied = compOffDetail.from_date;
+      todate_applied = compOffDetail.to_date;
+
+
+    });
+
+    if (newDate === fromdate_applied && newDate1 === todate_applied) {
+      displayError();
+
+    }
+     
+
+   if (!values.comments) {
+      errors.comments = "Comment  is required!";
     }
     if (!values.from_date) {
       errors.from_date = "From_Date is required!";
@@ -170,14 +203,26 @@ export default function Compoffapply() {
     if (!values.to_date) {
       errors.to_date = "To_Date is required!";
     }
-    onSubmitHandle();
+
 
     return errors;
   };
 
+  const displayError = () => {
+    toast.current.show({ severity: 'error', summary: 'select some other day because you have already applied for this date' });
+
+  }
+
+  const displayErrorDayname = () => {
+    toast.current.show({ severity: 'error', summary: 'Please choose different day ,because you have selected working day(s)' });
+
+  }
 
   return (
-    <div     >
+
+    <div>
+
+
 
       <Button
         variant="contained"
@@ -187,18 +232,19 @@ export default function Compoffapply() {
           width: "190px",
           backgroundColor: "#57C4BE",
           color: "white",
+
         }}
         startIcon={<AddBoxIcon />}
       >
         Apply Compoff
       </Button>
-
       <BootstrapDialog
         onClose={handleClickClose}
         maxWidth="sm"
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
+
       >
         {/* <DialogContent dividers> */}
 
@@ -287,6 +333,7 @@ export default function Compoffapply() {
 
 
             <DialogActions>
+              <Toast ref={toast} />
 
               <Button style={{ backgroundColor: "#20ad96", color: "white" }} onClick={handleSubmit}>
                 Apply
@@ -294,7 +341,6 @@ export default function Compoffapply() {
               <Button autoFocus onClick={handleClickClose} style={{ backgroundColor: "#20ad96", color: "white" }}>
                 Cancel
           </Button>
-
             </DialogActions>
 
           </Card>

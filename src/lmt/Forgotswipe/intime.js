@@ -13,15 +13,15 @@ import Box from '@mui/material/Box';
 import Card from "@mui/material/Card";
 import { TextareaAutosize, TextField } from "@mui/material";
 import { useState } from 'react';
- import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
+import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import LeaveService from "../lmtservices";
 import Chip from '@mui/material/Chip';
 import { blue } from '@mui/material/colors';
-import Swipe  from './Forgotswipe';  
+import Swipe from './Forgotswipe';
 import { ToastContext } from "../../providers/ToastProvider";
-import {  useContext   } from "react";
+import { useContext } from "react";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
     padding: theme.spacing(2),
@@ -59,19 +59,19 @@ BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
   onClose: PropTypes.func.isRequired,
 };
- 
+
 const leaveService = new LeaveService();
 export default function InTime() {
   const [open, setOpen] = React.useState(false);
-  const [intime,setIntime]= useState(null);
+  const [intime, setIntime] = useState(null);
   const [comment, setcomment] = useState("");
   const [swipe_type, setswipe_type] = useState("In Time");
   const toast = useContext(ToastContext);
-   
+
   const handleClickOpen = () => {
     setOpen(true);
-     
-     
+
+
   };
   const handleClose = () => {
     setOpen(false);
@@ -79,13 +79,13 @@ export default function InTime() {
   const handleChange1 = (newValue) => {
     setIntime(newValue);
   };
-  
- 
+
+
   const onSubmitHandle = () => {
     // window.location.reload( )  
     const data = {
-      intime:intime,
-      swipe_type:swipe_type,
+      intime: intime,
+      swipe_type: swipe_type,
       user_comment: comment
     };
     leaveService
@@ -94,61 +94,62 @@ export default function InTime() {
         setOpen("");
         setIntime("");
         setcomment("");
-         toast.showSuccess("In Time Applied Succssfully");
+        toast.showSuccess("In Time Applied Succssfully");
       })
       .catch((err) => {
         console.error(err);
-       
+
       });
-      
+
   };
   const handleClickClose = () => {
     setOpen(false);
   };
 
-   
+
   return (
-    
+
     <div   >
-     
-   <Button    
-   style={{
-   height:"40px",
-  
-   position:"relative",
- 
-   width:"180px",
-   fontSize:"20px",
-   whiteSpace:"nowrap",
-   fontFamily: 'Raleway  Regular',
-   color:"white", 
-   backgroundColor:"#57C4BE"}} onClick={handleClickOpen}  >
-          IN-TIME
+
+      <Button
+        style={{
+          height: "40px",
+
+          position: "relative",
+
+          width: "180px",
+          fontSize: "20px",
+          whiteSpace: "nowrap",
+          fontFamily: 'Raleway  Regular',
+          color: "white",
+          backgroundColor: "#57C4BE"
+        }} onClick={handleClickOpen}  >
+        IN-TIME
       </Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-   
-          <Card
-            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto" ,boxShadow:"5px 10px 18px #888888",padding:20}}
-         >
-           <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
-              }}
-            >
-              <Chip label="IN-TIME"  className="chip" style={{width:"160px",marginLeft:" 120px",fontSize:"20px",position:"relative",right:"44px"}}/>
-             
-              <Typography>IN-TIME</Typography> 
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
+
+        <Card
+          style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto", boxShadow: "5px 10px 18px #888888", padding: 20 }}
+        >
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": {
+                m: 0,
+                width: "96%",
+                marginLeft: "1ch",
+                marginTop: "1ch",
+              },
+            }}
+          >
+            <Chip label="IN-TIME" className="chip" style={{ width: "160px", marginLeft: " 120px", fontSize: "20px", position: "relative", right: "44px" }} />
+
+            <Typography>IN-TIME</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
@@ -157,33 +158,34 @@ export default function InTime() {
                 value={intime}
                 // onChange={(e) => setIntime(e.target.value)}
                 onChange={handleChange1}
-                renderInput={(params) => <TextField TextField  size="small"{...params} />}
+                renderInput={(params) => <TextField TextField size="small"{...params} />}
                 required
               />
-              </LocalizationProvider>   
- 
-              <Typography>COMMENT</Typography>
-              <TextareaAutosize
-                label="Hardware Requirement"
-                aria-label="minimum height"
-                minRows={3}
-                //   placeholder="Hardware Requirement"
-                style={{ width: "96%" }}
-                variant="outlined"
-                value={comment}
-                onChange={(e) => setcomment(e.target.value)}
-              />
-               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle}    >Send for Approval</Button>
-               <Button 
-            autoFocus
-            onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white" , position:"relative",top:"10px "}}
-          >
-            Cancel
+            </LocalizationProvider>
+
+            <Typography>COMMENT</Typography>
+            <TextareaAutosize
+              label="Hardware Requirement"
+              aria-label="minimum height"
+              
+              minRows={3}
+              //   placeholder="Hardware Requirement"
+              style={{ width: "96%" }}
+              variant="outlined"
+              value={comment}
+              onChange={(e) => setcomment(e.target.value)}
+            />
+            <Button style={{ color: "white", backgroundColor: "#20ad96", marginTop: "30px" }} onClick={onSubmitHandle}    >Send for Approval</Button>
+            <Button
+              autoFocus
+              onClick={handleClickClose}
+              style={{ backgroundColor: "#20ad96", color: "white", position: "relative", top: "10px " }}
+            >
+              Cancel
           </Button>
-               </Box>
-          </Card>
-    
+          </Box>
+        </Card>
+
       </BootstrapDialog>
     </div>
   );

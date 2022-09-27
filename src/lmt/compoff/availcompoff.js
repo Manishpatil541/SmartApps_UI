@@ -1,15 +1,13 @@
-import * as React from "react";
+import   React ,{useState,useEffect}from "react";
 import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import Typography from "@mui/material/Typography";
-import { useState } from "react";
 import MenuItem from "@mui/material/MenuItem";
 import { Select, TextareaAutosize, TextField } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -23,6 +21,7 @@ import Chip from "@mui/material/Chip";
 import Availedcompoffhistory from './availedcompoffhistory'
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
+import moment from "moment";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -63,19 +62,21 @@ BootstrapDialogTitle.propTypes = {
 
 const leaveService = new LeaveService();
 export default function Availcompoff() {
-  const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState(0);
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState(0);
   const [selectType, setSelectType] = useState(null);
   const [Fromdate, setFromdate] = useState(null);
   const [Todate, setTodate] = useState(null);
   const [comment, setComment] = useState(null);
-  const [Compoffdetails, setCompoffDetails] = React.useState([]);
+  const [Compoffdetails, setCompoffDetails] = useState([]);
   const toast = useContext(ToastContext);
   const initialValues = { from_date: "", to_date: "", comments: "", type: "" };
   const [formValues, setFormValues] = useState(initialValues);
   const [formErrors, setFormErrors] = useState({});
   const [isSubmit, setIsSubmit] = useState(false);
+  const newDate = moment(Fromdate).format("YYYY-MM-DD");
 
+  const newDate1 = moment(Todate).format("YYYY-MM-DD");
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -101,7 +102,7 @@ export default function Availcompoff() {
       day = ("0" + date.getDate()).slice(-2);
     return [date.getFullYear(), month, day].join("-");
   }
-  React.useEffect(() => {
+  useEffect(() => {
     leaveService
       .getCompoffavailabelDetails("api/comp_off/compoff_availability/")
       .then((res) => setCompoffDetails(res))
@@ -116,6 +117,8 @@ export default function Availcompoff() {
       Compoffdetails.map((Compoffdetail) => {
 
         if (Compoffdetail.available_compoff >= 1) {
+
+
           const data = {
             leave_type: selectType,
             to_date: Todate ? convertDate(Todate) : "",
@@ -133,14 +136,23 @@ export default function Availcompoff() {
               setTodate("");
               setFromdate("");
               convertDate();
+              toast.showSuccess("CompOff Applied   Succssfully !!!!");
             })
-          toast.showSuccess("CompOff Applied   Succssfully !!!!");
+
+
+            .catch((err) => {
+              console.error(err);
+
+            });
+
         }
+
         else {
           toast.showError("Sorry , you don't have any compoff to apply  !!!!");
-        }
+        };
       })
     };
+
   }
 
   const getOptions = () => {
@@ -152,7 +164,7 @@ export default function Availcompoff() {
       .catch((_) => "There was an error fetching data");
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     getOptions();
   }, []);
 
@@ -164,7 +176,7 @@ export default function Availcompoff() {
 
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     console.log(formErrors);
     if (Object.keys(formErrors).length === 0 && isSubmit) {
       console.log(formValues);
@@ -192,7 +204,7 @@ export default function Availcompoff() {
   };
 
   return (
-    <div style={{}}>
+    <div>
 
       <Button
         variant="contained"
@@ -216,7 +228,7 @@ export default function Availcompoff() {
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-        <form  >
+        <form>
           <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
             <Box                                          //boxShadow:"5px 10px 18px #888888"
               component="form"
@@ -308,12 +320,12 @@ export default function Availcompoff() {
               {comment === null ? <p style={{ color: "red" }}>{formErrors.comments}</p> : ''}
 
               <DialogActions>
-                <Button autoFocus onClick={handleClickClose} style={{ backgroundColor: "#20ad96", color: "white", left: "249px" }}>
-                  Cancel
+                <Button autoFocus onClick={handleSubmit} style={{ backgroundColor: "#20ad96", color: "white", left: "249px" }}>
+                  Apply
           </Button>
                 <Button style={{ backgroundColor: "#20ad96", color: "white", marginLeft: "269px", width: "100px" }}
-                  onClick={handleSubmit}>
-                  Apply
+                  onClick={handleClickClose}>
+                  Cancel
           </Button>
               </DialogActions>
             </Box>
