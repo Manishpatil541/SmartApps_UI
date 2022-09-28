@@ -16,6 +16,30 @@ import FormControl from "@mui/material/FormControl";
 import { OutlinedInput } from "@mui/material";
 import dayjs from "dayjs";
 import { connect } from "react-redux";
+import { LineComponent1, LineComponent2,
+  LineComponent3,
+  LineComponent4,
+  LineComponent5,
+  LineComponent6,
+  LineComponent7,
+  LineComponent8,
+  LineComponent9,
+  LineComponent10,
+  LineComponent11,
+  LineComponent12,
+  LineComponent13,
+  LineComponent14,
+  LineComponent15,
+  LineComponent16,
+  BoxComponent,
+  BoxComponent1,
+  BoxComponent3,
+  BoxComponent4,
+  BoxComponent5,
+  BoxComponent6,
+  BoxComponent7,
+  BoxComponent8
+} from "./TimesheetStyles";
 
 const leaveService = new LeaveService();
 
@@ -23,8 +47,6 @@ const TimeSheetTable = ({ user }) => {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [timesheetData, setTimesheetData] = React.useState([]);
-  const [filteredRowData, setfilteredRowData] = React.useState([]);
-  const [filteredTimeSheetData, setfilteredTimeSheetData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
 
   let currentDate = new Date(); // get currentDate date
@@ -59,10 +81,9 @@ const TimeSheetTable = ({ user }) => {
 
   let date1 = moment(mondays).format("YYYY-MM-DDT00:00:00.000Z");
   let date2 = moment(sundays).format("YYYY-MM-DDT00:00:00.000Z");
-  let date3 = moment(sundays).format("YYYY-MM-DD");
 
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
-  const [disable, setDisable] = React.useState(false);
+  // const [disable, setDisable] = React.useState(false);
   const [formValues, setFormValues] = useState([
     {
       project_id: "",
@@ -78,17 +99,23 @@ const TimeSheetTable = ({ user }) => {
       wednesdayhrs: "",
       thursdayhrs: "",
       fridayhrs: "",
+      saturdayhrs: "",
+      sundayhrs: "",
       mondaycmmt: "",
       tuesdaycmmt: "",
       wednesdaycmmt: "",
       thursdaycmmt: "",
       fridaycmmt: "",
+      saturdaycmmt: "",
+      sundaycmmt: "",
       mondaydate: moment(mondays).format("YYYY-MM-DD"),
       tuesdaydate: moment(tuesdays).format("YYYY-MM-DD"),
       wednesdaydate: moment(wednesdays).format("YYYY-MM-DD"),
       thursdaydate: moment(thursdays).format("YYYY-MM-DD"),
       fridaydate: moment(fridays).format("YYYY-MM-DD"),
-      week_startd_date: moment(mondays).format("YYYY-MM-DD"),
+      saturdaydate: moment(saturdays).format("YYYY-MM-DD"),
+      sundaydate: moment(sundays).format("YYYY-MM-DD"),
+      week_startd_date: moment(mondays).format("YYYY-MM-DDT00:00:00.000Z"),
     },
   ]);
 
@@ -157,6 +184,16 @@ const TimeSheetTable = ({ user }) => {
           dt.timesheet_row_id === d.id &&
           dt.entry_date === moment(fridays).format("YYYY-MM-DD")
       );
+      let saturdaydata = timesheetData?.find(
+        (dt) =>
+          dt.timesheet_row_id === d.id &&
+          dt.entry_date === moment(saturdays).format("YYYY-MM-DD")
+      );
+      let sundaydate = timesheetData?.find(
+        (dt) =>
+          dt.timesheet_row_id === d.id &&
+          dt.entry_date === moment(sundays).format("YYYY-MM-DD")
+      );
 
       return {
         project_id: d.project_id,
@@ -182,10 +219,12 @@ const TimeSheetTable = ({ user }) => {
         wednesdaydate: wednesdayData?.entry_date || "",
         thursdaydate: thursdayData?.entry_date || "",
         fridaydate: fridayData?.entry_date || "",
+        saturdate: saturdaydata?.entry_date || "",
+        sundaydate: sundaydate?.entry_date || "",
       };
     });
-    
-    setFormValues(formvalue);
+
+    formvalue.length > 0 && setFormValues(formvalue);
   };
 
   React.useEffect(() => {
@@ -243,14 +282,13 @@ const TimeSheetTable = ({ user }) => {
         estimated_hour: dt.hours,
         startdate: dt.startdate,
         enddate: dt.enddate,
-        week_startd_date: dt.week_startd_date
+        week_startd_date: dt.week_startd_date,
       };
       leaveService
         .postTimesheet(data)
         .then((res) => {
-          // console.log(res);
           onSubmitHandleRowData(dt, res.id);
-          setDisable(true);
+          // setDisable(true);
         })
         .catch((err) => {
           console.error(err);
@@ -259,7 +297,15 @@ const TimeSheetTable = ({ user }) => {
   };
 
   const onSubmitHandleRowData = (dt, id) => {
-    const days = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+    const days = [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday",
+    ];
     console.log(dt);
     days.forEach((day) =>
       leaveService.postDataTimesheet({
@@ -578,7 +624,6 @@ const TimeSheetTable = ({ user }) => {
   };
 
   let addFormFields = () => {
-
     setFormValues([
       ...formValues,
       {
@@ -601,6 +646,8 @@ const TimeSheetTable = ({ user }) => {
         wednesdaydate: "",
         thursdaydate: "",
         fridaydate: "",
+        saturdate: "",
+        sundaydate: "",
       },
     ]);
   };
@@ -849,25 +896,13 @@ const TimeSheetTable = ({ user }) => {
                         ))}
                       </Select>
                     </FormControl>
-                    <div
-                      style={{
-                        width: "140px",
-                        backgroundColor: "#99b6d1",
-                        height: "40px",
-                        textAlign: "center",
-                        position: "relative",
-                        top: "50px",
-                      }}
-                    >
-                      <h4 style={{ position: "relative", top: "10px" }}>
+                    <BoxComponent> 
+                       <h4 style={{ position: "relative", top: "10px" }}>
                         Total
                       </h4>{" "}
-                    </div>
+                      </BoxComponent>
                   </TableCell>
-                  <div
-                    style={{ borderLeft: "1px solid #99b6d1", height: "200px" }}
-                  ></div>
-
+                  <LineComponent1></LineComponent1>
                   <TableCell>
                     <FormControl
                       fullWidth
@@ -899,27 +934,9 @@ const TimeSheetTable = ({ user }) => {
                         ))}
                       </Select>
                     </FormControl>
-                    <div
-                      style={{
-                        width: "140px",
-                        backgroundColor: "#99b6d1",
-                        height: "40px",
-                        textAlign: "center",
-                        position: "relative",
-                        top: "50px",
-                        right: "140px",
-                      }}
-                    ></div>
+                    <BoxComponent1></BoxComponent1>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "140px",
-                    }}
-                  ></div>
-
+                  <LineComponent2></LineComponent2>
                   <TableCell>
                     <FormControl
                       fullWidth
@@ -951,28 +968,9 @@ const TimeSheetTable = ({ user }) => {
                         ))}
                       </Select>
                     </FormControl>
-                    <div
-                      style={{
-                        width: "140px",
-                        backgroundColor: "#99b6d1",
-                        height: "40px",
-                        textAlign: "center",
-                        position: "relative",
-                        top: "50px",
-                        right: "260px",
-                      }}
-                    >
-                      {}
-                    </div>
+                    <BoxComponent3></BoxComponent3>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "260px",
-                    }}
-                  ></div>
+                  <LineComponent3></LineComponent3>
 
                   <TableCell>
                     <FormControl
@@ -1005,19 +1003,7 @@ const TimeSheetTable = ({ user }) => {
                         ))}
                       </Select>
                     </FormControl>
-                    <div
-                      style={{
-                        width: "140px",
-                        backgroundColor: "#99b6d1",
-                        height: "40px",
-                        textAlign: "center",
-                        position: "relative",
-                        top: "50px",
-                        right: "390px",
-                      }}
-                    >
-                      {}
-                    </div>
+                    <BoxComponent4></BoxComponent4>
                   </TableCell>
                   <TableCell>
                     <TextField
@@ -1044,15 +1030,7 @@ const TimeSheetTable = ({ user }) => {
                       }}
                     ></div>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "570px",
-                    }}
-                  ></div>
-
+                  <LineComponent4></LineComponent4>
                   <TableCell>
                     <TextField
                       sx={{ width: "180px" }}
@@ -1066,27 +1044,9 @@ const TimeSheetTable = ({ user }) => {
                       onChange={(e) => handleChange(index, e)}
                       style={{ position: "relative", right: "520px" }}
                     />
-                    <div
-                      style={{
-                        width: "180px",
-                        backgroundColor: "#99b6d1",
-                        height: "40px",
-                        textAlign: "center",
-                        position: "relative",
-                        top: "50px",
-                        right: "520px",
-                      }}
-                    ></div>
+                    <BoxComponent5></BoxComponent5>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "730px",
-                    }}
-                  ></div>
-
+                  <LineComponent5></LineComponent5>
                   <TableCell>
                     <TextField
                       sx={{ width: "180px" }}
@@ -1100,27 +1060,9 @@ const TimeSheetTable = ({ user }) => {
                       onChange={(e) => handleChange(index, e)}
                       style={{ position: "relative", right: "640px" }}
                     />
-                    <div
-                      style={{
-                        width: "180px",
-                        backgroundColor: "#99b6d1",
-                        height: "40px",
-                        textAlign: "center",
-                        position: "relative",
-                        top: "50px",
-                        right: "640px",
-                      }}
-                    ></div>
+                   <BoxComponent6></BoxComponent6>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "856px",
-                    }}
-                  ></div>
-
+                  <LineComponent6></LineComponent6>
                   <TableCell>
                     <FormControl
                       fullWidth
@@ -1152,26 +1094,9 @@ const TimeSheetTable = ({ user }) => {
                         ))}
                       </Select>
                     </FormControl>
-                    <div
-                      style={{
-                        width: "140px",
-                        backgroundColor: "#99b6d1",
-                        height: "40px",
-                        textAlign: "center",
-                        position: "relative",
-                        top: "50px",
-                        right: "750px",
-                      }}
-                    ></div>
+                    <BoxComponent7></BoxComponent7>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "920px",
-                    }}
-                  ></div>
+                  <LineComponent7></LineComponent7>
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1210,15 +1135,7 @@ const TimeSheetTable = ({ user }) => {
                       }}
                     ></div>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "990px",
-                    }}
-                  ></div>
-
+                  <LineComponent8></LineComponent8>
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1259,16 +1176,7 @@ const TimeSheetTable = ({ user }) => {
                       }}
                     ></div>
                   </TableCell>
-
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "1070px",
-                    }}
-                  ></div>
-
+                  <LineComponent9></LineComponent9>
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1307,16 +1215,7 @@ const TimeSheetTable = ({ user }) => {
                       }}
                     ></div>
                   </TableCell>
-
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "1080px",
-                    }}
-                  ></div>
-
+                  <LineComponent10></LineComponent10>
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1354,15 +1253,7 @@ const TimeSheetTable = ({ user }) => {
                       }}
                     ></div>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "1080px",
-                    }}
-                  ></div>
-
+                  <LineComponent10></LineComponent10>
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1400,15 +1291,7 @@ const TimeSheetTable = ({ user }) => {
                       }}
                     ></div>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "1080px",
-                    }}
-                  ></div>
-
+                  <LineComponent11></LineComponent11>
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1417,21 +1300,25 @@ const TimeSheetTable = ({ user }) => {
                     }}
                   >
                     <TextField
-                      disabled
                       size="small"
-                      label="  "
+                      label=" Hrs "
+                      name="saturdayhrs"
                       sx={{
                         width: "60px",
                         margin: 1,
                         marginLeft: "17px",
                         backgroundColor: saturdayColor,
                       }}
+                      value={element.saturdayhrs || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
-                      disabled
                       minRows={3}
+                      name="saturdaycmmt"
                       style={{ width: 100 }}
+                      value={element.saturdaycmmt || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <div
                       style={{
@@ -1442,15 +1329,7 @@ const TimeSheetTable = ({ user }) => {
                       }}
                     ></div>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "1090px",
-                    }}
-                  ></div>
-
+                  <LineComponent12></LineComponent12>
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1460,20 +1339,24 @@ const TimeSheetTable = ({ user }) => {
                   >
                     <TextField
                       size="small"
-                      disabled
-                      label="  "
+                      label="Hrs"
+                      name="sundayhrs"
                       sx={{
                         width: "60px",
                         margin: 1,
                         marginLeft: "17px",
                         backgroundColor: sundayColor,
                       }}
+                      value={element.sundayhrs || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
-                      disabled
                       minRows={3}
+                      name="sundaycmmt"
                       style={{ width: 100 }}
+                      value={element.sundaycmmt || ""}
+                      onChange={(e) => handleChange(index, e)}
                     />
                     <div
                       style={{
@@ -1484,15 +1367,7 @@ const TimeSheetTable = ({ user }) => {
                       }}
                     ></div>
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "1090px",
-                    }}
-                  ></div>
-
+                  <LineComponent13></LineComponent13>
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1500,15 +1375,7 @@ const TimeSheetTable = ({ user }) => {
                       right: "940px",
                     }}
                   ></TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "990px",
-                    }}
-                  ></div>
-
+                  <LineComponent14></LineComponent14>
                   <TableCell
                     sx={{
                       fontSize: "16px",
@@ -1518,31 +1385,15 @@ const TimeSheetTable = ({ user }) => {
                   >
                     <Button onClick={() => removeFormFields(index)}>X</Button>{" "}
                   </TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "1020px",
-                    }}
-                  ></div>
-
+                  <LineComponent15></LineComponent15>
                   <TableCell></TableCell>
-                  <div
-                    style={{
-                      borderLeft: "1px solid #99b6d1",
-                      height: "200px",
-                      position: "relative",
-                      right: "972px",
-                    }}
-                  ></div>
+                  <LineComponent16></LineComponent16>
                 </TableRow>
               );
             })}
           </TableBody>
         </Table>
       </TableContainer>
-
       <div style={{ position: "relative", top: "20px" }}>
         <Button
           variant="outlined"
