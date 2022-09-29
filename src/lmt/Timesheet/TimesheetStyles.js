@@ -57,42 +57,42 @@ const LineComponent9 = styled("div")({
   borderLeft: "1px solid #99b6d1",
   height: "200px",
   position: "relative",
-  right: "1070px",
+  right: "1072px",
 });
 
 const LineComponent10 = styled("div")({
   borderLeft: "1px solid #99b6d1",
   height: "200px",
   position: "relative",
-  right: "1070px",
+  right: "1078px",
 });
 
 const LineComponent11 = styled("div")({
   borderLeft: "1px solid #99b6d1",
   height: "200px",
   position: "relative",
-  right: "1080px",
+  right: "1085px",
 });
 
 const LineComponent12 = styled("div")({
   borderLeft: "1px solid #99b6d1",
   height: "200px",
   position: "relative",
-  right: "1080px",
+  right: "1087px",
 });
 
 const LineComponent13 = styled("div")({
   borderLeft: "1px solid #99b6d1",
   height: "200px",
   position: "relative",
-  right: "1080px",
+  right: "1088px",
 });
 
 const LineComponent14 = styled("div")({
   borderLeft: "1px solid #99b6d1",
   height: "200px",
   position: "relative",
-  right: "990px",
+  right: "1002px",
 });
 
 const LineComponent15 = styled("div")({
@@ -106,7 +106,7 @@ const LineComponent16 = styled("div")({
   borderLeft: "1px solid #99b6d1",
   height: "200px",
   position: "relative",
-  right: "972px",
+  right: "1001px",
 });
 
 const BoxComponent = styled("div")({
@@ -116,6 +116,7 @@ const BoxComponent = styled("div")({
   textAlign: "center",
   position: "relative",
   top: "50px",
+  fontSize:" 20px"
 });
 
 const BoxComponent1 = styled("div")({
@@ -187,6 +188,15 @@ const BoxComponent8 = styled("div")({
   height: "40px",
   textAlign: "center",
 });
+const BoxComponent9 = styled("div")({
+  width: "140px",
+  backgroundColor: "#99b6d1",
+  height: "40px",
+  textAlign: "center",
+  position: "relative",
+  top: "49px",
+  right: "400px",
+});
 
 export {
   LineComponent1,
@@ -213,5 +223,6 @@ export {
   BoxComponent5,
   BoxComponent6,
   BoxComponent7,
-  BoxComponent8
+  BoxComponent8,
+  BoxComponent9,
 };
