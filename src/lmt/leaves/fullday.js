@@ -24,11 +24,11 @@ import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import { useNavigate } from "react-router-dom";
-import {  createContext} from "react";
+import { createContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
-import {  useContext   } from "react";
-import * as yup from 'yup';
- 
+import { useContext } from "react";
+import Alert from "@mui/material/Alert";
+
 // import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -68,26 +68,75 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired,
 };
 
+const removeTimezoneOffset = (date) => {
+  var userTimezoneOffset = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() + userTimezoneOffset);
+};
+
+const isNotValidDate = (
+  leaveHistoryFromDate,
+  leaveHistoryToDate,
+  formValueFromDate,
+  formValueToDate
+) => {
+  leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
+  leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
+
+  console.log("mggggg",isNotValidDate)
+
+  return !(
+    (formValueFromDate < leaveHistoryFromDate &&
+      formValueToDate < leaveHistoryFromDate) ||
+    (formValueFromDate > leaveHistoryToDate &&
+      formValueToDate > leaveHistoryToDate)
+  );
+};
+
+const FieldError = ({ errorText = "" }) => {
+  if (errorText) {
+    return <p style={{ color: "red" }}>{errorText}</p>;
+  }
+
+  return null;
+};
+
+const DEFAULT_FORM_VALUES = {
+  fromDate: null,
+  toDate: null,
+  type: "",
+  comment: "",
+};
+
+const DEFAULT_ERROR_VALUES = {
+  fromDate: "",
+  toDate: "",
+  type: "",
+  comment: "",
+  formError: "",
+};
+
 const leaveService = new LeaveService();
-export default function Fullday( ) { 
- 
+export default function Fullday({refresh}) {
   const navigate = useNavigate();
   const [open, setOpen] = React.useState(false);
-  const [SelectType, setSelectType] = useState(null);
-  const [Fromdate, setFormdate] = useState(null);
-  const [Todate, setTodate] = useState(null);
-  const [comment, setcomment] = useState(null);
   const [fullday, setFullday] = useState("Fullday_Leave");
-  const toast = useContext(ToastContext)
+  const toast = useContext(ToastContext);
+  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
+  const [errorValues, setErrorValues] = React.useState(DEFAULT_ERROR_VALUES);
+  const [leaveHistory, setLeaveHistory] = React.useState([]);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
-  const initialValues = {  from_date: "", to_date: "", comments: "" ,leave_type:" ",};
-  const [formValues, setFormValues] = useState(initialValues);
-  const [formErrors, setFormErrors] = useState({});
-  const [isSubmit, setIsSubmit] = useState(false);
-
-  var newDate = moment(Fromdate).format("YYYY-MM-DD");
-  var newDate1 = moment(Todate).format("YYYY-MM-DD");
  
+
+  var newDate = moment(formValues.fromDate).format("YYYY-MM-DD");
+  var newDate1 = moment(formValues.toDate).format("YYYY-MM-DD");
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveHistory(res))
+      .catch((err) => console.error(err));
+  }, []);
+
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-availability/")
@@ -95,89 +144,12 @@ export default function Fullday( ) {
       .catch((err) => console.error(err));
   }, []);
 
+  console.log("ginnnnn",Leavedetails)
+
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
-
-  function aviled(){
-    {Leavedetails.map((Leavedetail) => {
-    if(Leavedetail.leave_type_leave==="Earned leave" && Leavedetail.available_leaves>=1){
-      toast.showSuccess("Fullday Leave Applied Succssfully");
-    }
-    else {
-      toast.showError("Sorry , you don't have select type of Leave to apply  !!!!");
-    }
-  })};
-  }
-
-  const onSubmitHandle = () => {
-    // {Leavedetails.map((Leavedetail) => {
-    //   console.log(Leavedetails)
-
-    //   if (Leavedetail.leave_type_leave==="Earned leave"&&window.result>=1)
-    //   {
-        
-    const data = {
-      leave_type: SelectType,
-      from_date: newDate,
-      to_date: newDate1,
-      comment: comment,
-       leave :fullday,
-    };
-    leaveService
-      .postLeaveDetails(data)
-      .then((_) => {
-        setOpen("");
-        setSelectType("");
-        setFormdate("");
-        setTodate("");
-        setcomment("");
-      })
-    }
-  //   else {
-  //     toast.showError("Sorry , you don't have select type of Leave to apply  !!!!");
-  //   }
-  //   })};
-  // }
-
   
-
- 
-  const handleSubmit = (e) => {
-
-    e.preventDefault();
-    setFormErrors(validate(formValues));
-    setIsSubmit(true);
-    aviled();
-  };
-
-  React.useEffect(() => {
-    console.log(formErrors);
-    if (Object.keys(formErrors).length === 0 && isSubmit) {
-      console.log(formValues);
-    }
-  }, [formErrors]);
-
-  const validate = (values) => {
-    const errors = {};
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
-    if (!values.comments) {
-      errors.comments = "Comment       is required!";
-    }
-    if (!values.from_date) {
-      errors.from_date = "From_Date is required!";
-    }
-    if (!values.to_date) {
-      errors.to_date = "To_Date is required!";
-    }
-    if (!values.leave_type) {
-      errors.leave_type = "leave_type is required!";
-    }
-    onSubmitHandle();
-
-    return errors;
-  };
-
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -191,12 +163,106 @@ export default function Fullday( ) {
     getOptions();
   }, []);
 
-  const handleChange = (newValue) => {
-    setFormdate(newValue);
+  const handleFormValueChange = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  const handleChange1 = (newValue) => {
-    setTodate(newValue);
+  //  Leavedetails.map((Leavedetail) => {
+  //    var  leavecount = leavedetail.length
+  //   if(Leavedetail.leave_type_leave ==='Earned leave' && Leavedetail.available_leaves.length>0){
+  //     toast.showSuccess("Fullday Leave Applied Successfully");
+  //   }
+  //   else if(Leavedetail.leave_type_leave ==='Earned leave' && Leavedetail.available_leaves.length===0){
+  //     toast.showError("You dont have select type of leave");
+  //   }
+  // });
+  let leavecount = Leavedetails.map((leave) => 
+  leave.leave_type_leave === 'Earned leave'&& leave.available_leaves > 0);
+      if (leavecount[0] === true){
+        console.log("you can't apply leave")
+      } else {
+        console.log("you can apply leave")
+      }
+  
+
+  
+
+  const validateForm = () => {
+    // return true if valid else false
+
+    let isValid = true;
+    let errors = {};
+
+    console.log(leaveHistory, formValues, errorValues, errors, "aad");
+    if (!formValues.type) {
+      errors.type = "select type is required";
+      isValid = false;
+    }
+    if (!formValues.fromDate) {
+      errors.fromDate = "From Date is required";
+      isValid = false;
+    }
+
+    if (!formValues.toDate) {
+      errors.toDate = "To Date is required";
+      isValid = false;
+    }
+    if (!formValues.comment) {
+      errors.comment = "comment is required";
+      isValid = false;
+    }
+    
+    if (
+      formValues.fromDate &&
+      formValues.toDate &&
+      formValues.fromDate <= formValues.toDate
+    ) {
+      const isNewDateNotValid = leaveHistory.some((leaveData) =>
+        isNotValidDate(
+          new Date(leaveData.from_date),
+          new Date(leaveData.to_date),
+          formValues.fromDate,
+          formValues.toDate
+        )
+      );
+
+      if (isNewDateNotValid) {
+        console.log(isNewDateNotValid);
+        isValid = false;
+        errors.formError = "Already applied leave on these dates";
+      }
+    }
+
+    setErrorValues(errors);
+
+    return isValid;
+  };
+
+  const handleSubmit = () => {
+    if (validateForm()) {
+      const data = {
+        leave_type: formValues.type,
+        from_date: newDate,
+        to_date: newDate1,
+        comment: formValues.comment,
+        leave: fullday,
+      };
+      leaveService
+        .postLeaveDetails(data)
+        .then((_) => {
+          setOpen("");
+          refresh()
+          toast.showSuccess("Fullday Leave Applied Succssfully");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    } else {
+      console.log("form has error");
+    }
   };
 
   const handleClickOpen = () => {
@@ -205,11 +271,9 @@ export default function Fullday( ) {
   const handleClickClose = () => {
     setOpen(false);
   };
- 
-console.log(SelectType)
+
   return (
     <div>
-       
       <Button
         variant="outlined"
         onClick={handleClickOpen}
@@ -226,116 +290,124 @@ console.log(SelectType)
         open={open}
       >
         <form>
-        <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
-          <Box
-            component="form" //#f3e5f5
-            sx={{
-              "& > :not(style)": {
-                m: 0,
-                width: "96%",
-                marginLeft: "1ch",
-                marginTop: "1ch",
-              },
-            }}
-          >
-            <Chip
-              label="Full Day Leave Application"
-              variant="outlined"
-              style={{
-                marginLeft: "25%",
-                width: "340px",
-                marginBottom: "10px",
-                fontSize: "20px",
-                fontWeight: "600",
+          <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
+            <Box
+              component="form" //#f3e5f5
+              sx={{
+                "& > :not(style)": {
+                  m: 0,
+                  width: "96%",
+                  marginLeft: "1ch",
+                  marginTop: "1ch",
+                },
               }}
-            />
- {SelectType === null ? <p style={{ color: "red" }}>{formErrors.leave_type}</p> : ''}
-
-            <Typography>*Select Type</Typography>
-            <Select
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              name="Select Type"
-              label="Select Type"
-              value={SelectType}
-              onChange={(e) => setSelectType(e.target.value)}
             >
-              {options.leave_type.choices.map((name) => (
-                <MenuItem key={name.value} value={name.value}>
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
-            
-            <Typography>*From Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
+              <Chip
+                label="Full Day Leave Application"
+                variant="outlined"
+                style={{
+                  marginLeft: "25%",
+                  width: "340px",
+                  marginBottom: "10px",
+                  fontSize: "20px",
+                  fontWeight: "600",
+                }}
+              />
+
+              <Typography>*Select Type</Typography>
+              <Select
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="From Date"
-                value={Fromdate}
-                //  onChange={(e) => setFormdate(e.target.value)}
-                onChange={handleChange}
-                renderInput={(params) => <TextField size="small" {...params} />}
-              />
-            </LocalizationProvider>
-            {Fromdate === null ? <p style={{ color: "red" }}>{formErrors.from_date}</p> : ''}
+                name="type"
+                label="Select Type"
+                value={formValues.type}
+                onChange={handleFormValueChange}
+              >
+                {options.leave_type.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+              <FieldError errorText={errorValues.type} />
+              
 
-            <Typography>*To Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
+              <Typography>*From Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="From Date"
+                  value={formValues.fromDate}
+                  onChange={(value) =>
+                  handleFormValueChange({target: { name: "fromDate", value: value }})}
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
+                />
+                <FieldError errorText={errorValues.fromDate} />
+              </LocalizationProvider>
+
+              <Typography>*To Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="To Date"
+                  value={formValues.toDate}
+                    onChange={(value) =>
+                     handleFormValueChange({ target: { name: "toDate", value: value } })  }
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
+                />
+                 <FieldError errorText={errorValues.toDate} />
+              </LocalizationProvider>
+
+              <Typography>*Comment</Typography>
+              <TextareaAutosize
+                label="Comment"
+                aria-label="minimum height"
+                minRows={3}
+                //   placeholder="Hardware Requirement"
+                style={{ width: "96%" }}
                 variant="outlined"
-                size="small"
-                label="To Date"
-                value={Todate}
-                // onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField size="small" {...params} />}
+                name="comment"
+                onChange={handleFormValueChange}
+                value={formValues.comment}
               />
-            </LocalizationProvider>
-            {Todate === null ? <p style={{ color: "red" }}>{formErrors.to_date}</p> : ''}
+                  <FieldError key="comment" errorText={errorValues.comment} />
 
-            <Typography>*Comment</Typography>
-            <TextareaAutosize
-              label="Comment"
-              aria-label="minimum height"
-              minRows={3}
-              //   placeholder="Hardware Requirement"
-              style={{ width: "96%" }}
-              variant="outlined"
-              value={comment}
-              onChange={(e) => setcomment(e.target.value)}
-            />
-             {comment === null ? <p style={{ color: "red" }}>{formErrors.comments}</p> : ''}
-          </Box>
+                 <FieldError key="formError" errorText={errorValues.formError} />
+            </Box>
 
-          <Button
-            autoFocus
-            onClick={handleClickClose}
-            style={{
-              backgroundColor: "#20ad96",
-              color: "white",
-              left: "380px",
-            }}
-          >
-            Cancel
-          </Button>
-          <Button
-            autoFocus
-            onClick={handleSubmit}
-            style={{
-              backgroundColor: "#20ad96",
-              color: "white",
-              marginLeft: "395px",
-              width: "90px",
-            }}
-          >
-            Apply
-          </Button>
-        </Card>
+            <Button
+              autoFocus
+              onClick={handleClickClose}
+              style={{
+                backgroundColor: "#20ad96",
+                color: "white",
+                left: "380px",
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              autoFocus
+              onClick={handleSubmit}
+              style={{
+                backgroundColor: "#20ad96",
+                color: "white",
+                marginLeft: "395px",
+                width: "90px",
+              }}
+            >
+              Apply
+            </Button>
+          </Card>
         </form>
       </BootstrapDialog>
     </div>

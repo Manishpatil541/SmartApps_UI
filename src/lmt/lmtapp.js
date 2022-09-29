@@ -41,6 +41,7 @@ import India from "./holidays/india";
 import Leaveapproval from './M-Employee leaves/leaveapproval'
 import Fullday from './leaves/fullday'
 import Halfday from './leaves/halfday'
+import LeavesExp from './leaves/LeavesExp'
 import LeaveAvailability from './leaves/leaveavailability'
 import Swipe from './Forgotswipe/Forgotswipe';
 import Timesheet from "./Timesheet/TimeSheetPage";
@@ -61,6 +62,7 @@ import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
 import CompoffLeaveapprovals from "./CEO/CompoffLeaveapprovals"
 import BasicExampleDataGrid from "./EmployeeSearch/BasicExampleDataGrid"
+import ButtonAppBar from "./Components/Appbar";
  
  
 function LmtApp() {
@@ -76,7 +78,7 @@ function LmtApp() {
             <>
               {" "}
 
-              <Header />
+              <ButtonAppBar/>
 
             </>
           }
@@ -103,6 +105,7 @@ function LmtApp() {
           <Route path="leaveHistory" element={<LeaveHistory />} />
           <Route path="compoffLeaveapprovals" element={<CompoffLeaveapprovals />} />
           <Route path="BasicExampleDataGrid" element={<BasicExampleDataGrid />} />
+          <Route path="leaves-exp" element={<LeavesExp />} />
          
         </Route>
       </Routes>

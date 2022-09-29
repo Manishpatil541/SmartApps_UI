@@ -5,9 +5,6 @@ import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import LeaveAvailability from "./leaveavailability";
-// import FullDay from '../fullday'
-import HalfDay from "./halfday";
-import Fullday from "./fullday";
 import LeaveHistory from "./leavehistory";
 
 import { styled } from '@mui/material/styles';
@@ -97,10 +94,10 @@ export default function CreateLeaves() {
       <TabPanel value={value} index={0}>
         <div className="full">
           <div>
-            <Fullday />
+            {/* <Fullday /> */}
           </div>
           <div style={{position:"relative",left:"180px",bottom:"37px"}}>
-            <HalfDay />
+            {/* <HalfDay /> */}
           </div>
           </div>
 

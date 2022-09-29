@@ -63,60 +63,83 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired,
 };
 
+const removeTimezoneOffset = (date) => {
+  var userTimezoneOffset = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() + userTimezoneOffset);
+};
+
+const isNotValidDate = (
+  leaveHistoryFromDate,
+  leaveHistoryToDate,
+  formValueFromDate,
+  formValueToDate
+) => {
+  leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
+  leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
+
+  console.log({
+    leaveHistoryFromDate,
+    leaveHistoryToDate,
+    formValueFromDate,
+    formValueToDate,
+  });
+
+  return !(
+    (formValueFromDate < leaveHistoryFromDate &&
+      formValueToDate < leaveHistoryFromDate) ||
+    (formValueFromDate > leaveHistoryToDate &&
+      formValueToDate > leaveHistoryToDate)
+  );
+};
+
+const FieldError = ({ errorText = "" }) => {
+  if (errorText) {
+    return <p style={{ color: "red" }}>{errorText}</p>;
+  }
+
+  return null;
+};
+
+const DEFAULT_FORM_VALUES = {
+  fromDate: null,
+  toDate: null,
+  type: "",
+  comment: "",
+};
+
+const DEFAULT_ERROR_VALUES = {
+  fromDate: "",
+  toDate: "",
+  type: "",
+  comment: "",
+  formError: "",
+};
 const leaveService = new LeaveService();
-export default function HalfDay() {
+export default function HalfDay({refresh}) {
   const [open, setOpen] = React.useState(false);
-  const [SelectType, setSelectType] = React.useState("");
-  const [Fromdate, setFromdate] = React.useState(null);
-  const [comment, setcomment] = React.useState("");
-  const [Todate, setTodate] = useState(null);
   const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
   const toast = useContext(ToastContext)
-  const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
+  const [errorValues, setErrorValues] = React.useState(DEFAULT_ERROR_VALUES);
+  const [leaveHistory, setLeaveHistory] = React.useState([]);
 
-  let newDate = moment(Fromdate).format("YYYY-MM-DD");
-  // var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
+  let newDate = moment(formValues.Fromdate).format("YYYY-MM-DD");
+  var newDate1 = moment(formValues.Todate).utc().format("YYYY-MM-DD");
 
-  React.useEffect(() => {
+  function getList()
+  {
     leaveService
-      .getLeaveDetails("api/leave_application/leave-availability/")
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
+    .getLeaveDetails("api/leave_application/leave-history/")
+    .then((res) => setLeaveHistory(res))
+    .catch((err) => console.error(err));
+  }
+  React.useEffect(() => {
+    getList();
   }, []);
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
-
-  const onSubmitHandle = () => {
-    {Leavedetails.map((Leavedetail) => {
-      if (Leavedetail.available_leaves <= 0) {
-    const data = {
-      leave_type: SelectType,
-      from_date: newDate,
-      // to_date: newDate1,
-      comment: comment,
-      leave:HalfLeave
-    };
-    leaveService
-      .postLeaveDetails(data)
-      .then((_) => {
-        setOpen("");
-        setSelectType("");
-        setFromdate("");
-        setTodate("");
-        setcomment("");
-        toast.showSuccess("Halfday Leave Applied Succssfully");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-    }
-    else {
-      toast.showError("Sorry , you don't have any Leave to apply  !!!!");
-    }
-    })}
-  };
 
   const getOptions = () => {
     leaveService
@@ -131,17 +154,100 @@ export default function HalfDay() {
     getOptions();
   }, []);
 
-  const handleChange = (newValue) => {
-    setFromdate(newValue);
-    setTodate(newValue);
+  const handleFormValueChange = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value,
+    }); 
   };
 
+  const validateForm = () => {
+    // return true if valid else false
+
+    let isValid = true;
+    let errors = {};
+
+    console.log(leaveHistory, formValues, errorValues, errors, "aad");
+    if (!formValues.type) {
+      errors.type = "select type is required";
+      isValid = false;
+    }
+    if (!formValues.fromDate) {
+      errors.fromDate = "From Date is required";
+      isValid = false;
+    }
+
+    if (!formValues.toDate) {
+      errors.toDate = "To Date is required";
+      isValid = false;
+    }
+    if (!formValues.comment) {
+      errors.comment = "comment is required";
+      isValid = false;
+    }
+    
+
+    if (
+      formValues.fromDate &&
+      formValues.toDate &&
+      formValues.fromDate <= formValues.toDate
+    ) {
+      const isNewDateNotValid = leaveHistory.some((leaveData) =>
+        isNotValidDate(
+          new Date(leaveData.from_date),
+          new Date(leaveData.to_date),
+          formValues.fromDate,
+          formValues.toDate
+        )
+      );
+
+      if (isNewDateNotValid) {
+        console.log(isNewDateNotValid);
+        isValid = false;
+        errors.formError = "Already applied leave on these dates";
+      }
+    }
+
+    setErrorValues(errors);
+
+    return isValid;
+  };
+
+  const handleSubmit = () => {
+    if (validateForm()) {
+      const data = {
+        leave_type: formValues.type,
+        from_date: newDate,
+        to_date: newDate1,
+        comment: formValues.comment,
+        leave: HalfLeave,
+      };
+      leaveService
+        .postLeaveDetails(data)
+        .then((_) => {
+          setOpen("");
+          refresh()
+          toast.showSuccess("Fullday Leave Applied Succssfully");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    } else {
+      console.log("form has error");
+    }
+  };
+  //   else {
+  //     toast.showError("Sorry , you don't have any Leave to apply  !!!!");
+  //   }
+  //   })}
+  // };
   const handleClickOpen = () => {
     setOpen(true);
   };
   const handleClickClose = () => {
     setOpen(false);
   };
+
 
   return (
     <div  style={{}}>
@@ -185,20 +291,16 @@ export default function HalfDay() {
                 fontWeight: "600",
               }}
             />
-            {/* <Typography style={{ padding: 5,backgroundColor:"#e0e0e0", textalign:"center"
-              ,color:"black",borderRadius:"15px" }} gutterbottom variant="h5">
-                Half Day Leave Application
-              </Typography> */}
 
             <Typography>*Select Type</Typography>
             <Select
               sx={{ fullWidth: true }}
               variant="outlined"
               size="small"
-              name="Select Type"
+              name="type"
               label="Select Type"
-              value={SelectType}
-              onChange={(e) => setSelectType(e.target.value)}
+              value={formValues.type}
+              onChange={handleFormValueChange}
               required
             >
               {options.leave_type.choices.map((name) => (
@@ -207,6 +309,7 @@ export default function HalfDay() {
                 </MenuItem>
               ))}
             </Select>
+            <FieldError errorText={errorValues.type} />
 
             <Typography>*Form Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -215,39 +318,44 @@ export default function HalfDay() {
                 variant="outlined"
                 size="small"
                 label="From Date"
-                value={Fromdate}
-                // onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange}
+                value={formValues.fromDate}
+                onChange={(value) =>
+                handleFormValueChange({target: { name: "fromDate", value: value }})}
                 renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
+               <FieldError errorText={errorValues.fromDate} />
             </LocalizationProvider>
+            
 
-            {/* <Typography>To Date</Typography>
+            <Typography>To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
                 label="To Date"
-                value={Todate}
-                // onChange={(e) => setFromdate(e.target.value)}
-                onChange={handleChange}
+                value={formValues.toDate}
+                onChange={(value) =>
+                handleFormValueChange({ target: { name: "toDate", value: value } })}
                 renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
-            </LocalizationProvider> */}
+                 <FieldError errorText={errorValues.toDate} />
+            </LocalizationProvider>
 
             <Typography>*Comment</Typography>
             <TextareaAutosize
               label="Hardware Requirement"
               aria-label="minimum height"
               minRows={3}
-              value={comment}
-              onChange={(e) => setcomment(e.target.value)}
-              style={{ width: "96%" }}
-              variant="outlined"
-            />
+              name="comment"
+              onChange={handleFormValueChange}
+              value={formValues.comment}
+              />
+              <FieldError key="comment" errorText={errorValues.comment} />
+
+              <FieldError key="formError" errorText={errorValues.formError} />
           </Box>
         
         
@@ -260,7 +368,7 @@ export default function HalfDay() {
           </Button> 
           <Button
             autoFocus
-            onClick={onSubmitHandle}
+            onClick={handleSubmit}
             style={{ backgroundColor: "#20ad96", color: "white",marginLeft:"390px",width:"100px"}}
           >
             Apply

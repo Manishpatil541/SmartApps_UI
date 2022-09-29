@@ -135,10 +135,7 @@ export default function Compoffapply() {
 
         .catch((err) => {
           console.error(err);
-
         });
-
-
     };
 
   }

@@ -1,59 +1,36 @@
 import * as React from "react";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import Grid from "@mui/material/Grid";
 import LeaveService from "../lmtservices";
-import Chip from "@mui/material/Chip";
-import { styled } from "@mui/material/styles";
-import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
-import ClearIcon from '@mui/icons-material/Clear';
-import { Card } from "@mui/material";
+import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
+import ClearIcon from "@mui/icons-material/Clear";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Fullday from "./fullday";
-import { UserContext } from "./fullday";
-import LeaveAvailability from "./leaveavailability";
-// xs, extra-small: 0px
-// sm, small: 600px
-// md, medium: 900px
-// lg, large: 1200px
-// xl, extra-large: 1536px
+import HalfDay from "./halfday";
+ 
 
+let cancel = "Cancelled";
 const leaveService = new LeaveService();
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: "center",
-  color: theme.palette.text.secondary,
-}));
-
-export default function LeaveHistory() {
+export default function Appliedcompoffhistory() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
-  const [cancel, setCancel] = React.useState("Cancelled");
+
+  
 
   React.useEffect(() => {
+    getList();
+}, []);
+  
+function getList()
+{
+
+ 
     leaveService
-      .getLeaveDetails("api/leave_application/leave-history")
+      .getLeaveDetails("api/leave_application/leave-history/")
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
-  }, []);
+  } 
 
-  const postManagercomment = (id) => {
-    const data = {
-      leave_status: cancel,
-    };
-    console.log("data",data);
-
-    leaveService
-    .patchManagerLeavehistory(id, data)
-    .then((_) => {});
-  };
 
   const finalData = React.useMemo(() => {
     return Leavedetails.map((d) => ({
@@ -63,6 +40,7 @@ export default function LeaveHistory() {
         (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1,
     }));
   }, [Leavedetails]);
+  
 
   console.log("finalData", finalData);
 
@@ -161,104 +139,139 @@ export default function LeaveHistory() {
 
   window.OptionalApprovedLeaves = OptionalApprovedLeaves;
   window.OptionalRequestedLeaves = OptionalRequestedLeaves;
+
+  const data = finalData.map((Leavedetail) => {
+      window.id = Leavedetail.id;
+      window.fromdate = Leavedetail.from_date;
+      window.todate = Leavedetail.to_date;
+      if (Leavedetail.leave === "Halfday_Leave") {
+        Leavedetail.total = 0.5;
+      }
+
+    return {
+      ...Leavedetail,
+       
+    };
+  });
+
   return (
-    <div style={{}} className="table2">
-      <Grid container spacing={1}>
-        <Grid item xs={12} xl={12} sm={12} lg={12} md={12}>
-          <Chip
-            className="chip"
-            label=" Leave History"
-            variant="outlined"
-            style={{
-              marginLeft: "40%",
-              width: "240px",
-              marginBottom: "10px",
-              fontSize: "20px",
-              fontWeight: "600",
-              fontFamily: "raleway Regular",
-            }}
-          />
-
-          <TableContainer component={Paper} className="table">
-            <Table
-              sx={{ minWidth: 650 }}
-              aria-label="simple table"
-              id="myTable"
-            >
-              <TableHead>
-                <TableRow style={{ backgroundColor: "#eceff1" }}>
-                  <TableCell align="center" sx={{ fontWeight: "600" }}>
-                    ID
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: "600" }}>
-                    Leave
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: "600" }}>
-                    Leave Type
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: "600" }}>
-                    From Date
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: "600" }}>
-                    To Date
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: "600" }}>
-                    Total Leaves
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: "600" }}>
-                    Leave Status
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: "600" }}>
-                    comment
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-
-              <TableBody>
-                {finalData.map((Leavedetail) => {
-                  if (Leavedetail.leave === "Halfday_Leave") {
-                    Leavedetail.total = 0.5;
-                  }
-                  return (
-                    <TableRow className="a">
-                      <TableCell align="center">{Leavedetail.id}</TableCell>
-                      <TableCell align="center">{Leavedetail.leave}</TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.leave_type}
-                      </TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.from_date}
-                      </TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.to_date}
-                      </TableCell>
-                      <TableCell align="center">{Leavedetail.total}</TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.leave_status}
-                      </TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.comment}
-                        {Leavedetail.leave_status === "Cancelled"||Leavedetail.leave_status === "Approved"
-                        ||Leavedetail.leave_status === "Rejected" ? " ": 
-                          <Tooltip title="Cancelled">
-                            <IconButton
-                              aria-label="Cancelled"
-                              onClick={() =>postManagercomment(Leavedetail.id)}
-                              value={cancel}
-                            >
-                              <ClearIcon />
-                            </IconButton>
-                          </Tooltip>
-                        }
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </Grid>
-      </Grid>
+    <>
+    <Fullday  refresh={getList}/>
+    <div style={{position:"relative",left:"180px",bottom:"37px"}}>
+    <HalfDay refresh={getList}/>
     </div>
+      <Box
+        sx={{ height: 400, width: "90%", position: "relative", top: "60px",left:"100px"}}
+      >
+        <DataGrid
+          rows={data}
+          columns={columns}
+          pageSize={10}
+          rowsPerPageOptions={[5]}
+          components={{ Toolbar: GridToolbar }}
+        />
+      </Box>
+    </>
   );
 }
+
+const postManagercomment = (id) => {
+  const data = {
+    leave_status: cancel,
+  };
+
+  console.log(data);
+  leaveService
+  .patchManagerLeavecomment(id, data)
+  .then((_) => {});
+};
+
+const columns = [
+  {
+    field: "id",
+    headerName: "Id",
+    width: 120,
+    headerAlign: 'center',
+    align: 'center',
+  },
+  {
+    field: "leave",
+    headerName: "Leave",
+    width: 170,
+    headerAlign: 'center',
+    align: 'center',
+  },
+  {
+    field: "from_date",
+    headerName: "From date",
+    width: 170,
+    headerAlign: 'center',
+    align: 'center',
+  },
+  {
+    field: "to_date",
+    headerName: "To date",
+    width: 170,
+    headerAlign: 'center',
+    align: 'center',
+  },
+  {
+    field: "leave_type",
+    headerName: "Leavetype",
+    width: 170,
+    headerAlign: 'center',
+    align: 'center',
+  },
+  {
+    field: "total",
+    headerName: "Total Levaes",
+    width: 170,
+    headerAlign: 'center',
+    align: 'center',
+  },
+
+  {
+    field: "leave_status",
+    headerName: "leave_status",
+    width: 170,
+    headerAlign: 'center',
+    align: 'center',
+  },
+
+  {
+    field: "comment",
+    headerName: "Comment",
+    width: 170,
+    headerAlign: 'center',
+    align: 'center',
+  },
+
+  {
+    field: "Action",
+    headerName: "Action",
+    renderCell: (cellvalues) => {
+      const a = cellvalues.row.leave_status;
+
+      if (a === "Requested") {
+        return (
+          <Tooltip title="Cancel">
+            <IconButton
+              aria-label="Cancel"
+              onClick={() => postManagercomment(window.id)}
+            >
+              <ClearIcon />
+            </IconButton>
+          </Tooltip>
+        );
+      }
+      if (a === "Approved") {
+        return <p>Approved</p>;
+      }
+      if (a === "Rejected") {
+        return <p>Rejected</p>;
+      } else {
+        return <p>Cancelled</p>;
+      }
+    },
+  },
+];

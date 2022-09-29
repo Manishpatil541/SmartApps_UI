@@ -244,9 +244,7 @@ export default function Appliedcompoffhistory() {
                 
           </Box>
       </>);
-  React.useEffect(() => {
-    getList() ;
-  }, [ ]);
+   
 
   function getList() {
     compoffservice
@@ -255,26 +253,7 @@ export default function Appliedcompoffhistory() {
       .catch((err) => console.error(err));
   }
    
-   
-   
-  return (
-    <div style={{position:"relative", top:"80px"}}>
-      <Card  className="mcompofftab" >
-      <Chip
-        label=" Applied Compoff History"
-        variant="outlined"
-        style={{
-          // marginLeft: "40%",
-          width: "270px",
-          marginBottom: "110px",
-          fontSize: "20px",
-          fontWeight: "600",
-        }}
-      />
-  
-      </Card>
-    </div>
-  );
+     
 }
 const postManagercomment = (id) => {
   const data = {
