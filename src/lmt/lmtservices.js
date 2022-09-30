@@ -60,7 +60,6 @@ export default class LeaveService {
       });
   };
 
-
  
   getLeaveOptions = () => {
       return axios
@@ -175,7 +174,7 @@ export default class LeaveService {
    
   getTimesheetOptions = () => {
     return axios
-      .options("api/timesheet/Timesheet_row/")
+      .options("api/timesheet/Apply_Timesheet/")
       .then((response) => {
         return {
           options: response.data.actions.POST,
