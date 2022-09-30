@@ -3,18 +3,24 @@ import LeaveService from '../lmtservices'
 import Box from '@mui/material/Box';
 import { DataGrid, GridToolbar, } from '@mui/x-data-grid';
 import Chip from '@mui/material/Chip';
-const compoffservice = new LeaveService();
-export default function Compoffavailability() {
+import CompoffService from "./compoffservice";
+import Availcompoff from "./availcompoff";
+const compoffservice = new CompoffService();
+export default function Compoffavailability({ refreshCompoffavailability }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   const leavetype = "Compoff";
 
   useEffect(() => {
-    compoffservice
-      .getCompoffavailabelDetails("api/comp_off/compoff_availability/")
-      .then((res) => setCompoffDetails(res))
-      .catch((err) => console.error(err));
+    getList();
   }, []);
 
+  function getList() {
+    compoffservice
+      .getCompoffavailabelDetails()
+      .then((res) => setCompoffDetails(res))
+      .catch((err) => console.error(err));
+
+  }
 
   const data = compOffDetails.map((compOffDetail) => {
     let d = new Date(compOffDetail.from_date);
@@ -25,15 +31,17 @@ export default function Compoffavailability() {
     const date1 = new Date(compOffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
     const total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
+    const leavesavailable = compOffDetail.available_compoff - compOffDetail.requested_compoff
 
     return {
 
       ...compOffDetail,
       leavetype: leavetype,
-
+      available_compoff: leavesavailable
 
     }
-  })
+  });
+
   return (
     <div>
 
@@ -62,40 +70,50 @@ export default function Compoffavailability() {
 const columns = [
   {
     field: 'id',
-    headerName: 'Id',
+    headerName: 'ID',
     width: 100,
+    headerAlign: 'center',
+    align: 'center',
 
   },
 
   {
     field: 'leavetype',
-    headerName: 'Leavetype',
+    headerName: 'Leave Type',
     width: 220,
+    headerAlign: 'center',
+    align: 'center',
 
   },
   {
     field: 'availed_compoff',
     headerName: 'Availed Compoffs',
     width: 220,
+    headerAlign: 'center',
+    align: 'center',
 
   },
   {
     field: 'available_compoff',
-    headerName: 'available Compoffs',
+    headerName: 'Available Compoffs',
     width: 220,
+    headerAlign: 'center',
+    align: 'center',
 
   },
   {
     field: 'requested_compoff',
     headerName: 'Requested Compoffs',
     width: 220,
+    headerAlign: 'center',
+    align: 'center',
 
   },
   {
     field: 'collapsed_compoff',
     headerName: 'Collapsed Compoffs',
     width: 220,
-
-
+    headerAlign: 'center',
+    align: 'center',
   },
 ];

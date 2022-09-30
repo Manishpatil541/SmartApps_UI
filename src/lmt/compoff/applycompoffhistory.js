@@ -5,17 +5,16 @@ import Tooltip from '@mui/material/Tooltip';
 import ClearIcon from '@mui/icons-material/Clear';
 import Box from '@mui/material/Box';
 import { DataGrid, GridToolbar, } from '@mui/x-data-grid';
-import Compoffapply from "./compoffapply";
+import Applycompoff from "./applycompoff";
+import CompoffService from "./compoffservice";
 
 let cancel = "Cancelled";
-const compoffservice = new LeaveService();
+const compoffService = new CompoffService();
 
-export default function Appliedcompoffhistory() {
+export default function Applycompoffhistory() {
   const [compOffDetails, setCompoffDetails] = useState([]);
-
-
   function getList() {
-    compoffservice
+    compoffService
       .getCompoffDetails()
       .then((data) => setCompoffDetails(data))
       .catch((err) => console.error(err));
@@ -23,6 +22,8 @@ export default function Appliedcompoffhistory() {
 
   useEffect(() => {
     getList();
+
+
   }, []);
 
   const data = compOffDetails.map((compOffDetail) => {
@@ -35,9 +36,6 @@ export default function Appliedcompoffhistory() {
     const date1 = new Date(compOffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
     const total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-  
-
-
     return {
 
       ...compOffDetail,
@@ -49,20 +47,16 @@ export default function Appliedcompoffhistory() {
 
   return (
     <>
-      <Compoffapply refreshTableData={getList} />
-
+      <Applycompoff compOffDetails={compOffDetails} refreshTableData={getList} />
       <Box sx={{ height: 400, width: '100%', position: "relative", top: "78px" }}>
-
         <DataGrid
           rows={data}
           columns={columns}
-          pageSize={10}
-          rowsPerPageOptions={[5]}
+          pageSize={4}
+          rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
 
-
         />
-
       </Box>
     </>);
 }
@@ -72,8 +66,7 @@ const postManagercomment = (id) => {
   };
 
   console.log(data)
-  compoffservice
-    .patchCancelcompoff(id, data)
+  compoffService.patchCancelcompoff(id, data)
     .then((_) => {
       return alert("Cancelled")
     })
@@ -92,7 +85,7 @@ const columns = [
   },
   {
     field: 'from_date',
-    headerName: 'FromDate',
+    headerName: 'From Date',
     width: 140,
     headerAlign: 'center',
     align: 'center'
@@ -100,13 +93,13 @@ const columns = [
   },
   {
     field: 'to_date',
-    headerName: 'ToDate',
+    headerName: 'To Date',
     width: 140,
 
   },
   {
     field: 'leave_type',
-    headerName: 'LeaveType',
+    headerName: 'Leave Type',
     width: 140,
     headerAlign: 'center',
     align: 'center'
@@ -136,14 +129,14 @@ const columns = [
   },
   {
     field: 'date_of_expiry',
-    headerName: 'Date_of_expiry',
+    headerName: 'Date of expiry',
     width: 180,
     headerAlign: 'center',
     align: 'center'
   },
   {
     field: 'leave_collapsed',
-    headerName: 'LeaveCollapsed',
+    headerName: 'Leave Collapsed',
     width: 180,
     headerAlign: 'center',
     align: 'center'
@@ -166,10 +159,10 @@ const columns = [
     headerAlign: 'center',
     align: 'center',
     renderCell: (cellvalues) => {
-      
+
       const compoffc_status = cellvalues.row.level1_compoffc_status;
       const id = cellvalues.row.id;
-       
+
       if (compoffc_status === "Requested") {
 
         return <Tooltip title="Cancel">

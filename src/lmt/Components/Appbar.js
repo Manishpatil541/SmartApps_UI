@@ -28,9 +28,10 @@ import Collapse from '@mui/material/Collapse';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import ArrowDropDownCircleIcon from '@mui/icons-material/ArrowDropDownCircle';
 import Grid from '@mui/material/Grid';
+import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
-import Applycompoff from "../compoff/applycompoff";
-const drawerWidth = 240;
+const drawerWidth = 300;
 const top = 66;
 const Main = styled('main', { shouldForwardProp: (prop) => prop !== 'open' })(
   ({ theme, open }) => ({
@@ -81,15 +82,17 @@ const DrawerHeader = styled('div')(({ theme }) => ({
 export default function ButtonAppBar() {
 
   const theme = useTheme();
-  const [open, setOpen] = React.useState(true);
-
+  const [open, setOpen] = React.useState(false);
   const [open1, setOpen1] = React.useState(false);
   const [open2, setOpen2] = React.useState(false);
   const [open3, setOpen3] = React.useState(false);
   const navigate = useNavigate();
   const handleDrawerOpen = () => {
-    setOpen(true);
+    setOpen(!open);
+
+
   };
+  console.log(open)
 
   const handleDrawerClose = () => {
     setOpen(false);
@@ -104,7 +107,6 @@ export default function ButtonAppBar() {
     setOpen3(!open3);
   };
 
-
   return (
     <Box sx={{ display: 'flex' }}  >
       <CssBaseline />
@@ -116,8 +118,7 @@ export default function ButtonAppBar() {
             aria-label="open drawer"
             onClick={handleDrawerOpen}
             edge="start"
-
-            sx={{ mr: 2, ...(open && { display: 'none' }) }}
+          // sx={{ mr: 2, ...(open && { display: ' ' }) }}
 
           >
 
@@ -130,6 +131,11 @@ export default function ButtonAppBar() {
         </Toolbar>
 
       </AppBar>
+      <Tooltip title="Close" style={{ position: "relative", bottom: "200px" }}>
+        <IconButton onClick={handleDrawerClose}  >
+          {theme.direction === 'ltr' ? < ArrowForwardIosIcon /> : <KeyboardArrowLeftIcon />}
+        </IconButton>
+      </Tooltip>
       <Drawer
 
         sx={{
@@ -152,15 +158,7 @@ export default function ButtonAppBar() {
 
         <DrawerHeader     >
 
-          <Tooltip title="Close">
-            <IconButton onClick={handleDrawerClose}  >
-
-              {theme.direction === 'ltr' ? <HighlightOffIcon /> : <ChevronRightIcon />}
-            </IconButton>
-          </Tooltip>
         </DrawerHeader>
-
-
 
         <Divider />
 
@@ -177,7 +175,7 @@ export default function ButtonAppBar() {
           <ListItem disablePadding>
             <ListItemButton onClick={handleClick} >
 
-              <ListItemText primary="Employee" />
+              <ListItemText primary="Employee" style={{ textAlign: "center", backgroundColor: "#000000", color: "white" }} />
               {open1 ? <ExpandLess /> : <ExpandMore />}
 
             </ListItemButton>
@@ -193,7 +191,7 @@ export default function ButtonAppBar() {
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/lmt/applycompoff")}   >
+              <ListItemButton onClick={() => navigate("/lmt/compoff")}   >
                 <ListItemIcon>
 
                 </ListItemIcon>
@@ -236,12 +234,12 @@ export default function ButtonAppBar() {
         </List>
 
 
-        <List>
+        <List style={{ position: "relative", bottom: "20px" }}>
           <ListItem disablePadding>
 
             <ListItemButton onClick={handleClick1} >
 
-              <ListItemText primary="Manager" sx={{ fontSize: "20px" }} />
+              <ListItemText primary="Manager" style={{ textAlign: "center", backgroundColor: "#000000", color: "white" }} />
               {open2 ? <ExpandLess /> : <ExpandMore />}
             </ListItemButton>
           </ListItem>
@@ -286,12 +284,12 @@ export default function ButtonAppBar() {
 
             <ListItemButton onClick={handleClick2} >
 
-              <ListItemText primary="CEO" sx={{ fontSize: "20px" }} />
+              <ListItemText primary="CEO" style={{ textAlign: "center", backgroundColor: "#000000", color: "white" }} />
               {open3 ? <ExpandLess /> : <ExpandMore />}
             </ListItemButton>
           </ListItem>
           <Collapse in={open3} timeout="auto" unmountOnExit>
-          <ListItem disablePadding>
+            <ListItem disablePadding>
               <ListItemButton onClick={() => navigate("/lmt/compoffLeaveapprovals")}>
                 <ListItemIcon>
 

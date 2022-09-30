@@ -2,16 +2,23 @@ import React, { useState, useEffect } from "react";
 import LeaveService from '../lmtservices'
 import Box from '@mui/material/Box';
 import { DataGrid, GridToolbar, } from '@mui/x-data-grid';
+import CompoffService from "./compoffservice";
+import Availcompoff from "./availcompoff";
 
-const compoffservice = new LeaveService();
-export default function Availedcompoffhistory() {
+const compoffservice = new CompoffService();
+export default function Availedcompoffhistory({refreshTableData}) {
     const [compOffDetails, setCompoffDetails] = useState([]);
 
-    useEffect(() => {
+ 
+    function getList() {
         compoffservice
             .getCompoffavaliedlDetails()
             .then((res) => setCompoffDetails(res))
             .catch((err) => console.error(err));
+    }
+    useEffect(() => {
+        getList()
+         
     }, []);
 
 
@@ -32,25 +39,27 @@ export default function Availedcompoffhistory() {
         }
     })
     return (
-        <div style={{ position: "relative", top: "80px" }}>
-            <>
-                <Box sx={{ height: 400, width: '100%', position: "relative", top: "78px" }}>
+        <>
+            <Availcompoff refreshTableData={getList} />
+            <div style={{ position: "relative", top: "80px" }}>
+                <>
+                    <Box sx={{ height: 400, width: '100%'}}>
 
-                    <DataGrid
-                        rows={data}
-                        columns={columns}
-                        pageSize={10}
-                        rowsPerPageOptions={[5]}
-                        components={{ Toolbar: GridToolbar }}
+                        <DataGrid
+                            rows={data}
+                            columns={columns}
+                            pageSize={10}
+                            rowsPerPageOptions={[5]}
+                            components={{ Toolbar: GridToolbar }}
 
-                    />
+                        />
 
-                </Box>
-            </>
+                    </Box>
+                </>
 
 
-        </div>
-    );
+            </div>
+        </>);
 }
 const columns = [
     {
@@ -63,7 +72,7 @@ const columns = [
     },
     {
         field: 'from_date',
-        headerName: 'FromDate',
+        headerName: 'From Date',
         width: 140,
         headerAlign: 'center',
         align: 'center'
@@ -71,7 +80,7 @@ const columns = [
     },
     {
         field: 'to_date',
-        headerName: 'ToDate',
+        headerName: 'To Date',
         width: 140,
         headerAlign: 'center',
         align: 'center'
@@ -79,7 +88,7 @@ const columns = [
     },
     {
         field: 'leave_type',
-        headerName: 'LeaveType',
+        headerName: 'Leave Type',
         width: 140,
         headerAlign: 'center',
         align: 'center'
