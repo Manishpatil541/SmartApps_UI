@@ -106,7 +106,7 @@ export default class LeaveService {
   };
 
   postTimesheet = (data) => {
-    return axios.post("api/timesheet/Timesheet_row/", data)
+    return axios.post("api/timesheet/Apply_Timesheet/", data)
       .then((res) => {
         return res.data;
       });

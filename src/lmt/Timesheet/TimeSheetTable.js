@@ -16,7 +16,11 @@ import FormControl from "@mui/material/FormControl";
 import { OutlinedInput } from "@mui/material";
 import dayjs from "dayjs";
 import { connect } from "react-redux";
-import { LineComponent1, LineComponent2, LineComponent3, LineComponent4,
+import {
+  LineComponent1,
+  LineComponent2,
+  LineComponent3,
+  LineComponent4,
   LineComponent5,
   LineComponent6,
   LineComponent7,
@@ -47,6 +51,7 @@ const TimeSheetTable = ({ user }) => {
   // const [timesheetData, setTimesheetData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
 
+  console.log(user.id)
   let currentDate = new Date(); // get currentDate date
 
   let first = currentDate.getDate() - currentDate.getDay(); // First day is the day of the month - the day of the week
@@ -81,13 +86,15 @@ const TimeSheetTable = ({ user }) => {
   let date2 = moment(sundays).format("YYYY-MM-DDT00:00:00.000Z");
 
   const [Compoffdetails, setCompoffDetails] = React.useState([]);
-  const [totalHrs, setTotalHrs] = React.useState( "");
+  const [totalHrs, setTotalHrs] = React.useState("");
   const [timesheetData, setTimeSheetdata] = useState([
     {
       entry_day: "",
-      entry_date: "",
+      entry_date: moment(mondays).format("YYYY-MM-DD"),
       entry_hour: "",
       entry_description: "",
+      employee_name: user.id,
+      // timesheet_row_id: "",
     },
   ]);
 
@@ -101,13 +108,12 @@ const TimeSheetTable = ({ user }) => {
       estimated_hour: "",
       startdate: "",
       enddate: "",
-      week_startd_date:"",
-      week_end_date:"",
-      timesheet_row:[ ]
+      week_startd_date: moment(mondays).format("YYYY-MM-DD"),
+      week_end_date: moment(sundays).format("YYYY-MM-DD"),
     },
   ]);
 
-  console.log(formValues, "suck")
+  console.log(formValues, "suck");
 
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
@@ -182,13 +188,15 @@ const TimeSheetTable = ({ user }) => {
           dt.timesheet_row_id === d.id &&
           dt.entry_date === moment(sundays).format("YYYY-MM-DD")
       );
-      setTotalHrs ( (mondayData?.entry_hour || 0)
-     +  (tuesdayData?.entry_hour || 0)
-     +  (saturdaydata?.entry_hour || 0)
-     +  (sundaydata?.entry_hour || 0)
-     + ( wednesdayData?.entry_hour || 0)
-     +  (thursdayData?.entry_hour || 0)
-     +  (fridayData?.entry_hour || 0))
+      setTotalHrs(
+        (mondayData?.entry_hour || 0) +
+          (tuesdayData?.entry_hour || 0) +
+          (saturdaydata?.entry_hour || 0) +
+          (sundaydata?.entry_hour || 0) +
+          (wednesdayData?.entry_hour || 0) +
+          (thursdayData?.entry_hour || 0) +
+          (fridayData?.entry_hour || 0)
+      );
       return {
         project_id: d.project_id,
         projectcode: d.project_code_assign_id,
@@ -269,22 +277,22 @@ const TimeSheetTable = ({ user }) => {
 
   const handleSubmit = () => {
     formValues.map((dt) => {
-      console.log(dt);
       let data = {
         project_id: dt.project_id,
-        project_code_assign_id: dt.projectcode,
-        project_part_id: dt.partNumber,
+        project_code_assign_id: dt.project_code_assign_id,
+        project_part_id: dt.project_part_id,
         activity: dt.activity,
         status: dt.status,
         estimated_hour: dt.hours,
         startdate: dt.startdate,
         enddate: dt.enddate,
         week_startd_date: dt.week_startd_date,
+        timesheet_row: timesheetData,
       };
       leaveService
         .postTimesheet(data)
         .then((res) => {
-          onSubmitHandleRowData(dt, res.id);
+          // onSubmitHandleRowData(dt, res.id);
         })
         .catch((err) => {
           console.error(err);
@@ -304,7 +312,7 @@ const TimeSheetTable = ({ user }) => {
     ];
     console.log(dt);
     days.forEach((day) =>
-      leaveService.postDataTimesheet({
+      setTimeSheetdata({
         entry_hour: dt[`${day}hrs`],
         entry_description: dt[`${day}cmmt`],
         entry_day: "",
@@ -617,9 +625,23 @@ const TimeSheetTable = ({ user }) => {
     setFormValues(newFormValues);
   };
 
+  // const handleOnChange = (value, key, index) => {
+  //   const days = [
+  //     "monday",
+  //   ];
+  //   days.forEach((day) =>
+  //     setTimeSheetdata({
+  //       entry_hour: dt[`${day}hrs`],
+  //       entry_description: dt[`${day}cmmt`],
+  //       entry_day: "",
+  //       entry_date: dt[`${day}date`],
+  //     })
+  //   );
+  // };
+
   const handleOnChange = (value, key, index) => {
     setTimeSheetdata(
-       formValues.map((data, i) => {
+      timesheetData.map((data, i) => {
         if (index === i) {
           data[key] = value;
           return data;
@@ -873,7 +895,7 @@ const TimeSheetTable = ({ user }) => {
           </TableHead>
 
           <TableBody>
-            {formValues.map((element, index  ) => {
+            {formValues.map((element, index) => {
               return (
                 <TableRow key={index}>
                   <TableCell>
@@ -892,8 +914,7 @@ const TimeSheetTable = ({ user }) => {
                         name="project_id"
                         sx={{ width: "140px" }}
                         // value={element.project_id || ""}
-                        onChange={(e) => handleChange(index, e)
-                        }
+                        onChange={(e) => handleChange(index, e)}
                         input={<OutlinedInput label=" Project" />}
                         MenuProps={MenuProps}
                       >
@@ -904,12 +925,12 @@ const TimeSheetTable = ({ user }) => {
                         ))}
                       </Select>
                     </FormControl>
-                    <BoxComponent sx={{ textAlign:"center" }}> 
+                    <BoxComponent sx={{ textAlign: "center" }}>
                       Total
-                       {/* <h4 style={{ position: "relative", top: "10px" }}>
+                      {/* <h4 style={{ position: "relative", top: "10px" }}>
                         Total
                       </h4>{" "} */}
-                      </BoxComponent>
+                    </BoxComponent>
                   </TableCell>
                   <LineComponent1></LineComponent1>
                   <TableCell>
@@ -964,7 +985,7 @@ const TimeSheetTable = ({ user }) => {
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label="Part No"
-                        name="partNumber"
+                        name="project_part_id"
                         sx={{ width: "140px" }}
                         // value={element.partNumber || ""}
                         onChange={(e) => handleChange(index, e)}
@@ -1052,7 +1073,7 @@ const TimeSheetTable = ({ user }) => {
                       type="datetime-local"
                       label=" "
                       // value={element.startdate || ""}
-                      // onChange={(e) => handleChange(index, e)}
+                      onChange={(e) => handleChange(index, e)}
                       style={{ position: "relative", right: "520px" }}
                     />
                     <BoxComponent5></BoxComponent5>
@@ -1071,7 +1092,7 @@ const TimeSheetTable = ({ user }) => {
                       onChange={(e) => handleChange(index, e)}
                       style={{ position: "relative", right: "640px" }}
                     />
-                   <BoxComponent6></BoxComponent6>
+                    <BoxComponent6></BoxComponent6>
                   </TableCell>
                   <LineComponent6></LineComponent6>
                   <TableCell>
@@ -1124,21 +1145,25 @@ const TimeSheetTable = ({ user }) => {
                         marginLeft: "17px",
                         backgroundColor: mondayColor,
                       }}
-                      name="mondayhrs"
+                      name="entry_hour"
                       // value={element.mondayhrs || ""}
-                      onChange={(e) => handleChange(index, e)}
+                      onChange={(e) =>
+                        handleOnChange(e.target.value, "entry_hour", index)
+                      }
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
                       maxRows={3}
-                      name="mondaycmmt"
+                      name="entry_description"
                       size="small"
                       style={{ width: 100 }}
                       // value={element.mondaycmmt || ""}
-                      onChange={(e) => handleChange(index, e)}
+                      onChange={(e) =>
+                        handleOnChange(e.target.value, "entry_description", index)
+                      }
                     />
-                     <BoxComponent8> </BoxComponent8>
+                    <BoxComponent8> </BoxComponent8>
                   </TableCell>
                   <LineComponent8></LineComponent8>
                   <TableCell
@@ -1152,7 +1177,7 @@ const TimeSheetTable = ({ user }) => {
                       label=" Hrs "
                       size="small"
                       // type="number"
-                      name="tuesdayhrs"
+                      name=" entry_hour"
                       sx={{
                         width: "60px",
                         margin: 1,
@@ -1160,19 +1185,22 @@ const TimeSheetTable = ({ user }) => {
                         backgroundColor: tuesdayColor,
                       }}
                       // value={element.tuesdayhrs || ""}
-                      onChange={(e) => handleChange(index, e)}
+                      onChange={(e) =>
+                        handleOnChange(e.target.value, "entry_hour", index)
+                      }
                     />
-
                     <TextareaAutosize
                       aria-label="minimum height"
                       // minRows={3}
                       maxRows={3}
-                      name="tuesdaycmmt"
+                      name="entry_description"
                       style={{ width: 100, height: "70px" }}
                       // value={element.tuesdaycmmt || ""}
-                      onChange={(e) => handleChange(index, e)}
+                      onChange={(e) =>
+                        handleOnChange(e.target.value, "entry_description", index)
+                      }
                     />
-                  <BoxComponent8> </BoxComponent8>
+                    <BoxComponent8> </BoxComponent8>
                   </TableCell>
                   <LineComponent9></LineComponent9>
                   <TableCell
@@ -1185,7 +1213,7 @@ const TimeSheetTable = ({ user }) => {
                     <TextField
                       label=" Hrs "
                       size="small"
-                      name="wednesdayhrs"
+                      name="entry_hour"
                       // type="number"
                       sx={{
                         width: "60px",
@@ -1194,16 +1222,24 @@ const TimeSheetTable = ({ user }) => {
                         backgroundColor: wednesdayColor,
                       }}
                       // value={element.wednesdayhrs || ""}
-                      onChange={(e) => handleChange(index, e)}
+                      onChange={(e) =>
+                        handleOnChange(e.target.value, "entry_hour", index)
+                      }
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
                       maxRows={3}
-                      name="wednesdaycmmt"
+                      name="entry_description"
                       style={{ width: 100 }}
                       // value={element.wednesdaycmmt || ""}
-                      onChange={(e) => handleChange(index, e)}
+                      onChange={(e) =>
+                        handleOnChange(
+                          e.target.value,
+                          "entry_description",
+                          index
+                        )
+                      }
                     />
                     <BoxComponent8> </BoxComponent8>
                   </TableCell>
@@ -1218,7 +1254,7 @@ const TimeSheetTable = ({ user }) => {
                     <TextField
                       label=" Hrs "
                       size="small"
-                      name="thursdayhrs"
+                      name="entry_hour"
                       sx={{
                         width: "60px",
                         margin: 1,
@@ -1226,18 +1262,26 @@ const TimeSheetTable = ({ user }) => {
                         backgroundColor: thursdayColor,
                       }}
                       // value={element.thursdayhrs || ""}
-                      onChange={(e) => handleChange(index, e)}
+                      onChange={(e) =>
+                        handleOnChange(e.target.value, "entry_hour", index)
+                      }
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
                       minRows={3}
                       maxRows={3}
-                      name="thursdaycmmt"
+                      name="entry_description"
                       style={{ width: 100 }}
                       // value={element.thursdaycmmt || ""}
-                      onChange={(e) => handleChange(index, e)}
+                      onChange={(e) =>
+                        handleOnChange(
+                          e.target.value,
+                          "entry_description",
+                          index
+                        )
+                      }
                     />
-                   <BoxComponent8> </BoxComponent8>
+                    <BoxComponent8> </BoxComponent8>
                   </TableCell>
                   <LineComponent10></LineComponent10>
                   <TableCell
@@ -1269,7 +1313,7 @@ const TimeSheetTable = ({ user }) => {
                       // value={element.fridaycmmt || ""}
                       onChange={(e) => handleChange(index, e)}
                     />
-                    <BoxComponent8>  </BoxComponent8>
+                    <BoxComponent8> </BoxComponent8>
                   </TableCell>
                   <LineComponent11></LineComponent11>
                   <TableCell
@@ -1287,7 +1331,7 @@ const TimeSheetTable = ({ user }) => {
                         width: "60px",
                         margin: 1,
                         marginLeft: "17px",
-                        backgroundColor:" #bdbdbd",
+                        backgroundColor: " #bdbdbd",
                       }}
                       // value={element.saturdayhrs || ""}
                       onChange={(e) => handleChange(index, e)}
@@ -1319,7 +1363,7 @@ const TimeSheetTable = ({ user }) => {
                         width: "60px",
                         margin: 1,
                         marginLeft: "17px",
-                        backgroundColor:  "#bdbdbd",
+                        backgroundColor: "#bdbdbd",
                       }}
                       // value={element.sundayhrs || ""}
                       onChange={(e) => handleChange(index, e)}
@@ -1342,7 +1386,10 @@ const TimeSheetTable = ({ user }) => {
                       position: "relative",
                       right: "920px",
                     }}
-                  > {totalHrs}</TableCell>
+                  >
+                    {" "}
+                    {totalHrs}
+                  </TableCell>
                   <LineComponent14></LineComponent14>
                   <TableCell
                     sx={{
@@ -1353,7 +1400,7 @@ const TimeSheetTable = ({ user }) => {
                   >
                     <Button onClick={() => removeFormFields(index)}>X</Button>{" "}
                   </TableCell>
-                  
+
                   <LineComponent15></LineComponent15>
                   <TableCell></TableCell>
                   <LineComponent16></LineComponent16>
@@ -1375,7 +1422,7 @@ const TimeSheetTable = ({ user }) => {
         <Button
           // disabled={disable}
           variant="outlined"
-          // onClick={handleSubmit}
+          onClick={handleSubmit}
           style={{ marginLeft: "540px", width: "90px" }}
         >
           Save
