@@ -12,7 +12,7 @@ import { LeaveContext } from "./LeaveProvider";
 
 const leaveService = new LeaveService();
 
-export default function Appliedcompoffhistory({ children }) {
+export default function Appliedcompoffhistory() {
   const { leaveDetailsData } = React.useContext(LeaveContext);
 
   return (
@@ -27,7 +27,6 @@ export default function Appliedcompoffhistory({ children }) {
           width: "90%",
           position: "relative",
           top: "60px",
-          left: "100px",
         }}
       >
         <DataGrid

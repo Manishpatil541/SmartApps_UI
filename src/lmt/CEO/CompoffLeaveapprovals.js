@@ -19,14 +19,14 @@ import TableBody from '@mui/material/TableBody';
 import { Container, Typography, TableContainer, TableHead, Button, FormControl } from "@mui/material";
 import { InputLabel, MenuItem, Select, TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
-import LeaveService from "../lmtservices";
+import compoffservice from "../compoff/compoffservice";
 import moment from "moment";
 import dayjs from 'dayjs'
 import Fuse from "fuse.js";
 import { ToastContext } from "../../providers/ToastProvider";
 import {  useContext   } from "react";
 
-const leaveService = new LeaveService();
+const compoffservice = new CompoffService();
 export default function CompoffLeaveapprovals() {
   const [Selectstatus, setStatus] = React.useState("");
   const [filteredData, setfilteredData] = React.useState([]);
@@ -60,7 +60,7 @@ export default function CompoffLeaveapprovals() {
     setTodate(newValue);
   };
   const getOptions = () => {
-    leaveService
+    compoffservice
       .getmanagercompoff()
       .then((data) => {
         setOptions(data.options);
@@ -77,8 +77,8 @@ export default function CompoffLeaveapprovals() {
 
 
   React.useEffect(() => {
-    leaveService
-      .getCompoffDetails("api/comp_off/apply_compoff/")
+    compoffservice
+      .getCompoffDetails()
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, [])

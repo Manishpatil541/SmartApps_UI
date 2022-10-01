@@ -25,6 +25,7 @@ import Chip from "@mui/material/Chip";
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
 import { LeaveContext } from "./LeaveProvider";
+import { Toast } from 'primereact/toast';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -215,8 +216,23 @@ export default function HalfDay() {
     return isValid;
   };
 
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const from_Day = formValues.fromDate === null ? null : new Date(formValues.fromDate)
+  const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
+
+  // const to_Day = formValues.toDate === null ? null : new Date(formValues.toDate)
+  // const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
+
   const handleSubmit = () => {
     if (validateForm()) {
+      if (fromdateDay === 'Saturday' || fromdateDay === 'Sunday') {
+        displayErrorDayname();
+      }
+      // if (todateDay === 'Saturday' || todateDay === 'Sunday' ) {
+      //   displayErrorDayname();
+      // }
+      else
+      {
       const data = {
         leave_type: formValues.type,
         from_date: newDate,
@@ -234,10 +250,12 @@ export default function HalfDay() {
         .catch((err) => {
           console.error(err);
         });
-    } else {
-      console.log("form has error");
-    }
+    };
   };
+  }
+  const displayErrorDayname = () => {
+  toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
+  }
   //   else {
   //     toast.showError("Sorry , you don't have any Leave to apply  !!!!");
   //   }
@@ -373,6 +391,7 @@ export default function HalfDay() {
           >
             Cancel
           </Button>
+          <Toast ref={toast} />
           <Button
             autoFocus
             onClick={handleSubmit}

@@ -1,16 +1,5 @@
 import * as React from "react";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import { Card, Typography } from "@mui/material";
 import LeaveService from "../lmtservices";
-import Chip from "@mui/material/Chip";
-import Grid from "@mui/material/Grid";
-import Approvalhistory from "../M-Employee leaves/approvalhistory";
 import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
@@ -25,9 +14,7 @@ let requstedLeave,
 export default function LeaveAvailability() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
-
-  // optionalRequestedLeaves:0,
-  // optionalRequestedLeaves:0,
+ console.log( Leavedetails, "ff")
   const { approvedLeaves,requestedLeaves,CasualRequestedLeaves,
     CasualApprovedLeaves,optionalRequestedLeaves,optionalApprovedLeaves} = React.useContext(LeaveContext);
 
@@ -47,7 +34,7 @@ export default function LeaveAvailability() {
 
   requstedLeave = requestedLeaves;
   availedLeave = approvedLeaves;
-  console.log("window.name1", requstedLeave);
+  // console.log("window.name1", requstedLeave);
 
   casualrequstedLeave = CasualRequestedLeaves;
   casualapprovedleave = CasualApprovedLeaves;
@@ -59,13 +46,24 @@ export default function LeaveAvailability() {
 
   const data = Leavedetails.map((Leavedetail) => {
     // {Leavedetails.map((Leavedetail) => {
- 
+    
     let totalleaves;
     let available;
  
     if (Leavedetail.leave_type_leave === "Earned leave") {
       totalleaves = 16;
-      available = Leavedetail.available_leaves - approvedLeaves - requestedLeaves;
+      const date = new Date();
+     date.setMonth(date.getMonth()+1)
+    
+     console.log("today",new Date())
+     console.log("date",date)
+   if(new Date()===date)
+   {
+    available = Leavedetail.available_leaves+1;
+    console.log("available",available )
+   }
+      
+     available = Leavedetail.available_leaves - approvedLeaves - requestedLeaves;
       requstedLeave = requestedLeaves;
       availedLeave = approvedLeaves;
       
@@ -94,17 +92,6 @@ export default function LeaveAvailability() {
                 available = Leavedetail.available_leaves + availedLeave;
               }
       });
-      // console.log("requstedLeave",requstedLeave)
-      // {
-      //   Leavedetails1.map((Leavedetail1) => {
-      //     if (
-      //       Leavedetail1.leave_status === "Rejected" &&Leavedetail1.leave_type === "Earned leave" &&
-      //       Leavedetail1.leave === "Halfday_Leave"
-      //     ) {
-      //       available = Leavedetail.available_leaves + requstedLeave;
-      //     }
-      //   });
-      // }
     }
     if (Leavedetail.leave_type_leave === "Casual leave") {
       totalleaves = 5;

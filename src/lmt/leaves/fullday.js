@@ -29,6 +29,7 @@ import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
 import Alert from "@mui/material/Alert";
 import { LeaveContext } from "./LeaveProvider";
+import { Toast } from 'primereact/toast';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -171,15 +172,6 @@ export default function Fullday() {
     });
   };
 
-  //  Leavedetails.map((Leavedetail) => {
-
-  //   if(Leavedetail.leave_type_leave ==='Earned leave' && Leavedetail.available_leaves>0){
-  //     toast.showSuccess("Fullday Leave Applied Successfully");
-  //   }
-  //   else {
-  //     toast.showError("You dont have select type of leave");
-  //   }
-  // });
   let leavecount = Leavedetails.map(
     (leave) =>
       leave.leave_type_leave === "Earned leave" && leave.available_leaves > 0
@@ -240,9 +232,25 @@ export default function Fullday() {
 
     return isValid;
   };
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const from_Day = formValues.fromDate === null ? null : new Date(formValues.fromDate)
+  const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
+
+  const to_Day = formValues.toDate === null ? null : new Date(formValues.toDate)
+  const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
+
+  console.log("fromdateDay",fromdateDay)
 
   const handleSubmit = () => {
     if (validateForm()) {
+      if (fromdateDay === 'Saturday' || fromdateDay === 'Sunday') {
+        displayErrorDayname();
+      }
+      if (todateDay === 'Saturday' || todateDay === 'Sunday' ) {
+        displayErrorDayname();
+      }
+      else
+      {
       const data = {
         leave_type: formValues.type,
         from_date: newDate,
@@ -260,10 +268,14 @@ export default function Fullday() {
         .catch((err) => {
           console.error(err);
         });
-    } else {
-      console.log("form has error");
-    }
+    };
   };
+}
+
+  const displayErrorDayname = () => {
+    toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
+
+  }
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -400,6 +412,8 @@ export default function Fullday() {
             >
               Cancel
             </Button>
+            <Toast ref={toast} />
+        
             <Button
               autoFocus
               onClick={handleSubmit}

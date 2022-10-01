@@ -6,10 +6,8 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import LeaveAvailability from "./leaveavailability";
 import LeaveHistory from "./leavehistory";
-
 import { styled } from "@mui/material/styles";
 import Paper from "@mui/material/Paper";
-import Grid from "@mui/material/Grid";
 import LeaveProvider from "./LeaveProvider";
 
 const Item = styled(Paper)(({ theme }) => ({
