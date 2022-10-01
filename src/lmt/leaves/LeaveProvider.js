@@ -45,20 +45,21 @@ export default ({ children }) => {
     });
   }, [leaveDetails]);
 
+
   const approvedLeaves = React.useMemo(() => {
     let approvedSum = 0;
 
     for (let i = 0; i < leaveDetailsData.length; i++) {
-      if (
-        leaveDetailsData[i].leave_status === "Approved" &&
-        leaveDetailsData[i].leave_type === "Earned leave"
-      ) {
+      if (leaveDetailsData[i].leave_status === "Approved" &&
+        leaveDetailsData[i].leave_type === "Earned leave") {
         approvedSum += leaveDetailsData[i].total;
         console.log("Approved Sum --,", approvedSum);
       }
     }
     return approvedSum;
   }, [leaveDetailsData]);
+
+  console.log("leaveDetailsData",leaveDetailsData)
 
   const requestedLeaves = React.useMemo(() => {
     let requestSum = 0;
