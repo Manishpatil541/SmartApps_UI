@@ -23,7 +23,8 @@ import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import { ToastContext } from "../../providers/ToastProvider";
-import {  useContext   } from "react";
+import { useContext } from "react";
+import { LeaveContext } from "./LeaveProvider";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -115,10 +116,10 @@ const DEFAULT_ERROR_VALUES = {
   formError: "",
 };
 const leaveService = new LeaveService();
-export default function HalfDay({refresh}) {
+export default function HalfDay() {
   const [open, setOpen] = React.useState(false);
   const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
-  const toast = useContext(ToastContext)
+  const toast = useContext(ToastContext);
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = React.useState(DEFAULT_ERROR_VALUES);
   const [leaveHistory, setLeaveHistory] = React.useState([]);
@@ -126,12 +127,14 @@ export default function HalfDay({refresh}) {
   let newDate = moment(formValues.Fromdate).format("YYYY-MM-DD");
   var newDate1 = moment(formValues.Todate).utc().format("YYYY-MM-DD");
 
-  function getList()
-  {
+  const { getLeaveDetails: refreshLeaveDetails } =
+    React.useContext(LeaveContext);
+
+  function getList() {
     leaveService
-    .getLeaveDetails("api/leave_application/leave-history/")
-    .then((res) => setLeaveHistory(res))
-    .catch((err) => console.error(err));
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveHistory(res))
+      .catch((err) => console.error(err));
   }
   React.useEffect(() => {
     getList();
@@ -158,7 +161,7 @@ export default function HalfDay({refresh}) {
     setFormValues({
       ...formValues,
       [e.target.name]: e.target.value,
-    }); 
+    });
   };
 
   const validateForm = () => {
@@ -185,7 +188,6 @@ export default function HalfDay({refresh}) {
       errors.comment = "comment is required";
       isValid = false;
     }
-    
 
     if (
       formValues.fromDate &&
@@ -226,7 +228,7 @@ export default function HalfDay({refresh}) {
         .postLeaveDetails(data)
         .then((_) => {
           setOpen("");
-          refresh()
+          refreshLeaveDetails();
           toast.showSuccess("Fullday Leave Applied Succssfully");
         })
         .catch((err) => {
@@ -248,9 +250,8 @@ export default function HalfDay({refresh}) {
     setOpen(false);
   };
 
-
   return (
-    <div  style={{}}>
+    <div style={{}}>
       <Button
         variant="outlined"
         onClick={handleClickOpen}
@@ -265,10 +266,8 @@ export default function HalfDay({refresh}) {
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-      > 
-       
-        <Card style={{boxShadow:"5px 10px 18px #888888",padding:10}}>
-        
+      >
+        <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
           <Box
             component="form"
             sx={{
@@ -320,13 +319,15 @@ export default function HalfDay({refresh}) {
                 label="From Date"
                 value={formValues.fromDate}
                 onChange={(value) =>
-                handleFormValueChange({target: { name: "fromDate", value: value }})}
+                  handleFormValueChange({
+                    target: { name: "fromDate", value: value },
+                  })
+                }
                 renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
-               <FieldError errorText={errorValues.fromDate} />
+              <FieldError errorText={errorValues.fromDate} />
             </LocalizationProvider>
-            
 
             <Typography>To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -337,11 +338,14 @@ export default function HalfDay({refresh}) {
                 label="To Date"
                 value={formValues.toDate}
                 onChange={(value) =>
-                handleFormValueChange({ target: { name: "toDate", value: value } })}
+                  handleFormValueChange({
+                    target: { name: "toDate", value: value },
+                  })
+                }
                 renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
-                 <FieldError errorText={errorValues.toDate} />
+              <FieldError errorText={errorValues.toDate} />
             </LocalizationProvider>
 
             <Typography>*Comment</Typography>
@@ -352,34 +356,37 @@ export default function HalfDay({refresh}) {
               name="comment"
               onChange={handleFormValueChange}
               value={formValues.comment}
-              />
-              <FieldError key="comment" errorText={errorValues.comment} />
+            />
+            <FieldError key="comment" errorText={errorValues.comment} />
 
-              <FieldError key="formError" errorText={errorValues.formError} />
+            <FieldError key="formError" errorText={errorValues.formError} />
           </Box>
-        
-        
+
           <Button
             autoFocus
             onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white",left:"380px" }}
+            style={{
+              backgroundColor: "#20ad96",
+              color: "white",
+              left: "380px",
+            }}
           >
             Cancel
-          </Button> 
+          </Button>
           <Button
             autoFocus
             onClick={handleSubmit}
-            style={{ backgroundColor: "#20ad96", color: "white",marginLeft:"390px",width:"100px"}}
+            style={{
+              backgroundColor: "#20ad96",
+              color: "white",
+              marginLeft: "390px",
+              width: "100px",
+            }}
           >
             Apply
           </Button>
-           
-          </Card>
-          
-       </BootstrapDialog>
+        </Card>
+      </BootstrapDialog>
     </div>
   );
 }
-
-
-

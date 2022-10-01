@@ -7,15 +7,16 @@ import Box from "@mui/material/Box";
 import LeaveAvailability from "./leaveavailability";
 import LeaveHistory from "./leavehistory";
 
-import { styled } from '@mui/material/styles';
-import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
+import { styled } from "@mui/material/styles";
+import Paper from "@mui/material/Paper";
+import Grid from "@mui/material/Grid";
+import LeaveProvider from "./LeaveProvider";
 
 const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+  backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
   ...theme.typography.body2,
   padding: theme.spacing(1),
-  textAlign: 'center',
+  textAlign: "center",
   color: theme.palette.text.secondary,
 }));
 
@@ -52,38 +53,40 @@ function a11yProps(index) {
   };
 }
 
-export default function CreateLeaves() {
+function CreateLeaves() {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-// console.log("leave page called 1");
+  // console.log("leave page called 1");
   return (
-    // <div className="leave1"> 
-    <Box sx={{ width: "100%" ,position:"relative",top:"40px" }}>
+    // <div className="leave1">
+    <Box sx={{ width: "100%", position: "relative", top: "40px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="app">
         {/* <Grid container spacing={2}>
           <Grid item xs={12} sm={6} md={8} lg={10} xl={12}> */}
         <Tabs
-          sx={{marginLeft:"40%"}}
+          sx={{ marginLeft: "40%" }}
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
           textColor="secondary"
           indicatorColor="secondary"
         >
-          <Tab className="lv"
+          <Tab
+            className="lv"
             sx={{
-              borderRadius: "15px",                  //#eceff1
+              borderRadius: "15px", //#eceff1
               // marginRight: "10px",
               // fontWeight: "600px",
-                }}
+            }}
             label="Leave Application"
             {...a11yProps(0)}
           />
-          <Tab className="lv"
-            sx={{ borderRadius: "15px", }}
+          <Tab
+            className="lv"
+            sx={{ borderRadius: "15px" }}
             label="Leave Availability"
             {...a11yProps(1)}
           />
@@ -93,13 +96,11 @@ export default function CreateLeaves() {
       </Box>
       <TabPanel value={value} index={0}>
         <div className="full">
-          <div>
-            {/* <Fullday /> */}
-          </div>
-          <div style={{position:"relative",left:"180px",bottom:"37px"}}>
+          <div>{/* <Fullday /> */}</div>
+          <div style={{ position: "relative", left: "180px", bottom: "37px" }}>
             {/* <HalfDay /> */}
           </div>
-          </div>
+        </div>
 
         <div style={{ marginTop: 10 }}>
           <LeaveHistory />
@@ -109,8 +110,14 @@ export default function CreateLeaves() {
       <TabPanel value={value} index={1}>
         <LeaveAvailability />
       </TabPanel>
-      
     </Box>
-    
   );
 }
+
+export default () => {
+  return (
+    <LeaveProvider>
+      <CreateLeaves />
+    </LeaveProvider>
+  );
+};

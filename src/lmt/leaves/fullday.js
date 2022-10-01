@@ -28,8 +28,8 @@ import { createContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
 import Alert from "@mui/material/Alert";
+import { LeaveContext } from "./LeaveProvider";
 
-// import refresh from "./leavehistory";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -82,7 +82,7 @@ const isNotValidDate = (
   leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
   leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
 
-  console.log("mggggg",isNotValidDate)
+  console.log("mggggg", isNotValidDate);
 
   return !(
     (formValueFromDate < leaveHistoryFromDate &&
@@ -116,8 +116,7 @@ const DEFAULT_ERROR_VALUES = {
 };
 
 const leaveService = new LeaveService();
-export default function Fullday({refresh}) {
-  const navigate = useNavigate();
+export default function Fullday() {
   const [open, setOpen] = React.useState(false);
   const [fullday, setFullday] = useState("Fullday_Leave");
   const toast = useContext(ToastContext);
@@ -125,7 +124,9 @@ export default function Fullday({refresh}) {
   const [errorValues, setErrorValues] = React.useState(DEFAULT_ERROR_VALUES);
   const [leaveHistory, setLeaveHistory] = React.useState([]);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
- 
+
+  const { getLeaveDetails: refreshLeaveDetails } =
+    React.useContext(LeaveContext);
 
   var newDate = moment(formValues.fromDate).format("YYYY-MM-DD");
   var newDate1 = moment(formValues.toDate).format("YYYY-MM-DD");
@@ -144,12 +145,12 @@ export default function Fullday({refresh}) {
       .catch((err) => console.error(err));
   }, []);
 
-  console.log("ginnnnn",Leavedetails)
+  console.log("ginnnnn", Leavedetails);
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
-  
+
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -171,24 +172,23 @@ export default function Fullday({refresh}) {
   };
 
   //  Leavedetails.map((Leavedetail) => {
-  //    var  leavecount = leavedetail.length
-  //   if(Leavedetail.leave_type_leave ==='Earned leave' && Leavedetail.available_leaves.length>0){
+
+  //   if(Leavedetail.leave_type_leave ==='Earned leave' && Leavedetail.available_leaves>0){
   //     toast.showSuccess("Fullday Leave Applied Successfully");
   //   }
-  //   else if(Leavedetail.leave_type_leave ==='Earned leave' && Leavedetail.available_leaves.length===0){
+  //   else {
   //     toast.showError("You dont have select type of leave");
   //   }
   // });
-  let leavecount = Leavedetails.map((leave) => 
-  leave.leave_type_leave === 'Earned leave'&& leave.available_leaves > 0);
-      if (leavecount[0] === true){
-        console.log("you can't apply leave")
-      } else {
-        console.log("you can apply leave")
-      }
-  
-
-  
+  let leavecount = Leavedetails.map(
+    (leave) =>
+      leave.leave_type_leave === "Earned leave" && leave.available_leaves > 0
+  );
+  if (leavecount[0] === true) {
+    console.log("you can't apply leave");
+  } else {
+    console.log("you can apply leave");
+  }
 
   const validateForm = () => {
     // return true if valid else false
@@ -214,7 +214,7 @@ export default function Fullday({refresh}) {
       errors.comment = "comment is required";
       isValid = false;
     }
-    
+
     if (
       formValues.fromDate &&
       formValues.toDate &&
@@ -254,7 +254,7 @@ export default function Fullday({refresh}) {
         .postLeaveDetails(data)
         .then((_) => {
           setOpen("");
-          refresh()
+          refreshLeaveDetails();
           toast.showSuccess("Fullday Leave Applied Succssfully");
         })
         .catch((err) => {
@@ -331,7 +331,6 @@ export default function Fullday({refresh}) {
                 ))}
               </Select>
               <FieldError errorText={errorValues.type} />
-              
 
               <Typography>*From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -342,7 +341,10 @@ export default function Fullday({refresh}) {
                   label="From Date"
                   value={formValues.fromDate}
                   onChange={(value) =>
-                  handleFormValueChange({target: { name: "fromDate", value: value }})}
+                    handleFormValueChange({
+                      target: { name: "fromDate", value: value },
+                    })
+                  }
                   renderInput={(params) => (
                     <TextField size="small" {...params} />
                   )}
@@ -358,13 +360,16 @@ export default function Fullday({refresh}) {
                   size="small"
                   label="To Date"
                   value={formValues.toDate}
-                    onChange={(value) =>
-                     handleFormValueChange({ target: { name: "toDate", value: value } })  }
+                  onChange={(value) =>
+                    handleFormValueChange({
+                      target: { name: "toDate", value: value },
+                    })
+                  }
                   renderInput={(params) => (
                     <TextField size="small" {...params} />
                   )}
                 />
-                 <FieldError errorText={errorValues.toDate} />
+                <FieldError errorText={errorValues.toDate} />
               </LocalizationProvider>
 
               <Typography>*Comment</Typography>
@@ -379,9 +384,9 @@ export default function Fullday({refresh}) {
                 onChange={handleFormValueChange}
                 value={formValues.comment}
               />
-                  <FieldError key="comment" errorText={errorValues.comment} />
+              <FieldError key="comment" errorText={errorValues.comment} />
 
-                 <FieldError key="formError" errorText={errorValues.formError} />
+              <FieldError key="formError" errorText={errorValues.formError} />
             </Box>
 
             <Button
