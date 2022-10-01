@@ -24,6 +24,7 @@ import { useContext } from "react";
 import moment from "moment";
 import CompoffService from "./compoffservice";
 import Compoffavailability from "./compoffavailability";
+import { Toast } from 'primereact/toast';
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -63,7 +64,7 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const compoffservice = new CompoffService();
-let leavesavailable, total_leaves;
+let leavesavailable, total_leaves, fromDateDay;
 export default function Availcompoff({ refreshTableData }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState(0);
@@ -117,13 +118,19 @@ export default function Availcompoff({ refreshTableData }) {
   const todate = new Date(formValues.to_date);
   const totalseconds = Math.abs(todate - fromdate) / 1000;
   const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  fromDateDay = days[fromdate.getDay()];
+
 
   const onSubmitHandle = () => {
-
     convertDate();
 
+    if (fromDateDay === 'Saturday' || fromDateDay === 'Sunday') {
+      toast.showError("Select Difffernt Date to apply!!!!")
+    }
+    else if (leavesavailable >= 1 && total_leavess <= leavesavailable) {
 
-    if (leavesavailable >= 1 && total_leavess == 1) {
+
       const data = {
         leave_type: formValues.type,
         to_date: todate_format,
@@ -146,9 +153,12 @@ export default function Availcompoff({ refreshTableData }) {
           console.error(err);
         });
 
+
     }
     else {
+
       toast.showError("You don't have any compoff to apply!!!!")
+
     };
 
   }
@@ -208,6 +218,10 @@ export default function Availcompoff({ refreshTableData }) {
     return errors;
   };
 
+
+  const displayError = () => {
+    toast.current.show({ severity: 'error', summary: 'Select Difffernt Date to apply!!!!' });
+  }
   return (
     <>
 
@@ -324,6 +338,7 @@ export default function Availcompoff({ refreshTableData }) {
               {formValues.comments === "" ? <p style={{ color: "red" }}>{formErrors.comments}</p> : ''}
 
               <DialogActions>
+                <Toast ref={toast} />
                 <Button autoFocus onClick={handleSubmit} style={{ backgroundColor: "#20ad96", color: "white", left: "249px" }}>
                   Apply
           </Button>

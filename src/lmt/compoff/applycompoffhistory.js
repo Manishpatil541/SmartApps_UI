@@ -7,8 +7,7 @@ import Box from '@mui/material/Box';
 import { DataGrid, GridToolbar, } from '@mui/x-data-grid';
 import Applycompoff from "./applycompoff";
 import CompoffService from "./compoffservice";
-
-let cancel = "Cancelled";
+import moment from "moment";
 const compoffService = new CompoffService();
 
 export default function Applycompoffhistory() {
@@ -62,7 +61,7 @@ export default function Applycompoffhistory() {
 }
 const postManagercomment = (id) => {
   const data = {
-    level1_compoffc_status: cancel,
+    level1_compoffc_status: "Canceled",
   };
 
   console.log(data)
@@ -129,7 +128,7 @@ const columns = [
   },
   {
     field: 'date_of_expiry',
-    headerName: 'Date of expiry',
+    headerName: 'Date of Expiry',
     width: 180,
     headerAlign: 'center',
     align: 'center'
@@ -139,12 +138,30 @@ const columns = [
     headerName: 'Leave Collapsed',
     width: 180,
     headerAlign: 'center',
-    align: 'center'
+    align: 'center',
+    renderCell: (cellvalues) => {
+      const from_date = cellvalues.row.from_date;
+
+      const date = new Date(from_date)
+      date.setMonth(date.getMonth() + 3);
+      var newDate = moment(date).format("YYYY-MM-DD");
+
+      const today = new Date();
+      var newDate1 = moment(today).format("YYYY-MM-DD");
+
+ 
+
+      if (newDate1 === newDate) {
+
+        return <p>Leave Collapsed</p>
+      }
+
+    }
   },
 
   {
     field: 'comment',
-    headerName: 'Comment',
+    headerName: 'Comments',
     width: 140,
 
     headerAlign: 'center',

@@ -73,4 +73,11 @@ export default class CompoffService {
             return res.data;
           });
       };
+
+      patchCancelcompoffAvail = (id, data) => {
+        return axios.patch(`api/comp_off/avail_compoff/${id}/`,data)
+          .then((res) => {
+            return res.data;
+          });
+      };
 }

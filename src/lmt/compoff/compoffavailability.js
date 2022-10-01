@@ -5,6 +5,7 @@ import { DataGrid, GridToolbar, } from '@mui/x-data-grid';
 import Chip from '@mui/material/Chip';
 import CompoffService from "./compoffservice";
 import Availcompoff from "./availcompoff";
+import { auto } from "@popperjs/core";
 const compoffservice = new CompoffService();
 export default function Compoffavailability({ refreshCompoffavailability }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
@@ -55,10 +56,8 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
           <DataGrid
             rows={data}
             columns={columns}
-            pageSize={10}
-            rowsPerPageOptions={[5]}
             components={{ Toolbar: GridToolbar }}
-
+             
           />
 
         </Box>
@@ -88,7 +87,7 @@ const columns = [
   {
     field: 'availed_compoff',
     headerName: 'Availed Compoffs',
-    width: 220,
+    width: 200,
     headerAlign: 'center',
     align: 'center',
 
@@ -96,7 +95,7 @@ const columns = [
   {
     field: 'available_compoff',
     headerName: 'Available Compoffs',
-    width: 220,
+    width: 200,
     headerAlign: 'center',
     align: 'center',
 

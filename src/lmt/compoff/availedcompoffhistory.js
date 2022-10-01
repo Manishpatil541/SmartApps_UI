@@ -4,12 +4,15 @@ import Box from '@mui/material/Box';
 import { DataGrid, GridToolbar, } from '@mui/x-data-grid';
 import CompoffService from "./compoffservice";
 import Availcompoff from "./availcompoff";
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import ClearIcon from '@mui/icons-material/Clear';
 
 const compoffservice = new CompoffService();
-export default function Availedcompoffhistory({refreshTableData}) {
+export default function Availedcompoffhistory({ refreshTableData }) {
     const [compOffDetails, setCompoffDetails] = useState([]);
 
- 
+
     function getList() {
         compoffservice
             .getCompoffavaliedlDetails()
@@ -18,7 +21,7 @@ export default function Availedcompoffhistory({refreshTableData}) {
     }
     useEffect(() => {
         getList()
-         
+
     }, []);
 
 
@@ -43,7 +46,7 @@ export default function Availedcompoffhistory({refreshTableData}) {
             <Availcompoff refreshTableData={getList} />
             <div style={{ position: "relative", top: "80px" }}>
                 <>
-                    <Box sx={{ height: 400, width: '100%'}}>
+                    <Box sx={{ height: 400, width: '100%' }}>
 
                         <DataGrid
                             rows={data}
@@ -61,6 +64,19 @@ export default function Availedcompoffhistory({refreshTableData}) {
             </div>
         </>);
 }
+const postManagercomment = (id) => {
+    const data = {
+        level1_compoffc_status: "Canceled",
+    };
+
+    console.log(data)
+    compoffservice.patchCancelcompoffAvail(id, data)
+        .then((_) => {
+            return alert("Cancelled")
+        })
+
+};
+
 const columns = [
     {
         field: 'id',
@@ -122,14 +138,41 @@ const columns = [
 
     {
         field: 'comment',
-        headerName: 'Comment',
+        headerName: 'Comments',
         width: 140,
         headerAlign: 'center',
         align: 'center'
 
     },
+    {
+        field: 'Action',
+        headerName: 'Action',
+        width: 120,
+        headerAlign: 'center',
+        align: 'center',
+        renderCell: (cellvalues) => {
 
+            const compoffc_status = cellvalues.row.level1_compoffc_status;
+            const id = cellvalues.row.id;
 
+            if (compoffc_status === "Requested") {
 
+                return <Tooltip title="Cancel">
+                    <IconButton aria-label="Cancel" onClick={() => postManagercomment(id)} >
+                        <ClearIcon />
+                    </IconButton>
+                </Tooltip>;
+            }
+            if (compoffc_status === "Approved") {
+                return <p>Approved</p>
+            }
+            if (compoffc_status === "Rejected") {
+                return <p>Rejected</p>
+            }
+            else {
+                return <p>Cancelled</p>
+            }
 
+        },
+    }
 ];

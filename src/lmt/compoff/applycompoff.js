@@ -77,11 +77,24 @@ const DEFAULT_ERROR_VALUES = {
 };
 
 const compoffservice = new CompoffService();
+const leaveService = new LeaveService();
+
+let holidayDate;
 export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const [open, setOpen] = useState(false);
   const toast = useContext(ToastContext);
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
+  const [holidays, setHolidays] = React.useState([]);
+
+
+  React.useEffect(() => {
+    leaveService
+      .getHolidayDetails("api/holiday/")
+      .then((res) => setHolidays(res))
+      .catch((err) => console.error(err));
+  }, []);
+  console.log(holidays)
   const handleOnOpen = () => {
     setOpen(true);
   };
@@ -96,7 +109,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   }
 
   const displayErrorfromdate = () => {
-    toast.current.show({ severity: 'error', summary: 'You have already applied for this date choose some other date to apply' });
+    toast.current.show({ severity: 'error', summary: 'You have already  Requested  Compoff on this!!!!' });
   }
 
   const handleFormValueChange = (e) => {
@@ -168,19 +181,35 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     setErrorValues(errors);
     return isValid;
   }
+  holidays.map((holiday) => {
+     
+    holidayDate = holiday.date;
+ 
+
+
+  })
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const from_Day = formValues.fromDate === null ? null : new Date(formValues.fromDate)
+  const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
+
+  const to_Day = formValues.toDate === null ? null : new Date(formValues.toDate)
+  const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
+
+  console.log("holidayDate",holidayDate)
+  console.log("fromdate_fromat",formValues.fromDate)
   const onSubmitHandle = () => {
     convertDate();
 
     if (validateForm()) {
-      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const day = formValues.fromDate === null ? null : new Date(formValues.fromDate)
-      const dayName = day === null ? "" : days[day.getDay()];
-
-
-      if (dayName === 'Monday' || dayName === 'Tuesday' || dayName === 'Wednesday' || dayName === 'Thursday' || dayName === 'Friday') {
+      
+      if (fromdateDay === 'Monday' || fromdateDay === 'Tuesday' || fromdateDay === 'Wednesday' || fromdateDay === 'Thursday' || fromdateDay === 'Friday') {
         displayErrorDayname();
       }
-      else {
+      if (todateDay === 'Monday' || todateDay === 'Tuesday' || todateDay === 'Wednesday' || todateDay === 'Thursday' || todateDay === 'Friday') {
+        displayErrorDayname();
+      }
+      else if(fromdate_fromat===holidayDate) 
+      {
 
         const data = {
           to_date: todate_format,
