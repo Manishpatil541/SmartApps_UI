@@ -117,8 +117,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
       ...formValues,
       [e.target.name]: e.target.value,
     });
-
-
+    
   };
   const removeTimezoneOffset = (date) => {
     var userTimezoneOffset = date.getTimezoneOffset() * 60000;

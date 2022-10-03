@@ -121,7 +121,6 @@ export default function Availcompoff({ refreshTableData }) {
   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   fromDateDay = days[fromdate.getDay()];
 
-
   const onSubmitHandle = () => {
     convertDate();
 
