@@ -64,7 +64,7 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const compoffservice = new CompoffService();
-let leavesavailable, total_leaves, fromDateDay;
+let leavesavailable, total_leaves, fromDateDay, toDateDay;
 export default function Availcompoff({ refreshTableData }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState(0);
@@ -120,11 +120,15 @@ export default function Availcompoff({ refreshTableData }) {
   const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   fromDateDay = days[fromdate.getDay()];
+  toDateDay = days[todate.getDay()];
 
   const onSubmitHandle = () => {
     convertDate();
 
     if (fromDateDay === 'Saturday' || fromDateDay === 'Sunday') {
+      toast.showError("Select Difffernt Date to apply!!!!")
+    }
+    if (toDateDay === 'Saturday' || toDateDay === 'Sunday') {
       toast.showError("Select Difffernt Date to apply!!!!")
     }
     else if (leavesavailable >= 1 && total_leavess <= leavesavailable) {

@@ -20,19 +20,19 @@ import Chip from "@mui/material/Chip";
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
 import moment from "moment";
-import { Toast } from 'primereact/toast';
+import { Toast } from "primereact/toast";
 import CompoffService from "./compoffservice";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
-    padding: theme.spacing(2),
+    padding: theme.spacing(2)
   },
   "& .MuiDialogActions-root": {
-    padding: theme.spacing(1),
-  },
+    padding: theme.spacing(1)
+  }
 }));
 
-const BootstrapDialogTitle = (props) => {
+const BootstrapDialogTitle = props => {
   const { children, onClose, ...other } = props;
 
   return (
@@ -46,7 +46,7 @@ const BootstrapDialogTitle = (props) => {
             position: "absolute",
             right: 8,
             top: 8,
-            color: (theme) => theme.palette.grey[500],
+            color: theme => theme.palette.grey[500]
           }}
         >
           <CloseIcon />
@@ -58,28 +58,25 @@ const BootstrapDialogTitle = (props) => {
 
 BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
-  onClose: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired
 };
 const DEFAULT_FORM_VALUES = {
   fromDate: null,
   toDate: null,
   type: "",
-  comment: "",
+  comment: ""
 };
 const DEFAULT_ERROR_VALUES = {
   fromDate: "",
   toDate: "",
   type: "",
   comment: "",
-  formError: "",
-
-
+  formError: ""
 };
 
 const compoffservice = new CompoffService();
 const leaveService = new LeaveService();
 
-let holidayDate;
 export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const [open, setOpen] = useState(false);
   const toast = useContext(ToastContext);
@@ -87,14 +84,13 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [holidays, setHolidays] = React.useState([]);
 
-
   React.useEffect(() => {
     leaveService
       .getHolidayDetails("api/holiday/")
-      .then((res) => setHolidays(res))
-      .catch((err) => console.error(err));
+      .then(res => setHolidays(res))
+      .catch(err => console.error(err));
   }, []);
-  console.log(holidays)
+
   const handleOnOpen = () => {
     setOpen(true);
   };
@@ -109,17 +105,19 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   }
 
   const displayErrorfromdate = () => {
-    toast.current.show({ severity: 'error', summary: 'You have already  Requested  Compoff on this!!!!' });
-  }
+    toast.current.show({
+      severity: "error",
+      summary: "You have already  Requested  Compoff on this!!!!"
+    });
+  };
 
-  const handleFormValueChange = (e) => {
+  const handleFormValueChange = e => {
     setFormValues({
       ...formValues,
-      [e.target.name]: e.target.value,
+      [e.target.name]: e.target.value
     });
-    
   };
-  const removeTimezoneOffset = (date) => {
+  const removeTimezoneOffset = date => {
     var userTimezoneOffset = date.getTimezoneOffset() * 60000;
     return new Date(date.getTime() + userTimezoneOffset);
   };
@@ -129,7 +127,6 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     formValueFromDate,
     formValueToDate
   ) => {
-
     leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
     leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
 
@@ -147,7 +144,6 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     return null;
   };
   const validateForm = () => {
-
     let isValid = true;
     let errors = {};
 
@@ -163,12 +159,18 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
       errors.comment = "comment is required";
       isValid = false;
     }
-    if (formValues.fromDate && formValues.toDate && formValues.fromDate <= formValues.toDate) {
-
-      const isNewDateNotValid = compOffDetails.some((leaveData) =>
-
-        isNotValidDate(new Date(leaveData.from_date), new Date(leaveData.to_date), formValues.fromDate, formValues.toDate)
-
+    if (
+      formValues.fromDate &&
+      formValues.toDate &&
+      formValues.fromDate <= formValues.toDate
+    ) {
+      const isNewDateNotValid = compOffDetails.some(leaveData =>
+        isNotValidDate(
+          new Date(leaveData.from_date),
+          new Date(leaveData.to_date),
+          formValues.fromDate,
+          formValues.toDate
+        )
       );
 
       if (isNewDateNotValid) {
@@ -179,64 +181,89 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
 
     setErrorValues(errors);
     return isValid;
-  }
-  holidays.map((holiday) => {
-     
-    holidayDate = holiday.date;
- 
+  };
 
+  const holidayDate = holidays.map(holiday => {
+    return holiday.date;
+  });
 
-  })
-  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const from_Day = formValues.fromDate === null ? null : new Date(formValues.fromDate)
+  const newDate = moment(formValues.fromDate).format("YYYY-MM-DD");
+  const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ];
+  const from_Day =
+    formValues.fromDate === null ? null : new Date(formValues.fromDate);
   const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
 
-  const to_Day = formValues.toDate === null ? null : new Date(formValues.toDate)
+  const to_Day =
+    formValues.toDate === null ? null : new Date(formValues.toDate);
   const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
 
-  console.log("holidayDate",holidayDate)
-  console.log("fromdate_fromat",formValues.fromDate)
   const onSubmitHandle = () => {
     convertDate();
 
-    if (validateForm()) {
-      
-      if (fromdateDay === 'Monday' || fromdateDay === 'Tuesday' || fromdateDay === 'Wednesday' || fromdateDay === 'Thursday' || fromdateDay === 'Friday') {
-        displayErrorDayname();
-      }
-      if (todateDay === 'Monday' || todateDay === 'Tuesday' || todateDay === 'Wednesday' || todateDay === 'Thursday' || todateDay === 'Friday') {
-        displayErrorDayname();
-      }
-      else  
-      {
+    const isOnHoliday = holidayDate.some(date => date === newDate);
 
+    let isvalid = true;
+    if (validateForm()) {
+      if (!isOnHoliday) {
+        if (
+          fromdateDay === "Monday" ||
+          fromdateDay === "Tuesday" ||
+          fromdateDay === "Wednesday" ||
+          fromdateDay === "Thursday" ||
+          fromdateDay === "Friday"
+        ) {
+          displayErrorDayname();
+          isvalid = false;
+        }
+        if (
+          todateDay === "Monday" ||
+          todateDay === "Tuesday" ||
+          todateDay === "Wednesday" ||
+          todateDay === "Thursday" ||
+          todateDay === "Friday"
+        ) {
+          displayErrorDayname();
+          isvalid = false;
+        }
+      }
+
+      if (isOnHoliday || isvalid) {
         const data = {
           to_date: todate_format,
           from_date: fromdate_fromat,
-          comment: formValues.comment,
+          comment: formValues.comment
         };
         console.log(data);
         compoffservice
           .postCompoff(data)
-          .then((_) => {
-            setOpen("")
-            setFormValues(DEFAULT_FORM_VALUES)
+          .then(_ => {
+            setOpen("");
+            setFormValues(DEFAULT_FORM_VALUES);
             toast.showSuccess("CompOff Applied   Succssfully !!!!");
-            refreshTableData()
+            refreshTableData();
           })
-          .catch((err) => {
+          .catch(err => {
             console.error(err);
           });
-      };
+      }
     }
-  }
-  const displayError = () => {
-    toast.current.show({ severity: 'error', summary: 'select some other day because you have already applied for this date' });
-  }
-  const displayErrorDayname = () => {
-    toast.current.show({ severity: 'error', summary: 'Please choose different day ,because you have selected working day(s)' });
+  };
 
-  }
+  const displayErrorDayname = () => {
+    toast.current.show({
+      severity: "error",
+      summary:
+        "Please choose different day ,because you have selected working day(s)"
+    });
+  };
 
   return (
     <div>
@@ -247,8 +274,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
           top: "38px",
           width: "190px",
           backgroundColor: "#57C4BE",
-          color: "white",
-
+          color: "white"
         }}
         startIcon={<AddBoxIcon />}
       >
@@ -260,10 +286,8 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
         fullWidth
         aria-labelledby="customized-dialog-title"
         open={open}
-
       >
-
-        <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }} >
+        <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
           <Box
             component="form"
             sx={{
@@ -271,11 +295,10 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
                 m: 0,
                 width: "96%",
                 marginLeft: "1ch",
-                marginTop: "1ch",
-              },
+                marginTop: "1ch"
+              }
             }}
           >
-
             <Chip
               className="chipcompoff"
               label="Apply Compoff"
@@ -285,8 +308,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
                 width: "240px",
                 marginBottom: "10px",
                 fontSize: "20px",
-                fontWeight: "600",
-
+                fontWeight: "600"
               }}
             />
 
@@ -298,10 +320,12 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
                 size="small"
                 label="From Date"
                 value={formValues.fromDate}
-                onChange={(value) => handleFormValueChange({ target: { name: "fromDate", value: value }, })}
-                renderInput={(params) => <TextField size="small" {...params} />}
-
-
+                onChange={value =>
+                  handleFormValueChange({
+                    target: { name: "fromDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField size="small" {...params} />}
               />
               <FieldError errorText={errorValues.fromDate} />
             </LocalizationProvider>
@@ -313,10 +337,12 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
                 size="small"
                 label="TO Date"
                 value={formValues.toDate}
-                onChange={(value) => handleFormValueChange({ target: { name: "toDate", value: value }, })}
-                renderInput={(params) => <TextField size="small" {...params} />}
-
-
+                onChange={value =>
+                  handleFormValueChange({
+                    target: { name: "toDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField size="small" {...params} />}
               />
               <FieldError errorText={errorValues.toDate} />
             </LocalizationProvider>
@@ -337,12 +363,19 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
           </Box>
           <DialogActions>
             <Toast ref={toast} />
-            <Button style={{ backgroundColor: "#20ad96", color: "white" }} onClick={onSubmitHandle}>
+            <Button
+              style={{ backgroundColor: "#20ad96", color: "white" }}
+              onClick={onSubmitHandle}
+            >
               Apply
-          </Button>
-            <Button autoFocus onClick={handleOnCancel} style={{ backgroundColor: "#20ad96", color: "white" }}>
+            </Button>
+            <Button
+              autoFocus
+              onClick={handleOnCancel}
+              style={{ backgroundColor: "#20ad96", color: "white" }}
+            >
               Cancel
-          </Button>
+            </Button>
           </DialogActions>
         </Card>
       </BootstrapDialog>

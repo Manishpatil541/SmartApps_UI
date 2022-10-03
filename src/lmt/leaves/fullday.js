@@ -124,7 +124,8 @@ export default function Fullday() {
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = React.useState(DEFAULT_ERROR_VALUES);
   const [leaveHistory, setLeaveHistory] = React.useState([]);
-  const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const [leavedetails, setLeaveDetails] = React.useState([]);
+  const [holiday, setHoliday] = React.useState([]);
 
   const { getLeaveDetails: refreshLeaveDetails } =
     React.useContext(LeaveContext);
@@ -146,7 +147,13 @@ export default function Fullday() {
       .catch((err) => console.error(err));
   }, []);
 
-  console.log("ginnnnn", Leavedetails);
+  React.useEffect(() => {
+    leaveService
+      .getHolidayDetails("api/holiday/")
+      .then((res) => setHoliday(res))
+      .catch((err) => console.error(err));
+  }, []);
+
 
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
@@ -172,7 +179,7 @@ export default function Fullday() {
     });
   };
 
-  let leavecount = Leavedetails.map(
+  let leavecount = leavedetails.map(
     (leave) =>
       leave.leave_type_leave === "Earned leave" && leave.available_leaves > 0
   );
@@ -232,24 +239,50 @@ export default function Fullday() {
 
     return isValid;
   };
-  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  const holidayDate = holiday.map(holiday => {
+    return holiday.date;
+  });
+
+   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const from_Day = formValues.fromDate === null ? null : new Date(formValues.fromDate)
   const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
 
   const to_Day = formValues.toDate === null ? null : new Date(formValues.toDate)
   const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
 
-  console.log("fromdateDay",fromdateDay)
+  // const data2=leaveHistory.map((leaveHistory) =>{
+  //   return leaveHistory.total;
+  //    })
+  //    console.log("vinay",data2)
+
+//  const data=leavedetails.map((leavedetail) =>{
+// return leavedetail.available_leaves;
+//  })
+
+//  console.log("jhsdfg",data)
 
   const handleSubmit = () => {
+
+    const isOnHoliday = holidayDate.some(date => date === newDate);
+
+ 
+ 
+    let isvalid = true;
     if (validateForm()) {
       if (fromdateDay === 'Saturday' || fromdateDay === 'Sunday') {
         displayErrorDayname();
+        isvalid = false;
       }
       if (todateDay === 'Saturday' || todateDay === 'Sunday' ) {
         displayErrorDayname();
+        isvalid = false;
       }
-      else
+      if(isOnHoliday)
+      {
+        toast.showError("select other day because you are choosing holiday date")
+      }
+     else if (isvalid)
       {
       const data = {
         leave_type: formValues.type,
@@ -263,6 +296,7 @@ export default function Fullday() {
         .then((_) => {
           setOpen("");
           refreshLeaveDetails();
+          setFormValues(DEFAULT_FORM_VALUES)
           toast.showSuccess("Fullday Leave Applied Succssfully");
         })
         .catch((err) => {

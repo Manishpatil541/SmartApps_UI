@@ -26,6 +26,9 @@ export default function Applycompoffhistory() {
   }, []);
 
   const data = compOffDetails.map((compOffDetail) => {
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+
 
     let d = new Date(compOffDetail.from_date);
     d.setMonth(d.getMonth() + 3);
@@ -33,8 +36,14 @@ export default function Applycompoffhistory() {
     const date_of_expiry = cc.substr(1, 10);
     const date = new Date(compOffDetail.from_date);
     const date1 = new Date(compOffDetail.to_date);
+    const fromdateDay = days[date.getDay()];
+    const todateDay = days[date1.getDay()];
+
+
     const totalseconds = Math.abs(date1 - date) / 1000;
     const total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
+
+   
     return {
 
       ...compOffDetail,
@@ -149,7 +158,7 @@ const columns = [
       const today = new Date();
       var newDate1 = moment(today).format("YYYY-MM-DD");
 
- 
+
 
       if (newDate1 === newDate) {
 

@@ -79,13 +79,6 @@ const isNotValidDate = (
   leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
   leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
 
-  console.log({
-    leaveHistoryFromDate,
-    leaveHistoryToDate,
-    formValueFromDate,
-    formValueToDate,
-  });
-
   return !(
     (formValueFromDate < leaveHistoryFromDate &&
       formValueToDate < leaveHistoryFromDate) ||
@@ -241,6 +234,7 @@ export default function HalfDay() {
         .then((_) => {
           setOpen("");
           refreshLeaveDetails();
+          setFormValues(DEFAULT_FORM_VALUES);
           toast.showSuccess("Halfday Leave Applied Succssfully");
         })
         .catch((err) => {
