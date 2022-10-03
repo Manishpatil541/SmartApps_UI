@@ -126,7 +126,7 @@ export default function HalfDay() {
   const [leaveHistory, setLeaveHistory] = React.useState([]);
 
   let newDate = moment(formValues.Fromdate).format("YYYY-MM-DD");
-  var newDate1 = moment(formValues.Todate).utc().format("YYYY-MM-DD");
+  var newDate1 = moment(formValues.Todate).format("YYYY-MM-DD");
 
   const { getLeaveDetails: refreshLeaveDetails } =
     React.useContext(LeaveContext);
@@ -181,10 +181,6 @@ export default function HalfDay() {
       isValid = false;
     }
 
-    if (!formValues.toDate) {
-      errors.toDate = "To Date is required";
-      isValid = false;
-    }
     if (!formValues.comment) {
       errors.comment = "comment is required";
       isValid = false;
@@ -198,7 +194,7 @@ export default function HalfDay() {
       const isNewDateNotValid = leaveHistory.some((leaveData) =>
         isNotValidDate(
           new Date(leaveData.from_date),
-          new Date(leaveData.to_date),
+          new Date(leaveData.from_date),
           formValues.fromDate,
           formValues.toDate
         )
@@ -236,7 +232,7 @@ export default function HalfDay() {
       const data = {
         leave_type: formValues.type,
         from_date: newDate,
-        to_date: newDate1,
+        to_date: newDate,
         comment: formValues.comment,
         leave: HalfLeave,
       };
@@ -245,7 +241,7 @@ export default function HalfDay() {
         .then((_) => {
           setOpen("");
           refreshLeaveDetails();
-          toast.showSuccess("Fullday Leave Applied Succssfully");
+          toast.showSuccess("Halfday Leave Applied Succssfully");
         })
         .catch((err) => {
           console.error(err);
@@ -328,7 +324,7 @@ export default function HalfDay() {
             </Select>
             <FieldError errorText={errorValues.type} />
 
-            <Typography>*Form Date</Typography>
+            <Typography>*From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -347,7 +343,7 @@ export default function HalfDay() {
               <FieldError errorText={errorValues.fromDate} />
             </LocalizationProvider>
 
-            <Typography>To Date</Typography>
+            {/* <Typography>To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -364,7 +360,7 @@ export default function HalfDay() {
                 required
               />
               <FieldError errorText={errorValues.toDate} />
-            </LocalizationProvider>
+            </LocalizationProvider> */}
 
             <Typography>*Comment</Typography>
             <TextareaAutosize

@@ -68,21 +68,6 @@ export default function LeaveAvailability() {
       availedLeave = approvedLeaves;
       
       Leavedetails1.map((Leavedetail1) => {
-        if (
-          Leavedetail1.leave === "Halfday_Leave" &&
-          Leavedetail1.leave_status === "Requested" &&
-          Leavedetail1.leave_type === "Earned leave"
-        ) {
-          requstedLeave = requestedLeaves - 0.5;
-        }
-    
-        if (
-          Leavedetail1.leave === "Halfday_Leave" &&
-          Leavedetail1.leave_status === "Approved" &&
-          Leavedetail1.leave_type === "Earned leave"
-        ) {
-          availedLeave = approvedLeaves - 0.5;
-        }
         if (Leavedetail1.leave_status === "Rejected" &&Leavedetail1.leave_type === "Earned leave" &&
                 Leavedetail1.leave === "Halfday_Leave") {
                 available = Leavedetail.available_leaves + requstedLeave;
@@ -100,23 +85,6 @@ export default function LeaveAvailability() {
       requstedLeave = CasualRequestedLeaves;
       {
         Leavedetails1.map((Leavedetail1) => {
-          if (
-            Leavedetail1.leave === "Halfday_Leave" &&
-            Leavedetail1.leave_status === "Requested" &&
-            Leavedetail1.leave_type === "Casual leave"
-          ) {
-           requstedLeave = CasualRequestedLeaves - 0.5;
-            available =Leavedetail.available_leaves -availedLeave -requstedLeave;
-          }
-          if (
-            Leavedetail1.leave === "Halfday_Leave" &&
-            Leavedetail1.leave_status === "Approved" &&
-            Leavedetail1.leave_type === "Casual leave"
-          ) {
-            availedLeave = CasualApprovedLeaves - 0.5;
-            available =Leavedetail.available_leaves -CasualRequestedLeaves -availedLeave;
-          }
-
           if (
             Leavedetail1.leave_status === "Rejected" &&
             Leavedetail1.leave_type === "Casual leave" &&
@@ -144,22 +112,6 @@ export default function LeaveAvailability() {
 
       {
         Leavedetails1.map((Leavedetail1) => {
-          if (
-            Leavedetail1.leave === "Halfday_Leave" &&
-            Leavedetail1.leave_status === "Requested" &&
-            Leavedetail1.leave_type === "optional leave"
-          ) {
-            requstedLeave =optionalRequestedLeaves - 0.5;
-            available =Leavedetail.available_leaves -optionalApprovedLeaves -requstedLeave;
-          }
-          if (
-            Leavedetail1.leave === "Halfday_Leave" &&
-            Leavedetail1.leave_status === "Approved" &&
-            Leavedetail1.leave_type === "optional leave"
-          ) {
-            availedLeave = optionalApprovedLeaves- 0.5;
-            available =Leavedetail.available_leaves -optionalRequestedLeaves -availedLeave;
-          }
           if (
             Leavedetail1.leave_status === "Rejected" &&
             Leavedetail1.leave_type === "optional leave" &&
