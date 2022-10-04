@@ -64,6 +64,7 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const compoffservice = new CompoffService();
+const leaveService = new LeaveService();
 let leavesavailable, total_leaves;
 export default function Availcompoff({ refreshTableData }) {
   const [open, setOpen] = useState(false);
@@ -80,6 +81,8 @@ export default function Availcompoff({ refreshTableData }) {
   const [isSubmit, setIsSubmit] = useState(false);
   const [compOffDetails, setCompoffDetails] = useState([]);
   const [compoffAvalied, setCompoffAvalied] = useState([]);
+  const [holidays, setHolidays] = React.useState([]);
+
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -143,26 +146,47 @@ export default function Availcompoff({ refreshTableData }) {
     getListAvaliedCompof();
   }, []);
 
+  React.useEffect(() => {
+    leaveService
+      .getHolidayDetails("api/holiday/")
+      .then(res => setHolidays(res))
+      .catch(err => console.error(err));
+  }, []);
   const avaliedcompoff = compoffAvalied.map(compoffAvail => {
     return compoffAvail.from_date;
   });
- 
+
   const newDate = moment(formValues.from_date).format("YYYY-MM-DD");
   const compoff = avaliedcompoff.some(date => date === newDate);
-   
+
+  const holidayDate = holidays.map(holiday => {
+    return holiday.date;
+  });
+
+  const isOnHoliday = holidayDate.some(date => date === newDate);
+  console.log(holidayDate, newDate, isOnHoliday, "rr");
   const onSubmitHandle = () => {
     convertDate();
+    let isValid = true;
 
     if (fromDateDay === "Saturday" || fromDateDay === "Sunday") {
       toast.showError("Select Difffernt Date to apply!!!!");
-    }
-    if (toDateDay === "Saturday" || toDateDay === "Sunday") {
+      isValid = false;
+    } else if (toDateDay === "Saturday" || toDateDay === "Sunday") {
       toast.showError("Select Difffernt Date to apply!!!!");
+      isValid = false;
+    } else if (isOnHoliday) {
+      toast.showError("You are applying  on holiday ");
+      isValid = false;
+    } else if (compoff) {
+      toast.showError("You are already requested compoff on this date ");
+      isValid = false;
+    } else if (!(leavesavailable >= 1 && total_leavess <= leavesavailable)) {
+      toast.showError("You don't have any compoff to apply!!!!");
+      isValid = false;
     }
 
-    if (compoff) {
-      toast.showError("You are already requested compoff on this date ");
-    } else if (leavesavailable >= 1 && total_leavess <= leavesavailable) {
+    if (isValid) {
       const data = {
         leave_type: formValues.type,
         to_date: todate_format,
@@ -170,7 +194,6 @@ export default function Availcompoff({ refreshTableData }) {
         comment: formValues.comments,
         total_leaves: total_leavess
       };
-      console.log(data);
 
       compoffservice
         .postAvail(data)
@@ -185,8 +208,6 @@ export default function Availcompoff({ refreshTableData }) {
         .catch(err => {
           console.error(err);
         });
-    } else {
-      toast.showError("You don't have any compoff to apply!!!!");
     }
   };
 
