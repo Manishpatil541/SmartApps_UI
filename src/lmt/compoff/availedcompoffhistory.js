@@ -22,6 +22,7 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     getList();
   }, []);
 
+  
   const data = compOffDetails.map(compOffDetail => {
     let d = new Date(compOffDetail.from_date);
     d.setMonth(d.getMonth() + 3);
@@ -31,26 +32,11 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     const date1 = new Date(compOffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
     let total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-    const days = [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ];
-    const fromDateDay = days[date.getDay()];
-    const toDateDay = days[date1.getDay()];
   
-    if (fromDateDay === "Friday" && toDateDay === "Monday") {
-      total_leaves = total_leaves - 2;
-      console.log(total_leaves);
-    }
-
+ 
     return {
       ...compOffDetail,
-      total_leaves: total_leaves
+       
     };
   });
   return (

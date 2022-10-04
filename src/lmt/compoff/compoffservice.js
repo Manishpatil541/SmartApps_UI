@@ -36,7 +36,7 @@ export default class CompoffService {
             });
     }
     getCompoffavaliedlDetails = (data) => {
-        return axios.get("api/comp_off/availed_compff_history/", data)
+        return axios.get("api/comp_off/avail_compoff/", data)
             .then((res) => {
                 return res.data;
             });

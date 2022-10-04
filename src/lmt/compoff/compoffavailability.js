@@ -5,12 +5,11 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import Chip from "@mui/material/Chip";
 import CompoffService from "./compoffservice";
 import Availcompoff from "./availcompoff";
-import { auto } from "@popperjs/core";
+
 const compoffservice = new CompoffService();
-let total_leaves=0;
+let total_leaves = 0;
 export default function Compoffavailability({ refreshCompoffavailability }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
-  const [compoffAvalids, setCompoffAvalied] = useState([]);
 
   useEffect(() => {
     getList();
@@ -23,53 +22,17 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
       .catch(err => console.error(err));
   }
 
-  function getListAvalid() {
-    compoffservice
-      .getCompoffavaliedlDetails()
-      .then(res => setCompoffAvalied(res))
-      .catch(err => console.error(err));
-  }
-  useEffect(() => {
-    getListAvalid();
-  }, []);
-
- 
-  compoffAvalids.map(compoffAvalid => {
-    const date = new Date(compoffAvalid.from_date);
-    const date1 = new Date(compoffAvalid.to_date);
-    const totalseconds = Math.abs(date1 - date) / 1000;
-    total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-    
-    const days = [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ];
-    const fromDateDay = days[date.getDay()];
-    const toDateDay = days[date1.getDay()];
-    if (fromDateDay === "Friday" && toDateDay === "Monday") {
-      total_leaves = total_leaves - 2;
-      
-    }
-  });
-  
   const data = compOffDetails.map(compOffDetail => {
     const leavesavailable =
-      compOffDetail.available_compoff - total_leaves;
+      compOffDetail.available_compoff - compOffDetail.requested_compoff;
 
-    
     return {
       ...compOffDetail,
       leavetype: "Compoff",
-      available_compoff: leavesavailable,
-      requested_compoff: total_leaves
+      available_compoff:leavesavailable
     };
   });
-
+console.log("apisds",data)
   return (
     <div>
       <Chip
