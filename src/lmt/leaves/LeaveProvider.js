@@ -45,6 +45,8 @@ export default ({ children }) => {
     });
   }, [leaveDetails]);
 
+ console.log(" leaveDetailsData", leaveDetailsData)
+
 
   const approvedLeaves = React.useMemo(() => {
     let approvedSum = 0;
@@ -76,15 +78,13 @@ export default ({ children }) => {
 
   }, [leaveDetailsData]);
 
-  console.log("requestedLeaves",requestedLeaves)
-
   const optionalApprovedLeaves = React.useMemo(() => {
     let approvedSum = 0;
 
     for (let i = 0; i < leaveDetailsData.length; i++) {
       if (
         leaveDetailsData[i].leave_status === "Approved" &&
-        leaveDetailsData[i].leave_type === "optional leave"
+        leaveDetailsData[i].leave_type === "Optional leave"
       ) {
         approvedSum += leaveDetailsData[i].total;
       }
@@ -97,7 +97,7 @@ export default ({ children }) => {
     for (let i = 0; i < leaveDetailsData.length; i++) {
       if (
         leaveDetailsData[i].leave_status === "Requested" &&
-        leaveDetailsData[i].leave_type === "optional leave"
+        leaveDetailsData[i].leave_type === "Optional leave"
       ) {
         requestedSum += leaveDetailsData[i].total;
         console.log("casual requested --,", requestedSum);

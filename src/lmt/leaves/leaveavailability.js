@@ -3,6 +3,7 @@ import LeaveService from "../lmtservices";
 import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
+import Fullday from "./fullday";
 
 const leaveService = new LeaveService();
 let requstedLeave,
@@ -11,10 +12,11 @@ let requstedLeave,
   casualapprovedleave,
   optionalRequestedLeave,
   optionalApprovedLeave;
+
 export default function LeaveAvailability() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
- console.log( Leavedetails, "ff")
+
   const { approvedLeaves,requestedLeaves,CasualRequestedLeaves,
     CasualApprovedLeaves,optionalRequestedLeaves,optionalApprovedLeaves} = React.useContext(LeaveContext);
 
@@ -34,7 +36,6 @@ export default function LeaveAvailability() {
 
   requstedLeave = requestedLeaves;
   availedLeave = approvedLeaves;
-  // console.log("window.name1", requstedLeave);
 
   casualrequstedLeave = CasualRequestedLeaves;
   casualapprovedleave = CasualApprovedLeaves;
@@ -45,7 +46,6 @@ export default function LeaveAvailability() {
  
 
   const data = Leavedetails.map((Leavedetail) => {
-    // {Leavedetails.map((Leavedetail) => {
     
     let totalleaves;
     let available;
@@ -55,12 +55,11 @@ export default function LeaveAvailability() {
       const date = new Date();
      date.setMonth(date.getMonth()+1)
     
-     console.log("today",new Date())
-     console.log("date",date)
-   if(new Date()===date)
+      
+   if(new Date('09-02-2022'))
    {
     available = Leavedetail.available_leaves+1;
-    console.log("available",available )
+    console.log("ssdd",date )
    }
       
      available = Leavedetail.available_leaves - approvedLeaves - requestedLeaves;
@@ -102,9 +101,8 @@ export default function LeaveAvailability() {
         });
       }
 
-
     }
-    if (Leavedetail.leave_type_leave === "optional leave") {
+    if (Leavedetail.leave_type_leave === "Optional leave") {
       totalleaves = 2;
       available =Leavedetail.available_leaves -optionalApprovedLeaves -optionalRequestedLeaves;
       availedLeave = optionalApprovedLeaves;
@@ -114,14 +112,14 @@ export default function LeaveAvailability() {
         Leavedetails1.map((Leavedetail1) => {
           if (
             Leavedetail1.leave_status === "Rejected" &&
-            Leavedetail1.leave_type === "optional leave" &&
+            Leavedetail1.leave_type === "Optional leave" &&
             Leavedetail1.leave === "Halfday_Leave"
           ) {
             available =Leavedetail.available_leaves + optionalRequestedLeaves;
           }
           if (
             Leavedetail1.leave_status === "Rejected" &&
-            Leavedetail1.leave_type === "optional leave" &&
+            Leavedetail1.leave_type === "Optional leave" &&
             Leavedetail1.leave === "Fullday_Leave"
           ) {
             available =Leavedetail.available_leaves + optionalApprovedLeaves;
@@ -137,6 +135,7 @@ export default function LeaveAvailability() {
       available,
       requstedLeave,
     };
+    <Fullday name={available}></Fullday>
   });
 
   // console.log(data)

@@ -127,7 +127,8 @@ export default function Fullday() {
   const [leavedetails, setLeaveDetails] = React.useState([]);
   const [holiday, setHoliday] = React.useState([]);
 
-  const { getLeaveDetails: refreshLeaveDetails } =
+  const { getLeaveDetails: refreshLeaveDetails,approvedLeaves,requestedLeaves,CasualRequestedLeaves,
+    CasualApprovedLeaves,optionalRequestedLeaves,optionalApprovedLeaves} =
     React.useContext(LeaveContext);
 
   var newDate = moment(formValues.fromDate).format("YYYY-MM-DD");
@@ -179,15 +180,6 @@ export default function Fullday() {
     });
   };
 
-  let leavecount = leavedetails.map(
-    (leave) =>
-      leave.leave_type_leave === "Earned leave" && leave.available_leaves > 0
-  );
-  if (leavecount[0] === true) {
-    console.log("you can't apply leave");
-  } else {
-    console.log("you can apply leave");
-  }
 
   const validateForm = () => {
     // return true if valid else false
@@ -251,22 +243,31 @@ export default function Fullday() {
   const to_Day = formValues.toDate === null ? null : new Date(formValues.toDate)
   const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
 
-  // const data2=leaveHistory.map((leaveHistory) =>{
-  //   return leaveHistory.total;
-  //    })
-  //    console.log("vinay",data2)
+  let EarnedLeave;
+  let casualLeave;
+  let OptionalLeave;
+  leavedetails.map(leavedetail => {
+    const leaveType =leavedetail.leave_type_leave;
 
-//  const data=leavedetails.map((leavedetail) =>{
-// return leavedetail.available_leaves;
-//  })
-
-//  console.log("jhsdfg",data)
+  if(leaveType==='Casual leave')
+  {
+    casualLeave = leavedetail.available_leaves-CasualRequestedLeaves-CasualApprovedLeaves;
+  }
+  
+  if(leaveType==='Earned leave')
+  {
+    EarnedLeave = leavedetail.available_leaves-requestedLeaves-approvedLeaves;
+  }
+  if(leaveType==='Optional leave')
+  {
+    OptionalLeave = leavedetail.available_leaves-optionalRequestedLeaves-optionalApprovedLeaves;
+  }
+});
 
   const handleSubmit = () => {
 
     const isOnHoliday = holidayDate.some(date => date === newDate);
 
- 
  
     let isvalid = true;
     if (validateForm()) {
@@ -282,7 +283,7 @@ export default function Fullday() {
       {
         toast.showError("select other day because you are choosing holiday date")
       }
-     else if (isvalid)
+     else if (isvalid && EarnedLeave>=1 || casualLeave>=1 || OptionalLeave>=1)
       {
       const data = {
         leave_type: formValues.type,
@@ -302,12 +303,19 @@ export default function Fullday() {
         .catch((err) => {
           console.error(err);
         });
-    };
+    }
+    else {
+      displayErrorhoidayname()
+    }
   };
 }
 
   const displayErrorDayname = () => {
     toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
+
+  }
+  const displayErrorhoidayname = () => {
+    toast.current.show({ severity: 'error', summary: "Your leaves are not available"});
 
   }
 
