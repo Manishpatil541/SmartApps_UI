@@ -49,6 +49,9 @@ const TimeSheetTable = ({ user }) => {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
+  const [Compoffdetails, setCompoffDetails] = React.useState([]);
+  const [totalHrs, setTotalHrs] = React.useState("");
+  const [timeSheetData, setTimeSheetData] = React.useState([]);
 
   let currentDate = new Date(); // get currentDate date
 
@@ -92,8 +95,6 @@ const TimeSheetTable = ({ user }) => {
   let date1 = moment(mondays).format("YYYY-MM-DDT00:00:00.000Z");
   let date2 = moment(sundays).format("YYYY-MM-DDT00:00:00.000Z");
 
-  const [Compoffdetails, setCompoffDetails] = React.useState([]);
-  const [totalHrs, setTotalHrs] = React.useState("");
   const [formValues, setFormValues] = useState([
     {
       project_id: "",
@@ -109,7 +110,7 @@ const TimeSheetTable = ({ user }) => {
       timesheet_data: [],
     },
   ]);
-
+  
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
 
@@ -195,6 +196,7 @@ const TimeSheetTable = ({ user }) => {
           .postTimesheet(data)
           .then((res) => {
             getTimesheet();
+            setTimeSheetData(res)
           })
           .catch((err) => {
             console.error(err);
@@ -235,9 +237,11 @@ const TimeSheetTable = ({ user }) => {
     saturdayColor,
     sundayColor;
   let newData = Leavedetails.concat(holidaysData, Compoffdetails);
-
+  console.log(newData, "ee")
+    
   {
     newData.map((Leavedetail) => {
+
       var days = [
         "Sunday",
         "Monday",
@@ -253,11 +257,6 @@ const TimeSheetTable = ({ user }) => {
 
       var sun = new Date(sundays);
       var dayName2 = days[sun.getDay()];
-
-      // if (dayName1 === "Saturday" || dayName2 === "sundays") {
-      //   saturdayColor = "#bdbdbd";
-      //   sundayColor = "#e0e0e0";
-      // }
 
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
@@ -315,38 +314,44 @@ const TimeSheetTable = ({ user }) => {
 
       var tuesday1 = moment(seconday).format("YYYY-MM-DD");
 
-      if (
-        dayName === "Tuesday" &&
-        Leavedetail.leave_status === "Approved" &&
-        Leavedetail.from_date === tuesday1
-      ) {
-        tuesdayColor = "#ffee58";
-      }
-      if (
-        dayName === "Tuesday" &&
-        Leavedetail.leave_status === "Requested" &&
-        Leavedetail.from_date === tuesday1
-      ) {
-        tuesdayColor = "#ffb74d";
-      } else if (Leavedetail.date === tuesday1) {
+      // if (
+      //   dayName === "Tuesday" &&
+      //   Leavedetail.leave_status === "Approved" &&
+      //   Leavedetail.from_date === tuesday1
+      // ) {
+      //   tuesdayColor = "#ffee58";
+      // }
+      
+      // if (
+      //   dayName === "Tuesday" &&
+      //   Leavedetail.leave_status === "Requested" &&
+      //   Leavedetail.from_date === tuesday1
+      // ) {
+      //   tuesdayColor = "#ffb74d";
+      // }
+      //  else
+        if (Leavedetail.date === tuesday1) {
         tuesdayColor = "#7e57c2";
-      } else if (
-        Leavedetail.level1_compoffc_status === "Requested" &&
-        dayName === "Tuesday"
-      ) {
-        tuesdayColor = "#f48fb1";
-      } else if (
-        Leavedetail.level1_compoffc_status == "Approved" &&
-        dayName === "Tuesday"
-      ) {
-        tuesdayColor = "#64ffda";
-      } else if (
-        Leavedetail.leave == "Halfday_Leave" &&
-        dayName === "Tuesday" &&
-        Leavedetail.leave_status === "Approved"
-      ) {
-        tuesdayColor = "#64b5f6";
       }
+          console.log(tuesdayColor, "ee")
+
+      //  else if (
+      //   Leavedetail.level1_compoffc_status === "Requested" &&
+      //   dayName === "Tuesday"
+      // ) {
+      //   tuesdayColor = "#f48fb1";
+      // } else if (
+      //   Leavedetail.level1_compoffc_status == "Approved" &&
+      //   dayName === "Tuesday"
+      // ) {
+      //   tuesdayColor = "#64ffda";
+      // } else if (
+      //   Leavedetail.leave == "Halfday_Leave" &&
+      //   dayName === "Tuesday" &&
+      //   Leavedetail.leave_status === "Approved"
+      // ) {
+      //   tuesdayColor = "#64b5f6";
+      // }
     });
   }
   {
@@ -449,6 +454,7 @@ const TimeSheetTable = ({ user }) => {
       }
     });
   }
+
   {
     newData.map((Leavedetail) => {
       var days = [
@@ -499,6 +505,7 @@ const TimeSheetTable = ({ user }) => {
       }
     });
   }
+
 
   let handleTimesheetWeekChange = (i, e) => {
     let newFormValues = [...formValues];
@@ -561,7 +568,7 @@ const TimeSheetTable = ({ user }) => {
 
     setFormValues(newFormValues);
   };
-
+ 
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     let found = data.find((d) => d[searchKey] === searchValue);
     if (found) {
@@ -928,7 +935,6 @@ const TimeSheetTable = ({ user }) => {
                       }}
                       value={element.estimated_hour}
                       onChange={(e) => handleTimesheetWeekChange(index, e)}
-                      // onChange={(e) =>handleTimesheetWeekChange(e.target.value, key, index)}
                     />
                     <div
                       style={{
@@ -1031,6 +1037,7 @@ const TimeSheetTable = ({ user }) => {
                     <TextField
                       label=" Hrs "
                       size="small"
+                      disabled={mondayColor ? "#7e57c2" : ""}
                       sx={{
                         width: "60px",
                         margin: 1,
@@ -1061,6 +1068,7 @@ const TimeSheetTable = ({ user }) => {
                       aria-label="minimum height"
                       minRows={3}
                       maxRows={3}
+                      disabled={mondayColor ? "#7e57c2" : ""}
                       name="entry_description"
                       size="small"
                       style={{ width: 100 }}
@@ -1096,6 +1104,7 @@ const TimeSheetTable = ({ user }) => {
                       size="small"
                       // type="number"
                       name=" entry_hour"
+                      disabled={tuesdayColor ? "#7e57c2" : ""}
                       type="number"
                       min={0}
                       sx={{
@@ -1125,6 +1134,7 @@ const TimeSheetTable = ({ user }) => {
                       aria-label="minimum height"
                       // minRows={3}
                       maxRows={3}
+                      disabled={tuesdayColor ? "#7e57c2" : ""}
                       name="entry_description"
                       style={{ width: 100, height: "70px" }}
                       value={
@@ -1158,6 +1168,7 @@ const TimeSheetTable = ({ user }) => {
                       label=" Hrs "
                       size="small"
                       name="entry_hour"
+                      disabled={wednesdayColor ? "#7e57c2" : ""}
                       type="number"
                       min={0}
                       sx={{
@@ -1187,6 +1198,7 @@ const TimeSheetTable = ({ user }) => {
                       aria-label="minimum height"
                       minRows={3}
                       maxRows={3}
+                      disabled={wednesdayColor ? "#7e57c2" : ""}
                       name="entry_description"
                       style={{ width: 100 }}
                       value={
@@ -1220,6 +1232,7 @@ const TimeSheetTable = ({ user }) => {
                       label=" Hrs "
                       size="small"
                       name="entry_hour"
+                      disabled={thursdayColor ? "#7e57c2" : ""}
                       type="number"
                       min={0}
                       sx={{
@@ -1249,6 +1262,7 @@ const TimeSheetTable = ({ user }) => {
                       aria-label="minimum height"
                       minRows={3}
                       maxRows={3}
+                      disabled={thursdayColor ? "#7e57c2" : ""}
                       name="entry_description"
                       style={{ width: 100 }}
                       value={
@@ -1282,6 +1296,7 @@ const TimeSheetTable = ({ user }) => {
                       label=" Hrs "
                       size="small"
                       name="entry_hour"
+                      disabled={fridayColor ? "#7e57c2" : ""}
                       type="number"
                       min={0}
                       sx={{
@@ -1311,6 +1326,7 @@ const TimeSheetTable = ({ user }) => {
                       aria-label="minimum height"
                       minRows={3}
                       maxRows={3}
+                      disabled={fridayColor ? "#7e57c2" : ""}
                       name="entry_description"
                       style={{ width: 100 }}
                       value={
@@ -1413,6 +1429,7 @@ const TimeSheetTable = ({ user }) => {
                         margin: 1,
                         marginLeft: "17px",
                         backgroundColor: "#bdbdbd",
+                       
                       }}
                       value={
                         getDataOrNull(
