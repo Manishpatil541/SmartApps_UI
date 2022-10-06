@@ -149,15 +149,7 @@ export default function ButtonAppBar() {
         <Divider />
 
         <List>
-        <Tooltip title="Close" style={{ position: "relative", bottom: "200px" }}>
-        <IconButton onClick={handleDrawerOpen}>
-          {theme.direction === "ltr" ? (
-            <ArrowBackIosIcon />
-          ) : (
-            <KeyboardArrowLeftIcon />
-          )}
-        </IconButton>
-      </Tooltip>
+          
           <ListItem disablePadding>
             <ListItemButton onClick={() => navigate("/")}>
               <ListItemIcon></ListItemIcon>

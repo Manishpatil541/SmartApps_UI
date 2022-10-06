@@ -7,11 +7,13 @@ import Availcompoff from "./availcompoff";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import ClearIcon from "@mui/icons-material/Clear";
-
+import { ToastContext } from "../../providers/ToastProvider";
+import { useContext } from "react";
 const compoffservice = new CompoffService();
+let toast='';
 export default function Availedcompoffhistory({ refreshTableData }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
-
+    toast = useContext(ToastContext);
   function getList() {
     compoffservice
       .getCompoffavaliedlDetails()
@@ -57,7 +59,9 @@ export default function Availedcompoffhistory({ refreshTableData }) {
       </div>
     </>
   );
+   
 }
+ 
 const postManagercomment = id => {
   const data = {
     level1_compoffc_status: "Canceled"
@@ -65,7 +69,7 @@ const postManagercomment = id => {
 
   console.log(data);
   compoffservice.patchCancelcompoffAvail(id, data).then(_ => {
-    return alert("Cancelled");
+    return   toast.ShowError("Cancelled!!!!");
   });
 };
 

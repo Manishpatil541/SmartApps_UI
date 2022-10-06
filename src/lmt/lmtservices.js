@@ -7,7 +7,13 @@ export default class LeaveService {
     return axios.get(`${params}`).then((res) => res.data);
   };
   
- 
+  patchCancelForgotSwipe = (id, data) => {
+    return axios.patch(`api/forget_swipe/Forget_swipe/${id}/`,data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
    
   getHolidayDetails = (params) => {
 

@@ -25,6 +25,7 @@ import moment from "moment";
 import CompoffService from "./compoffservice";
 import Compoffavailability from "./compoffavailability";
 import { Toast } from "primereact/toast";
+ 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -65,6 +66,8 @@ BootstrapDialogTitle.propTypes = {
 
 const compoffservice = new CompoffService();
 const leaveService = new LeaveService();
+ 
+ 
 let leavesavailable, total_leaves;
 export default function Availcompoff({ refreshTableData }) {
   const [open, setOpen] = useState(false);
@@ -164,25 +167,55 @@ export default function Availcompoff({ refreshTableData }) {
   });
 
   const isOnHoliday = holidayDate.some(date => date === newDate);
-  console.log(holidayDate, newDate, isOnHoliday, "rr");
+ 
+
+  const displayErrorDayname = () => {
+    toast.current.show({
+      severity: "error",
+      summary:
+        "Select Difffernt Date to apply!!!!"
+    });
+  };
+
+  const displayErrorHoliday= () => {
+    toast.current.show({
+      severity: "error",
+      summary:
+        "You are applying  on holiday"
+    });
+  };
+  const displayErrorCompoff= () => {
+    toast.current.show({
+      severity: "error",
+      summary:
+        "You are already requested compoff on this date"
+    });
+  };
+  const displayErrorCompoffAvailable= () => {
+    toast.current.show({
+      severity: "error",
+      summary:
+        "You don't have any compoff to apply!!!!"
+    });
+  };
   const onSubmitHandle = () => {
     convertDate();
     let isValid = true;
 
     if (fromDateDay === "Saturday" || fromDateDay === "Sunday") {
-      toast.showError("Select Difffernt Date to apply!!!!");
+      displayErrorDayname();
       isValid = false;
     } else if (toDateDay === "Saturday" || toDateDay === "Sunday") {
-      toast.showError("Select Difffernt Date to apply!!!!");
+      displayErrorDayname();
       isValid = false;
     } else if (isOnHoliday) {
-      toast.showError("You are applying  on holiday ");
+      displayErrorHoliday();
       isValid = false;
     } else if (compoff) {
-      toast.showError("You are already requested compoff on this date ");
+      displayErrorCompoff();
       isValid = false;
     } else if (!(leavesavailable >= 1 && total_leavess <= leavesavailable)) {
-      toast.showError("You don't have any compoff to apply!!!!");
+      displayErrorCompoffAvailable();
       isValid = false;
     }
 
