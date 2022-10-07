@@ -1,13 +1,9 @@
-import axios from "../axiosInstance";
+import axios from "../../axiosInstance"
 
-const EMPLOYEE_API_BASE_URL = "api/forget_swipe/Forget_swipe/";
 export default class LeaveService {
-  putTimesheet = (id, data) => {
-    return axios
-      .put(`api/timesheet/Apply_Timesheet/${id}/`, data)
-      .then((res) => {
-        return res.data;
-      });
+
+  getLeaveDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
   };
 
   getTimesheet = (data) => {
@@ -19,6 +15,34 @@ export default class LeaveService {
   postTimesheet = (data) => {
     return axios.post("api/timesheet/Apply_Timesheet/", data).then((res) => {
       return res.data;
+    });
+  };
+
+  getHolidayData = () => {
+    return axios.get(`api/holiday/`).then((res) => res.data);
+  };
+
+  getCompoffavaliedlDetails = (data) => {
+    return axios
+      .get("api/comp_off/availed_compff_history/", data).then((res) => {
+        return res.data;
+      });
+  };
+
+  putTimesheet = (id, data) => {
+    return axios
+      .put(`api/timesheet/Apply_Timesheet/${id}/`, data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+  getTimesheetOptions = () => {
+    return axios.options("api/timesheet/Apply_Timesheet/").then((response) => {
+      return {
+        options: response.data.actions.POST,
+        default: response.data.default,
+      };
     });
   };
 

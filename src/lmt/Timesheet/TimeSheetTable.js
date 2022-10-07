@@ -9,7 +9,7 @@ import Paper from "@mui/material/Paper";
 import { MenuItem, Select, TextField } from "@mui/material";
 import TextareaAutosize from "@mui/material/TextareaAutosize";
 import Button from "@mui/material/Button";
-import LeaveService from "../lmtservices";
+import LeaveService from "./TimesheetService";
 import moment from "moment";
 import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
@@ -49,10 +49,11 @@ const TimeSheetTable = ({ user }) => {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
-  const [Compoffdetails, setCompoffDetails] = React.useState([]);
+  const [compoffdetails, setCompoffDetails] = React.useState([]);
   const [totalHrs, setTotalHrs] = React.useState("");
   const [timeSheetData, setTimeSheetData] = React.useState([]);
 
+  console.log(compoffdetails)
   let currentDate = new Date(); // get currentDate date
 
   let first = currentDate.getDate() - currentDate.getDay(); // First day is the day of the month - the day of the week
@@ -110,7 +111,7 @@ const TimeSheetTable = ({ user }) => {
       timesheet_data: [],
     },
   ]);
-  
+
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
 
@@ -196,7 +197,7 @@ const TimeSheetTable = ({ user }) => {
           .postTimesheet(data)
           .then((res) => {
             getTimesheet();
-            setTimeSheetData(res)
+            setTimeSheetData(res);
           })
           .catch((err) => {
             console.error(err);
@@ -236,12 +237,10 @@ const TimeSheetTable = ({ user }) => {
     fridayColor,
     saturdayColor,
     sundayColor;
-  let newData = Leavedetails.concat(holidaysData, Compoffdetails);
-  console.log(newData, "ee")
-    
+  let newData = Leavedetails.concat(holidaysData, compoffdetails);
+
   {
     newData.map((Leavedetail) => {
-
       var days = [
         "Sunday",
         "Monday",
@@ -278,7 +277,7 @@ const TimeSheetTable = ({ user }) => {
         } else if (Leavedetail.date === mondays1) {
           mondayColor = "#7e57c2";
         } else if (
-          Compoffdetails.level1_compoffc_status === "Requested" &&
+          compoffdetails.level1_compoffc_status === "Requested" &&
           dayName === "Monday"
         ) {
           mondayColor = "#f48fb1";
@@ -314,44 +313,43 @@ const TimeSheetTable = ({ user }) => {
 
       var tuesday1 = moment(seconday).format("YYYY-MM-DD");
 
-      // if (
-      //   dayName === "Tuesday" &&
-      //   Leavedetail.leave_status === "Approved" &&
-      //   Leavedetail.from_date === tuesday1
-      // ) {
-      //   tuesdayColor = "#ffee58";
-      // }
-      
-      // if (
-      //   dayName === "Tuesday" &&
-      //   Leavedetail.leave_status === "Requested" &&
-      //   Leavedetail.from_date === tuesday1
-      // ) {
-      //   tuesdayColor = "#ffb74d";
-      // }
-      //  else
-        if (Leavedetail.date === tuesday1) {
+      if (
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Approved" &&
+        Leavedetail.from_date === tuesday1
+      ) {
+        tuesdayColor = "#ffee58";
+      }
+
+      if (
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Requested" &&
+        Leavedetail.from_date === tuesday1
+      ) {
+        tuesdayColor = "#ffb74d";
+      } else if (Leavedetail.date === tuesday1) {
         tuesdayColor = "#7e57c2";
       }
-          console.log(tuesdayColor, "ee")
 
-      //  else if (
-      //   Leavedetail.level1_compoffc_status === "Requested" &&
-      //   dayName === "Tuesday"
-      // ) {
-      //   tuesdayColor = "#f48fb1";
-      // } else if (
-      //   Leavedetail.level1_compoffc_status == "Approved" &&
-      //   dayName === "Tuesday"
-      // ) {
-      //   tuesdayColor = "#64ffda";
-      // } else if (
-      //   Leavedetail.leave == "Halfday_Leave" &&
-      //   dayName === "Tuesday" &&
-      //   Leavedetail.leave_status === "Approved"
-      // ) {
-      //   tuesdayColor = "#64b5f6";
-      // }
+      if (
+        Leavedetail.level1_compoffc_status === "Requested" &&
+        dayName === "Tuesday"
+      ) {
+        tuesdayColor = "#f48fb1";
+      }
+      if (
+        Leavedetail.level1_compoffc_status == "Approved" &&
+        dayName === "Tuesday"
+      ) {
+        tuesdayColor = "#64ffda";
+      }
+      if (
+        Leavedetail.leave == "Halfday_Leave" &&
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Approved"
+      ) {
+        tuesdayColor = "#64b5f6";
+      }
     });
   }
   {
@@ -497,7 +495,7 @@ const TimeSheetTable = ({ user }) => {
       ) {
         fridayColor = "#64ffda";
       } else if (
-        Leavedetail.leave == "Halfday_Leave" &&
+        Leavedetail.leave === "Halfday_Leave" &&
         dayName === "Friday" &&
         Leavedetail.leave_status === "Approved"
       ) {
@@ -506,12 +504,19 @@ const TimeSheetTable = ({ user }) => {
     });
   }
 
-
   let handleTimesheetWeekChange = (i, e) => {
     let newFormValues = [...formValues];
     newFormValues[i][e.target.name] = e.target.value;
     setFormValues(newFormValues);
   };
+ 
+  const sum = formValues.reduce(function(sum, element) {
+    const updatedSum = sum +  (element.entry_hour);
+    return updatedSum;
+  }, 0);
+
+  console.log(sum);
+  console.log(formValues);
 
   const handleDayDataChange = (value, key, index, dt) => {
     setFormValues(
@@ -568,7 +573,7 @@ const TimeSheetTable = ({ user }) => {
 
     setFormValues(newFormValues);
   };
- 
+
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     let found = data.find((d) => d[searchKey] === searchValue);
     if (found) {
@@ -782,7 +787,6 @@ const TimeSheetTable = ({ user }) => {
               </TableCell>
             </TableRow>
           </TableHead>
-
           <TableBody>
             {formValues.map((element, index) => {
               return (
@@ -887,7 +891,6 @@ const TimeSheetTable = ({ user }) => {
                     <BoxComponent3></BoxComponent3>
                   </TableCell>
                   <LineComponent3></LineComponent3>
-
                   <TableCell>
                     <FormControl
                       fullWidth
@@ -1429,7 +1432,6 @@ const TimeSheetTable = ({ user }) => {
                         margin: 1,
                         marginLeft: "17px",
                         backgroundColor: "#bdbdbd",
-                       
                       }}
                       value={
                         getDataOrNull(
@@ -1538,3 +1540,39 @@ const mapStateToProps = (state) => {
   };
 };
 export default connect(mapStateToProps)(TimeSheetTable);
+
+// import moment from 'moment';
+
+// function getWeeksInMonth(year, month){
+
+//        var monthStart     = moment().year(year).month(month).date(1);
+//        var monthEnd       = moment().year(year).month(month).endOf('month');
+//        var numDaysInMonth = moment().year(year).month(month).endOf('month').date();
+
+//        //calculate weeks in given month
+//        var weeks      = Math.ceil((numDaysInMonth + monthStart.day()) / 7);
+//        var weekRange  = [];
+//        var weekStart = moment().year(year).month(month).date(1);
+//        var i=0;
+
+//        while(i<weeks){
+//            var weekEnd   = moment(weekStart);
+
+//            if(weekEnd.endOf('week').date() <= numDaysInMonth && weekEnd.month() == month) {
+//                weekEnd = weekEnd.endOf('week').format('LL');
+//            }else{
+//                weekEnd = moment(monthEnd);
+//                weekEnd = weekEnd.format('LL')
+//            }
+
+//            weekRange.push({
+//                'weekStart': weekStart.format('LL'),
+//                'weekEnd': weekEnd
+//            });
+
+//            weekStart = weekStart.weekday(7);
+//            i++;
+//        }
+
+//        return weekRange;
+//    } console.log(getWeeksInMonth(2022, 9))

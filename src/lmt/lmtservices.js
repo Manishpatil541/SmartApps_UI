@@ -2,9 +2,6 @@ import axios from "../axiosInstance";
 
 const EMPLOYEE_API_BASE_URL = "api/forget_swipe/Forget_swipe/";
 export default class LeaveService {
-  getLeaveDetails = (params) => {
-    return axios.get(`${params}`).then((res) => res.data);
-  };
 
   getCompoffDetails = (data) => {
     return axios
@@ -13,23 +10,19 @@ export default class LeaveService {
         return res.data;
       });
   };
+
   getCompoffDetails1 = (data) => {
     return axios.get("api/comp_off/avail_compoff/", data).then((res) => {
       return res.data;
     });
   };
+  
   getCompoffavailabelDetails = (data) => {
     return axios.get("api/comp_off/compoff_availability/", data).then((res) => {
       return res.data;
     });
   };
-  getCompoffavaliedlDetails = (data) => {
-    return axios
-      .get("api/comp_off/availed_compff_history/", data)
-      .then((res) => {
-        return res.data;
-      });
-  };
+ 
   getHolidayDetails = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
@@ -97,26 +90,6 @@ export default class LeaveService {
     });
   };
 
-  getTimesheet = (data) => {
-    return axios.get("api/timesheet/Apply_Timesheet/", data).then((res) => {
-      return res.data;
-    });
-  };
-
-  postTimesheet = (data) => {
-    return axios.post("api/timesheet/Apply_Timesheet/", data).then((res) => {
-      return res.data;
-    });
-  };
-
-  putTimesheet = (id, data) => {
-    return axios
-      .put(`api/timesheet/Apply_Timesheet/${id}/`, data)
-      .then((res) => {
-        return res.data;
-      });
-  };
-
   postDataTimesheet = (data) => {
     return axios.post("api/timesheet/TimesheetData/", data).then((res) => {
       return res.data;
@@ -168,26 +141,7 @@ export default class LeaveService {
       return res.data;
     });
   };
-
-  getTimesheetOptions = () => {
-    return axios.options("api/timesheet/Apply_Timesheet/").then((response) => {
-      return {
-        options: response.data.actions.POST,
-        default: response.data.default,
-      };
-    });
-  };
-
-  // getDataTimesheetOptions = () => {
-  //   return axios
-  //     .options("api/timesheet/TimesheetData/")
-  //     .then((response) => {
-  //       return {
-  //         options: response.data.actions.POST,
-  //         default: response.data.default,
-  //       };
-  //     });
-  // };
+ 
 
   getMforgotswipe = () => {
     return axios.options("api/forget_swipe/Forget_swipe/").then((response) => {
@@ -256,15 +210,6 @@ export default class LeaveService {
   getProfileDetails = (data) => {
     return axios.get(`api/profile/`, data).then((res) => res.data);
   };
-
-  getHolidayData = () => {
-    return axios.get(`api/holiday/`).then((res) => res.data);
-  };
-
-  // getTimeSheetdata = (params) => {
-
-  //   return axios.get(`${params}`).then((res) => res.data);
-  // };
 
   getTimeSheetRowdata = (data) => {
     return axios.get("api/timesheet/Timesheet_row/", data).then((res) => {
