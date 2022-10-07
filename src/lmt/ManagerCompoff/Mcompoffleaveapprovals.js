@@ -23,10 +23,11 @@ import LeaveService from "../lmtservices";
 import moment from "moment";
 import dayjs from 'dayjs'
 import { ToastContext } from "../../providers/ToastProvider";
-import {  useContext   } from "react";
+import { useContext } from "react";
+import CompoffService from '../compoff/compoffservice';
 
 
-const leaveService = new LeaveService();
+const compoffService = new CompoffService();
 export default function Mcompoffleaveapprovals() {
   const [Selectstatus, setStatus] = React.useState("");
   const [filteredData, setfilteredData] = React.useState([]);
@@ -65,27 +66,24 @@ export default function Mcompoffleaveapprovals() {
       .getmanagercompoff()
       .then((data) => {
         setOptions(data.options);
-
-
       })
       .catch((_) => "There was an error fetching data");
   };
 
   React.useEffect(() => {
     getOptions();
-
   }, []);
 
 
   React.useEffect(() => {
     leaveService
-      .getCompoffDetails1()
+      .getManagerLeaveApprovalDetails()
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
   }, [])
 
 
-console.log(Compoffdetails)
+  console.log(Compoffdetails)
 
   const postManagercompoffcomment = (id) => {
 
@@ -100,7 +98,7 @@ console.log(Compoffdetails)
       .then((_) => {
         setcomment("");
       })
-      toast.showSuccess("Approved Succssfull");
+    toast.showSuccess("Approved Succssfull");
   };
 
   const postManagercompoffcomment1 = (id) => {
@@ -116,7 +114,7 @@ console.log(Compoffdetails)
       .then((_) => {
         setcomment("");
       })
-      toast.showError("Rejected Succssfull");
+    toast.showError("Rejected Succssfull");
   };
 
   return (
@@ -179,7 +177,6 @@ console.log(Compoffdetails)
             >
               Swipe Status
              </InputLabel>
-
             <Select
               labelId="demo-simple-select-helper-label"
               id="demo-simple-select-helper"
@@ -223,8 +220,8 @@ console.log(Compoffdetails)
       </Grid>
       {enable === true ?
         <div>
-      
-          <TableContainer component={Paper}   style={{position:"relative",top:"20px"}} >
+
+          <TableContainer component={Paper} style={{ position: "relative", top: "20px" }} >
             <Table sx={{ minWidth: 800 }} aria-label="simple table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#eceff1" }}>
@@ -304,34 +301,34 @@ console.log(Compoffdetails)
                   const date1 = new Date(Compoffdetail.to_date);
                   var totalseconds = Math.abs(date1 - date) / 1000;
                   var days = Math.floor(totalseconds / (60 * 60 * 24));
-                   
-               
 
-                    
+
+
+
                   return (
 
                     <TableRow className="a">
 
 
-                      {Selectstatus===Compoffdetail.level1_compoffc_status?  <>
-                    
-                      <TableCell align="center">{Compoffdetail.id}</TableCell>
-                      <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
-                      <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
+                      {Selectstatus === Compoffdetail.level1_compoffc_status ? <>
 
-                      <TableCell align="center">{Compoffdetail.employee_name_user}</TableCell>
+                        <TableCell align="center">{Compoffdetail.id}</TableCell>
+                        <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.from_date}</TableCell>
+                        <TableCell align="center" style={{ whiteSpace: "nowrap" }}>{Compoffdetail.to_date}</TableCell>
 
-                      <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
-                      <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
-                      <TableCell align="center">{days + 1}</TableCell>
+                        <TableCell align="center">{Compoffdetail.employee_name_user}</TableCell>
 
-                      <TableCell align="center">{Compoffdetail.comment}</TableCell>
-                      <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
+                        <TableCell align="center">{Compoffdetail.employee_name}</TableCell>
+                        <TableCell align="center">{Compoffdetail.level1_compoffc_status} </TableCell>
+                        <TableCell align="center">{days + 1}</TableCell>
 
-                      <TableCell align="center"><div>
-                        <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px" }} value={Approved}>Approve</button>
-                        <button onClick={() => postManagercompoffcomment1(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px" }} value={Rejeted}>Reject</button>
-                      </div></TableCell>
+                        <TableCell align="center">{Compoffdetail.comment}</TableCell>
+                        <TableCell align="center"><TextField label="  " onChange={(e) => setcomment(e.target.value)} /></TableCell>
+
+                        <TableCell align="center"><div>
+                          <button onClick={() => postManagercompoffcomment(Compoffdetail.id)} style={{ width: "80px" }} value={Approved}>Approve</button>
+                          <button onClick={() => postManagercompoffcomment1(Compoffdetail.id)} style={{ position: "relative", top: 10, width: "80px" }} value={Rejeted}>Reject</button>
+                        </div></TableCell>
                       </> : ''}
                     </TableRow>
                   );
@@ -339,7 +336,7 @@ console.log(Compoffdetails)
               </TableBody>
             </Table>
           </TableContainer>
- 
+
         </div> : ''}
     </div>
   );

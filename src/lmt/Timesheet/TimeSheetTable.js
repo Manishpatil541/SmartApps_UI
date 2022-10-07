@@ -50,10 +50,8 @@ const TimeSheetTable = ({ user }) => {
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
   const [compoffdetails, setCompoffDetails] = React.useState([]);
-  const [totalHrs, setTotalHrs] = React.useState("");
   const [timeSheetData, setTimeSheetData] = React.useState([]);
 
-  console.log(compoffdetails)
   let currentDate = new Date(); // get currentDate date
 
   let first = currentDate.getDate() - currentDate.getDay(); // First day is the day of the month - the day of the week
@@ -117,21 +115,21 @@ const TimeSheetTable = ({ user }) => {
 
     if (date1) {
       _filteredData = _filteredData.filter((item) =>
-        dayjs(item.startdate).isAfter(dayjs(date1) - 1)
+        dayjs(item.week_startd_date).isAfter(dayjs(date1) - 1)
       );
     }
     if (date2) {
       _filteredData = _filteredData.filter((item) =>
-        dayjs(item.enddate).isBefore(dayjs(date2) + 1)
+        dayjs(item.week_end_date).isBefore(dayjs(date2) + 1)
       );
     }
     return _filteredData;
   };
-
+   
   const getTimesheet = () => {
     leaveService
       .getTimesheet()
-      .then((data) => data && data.length > 0 && setFormValues(data));
+      .then((data) => data && data.length > 0 && setFormValues(handleFilterDate(data)));
   };
 
   React.useEffect(() => {
@@ -147,17 +145,17 @@ const TimeSheetTable = ({ user }) => {
 
   React.useEffect(() => {
     getHoliday();
-    getProfile();
+    // getProfile();
   }, []);
 
-  const getProfile = useCallback(() => {
-    if (user) {
-      leaveService
-        .getProfileDetails(user)
-        .then((response) => setProfileDetail(response))
-        .catch((err) => console.error(err));
-    }
-  }, [user]);
+  // const getProfile = useCallback(() => {
+  //   if (user) {
+  //     leaveService
+  //       .getProfileDetails(user)
+  //       .then((response) => setProfileDetail(response))
+  //       .catch((err) => console.error(err));
+  //   }
+  // }, [user]);
 
   React.useEffect(() => {
     leaveService
@@ -277,7 +275,7 @@ const TimeSheetTable = ({ user }) => {
         } else if (Leavedetail.date === mondays1) {
           mondayColor = "#7e57c2";
         } else if (
-          compoffdetails.level1_compoffc_status === "Requested" &&
+          Leavedetail.level1_compoffc_status === "Requested" &&
           dayName === "Monday"
         ) {
           mondayColor = "#f48fb1";
@@ -310,7 +308,6 @@ const TimeSheetTable = ({ user }) => {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-
       var tuesday1 = moment(seconday).format("YYYY-MM-DD");
 
       if (
@@ -365,7 +362,6 @@ const TimeSheetTable = ({ user }) => {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-
       var wednesday1 = moment(thirday).format("YYYY-MM-DD");
 
       if (
@@ -415,7 +411,6 @@ const TimeSheetTable = ({ user }) => {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-
       var thursday1 = moment(fourth).format("YYYY-MM-DD");
 
       if (
@@ -466,7 +461,6 @@ const TimeSheetTable = ({ user }) => {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-
       var friday1 = moment(fifth).format("YYYY-MM-DD");
 
       if (
@@ -509,15 +503,21 @@ const TimeSheetTable = ({ user }) => {
     newFormValues[i][e.target.name] = e.target.value;
     setFormValues(newFormValues);
   };
- 
-  const sum = formValues.reduce(function(sum, element) {
-    const updatedSum = sum +  (element.entry_hour);
-    return updatedSum;
-  }, 0);
 
-  console.log(sum);
-  console.log(formValues);
+  const getTotalHours = (data = []) => {
 
+    if (data.length > 0) {
+      return data.reduce((sum, ele) => {
+    let result = Number(sum) || 0;
+    
+    return result + (Number(ele.entry_hour) || 0)
+      }, 0);
+    }
+   return 0;
+  };
+
+  console.log(formValues)
+  
   const handleDayDataChange = (value, key, index, dt) => {
     setFormValues(
       formValues.map((formValue, i) => {
@@ -539,7 +539,6 @@ const TimeSheetTable = ({ user }) => {
               [key]: value,
             });
           }
-
           return { ...formValue, timesheet_data: timesheet_data };
         } else {
           return formValue;
@@ -601,7 +600,6 @@ const TimeSheetTable = ({ user }) => {
               >
                 project
               </TableCell>
-
               <TableCell
                 align="left"
                 sx={{
@@ -1484,7 +1482,7 @@ const TimeSheetTable = ({ user }) => {
                     }}
                   >
                     {" "}
-                    {totalHrs}
+                    {getTotalHours(element.timesheet_data)}
                   </TableCell>
                   <LineComponent14></LineComponent14>
                   <TableCell

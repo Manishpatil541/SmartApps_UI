@@ -3,26 +3,15 @@ import axios from "../axiosInstance";
 const EMPLOYEE_API_BASE_URL = "api/forget_swipe/Forget_swipe/";
 export default class LeaveService {
 
-  getCompoffDetails = (data) => {
-    return axios
-      .get("api/comp_off/applied_compoff_history/", data)
+  
+  patchCancelForgotSwipe = (id, data) => {
+    return axios.patch(`api/forget_swipe/Forget_swipe/${id}/`,data)
       .then((res) => {
         return res.data;
       });
   };
 
-  getCompoffDetails1 = (data) => {
-    return axios.get("api/comp_off/avail_compoff/", data).then((res) => {
-      return res.data;
-    });
-  };
-  
-  getCompoffavailabelDetails = (data) => {
-    return axios.get("api/comp_off/compoff_availability/", data).then((res) => {
-      return res.data;
-    });
-  };
- 
+   
   getHolidayDetails = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
@@ -50,15 +39,17 @@ export default class LeaveService {
   };
 
   getLeaveOptions = () => {
-    return axios
-      .options("api/leave_application/leave-apply/")
-      .then((response) => {
-        return {
-          options: response.data.actions.POST,
-          default: response.data.default,
-        };
-      });
-  };
+      return axios
+        .options("api/leave_application/leave-apply/")
+        .then((response) => {
+          return {
+            options: response.data.actions.POST,
+            default: response.data.default,
+          };
+        });
+    };
+  
+    
 
   getCompoffOptions = () => {
     return axios.options("api/comp_off/avail_compoff/").then((response) => {
@@ -69,20 +60,8 @@ export default class LeaveService {
     });
   };
 
-  getHolidayOptions = () => {
-    return axios.options("api/holiday/").then((response) => {
-      return {
-        options: response.data.actions.POST,
-        default: response.data.default,
-      };
-    });
-  };
-
-  postCompoff = (data) => {
-    return axios.post("api/comp_off/apply_compoff/", data).then((res) => {
-      return res.data;
-    });
-  };
+  
+  
 
   postAvail = (data) => {
     return axios.post("api/comp_off/avail_compoff/", data).then((res) => {
@@ -107,14 +86,7 @@ export default class LeaveService {
       });
   };
 
-  getCompoffOptions = () => {
-    return axios.options("api/comp_off/avail_compoff/").then((response) => {
-      return {
-        options: response.data.actions.POST,
-        default: response.data.default,
-      };
-    });
-  };
+  
 
   postIntime = (data) => {
     return axios.post("api/forget_swipe/Forget_swipe/", data).then((res) => {
@@ -151,16 +123,8 @@ export default class LeaveService {
       };
     });
   };
-
-  getmanagercompoff = () => {
-    return axios.options("api/comp_off/apply_compoff/").then((response) => {
-      return {
-        options: response.data.actions.POST,
-        default: response.data.default,
-      };
-    });
-  };
-
+  
+  
   patchManagerLeavescomment = (id, data) => {
     return axios
       .patch(`api/leave_application/leave-apply/${id}/`, data)
@@ -176,14 +140,15 @@ export default class LeaveService {
         return res.data;
       });
   };
-
-  patchManagercompoffcomment = (id, data) => {
-    return axios
-      .patch(`api/comp_off/apply_compoff/${id}/`, data)
+   
+  
+  patchManagerLeavecomment = (id, data) => {
+    return axios.patch(`api/leave_application/leave-apply/${id}/`,data)
       .then((res) => {
         return res.data;
       });
   };
+  
 
   patchManagerLeaveApproval = (id, data) => {
     return axios

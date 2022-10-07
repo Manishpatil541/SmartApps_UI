@@ -43,7 +43,6 @@ const mapStateToProps = (state) => {
 };
 const Timesheet = ({ user }) => {
   const [value, setValue] = React.useState(0);
-  const [profileDetail, setProfileDetail] = React.useState({});
 
   var name = "'s data";
 
@@ -53,12 +52,10 @@ const Timesheet = ({ user }) => {
         <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
           <Tabs
             value={value}
-            // onChange={handleChange}
             aria-label="basic tabs example"
           >
             <Tab
               label={user.username + name}
-              //  {...a11yProps(0)}
             />
           </Tabs>
         </Box>

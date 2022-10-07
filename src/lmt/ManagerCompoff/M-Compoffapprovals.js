@@ -2,8 +2,6 @@ import * as React from 'react';
 import PropTypes from 'prop-types';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
-import Box from '@mui/material/Box';
-import Card from "@mui/material/Card";
 import { useState } from "react";
 import MenuItem from "@mui/material/MenuItem";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
@@ -11,10 +9,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField } from "@mui/material";
 import Mcompoffleaveapprovals from "./Mcompoffleaveapprovals"
-import Chip from "@mui/material/Chip";
-import Grid from '@mui/material/Grid';
-
-import LeaveService from "../lmtservices";
+import CompoffService from "../compoff/compoffservice";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -22,10 +17,10 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Container, Typography, Button, FormControl, InputLabel } from "@mui/material";
+import { Container, Typography, Button, FormControl, InputLabel,Grid,Chip,Card,Box } from "@mui/material";
 import moment from "moment";
 import dayjs from 'dayjs'
-import Fuse from "fuse.js";
+ 
 import { ToastContext } from "../../providers/ToastProvider";
 import {  useContext   } from "react";
 function TabPanel(props) {
@@ -61,7 +56,7 @@ function a11yProps(index) {
   };
 }
 
-const leaveService = new LeaveService();
+const compoffservice = new CompoffService();
 export default function Mcompoff() {
 
 
@@ -102,7 +97,7 @@ export default function Mcompoff() {
   };
 
   const getOptions = () => {
-    leaveService
+    compoffservice
       .getmanagercompoff()
       .then((data) => {
         setOptions(data.options);
@@ -117,7 +112,7 @@ export default function Mcompoff() {
 
 
   React.useEffect(() => {
-    leaveService
+    compoffservice
       .getCompoffDetails()
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
