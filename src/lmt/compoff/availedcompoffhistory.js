@@ -1,14 +1,11 @@
-import React, { useState, useEffect } from "react";
-import LeaveService from "../lmtservices";
-import Box from "@mui/material/Box";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import React, { useState, useEffect,useContext } from "react";
+import { ToastContext } from "../../providers/ToastProvider";
 import CompoffService from "./compoffservice";
 import Availcompoff from "./availcompoff";
-import IconButton from "@mui/material/IconButton";
-import Tooltip from "@mui/material/Tooltip";
+import {Box,IconButton,Tooltip} from "@mui/material/";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import ClearIcon from "@mui/icons-material/Clear";
-import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
+
 const compoffservice = new CompoffService();
 let toast='';
 export default function Availedcompoffhistory({ refreshTableData }) {
@@ -34,13 +31,114 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     const date1 = new Date(compOffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
     let total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-  
- 
-    return {
+      return {
       ...compOffDetail,
-       
-    };
+           };
   });
+
+  const postManagercomment = id => {
+    const data = {
+      level1_compoffc_status: "Canceled"
+    };
+  
+    console.log(data);
+    compoffservice.patchCancelcompoffAvail(id, data).then(_ => {
+      return   toast.ShowError("Cancelled!!!!");
+    });
+  };
+  
+  const columns = [
+    {
+      field: "id",
+      headerName: "ID",
+      width: 100,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "from_date",
+      headerName: "From Date",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "to_date",
+      headerName: "To Date",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "leave_type",
+      headerName: "Leave Type",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "total_leaves",
+      headerName: "Total Levaes",
+      width: 180,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "level1_approve_or_reject_by",
+      headerName: "Approve/Rejected By",
+      width: 210,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "level1_compoffc_status",
+      headerName: "Compoff Status",
+      width: 200,
+      headerAlign: "center",
+      align: "center"
+    },
+  
+    {
+      field: "comment",
+      headerName: "Comments",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "Action",
+      headerName: "Action",
+      width: 120,
+      headerAlign: "center",
+      align: "center",
+      renderCell: cellvalues => {
+        const compoffc_status = cellvalues.row.level1_compoffc_status;
+        const id = cellvalues.row.id;
+  
+        if (compoffc_status === "Requested") {
+          return (
+            <Tooltip title="Cancel">
+              <IconButton
+                aria-label="Cancel"
+                onClick={() => postManagercomment(id)}
+              >
+                <ClearIcon />
+              </IconButton>
+            </Tooltip>
+          );
+        }
+        if (compoffc_status === "Approved") {
+          return <p>Approved</p>;
+        }
+        if (compoffc_status === "Rejected") {
+          return <p>Rejected</p>;
+        } else {
+          return <p>Cancelled</p>;
+        }
+      }
+    }
+  ];
+  
   return (
     <>
       <Availcompoff refreshTableData={getList} />
@@ -59,108 +157,5 @@ export default function Availedcompoffhistory({ refreshTableData }) {
       </div>
     </>
   );
-   
-}
- 
-const postManagercomment = id => {
-  const data = {
-    level1_compoffc_status: "Canceled"
-  };
-
-  console.log(data);
-  compoffservice.patchCancelcompoffAvail(id, data).then(_ => {
-    return   toast.ShowError("Cancelled!!!!");
-  });
-};
-
-const columns = [
-  {
-    field: "id",
-    headerName: "ID",
-    width: 100,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "from_date",
-    headerName: "From Date",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "to_date",
-    headerName: "To Date",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "leave_type",
-    headerName: "Leave Type",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "total_leaves",
-    headerName: "Total Levaes",
-    width: 180,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "level1_approve_or_reject_by",
-    headerName: "Approve/Rejected By",
-    width: 210,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "level1_compoffc_status",
-    headerName: "Compoff Status",
-    width: 200,
-    headerAlign: "center",
-    align: "center"
-  },
-
-  {
-    field: "comment",
-    headerName: "Comments",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "Action",
-    headerName: "Action",
-    width: 120,
-    headerAlign: "center",
-    align: "center",
-    renderCell: cellvalues => {
-      const compoffc_status = cellvalues.row.level1_compoffc_status;
-      const id = cellvalues.row.id;
-
-      if (compoffc_status === "Requested") {
-        return (
-          <Tooltip title="Cancel">
-            <IconButton
-              aria-label="Cancel"
-              onClick={() => postManagercomment(id)}
-            >
-              <ClearIcon />
-            </IconButton>
-          </Tooltip>
-        );
-      }
-      if (compoffc_status === "Approved") {
-        return <p>Approved</p>;
-      }
-      if (compoffc_status === "Rejected") {
-        return <p>Rejected</p>;
-      } else {
-        return <p>Cancelled</p>;
-      }
-    }
-  }
-];
+   }
+  

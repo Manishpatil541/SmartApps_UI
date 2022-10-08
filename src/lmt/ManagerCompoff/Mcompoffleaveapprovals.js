@@ -1,39 +1,17 @@
-import * as React from "react";
+import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import Card from "@mui/material/Card";
-import { useState } from "react";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { TextareaAutosize } from "@mui/material";
-import Chip from "@mui/material/Chip";
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Grid from "@mui/material/Grid";
-import TableCell from "@mui/material/TableCell";
-import Table from "@mui/material/Table";
-import TableRow from "@mui/material/TableRow";
-import TableBody from "@mui/material/TableBody";
-import {
-  Container,
-  Typography,
-  TableContainer,
-  TableHead,
-  Button,
-  FormControl
-} from "@mui/material";
-import { InputLabel, MenuItem, Select, TextField } from "@mui/material";
-import Checkbox from "@mui/material/Checkbox";
-import LeaveService from "../lmtservices";
 import moment from "moment";
 import dayjs from "dayjs";
 import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
 import CompoffService from "../compoff/compoffservice";
 import Mangercompofftable from "./Mangercompofftable";
-
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { Select, TextareaAutosize, TextField, Container } from "@mui/material";
+import { FormControl, InputLabel, Grid, Chip, Tab, Box } from "@mui/material";
+import { Tabs, Typography, Button,MenuItem } from "@mui/material";
+import Checkbox from "@mui/material/Checkbox";
+ 
 const compoffservice = new CompoffService();
 export default function Mcompoffleaveapprovals() {
   const [Selectstatus, setStatus] = React.useState("");

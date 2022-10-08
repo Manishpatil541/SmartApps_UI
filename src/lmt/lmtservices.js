@@ -84,16 +84,7 @@ export default class LeaveService {
     });
   };
 
-  // getDataTimesheetOptions = () => {
-  //   return axios
-  //     .options("api/timesheet/TimesheetData/")
-  //     .then((response) => {
-  //       return {
-  //         options: response.data.actions.POST,
-  //         default: response.data.default,
-  //       };
-  //     });
-  // };
+  
 
   patchManagerLeavescomment = (id, data) => {
     return axios

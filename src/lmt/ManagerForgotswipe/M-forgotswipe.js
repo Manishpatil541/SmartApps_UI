@@ -1,34 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import Link from "@mui/material/Link";
+import MforgotSwipehistory from "./Swipehistory";
+import moment from "moment";
+import dayjs from "dayjs";
+import { ToastContext } from "../../providers/ToastProvider";
+import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import {
-  TextField,
-  Box,
-  Chip,
-  makeStyles,
-  Select,
-  MenuItem,
-  InputLabel,
-  FormControl,
-  Button,
-  Typography,
-  Tooltip,
-  IconButton
-} from "@mui/material";
+import { TextField, Box, Chip, makeStyles, Select } from "@mui/material";
+import { MenuItem, InputLabel, FormControl, Button } from "@mui/material";
+import { Typography, Tooltip, IconButton, Link } from "@mui/material";
 import { display, Stack } from "@mui/system";
-import MforgotSwipehistory from "./Swipehistory";
-import axios from "../../axiosInstance";
-import Paper from "@mui/material/Paper";
-import moment from "moment";
-import dayjs from "dayjs";
 
-import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
-import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 function MForgotSwipe() {
   const [filteredData, setfilteredData] = useState([]);
@@ -61,8 +46,7 @@ function MForgotSwipe() {
   };
 
   const getOptions = () => {
-    ForgotSwipeSevices
-      .getMforgotswipe()
+    ForgotSwipeSevices.getMforgotswipe()
       .then(data => {
         setOptions(data.options);
       })
@@ -74,8 +58,7 @@ function MForgotSwipe() {
   }, []);
 
   function getList() {
-    ForgotSwipeSevices
-      .getfotgotswipe()
+    ForgotSwipeSevices.getfotgotswipe()
       .then(res => setMforgotswipe(res))
       .catch(err => console.error(err));
   }
@@ -109,7 +92,6 @@ function MForgotSwipe() {
     toast.showError("Rejected Succssfull");
   };
 
-  
   return (
     <div>
       <Chip

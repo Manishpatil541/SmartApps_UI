@@ -1,31 +1,39 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import Button from "@mui/material/Button";
-import { styled } from "@mui/material/styles";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogActions from "@mui/material/DialogActions";
-import IconButton from "@mui/material/IconButton";
-import CloseIcon from "@mui/icons-material/Close";
-import Typography from "@mui/material/Typography";
-import MenuItem from "@mui/material/MenuItem";
-import { Select, TextareaAutosize, TextField } from "@mui/material";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import LeaveService from "../lmtservices";
-import AddBoxIcon from "@mui/icons-material/AddBox";
-import Chip from "@mui/material/Chip";
-import Availedcompoffhistory from "./availedcompoffhistory";
-import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
-import moment from "moment";
 import CompoffService from "./compoffservice";
-import Compoffavailability from "./compoffavailability";
+import LeaveService from "../lmtservices";
 import { Toast } from "primereact/toast";
- 
+import { ToastContext } from "../../providers/ToastProvider";
+import CloseIcon from "@mui/icons-material/Close";
+import {
+  IconButton,
+  Card,
+  Box,
+  Typography,
+  Tab,
+  Tabs,
+  Grid,
+  Button,
+  styled,
+  MenuItem,
+  Select,
+  TextareaAutosize,
+  TextField,
+  Chip,
+  DialogContent,
+  DialogTitle,
+  DialogActions,
+  Dialog
+} from "@mui/material";
+import {
+  DateTimePicker,
+  LocalizationProvider,
+  DesktopDatePicker
+} from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import AddBoxIcon from "@mui/icons-material/AddBox";
+import moment from "moment";
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -66,8 +74,6 @@ BootstrapDialogTitle.propTypes = {
 
 const compoffservice = new CompoffService();
 const leaveService = new LeaveService();
- 
- 
 let leavesavailable, total_leaves;
 export default function Availcompoff({ refreshTableData }) {
   const [open, setOpen] = useState(false);
@@ -84,7 +90,7 @@ export default function Availcompoff({ refreshTableData }) {
   const [isSubmit, setIsSubmit] = useState(false);
   const [compOffDetails, setCompoffDetails] = useState([]);
   const [compoffAvalied, setCompoffAvalied] = useState([]);
-  const [holidays, setHolidays] = React.useState([]);
+  const [holidays, setHolidays] = useState([]);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -149,7 +155,7 @@ export default function Availcompoff({ refreshTableData }) {
     getListAvaliedCompof();
   }, []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     leaveService
       .getHolidayDetails("api/holiday/")
       .then(res => setHolidays(res))
@@ -167,35 +173,30 @@ export default function Availcompoff({ refreshTableData }) {
   });
 
   const isOnHoliday = holidayDate.some(date => date === newDate);
- 
 
   const displayErrorDayname = () => {
     toast.current.show({
       severity: "error",
-      summary:
-        "Select Difffernt Date to apply!!!!"
+      summary: "Select Difffernt Date to apply!!!!"
     });
   };
 
-  const displayErrorHoliday= () => {
+  const displayErrorHoliday = () => {
     toast.current.show({
       severity: "error",
-      summary:
-        "You are applying  on holiday"
+      summary: "You are applying  on holiday"
     });
   };
-  const displayErrorCompoff= () => {
+  const displayErrorCompoff = () => {
     toast.current.show({
       severity: "error",
-      summary:
-        "You are already requested compoff on this date"
+      summary: "You are already requested compoff on this date"
     });
   };
-  const displayErrorCompoffAvailable= () => {
+  const displayErrorCompoffAvailable = () => {
     toast.current.show({
       severity: "error",
-      summary:
-        "You don't have any compoff to apply!!!!"
+      summary: "You don't have any compoff to apply!!!!"
     });
   };
   const onSubmitHandle = () => {
@@ -279,7 +280,6 @@ export default function Availcompoff({ refreshTableData }) {
   const validate = values => {
     getList();
     const errors = {};
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
     if (!values.comments) {
       errors.comments = "Comment is required!";
     }

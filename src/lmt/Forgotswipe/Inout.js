@@ -1,27 +1,13 @@
-import * as React from "react";
+import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import Button from "@mui/material/Button";
-import { styled } from "@mui/material/styles";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
+import { ToastContext } from "../../providers/ToastProvider";
+import ForgotSwipeSevice from "./ForgotSwipeSevice";
+import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import { TextareaAutosize, TextField } from "@mui/material";
-import { useState } from "react";
-import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled} from "@mui/material";
+import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
- 
-import Chip from "@mui/material/Chip";
-import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
-import { auto } from "@popperjs/core";
-import ForgotSwipeSevice from "./ForgotSwipeSevice";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -72,7 +58,7 @@ const DEFAULT_ERROR_VALUES = {
 };
 const forgotSwipeSevice = new ForgotSwipeSevice();
 export default function InOuttime({ refresh }) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [swipe_type, setswipe_type] = useState("In and Out");
@@ -83,7 +69,7 @@ export default function InOuttime({ refresh }) {
   const handleClose = () => {
     setOpen(false);
   };
-
+  
   const handleFormValueChange = e => {
     setFormValues({
       ...formValues,
@@ -94,15 +80,15 @@ export default function InOuttime({ refresh }) {
     let isvalid = true;
     let errors = {};
     if (!formValues.intime) {
-      errors.intime = "IN-TIME is Required";
+      errors.intime = "IN-TIME IS REQUIRED!!!!";
       isvalid = false;
     }
     if (!formValues.outtime) {
-      errors.outtime = "OUT-TIME is Required";
+      errors.outtime = "OUT-TIME IS REQUIRED!!!!";
       isvalid = false;
     }
     if (!formValues.comment) {
-      errors.comment = "Comment is Required";
+      errors.comment = "Comment IS REQUIRED!!!!";
       isvalid = false;
     }
 
@@ -170,7 +156,7 @@ export default function InOuttime({ refresh }) {
             boxShadow: "5px 10px 18px #888888",
             padding: 20,
             width: "400px",
-            height: auto
+            height: "auto"
           }}
         >
           <Box

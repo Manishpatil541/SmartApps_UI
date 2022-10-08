@@ -1,17 +1,15 @@
-import React, { useState, useEffect } from "react";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import Box from "@mui/material/Box";
-import CompoffService from "../compoff/compoffservice";
-import { TextField } from "@mui/material";
+import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
-const compoffservice = new CompoffService();
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import CompoffService from "../compoff/compoffservice";
+import { TextField, Box } from "@mui/material";
 
+const compoffservice = new CompoffService();
 function Mangercompofftable() {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
   const [Rejeted, setRejected] = useState("Rejected");
-  const [manager_comment, setcomment] = React.useState("");
+  const [manager_comment, setcomment] = useState("");
   const toast = useContext(ToastContext);
   useEffect(() => {
     compoffservice
@@ -37,7 +35,7 @@ function Mangercompofftable() {
       manager_comment: manager_comment,
       level1_compoffc_status: Approved
     };
-    console.log("data", data);
+    console.log(data);
     compoffservice.patchManagercompoffcomment(id, data).then(_ => {
       setcomment("");
     });
@@ -49,7 +47,7 @@ function Mangercompofftable() {
       manager_comment: manager_comment,
       level1_compoffc_status: Rejeted
     };
-    console.log("data", data);
+    console.log(data);
     compoffservice.patchManagercompoffcomment(id, data).then(_ => {
       setcomment("");
     });
@@ -94,8 +92,8 @@ function Mangercompofftable() {
     },
     {
       field: "Total_Leavs",
-      headerName: "  Total Leavs",
-      width: 140,
+      headerName: "Total Leaves",
+      width: 160,
       headerAlign: "center",
       align: "center"
     },
@@ -137,7 +135,6 @@ function Mangercompofftable() {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
 
-        console.log("id", id);
         if (value === "Requested") {
           return (
             <>
@@ -169,8 +166,7 @@ function Mangercompofftable() {
       >
         <DataGrid
           components={{
-            Toolbar: GridToolbar,
-             
+            Toolbar: GridToolbar
           }}
           rows={data}
           columns={columns}
