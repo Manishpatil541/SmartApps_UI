@@ -44,16 +44,13 @@ import LeaveAvailability from './leaves/leaveavailability'
 import Swipe from './Forgotswipe/Forgotswipe';
 import Timesheet from "./Timesheet/TimeSheetPage";
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
-import InTime from "./Forgotswipe/intime";
-import Outtime from "./Forgotswipe/Outtime";
-import InOuttime from "./Forgotswipe/Inout";
-import ODD from "./Forgotswipe/Odd";
 import Employeetimesheet from './M-Timesheet/employeetimesheet'
 import { Component } from "react";
 import MForgotSwipe from "./ManagerForgotswipe/M-forgotswipe"
 import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
 import ManiCompoff from "./compoff/maincompoff";
+import Manangercompoff from "./ManagerCompoff/M-Compoffapprovals";
 
 function LmtApp() {
 
@@ -83,6 +80,7 @@ function LmtApp() {
           <Route path="employeetimesheet" element={<Employeetimesheet />} />
           <Route path="MforgotSwipe" element={<MForgotSwipe />} />
           <Route path="leaveHistory" element={<LeaveHistory />} />
+          <Route path="managerCompoff" element={<Manangercompoff />} />
         </Route>
       </Routes>
     </ScopedCssBaseline>

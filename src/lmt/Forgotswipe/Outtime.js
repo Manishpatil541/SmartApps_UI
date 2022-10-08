@@ -20,6 +20,8 @@ import LeaveService from "../lmtservices";
 import Chip from "@mui/material/Chip";
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
+import { auto } from "@popperjs/core";
+import ForgotSwipeSevice from "./ForgotSwipeSevice";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -58,11 +60,19 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired
 };
 
-const leaveService = new LeaveService();
+const DEFAULT_FORM_VALUES = {
+  outtime: "",
+  comment: ""
+};
+const DEFAULT_ERROR_VALUES = {
+  outtime: "",
+  comment: ""
+};
+const forgotSwipeSevice = new ForgotSwipeSevice() ;
 export default function Outtime({ refresh }) {
   const [open, setOpen] = React.useState(false);
-  const [Outtime, setOuttime] = useState(null);
-  const [comment, setcomment] = useState("");
+  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
+  const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [swipe_type, setswipe_type] = useState("Out time");
   const toast = useContext(ToastContext);
   const handleClickOpen = () => {
@@ -71,27 +81,58 @@ export default function Outtime({ refresh }) {
   const handleClose = () => {
     setOpen(false);
   };
-  const handleChange1 = newValue => {
-    setOuttime(newValue);
+
+  const handleFormValueChange = e => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    });
   };
 
+  const FieldError = ({ errorText = "" }) => {
+    if (errorText) {
+      return <p style={{ color: "red" }}>{errorText}</p>;
+    }
+    return null;
+  };
+  const validateFrom = () => {
+    let isvalid = true;
+    let errors = {};
+    if (!formValues.outtime) {
+      errors.outtime = "OUT-TIME is Required";
+      isvalid = false;
+    }
+    if (!formValues.comment) {
+      errors.comment = "Comment is Required";
+      isvalid = false;
+    }
+    setErrorValues(errors);
+    return isvalid;
+  };
   const onSubmitHandle = () => {
-    const data = {
-      outtime: Outtime,
-      swipe_type: swipe_type,
-      user_comment: comment
-    };
-    leaveService.postOuttime(data).then(_ => {
-      setOpen("");
-      setOuttime("");
-      setcomment("");
-      refresh();
-    });
-    toast.showSuccess("Out Time Applied Succssfully");
+    if (validateFrom()) {
+      const data = {
+        outtime: formValues.outtime,
+        swipe_type: swipe_type,
+        user_comment: formValues.comment
+      };
+      forgotSwipeSevice
+        .postOuttime(data)
+        .then(_ => {
+          setOpen("");
+          refresh();
+          setFormValues(DEFAULT_FORM_VALUES);
+          toast.showSuccess("Out Time Applied Succssfully");
+        })
+        .catch(err => {
+          console.error(err);
+        });
+    }
   };
   const handleClickClose = () => {
     setOpen(false);
   };
+
   return (
     <div>
       <Button
@@ -121,7 +162,9 @@ export default function Outtime({ refresh }) {
             padding: "20px 5px",
             margin: "0 auto",
             boxShadow: "5px 10px 18px #888888",
-            padding: 20
+            padding: 20,
+            width: "400px",
+            height: auto
           }}
         >
           <Box
@@ -154,26 +197,30 @@ export default function Outtime({ refresh }) {
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label=" OUT-TIME "
-                value={Outtime}
-                // onChange={(e) => setIntime(e.target.value)}
-                onChange={handleChange1}
+                label="OUT-TIME"
+                value={formValues.outtime}
+                onChange={value =>
+                  handleFormValueChange({
+                    target: { name: "outtime", value: value }
+                  })
+                }
                 renderInput={params => <TextField size="small" {...params} />}
-                required
               />
+              <FieldError errorText={errorValues.outtime} />
             </LocalizationProvider>
 
             <Typography>COMMENT</Typography>
             <TextareaAutosize
-              label="Hardware Requirement"
-              aria-label="minimum height"
               minRows={3}
-              //   placeholder="Hardware Requirement"
               style={{ width: "96%" }}
               variant="outlined"
-              value={comment}
-              onChange={e => setcomment(e.target.value)}
+              name="comment"
+              value={formValues.comment}
+              onChange={handleFormValueChange}
             />
+            <FieldError key="comment" errorText={errorValues.comment} />
+            <FieldError key="formError" errorText={errorValues.formError} />
+
             <Button
               style={{
                 color: "white",
