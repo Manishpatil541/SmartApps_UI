@@ -13,22 +13,15 @@ import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import MenuItem from "@mui/material/MenuItem";
-import Reporthistory from './reporthistory'
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Typography from "@mui/material/Typography"
 import Box from '@mui/material/Box';
 import LeaveService from "../lmtservices";
 import Fuse from "fuse.js";
 import dayjs from "dayjs";
+import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 
 const leaveService = new LeaveService();
 export default function Leavereports() {
-    const [Fromdate, setFormdate] = useState(null);
+    const [Fromdate, setFromdate] = useState(null);
     const [Todate, setTodate] = useState(null);
     const [age, setAge] = React.useState('');
     // const [Leavedetails, setLeaveDetails] = React.useState([]);
@@ -47,14 +40,6 @@ export default function Leavereports() {
   //     .catch((err) => console.error(err));
   // }, []);
 
-  const handleChange2 = (newValue) => {
-    setFormdate(newValue);
-
-  };
-
-  const handleChange3 = (newValue) => {
-    setTodate(newValue);
-  };
 
   const getOptions = () => {
     leaveService
@@ -71,7 +56,7 @@ export default function Leavereports() {
 
   function getList() {
     leaveService
-      .getmanagerleaves("api/leave_application/leave-apply/")
+      .getmanagerleaves("api/leave_application/leave-history/")
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
 
@@ -82,6 +67,20 @@ export default function Leavereports() {
     getList();
 
   }, []);
+  const leaveDetailsData = React.useMemo(() => {
+    return mleavedetails.map((d) => {
+      let total =
+        (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
+
+      if (d.leave === "Halfday_Leave") {
+        total = 0.5;
+      }
+      return {
+        ...d,
+        total: total,
+      };
+    });
+  }, [mleavedetails]);
 
   const handleFilterDate = () => {
     let _filteredData = mleavedetails;
@@ -129,9 +128,7 @@ export default function Leavereports() {
                   size="small"
                   label="From Date"
                   value={Fromdate}
-                  
-                  // onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange2}
+                  onChange={(e) => setFromdate(e.target.value)}
                   renderInput={(params) => <TextField style={{width:"220px"}} size="small"{...params} />}
                   required
                 />
@@ -145,8 +142,7 @@ export default function Leavereports() {
                   size="small"
                   label="To Date"
                   value={Todate}
-                  // onChange={(e) => setTodate(e.target.value)}
-                  onChange={handleChange3}
+                  onChange={(e) => setTodate(e.target.value)}
                   renderInput={(params) => <TextField style={{width:"220px"}}  size="small"{...params} />}
                   required
                 />
@@ -168,11 +164,11 @@ export default function Leavereports() {
               onChange={(e) => setAge(e.target.value)} 
             >
         
-        {options.leave_status.choices.map((name) => (
+        {/* {options.leave_status.choices.map((name) => (
                   <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
-                ))}
+                ))} */}
               </Select>
           </FormControl>
 
@@ -208,7 +204,7 @@ export default function Leavereports() {
                        top:"6px"
                     }}>Search</Button>
         </Grid>
-        <Grid item xs={12} sm={8} xl={1} lg={2}>
+        {/* <Grid item xs={12} sm={8} xl={1} lg={2}>
         <Button  
                     //  onClick={()=>setEnable(!enable)}  
                       style={{
@@ -218,110 +214,102 @@ export default function Leavereports() {
                        backgroundColor:"#20ad96",
                        top:"6px"
                     }}>Generate Excel Report</Button>
-        </Grid>
+        </Grid> */}
       </Grid>
     </Box>
     
-    {enable === true ?
-    <div style={{top:"80px",
-       position:"relative"}} className="table2">
-     <TableContainer component={Paper} className="table" >
-        
-        <Table>
-          <TableHead>
-            <TableRow style={{ backgroundColor: "#eceff1" }}>
-               
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                From Date
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                To Date
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-               Leave Requested By
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-               Employee Id
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Leave Type
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-               Leave Status
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-               Total
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                User Comment
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Leave Ava
-              </TableCell>
-              
-            </TableRow>
-          </TableHead>
-           <TableBody>
-           {filteredData.map((Leavedetail) => {
-             const  date = new Date(Leavedetail.from_date);
-             const date1 = new Date(Leavedetail.to_date);
-              var total_seconds = Math.abs(date1- date) / 1000;  
-              var days_difference = Math.floor (total_seconds / (60 * 60 * 24)); 
-                       return(
-                        <TableRow>
-                          {age===Leavedetail.leave_status  ?<> 
-                            <TableCell sx={{ fontSize: "16px"  }}>{Leavedetail.from_date}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >Jnanesh</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}  >T60095</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_type}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.leave_status}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>{days_difference+1}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>{Leavedetail.comment}</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
-                            </>  :''}
-                            </TableRow>
-                       )
-                            })}
-                     </TableBody> 
-          </Table>
-          </TableContainer>
-          </div> : ''}
-     <Button  variant="outlined"  style={{borderColor:"green",position:"relative",top:"100px ",left:"340px"}}>Approve Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 100px",left:"360px"}}   >Reject Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 100px",left:"380px"}  } >Select All</Button>
-  
- 
-   </div>
-
-      
+            <Box
+              sx={{
+                height: 400,
+                width: "88%",
+                position: "relative",
+                top: "90px",
+              }}
+            >
+              {enable === true ?
+              <DataGrid
+                rows={leaveDetailsData}     
+                columns={columns}
+                pageSize={10}
+                rowsPerPageOptions={[5]}
+                components={{ Toolbar: GridToolbar }}
+              />
+              : ''}
+            </Box>
+          </div>
     )
 }
+const columns = [
+  {
+    field: "from_date",
+    headerName: "   From Date",
+    width: 280,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "to_date",
+    headerName: "To Date",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+ 
+  {
+    field: "employee_name",
+    headerName: " Leave Requested By",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "id",
+    headerName: "Employee Id",
+    width: 120,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "leave_type",
+    headerName: " Leave Type",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
 
+  {
+    field: "leave_status",
+    headerName: " Leave Status",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "total",
+    headerName: "Total",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "comment",
+    headerName: "user Comment",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "3",
+    headerName: " Leave Avail",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+];
+
+     {/* <Button  variant="outlined"  style={{borderColor:"green",position:"relative",top:"100px ",left:"340px"}}>Approve Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 100px",left:"360px"}}   >Reject Selected</Button>
+    <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 100px",left:"380px"}  } >Select All</Button> */}
+  
+ 
+   

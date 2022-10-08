@@ -9,86 +9,58 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField } from "@mui/material";
 import Button from "@mui/material/Button";
-import { styled } from "@mui/material/styles";
 import Paper from "@mui/material/Paper";
 import Grid from "@mui/material/Grid";
-import Chip from "@mui/material/Chip";
-import {
-  Container,
-  TableContainer,
-  TableHead,
-  FormControl,
-} from "@mui/material";
+import { FormControl } from "@mui/material";
 import { InputLabel } from "@mui/material";
-import Approvalhistory from "./approvalhistory";
 import LeaveService from "../lmtservices";
 import moment from "moment";
-import dayjs from "dayjs";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableRow from "@mui/material/TableRow";
-import {  useContext   } from "react";
+import { useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
+import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
+
 const leaveService = new LeaveService();
 export default function Approvalleave() {
-  const [query, setQuery] = React.useState("");
   const [Fromdate, setFromdate] = useState(null);
   const [Todate, setTodate] = useState(null);
   const [projectName, setProjectName] = React.useState("");
   const [value, setValue] = React.useState(0);
   const [enable, setEnable] = React.useState(false);
   const [mleavedetails, setMLeavedetails] = React.useState([]);
-  // const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Approved, setApproved] = React.useState("Approved");
   const [Rejeted, setRejected] = React.useState("Rejected");
   const toast = useContext(ToastContext);
+  const [searchField, setSearchField] = useState("");
   const [manager_comment, setcomment] = React.useState("");
-  
-  const [filteredData, setfilteredData] = React.useState([]);
-  
+
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
   });
 
-  const handleChange1 = (newValue) => {
-    setFromdate(newValue);
-  };
-
-  const handleChange2 = (newValue) => {
-    setTodate(newValue);
-  };
-
- 
- 
   const postManagercomment = (id) => {
     const data = {
-  manager_comment: manager_comment,
-  leave_status: Approved ,
-};
+      manager_comment: manager_comment,
+      leave_status: Approved,
+    };
 
-console.log(data)
-leaveService
-  .patchManagerLeavecomment(id, data)
-  .then((_) => {
-    setcomment("");
-  })
-  toast.showSuccess("Approved Succssfull");
-};
+    console.log(data);
+    leaveService.patchManagerLeavecomment(id, data).then((_) => {
+      setcomment("");
+    });
+    toast.showSuccess("Approved Succssfull");
+  };
   const postManagercomment1 = (id) => {
     const data = {
-  manager_comment: manager_comment,
-  leave_status: Rejeted ,
-};
+      manager_comment: manager_comment,
+      leave_status: Rejeted,
+    };
 
-console.log(data)
-leaveService
-  .patchManagerLeavecomment(id, data)
-  .then((_) => {
-    setcomment("");
-  })
-  toast.showError("Rejected Succssfull");
-};
+    console.log(data);
+    leaveService.patchManagerLeavecomment(id, data).then((_) => {
+      setcomment("");
+    });
+    toast.showError("Rejected Succssfull");
+  };
 
   const getOptions = () => {
     leaveService
@@ -108,12 +80,28 @@ leaveService
       .getmanagerleaves("api/leave_application/leave-history/")
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
-}
+  }
 
   React.useEffect(() => {
     getList();
-
   }, []);
+
+  const leaveDetailsData = React.useMemo(() => {
+    return mleavedetails.map((d) => {
+      let total =
+        (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
+
+      if (d.leave === "Halfday_Leave") {
+        total = 0.5;
+      }
+      return {
+        ...d,
+        total: total,
+      };
+    });
+  }, [mleavedetails]);
+
+  console.log(" leaveDetailsData", leaveDetailsData);
 
   return (
     <div>
@@ -124,10 +112,9 @@ leaveService
               id="outlined-basic"
               label="Fristname/Id"
               variant="outlined"
-               
+              onChange={(e) => setSearchField(e.target.value)}
             />
           </Grid>
-           
 
           <Grid
             item
@@ -144,8 +131,7 @@ leaveService
                 size="small"
                 label="From Date"
                 value={Fromdate}
-                // onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange1}
+                onChange={(e) => setFromdate(e.target.value)}
                 renderInput={(params) => (
                   <TextField
                     style={{ width: "220px" }}
@@ -172,8 +158,7 @@ leaveService
                 size="small"
                 label="To Date"
                 value={Todate}
-                // onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange2}
+                onChange={(e) => setTodate(e.target.value)}
                 renderInput={(params) => (
                   <TextField
                     style={{ width: "220px" }}
@@ -204,11 +189,10 @@ leaveService
                 size="small"
                 onChange={(e) => setProjectName(e.target.value)}
               >
-                {options.leave_status.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
+                <MenuItem>Requested</MenuItem>
+                <MenuItem>Approved</MenuItem>
+                <MenuItem>Rejected</MenuItem>
+                <MenuItem>Cancelled</MenuItem>
               </Select>
             </FormControl>
           </Grid>
@@ -228,13 +212,12 @@ leaveService
                 label="Select Employee"
                 size="small"
                 // onChange={(e) => setProjectName(e.target.value)}
-              >
-                </Select>
+              ></Select>
             </FormControl>
           </Grid>
           <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search">
             <Button
-                  onClick={() => setEnable(!enable)}
+              onClick={() => setEnable(!enable)}
               style={{
                 color: "white",
                 position: "relative",
@@ -248,143 +231,137 @@ leaveService
         </Grid>
       </Box>
 
-      {enable === true ?
-      
-      <div  style={{top:"80px",
-       position:"relative"}} className="table2">
- 
-      {/* <Box className="table1">      */}
-     <TableContainer component={Paper}  className="table" >
-        
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHead>
-            <TableRow style={{ backgroundColor: "#eceff1" }}>
-            <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-             ID
-             </TableCell>
-                <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-             Select
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px", }}
-              >
-                From Date
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
-              >
-                To Date
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
-              >
-               Leave Requested By
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" ,}}
-              >
-                Employee ID
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
-              >
-               Leave Type
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-               Leave Status
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px", }}
-              >
-                Total
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
-              >
-                user Comment
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
-              >
-                Leave Avail
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px", }}
-              >
-                Manager Comment
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px",}}
-              >
-                Action
-              </TableCell>
-            </TableRow>
-          </TableHead>
-           <TableBody>
-           {mleavedetails.map((Leavedetail) => {
-             const  date = new Date(Leavedetail.from_date);
-             const date1 = new Date(Leavedetail.to_date);
-              var total_seconds = Math.abs(date1- date) / 1000;  
-              var days_difference = Math.floor (total_seconds / (60 * 60 * 24));  
-              
-              console.log(projectName)
-              console.log(Leavedetail.leave_status)
-              console.log(Leavedetail.id)
-                       return(
-                        <TableRow>
-                          {projectName===Leavedetail.leave_status  ?<> 
-                    
-                            <TableCell align="center" sx={{ fontSize: "16px"  }}>{Leavedetail.id}</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }} >1</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }} >{Leavedetail.from_date}</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }}  >{Leavedetail.employee_name}</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }}>{Leavedetail.id}</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }}>{Leavedetail.leave_type}</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }}>{Leavedetail.leave_status}</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }}>{days_difference+1}</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }}>{Leavedetail.comment}</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }}>3</TableCell>
-                            <TableCell align="center" sx={{ fontSize: "16px" }}><TextField label="comment"  onChange={(e) => setcomment(e.target.value)}/></TableCell>
-                           <TableCell>
-                            <div>
-                              <button onClick={() => postManagercomment(Leavedetail.id)} style={{ width: "80px",position:"relative",left:"40px" }} value={Approved}>Approve</button>
-                              <button onClick={() => postManagercomment1(Leavedetail.id)} style={{ position: "relative", top: 10, width: "80px",left:"40px"  }}value={Rejeted}>Reject</button>
-                          
-                                 </div>
-                          </TableCell>
-                          </>  :''}
-                            </TableRow>
-                            )
-                               })}
-                     </TableBody> 
-          </Table>
-          </TableContainer>
-          </div> : ''}
- 
-     <Button  variant="outlined"  style={{borderColor:"green",position:"relative",top:"90px ",left:"340px"}}>Approve Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 90px",left:"360px"}}   >Reject Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 90px",left:"380px"}} >Select All</Button>
-  
-      </div>
+      <Box
+        sx={{
+          height: 400,
+          width: "88%",
+          position: "relative",
+          top: "90px",
+        }}
+      >
+        {enable === true ? (
+          <DataGrid
+            rows={leaveDetailsData}
+            columns={columns}
+            pageSize={10}
+            rowsPerPageOptions={[5]}
+            components={{ Toolbar: GridToolbar }}
+            checkboxSelection
+          />
+        ) : (
+          ""
+        )}
+      </Box>
+    </div>
   );
 }
+const columns = [
+  {
+    field: "from_date",
+    headerName: "   From Date",
+    width: 280,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "to_date",
+    headerName: "To Date",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "employee_name",
+    headerName: " Leave Requested By",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "id",
+    headerName: "Employee Id",
+    width: 120,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "leave_type",
+    headerName: " Leave Type",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+
+  {
+    field: "leave_status",
+    headerName: " Leave Status",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "total",
+    headerName: "Total",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "comment",
+    headerName: "user Comment",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "3",
+    headerName: " Leave Avail",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "requstedLeave",
+    headerName: "Manager Comment",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+    renderCell: (cellvalues) => {
+      const status = cellvalues.row.leave_status;
+      if (status === "Requested") {
+        return <TextField />;
+      }
+
+      if (status === "Approved") {
+        return <p>manager_comment</p>;
+      }
+    },
+  },
+  {
+    field: "Action",
+    headerName: " Action",
+    width: 140,
+    headerAlign: "center",
+    align: "center",
+    renderCell: (cellvalues) => {
+      const value = cellvalues.row.leave_status;
+      const id = cellvalues.row.id;
+
+      if (value === "Requested") {
+        return (
+          <>
+            <button
+              style={{ width: "80px", position: "relative", right: "6px" }}
+            >
+              Approve
+            </button>
+
+            <button style={{ position: "relative", width: "80px" }}>
+              Reject
+            </button>
+          </>
+        );
+      }
+    },
+  },
+];

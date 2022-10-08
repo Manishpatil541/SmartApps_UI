@@ -47,7 +47,9 @@ const postManagercomment = (id) => {
   };
 
   console.log(data);
-  leaveService.patchManagerLeavecomment(id, data).then((_) => {});
+  leaveService.patchManagerLeavecomment(id, data) .then((_) => {
+    return alert("Cancelled")
+  })
 };
 
 const columns = [
@@ -115,13 +117,13 @@ const columns = [
     headerName: "Action",
     renderCell: (cellvalues) => {
       const a = cellvalues.row.leave_status;
-
+      const id = cellvalues.row.id;
       if (a === "Requested") {
         return (
           <Tooltip title="Cancel">
             <IconButton
               aria-label="Cancel"
-              onClick={() => postManagercomment(window.id)}
+              onClick={() => postManagercomment(id)}
             >
               <ClearIcon />
             </IconButton>

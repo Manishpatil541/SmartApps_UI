@@ -4,6 +4,7 @@ import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
 import Fullday from "./fullday";
+import Approvalleave from "../M-Employee leaves/approvalleave";
 
 const leaveService = new LeaveService();
 let requstedLeave,
@@ -52,15 +53,16 @@ export default function LeaveAvailability() {
  
     if (Leavedetail.leave_type_leave === "Earned leave") {
       totalleaves = 16;
-      const date = new Date();
-     date.setMonth(date.getMonth()+1)
+  //     const date = new Date();
+  //    date.setMonth(date.getMonth()+1)
+  //    console.log("date",date)
     
       
-   if(new Date('09-02-2022'))
-   {
-    available = Leavedetail.available_leaves+1;
-    console.log("ssdd",date )
-   }
+  //  if(new Date())
+  //  {
+  //   available = Leavedetail.available_leaves+1;
+  //   console.log("ssdd",date )
+  //  }
       
      available = Leavedetail.available_leaves - approvedLeaves - requestedLeaves;
       requstedLeave = requestedLeaves;
@@ -135,10 +137,9 @@ export default function LeaveAvailability() {
       available,
       requstedLeave,
     };
-    <Fullday name={available}></Fullday>
   });
-
-  // console.log(data)
+{/* <Approvalleave name={available}/> */}
+console.log("data",data)
   return (
     <>
       <Box

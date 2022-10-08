@@ -78,7 +78,6 @@ const postManagercomment = (id) => {
     .then((_) => {
       return alert("Cancelled")
     })
-
 };
 
 

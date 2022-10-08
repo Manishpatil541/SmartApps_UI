@@ -25,7 +25,6 @@ import {
   FormControl,
 } from "@mui/material";
 import { InputLabel } from "@mui/material";
-import Approvalhistory from "./approvalhistory";
 import Stack from '@mui/material/Stack';
 import Approvalleave from './approvalleave'
 
@@ -64,27 +63,10 @@ function a11yProps(index) {
 
 export default function Leaveapproval() {
   const [value, setValue] = React.useState(0);
-  const [Fromdate, setFromdate] = useState(null);
-  const [Todate, setTodate] = useState(null);
-  const [age, setAge] = React.useState('');
-  const [projectName, setProjectName] = React.useState("");
-
-  const handleChange1 = (event) => {
-    setAge(event.target.value);
-  };
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
-  const handleChange3 = (newValue) => {
-    setFromdate(newValue);
-  };
-
-  const handleChange4 = (newValue) => {
-    setTodate(newValue);
-  };
-
 
   return (
     <Box  

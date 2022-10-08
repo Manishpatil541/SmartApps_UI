@@ -257,6 +257,7 @@ export default function Fullday() {
   if(leaveType==='Earned leave')
   {
     EarnedLeave = leavedetail.available_leaves-requestedLeaves-approvedLeaves;
+    console.log(EarnedLeave)
   }
   if(leaveType==='Optional leave')
   {
@@ -264,6 +265,13 @@ export default function Fullday() {
   }
 });
 
+
+const fromdate1 = new Date(formValues.fromDate);
+const todate1 = new Date(formValues.toDate);
+const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
+const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
+ 
+console.log("dfdf",total_leavess)
   const handleSubmit = () => {
 
     const isOnHoliday = holidayDate.some(date => date === newDate);
@@ -283,7 +291,7 @@ export default function Fullday() {
       {
         toast.showError("select other day because you are choosing holiday date")
       }
-     else if (isvalid && EarnedLeave>=1 || casualLeave>=1 || OptionalLeave>=1)
+     else if (isvalid && (EarnedLeave>=1&& total_leavess<= EarnedLeave )&& (casualLeave>=1&& total_leavess<= casualLeave )   )   
       {
       const data = {
         leave_type: formValues.type,
