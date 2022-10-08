@@ -51,10 +51,34 @@ const TimeSheetTable = ({ user }) => {
   const [profileDetail, setProfileDetail] = React.useState([]);
   const [compoffdetails, setCompoffDetails] = React.useState([]);
   const [timeSheetData, setTimeSheetData] = React.useState([]);
+  const [values, setAge] = React.useState("");
+  const [weeksOptions, setWeeksOptions] = useState([])
+  const [options, setOptions] = useState({
+    project_id: { choices: [] },
+    project_code_assign_id: { choices: [] },
+    project_part_id: { choices: [] },
+    activity: { choices: [] },
+    status: { choices: [] },
+  });
+  console.log(options)
+  console.log(weeksOptions)
+  // const [options, setOptions] = useState({
+  //   project_id: { choices: [] },
+  //   project_code_assign_id: { choices: [] },
+  //   project_part_id: { choices: [] },
+  //   activity: { choices: [] },
+  //   status: { choices: [] },
+  // });
+
+  const handleChange = (event) => {
+    setWeeksOptions(event.target.value);
+  };
 
   let currentDate = new Date(); // get currentDate date
+  console.log(currentDate)
 
   let first = currentDate.getDate() - currentDate.getDay(); // First day is the day of the month - the day of the week
+  
   let firstday = new Date(currentDate.setDate(first + 1)).toUTCString();
 
   let seconday = new Date(currentDate.setDate(first + 2)).toUTCString();
@@ -125,11 +149,14 @@ const TimeSheetTable = ({ user }) => {
     }
     return _filteredData;
   };
-   
+
   const getTimesheet = () => {
     leaveService
       .getTimesheet()
-      .then((data) => data && data.length > 0 && setFormValues(handleFilterDate(data)));
+      .then(
+        (data) =>
+          data && data.length > 0 && setFormValues(handleFilterDate(data))
+      );
   };
 
   React.useEffect(() => {
@@ -171,13 +198,6 @@ const TimeSheetTable = ({ user }) => {
       .catch((err) => console.error(err));
   }
 
-  const [options, setOptions] = useState({
-    project_id: { choices: [] },
-    project_code_assign_id: { choices: [] },
-    project_part_id: { choices: [] },
-    activity: { choices: [] },
-    status: { choices: [] },
-  });
 
   const handleSubmit = () => {
     formValues.map((data) => {
@@ -505,19 +525,18 @@ const TimeSheetTable = ({ user }) => {
   };
 
   const getTotalHours = (data = []) => {
-
     if (data.length > 0) {
       return data.reduce((sum, ele) => {
-    let result = Number(sum) || 0;
-    
-    return result + (Number(ele.entry_hour) || 0)
+        let result = Number(sum) || 0;
+
+        return result + (Number(ele.entry_hour) || 0);
       }, 0);
     }
-   return 0;
+    return 0;
   };
 
-  console.log(formValues)
-  
+  // console.log(formValues);
+
   const handleDayDataChange = (value, key, index, dt) => {
     setFormValues(
       formValues.map((formValue, i) => {
@@ -569,7 +588,6 @@ const TimeSheetTable = ({ user }) => {
   let removeFormFields = (i) => {
     let newFormValues = [...formValues];
     newFormValues.splice(i, 1);
-
     setFormValues(newFormValues);
   };
 
@@ -581,8 +599,72 @@ const TimeSheetTable = ({ user }) => {
     return null;
   };
 
+  React.useEffect(() => {
+    setWeeksOptions(getWeeksInMonth(2022, 9))
+  }, []);
+
+  function getWeeksInMonth(year, month){
+         let monthStart     = moment().year(year).month(month).date(1);
+         let monthEnd       = moment().year(year).month(month).endOf('month');
+         let numDaysInMonth = moment().year(year).month(month).endOf('month').date();
+
+         //calculate weeks in given month
+         let weeks      = Math.ceil((numDaysInMonth + monthStart.day()) / 7);
+         let weekRange  = [];
+         let weekStart = moment().year(year).month(month).date(1);
+         let i=0;
+
+         while(i<weeks){
+             let weekEnd   = moment(weekStart);
+
+             if(weekEnd.endOf('week').date() <= numDaysInMonth && weekEnd.month() == month) {
+                 weekEnd = weekEnd.endOf('week').format('LL');
+             }else{
+                 weekEnd = moment(monthEnd);
+                 weekEnd = weekEnd.format('LL')
+             }
+
+             weekRange.push({
+                 'weekStart': weekStart.format('LL'),
+                 'weekEnd': weekEnd
+             });
+
+             weekStart = weekStart.weekday(7);
+             i++;
+         }
+
+         return weekRange;
+     }
+
+      // setWeeksOptions(getWeeksInMonth(2022, 9))
+      // {options.project_id.choices.map((name) => (
+      //   <MenuItem key={name.value} value={name.value}>
+      //     {name.display_name}
+      //   </MenuItem>
+      // ))}
   return (
     <div style={{ top: "30px", position: "relative", alignContent: "center" }}>
+      <FormControl size="small" sx={{ width: "200px" }}>
+        <InputLabel id="demo-simple-select-label">Select Week</InputLabel>
+        <Select
+          labelId="demo-simple-select-label"
+          id="demo-simple-select"
+          value={weeksOptions.weekStart}
+          size="small"
+          label="Select Week"
+          onChange={handleChange}
+        >
+          {weeksOptions.map((name, id) => (
+            <MenuItem key={id}> 
+            {name.weekStart}
+              </MenuItem>
+
+          ))}
+          {/* <MenuItem value={10}>03-Oct to 09-Oct</MenuItem>
+          <MenuItem value={20}>10-Oct to 16-Oct</MenuItem>
+          <MenuItem value={30}>17-Oct to 23-Oct</MenuItem> */}
+        </Select>
+      </FormControl>
       <TableContainer
         component={Paper}
         sx={{ width: "1750px" }}

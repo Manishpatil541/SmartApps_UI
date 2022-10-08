@@ -315,9 +315,6 @@ function ProjectReport() {
               />
             </FormControl> 
           </Grid>
-
-         
-
           <Grid item xs={2}>
             <FormControl fullWidth size="small">
               <LocalizationProvider dateAdapter={AdapterDateFns}>
