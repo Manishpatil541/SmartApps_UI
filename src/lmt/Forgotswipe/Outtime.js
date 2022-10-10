@@ -1,35 +1,37 @@
-import * as React from 'react';
-import PropTypes from 'prop-types';
-import Button from '@mui/material/Button';
-import { styled } from '@mui/material/styles';
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
+import * as React from "react";
+import PropTypes from "prop-types";
+import Button from "@mui/material/Button";
+import { styled } from "@mui/material/styles";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import IconButton from "@mui/material/IconButton";
+import CloseIcon from "@mui/icons-material/Close";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import { TextareaAutosize, TextField } from "@mui/material";
-import { useState } from 'react';
-import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { useState } from "react";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import LeaveService from "../lmtservices";
-import Chip from '@mui/material/Chip';
+import Chip from "@mui/material/Chip";
 import { ToastContext } from "../../providers/ToastProvider";
-import {  useContext   } from "react"; 
+import { useContext } from "react";
+import { auto } from "@popperjs/core";
+import ForgotSwipeSevice from "./ForgotSwipeSevice";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-  '& .MuiDialogContent-root': {
-    padding: theme.spacing(2),
+  "& .MuiDialogContent-root": {
+    padding: theme.spacing(2)
   },
-  '& .MuiDialogActions-root': {
-    padding: theme.spacing(1),
-  },
+  "& .MuiDialogActions-root": {
+    padding: theme.spacing(1)
+  }
 }));
 
-const BootstrapDialogTitle = (props) => {
+const BootstrapDialogTitle = props => {
   const { children, onClose, ...other } = props;
 
   return (
@@ -40,10 +42,10 @@ const BootstrapDialogTitle = (props) => {
           aria-label="close"
           onClick={onClose}
           sx={{
-            position: 'absolute',
+            position: "absolute",
             right: 8,
             top: 8,
-            color: (theme) => theme.palette.grey[500],
+            color: theme => theme.palette.grey[500]
           }}
         >
           <CloseIcon />
@@ -55,15 +57,22 @@ const BootstrapDialogTitle = (props) => {
 
 BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
-  onClose: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired
 };
 
- 
-const leaveService = new LeaveService();
-export default function Outtime() {
+const DEFAULT_FORM_VALUES = {
+  outtime: "",
+  comment: ""
+};
+const DEFAULT_ERROR_VALUES = {
+  outtime: "",
+  comment: ""
+};
+const forgotSwipeSevice = new ForgotSwipeSevice() ;
+export default function Outtime({ refresh }) {
   const [open, setOpen] = React.useState(false);
-  const [Outtime,setOuttime]= useState(null);
-  const [comment, setcomment] = useState("");
+  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
+  const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [swipe_type, setswipe_type] = useState("Out time");
   const toast = useContext(ToastContext);
   const handleClickOpen = () => {
@@ -72,103 +81,165 @@ export default function Outtime() {
   const handleClose = () => {
     setOpen(false);
   };
-  const handleChange1 = (newValue) => {
-    setOuttime(newValue);
+
+  const handleFormValueChange = e => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    });
   };
 
-  
+  const FieldError = ({ errorText = "" }) => {
+    if (errorText) {
+      return <p style={{ color: "red" }}>{errorText}</p>;
+    }
+    return null;
+  };
+  const validateFrom = () => {
+    let isvalid = true;
+    let errors = {};
+    if (!formValues.outtime) {
+      errors.outtime = "OUT-TIME is Required";
+      isvalid = false;
+    }
+    if (!formValues.comment) {
+      errors.comment = "Comment is Required";
+      isvalid = false;
+    }
+    setErrorValues(errors);
+    return isvalid;
+  };
   const onSubmitHandle = () => {
-    const data = {
-      outtime:Outtime,
-      swipe_type:swipe_type,
-      user_comment: comment
-    };
-    leaveService
-      .postOuttime(data)
-      .then((_) => {
-        setOpen("");
-        setOuttime("");
-        setcomment("");
-      })
-      toast.showSuccess("Out Time Applied Succssfully");
+    if (validateFrom()) {
+      const data = {
+        outtime: formValues.outtime,
+        swipe_type: swipe_type,
+        user_comment: formValues.comment
+      };
+      forgotSwipeSevice
+        .postOuttime(data)
+        .then(_ => {
+          setOpen("");
+          refresh();
+          setFormValues(DEFAULT_FORM_VALUES);
+          toast.showSuccess("Out Time Applied Succssfully");
+        })
+        .catch(err => {
+          console.error(err);
+        });
+    }
   };
   const handleClickClose = () => {
     setOpen(false);
   };
+
   return (
     <div>
-           <Button    
-           style={{height:"40px",
-         
-           position:"relative",
-           width:"180px",
-            whiteSpace:"nowrap",
-           fontFamily: 'Raleway  Regular',
-           fontSize:"20px",
-           color:"white", 
-           backgroundColor:"#57C4BE"}} onClick={handleClickOpen}>
-           OUT-TIME
+      <Button
+        style={{
+          height: "40px",
+
+          position: "relative",
+          width: "180px",
+          whiteSpace: "nowrap",
+          fontFamily: "Raleway  Regular",
+          fontSize: "20px",
+          color: "white",
+          backgroundColor: "#57C4BE"
+        }}
+        onClick={handleClickOpen}
+      >
+        OUT-TIME
       </Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-   
-          <Card
-            style={{ maxWidth: 400, padding: "20px 5px", margin: "0 auto" ,boxShadow:"5px 10px 18px #888888",padding:20}}
-         >
-           <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
+        <Card
+          style={{
+            maxWidth: 400,
+            padding: "20px 5px",
+            margin: "0 auto",
+            boxShadow: "5px 10px 18px #888888",
+            padding: 20,
+            width: "400px",
+            height: auto
+          }}
+        >
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": {
+                m: 0,
+                width: "96%",
+                marginLeft: "1ch",
+                marginTop: "1ch"
+              }
+            }}
+          >
+            <Chip
+              label="OUT-TIME"
+              className="chip"
+              style={{
+                width: "160px",
+                marginLeft: " 120px",
+                fontSize: "20px",
+                position: "relative",
+                right: "44px"
               }}
-            >
-              <Chip label="OUT-TIME"   className="chip" style={{width:"160px",marginLeft:" 120px",fontSize:"20px",position:"relative",right:"44px"}}/>
-             
-              <Typography>OUT-TIME</Typography>
-              
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
+            />
+
+            <Typography>OUT-TIME</Typography>
+
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label=" OUT-TIME "
-                value={Outtime}
-                // onChange={(e) => setIntime(e.target.value)}
-                 onChange={handleChange1}
-                renderInput={(params) => <TextField    size="small"{...params} />}
-                required
+                label="OUT-TIME"
+                value={formValues.outtime}
+                onChange={value =>
+                  handleFormValueChange({
+                    target: { name: "outtime", value: value }
+                  })
+                }
+                renderInput={params => <TextField size="small" {...params} />}
               />
-              </LocalizationProvider>   
- 
-              <Typography>COMMENT</Typography>
-              <TextareaAutosize
-                label="Hardware Requirement"
-                aria-label="minimum height"
-                minRows={3}
-                //   placeholder="Hardware Requirement"
-                style={{ width: "96%" }}
-                variant="outlined"
-                value={comment}
-                onChange={(e) => setcomment(e.target.value)}
-              />
-               <Button  style={{ color:"white", backgroundColor:"#20ad96",marginTop:"30px"} } onClick={onSubmitHandle} >Send for Approval</Button>
-               <Button  
-            autoFocus
-            onClick={handleClickClose}
-            style={{ backgroundColor: "#20ad96", color: "white"  }}
-          >
-            Cancel
-          </Button>
-               </Box>
-          </Card>
-    
+              <FieldError errorText={errorValues.outtime} />
+            </LocalizationProvider>
+
+            <Typography>COMMENT</Typography>
+            <TextareaAutosize
+              minRows={3}
+              style={{ width: "96%" }}
+              variant="outlined"
+              name="comment"
+              value={formValues.comment}
+              onChange={handleFormValueChange}
+            />
+            <FieldError key="comment" errorText={errorValues.comment} />
+            <FieldError key="formError" errorText={errorValues.formError} />
+
+            <Button
+              style={{
+                color: "white",
+                backgroundColor: "#20ad96",
+                marginTop: "30px"
+              }}
+              onClick={onSubmitHandle}
+            >
+              Send for Approval
+            </Button>
+            <Button
+              autoFocus
+              onClick={handleClickClose}
+              style={{ backgroundColor: "#20ad96", color: "white" }}
+            >
+              Cancel
+            </Button>
+          </Box>
+        </Card>
       </BootstrapDialog>
     </div>
   );

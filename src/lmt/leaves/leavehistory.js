@@ -1,5 +1,5 @@
 import * as React from "react";
-import LeaveService from "../lmtservices";
+import LeaveService from "./leaveservice";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import ClearIcon from "@mui/icons-material/Clear";

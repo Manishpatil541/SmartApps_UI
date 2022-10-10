@@ -1,23 +1,18 @@
 import * as React from "react";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
 import { useState } from "react";
 import MenuItem from "@mui/material/MenuItem";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { Select, TextareaAutosize, TextField } from "@mui/material";
+import { Select, TextareaAutosize, TextField,Box } from "@mui/material";
 import Button from "@mui/material/Button";
-import Paper from "@mui/material/Paper";
 import Grid from "@mui/material/Grid";
 import { FormControl } from "@mui/material";
 import { InputLabel } from "@mui/material";
-import LeaveService from "../lmtservices";
-import moment from "moment";
+import LeaveService from "../leaves/leaveservice";
 import { useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
-import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar, } from "@mui/x-data-grid";
 
 const leaveService = new LeaveService();
 export default function Approvalleave() {
@@ -36,31 +31,6 @@ export default function Approvalleave() {
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
   });
-
-  const postManagercomment = (id) => {
-    const data = {
-      manager_comment: manager_comment,
-      leave_status: Approved,
-    };
-
-    console.log(data);
-    leaveService.patchManagerLeavecomment(id, data).then((_) => {
-      setcomment("");
-    });
-    toast.showSuccess("Approved Succssfull");
-  };
-  const postManagercomment1 = (id) => {
-    const data = {
-      manager_comment: manager_comment,
-      leave_status: Rejeted,
-    };
-
-    console.log(data);
-    leaveService.patchManagerLeavecomment(id, data).then((_) => {
-      setcomment("");
-    });
-    toast.showError("Rejected Succssfull");
-  };
 
   const getOptions = () => {
     leaveService
@@ -100,8 +70,145 @@ export default function Approvalleave() {
       };
     });
   }, [mleavedetails]);
+  const postManagercompoffcommentApprove = (id) => {
+    const data = {
+      manager_comment: manager_comment,
+      leave_status: Approved,
+    };
+    console.log("data", data);
+    leaveService.patchManagerLeavecomment(id, data).then((_) => {
+      setcomment("");
+    });
+    toast.showSuccess("Approved Succssfull");
+  };
 
-  console.log(" leaveDetailsData", leaveDetailsData);
+  const postManagercompoffcommentReject = (id) => {
+    const data = {
+      manager_comment: manager_comment,
+      leave_status: Rejeted
+    };
+    console.log("data", data);
+    leaveService.patchManagercompoffcomment(id, data).then(_ => {
+      setcomment("");
+    });
+    toast.showError("Rejeted Succssfull");
+  };
+  const columns = [
+    {
+      field: "from_date",
+      headerName: "   From Date",
+      width: 280,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
+      field: "to_date",
+      headerName: "To Date",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
+      field: "employee_name",
+      headerName: " Leave Requested By",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
+      field: "id",
+      headerName: "Employee Id",
+      width: 120,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
+      field: "leave_type",
+      headerName: " Leave Type",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+    },
+
+    {
+      field: "leave_status",
+      headerName: " Leave Status",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
+      field: "total",
+      headerName: "Total",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
+      field: "comment",
+      headerName: "user Comment",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
+      field: "3",
+      headerName: " Leave Avail",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
+      field: "requstedLeave",
+      headerName: "Manager Comment",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+      renderCell: (cellvalues) => {
+        const status = cellvalues.row.leave_status;
+
+        console.log(cellvalues);
+        if (status === "Requested") {
+          return <TextField  onChange={e => setcomment(e.target.value)} />;
+        }
+
+        if (status === "Approved") {
+          return <TextField  onChange={e => setcomment(e.target.value)} />;
+        }
+      },
+    },
+    {
+      field: "Action",
+      headerName: " Action",
+      width: 140,
+      headerAlign: "center",
+      align: "center",
+      renderCell: (cellvalues) => {
+        const value = cellvalues.row.leave_status;
+        const id = cellvalues.row.id;
+
+        if (value === "Requested") {
+          return (
+            <>
+              <button
+                onClick={() => postManagercompoffcommentApprove(id)}
+                style={{ width: "80px", position: "relative", right: "6px" }}
+                value={Approved}
+              >
+                Approve
+              </button>
+
+              <button onClick={() => postManagercompoffcommentReject(id)}
+                value={Rejeted}
+               style={{ position: "relative", width: "80px" }}>
+                Reject
+              </button>
+            </>
+          );
+        }
+      },
+    },
+  ];
 
   return (
     <div>
@@ -234,7 +341,7 @@ export default function Approvalleave() {
       <Box
         sx={{
           height: 400,
-          width: "88%",
+          width: "100%",
           position: "relative",
           top: "90px",
         }}
@@ -255,113 +362,3 @@ export default function Approvalleave() {
     </div>
   );
 }
-const columns = [
-  {
-    field: "from_date",
-    headerName: "   From Date",
-    width: 280,
-    headerAlign: "center",
-    align: "center",
-  },
-  {
-    field: "to_date",
-    headerName: "To Date",
-    width: 190,
-    headerAlign: "center",
-    align: "center",
-  },
-  {
-    field: "employee_name",
-    headerName: " Leave Requested By",
-    width: 190,
-    headerAlign: "center",
-    align: "center",
-  },
-  {
-    field: "id",
-    headerName: "Employee Id",
-    width: 120,
-    headerAlign: "center",
-    align: "center",
-  },
-  {
-    field: "leave_type",
-    headerName: " Leave Type",
-    width: 190,
-    headerAlign: "center",
-    align: "center",
-  },
-
-  {
-    field: "leave_status",
-    headerName: " Leave Status",
-    width: 190,
-    headerAlign: "center",
-    align: "center",
-  },
-  {
-    field: "total",
-    headerName: "Total",
-    width: 190,
-    headerAlign: "center",
-    align: "center",
-  },
-  {
-    field: "comment",
-    headerName: "user Comment",
-    width: 190,
-    headerAlign: "center",
-    align: "center",
-  },
-  {
-    field: "3",
-    headerName: " Leave Avail",
-    width: 190,
-    headerAlign: "center",
-    align: "center",
-  },
-  {
-    field: "requstedLeave",
-    headerName: "Manager Comment",
-    width: 190,
-    headerAlign: "center",
-    align: "center",
-    renderCell: (cellvalues) => {
-      const status = cellvalues.row.leave_status;
-      if (status === "Requested") {
-        return <TextField />;
-      }
-
-      if (status === "Approved") {
-        return <p>manager_comment</p>;
-      }
-    },
-  },
-  {
-    field: "Action",
-    headerName: " Action",
-    width: 140,
-    headerAlign: "center",
-    align: "center",
-    renderCell: (cellvalues) => {
-      const value = cellvalues.row.leave_status;
-      const id = cellvalues.row.id;
-
-      if (value === "Requested") {
-        return (
-          <>
-            <button
-              style={{ width: "80px", position: "relative", right: "6px" }}
-            >
-              Approve
-            </button>
-
-            <button style={{ position: "relative", width: "80px" }}>
-              Reject
-            </button>
-          </>
-        );
-      }
-    },
-  },
-];

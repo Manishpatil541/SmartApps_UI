@@ -1,5 +1,5 @@
 import * as React from "react";
-import LeaveService from "../lmtservices";
+import LeaveService from "./leaveservice";
 import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
@@ -44,10 +44,7 @@ export default function LeaveAvailability() {
   optionalRequestedLeave = optionalRequestedLeaves;
   optionalApprovedLeave = optionalApprovedLeaves;
 
- 
-
   const data = Leavedetails.map((Leavedetail) => {
-    
     let totalleaves;
     let available;
  
@@ -138,8 +135,8 @@ export default function LeaveAvailability() {
       requstedLeave,
     };
   });
+
 {/* <Approvalleave name={available}/> */}
-console.log("data",data)
   return (
     <>
       <Box
@@ -162,6 +159,7 @@ console.log("data",data)
     </>
   );
 }
+
 const columns = [
   {
     field: "id",

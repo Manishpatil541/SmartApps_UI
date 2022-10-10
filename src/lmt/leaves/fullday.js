@@ -8,7 +8,6 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-// import Typography from "@mui/material/Typography";
 import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
 import { useState } from "react";
@@ -16,9 +15,8 @@ import MenuItem from "@mui/material/MenuItem";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-// import Select from '@mui/material/Select';
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
-import LeaveService from "../lmtservices";
+import LeaveService from './leaveservice';
 import moment from "moment";
 import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
@@ -291,7 +289,7 @@ console.log("dfdf",total_leavess)
       {
         toast.showError("select other day because you are choosing holiday date")
       }
-     else if (isvalid && (EarnedLeave>=1&& total_leavess<= EarnedLeave )&& (casualLeave>=1&& total_leavess<= casualLeave )   )   
+     else if (isvalid)   
       {
       const data = {
         leave_type: formValues.type,

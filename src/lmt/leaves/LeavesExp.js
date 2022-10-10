@@ -1,6 +1,6 @@
 import React from "react";
 import { Box } from "@mui/system";
-import LeaveService from "../lmtservices";
+import LeaveService from "./leaveservice";
 import { MenuItem, Select, Typography, Button } from "@mui/material";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";

@@ -107,7 +107,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const displayErrorfromdate = () => {
     toast.current.show({
       severity: "error",
-      summary: "You have already  Requested  Compoff on this!!!!"
+      summary: "You have already  Requested  Compoff on this date!!!!"
     });
   };
 
@@ -209,7 +209,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     convertDate();
 
     const isOnHoliday = holidayDate.some(date => date === newDate);
-
+    console.log(isOnHoliday);
     let isvalid = true;
     if (validateForm()) {
       if (!isOnHoliday) {

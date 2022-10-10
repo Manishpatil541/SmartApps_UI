@@ -14,7 +14,7 @@ import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import MenuItem from "@mui/material/MenuItem";
 import Box from '@mui/material/Box';
-import LeaveService from "../lmtservices";
+import LeaveService from "../leaves/leaveservice";
 import Fuse from "fuse.js";
 import dayjs from "dayjs";
 import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";

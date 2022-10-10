@@ -1,5 +1,5 @@
 import React from "react";
-import LeaveService from "../lmtservices";
+import LeaveService from "./leaveservice";
 
 const DEFAULT_CONTEXT_VALUE = {
   leaveDetailsData: [],
