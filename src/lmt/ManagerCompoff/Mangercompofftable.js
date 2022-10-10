@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import styles from "./ManagerCompoff.module.css";
+import {
+  DataGrid,
+  GridToolbar,
+  GridToolbarContainer,
+  GridToolbarQuickFilter
+} from "@mui/x-data-grid";
 import CompoffService from "../compoff/compoffservice";
 import { TextField, Box } from "@mui/material";
 import moment from "moment";
@@ -28,7 +34,6 @@ function Mangercompofftable() {
 
     fromDateConvertred = moment(date).format("YYYY-MM-DD");
     toDateConvertred = moment(date1).format("YYYY-MM-DD");
-     
 
     return {
       ...compoffDetail,
@@ -147,11 +152,12 @@ function Mangercompofftable() {
         if (value === "Requested") {
           return (
             <>
-              {" "}
+             
               <button
                 onClick={() => postManagercompoffcommentApprove(id)}
                 style={{ width: "80px", position: "relative", right: "10px" }}
                 value={Approved}
+                className={styles.button}
               >
                 Approve
               </button>
@@ -159,6 +165,7 @@ function Mangercompofftable() {
                 onClick={() => postManagercompoffcommentReject(id)}
                 value={Rejeted}
                 style={{ position: "relative", width: "80px" }}
+                className={styles.button}
               >
                 Reject
               </button>
@@ -168,6 +175,20 @@ function Mangercompofftable() {
       }
     }
   ];
+
+  function CustomToolbar() {
+    return (
+      <GridToolbarContainer>
+        <GridToolbarQuickFilter
+          placeholder="Search"
+          className={styles.border}
+        />
+
+        <GridToolbar style={{ position: "relative", right: "220px" }} />
+      </GridToolbarContainer>
+    );
+  }
+
   return (
     <div>
       <Box
@@ -175,7 +196,7 @@ function Mangercompofftable() {
       >
         <DataGrid
           components={{
-            Toolbar: GridToolbar
+            Toolbar: CustomToolbar
           }}
           rows={data}
           columns={columns}

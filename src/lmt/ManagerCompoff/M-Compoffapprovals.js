@@ -6,12 +6,8 @@ import Mangercompofftable from "./Mangercompofftable";
 import moment from "moment";
 import dayjs from "dayjs";
 import { ToastContext } from "../../providers/ToastProvider";
-import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { Select, TextareaAutosize, TextField, Container } from "@mui/material";
-import { FormControl, InputLabel, Grid, Chip, Tab, Box } from "@mui/material";
-import { Tabs, Typography, Button } from "@mui/material";
-
+import { Tabs, Typography,Box,Tab } from "@mui/material";
+import styles from "./ManagerCompoff.module.css";
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -53,7 +49,7 @@ export default function Manangercompoff() {
   const [value, setValue] = useState(0);
   const [Fromdate, setFormdate] = useState(null);
   const [Todate, setTodate] = useState(null);
-  const [Compoffdetails, setCompoffDetails] = useState([]);
+  const [compoffDetails, setCompoffDetails] = useState([]);
   const [projectDetailsData, setProjectDetailsData] = useState([]);
   const [filteredData, setfilteredData] = useState([]);
   const [query, setQuery] = useState("");
@@ -129,106 +125,7 @@ export default function Manangercompoff() {
         index={0}
         style={{ position: "relative", right: "40px" }}
       >
-        <Grid className=" " container spacing={2}>
-          <Grid item xs={12} sm={12} md={1} lg={2} xl={0}>
-            <Typography>Search Employee</Typography>
-            <TextField
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              name="Search Employee"
-              label="First Name"
-              onChange={search}
-              // onChange={(e) => setSelectType(e.target.value)}
-
-              required
-            />
-          </Grid>
-          <Grid item xs={12} sm={12} md={1} lg={2} xl={0}>
-            <Typography>From Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="From Date"
-                value={Fromdate}
-                // onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange1}
-                renderInput={params => (
-                  <TextField
-                    size="small"
-                    style={{ width: "180px", top: " " }}
-                    {...params}
-                  />
-                )}
-                required
-              />
-            </LocalizationProvider>
-          </Grid>
-          <Grid item xs={12} sm={12} md={1} lg={2} xl={0}>
-            <Typography>To Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="TO Date"
-                value={Todate}
-                // onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange2}
-                renderInput={params => (
-                  <TextField
-                    size="small"
-                    style={{ width: "180px", top: " " }}
-                    {...params}
-                  />
-                )}
-                required
-              />
-            </LocalizationProvider>
-          </Grid>
-          <Grid item xs={12} sm={12} md={1} lg={2} xl={0}>
-            <FormControl
-              sx={{ m: 1, minWidth: 200 }}
-              style={{ marginTop: "20px" }}
-            >
-              <InputLabel id="demo-simple-select-helper-label">
-                Swipe Status
-              </InputLabel>
-
-              <Select
-                labelId="demo-simple-select-helper-label"
-                id="demo-simple-select-helper"
-                value={Selectstatus}
-                label="Project Name"
-                size="small"
-                onChange={e => setStatus(e.target.value)}
-              ></Select>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={12} md={1} lg={2} xl={0}>
-            <Button
-              onClick={() => setEnable(!enable)}
-              style={{
-                position: "relative",
-                top: "20px",
-                left: "40px",
-                backgroundColor: "#20ad96",
-                color: "white"
-              }}
-            >
-              Search
-            </Button>
-          </Grid>
-        </Grid>
-        {enable === true ? (
-          <div>
-            <Mangercompofftable />
-          </div>
-        ) : (
-          ""
-        )}
+        <Mangercompofftable />
       </TabPanel>
 
       <TabPanel
