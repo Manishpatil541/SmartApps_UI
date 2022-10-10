@@ -3,8 +3,10 @@ import { ToastContext } from "../../providers/ToastProvider";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import CompoffService from "../compoff/compoffservice";
 import { TextField, Box } from "@mui/material";
+import moment from "moment";
 
 const compoffservice = new CompoffService();
+let date, date1, fromDateConvertred, toDateConvertred;
 function Mangercompofftable() {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
@@ -19,10 +21,15 @@ function Mangercompofftable() {
   }, []);
 
   const data = compoffDetails.map(compoffDetail => {
-    const date = new Date(compoffDetail.from_date);
-    const date1 = new Date(compoffDetail.to_date);
+    date = new Date(compoffDetail.from_date);
+    date1 = new Date(compoffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
     const total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
+
+    fromDateConvertred = moment(date).format("YYYY-MM-DD");
+    toDateConvertred = moment(date1).format("YYYY-MM-DD");
+     
+
     return {
       ...compoffDetail,
       manager_comment: manager_comment,
@@ -33,7 +40,9 @@ function Mangercompofftable() {
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comment,
-      level1_compoffc_status: Approved
+      level1_compoffc_status: Approved,
+      from_date: fromDateConvertred,
+      to_date: toDateConvertred
     };
     console.log(data);
     compoffservice.patchManagercompoffcomment(id, data).then(_ => {

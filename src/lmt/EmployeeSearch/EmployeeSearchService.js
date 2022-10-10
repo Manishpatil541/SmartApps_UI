@@ -1,0 +1,8 @@
+import axios from "../../axiosInstance";
+export default class EmployeeSearchService {
+  getEmplyeesearch = data => {
+    return axios.get("api/employee_search/", data).then(res => {
+      return res.data;
+    });
+  };
+}
