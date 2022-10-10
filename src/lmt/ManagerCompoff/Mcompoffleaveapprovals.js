@@ -168,11 +168,11 @@ export default function Mcompoffleaveapprovals() {
               size="small"
               onChange={e => setStatus(e.target.value)}
             >
-              {options.level1_compoffc_status.choices.map(name => (
+              {/* {options.level1_compoffc_status.choices.map(name => (
                 <MenuItem key={name.value} value={name.value}>
                   {name.display_name}
                 </MenuItem>
-              ))}
+              ))} */}
             </Select>
           </FormControl>
         </Grid>

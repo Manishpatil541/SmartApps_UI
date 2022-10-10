@@ -12,17 +12,18 @@ import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import MenuItem from "@mui/material/MenuItem";
-import Balancehistory from './balancehistory'
-import LeaveService from "../lmtservices";
+import LeaveService from "../leaves/leaveservice";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
+import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 
 const leaveService = new LeaveService();
 export default function Leavebalance() {
   const [age, setAge] = React.useState('');
   const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const[enable,setEnable]=React.useState(false)
 
   React.useEffect(() => {
     leaveService
@@ -90,7 +91,7 @@ export default function Leavebalance() {
         </Grid>
         <Grid item xs={12} sm={8} xl={2} lg={1} className="search">
         <Button  
-                    //  onClick={()=>setEnable(!enable)}  
+                     onClick={()=>setEnable(!enable)}  
                       style={{
                         color:"white",
                         position:"relative",
@@ -100,79 +101,72 @@ export default function Leavebalance() {
         </Grid>
         
       </Grid>
-    </Box>
-    <div style={{position:"relative",top:"80px"}} className="table2">
- 
- <TableContainer component={Paper} className="table">
-    
-    <Table>
-      <TableHead>
-        <TableRow style={{ backgroundColor: "#eceff1" }}>
-           
-          <TableCell
-            align="center"
-            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-          >
-            From Date
-          </TableCell>
-          <TableCell
-            align="center"
-            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-          >
-            To Date
-          </TableCell>
-          <TableCell
-            align="center"
-            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-          >
-           Employee Name
-          </TableCell>
-          <TableCell
-            align="center"
-            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-          >
-           Employee Id
-          </TableCell>
-          <TableCell
-            align="center"
-            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-          >
-            Leave Type
-          </TableCell>
-          <TableCell
-            align="center"
-            sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-          >
-           Leave Available
-          </TableCell>
-
-        </TableRow>
-      </TableHead>
-       <TableBody>
-         
-       {Leavedetails.map((Leavedetail) => {
-         return(
-                   
-                    <TableRow>
-                        <TableCell  align="center" sx={{ fontSize: "16px"  }}>{Leavedetail.from_date}</TableCell>
-                        <TableCell  align="center" sx={{ fontSize: "16px" }} >{Leavedetail.to_date}</TableCell>
-                        <TableCell  align="center" sx={{ fontSize: "16px" }} >{Leavedetail.employee_name}</TableCell>
-                        <TableCell  align="center" sx={{ fontSize: "16px" }}  >{Leavedetail.id}</TableCell>
-                        <TableCell  align="center" sx={{ fontSize: "16px" }}>{Leavedetail.leave_type}</TableCell>
-                        <TableCell  align="center" sx={{ fontSize: "16px" }}>2</TableCell>
-                        
-                        </TableRow>
-                        )
-                          })}
-                 </TableBody> 
-      </Table>
-      </TableContainer>
- <Button  variant="outlined"  style={{borderColor:"green",position:"relative",top:"60px ",left:"340px"}}>Approve Selected</Button>
-<Button  variant="outlined" style={{borderColor:"blue",position:"relative",top:" 60px",left:"360px"}}   >Reject Selected</Button>
-<Button  variant="outlined" style={{borderColor:"red",position:"relative",top:" 60px",left:"380px"}  } >Select All</Button>
-
-
-</div>
+      </Box>
+            <Box 
+              sx={{
+                height: 400,
+                width: "88%",
+                position: "relative",
+                top: "90px",
+              }}
+            >
+              {enable === true ?
+              <DataGrid
+                rows={Leavedetails}     
+                columns={columns}
+                pageSize={10}
+                rowsPerPageOptions={[5]}
+                components={{ Toolbar: GridToolbar }}
+              />
+              : ''}
+            </Box>
         </div>
     )
 }
+const columns = [
+  {
+    field: "from_date",
+    headerName: "   From Date",
+    width: 280,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "to_date",
+    headerName: "To Date",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "employee_name",
+    headerName: " Leave Requested By",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "id",
+    headerName: "Employee Id",
+    width: 120,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "leave_type",
+    headerName: " Leave Type",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+  {
+    field: "3",
+    headerName: " Leave Avail",
+    width: 190,
+    headerAlign: "center",
+    align: "center",
+  },
+ 
+];
+
+

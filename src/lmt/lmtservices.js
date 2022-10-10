@@ -2,53 +2,13 @@ import axios from "../axiosInstance";
 
  
 export default class LeaveService {
-  getLeaveDetails = params => {
-    return axios.get(`${params}`).then(res => res.data);
-  };
-
-  getHolidayDetails = params => {
-    return axios.get(`${params}`).then(res => res.data);
-  };
+  
 
   getTimesheetDetails = params => {
     return axios.get(`${params}`).then(res => res.data);
   };
-
-  getmanagerleaves = params => {
-    return axios.get(`${params}`).then(res => res.data);
-  };
-
-  postLeaveDetails = data => {
-    return axios.post("api/leave_application/leave-apply/", data).then(res => {
-      return res.data;
-    });
-  };
-
-  postHolidayDetails = data => {
-    return axios.post("api/holiday/", data).then(res => {
-      return res.data;
-    });
-  };
-
-  getLeaveOptions = () => {
-    return axios
-      .options("api/leave_application/leave-apply/")
-      .then(response => {
-        return {
-          options: response.data.actions.POST,
-          default: response.data.default
-        };
-      });
-  };
-
-  getHolidayOptions = () => {
-    return axios.options("api/holiday/").then(response => {
-      return {
-        options: response.data.actions.POST,
-        default: response.data.default
-      };
-    });
-  };
+  
+ 
 
   postTimesheet = data => {
     return axios.post("api/timesheet/Timesheet_row/", data).then(res => {
@@ -62,45 +22,12 @@ export default class LeaveService {
     });
   };
 
-  getLeaveOptions = () => {
-    return axios
-      .options("api/leave_application/leave-apply/")
-      .then(response => {
-        return {
-          options: response.data.actions.POST,
-          default: response.data.default
-        };
-      });
-  };
-
   getTimesheetOptions = () => {
     return axios.options("api/timesheet/Timesheet_row/").then(response => {
       return {
         options: response.data.actions.POST,
         default: response.data.default
       };
-    });
-  };
-
-  patchManagerLeavescomment = (id, data) => {
-    return axios
-      .patch(`api/leave_application/leave-apply/${id}/`, data)
-      .then(res => {
-        return res.data;
-      });
-  };
-
-  patchManagerLeavecomment = (id, data) => {
-    return axios
-      .patch(`api/leave_application/leave-apply/${id}/`, data)
-      .then(res => {
-        return res.data;
-      });
-  };
-
-  patchManagerLeaveApproval = (id, data) => {
-    return axios.patch(`api/comp_off/avail_compoff/${id}/`, data).then(res => {
-      return res.data;
     });
   };
 
@@ -115,9 +42,6 @@ export default class LeaveService {
     return axios.get(`api/profile/`).then(res => res.data);
   };
 
-  getHolidayData = () => {
-    return axios.get(`api/holiday/`).then(res => res.data);
-  };
 
   getTimeSheetdata = params => {
     return axios.get(`${params}`).then(res => res.data);

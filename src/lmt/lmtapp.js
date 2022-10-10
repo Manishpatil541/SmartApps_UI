@@ -40,6 +40,7 @@ import India from "./holidays/india";
 import Leaveapproval from './M-Employee leaves/leaveapproval'
 import Fullday from './leaves/fullday'
 import Halfday from './leaves/halfday'
+import LeavesExp from './leaves/LeavesExp'
 import LeaveAvailability from './leaves/leaveavailability'
 import Swipe from './Forgotswipe/Forgotswipe';
 import Timesheet from "./Timesheet/TimeSheetPage";
@@ -51,6 +52,7 @@ import LeaveHistory from "./leaves/leavehistory"
 import { Box } from "@mui/material";
 import ManiCompoff from "./compoff/maincompoff";
 import Manangercompoff from "./ManagerCompoff/M-Compoffapprovals";
+import ButtonAppBar from "./Components/Appbar";
 
 function LmtApp() {
 
@@ -65,7 +67,7 @@ function LmtApp() {
             <>
               {" "}
 
-              <Header />
+              <ButtonAppBar/>
 
             </>
           }
