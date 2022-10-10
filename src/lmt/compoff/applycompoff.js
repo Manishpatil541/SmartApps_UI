@@ -1,19 +1,37 @@
-import React, { useState, useEffect,useContext } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Toast } from "primereact/toast";
 import CompoffService from "./compoffservice";
 import { ToastContext } from "../../providers/ToastProvider";
 import PropTypes from "prop-types";
-import { Card, Box, Typography, Tab, Tabs, Grid ,Button,styled} from "@mui/material";
-import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
+import {
+  Card,
+  Box,
+  Typography,
+  Tab,
+  Tabs,
+  Grid,
+  Button,
+  styled
+} from "@mui/material";
+import {
+  DialogContent,
+  DialogTitle,
+  DialogActions,
+  Dialog
+} from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import { Select, TextareaAutosize, TextField ,Chip} from "@mui/material";
-import { DateTimePicker, LocalizationProvider,DesktopDatePicker } from "@mui/x-date-pickers";  
+import { Select, TextareaAutosize, TextField, Chip } from "@mui/material";
+import {
+  DateTimePicker,
+  LocalizationProvider,
+  DesktopDatePicker
+} from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import LeaveService from "../lmtservices";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import moment from "moment";
- 
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -75,7 +93,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [holidays, setHolidays] = React.useState([]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     leaveService
       .getHolidayDetails("api/holiday/")
       .then(res => setHolidays(res))
@@ -200,7 +218,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     convertDate();
 
     const isOnHoliday = holidayDate.some(date => date === newDate);
-    console.log(isOnHoliday);
+
     let isvalid = true;
     if (validateForm()) {
       if (!isOnHoliday) {
