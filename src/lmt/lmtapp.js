@@ -40,7 +40,6 @@ import India from "./holidays/india";
 import Leaveapproval from './M-Employee leaves/leaveapproval'
 import Fullday from './leaves/fullday'
 import Halfday from './leaves/halfday'
-import LeavesExp from './leaves/LeavesExp'
 import LeaveAvailability from './leaves/leaveavailability'
 import Swipe from './Forgotswipe/Forgotswipe';
 import Timesheet from "./Timesheet/TimeSheetPage";
