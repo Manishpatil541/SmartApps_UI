@@ -42,6 +42,7 @@ import {
   BoxComponent7,
   BoxComponent8,
 } from "./TimesheetStyles";
+import axios from "axios";
 
 const leaveService = new LeaveService();
 
@@ -79,11 +80,9 @@ const TimeSheetTable = () => {
   let saturdayDt = moment(saturday).format("YYYY-MM-DD");
   let sundayDt = moment(sunday).format("YYYY-MM-DD");
 
-
   React.useEffect(() => {
     weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
   }, [weeksOptions]);
-
 
   const handleChange = (e) => {
     setWeeks(e.target.value);
@@ -123,23 +122,12 @@ const TimeSheetTable = () => {
 
   let sundays = seventh.substr(5, 12);
 
-  let mondayDate = moment(mondays).format("YYYY-MM-DD");
-  let tuesdayDate = moment(tuesdays).format("YYYY-MM-DD");
-  let wednesdayDate = moment(wednesdays).format("YYYY-MM-DD");
-  let thursdayDate = moment(thursdays).format("YYYY-MM-DD");
-  let fridayDate = moment(fridays).format("YYYY-MM-DD");
-  let saturdayDate = moment(saturdays).format("YYYY-MM-DD");
-  let sundayDate = moment(sundays).format("YYYY-MM-DD");
+  console.log(saturdays);
+  console.log(monday);
 
-
-  let date1 = moment(mondays).format("YYYY-MM-DDT00:00:00.000Z");
-  let date2 = moment(sundays).format("YYYY-MM-DDT00:00:00.000Z");
-
-
-  let mm = moment(mondayDt).format("YYYY-MM-DDT00:00:00.000Z");
-  let ss = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
-  console.log(date1);
-  console.log(dt);
+  let mondayDte = moment(mondayDt).format("YYYY-MM-DDT00:00:00.000Z");
+  let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
+  // console.log(ss);
 
   const [formValues, setFormValues] = useState([
     {
@@ -151,8 +139,8 @@ const TimeSheetTable = () => {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date: moment(mondays).format("YYYY-MM-DD"),
-      week_end_date: moment(sundays).format("YYYY-MM-DD"),
+      week_startd_date: mondayDt,
+      week_end_date: sundayDt,
       timesheet_data: [],
     },
   ]);
@@ -160,14 +148,14 @@ const TimeSheetTable = () => {
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
 
-    if (date1) {
+    if (mondayDte) {
       _filteredData = _filteredData.filter((item) =>
-        dayjs(item.week_startd_date).isAfter(dayjs(date1) - 1)
+        dayjs(item.week_startd_date).isAfter(dayjs(mondayDte) - 1)
       );
     }
-    if (date2) {
+    if (sundayDte) {
       _filteredData = _filteredData.filter((item) =>
-        dayjs(item.week_end_date).isBefore(dayjs(date2) + 1)
+        dayjs(item.week_end_date).isBefore(dayjs(sundayDte) + 1)
       );
     }
     return _filteredData;
@@ -184,7 +172,7 @@ const TimeSheetTable = () => {
 
   React.useEffect(() => {
     getTimesheet();
-  }, []);
+  }, [mondayDte]);
 
   React.useEffect(() => {
     leaveService
@@ -591,8 +579,8 @@ const TimeSheetTable = () => {
         estimated_hour: null,
         startdate: null,
         enddate: null,
-        week_startd_date: moment(mondays).format("YYYY-MM-DD"),
-        week_end_date: moment(sundays).format("YYYY-MM-DD"),
+        week_startd_date: mondayDt,
+        week_end_date: sundayDt,
         timesheet_data: [],
       },
     ]);
@@ -612,8 +600,12 @@ const TimeSheetTable = () => {
     return null;
   };
 
+  let date = new Date();
+  let month = date.getMonth();
+  let year = new Date().getFullYear()
+
   React.useEffect(() => {
-    setWeeksOptions(getWeeksInMonth(2022, 9));
+    setWeeksOptions(getWeeksInMonth(year, month));
   }, []);
 
   function getWeeksInMonth(year, month) {
@@ -1148,7 +1140,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          mondayDate,
+                          mondayDt,
                           "entry_hour"
                         ) || ""
                       }
@@ -1157,7 +1149,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_hour",
                           index,
-                          mondayDate
+                          mondayDt
                         )
                       }
                     />
@@ -1173,7 +1165,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          mondayDate,
+                          mondayDt,
                           "entry_description"
                         ) || ""
                       }
@@ -1182,7 +1174,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_description",
                           index,
-                          mondayDate
+                          mondayDt
                         )
                       }
                     />
@@ -1214,7 +1206,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          tuesdayDate,
+                          tuesdayDt,
                           "entry_hour"
                         ) || ""
                       }
@@ -1223,13 +1215,12 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_hour",
                           index,
-                          tuesdayDate
+                          tuesdayDt
                         )
                       }
                     />
                     <TextareaAutosize
                       aria-label="minimum height"
-                      // minRows={3}
                       maxRows={3}
                       disabled={tuesdayColor ? "#7e57c2" : ""}
                       name="entry_description"
@@ -1238,7 +1229,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          tuesdayDate,
+                          tuesdayDt,
                           "entry_description"
                         ) || ""
                       }
@@ -1247,7 +1238,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_description",
                           index,
-                          tuesdayDate
+                          tuesdayDt
                         )
                       }
                     />
@@ -1278,7 +1269,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          wednesdayDate,
+                          wednesdayDt,
                           "entry_hour"
                         ) || ""
                       }
@@ -1287,7 +1278,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_hour",
                           index,
-                          wednesdayDate
+                          wednesdayDt
                         )
                       }
                     />
@@ -1302,7 +1293,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          wednesdayDate,
+                          wednesdayDt,
                           "entry_description"
                         ) || ""
                       }
@@ -1311,7 +1302,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_description",
                           index,
-                          wednesdayDate
+                          wednesdayDt
                         )
                       }
                     />
@@ -1342,7 +1333,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          thursdayDate,
+                          thursdayDt,
                           "entry_hour"
                         ) || ""
                       }
@@ -1351,7 +1342,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_hour",
                           index,
-                          thursdayDate
+                          thursdayDt
                         )
                       }
                     />
@@ -1366,7 +1357,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          thursdayDate,
+                          thursdayDt,
                           "entry_description"
                         ) || ""
                       }
@@ -1375,7 +1366,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_description",
                           index,
-                          thursdayDate
+                          thursdayDt
                         )
                       }
                     />
@@ -1406,7 +1397,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          fridayDate,
+                          fridayDt,
                           "entry_hour"
                         ) || ""
                       }
@@ -1415,7 +1406,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_hour",
                           index,
-                          fridayDate
+                          fridayDt
                         )
                       }
                     />
@@ -1430,7 +1421,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          fridayDate,
+                          fridayDt,
                           "entry_description"
                         ) || ""
                       }
@@ -1439,7 +1430,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_description",
                           index,
-                          fridayDate
+                          fridayDt
                         )
                       }
                     />
@@ -1469,7 +1460,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          saturdayDate,
+                          saturdayDt,
                           "entry_hour"
                         ) || ""
                       }
@@ -1478,7 +1469,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_hour",
                           index,
-                          saturdayDate
+                          saturdayDt
                         )
                       }
                     />
@@ -1492,7 +1483,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          saturdayDate,
+                          saturdayDt,
                           "entry_description"
                         ) || ""
                       }
@@ -1501,7 +1492,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_description",
                           index,
-                          saturdayDate
+                          saturdayDt
                         )
                       }
                     />
@@ -1531,7 +1522,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          sundayDate,
+                          sundayDt,
                           "entry_hour"
                         ) || ""
                       }
@@ -1540,7 +1531,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_hour",
                           index,
-                          sundayDate
+                          sundayDt
                         )
                       }
                     />
@@ -1554,7 +1545,7 @@ const TimeSheetTable = () => {
                         getDataOrNull(
                           element.timesheet_data,
                           "entry_date",
-                          sundayDate,
+                          sundayDt,
                           "entry_description"
                         ) || ""
                       }
@@ -1563,7 +1554,7 @@ const TimeSheetTable = () => {
                           e.target.value,
                           "entry_description",
                           index,
-                          sundayDate
+                          sundayDt
                         )
                       }
                     />
