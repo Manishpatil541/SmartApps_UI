@@ -4,13 +4,6 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import { useState } from "react";
-import MenuItem from "@mui/material/MenuItem";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { Select, TextareaAutosize, TextField } from "@mui/material";
 import Leavereports from "./leavereports";
 import Leavebalance from "./leavebalance";
 import Button from "@mui/material/Button";
@@ -25,7 +18,6 @@ import {
   FormControl,
 } from "@mui/material";
 import { InputLabel } from "@mui/material";
-import Approvalhistory from "./approvalhistory";
 import Stack from '@mui/material/Stack';
 import Approvalleave from './approvalleave'
 
@@ -64,27 +56,10 @@ function a11yProps(index) {
 
 export default function Leaveapproval() {
   const [value, setValue] = React.useState(0);
-  const [Fromdate, setFromdate] = useState(null);
-  const [Todate, setTodate] = useState(null);
-  const [age, setAge] = React.useState('');
-  const [projectName, setProjectName] = React.useState("");
-
-  const handleChange1 = (event) => {
-    setAge(event.target.value);
-  };
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
-  const handleChange3 = (newValue) => {
-    setFromdate(newValue);
-  };
-
-  const handleChange4 = (newValue) => {
-    setTodate(newValue);
-  };
-
 
   return (
     <Box  

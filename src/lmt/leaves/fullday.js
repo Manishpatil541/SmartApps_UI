@@ -8,7 +8,6 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-// import Typography from "@mui/material/Typography";
 import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
 import { useState } from "react";
@@ -16,19 +15,20 @@ import MenuItem from "@mui/material/MenuItem";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-// import Select from '@mui/material/Select';
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
-import LeaveService from "../lmtservices";
+import LeaveService from './leaveservice';
 import moment from "moment";
 import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import { useNavigate } from "react-router-dom";
-import {  createContext} from "react";
+import { createContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
-import {  useContext   } from "react";
- 
-// import refresh from "./leavehistory";
+import { useContext } from "react";
+import Alert from "@mui/material/Alert";
+import { LeaveContext } from "./LeaveProvider";
+import { Toast } from 'primereact/toast';
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -67,49 +67,96 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired,
 };
 
-const leaveService = new LeaveService();
-export default function Fullday( ) { 
- 
-  const navigate = useNavigate();
-  const [open, setOpen] = React.useState(false);
-  const [SelectType, setSelectType] = useState("");
-  const [Fromdate, setFormdate] = useState(null);
-  const [Todate, setTodate] = useState(null);
-  const [comment, setcomment] = useState("");
-  const [fullday, setFullday] = useState("Fullday_Leave");
-  const toast = useContext(ToastContext)
+const removeTimezoneOffset = (date) => {
+  var userTimezoneOffset = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() + userTimezoneOffset);
+};
 
-  var newDate = moment(Fromdate).utc().format("YYYY-MM-DD");
-  var newDate1 = moment(Todate).utc().format("YYYY-MM-DD");
- 
+const isNotValidDate = (
+  leaveHistoryFromDate,
+  leaveHistoryToDate,
+  formValueFromDate,
+  formValueToDate
+) => {
+  leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
+  leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
+
+  console.log("mggggg", isNotValidDate);
+
+  return !(
+    (formValueFromDate < leaveHistoryFromDate &&
+      formValueToDate < leaveHistoryFromDate) ||
+    (formValueFromDate > leaveHistoryToDate &&
+      formValueToDate > leaveHistoryToDate)
+  );
+};
+
+const FieldError = ({ errorText = "" }) => {
+  if (errorText) {
+    return <p style={{ color: "red" }}>{errorText}</p>;
+  }
+
+  return null;
+};
+
+const DEFAULT_FORM_VALUES = {
+  fromDate: null,
+  toDate: null,
+  type: "",
+  comment: "",
+};
+
+const DEFAULT_ERROR_VALUES = {
+  fromDate: "",
+  toDate: "",
+  type: "",
+  comment: "",
+  formError: "",
+};
+
+const leaveService = new LeaveService();
+export default function Fullday() {
+  const [open, setOpen] = React.useState(false);
+  const [fullday, setFullday] = useState("Fullday_Leave");
+  const toast = useContext(ToastContext);
+  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
+  const [errorValues, setErrorValues] = React.useState(DEFAULT_ERROR_VALUES);
+  const [leaveHistory, setLeaveHistory] = React.useState([]);
+  const [leavedetails, setLeaveDetails] = React.useState([]);
+  const [holiday, setHoliday] = React.useState([]);
+
+  const { getLeaveDetails: refreshLeaveDetails,approvedLeaves,requestedLeaves,CasualRequestedLeaves,
+    CasualApprovedLeaves,optionalRequestedLeaves,optionalApprovedLeaves} =
+    React.useContext(LeaveContext);
+
+  var newDate = moment(formValues.fromDate).format("YYYY-MM-DD");
+  var newDate1 = moment(formValues.toDate).format("YYYY-MM-DD");
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveHistory(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-availability/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+  React.useEffect(() => {
+    leaveService
+      .getHolidayDetails("api/holiday/")
+      .then((res) => setHoliday(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
-
-  const onSubmitHandle = () => {
-    const data = {
-      leave_type: SelectType,
-      from_date: newDate,
-      to_date: newDate1,
-      comment: comment,
-       leave :fullday,
-    };
-    leaveService
-      .postLeaveDetails(data)
-      .then((_) => {
-        setOpen("");
-        setSelectType("");
-        setFormdate("");
-        setTodate("");
-        setcomment("");
-        toast.showSuccess("Fullday Leave Applied Succssfully");
-      })
-      .catch((err) => {
-        console.error(err);
-       
-      });
-    // navigate("/lmt/createleaves");
-  };
 
   const getOptions = () => {
     leaveService
@@ -124,13 +171,159 @@ export default function Fullday( ) {
     getOptions();
   }, []);
 
-  const handleChange = (newValue) => {
-    setFormdate(newValue);
+  const handleFormValueChange = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  const handleChange1 = (newValue) => {
-    setTodate(newValue);
+
+  const validateForm = () => {
+    // return true if valid else false
+
+    let isValid = true;
+    let errors = {};
+
+    console.log(leaveHistory, formValues, errorValues, errors, "aad");
+    if (!formValues.type) {
+      errors.type = "select type is required";
+      isValid = false;
+    }
+    if (!formValues.fromDate) {
+      errors.fromDate = "From Date is required";
+      isValid = false;
+    }
+
+    if (!formValues.toDate) {
+      errors.toDate = "To Date is required";
+      isValid = false;
+    }
+    if (!formValues.comment) {
+      errors.comment = "comment is required";
+      isValid = false;
+    }
+
+    if (
+      formValues.fromDate &&
+      formValues.toDate &&
+      formValues.fromDate <= formValues.toDate
+    ) {
+      const isNewDateNotValid = leaveHistory.some((leaveData) =>
+        isNotValidDate(
+          new Date(leaveData.from_date),
+          new Date(leaveData.to_date),
+          formValues.fromDate,
+          formValues.toDate
+        )
+      );
+
+      if (isNewDateNotValid) {
+        console.log(isNewDateNotValid);
+        isValid = false;
+        errors.formError = "Already applied leave on these dates";
+      }
+    }
+
+    setErrorValues(errors);
+
+    return isValid;
   };
+
+  const holidayDate = holiday.map(holiday => {
+    return holiday.date;
+  });
+
+   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const from_Day = formValues.fromDate === null ? null : new Date(formValues.fromDate)
+  const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
+
+  const to_Day = formValues.toDate === null ? null : new Date(formValues.toDate)
+  const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
+
+  let EarnedLeave;
+  let casualLeave;
+  let OptionalLeave;
+  leavedetails.map(leavedetail => {
+    const leaveType =leavedetail.leave_type_leave;
+
+  if(leaveType==='Casual leave')
+  {
+    casualLeave = leavedetail.available_leaves-CasualRequestedLeaves-CasualApprovedLeaves;
+  }
+  
+  if(leaveType==='Earned leave')
+  {
+    EarnedLeave = leavedetail.available_leaves-requestedLeaves-approvedLeaves;
+    console.log(EarnedLeave)
+  }
+  if(leaveType==='Optional leave')
+  {
+    OptionalLeave = leavedetail.available_leaves-optionalRequestedLeaves-optionalApprovedLeaves;
+  }
+});
+
+
+const fromdate1 = new Date(formValues.fromDate);
+const todate1 = new Date(formValues.toDate);
+const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
+const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
+ 
+console.log("dfdf",total_leavess)
+  const handleSubmit = () => {
+
+    const isOnHoliday = holidayDate.some(date => date === newDate);
+
+ 
+    let isvalid = true;
+    if (validateForm()) {
+      if (fromdateDay === 'Saturday' || fromdateDay === 'Sunday') {
+        displayErrorDayname();
+        isvalid = false;
+      }
+      if (todateDay === 'Saturday' || todateDay === 'Sunday' ) {
+        displayErrorDayname();
+        isvalid = false;
+      }
+      if(isOnHoliday)
+      {
+        toast.showError("select other day because you are choosing holiday date")
+      }
+     else if (isvalid)   
+      {
+      const data = {
+        leave_type: formValues.type,
+        from_date: newDate,
+        to_date: newDate1,
+        comment: formValues.comment,
+        leave: fullday,
+      };
+      leaveService
+        .postLeaveDetails(data)
+        .then((_) => {
+          setOpen("");
+          refreshLeaveDetails();
+          setFormValues(DEFAULT_FORM_VALUES)
+          toast.showSuccess("Fullday Leave Applied Succssfully");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
+    else {
+      displayErrorhoidayname()
+    }
+  };
+}
+
+  const displayErrorDayname = () => {
+    toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
+
+  }
+  const displayErrorhoidayname = () => {
+    toast.current.show({ severity: 'error', summary: "Your leaves are not available"});
+
+  }
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -138,11 +331,9 @@ export default function Fullday( ) {
   const handleClickClose = () => {
     setOpen(false);
   };
- 
 
   return (
     <div>
-       
       <Button
         variant="outlined"
         onClick={handleClickOpen}
@@ -158,114 +349,133 @@ export default function Fullday( ) {
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-        <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
-          <Box
-            component="form" //#f3e5f5
-            sx={{
-              "& > :not(style)": {
-                m: 0,
-                width: "96%",
-                marginLeft: "1ch",
-                marginTop: "1ch",
-              },
-            }}
-          >
-            <Chip
-              label="Full Day Leave Application"
-              variant="outlined"
-              style={{
-                marginLeft: "25%",
-                width: "340px",
-                marginBottom: "10px",
-                fontSize: "20px",
-                fontWeight: "600",
+        <form>
+          <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
+            <Box
+              component="form" //#f3e5f5
+              sx={{
+                "& > :not(style)": {
+                  m: 0,
+                  width: "96%",
+                  marginLeft: "1ch",
+                  marginTop: "1ch",
+                },
               }}
-            />
-
-            <Typography>Select Type</Typography>
-            <Select
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              name="Select Type"
-              label="Select Type"
-              value={SelectType}
-              onChange={(e) => setSelectType(e.target.value)}
-              required
             >
-              {options.leave_type.choices.map((name) => (
-                <MenuItem key={name.value} value={name.value}>
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
+              <Chip
+                label="Full Day Leave Application"
+                variant="outlined"
+                style={{
+                  marginLeft: "25%",
+                  width: "340px",
+                  marginBottom: "10px",
+                  fontSize: "20px",
+                  fontWeight: "600",
+                }}
+              />
 
-            <Typography>From Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
+              <Typography>*Select Type</Typography>
+              <Select
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="From Date"
-                value={Fromdate}
-                //  onChange={(e) => setFormdate(e.target.value)}
-                onChange={handleChange}
-                renderInput={(params) => <TextField size="small" {...params} />}
-                required
-              />
-            </LocalizationProvider>
+                name="type"
+                label="Select Type"
+                value={formValues.type}
+                onChange={handleFormValueChange}
+              >
+                {options.leave_type.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+              <FieldError errorText={errorValues.type} />
 
-            <Typography>To Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
+              <Typography>*From Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="From Date"
+                  value={formValues.fromDate}
+                  onChange={(value) =>
+                    handleFormValueChange({
+                      target: { name: "fromDate", value: value },
+                    })
+                  }
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
+                />
+                <FieldError errorText={errorValues.fromDate} />
+              </LocalizationProvider>
+
+              <Typography>*To Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="To Date"
+                  value={formValues.toDate}
+                  onChange={(value) =>
+                    handleFormValueChange({
+                      target: { name: "toDate", value: value },
+                    })
+                  }
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
+                />
+                <FieldError errorText={errorValues.toDate} />
+              </LocalizationProvider>
+
+              <Typography>*Comment</Typography>
+              <TextareaAutosize
+                label="Comment"
+                aria-label="minimum height"
+                minRows={3}
+                //   placeholder="Hardware Requirement"
+                style={{ width: "96%" }}
                 variant="outlined"
-                size="small"
-                label="To Date"
-                value={Todate}
-                // onChange={(e) => setTodate(e.target.value)}
-                onChange={handleChange1}
-                renderInput={(params) => <TextField size="small" {...params} />}
-                required
+                name="comment"
+                onChange={handleFormValueChange}
+                value={formValues.comment}
               />
-            </LocalizationProvider>
-            <Typography>Comment</Typography>
-            <TextareaAutosize
-              label="Hardware Requirement"
-              aria-label="minimum height"
-              minRows={3}
-              //   placeholder="Hardware Requirement"
-              style={{ width: "96%" }}
-              variant="outlined"
-              value={comment}
-              onChange={(e) => setcomment(e.target.value)}
-            />
-          </Box>
+              <FieldError key="comment" errorText={errorValues.comment} />
 
-          <Button
-            autoFocus
-            onClick={handleClickClose}
-            style={{
-              backgroundColor: "#20ad96",
-              color: "white",
-              left: "380px",
-            }}
-          >
-            Cancel
-          </Button>
-          <Button
-            autoFocus
-            onClick={onSubmitHandle}
-            style={{
-              backgroundColor: "#20ad96",
-              color: "white",
-              marginLeft: "395px",
-              width: "90px",
-            }}
-          >
-            Apply
-          </Button>
-        </Card>
+              <FieldError key="formError" errorText={errorValues.formError} />
+            </Box>
+
+            <Button
+              autoFocus
+              onClick={handleClickClose}
+              style={{
+                backgroundColor: "#20ad96",
+                color: "white",
+                left: "380px",
+              }}
+            >
+              Cancel
+            </Button>
+            <Toast ref={toast} />
+        
+            <Button
+              autoFocus
+              onClick={handleSubmit}
+              style={{
+                backgroundColor: "#20ad96",
+                color: "white",
+                marginLeft: "395px",
+                width: "90px",
+              }}
+            >
+              Apply
+            </Button>
+          </Card>
+        </form>
       </BootstrapDialog>
     </div>
   );

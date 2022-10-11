@@ -11,7 +11,7 @@ import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import Button from "@mui/material/Button";
-import LeaveService from '../lmtservices'
+import LeaveService from './holidayservice'
 import moment from "moment";
 
 const leaveService = new LeaveService();

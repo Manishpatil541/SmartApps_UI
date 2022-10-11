@@ -108,16 +108,6 @@ const TimeSheetTable = () => {
 
   let seventh = new Date(currentDate.setDate(first + 7)).toUTCString();
 
-  let mondays = firstday.substr(5, 12);
-
-  let tuesdays = seconday.substr(5, 12);
-
-  let wednesdays = thirday.substr(5, 12);
-
-  let thursdays = fourth.substr(5, 12);
-
-  let fridays = fifth.substr(5, 12);
-
   let saturdays = sixth.substr(5, 12);
 
   let sundays = seventh.substr(5, 12);
@@ -257,7 +247,8 @@ const TimeSheetTable = () => {
     saturdayColor,
     sundayColor;
   let newData = Leavedetails.concat(holidaysData, compoffdetails);
-
+  console.log(Leavedetails)
+  // console.log(tuesdayDt)
   {
     newData.map((Leavedetail) => {
       var days = [
@@ -330,25 +321,23 @@ const TimeSheetTable = () => {
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
       var tuesday1 = moment(seconday).format("YYYY-MM-DD");
-
+      
       if (
         dayName === "Tuesday" &&
         Leavedetail.leave_status === "Approved" &&
-        Leavedetail.from_date === tuesday1
+        Leavedetail.from_date === tuesdayDt
       ) {
         tuesdayColor = "#ffee58";
       }
-
       if (
         dayName === "Tuesday" &&
         Leavedetail.leave_status === "Requested" &&
-        Leavedetail.from_date === tuesday1
+        Leavedetail.from_date === tuesdayDt
       ) {
         tuesdayColor = "#ffb74d";
-      } else if (Leavedetail.date === tuesday1) {
+      } else if (Leavedetail.date === tuesdayDt) {
         tuesdayColor = "#7e57c2";
       }
-
       if (
         Leavedetail.level1_compoffc_status === "Requested" &&
         dayName === "Tuesday"
@@ -487,17 +476,17 @@ const TimeSheetTable = () => {
       if (
         dayName === "Friday" &&
         Leavedetail.leave_status === "Approved" &&
-        Leavedetail.from_date === friday1
+        Leavedetail.from_date === fridayDt
       ) {
         fridayColor = "#ffee58";
       }
       if (
         dayName === "Friday" &&
         Leavedetail.leave_status === "Requested" &&
-        Leavedetail.from_date === friday1
+        Leavedetail.from_date === fridayDt
       ) {
         fridayColor = "#ffb74d";
-      } else if (Leavedetail.date === friday1) {
+      } else if (Leavedetail.date === fridayDt) {
         fridayColor = "#7e57c2";
       } else if (
         Leavedetail.level1_compoffc_status === "Requested" &&

@@ -2,7 +2,7 @@ import axios from "../../axiosInstance";
 export default class CompoffService {
 
     getCompoffDetails = (data) => {
-        return axios.get("api/comp_off/applied_compoff_history/", data)
+        return axios.get("/api/comp_off/apply_compoff/", data)
             .then((res) => {
                 return res.data;
             });

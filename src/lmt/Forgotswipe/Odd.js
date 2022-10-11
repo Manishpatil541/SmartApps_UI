@@ -1,25 +1,13 @@
-import * as React from "react";
+import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import Button from "@mui/material/Button";
-import { styled } from "@mui/material/styles";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
+import { ToastContext } from "../../providers/ToastProvider";
+import ForgotSwipeSevice from "./ForgotSwipeSevice";
+import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import { TextareaAutosize, TextField } from "@mui/material";
-import { useState } from "react";
-import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled} from "@mui/material";
+import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import LeaveService from "../lmtservices";
-import Chip from "@mui/material/Chip";
-import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -57,12 +45,22 @@ BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
   onClose: PropTypes.func.isRequired
 };
-const leaveService = new LeaveService();
+
+const DEFAULT_FORM_VALUES = {
+  intime: null,
+  outtime: null,
+  comment: ""
+};
+const DEFAULT_ERROR_VALUES = {
+  intime: null,
+  outtime: null,
+  comment: ""
+};
+const forgotSwipeSevice = new ForgotSwipeSevice();
 export default function ODD({ refresh }) {
-  const [open, setOpen] = React.useState(false);
-  const [Intime, setIntime] = useState(null);
-  const [Outtime, setOuttime] = useState(null);
-  const [comment, setcomment] = useState("");
+  const [open, setOpen] = useState(false);
+  const [formValues, setFormvalues] = useState(DEFAULT_FORM_VALUES);
+  const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [swipe_type, setswipe_type] = useState("ODD");
   const toast = useContext(ToastContext);
   const handleClickOpen = () => {
@@ -71,28 +69,60 @@ export default function ODD({ refresh }) {
   const handleClose = () => {
     setOpen(false);
   };
-  const handleChange1 = newValue => {
-    setIntime(newValue);
+
+  const handleFormValueChange = e => {
+    setFormvalues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    });
+  };
+  const validateFrom = () => {
+    let isvalid = true;
+    let errors = {};
+    if (!formValues.intime) {
+      errors.intime = "IN-TIME IS REQUIRED!!!!";
+      isvalid = false;
+    }
+    if (!formValues.outtime) {
+      errors.outtime = "OUT-TIME IS REQUIRED!!!!";
+      isvalid = false;
+    }
+    if (!formValues.comment) {
+      errors.comment = "Comment IS REQUIRED!!!!";
+      isvalid = false;
+    }
+    setErrorValues(errors);
+    return isvalid;
   };
 
-  const handleChange2 = newValue => {
-    setOuttime(newValue);
+  const FieldError = ({ errorText = "" }) => {
+    if (errorText) {
+      return <p style={{ color: "red" }}>{errorText}</p>;
+    }
+    return null;
   };
+
   const onSubmitHandle = () => {
-    const data = {
-      intime: Intime,
-      outtime: Outtime,
-      swipe_type: swipe_type,
-      user_comment: comment
-    };
-    leaveService.postOdd(data).then(_ => {
-      setOpen("");
-      setIntime("");
-      setOuttime("");
-      setcomment("");
-      refresh();
-    });
-    toast.showSuccess("ODD Applied Succssfully");
+    if (validateFrom()) {
+      const data = {
+        intime: formValues.intime,
+        outtime: formValues.outtime,
+        swipe_type: swipe_type,
+        user_comment: formValues.comment
+      };
+      forgotSwipeSevice
+        .postOdd(data)
+        .then(_ => {
+          setOpen("");
+          setFormvalues(DEFAULT_FORM_VALUES);
+          refresh();
+          toast.showSuccess("ODD Applied Succssfully");
+        })
+
+        .catch(err => {
+          console.error(err);
+        });
+    }
   };
   const handleClickClose = () => {
     setOpen(false);
@@ -102,9 +132,7 @@ export default function ODD({ refresh }) {
       <Button
         style={{
           height: "40px",
-
           position: "relative",
-
           width: "180px",
           fontFamily: "Raleway  Regular",
           fontSize: "20px",
@@ -126,7 +154,9 @@ export default function ODD({ refresh }) {
             padding: "20px 5px",
             margin: "0 auto",
             boxShadow: "5px 10px 18px #888888",
-            padding: 20
+            padding: 20,
+            width: "400px",
+          
           }}
         >
           <Box
@@ -160,14 +190,18 @@ export default function ODD({ refresh }) {
                 variant="outlined"
                 size="small"
                 label="IN-TIME"
-                value={Intime}
-                // onChange={(e) => setIntime(e.target.value)}
-                onChange={handleChange1}
+                value={formValues.intime}
+                onChange={value =>
+                  handleFormValueChange({
+                    target: { name: "intime", value: value }
+                  })
+                }
                 renderInput={params => (
                   <TextField TextField size="small" {...params} />
                 )}
                 required
               />
+              <FieldError errorText={errorValues.intime} />
             </LocalizationProvider>
 
             <Typography>OUT-TIME</Typography>
@@ -178,27 +212,32 @@ export default function ODD({ refresh }) {
                 variant="outlined"
                 size="small"
                 label="OUT-TIME"
-                value={Outtime}
-                // onChange={(e) => setOuttime(e.target.value)}
-                onChange={handleChange2}
+                value={formValues.outtime}
+                onChange={value =>
+                  handleFormValueChange({
+                    target: { name: "outtime", value: value }
+                  })
+                }
                 renderInput={params => (
                   <TextField TextField size="small" {...params} />
                 )}
                 required
               />
+              <FieldError errorText={errorValues.outtime} />
             </LocalizationProvider>
 
             <Typography>COMMENT</Typography>
             <TextareaAutosize
-              label="Hardware Requirement"
-              aria-label="minimum height"
               minRows={3}
-              //   placeholder="Hardware Requirement"
               style={{ width: "96%" }}
               variant="outlined"
-              value={comment}
-              onChange={e => setcomment(e.target.value)}
+              name="comment"
+              value={formValues.comment}
+              onChange={handleFormValueChange}
             />
+            <FieldError key="comment" errorText={errorValues.comment} />
+            <FieldError key="formError" errorText={errorValues.formError} />
+
             <Button
               style={{
                 color: "white",

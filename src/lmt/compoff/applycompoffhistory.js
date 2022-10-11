@@ -23,7 +23,7 @@ export default function Applycompoffhistory() {
     getList();
   }, []);
 
-   
+   console.log("compoffDeatil",compOffDetails)
   const data = compOffDetails.map(compOffDetail => {
     const days = [
       "Sunday",
@@ -53,7 +53,137 @@ export default function Applycompoffhistory() {
       total_leaves: total_leaves
     };
   });
-
+  const postManagercomment = id => {
+    const data = {
+      level1_compoffc_status: "Canceled"
+    };
+  
+    console.log(data);
+    compoffService.patchCancelcompoff(id, data).then(_ => {
+      return alert("Cancelled");
+    });
+  };
+  
+  const columns = [
+    {
+      field: "id",
+      headerName: "ID",
+      width: 100,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "from_date",
+      headerName: "From Date",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "to_date",
+      headerName: "To Date",
+      width: 140
+    },
+    {
+      field: "leave_type",
+      headerName: "Leave Type",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "total_leaves",
+      headerName: "Total Levaes",
+      width: 160,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "level1_approve_or_reject_by",
+      headerName: "Approve/Rejected By",
+      width: 210,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "level1_compoffc_status",
+      headerName: "Compoff Status",
+      width: 180,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "date_of_expiry",
+      headerName: "Date of Expiry",
+      width: 180,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "leave_collapsed",
+      headerName: "Leave Collapsed",
+      width: 180,
+      headerAlign: "center",
+      align: "center",
+      renderCell: cellvalues => {
+        const from_date = cellvalues.row.from_date;
+  
+        const date = new Date(from_date);
+        date.setMonth(date.getMonth() + 3);
+        var newDate = moment(date).format("YYYY-MM-DD");
+  
+        const today = new Date();
+        var newDate1 = moment(today).format("YYYY-MM-DD");
+  
+        if (newDate1 === newDate) {
+          return <p>Leave Collapsed</p>;
+        }
+      }
+    },
+  
+    {
+      field: "comment",
+      headerName: "Comments",
+      width: 140,
+  
+      headerAlign: "center",
+      align: "center"
+    },
+  
+    {
+      field: "Action",
+      headerName: "Action",
+      width: 120,
+      headerAlign: "center",
+      align: "center",
+      renderCell: cellvalues => {
+        const compoffc_status = cellvalues.row.level1_compoffc_status;
+        const id = cellvalues.row.id;
+  
+        if (compoffc_status === "Requested") {
+          return (
+            <Tooltip title="Cancel">
+              <IconButton
+                aria-label="Cancel"
+                onClick={() => postManagercomment(id)}
+              >
+                <ClearIcon />
+              </IconButton>
+            </Tooltip>
+          );
+        }
+        if (compoffc_status === "Approved") {
+          return <p>Approved</p>;
+        }
+        if (compoffc_status === "Rejected") {
+          return <p>Rejected</p>;
+        } else {
+          return <p>Cancelled</p>;
+        }
+      }
+    }
+  ];
+  
   return (
     <>
       <Applycompoff
@@ -74,133 +204,4 @@ export default function Applycompoffhistory() {
     </>
   );
 }
-const postManagercomment = id => {
-  const data = {
-    level1_compoffc_status: "Canceled"
-  };
-
-  console.log(data);
-  compoffService.patchCancelcompoff(id, data).then(_ => {
-    return alert("Cancelled");
-  });
-};
-
-const columns = [
-  {
-    field: "id",
-    headerName: "ID",
-    width: 100,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "from_date",
-    headerName: "From Date",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "to_date",
-    headerName: "To Date",
-    width: 140
-  },
-  {
-    field: "leave_type",
-    headerName: "Leave Type",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "total_leaves",
-    headerName: "Total Levaes",
-    width: 160,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "level1_approve_or_reject_by",
-    headerName: "Approve/Rejected By",
-    width: 210,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "level1_compoffc_status",
-    headerName: "Compoff Status",
-    width: 180,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "date_of_expiry",
-    headerName: "Date of Expiry",
-    width: 180,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "leave_collapsed",
-    headerName: "Leave Collapsed",
-    width: 180,
-    headerAlign: "center",
-    align: "center",
-    renderCell: cellvalues => {
-      const from_date = cellvalues.row.from_date;
-
-      const date = new Date(from_date);
-      date.setMonth(date.getMonth() + 3);
-      var newDate = moment(date).format("YYYY-MM-DD");
-
-      const today = new Date();
-      var newDate1 = moment(today).format("YYYY-MM-DD");
-
-      if (newDate1 === newDate) {
-        return <p>Leave Collapsed</p>;
-      }
-    }
-  },
-
-  {
-    field: "comment",
-    headerName: "Comments",
-    width: 140,
-
-    headerAlign: "center",
-    align: "center"
-  },
-
-  {
-    field: "Action",
-    headerName: "Action",
-    width: 120,
-    headerAlign: "center",
-    align: "center",
-    renderCell: cellvalues => {
-      const compoffc_status = cellvalues.row.level1_compoffc_status;
-      const id = cellvalues.row.id;
-
-      if (compoffc_status === "Requested") {
-        return (
-          <Tooltip title="Cancel">
-            <IconButton
-              aria-label="Cancel"
-              onClick={() => postManagercomment(id)}
-            >
-              <ClearIcon />
-            </IconButton>
-          </Tooltip>
-        );
-      }
-      if (compoffc_status === "Approved") {
-        return <p>Approved</p>;
-      }
-      if (compoffc_status === "Rejected") {
-        return <p>Rejected</p>;
-      } else {
-        return <p>Cancelled</p>;
-      }
-    }
-  }
-];
+ 

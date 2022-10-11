@@ -1,29 +1,21 @@
-import  React ,{useEffect}from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes, { func } from "prop-types";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
 import Intime from "./intime";
 import Outtime from "./Outtime";
 import InOuttime from "./Inout";
 import ODD from "./Odd";
-import { Card } from "@mui/material";
-import Grid from "@mui/material/Grid";
-import LeaveService from "../lmtservices";
-import DeleteIcon from "@mui/icons-material/Delete";
+import ForgotSwipeSevice from "./ForgotSwipeSevice";
+import { Card, Box, Typography, Tab, Tabs, Grid } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
-import axios from "../../axiosInstance";
 import Tooltip from "@mui/material/Tooltip";
 import MForgotSwipe from "../ManagerForgotswipe/M-forgotswipe";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import ClearIcon from "@mui/icons-material/Clear";
-import CompoffService from "../compoff/compoffservice";
-const compoffService = new CompoffService();
-const leaveService = new LeaveService();
+ 
+const ForgotSwipeSevices = new ForgotSwipeSevice();
 export default function Swipe() {
-  const [value, setValue] = React.useState(0);
-  const [forgotSwipe, setForgotswipe] = React.useState([]);
+  const [value, setValue] = useState(0);
+  const [forgotSwipe, setForgotswipe] = useState([]);
   let outime, outdate, intime, indate;
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -33,11 +25,9 @@ export default function Swipe() {
     getList();
   }, []);
   function getList() {
-    leaveService
-      .getfotgotswipe()
+    ForgotSwipeSevices.getfotgotswipe()
       .then(res => setForgotswipe(res))
       .catch(err => console.error(err));
-      
   }
 
   const data = forgotSwipe.map(forgotswipe => {
@@ -47,7 +37,10 @@ export default function Swipe() {
       indate = forgotswipe.intime.substr(0, 10);
       intime = forgotswipe.intime.substr(11, 8).split("+05:30");
 
-      if (forgotswipe.swipe_type === "In Time" || forgotswipe.swipe_type === "Out time"  ) {
+      if (
+        forgotswipe.swipe_type === "In Time" ||
+        forgotswipe.swipe_type === "Out time"
+      ) {
         outdate = "";
         outime = "";
       }
@@ -57,7 +50,10 @@ export default function Swipe() {
     } else {
       outdate = forgotswipe.outtime.substr(0, 10);
       outime = forgotswipe.outtime.substr(11, 8).split("+05:30");
-      if (forgotswipe.swipe_type === "In Time"||forgotswipe.swipe_type === "Out time" ) {
+      if (
+        forgotswipe.swipe_type === "In Time" ||
+        forgotswipe.swipe_type === "Out time"
+      ) {
         indate = "";
         intime = "";
       }
@@ -85,7 +81,7 @@ export default function Swipe() {
         }}
       >
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <Intime refresh={getList} />
+          <Intime refresh={getList}  />
         </Grid>
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <Outtime refresh={getList} />
@@ -94,12 +90,12 @@ export default function Swipe() {
           <InOuttime refresh={getList} />
         </Grid>
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <ODD  refresh={getList}/>
+          <ODD refresh={getList} />
         </Grid>
       </Grid>
 
       <Box
-        sx={{ height: 400, width: "100%", position: "relative", top: "78px" }}
+        sx={{ height: 400, width: "100%", position: "relative", top: "180px" }}
       >
         <DataGrid
           rows={data}
@@ -119,7 +115,7 @@ const postManagercomment = id => {
   };
 
   console.log(data);
-  leaveService.patchCancelForgotSwipe(id, data).then(_ => {
+  ForgotSwipeSevices.patchCancelForgotSwipe(id, data).then(_ => {
     return alert("Canceled");
   });
 };
@@ -221,7 +217,5 @@ const columns = [
         return <p>Cancelled</p>;
       }
     }
-
-    
   }
 ];

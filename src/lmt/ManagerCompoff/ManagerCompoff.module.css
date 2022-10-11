@@ -1,0 +1,12 @@
+.border {
+  position: relative;
+  bottom: 80px;
+  left: 40px;
+  border: 1px solid black;
+  width: 220px;
+  padding: 10px;
+}
+.button {
+  background-color: black;
+  color: white;
+}

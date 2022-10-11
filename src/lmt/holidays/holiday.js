@@ -12,7 +12,7 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import Card from "@mui/material/Card";
-import LeaveService from '../lmtservices'
+import LeaveService from './holidayservice'
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;

@@ -1,318 +1,219 @@
-import React from 'react'
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import Chip from '@mui/material/Chip';
-import Typography from "@mui/material/Typography"
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import LeaveService from "../lmtservices";
-import DeleteIcon from '@mui/icons-material/Delete';
-import IconButton from '@mui/material/IconButton';
-import axios from "../../axiosInstance";
-import Tooltip from '@mui/material/Tooltip';
-
-const leaveService = new LeaveService();
-export default function MforgotSwipehistory()
-{
-  const [mforgotswipe, setMforgotswipe] = React.useState([]);
- 
-  React.useEffect(() => {
+import React, { useState, useEffect } from "react";
+import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
+import { DataGrid, GridToolbar, GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
+import DeleteIcon from "@mui/icons-material/Delete";
+import IconButton from "@mui/material/IconButton";
+import ClearIcon from "@mui/icons-material/Clear";
+import { TextField, Tooltip, Chip, Typography } from "@mui/material";
+import { Box, Button } from "@mui/material";
+import styles from  "./ManagerForgotswipe.css"
+const ForgotSwipeSevices = new ForgotSwipeSevice();
+export default function MforgotSwipehistory() {
+  const [managerForgotswipe, setMangerforgotswipe] = useState([]);
+  const [manager_comment, setcomment] = useState("");
+  const [Approved, setApproved] = useState("Approved");
+  const [Rejeted, setRejected] = useState("Rejected");
+  let outime, outdate, intime, indate;
+  useEffect(() => {
     getList();
   }, []);
   function getList() {
-    leaveService
-    .getfotgotswipe("api/forget_swipe/Forget_swipe/")
-    .then((res) => setMforgotswipe(res))
-    .catch((err) => console.error(err));
+    ForgotSwipeSevices.getfotgotswipe()
+      .then(res => setMangerforgotswipe(res))
+      .catch(err => console.error(err));
   }
-   function deleteuser  (id)  {
-   
-      return axios.delete(`api/forget_swipe/Forget_swipe/${id}`)
-        .then((res) => {
-          getList();
-          return res.data;
-         
-        });
+
+  const data = managerForgotswipe.map(forgotswipe => {
+    if (forgotswipe.intime === null) {
+      intime = forgotswipe.intime;
+    } else {
+      indate = forgotswipe.intime.substr(0, 10);
+      intime = forgotswipe.intime.substr(11, 8).split("+05:30");
+
+      if (
+        forgotswipe.swipe_type === "In Time" ||
+        forgotswipe.swipe_type === "Out time"
+      ) {
+        outdate = "";
+        outime = "";
+      }
+    }
+    if (forgotswipe.outtime === null) {
+      outime = forgotswipe.outtime;
+    } else {
+      outdate = forgotswipe.outtime.substr(0, 10);
+      outime = forgotswipe.outtime.substr(11, 8).split("+05:30");
+      if (
+        forgotswipe.swipe_type === "In Time" ||
+        forgotswipe.swipe_type === "Out time"
+      ) {
+        indate = "";
+        intime = "";
+      }
+    }
+    return {
+      ...forgotswipe,
+      intime: intime,
+      indate: indate,
+      outime: outime,
+      outdate: outdate
     };
-    return(
-      
-       <div  >
- <TableContainer component={Paper} sx={{ position: "relative", top: "160px" }} >
+  });
 
+  const postManagercomment = id => {
+    const data = {
+      status: "Canceled"
+    };
 
-<Table sx={{ minWidth: 650 }} aria-label="simple table">
-  <TableHead>
-    <TableRow style={{ backgroundColor: "#eceff1" }}>
-      {/* <TableCell>Employee Name</TableCell> */}
-      {/* <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        S.No
-     </TableCell> */}
-      <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        Swipe Type
-     </TableCell>
-      <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        In Date
-     </TableCell>
-      <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        In Time
-     </TableCell>
-      <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        Out Date
-     </TableCell>
-      <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        Out Time
-     </TableCell>
+    console.log(data);
+    ForgotSwipeSevices.patchCancelForgotSwipe(id, data).then(_ => {
+      return alert("Canceled");
+    });
+  };
+  const columns = [
+    {
+      field: "id",
+      headerName: "ID",
+      width: 100,
+      headerAlign: "center",
+      align: "center"
+    },
 
-      <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        User Comment
-     </TableCell>
-      <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        Status
-     </TableCell>
-      <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        Manager Comment
-     </TableCell>
-      <TableCell
-        align="left"
-        sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-      >
-        Action
+    {
+      field: "employee_name_user",
+      headerName: "Employee name",
+      width: 200,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "swipe_type",
+      headerName: "Swipe Type",
+      width: 160,
+      headerAlign: "center",
+      align: "center"
+    },
 
-     </TableCell>
-    </TableRow>
-  </TableHead>
+    {
+      field: "indate",
+      headerName: "In Date",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "intime",
+      headerName: "In Time",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "outdate",
+      headerName: "Out Date",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "outime",
+      headerName: "Out Time",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "user_comment",
+      headerName: "User Comment",
+      width: 180,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "manager_comment",
+      headerName: " Manager Comment",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      renderCell: cellvalues => {
+        const status = cellvalues.row.status;
 
-  <TableBody>
-    {mforgotswipe.map((forgotswipe,i) => {
-      var outime, outdate, intime, indate;
+        if (status === "Requested") {
+          return (
+            <TextField
+              label=" comment here "
+              onChange={e => setcomment(e.target.value)}
+            />
+          );
+        }
 
-      if (forgotswipe.intime === null) {
-        intime = forgotswipe.intime;
+        if (status === "Approved") {
+          return <p>{manager_comment}</p>;
+        }
       }
-
-      else {
-        intime = forgotswipe.intime.substr(0, 10);
-        indate = forgotswipe.intime.substr(11, 19).split('+05:30');
-
+    },
+    {
+      field: "Action",
+      headerName: " Action",
+      width: 140,
+      headerAlign: "center",
+      align: "center",
+      renderCell: cellvalues => {
+        const value = cellvalues.row.status;
+        const id = cellvalues.row.id;
+        if (value === "Requested") {
+          return (
+            <>
+              <button
+                style={{ width: "80px", position: "relative", right: "10px" }}
+                value={Approved}
+              >
+                Approve
+              </button>
+              <button
+                value={Rejeted}
+                style={{ position: "relative", width: "80px" }}
+              >
+                Reject
+              </button>
+            </>
+          );
+        }
       }
-      if (forgotswipe.outtime === null) {
-        outime = forgotswipe.outtime;
-      }
-      else {
-        outime = forgotswipe.outtime.substr(0, 10);
-        outdate = forgotswipe.outtime.substr(11, 14).split('+05:30');
-      }
+    }
+  ];
 
-      return (
-        <TableRow className="a" key={i}>
+  function CustomToolbar() {
+    return (
+      <GridToolbarContainer>
+        <GridToolbarQuickFilter placeholder="Enter ID/NAME" />
 
-          <TableCell align="left">{forgotswipe.swipe_type}</TableCell>
-          <TableCell align="left">{intime}</TableCell>
-          <TableCell align="left">{indate}</TableCell>
-          <TableCell align="left">{outime}</TableCell>
-          <TableCell align="left">{outdate}</TableCell>
-          <TableCell align="left">{forgotswipe.user_comment}</TableCell>
-          <TableCell align="left">{forgotswipe.status}</TableCell>
-          <TableCell align="left">{forgotswipe.manager_comment}</TableCell>
-          <TableCell>
-          <Tooltip title="Delete">
-            <IconButton aria-label="delete" onClick={()=>deleteuser(forgotswipe.id)}>
-            <DeleteIcon />
-          </IconButton>
-          </Tooltip>
-          </TableCell>
-        </TableRow>
-      );
-    })}
-  </TableBody>
-</Table>
-</TableContainer>
-      {/* <Box sx={{ width: '100%',position:"relative",top:"100px" }}>
- 
-     <TableContainer component={Paper} style={{position:"relative",right:"10px"}}   >
-        
-        <Table>
-          <TableHead>
-            <TableRow style={{ backgroundColor: "#eceff1" }}>
-                <TableCell 
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-                align="left"
-            
-              >
-             Select
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                S.No
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-                 >
-                Employee name
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-              >
-               Swipe Type
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-              >
-               In Date
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-              >
-                In  Time
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-              >
-               Out Date
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-              >
-               User Comment
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-              >
-                Status
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-              >
-                Manager Comment
-              </TableCell>
-              <TableCell
-                align="center"
-                sx={{ 
-                  whiteSpace: "nowrap",
-                  width: "auto",
-                  fontSize: "16px",
-                  fontWeight:"600"
-                   }}
-              >
-                Action
-              </TableCell>
-            </TableRow>
-          </TableHead>
-           <TableBody>
-                        
-                       
-                        <TableRow  className="a"   align="center"  sx={{ whiteSpace: "nowrap"}}>
-                   
-                            <TableCell sx={{ fontSize: "16px"  }}>-</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >1</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }} >RAJU</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}  >In & Out</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>2022-08-02</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>09:06:00 AM</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>Forgot Swiping</TableCell>
-                            <TableCell sx={{ fontSize: "16px" }}>Approved</TableCell>
-                             <TableCell sx={{ fontSize: "16px" }}>Select </TableCell>
-                            </TableRow >
-                             
-                     </TableBody> 
-          </Table>
-          </TableContainer>
-   */}
-          {/* <Button  variant="outlined"  style={{borderColor:"green",position:"relative",left:"320px",top:"60px"}}>Approve Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"blue",position:"relative",left:"360px",top:"60px"}}   >Reject Selected</Button>
-    <Button  variant="outlined" style={{borderColor:"red",position:"relative",left:"400px",top:"60px"}}   >Select All</Button>
- 
-   </Box> */}
-   </div>
-    )
+        <GridToolbar style={{ position: "relative", right: "220px" }} />
+      </GridToolbarContainer>
+    );
+  }
+  return (
+    <div>
+      <Box
+        sx={{ height: 400, width: "100%", position: "relative", top: "78px" }}
+      >
+        <DataGrid
+          components={{
+            Toolbar: CustomToolbar
+          }}
+          rows={data}
+          columns={columns}
+          pageSize={4}
+          rowsPerPageOptions={[1]}
+        />
+      </Box>
+    </div>
+  );
 }
