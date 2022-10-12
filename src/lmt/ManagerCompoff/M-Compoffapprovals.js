@@ -134,6 +134,7 @@ export default function Manangercompoff() {
         style={{ position: "relative", right: "40px" }}
       >
         <Mcompoffleaveapprovals />
+        
       </TabPanel>
     </Box>
   );

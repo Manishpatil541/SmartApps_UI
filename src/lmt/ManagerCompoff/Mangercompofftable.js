@@ -54,7 +54,7 @@ function Mangercompofftable() {
   const postManagercompoffcommentReject = id => {
     const data = {
       manager_comment: manager_comments,
-      level1_compoffc_status: Rejeted
+       
     };
     console.log(data);
     compoffservice

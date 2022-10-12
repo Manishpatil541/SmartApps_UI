@@ -53,12 +53,8 @@ export default function Applycompoffhistory() {
     };
   });
   const postManagercomment = id => {
-    const data = {
-      level1_compoffc_status: "Canceled"
-    };
-  
-    console.log(data);
-    compoffService.patchCancelcompoff(id, data).then(_ => {
+     
+    compoffService.patchCancelcompoff(id, 'cancel_compoff').then(_ => {
       return alert("Cancelled");
     });
   };
@@ -92,7 +88,7 @@ export default function Applycompoffhistory() {
     },
     {
       field: "total_leaves",
-      headerName: "Total Levaes",
+      headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
       align: "center"

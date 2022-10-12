@@ -37,12 +37,8 @@ export default function Availedcompoffhistory({ refreshTableData }) {
   });
 
   const postManagercomment = id => {
-    const data = {
-      level1_compoffc_status: "Canceled"
-    };
-
-    console.log(data);
-    compoffservice.patchCancelcompoffAvail(id, data).then(_ => {
+    
+    compoffservice.patchCancelcompoffAvail(id, 'cancel_availed_compoff').then(_ => {
       return toast.ShowError("Cancelled!!!!");
     });
   };
@@ -78,7 +74,7 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     },
     {
       field: "total_leaves",
-      headerName: "Total Levaes",
+      headerName: "Total Leaves",
       width: 180,
       headerAlign: "center",
       align: "center"
