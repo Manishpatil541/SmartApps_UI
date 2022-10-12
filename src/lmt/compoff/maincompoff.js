@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
-import { Box, Tabs, Tab, Typography } from "@mui/material";
-import Availcompoff from "./availcompoff";
 import Compoffavailability from "./compoffavailability";
 import Applycompoffhistory from "./applycompoffhistory";
 import Availedcompoffhistory from "./availedcompoffhistory";
-
+import { Box, Tabs, Tab, Typography } from "@mui/material";
 
 export default function ManiCompoff() {
   const [value, setValue] = React.useState(0);
@@ -16,7 +14,6 @@ export default function ManiCompoff() {
 
   function TabPanel(props) {
     const { children, value, index, ...other } = props;
-
     return (
       <div
         role="tabpanel"
@@ -46,8 +43,6 @@ export default function ManiCompoff() {
       "aria-controls": `simple-tabpanel-${index}`,
     };
   }
-
-
   return (
     <Box sx={{ width: "100%", position: "relative", top: "40px" }} >
       <Box sx={{ borderBottom: 1, borderColor: "divider" }} style={{
@@ -67,13 +62,13 @@ export default function ManiCompoff() {
 
         </Tabs>
       </Box>
-      <TabPanel value={value} index={0}        >
+      <TabPanel value={value} index={0}>
         <Applycompoffhistory />
       </TabPanel>
-      <TabPanel value={value} index={1}         >
+      <TabPanel value={value} index={1}>
         <Availedcompoffhistory />
       </TabPanel>
-      <TabPanel value={value} index={2}         >
+      <TabPanel value={value} index={2}>
         <Compoffavailability />
       </TabPanel>
     </Box>

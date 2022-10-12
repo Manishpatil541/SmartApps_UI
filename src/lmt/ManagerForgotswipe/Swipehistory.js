@@ -1,18 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import Chip from "@mui/material/Chip";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import LeaveService from "../lmtservices";
+import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
+import { DataGrid, GridToolbar, GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
-import axios from "../../axiosInstance";
-import Tooltip from "@mui/material/Tooltip";
-import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
 import ClearIcon from "@mui/icons-material/Clear";
-import { TextField } from "@mui/material";
+import { TextField, Tooltip, Chip, Typography } from "@mui/material";
+import { Box, Button } from "@mui/material";
+import styles from  "./ManagerForgotswipe.css"
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 export default function MforgotSwipehistory() {
   const [managerForgotswipe, setMangerforgotswipe] = useState([]);
@@ -153,7 +147,10 @@ export default function MforgotSwipehistory() {
 
         if (status === "Requested") {
           return (
-            <TextField label=" comment here " onChange={e => setcomment(e.target.value)} />
+            <TextField
+              label=" comment here "
+              onChange={e => setcomment(e.target.value)}
+            />
           );
         }
 
@@ -171,12 +168,9 @@ export default function MforgotSwipehistory() {
       renderCell: cellvalues => {
         const value = cellvalues.row.status;
         const id = cellvalues.row.id;
-
-        console.log("id", id);
         if (value === "Requested") {
           return (
             <>
-              
               <button
                 style={{ width: "80px", position: "relative", right: "10px" }}
                 value={Approved}
@@ -195,6 +189,16 @@ export default function MforgotSwipehistory() {
       }
     }
   ];
+
+  function CustomToolbar() {
+    return (
+      <GridToolbarContainer>
+        <GridToolbarQuickFilter placeholder="Enter ID/NAME" />
+
+        <GridToolbar style={{ position: "relative", right: "220px" }} />
+      </GridToolbarContainer>
+    );
+  }
   return (
     <div>
       <Box
@@ -202,7 +206,7 @@ export default function MforgotSwipehistory() {
       >
         <DataGrid
           components={{
-            Toolbar: GridToolbar
+            Toolbar: CustomToolbar
           }}
           rows={data}
           columns={columns}

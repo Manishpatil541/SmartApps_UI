@@ -1,54 +1,26 @@
-import * as React from "react";
+import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import Card from "@mui/material/Card";
-import { useState } from "react";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { TextareaAutosize } from "@mui/material";
-import Chip from "@mui/material/Chip";
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Grid from "@mui/material/Grid";
-import TableCell from "@mui/material/TableCell";
-import Table from "@mui/material/Table";
-import TableRow from "@mui/material/TableRow";
-import TableBody from "@mui/material/TableBody";
-import {
-  Container,
-  Typography,
-  TableContainer,
-  TableHead,
-  Button,
-  FormControl
-} from "@mui/material";
-import { InputLabel, MenuItem, Select, TextField } from "@mui/material";
-import Checkbox from "@mui/material/Checkbox";
-import LeaveService from "../lmtservices";
 import moment from "moment";
 import dayjs from "dayjs";
 import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
 import CompoffService from "../compoff/compoffservice";
 import Mangercompofftable from "./Mangercompofftable";
 
 const compoffservice = new CompoffService();
 export default function Mcompoffleaveapprovals() {
-  const [Selectstatus, setStatus] = React.useState("");
-  const [filteredData, setfilteredData] = React.useState([]);
-  const [manager_comment, setcomment] = React.useState("");
-  const [enable, setEnable] = React.useState(false);
+  const [Selectstatus, setStatus] = useState("");
+  const [filteredData, setfilteredData] = useState([]);
+  const [manager_comment, setcomment] = useState("");
+  const [enable, setEnable] = useState(false);
 
-  const [value, setValue] = React.useState(0);
+  const [value, setValue] = useState(0);
   const [Fromdate, setFormdate] = useState(null);
   const [Todate, setTodate] = useState(null);
-  const [Compoffdetails, setCompoffDetails] = React.useState([]);
+  const [Compoffdetails, setCompoffDetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
   const [Rejeted, setRejected] = useState("Rejeted");
   const toast = useContext(ToastContext);
-  const [options, setOptions] = React.useState({
+  const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] }
   });
   let newDate = moment(Fromdate).format("YYYY-MM-DD");
@@ -74,19 +46,17 @@ export default function Mcompoffleaveapprovals() {
       .catch(_ => "There was an error fetching data");
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     getOptions();
   }, []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     compoffservice
 
       .getManagerLeaveApprovalDetails()
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }, []);
-
-  console.log(Compoffdetails);
 
   const postManagercompoffcomment = id => {
     const data = {

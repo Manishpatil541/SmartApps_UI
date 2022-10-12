@@ -1,17 +1,23 @@
-import React, { useState, useEffect } from "react";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import Box from "@mui/material/Box";
-import CompoffService from "../compoff/compoffservice";
-import { TextField } from "@mui/material";
+import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
-const compoffservice = new CompoffService();
+import styles from "./ManagerCompoff.module.css";
+import {
+  DataGrid,
+  GridToolbar,
+  GridToolbarContainer,
+  GridToolbarQuickFilter
+} from "@mui/x-data-grid";
+import CompoffService from "../compoff/compoffservice";
+import { TextField, Box } from "@mui/material";
+import moment from "moment";
 
+const compoffservice = new CompoffService();
+let date, date1, fromDateConvertred, toDateConvertred;
 function Mangercompofftable() {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
   const [Rejeted, setRejected] = useState("Rejected");
-  const [manager_comment, setcomment] = React.useState("");
+  const [manager_comment, setcomment] = useState("");
   const toast = useContext(ToastContext);
   useEffect(() => {
     compoffservice
@@ -21,10 +27,14 @@ function Mangercompofftable() {
   }, []);
 
   const data = compoffDetails.map(compoffDetail => {
-    const date = new Date(compoffDetail.from_date);
-    const date1 = new Date(compoffDetail.to_date);
+    date = new Date(compoffDetail.from_date);
+    date1 = new Date(compoffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
     const total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
+
+    fromDateConvertred = moment(date).format("YYYY-MM-DD");
+    toDateConvertred = moment(date1).format("YYYY-MM-DD");
+
     return {
       ...compoffDetail,
       manager_comment: manager_comment,
@@ -35,9 +45,11 @@ function Mangercompofftable() {
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comment,
-      level1_compoffc_status: Approved
+      level1_compoffc_status: Approved,
+      from_date: fromDateConvertred,
+      to_date: toDateConvertred
     };
-    console.log("data", data);
+    console.log(data);
     compoffservice.patchManagercompoffcomment(id, data).then(_ => {
       setcomment("");
     });
@@ -49,7 +61,7 @@ function Mangercompofftable() {
       manager_comment: manager_comment,
       level1_compoffc_status: Rejeted
     };
-    console.log("data", data);
+    console.log(data);
     compoffservice.patchManagercompoffcomment(id, data).then(_ => {
       setcomment("");
     });
@@ -94,8 +106,8 @@ function Mangercompofftable() {
     },
     {
       field: "Total_Leavs",
-      headerName: "  Total Leavs",
-      width: 140,
+      headerName: "Total Leaves",
+      width: 160,
       headerAlign: "center",
       align: "center"
     },
@@ -137,15 +149,15 @@ function Mangercompofftable() {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
 
-        console.log("id", id);
         if (value === "Requested") {
           return (
             <>
-              {" "}
+             
               <button
                 onClick={() => postManagercompoffcommentApprove(id)}
                 style={{ width: "80px", position: "relative", right: "10px" }}
                 value={Approved}
+                className={styles.button}
               >
                 Approve
               </button>
@@ -153,6 +165,7 @@ function Mangercompofftable() {
                 onClick={() => postManagercompoffcommentReject(id)}
                 value={Rejeted}
                 style={{ position: "relative", width: "80px" }}
+                className={styles.button}
               >
                 Reject
               </button>
@@ -162,6 +175,20 @@ function Mangercompofftable() {
       }
     }
   ];
+
+  function CustomToolbar() {
+    return (
+      <GridToolbarContainer>
+        <GridToolbarQuickFilter
+          placeholder="Search"
+          className={styles.border}
+        />
+
+        <GridToolbar style={{ position: "relative", right: "220px" }} />
+      </GridToolbarContainer>
+    );
+  }
+
   return (
     <div>
       <Box
@@ -169,8 +196,7 @@ function Mangercompofftable() {
       >
         <DataGrid
           components={{
-            Toolbar: GridToolbar,
-             
+            Toolbar: CustomToolbar
           }}
           rows={data}
           columns={columns}

@@ -1,30 +1,14 @@
-import React, { useState, useEffect } from "react";
-import Swipe from "./Forgotswipe";
-import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
+import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import { styled } from "@mui/material/styles";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
-import CloseIcon from "@mui/icons-material/Close";
-import {
-  TextareaAutosize,
-  TextField,
-  Card,
-  Box,
-  Typography,
-  Chip,
-  Button,
-  IconButton
-} from "@mui/material";
-import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
-import { validate } from "json-schema";
-import { auto } from "@popperjs/core";
+import ForgotSwipeSevice from "./ForgotSwipeSevice";
+import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
+import IconButton from "@mui/material/IconButton";
+import CloseIcon from "@mui/icons-material/Close";
+import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled} from "@mui/material";
+import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+ 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -110,18 +94,13 @@ export default function InTime({ refresh }) {
     let errors = {};
 
     if (!formValues.intime) {
-      errors.intime = "IN-Time is Required";
+      errors.intime = "IN-TIME IS REQUIRED!!!!";
       isValid = false;
     }
     if (!formValues.comment) {
-      errors.comment = "Comment is Required";
+      errors.comment = "COMMENT  IS REQUIRED!!!!";
       isValid = false;
     }
-    // else if (formValues.comment.length<=20) {
-    //   errors.comment = "Comment sholud greater than 6";
-    //   isValid = false;
-    // }
-
     setErrorValues(errors);
     return isValid;
   };
@@ -179,7 +158,7 @@ export default function InTime({ refresh }) {
             boxShadow: "5px 10px 18px #888888",
             padding: 20,
             width:"400px",
-            height:auto
+        
           }}
         >
           <Box
