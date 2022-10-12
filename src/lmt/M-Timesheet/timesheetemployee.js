@@ -1,117 +1,68 @@
-import * as React from "react";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import { Card, Typography } from "@mui/material";
+import React from "react";
+import { Card, Typography, Box, TextField, TextareaAutosize } from "@mui/material";
 import LeaveService from "../lmtservices";
-import Chip from '@mui/material/Chip';
-
-
+import Chip from "@mui/material/Chip";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import moment from "moment";
 export default function Timesheetemployee() {
- 
+  const curr = new Date(); // get current date
+
+  const first = curr.getDate() - curr.getDay(); // First day is the day of the month - the day of the week
+
+  const last = first + 7; // last day is the first day + 6
+
+  const firstday = new Date(curr.setDate(first + 1)).toUTCString();
+  const firstday1 = new Date(curr.setDate(first - 6)).toUTCString();
+  const newDate = moment(firstday).format("YYYY-MM-DD");
+
+  const newDate1 = moment(firstday1).format("YYYY-MM-DD");
+  console.log("n1", newDate1);
+  const columns = [
+    {
+      field: "id",
+      headerName: "ID",
+      width: 100,
+      headerAlign: "center",
+      align: "center"
+    },
+
+    {
+      field: "employee_name_user",
+      headerName: "Employee name",
+      width: 200,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      headerName: newDate,
+      width: 200,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      headerName: newDate1,
+      width: 200,
+      headerAlign: "center",
+      align: "center"
+    }
+  ];
+  const rows = {};
+
   return (
-    <div className="paper">
-      {/* <Card sx={{boxShadow:"2px 2px 2px 2px #888888",marginRight:"300px",width:"100%"}}> */}
-       {/* <Chip label="Employee Timesheet" variant="outlined"  style={{position:"relative",left:"800px", width:"240px",
-      marginBottom:"10px",fontSize:"20px",fontWeight:"600" }}/> */}
-        {/* whiteSpace:"nowrap" */}
-      <TableContainer component={Paper} sx={{position:"relative",}}  >
-        
-        <Table  aria-label="simple table">
-          <TableHead>
-            <TableRow sx={{ backgroundColor: "#eceff1", fontWeight: "600", }}> 
-              <TableCell sx={{ fontWeight: "600", color: "black" }}>
-                Employee ID
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" ,}}
-              >
-                Employee name
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                30/05/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                 06/06/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                13/06/2022
-              </TableCell>
-              {/* <TableCell align="right">Requested Leaves</TableCell> */}
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                20/06/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                27/06/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                04/07/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                13/06/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                13/06/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                11/07/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                18/07/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                25/07/2022
-              </TableCell>
-              <TableCell
-                align="right"
-                sx={{ fontWeight: "600", color: "black" }}
-              >
-                01/08/2022
-              </TableCell>
-              
-            </TableRow>
-          </TableHead>
-        </Table>
-      </TableContainer>
-      {/* </Card> */}
+    <div>
+      <Box sx={{ height: 400, width: "100%" }}>
+        <DataGrid
+          components={{
+            Toolbar: GridToolbar
+          }}
+          rows={rows}
+          columns={columns}
+          pageSize={4}
+          rowsPerPageOptions={[1]}
+        />
+      </Box>
+
+      <TextareaAutosize  />
     </div>
   );
 }

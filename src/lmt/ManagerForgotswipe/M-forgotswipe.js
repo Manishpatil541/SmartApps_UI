@@ -104,12 +104,13 @@ function MForgotSwipe() {
           top: "56px",
           fontSize: "20px",
           fontWeight: "600",
-          fontFamily: "sans-serif"
+          fontFamily: "sans-serif",
+           
         }}
       />
 
       <div>
-        <MforgotSwipehistory />
+        <MforgotSwipehistory  />
       </div>
     </div>
   );

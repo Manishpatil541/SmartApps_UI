@@ -5,6 +5,7 @@ import dayjs from "dayjs";
 import { ToastContext } from "../../providers/ToastProvider";
 import CompoffService from "../compoff/compoffservice";
 import Mangercompofftable from "./Mangercompofftable";
+import ManagerLeaveApproval from "./LeaveApprovaltable";
 
 const compoffservice = new CompoffService();
 export default function Mcompoffleaveapprovals() {
@@ -86,7 +87,7 @@ export default function Mcompoffleaveapprovals() {
 
   return (
     <div>
-      <Mangercompofftable />
+      <ManagerLeaveApproval />
     </div>
   );
 }

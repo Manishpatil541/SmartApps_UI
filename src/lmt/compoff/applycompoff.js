@@ -91,7 +91,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const toast = useContext(ToastContext);
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
-  const [holidays, setHolidays] = React.useState([]);
+  const [holidays, setHolidays] = useState([]);
 
   useEffect(() => {
     leaveService

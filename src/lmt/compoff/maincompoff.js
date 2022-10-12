@@ -6,7 +6,7 @@ import Availedcompoffhistory from "./availedcompoffhistory";
 import { Box, Tabs, Tab, Typography } from "@mui/material";
 
 export default function ManiCompoff() {
-  const [value, setValue] = React.useState(0);
+  const [value, setValue] = useState(0);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);

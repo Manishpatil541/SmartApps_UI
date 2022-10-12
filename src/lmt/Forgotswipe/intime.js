@@ -56,12 +56,12 @@ const DEFAULT_ERROR_VALUES = {
 };
 const forgotSwipeSevice = new ForgotSwipeSevice();
 export default function InTime({ refresh }) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("In Time");
   const toast = useContext(ToastContext);
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
-  const [forgotSwipe, setForgotswipe] = React.useState([]);
+  const [forgotSwipe, setForgotswipe] = useState([]);
 
   function getList() {
     forgotSwipeSevice
