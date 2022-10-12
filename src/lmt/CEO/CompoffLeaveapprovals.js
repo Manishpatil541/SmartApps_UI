@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React ,{useState,useEffect} from 'react';
 import PropTypes from 'prop-types';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
@@ -28,18 +28,18 @@ import {  useContext   } from "react";
 
 const compoffservice = new CompoffService();
 export default function CompoffLeaveapprovals() {
-  const [Selectstatus, setStatus] = React.useState("");
-  const [filteredData, setfilteredData] = React.useState([]);
-  const [manager_comment, setcomment] = React.useState("");
-  const [enable, setEnable] = React.useState(false);
-  const [value, setValue] = React.useState(0);
+  const [Selectstatus, setStatus] = useState("");
+  const [filteredData, setfilteredData] = useState([]);
+  const [manager_comment, setcomment] = useState("");
+  const [enable, setEnable] = useState(false);
+  const [value, setValue] = useState(0);
   const [Fromdate, setFormdate] = useState(null);
   const [Todate, setTodate] = useState(null);
-  const [Compoffdetails, setCompoffDetails] = React.useState([]);
+  const [Compoffdetails, setCompoffDetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
   const [Rejeted, setRejected] = useState("Rejeted");
   const toast = useContext(ToastContext);
-  const [options, setOptions] = React.useState({
+  const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] },
 
 
@@ -70,13 +70,13 @@ export default function CompoffLeaveapprovals() {
       .catch((_) => "There was an error fetching data");
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     getOptions();
 
   }, []);
 
 
-  React.useEffect(() => {
+  useEffect(() => {
     compoffservice
       .getCompoffDetails()
       .then((res) => setCompoffDetails(res))

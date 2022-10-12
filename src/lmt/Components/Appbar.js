@@ -82,10 +82,10 @@ const DrawerHeader = styled("div")(({ theme }) => ({
 
 export default function ButtonAppBar() {
   const theme = useTheme();
-  const [open, setOpen] = React.useState(false);
-  const [open1, setOpen1] = React.useState(false);
-  const [open2, setOpen2] = React.useState(false);
-  const [open3, setOpen3] = React.useState(false);
+  const [open, setOpen] = useState(false);
+  const [open1, setOpen1] = useState(false);
+  const [open2, setOpen2] = useState(false);
+  const [open3, setOpen3] = useState(false);
   const navigate = useNavigate();
   const handleDrawerOpen = () => {
     setOpen(!open);
@@ -125,7 +125,7 @@ export default function ButtonAppBar() {
           </Typography>
         </Toolbar>
       </AppBar>
-       
+
       <Drawer
         sx={{
           width: drawerWidth,
@@ -141,15 +141,11 @@ export default function ButtonAppBar() {
         anchor="left"
         open={open}
       >
-        <DrawerHeader>
-
-          
-        </DrawerHeader>
+        <DrawerHeader></DrawerHeader>
 
         <Divider />
 
         <List>
-          
           <ListItem disablePadding>
             <ListItemButton onClick={() => navigate("/")}>
               <ListItemIcon></ListItemIcon>
@@ -289,9 +285,7 @@ export default function ButtonAppBar() {
       <Main open={open}>
         <DrawerHeader />
 
-        <Box style={{ position: "relative", top: " " }}>
-          <Outlet />
-        </Box>
+        <Outlet />
       </Main>
     </Box>
   );

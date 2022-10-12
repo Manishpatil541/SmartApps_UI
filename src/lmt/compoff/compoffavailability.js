@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import CompoffService from "./compoffservice";
 import Availcompoff from "./availcompoff";
-import {Box,Chip} from "@mui/material/";
+import { Box, Chip } from "@mui/material/";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 
 const compoffservice = new CompoffService();
@@ -21,13 +21,9 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
   }
 
   const data = compOffDetails.map(compOffDetail => {
-    const leavesavailable =
-      compOffDetail.available_compoff - compOffDetail.requested_compoff;
-
     return {
       ...compOffDetail,
-      leavetype: "Compoff",
-      available_compoff:leavesavailable
+      leavetype: "Compoff"
     };
   });
   const columns = [
@@ -38,7 +34,7 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
       headerAlign: "center",
       align: "center"
     },
-  
+
     {
       field: "leavetype",
       headerName: "Leave Type",
@@ -75,7 +71,7 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
       align: "center"
     }
   ];
-  
+
   return (
     <div>
       <Chip
@@ -104,4 +100,3 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
     </div>
   );
 }
- 

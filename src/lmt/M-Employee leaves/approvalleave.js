@@ -12,7 +12,12 @@ import { InputLabel } from "@mui/material";
 import LeaveService from "../leaves/leaveservice";
 import { useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
-import { DataGrid, GridToolbar, } from "@mui/x-data-grid";
+import {
+  DataGrid,
+  GridToolbar,
+  GridToolbarContainer,
+  GridToolbarQuickFilter
+} from "@mui/x-data-grid";
 
 const leaveService = new LeaveService();
 export default function Approvalleave() {
@@ -209,134 +214,23 @@ export default function Approvalleave() {
       },
     },
   ];
+  function CustomToolbar() {
+    return (
+      <GridToolbarContainer>
+        <GridToolbarQuickFilter
+          placeholder="Search"
+         style={{position:"relative",bottom:"80px"}}
+        />
+
+        <GridToolbar style={{ position: "relative", right: "220px" }} />
+      </GridToolbarContainer>
+    );
+  }
+
 
   return (
     <div>
-      <Box sx={{ flexGrow: 1, top: "50px", position: "relative" }}>
-        <Grid container spacing={2} className="text">
-          <Grid item xs={12} sm={8} lg={2} xl={2}>
-            <TextField
-              id="outlined-basic"
-              label="Fristname/Id"
-              variant="outlined"
-              onChange={(e) => setSearchField(e.target.value)}
-            />
-          </Grid>
-
-          <Grid
-            item
-            xs={12}
-            sm={8}
-            xl={2.2}
-            lg={2.5}
-            style={{ top: "8px", position: "relative" }}
-          >
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="From Date"
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
-                renderInput={(params) => (
-                  <TextField
-                    style={{ width: "220px" }}
-                    size="small"
-                    {...params}
-                  />
-                )}
-                required
-              />
-            </LocalizationProvider>
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            sm={8}
-            xl={2.2}
-            lg={2.5}
-            style={{ top: "8px", position: "relative" }}
-          >
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="To Date"
-                value={Todate}
-                onChange={(e) => setTodate(e.target.value)}
-                renderInput={(params) => (
-                  <TextField
-                    style={{ width: "220px" }}
-                    size="small"
-                    {...params}
-                  />
-                )}
-                required
-              />
-            </LocalizationProvider>
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            sm={8}
-            xl={2.2}
-            lg={2.5}
-            style={{ top: "5px", position: "relative" }}
-          >
-            <FormControl sx={{ minWidth: 220 }}>
-              <InputLabel id="demo-simple-select-helper-label" size="small">
-                Select Leave Status
-              </InputLabel>
-
-              <Select
-                value={projectName}
-                label="Select Leave Status"
-                size="small"
-                onChange={(e) => setProjectName(e.target.value)}
-              >
-                <MenuItem>Requested</MenuItem>
-                <MenuItem>Approved</MenuItem>
-                <MenuItem>Rejected</MenuItem>
-                <MenuItem>Cancelled</MenuItem>
-              </Select>
-            </FormControl>
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            sm={8}
-            xl={2.2}
-            lg={2}
-            sx={{ position: "relative", top: "5px" }}
-          >
-            <FormControl sx={{ minWidth: 220 }}>
-              <InputLabel size="small">Select Employee</InputLabel>
-
-              <Select
-                // value={projectName}
-                label="Select Employee"
-                size="small"
-                // onChange={(e) => setProjectName(e.target.value)}
-              ></Select>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search">
-            <Button
-              onClick={() => setEnable(!enable)}
-              style={{
-                color: "white",
-                position: "relative",
-                backgroundColor: "#20ad96",
-                top: "6px",
-              }}
-            >
-              Search
-            </Button>
-          </Grid>
-        </Grid>
-      </Box>
+      
 
       <Box
         sx={{
@@ -346,18 +240,14 @@ export default function Approvalleave() {
           top: "90px",
         }}
       >
-        {enable === true ? (
           <DataGrid
             rows={leaveDetailsData}
             columns={columns}
             pageSize={10}
             rowsPerPageOptions={[5]}
-            components={{ Toolbar: GridToolbar }}
+            components={{ Toolbar: CustomToolbar }}
             checkboxSelection
           />
-        ) : (
-          ""
-        )}
       </Box>
     </div>
   );

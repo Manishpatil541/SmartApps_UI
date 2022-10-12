@@ -28,7 +28,7 @@ import {
   DesktopDatePicker
 } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import LeaveService from "../lmtservices";
+import LeaveService from "../holidays/holidayservice";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import moment from "moment";
 
@@ -91,7 +91,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const toast = useContext(ToastContext);
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
-  const [holidays, setHolidays] = React.useState([]);
+  const [holidays, setHolidays] = useState([]);
 
   useEffect(() => {
     leaveService

@@ -5,9 +5,7 @@ export default class LeaveService {
     return axios.get(`${params}`).then(res => res.data);
   };
   
-  getHolidayDetails = params => {
-    return axios.get(`${params}`).then(res => res.data);
-  };
+ 
 
   postTimesheet = data => {
     return axios.post("api/timesheet/Timesheet_row/", data).then(res => {
