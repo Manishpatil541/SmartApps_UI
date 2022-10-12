@@ -1,6 +1,4 @@
 import axios from "../axiosInstance";
-
-const EMPLOYEE_API_BASE_URL = "api/forget_swipe/Forget_swipe/";
 export default class LeaveService {
   
 
