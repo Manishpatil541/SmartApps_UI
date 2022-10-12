@@ -3,8 +3,6 @@ import LeaveService from "./leaveservice";
 import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
-import Fullday from "./fullday";
-import Approvalleave from "../M-Employee leaves/approvalleave";
 
 const leaveService = new LeaveService();
 let requstedLeave,
@@ -44,6 +42,7 @@ export default function LeaveAvailability() {
   optionalRequestedLeave = optionalRequestedLeaves;
   optionalApprovedLeave = optionalApprovedLeaves;
 
+  
   const data = Leavedetails.map((Leavedetail) => {
     let totalleaves;
     let available;
@@ -126,7 +125,9 @@ export default function LeaveAvailability() {
         });
       }
     }
-
+  window.name=available;
+  console.log("gajanan",window.name)
+    
     return {
       ...Leavedetail,
       totalleaves,
@@ -135,7 +136,6 @@ export default function LeaveAvailability() {
       requstedLeave,
     };
   });
-
 {/* <Approvalleave name={available}/> */}
   return (
     <>

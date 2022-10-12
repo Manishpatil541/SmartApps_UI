@@ -42,12 +42,8 @@ export default function Appliedcompoffhistory() {
 }
 
 const postManagercomment = (id) => {
-  const data = {
-    leave_status: "Cancelled",
-  };
-
-  console.log(data);
-  leaveService.patchManagerLeavecomment(id, data) .then((_) => {
+ 
+  leaveService.CancelLeavesHistory(id, "cancel_leave") .then((_) => {
     return alert("Cancelled")
   })
 };

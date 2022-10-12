@@ -1,14 +1,6 @@
 import * as React from "react";
 import { useState } from "react";
-import MenuItem from "@mui/material/MenuItem";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField,Box } from "@mui/material";
-import Button from "@mui/material/Button";
-import Grid from "@mui/material/Grid";
-import { FormControl } from "@mui/material";
-import { InputLabel } from "@mui/material";
 import LeaveService from "../leaves/leaveservice";
 import { useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
@@ -37,6 +29,7 @@ export default function Approvalleave() {
     leave_status: { choices: [] },
   });
 
+  console.log("ravi",window.name)
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -78,10 +71,10 @@ export default function Approvalleave() {
   const postManagercompoffcommentApprove = (id) => {
     const data = {
       manager_comment: manager_comment,
-      leave_status: Approved,
+     
     };
     console.log("data", data);
-    leaveService.patchManagerLeavecomment(id, data).then((_) => {
+    leaveService.patchManagerLeavecomment(id, data,"approve_leave").then((_) => {
       setcomment("");
     });
     toast.showSuccess("Approved Succssfull");
@@ -90,10 +83,10 @@ export default function Approvalleave() {
   const postManagercompoffcommentReject = (id) => {
     const data = {
       manager_comment: manager_comment,
-      leave_status: Rejeted
+     
     };
-    console.log("data", data);
-    leaveService.patchManagercompoffcomment(id, data).then(_ => {
+    console.log( data);
+    leaveService.patchManagerLeavecomment(id, data,"reject_leave").then(_ => {
       setcomment("");
     });
     toast.showError("Rejeted Succssfull");
