@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -65,7 +65,6 @@ const TimeSheetTable = () => {
     status: { choices: [] },
   });
 
-  // let dt = weeks.length > 0 ? moment(weeks).format("YYYY-MM-DD") : 0;
   let mon = new Date(weeks);
 
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
@@ -112,12 +111,8 @@ const TimeSheetTable = () => {
 
   let sundays = seventh.substr(5, 12);
 
-  console.log(saturdays);
-  console.log(monday);
-
   let mondayDte = moment(mondayDt).format("YYYY-MM-DDT00:00:00.000Z");
   let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
-  // console.log(ss);
 
   const [formValues, setFormValues] = useState([
     {
@@ -190,8 +185,11 @@ const TimeSheetTable = () => {
       .catch((err) => console.error(err));
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = (isSendForApproval = false) => {
     formValues.map((data) => {
+      if (isSendForApproval) {
+        data = { ...data, approval_status: "Requested" };
+      }
       if (data.id) {
         leaveService
           .putTimesheet(data.id, data)
@@ -247,7 +245,6 @@ const TimeSheetTable = () => {
     saturdayColor,
     sundayColor;
   let newData = Leavedetails.concat(holidaysData, compoffdetails);
-  console.log(Leavedetails)
   // console.log(tuesdayDt)
   {
     newData.map((Leavedetail) => {
@@ -320,8 +317,7 @@ const TimeSheetTable = () => {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-      var tuesday1 = moment(seconday).format("YYYY-MM-DD");
-      
+
       if (
         dayName === "Tuesday" &&
         Leavedetail.leave_status === "Approved" &&
@@ -525,7 +521,9 @@ const TimeSheetTable = () => {
     return 0;
   };
 
-  // console.log(formValues);
+  const disableSendForApproval = useMemo(() => {
+    return formValues.some((d) => d.approval_status === "Requested");
+  }, [formValues]);
 
   const handleDayDataChange = (value, key, index, dt) => {
     setFormValues(
@@ -591,7 +589,7 @@ const TimeSheetTable = () => {
 
   let date = new Date();
   let month = date.getMonth();
-  let year = new Date().getFullYear()
+  let year = new Date().getFullYear();
 
   React.useEffect(() => {
     setWeeksOptions(getWeeksInMonth(year, month));
@@ -601,7 +599,6 @@ const TimeSheetTable = () => {
     let monthStart = moment().year(year).month(month).date(1);
     let monthEnd = moment().year(year).month(month).endOf("month");
     let numDaysInMonth = moment().year(year).month(month).endOf("month").date();
-
     //calculate weeks in given month
     let weeks = Math.ceil((numDaysInMonth + monthStart.day()) / 7);
     let weekRange = [];
@@ -631,12 +628,6 @@ const TimeSheetTable = () => {
     return weekRange;
   }
 
-  // setWeeksOptions(getWeeksInMonth(2022, 9))
-  // {options.project_id.choices.map((name) => (
-  //   <MenuItem key={name.value} value={name.value}>
-  //     {name.display_name}
-  //   </MenuItem>
-  // ))}
   return (
     <div style={{ top: "30px", position: "relative", alignContent: "center" }}>
       <FormControl size="small" sx={{ width: "200px" }}>
@@ -655,9 +646,6 @@ const TimeSheetTable = () => {
               {name.weekStart}
             </MenuItem>
           ))}
-          {/* <MenuItem value={10}>03-Oct to 09-Oct</MenuItem>
-          <MenuItem value={20}>10-Oct to 16-Oct</MenuItem>
-          <MenuItem value={30}>17-Oct to 23-Oct</MenuItem> */}
         </Select>
       </FormControl>
       <TableContainer
@@ -1570,7 +1558,6 @@ const TimeSheetTable = () => {
                   >
                     <Button onClick={() => removeFormFields(index)}>X</Button>{" "}
                   </TableCell>
-
                   <LineComponent15></LineComponent15>
                   <TableCell></TableCell>
                   <LineComponent16></LineComponent16>
@@ -1584,22 +1571,24 @@ const TimeSheetTable = () => {
         <Button
           variant="outlined"
           style={{ left: "520px" }}
-          Disabled
+          disabled={disableSendForApproval}
           onClick={() => addFormFields()}
         >
           Add
         </Button>
         <Button
-          // disabled={disable}
+          disabled={disableSendForApproval}
           variant="outlined"
-          onClick={handleSubmit}
+          onClick={() => handleSubmit()}
           style={{ marginLeft: "540px", width: "90px" }}
         >
           Save
         </Button>
         <Button
           variant="outlined"
+          onClick={() => handleSubmit(true)}
           style={{ marginLeft: "20px", width: "200px" }}
+          disabled={disableSendForApproval}
         >
           Send for Approval
         </Button>
