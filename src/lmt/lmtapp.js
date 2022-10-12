@@ -2,26 +2,20 @@ import {
   BrowserRouter as Router,
   Outlet,
   Route,
-  Routes,
+  Routes
   // useRouteMatch
 } from "react-router-dom";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../App.css";
-
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
-
 import "../datatable.scss";
-
 import "primereact/resources/themes/bootstrap4-light-blue/theme.css";
-
 import "primereact/resources/primereact.min.css";
 import "primeicons/primeicons.css";
 import "primeflex/primeflex.css";
-
 import "flag-icon-css/css/flag-icon.min.css";
-
 import Header from "../lmt/home/header";
 // import Createproject from "./createproject/createproject";
 import ProjectTable from "../pmt/createproject/approvedProject";
@@ -37,38 +31,31 @@ import ConfirmrProject from "../pmt/options/confirmProject";
 import ClosedProjects from "../pmt/createproject/closedProjects";
 import CreateLeaves from "./leaves/leaveapplication";
 import India from "./holidays/india";
-import Leaveapproval from './M-Employee leaves/leaveapproval'
-import Fullday from './leaves/fullday'
-import Halfday from './leaves/halfday'
-import LeavesExp from './leaves/LeavesExp'
-import LeaveAvailability from './leaves/leaveavailability'
-import Swipe from './Forgotswipe/Forgotswipe';
+import Leaveapproval from "./M-Employee leaves/leaveapproval";
+import Fullday from "./leaves/fullday";
+import Halfday from "./leaves/halfday";
+import LeaveAvailability from "./leaves/leaveavailability";
+import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from "./Timesheet/TimeSheetPage";
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
-import Employeetimesheet from './M-Timesheet/employeetimesheet'
+import Employeetimesheet from "./M-Timesheet/employeetimesheet";
 import { Component } from "react";
-import MForgotSwipe from "./ManagerForgotswipe/M-forgotswipe"
-import LeaveHistory from "./leaves/leavehistory"
+import MForgotSwipe from "./ManagerForgotswipe/M-forgotswipe";
+import LeaveHistory from "./leaves/leavehistory";
 import { Box } from "@mui/material";
 import ManiCompoff from "./compoff/maincompoff";
 import Manangercompoff from "./ManagerCompoff/M-Compoffapprovals";
 import ButtonAppBar from "./Components/Appbar";
 
 function LmtApp() {
-
   return (
-
-
     <ScopedCssBaseline>
       <Routes>
         <Route
           path="/"
           element={
             <>
-              {" "}
-
-              <ButtonAppBar/>
-
+              <ButtonAppBar />
             </>
           }
         >
@@ -87,7 +74,6 @@ function LmtApp() {
       </Routes>
     </ScopedCssBaseline>
   );
-
 }
 
 export default LmtApp;

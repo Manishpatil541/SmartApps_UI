@@ -17,7 +17,7 @@ function Mangercompofftable() {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
   const [Rejeted, setRejected] = useState("Rejected");
-  const [manager_comment, setcomment] = useState("");
+  const [manager_comments, setcomment] = useState();
   const toast = useContext(ToastContext);
   useEffect(() => {
     compoffservice
@@ -32,39 +32,36 @@ function Mangercompofftable() {
     const totalseconds = Math.abs(date1 - date) / 1000;
     const total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
 
-    fromDateConvertred = moment(date).format("YYYY-MM-DD");
-    toDateConvertred = moment(date1).format("YYYY-MM-DD");
-
     return {
       ...compoffDetail,
-      manager_comment: manager_comment,
       Total_Leavs: total_leaves
     };
   });
 
+  console.log(compoffDetails);
   const postManagercompoffcommentApprove = id => {
     const data = {
-      manager_comment: manager_comment,
-      level1_compoffc_status: Approved,
-      from_date: fromDateConvertred,
-      to_date: toDateConvertred
+      manager_comment: manager_comments
     };
     console.log(data);
-    compoffservice.patchManagercompoffcomment(id, data).then(_ => {
-      setcomment("");
-    });
-    toast.showSuccess("Approved Succssfull");
+    compoffservice
+      .patchManagercompoffcomment(id, data, "approve_compoff")
+      .then(_ => {
+        toast.showSuccess("Approved Succssfull");
+      });
   };
 
   const postManagercompoffcommentReject = id => {
     const data = {
-      manager_comment: manager_comment,
+      manager_comment: manager_comments,
       level1_compoffc_status: Rejeted
     };
     console.log(data);
-    compoffservice.patchManagercompoffcomment(id, data).then(_ => {
-      setcomment("");
-    });
+    compoffservice
+      .patchManagercompoffcomment(id, data, "reject_compoff")
+      .then(_ => {
+        setcomment("");
+      });
     toast.showError("Rejeted Succssfull");
   };
   const columns = [
@@ -133,10 +130,6 @@ function Mangercompofftable() {
             <TextField label="  " onChange={e => setcomment(e.target.value)} />
           );
         }
-
-        if (value === "Approved") {
-          return <p>{manager_comment}</p>;
-        }
       }
     },
     {
@@ -152,7 +145,6 @@ function Mangercompofftable() {
         if (value === "Requested") {
           return (
             <>
-             
               <button
                 onClick={() => postManagercompoffcommentApprove(id)}
                 style={{ width: "80px", position: "relative", right: "10px" }}
@@ -171,6 +163,14 @@ function Mangercompofftable() {
               </button>
             </>
           );
+        }
+
+        if (value === "Approved") {
+          return <p>Approved</p>;
+        }
+
+        if (value === "Rejected") {
+          return <p>Rejected</p>;
         }
       }
     }

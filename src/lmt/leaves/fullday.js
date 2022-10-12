@@ -118,14 +118,14 @@ const DEFAULT_ERROR_VALUES = {
 
 const leaveService = new LeaveService();
 export default function Fullday() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] =useState(false);
   const [fullday, setFullday] = useState("Fullday_Leave");
   const toast = useContext(ToastContext);
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
-  const [errorValues, setErrorValues] = React.useState(DEFAULT_ERROR_VALUES);
-  const [leaveHistory, setLeaveHistory] = React.useState([]);
-  const [leavedetails, setLeaveDetails] = React.useState([]);
-  const [holiday, setHoliday] = React.useState([]);
+  const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
+  const [leaveHistory, setLeaveHistory] = useState([]);
+  const [leavedetails, setLeaveDetails] = useState([]);
+  const [holiday, setHoliday] = useState([]);
 
   const { getLeaveDetails: refreshLeaveDetails,approvedLeaves,requestedLeaves,CasualRequestedLeaves,
     CasualApprovedLeaves,optionalRequestedLeaves,optionalApprovedLeaves} =

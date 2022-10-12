@@ -22,8 +22,7 @@ export default function Applycompoffhistory() {
   useEffect(() => {
     getList();
   }, []);
-
-   console.log("compoffDeatil",compOffDetails)
+  
   const data = compOffDetails.map(compOffDetail => {
     const days = [
       "Sunday",

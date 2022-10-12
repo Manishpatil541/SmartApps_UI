@@ -1,16 +1,16 @@
-import React, { useState, useEffect,useContext } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
 import CompoffService from "./compoffservice";
 import Availcompoff from "./availcompoff";
-import {Box,IconButton,Tooltip} from "@mui/material/";
+import { Box, IconButton, Tooltip } from "@mui/material/";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import ClearIcon from "@mui/icons-material/Clear";
 
 const compoffservice = new CompoffService();
-let toast='';
+let toast = "";
 export default function Availedcompoffhistory({ refreshTableData }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
-    toast = useContext(ToastContext);
+  toast = useContext(ToastContext);
   function getList() {
     compoffservice
       .getCompoffavaliedlDetails()
@@ -21,7 +21,6 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     getList();
   }, []);
 
-  
   const data = compOffDetails.map(compOffDetail => {
     let d = new Date(compOffDetail.from_date);
     d.setMonth(d.getMonth() + 3);
@@ -31,22 +30,23 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     const date1 = new Date(compOffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
     let total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-      return {
+    return {
       ...compOffDetail,
-           };
+      total_leaves: total_leaves
+    };
   });
 
   const postManagercomment = id => {
     const data = {
       level1_compoffc_status: "Canceled"
     };
-  
+
     console.log(data);
     compoffservice.patchCancelcompoffAvail(id, data).then(_ => {
-      return   toast.ShowError("Cancelled!!!!");
+      return toast.ShowError("Cancelled!!!!");
     });
   };
-  
+
   const columns = [
     {
       field: "id",
@@ -97,7 +97,7 @@ export default function Availedcompoffhistory({ refreshTableData }) {
       headerAlign: "center",
       align: "center"
     },
-  
+
     {
       field: "comment",
       headerName: "Comments",
@@ -114,7 +114,7 @@ export default function Availedcompoffhistory({ refreshTableData }) {
       renderCell: cellvalues => {
         const compoffc_status = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
-  
+
         if (compoffc_status === "Requested") {
           return (
             <Tooltip title="Cancel">
@@ -138,7 +138,7 @@ export default function Availedcompoffhistory({ refreshTableData }) {
       }
     }
   ];
-  
+
   return (
     <>
       <Availcompoff refreshTableData={getList} />
@@ -157,5 +157,4 @@ export default function Availedcompoffhistory({ refreshTableData }) {
       </div>
     </>
   );
-   }
-  
+}

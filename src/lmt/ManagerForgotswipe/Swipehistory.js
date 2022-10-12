@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
 import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
-import { DataGrid, GridToolbar, GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
 import ClearIcon from "@mui/icons-material/Clear";
 import { TextField, Tooltip, Chip, Typography } from "@mui/material";
 import { Box, Button } from "@mui/material";
-import styles from  "./ManagerForgotswipe.css"
+import styles from "./ManagerForgotswipe.module.css";
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 export default function MforgotSwipehistory() {
   const [managerForgotswipe, setMangerforgotswipe] = useState([]);
@@ -193,7 +194,10 @@ export default function MforgotSwipehistory() {
   function CustomToolbar() {
     return (
       <GridToolbarContainer>
-        <GridToolbarQuickFilter placeholder="Enter ID/NAME" />
+        <GridToolbarQuickFilter
+          placeholder="Search"
+          className={styles.border}
+        />
 
         <GridToolbar style={{ position: "relative", right: "220px" }} />
       </GridToolbarContainer>
@@ -202,7 +206,7 @@ export default function MforgotSwipehistory() {
   return (
     <div>
       <Box
-        sx={{ height: 400, width: "100%", position: "relative", top: "78px" }}
+        sx={{ height: 400, width: "100%", position: "relative", top: "200px" }}
       >
         <DataGrid
           components={{
