@@ -4,8 +4,6 @@ import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import Card from "@mui/material/Card";
@@ -18,14 +16,10 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import LeaveService from './leaveservice';
 import moment from "moment";
-import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
-import { useNavigate } from "react-router-dom";
-import { createContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
-import Alert from "@mui/material/Alert";
 import { LeaveContext } from "./LeaveProvider";
 import { Toast } from 'primereact/toast';
 import { useFormik } from "formik";
@@ -295,7 +289,7 @@ console.log("dfdf",total_leavess)
       {
         toast.showError("select other day because you are choosing holiday date")
       }
-     else if (isvalid)   
+     else if (isvalid && (EarnedLeave>=1)||(casualLeave>=1)||(OptionalLeave>=1) )   
       {
       const data = {
         leave_type: formik.values.type,
@@ -316,6 +310,9 @@ console.log("dfdf",total_leavess)
         .catch((err) => {
           console.error(err);
         });
+    }
+    else{
+      toast.showError('No leave balance')
     }
      
   };
@@ -463,19 +460,6 @@ console.log("dfdf",total_leavess)
 
               <FieldError key="formError" errorText={errorValues.formError} />
             </Box>
-
-            <Button
-              autoFocus
-              onClick={handleClickClose}
-              style={{
-                backgroundColor: "#20ad96",
-                color: "white",
-                left: "380px",
-              }}
-            >
-              Cancel
-            </Button>
-            <Toast ref={toast} />
         
             <Button
               autoFocus
@@ -483,12 +467,25 @@ console.log("dfdf",total_leavess)
               style={{
                 backgroundColor: "#20ad96",
                 color: "white",
-                marginLeft: "395px",
+                marginLeft: "385px",
                 width: "90px",
               }}
             >
               Apply
             </Button>
+
+            <Button
+              autoFocus
+              onClick={handleClickClose}
+              style={{
+                backgroundColor: "#20ad96",
+                color: "white",
+                left:"14px"
+              }}
+            >
+              Cancel
+            </Button>
+            <Toast ref={toast} />
           </Card>
         </form>
       </BootstrapDialog>
