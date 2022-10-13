@@ -411,28 +411,29 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
 
             <Button
               autoFocus
-              onClick={handleClickClose}
-              style={{
-                backgroundColor: "#20ad96",
-                color: "white",
-                left: "380px",
-              }}
-            >
-              Cancel
-            </Button>
-            <Toast ref={toast} />
-            <Button
-              autoFocus
               onClick={handleSubmit}
               style={{
                 backgroundColor: "#20ad96",
                 color: "white",
-                marginLeft: "390px",
+                marginLeft: "380px",
                 width: "100px",
               }}
             >
               Apply
             </Button>
+
+            <Button
+              autoFocus
+              onClick={handleClickClose}
+              style={{
+                backgroundColor: "#20ad96",
+                color: "white",
+                left: "14px",
+              }}
+            >
+              Cancel
+            </Button>
+            <Toast ref={toast} />
           </Card>
         </BootstrapDialog>
       </div>

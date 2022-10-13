@@ -4,6 +4,13 @@ import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
 
+
+const DEFAULT_CONTEXT_VALUE = {
+  available:0,
+};
+
+export const availablecontext = React.createContext(DEFAULT_CONTEXT_VALUE);
+
 const leaveService = new LeaveService();
 let requstedLeave,
   availedLeave,
@@ -125,18 +132,19 @@ export default function LeaveAvailability() {
         });
       }
     }
-  window.name=available;
-  console.log("gajanan",window.name)
+  // window.name=available;
     
     return {
-      ...Leavedetail,
+    ...Leavedetail,
       totalleaves,
       availedLeave,
       available,
       requstedLeave,
     };
   });
-{/* <Approvalleave name={available}/> */}
+
+  // <availablecontext.provider value={available}></availablecontext.provider>
+
   return (
     <>
       <Box
