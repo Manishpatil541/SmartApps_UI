@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
+import { Toast } from "primereact/toast";
+import { ToastContext } from "../../providers/ToastProvider";
 import PropTypes, { func } from "prop-types";
 import Intime from "./intime";
 import Outtime from "./Outtime";
@@ -11,11 +13,12 @@ import Tooltip from "@mui/material/Tooltip";
 import MForgotSwipe from "../ManagerForgotswipe/M-forgotswipe";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import ClearIcon from "@mui/icons-material/Clear";
- 
+
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 export default function Swipe() {
   const [value, setValue] = useState(0);
   const [forgotSwipe, setForgotswipe] = useState([]);
+  const toast = useContext(ToastContext);
   let outime, outdate, intime, indate;
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -67,6 +70,115 @@ export default function Swipe() {
     };
   });
 
+  const postManagercomment = id => {
+    ForgotSwipeSevices.patchCancelForgotSwipe(id, "cancel_missed_swipe").then(
+      _ => {
+        toast.showError("Cancelled");
+        getList();
+      }
+    );
+  };
+
+  const columns = [
+    {
+      field: "id",
+      headerName: "ID",
+      width: 100,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "swipe_type",
+      headerName: "Swipe Type",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+
+    {
+      field: "indate",
+      headerName: "In Date",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "intime",
+      headerName: "In Time",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "outdate",
+      headerName: "Out Date",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "outime",
+      headerName: "Out Time",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "user_comment",
+      headerName: "User Comment",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "manager_comment",
+      headerName: " Manager Comment",
+      width: 140,
+      headerAlign: "center",
+      align: "center"
+    },
+    {
+      field: "Action",
+      headerName: " Action",
+      width: 140,
+      headerAlign: "center",
+      align: "center",
+
+      renderCell: cellvalues => {
+        const status = cellvalues.row.status;
+        const id = cellvalues.row.id;
+
+        if (status === "Requested") {
+          return (
+            <Tooltip title="Cancel">
+              <IconButton
+                aria-label="Cancel"
+                onClick={() => postManagercomment(id)}
+              >
+                <ClearIcon />
+              </IconButton>
+            </Tooltip>
+          );
+        }
+        if (status === "Approved") {
+          return <p>Approved</p>;
+        }
+        if (status === "Rejected") {
+          return <p>Rejected</p>;
+        } else {
+          return <p>Cancelled</p>;
+        }
+      }
+    }
+  ];
+
   return (
     <div>
       <Grid
@@ -81,7 +193,7 @@ export default function Swipe() {
         }}
       >
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <Intime refresh={getList}  />
+          <Intime refresh={getList} />
         </Grid>
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <Outtime refresh={getList} />
@@ -108,114 +220,3 @@ export default function Swipe() {
     </div>
   );
 }
-
-const postManagercomment = id => {
-  const data = {
-    status: "Canceled"
-  };
-
-  console.log(data);
-  ForgotSwipeSevices.patchCancelForgotSwipe(id, data).then(_ => {
-    return alert("Canceled");
-  });
-};
-
-const columns = [
-  {
-    field: "id",
-    headerName: "ID",
-    width: 100,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "swipe_type",
-    headerName: "Swipe Type",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-
-  {
-    field: "indate",
-    headerName: "In Date",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "intime",
-    headerName: "In Time",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "outdate",
-    headerName: "Out Date",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "outime",
-    headerName: "Out Time",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "user_comment",
-    headerName: "User Comment",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "status",
-    headerName: "Status",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "manager_comment",
-    headerName: " Manager Comment",
-    width: 140,
-    headerAlign: "center",
-    align: "center"
-  },
-  {
-    field: "Action",
-    headerName: " Action",
-    width: 140,
-    headerAlign: "center",
-    align: "center",
-
-    renderCell: cellvalues => {
-      const status = cellvalues.row.status;
-      const id = cellvalues.row.id;
-
-      if (status === "Requested") {
-        return (
-          <Tooltip title="Cancel">
-            <IconButton
-              aria-label="Cancel"
-              onClick={() => postManagercomment(id)}
-            >
-              <ClearIcon />
-            </IconButton>
-          </Tooltip>
-        );
-      }
-      if (status === "Approved") {
-        return <p>Approved</p>;
-      }
-      if (status === "Rejected") {
-        return <p>Rejected</p>;
-      } else {
-        return <p>Cancelled</p>;
-      }
-    }
-  }
-];

@@ -32,7 +32,8 @@ import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import LeaveService from "../lmtservices";
-
+import AccountBoxIcon from "@mui/icons-material/AccountBox";
+import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 const drawerWidth = 300;
 const top = 66;
 const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })(
@@ -167,14 +168,25 @@ export default function ButtonAppBar() {
           </ListItem>
           <ListItem disablePadding>
             <ListItemButton onClick={handleClick}>
-              <ListItemText
-                primary="Employee"
+              <AccountBoxIcon />
+              <b
                 style={{
                   textAlign: "center",
-                  backgroundColor: "#000000",
-                  color: "white"
+                  position: "relative",
+                  left: "20px"
+                }}
+              >
+                Profile
+              </b>
+              <ListItemText
+                style={{
+                  textAlign: "center",
+                  position: "relative",
+                  right: "50px",
+                  fontFamily: 600
                 }}
               />
+
               {open1 ? <ExpandLess /> : <ExpandMore />}
             </ListItemButton>
           </ListItem>
@@ -182,37 +194,55 @@ export default function ButtonAppBar() {
             <ListItem disablePadding>
               <ListItemButton onClick={() => navigate("/lmt/createLeaves")}>
                 <ListItemIcon></ListItemIcon>
-                <ListItemText primary="Leaves" />
+                <ListItemText
+                  primary="Leaves"
+                  style={{ position: "relative", left: "20px" }}
+                />
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
               <ListItemButton onClick={() => navigate("/lmt/compoff")}>
                 <ListItemIcon></ListItemIcon>
-                <ListItemText primary="Compoff" />
+                <ListItemText
+                  primary="Compoff"
+                  style={{ position: "relative", left: "20px" }}
+                />
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
               <ListItemButton onClick={() => navigate("/lmt/Swipe")}>
                 <ListItemIcon></ListItemIcon>
-                <ListItemText primary="Forgot Swipe" />
+                <ListItemText
+                  primary="Forgot Swipe"
+                  style={{ position: "relative", left: "20px" }}
+                />
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
               <ListItemButton onClick={() => navigate("/lmt/timesheet")}>
                 <ListItemIcon></ListItemIcon>
-                <ListItemText primary="TimeSheet" />
+                <ListItemText
+                  primary="TimeSheet"
+                  style={{ position: "relative", left: "20px" }}
+                />
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
               <ListItemButton onClick={() => navigate("/lmt/india")}>
                 <ListItemIcon></ListItemIcon>
-                <ListItemText primary="Holidays" />
+                <ListItemText
+                  primary="Holidays"
+                  style={{ position: "relative", left: "20px" }}
+                />
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
               <ListItemButton onClick={() => navigate("/lmt/empolyeeSearch")}>
                 <ListItemIcon></ListItemIcon>
-                <ListItemText primary="Employee  Search" />
+                <ListItemText
+                  primary="Employee  Search"
+                  style={{ position: "relative", left: "20px" }}
+                />
               </ListItemButton>
             </ListItem>
           </Collapse>
@@ -220,82 +250,102 @@ export default function ButtonAppBar() {
 
         {userType.map(type => {
           types = type.group;
-         console.log(type.username);
-                  
+          console.log(type.group);
         })}
-        
-          <List style={{ position: "relative", bottom: "20px" }}>
-            <ListItem disablePadding>
-              <ListItemButton onClick={handleClick1}>
-                <ListItemText
-                  primary="Manager"
-                  style={{
-                    textAlign: "center",
-                    backgroundColor: "#000000",
-                    color: "white"
-                  }}
-                />
-                {open2 ? <ExpandLess /> : <ExpandMore />}
-              </ListItemButton>
-            </ListItem>
-            <Collapse in={open2} timeout="auto" unmountOnExit>
-              <ListItem disablePadding>
-                <ListItemButton onClick={() => navigate("/lmt/leaveapproval")}>
-                  <ListItemIcon></ListItemIcon>
-                  <ListItemText primary="Employee Leaves" />
-                </ListItemButton>
-              </ListItem>
-              <ListItem disablePadding>
-                <ListItemButton onClick={() => navigate("/lmt/ManagerCompoff")}>
-                  <ListItemIcon></ListItemIcon>
-                  <ListItemText primary="Employee compoff" />
-                </ListItemButton>
-              </ListItem>
-              <ListItem disablePadding>
-                <ListItemButton
-                  onClick={() => navigate("/lmt/Employeetimesheet")}
-                  style={{ whiteSpace: "nowrap" }}
-                >
-                  <ListItemIcon></ListItemIcon>
-                  <ListItemText primary="Employee Timesheet" />
-                </ListItemButton>
-              </ListItem>
 
-              <ListItem disablePadding>
-                <ListItemButton onClick={() => navigate("/lmt/MforgotSwipe")}>
-                  <ListItemIcon></ListItemIcon>
-                  <ListItemText
-                    primary="Employee swipe data"
-                    style={{ whiteSpace: "nowrap" }}
-                  />
-                </ListItemButton>
-              </ListItem>
-            </Collapse>
+        <List style={{ position: "relative", bottom: "20px" }}>
+          <ListItem disablePadding>
+            <ListItemButton onClick={handleClick1}>
+              <ManageAccountsIcon />
+              <b
+                style={{
+                  textAlign: "center",
+                  position: "relative",
+                  left: "20px"
+                }}
+              >
+                Manager
+              </b>
+              <ListItemText
+                style={{
+                  textAlign: "center",
+                  position: "relative",
+                  right: "50px"
+                }}
+              />
+              {open2 ? <ExpandLess /> : <ExpandMore />}
+            </ListItemButton>
+          </ListItem>
+          <Collapse in={open2} timeout="auto" unmountOnExit>
             <ListItem disablePadding>
-              <ListItemButton onClick={handleClick2}>
+              <ListItemButton onClick={() => navigate("/lmt/leaveapproval")}>
+                <ListItemIcon></ListItemIcon>
                 <ListItemText
-                  primary="CEO"
-                  style={{
-                    textAlign: "center",
-                    backgroundColor: "#000000",
-                    color: "white"
-                  }}
+                  primary="Employee Leaves"
+                  style={{ position: "relative", left: "20px" }}
                 />
-                {open3 ? <ExpandLess /> : <ExpandMore />}
               </ListItemButton>
             </ListItem>
-            <Collapse in={open3} timeout="auto" unmountOnExit>
-              <ListItem disablePadding>
-                <ListItemButton
-                  onClick={() => navigate("/lmt/compoffLeaveapprovals")}
-                >
-                  <ListItemIcon></ListItemIcon>
-                  <ListItemText primary="Employee compoff Levae Approvals" />
-                </ListItemButton>
-              </ListItem>
-            </Collapse>
-          </List>
-        
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/ManagerCompoff")}>
+                <ListItemIcon></ListItemIcon>
+                <ListItemText
+                  primary="Employee compoff"
+                  style={{ position: "relative", left: "20px" }}
+                />
+              </ListItemButton>
+            </ListItem>
+            <ListItem disablePadding>
+              <ListItemButton
+                onClick={() => navigate("/lmt/Employeetimesheet")}
+                style={{
+                  whiteSpace: "nowrap",
+                  position: "relative",
+                  left: "20px"
+                }}
+              >
+                <ListItemIcon></ListItemIcon>
+                <ListItemText primary="Employee Timesheet" />
+              </ListItemButton>
+            </ListItem>
+
+            <ListItem disablePadding>
+              <ListItemButton onClick={() => navigate("/lmt/MforgotSwipe")}>
+                <ListItemIcon></ListItemIcon>
+                <ListItemText
+                  primary="Employee swipe data"
+                  style={{
+                    whiteSpace: "nowrap",
+                    position: "relative",
+                    left: "20px"
+                  }}
+                />
+              </ListItemButton>
+            </ListItem>
+          </Collapse>
+          {/* <ListItem disablePadding>
+            <ListItemButton onClick={handleClick2}>
+              <ListItemText
+                primary="CEO"
+                style={{
+                  textAlign: "center",
+            
+                }}
+              />
+              {open3 ? <ExpandLess /> : <ExpandMore />}
+            </ListItemButton>
+          </ListItem>
+          <Collapse in={open3} timeout="auto" unmountOnExit>
+            <ListItem disablePadding>
+              <ListItemButton
+                onClick={() => navigate("/lmt/compoffLeaveapprovals")}
+              >
+                <ListItemIcon></ListItemIcon>
+                <ListItemText primary="Employee compoff Levae Approvals" />
+              </ListItemButton>
+            </ListItem>
+          </Collapse> */}
+        </List>
 
         <Divider />
       </Drawer>

@@ -37,10 +37,12 @@ export default function Availedcompoffhistory({ refreshTableData }) {
   });
 
   const postManagercomment = id => {
-    
-    compoffservice.patchCancelcompoffAvail(id, 'cancel_availed_compoff').then(_ => {
-      return toast.ShowError("Cancelled!!!!");
-    });
+    compoffservice
+      .patchCancelcompoffAvail(id, "cancel_availed_compoff")
+      .then(_ => {
+        toast.ShowError("Cancelled!!!!");
+        getList();
+      });
   };
 
   const columns = [

@@ -15,9 +15,7 @@ const compoffservice = new CompoffService();
 let date, date1;
 function ManagerLeaveApproval() {
   const [compoffDetails, setCompoffDetails] = useState([]);
-  const [Approved, setApproved] = useState("Approved");
-  const [Rejeted, setRejected] = useState("Rejected");
-  const [manager_comments, setcomment] = useState();
+   const [manager_comments, setcomment] = useState();
   const toast = useContext(ToastContext);
   useEffect(() => {
     compoffservice
@@ -147,14 +145,12 @@ function ManagerLeaveApproval() {
               <button
                 onClick={() => postManagercompoffcommentApprove(id)}
                 style={{ width: "80px", position: "relative", right: "10px" }}
-                value={Approved}
                 className={styles.button}
               >
                 Approve
               </button>
               <button
                 onClick={() => postManagercompoffcommentReject(id)}
-                value={Rejeted}
                 style={{ position: "relative", width: "80px" }}
                 className={styles.button}
               >
