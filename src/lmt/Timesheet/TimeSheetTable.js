@@ -248,7 +248,7 @@ const TimeSheetTable = () => {
   // console.log(tuesdayDt)
   {
     newData.map((Leavedetail) => {
-      var days = [
+      let days = [
         "Sunday",
         "Monday",
         "Tuesday",
@@ -258,30 +258,23 @@ const TimeSheetTable = () => {
         "Saturday",
       ];
 
-      var sat = new Date(saturdays);
-      var dayName1 = days[sat.getDay()];
-
-      var sun = new Date(sundays);
-      var dayName2 = days[sun.getDay()];
-
-      var d = new Date(Leavedetail.from_date);
-      var dayName = days[d.getDay()];
-      var mondays1 = moment(firstday).format("YYYY-MM-DD");
+      let d = new Date(Leavedetail.from_date);
+      let dayName = days[d.getDay()];
       {
         if (
           dayName === "Monday" &&
           Leavedetail.leave_status === "Approved" &&
-          Leavedetail.from_date === mondays1
+          Leavedetail.from_date === mondayDt
         ) {
           mondayColor = "#ffee58";
         }
         if (
           dayName === "Monday" &&
           Leavedetail.leave_status === "Requested" &&
-          Leavedetail.from_date === mondays1
+          Leavedetail.from_date === mondayDt
         ) {
           mondayColor = "#ffb74d";
-        } else if (Leavedetail.date === mondays1) {
+        } else if (Leavedetail.date === mondayDt) {
           mondayColor = "#7e57c2";
         } else if (
           Leavedetail.level1_compoffc_status === "Requested" &&
@@ -510,6 +503,10 @@ const TimeSheetTable = () => {
     setFormValues(newFormValues);
   };
 
+  const disableSendForApproval = useMemo(() => {
+    return formValues.some((d) => d.approval_status === "Requested");
+  }, [formValues]);
+
   const getTotalHours = (data = []) => {
     if (data.length > 0) {
       return data.reduce((sum, ele) => {
@@ -520,10 +517,6 @@ const TimeSheetTable = () => {
     }
     return 0;
   };
-
-  const disableSendForApproval = useMemo(() => {
-    return formValues.some((d) => d.approval_status === "Requested");
-  }, [formValues]);
 
   const handleDayDataChange = (value, key, index, dt) => {
     setFormValues(
@@ -627,6 +620,21 @@ const TimeSheetTable = () => {
     }
     return weekRange;
   }
+
+  function getDaysInMonth(month, year) {
+    
+    let date = new Date(year, month, 1);
+    let days = [];
+    
+    while (date.getMonth() === month) {
+      days.push(new Date(date));
+      date.setDate(date.getDate() + 1);
+    }
+    return days;
+  }
+
+  console.log(getDaysInMonth(5,2022))
+
 
   return (
     <div style={{ top: "30px", position: "relative", alignContent: "center" }}>
