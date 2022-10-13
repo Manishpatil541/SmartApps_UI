@@ -88,7 +88,7 @@ const DrawerHeader = styled("div")(({ theme }) => ({
 }));
 
 const userTypes = new LeaveService();
-const ButtonAppBar = ({ group }) => {
+const ButtonAppBar = ({ user }) => {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [open1, setOpen1] = useState(false);
@@ -142,8 +142,11 @@ const ButtonAppBar = ({ group }) => {
               <Select
                 labelId="demo-simple-select-standard-label"
                 id="demo-simple-select-standard"
-                label=""
+                label=" "
               >
+                <MenuItem value={10} onClick={() => navigate("/")}>
+                  HOME PAGE
+                </MenuItem>
                 <MenuItem value={10} onClick={() => navigate("/crm")}>
                   CRM
                 </MenuItem>
@@ -266,79 +269,78 @@ const ButtonAppBar = ({ group }) => {
           </Collapse>
         </List>
 
-        {console.log(group)}
-
-        <List style={{ position: "relative", bottom: "20px" }}>
-          <ListItem disablePadding>
-            <ListItemButton onClick={handleClick1}>
-              <ManageAccountsIcon />
-              <b
-                style={{
-                  textAlign: "center",
-                  position: "relative",
-                  left: "20px"
-                }}
-              >
-                Manager
-              </b>
-              <ListItemText
-                style={{
-                  textAlign: "center",
-                  position: "relative",
-                  right: "50px"
-                }}
-              />
-              {open2 ? <ExpandLess /> : <ExpandMore />}
-            </ListItemButton>
-          </ListItem>
-          <Collapse in={open2} timeout="auto" unmountOnExit>
+        {user === "Manager" ? (
+          <List style={{ position: "relative", bottom: "20px" }}>
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/lmt/leaveapproval")}>
-                <ListItemIcon></ListItemIcon>
+              <ListItemButton onClick={handleClick1}>
+                <ManageAccountsIcon />
+                <b
+                  style={{
+                    textAlign: "center",
+                    position: "relative",
+                    left: "20px"
+                  }}
+                >
+                  Manager
+                </b>
                 <ListItemText
-                  primary="Employee Leaves"
-                  style={{ position: "relative", left: "20px" }}
+                  style={{
+                    textAlign: "center",
+                    position: "relative",
+                    right: "50px"
+                  }}
                 />
+                {open2 ? <ExpandLess /> : <ExpandMore />}
               </ListItemButton>
             </ListItem>
-            <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/lmt/ManagerCompoff")}>
-                <ListItemIcon></ListItemIcon>
-                <ListItemText
-                  primary="Employee compoff"
-                  style={{ position: "relative", left: "20px" }}
-                />
-              </ListItemButton>
-            </ListItem>
-            <ListItem disablePadding>
-              <ListItemButton
-                onClick={() => navigate("/lmt/Employeetimesheet")}
-                style={{
-                  whiteSpace: "nowrap",
-                  position: "relative",
-                  left: "20px"
-                }}
-              >
-                <ListItemIcon></ListItemIcon>
-                <ListItemText primary="Employee Timesheet" />
-              </ListItemButton>
-            </ListItem>
-
-            <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/lmt/MforgotSwipe")}>
-                <ListItemIcon></ListItemIcon>
-                <ListItemText
-                  primary="Employee swipe data"
+            <Collapse in={open2} timeout="auto" unmountOnExit>
+              <ListItem disablePadding>
+                <ListItemButton onClick={() => navigate("/lmt/leaveapproval")}>
+                  <ListItemIcon></ListItemIcon>
+                  <ListItemText
+                    primary="Employee Leaves"
+                    style={{ position: "relative", left: "20px" }}
+                  />
+                </ListItemButton>
+              </ListItem>
+              <ListItem disablePadding>
+                <ListItemButton onClick={() => navigate("/lmt/ManagerCompoff")}>
+                  <ListItemIcon></ListItemIcon>
+                  <ListItemText
+                    primary="Employee compoff"
+                    style={{ position: "relative", left: "20px" }}
+                  />
+                </ListItemButton>
+              </ListItem>
+              <ListItem disablePadding>
+                <ListItemButton
+                  onClick={() => navigate("/lmt/Employeetimesheet")}
                   style={{
                     whiteSpace: "nowrap",
                     position: "relative",
                     left: "20px"
                   }}
-                />
-              </ListItemButton>
-            </ListItem>
-          </Collapse>
-          {/* <ListItem disablePadding>
+                >
+                  <ListItemIcon></ListItemIcon>
+                  <ListItemText primary="Employee Timesheet" />
+                </ListItemButton>
+              </ListItem>
+
+              <ListItem disablePadding>
+                <ListItemButton onClick={() => navigate("/lmt/MforgotSwipe")}>
+                  <ListItemIcon></ListItemIcon>
+                  <ListItemText
+                    primary="Employee swipe data"
+                    style={{
+                      whiteSpace: "nowrap",
+                      position: "relative",
+                      left: "20px"
+                    }}
+                  />
+                </ListItemButton>
+              </ListItem>
+            </Collapse>
+            {/* <ListItem disablePadding>
             <ListItemButton onClick={handleClick2}>
               <ListItemText
                 primary="CEO"
@@ -360,7 +362,10 @@ const ButtonAppBar = ({ group }) => {
               </ListItemButton>
             </ListItem>
           </Collapse> */}
-        </List>
+          </List>
+        ) : (
+          ""
+        )}
 
         <Divider />
       </Drawer>
@@ -375,7 +380,7 @@ const ButtonAppBar = ({ group }) => {
 
 const mapStateToProps = state => {
   return {
-    group: state.user ? state.user.group : "Employee"
+    user: state.user.group
   };
 };
 
