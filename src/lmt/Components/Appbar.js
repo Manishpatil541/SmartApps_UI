@@ -143,9 +143,7 @@ const ButtonAppBar = ({ group }) => {
                 labelId="demo-simple-select-standard-label"
                 id="demo-simple-select-standard"
                 label=""
-               
-              >  
-                
+              >
                 <MenuItem value={10} onClick={() => navigate("/crm")}>
                   CRM
                 </MenuItem>
