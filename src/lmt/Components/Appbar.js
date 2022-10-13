@@ -1,4 +1,5 @@
 import * as React from "react";
+import { connect } from "react-redux";
 import { styled, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
@@ -34,6 +35,10 @@ import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import LeaveService from "../lmtservices";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
 const drawerWidth = 300;
 const top = 66;
 const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })(
@@ -83,21 +88,13 @@ const DrawerHeader = styled("div")(({ theme }) => ({
 }));
 
 const userTypes = new LeaveService();
-export default function ButtonAppBar() {
+const ButtonAppBar = ({ group }) => {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [open1, setOpen1] = useState(false);
   const [open2, setOpen2] = useState(false);
   const [open3, setOpen3] = useState(false);
-  const [userType, setUserType] = useState([]);
   const navigate = useNavigate();
-  let types;
-  useEffect(() => {
-    userTypes
-      .getProfileDetails()
-      .then(res => setUserType(res))
-      .catch(err => console.error(err));
-  }, []);
 
   const handleDrawerOpen = () => {
     setOpen(!open);
@@ -130,10 +127,37 @@ export default function ButtonAppBar() {
           >
             <MenuIcon />
           </IconButton>
-
           <Typography variant="h6" noWrap component="div">
             Smart LMT
           </Typography>
+          <IconButton
+            sx={{ marginLeft: "10px" }}
+            component="div"
+            color="inherit"
+            aria-label="open drawer"
+            edge="start"
+            // sx={{ mr: 2, ...(open && { display: ' ' }) }}
+          >
+            <FormControl variant="standard" sx={{ m: 1, minWidth: 150 }}>
+              <Select
+                labelId="demo-simple-select-standard-label"
+                id="demo-simple-select-standard"
+                label=""
+               
+              >  
+                
+                <MenuItem value={10} onClick={() => navigate("/crm")}>
+                  CRM
+                </MenuItem>
+                <MenuItem value={10} onClick={() => navigate("/pmt")}>
+                  PMT
+                </MenuItem>
+                <MenuItem value={10} onClick={() => navigate("/mt")}>
+                  MT
+                </MenuItem>
+              </Select>
+            </FormControl>
+          </IconButton>
         </Toolbar>
       </AppBar>
 
@@ -152,16 +176,16 @@ export default function ButtonAppBar() {
         anchor="left"
         open={open}
       >
+        <DrawerHeader>
+          <IconButton onClick={handleDrawerClose}>
+            {theme.direction === "ltr" ? (
+              <ChevronLeftIcon />
+            ) : (
+              <ChevronRightIcon />
+            )}
+          </IconButton>
+        </DrawerHeader>
         <List>
-          <ListItem disablePadding>
-            <ListItemButton onClick={() => navigate("/")}>
-              <ListItemIcon></ListItemIcon>
-              <ListItemText
-                primary="Home Page"
-                style={{ whiteSpace: "nowrap" }}
-              />
-            </ListItemButton>
-          </ListItem>
           <ListItem disablePadding>
             <ListItemButton onClick={handleClick}>
               <AccountBoxIcon />
@@ -244,10 +268,7 @@ export default function ButtonAppBar() {
           </Collapse>
         </List>
 
-        {userType.map(type => {
-          types = type.group;
-          console.log(type.group);
-        })}
+        {console.log(group)}
 
         <List style={{ position: "relative", bottom: "20px" }}>
           <ListItem disablePadding>
@@ -352,4 +373,12 @@ export default function ButtonAppBar() {
       </Main>
     </Box>
   );
-}
+};
+
+const mapStateToProps = state => {
+  return {
+    group: state.user ? state.user.group : "Employee"
+  };
+};
+
+export default connect(mapStateToProps)(ButtonAppBar);
