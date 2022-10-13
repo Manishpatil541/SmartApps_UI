@@ -4,8 +4,6 @@ import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import Card from "@mui/material/Card";
@@ -18,16 +16,14 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import LeaveService from './leaveservice';
 import moment from "moment";
-import LeaveHistory from "./leavehistory";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
-import { useNavigate } from "react-router-dom";
-import { createContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
-import Alert from "@mui/material/Alert";
 import { LeaveContext } from "./LeaveProvider";
 import { Toast } from 'primereact/toast';
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -81,6 +77,7 @@ const isNotValidDate = (
   leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
   leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
 
+   
 
   return !(
     (formValueFromDate < leaveHistoryFromDate &&
@@ -128,8 +125,30 @@ export default function Fullday() {
     CasualApprovedLeaves,optionalRequestedLeaves,optionalApprovedLeaves} =
     React.useContext(LeaveContext);
 
-  var newDate = moment(formValues.fromDate).format("YYYY-MM-DD");
-  var newDate1 = moment(formValues.toDate).format("YYYY-MM-DD");
+
+  const formik = useFormik({
+    initialValues: {
+     
+      fromDate:null,
+      toDate:null,
+      type: "",
+      comment: "",
+    },
+    onSubmit:(values)=>{
+      console.log(values)
+    },
+    validationSchema: Yup.object({
+      type: Yup.string().required("select type is required"),
+      fromDate:  Yup.string().required("From Date is required").nullable(true),
+      toDate:  Yup.string().required("To Date is required").nullable(true),
+      comment: Yup.string()
+        .max(15, "must be 15 characters")
+        .required("Comment is required"),
+    }),
+  });
+  
+  const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
+  const newDate1 = moment(formik.values.toDate).format("YYYY-MM-DD");
 
   React.useEffect(() => {
     leaveService
@@ -184,36 +203,17 @@ export default function Fullday() {
     let isValid = true;
     let errors = {};
 
-    console.log(leaveHistory, formValues, errorValues, errors, "aad");
-    if (!formValues.type) {
-      errors.type = "select type is required";
-      isValid = false;
-    }
-    if (!formValues.fromDate) {
-      errors.fromDate = "From Date is required";
-      isValid = false;
-    }
-
-    if (!formValues.toDate) {
-      errors.toDate = "To Date is required";
-      isValid = false;
-    }
-    if (!formValues.comment) {
-      errors.comment = "comment is required";
-      isValid = false;
-    }
-
     if (
-      formValues.fromDate &&
-      formValues.toDate &&
-      formValues.fromDate <= formValues.toDate
+      formik.values.fromDate &&
+      formik.values.toDate&&
+      formik.values.fromDate<=  formik.values.toDate
     ) {
       const isNewDateNotValid = leaveHistory.some((leaveData) =>
         isNotValidDate(
           new Date(leaveData.from_date),
           new Date(leaveData.to_date),
-          formValues.fromDate,
-          formValues.toDate
+          formik.values.fromDate ,
+          formik.values.toDate
         )
       );
 
@@ -234,10 +234,10 @@ export default function Fullday() {
   });
 
    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const from_Day = formValues.fromDate === null ? null : new Date(formValues.fromDate)
+  const from_Day = formik.values.fromDate=== null ? null : new Date(formik.values.fromDate)
   const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
 
-  const to_Day = formValues.toDate === null ? null : new Date(formValues.toDate)
+  const to_Day = formik.values.toDate === null ? null : new Date(formik.values.toDate);
   const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
 
   let EarnedLeave;
@@ -263,13 +263,14 @@ export default function Fullday() {
 });
 
 
-const fromdate1 = new Date(formValues.fromDate);
-const todate1 = new Date(formValues.toDate);
+const fromdate1 = new Date(formik.values.fromDate);
+const todate1 = new Date(formik.values.toDate);
 const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
 const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
  
 console.log("dfdf",total_leavess)
   const handleSubmit = () => {
+    formik.handleSubmit();
 
     const isOnHoliday = holidayDate.some(date => date === newDate);
 
@@ -288,13 +289,13 @@ console.log("dfdf",total_leavess)
       {
         toast.showError("select other day because you are choosing holiday date")
       }
-     else if (isvalid)   
+     else if (isvalid && (EarnedLeave>=1)||(casualLeave>=1)||(OptionalLeave>=1) )   
       {
       const data = {
-        leave_type: formValues.type,
+        leave_type: formik.values.type,
         from_date: newDate,
         to_date: newDate1,
-        comment: formValues.comment,
+        comment: formik.values.comment,
         leave: fullday,
       };
       leaveService
@@ -302,6 +303,7 @@ console.log("dfdf",total_leavess)
         .then((_) => {
           setOpen("");
           refreshLeaveDetails();
+          formik.resetForm();
           setFormValues(DEFAULT_FORM_VALUES)
           toast.showSuccess("Fullday Leave Applied Succssfully");
         })
@@ -309,9 +311,10 @@ console.log("dfdf",total_leavess)
           console.error(err);
         });
     }
-    else {
-      displayErrorhoidayname()
+    else{
+      toast.showError('No leave balance')
     }
+     
   };
 }
 
@@ -380,8 +383,9 @@ console.log("dfdf",total_leavess)
                 size="small"
                 name="type"
                 label="Select Type"
-                value={formValues.type}
-                onChange={handleFormValueChange}
+                value={formik.values.type}
+                onChange={formik.handleChange}
+                // onBlur={formik.handleBlur}
               >
                 {options.leave_type.choices.map((name) => (
                   <MenuItem key={name.value} value={name.value}>
@@ -389,7 +393,8 @@ console.log("dfdf",total_leavess)
                   </MenuItem>
                 ))}
               </Select>
-              <FieldError errorText={errorValues.type} />
+              {formik.errors.type?<p style={{color:"red"}}>
+                {formik.errors.type}</p>:null}
 
               <Typography>*From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -399,8 +404,10 @@ console.log("dfdf",total_leavess)
                   size="small"
                   label="From Date"
                   value={formValues.fromDate}
+                  name="fromDate"
+                  value={formik.values.fromDate}
                   onChange={(value) =>
-                    handleFormValueChange({
+                    formik.handleChange({
                       target: { name: "fromDate", value: value },
                     })
                   }
@@ -408,8 +415,9 @@ console.log("dfdf",total_leavess)
                     <TextField size="small" {...params} />
                   )}
                 />
-                <FieldError errorText={errorValues.fromDate} />
               </LocalizationProvider>
+              {formik.errors.fromDate?<p style={{color:"red"}}>
+                {formik.errors.fromDate}</p>:null}
 
               <Typography>*To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -418,9 +426,10 @@ console.log("dfdf",total_leavess)
                   variant="outlined"
                   size="small"
                   label="To Date"
-                  value={formValues.toDate}
+                  name="toDate"
+                  value={formik.values.toDate}
                   onChange={(value) =>
-                    handleFormValueChange({
+                    formik.handleChange({
                       target: { name: "toDate", value: value },
                     })
                   }
@@ -428,8 +437,9 @@ console.log("dfdf",total_leavess)
                     <TextField size="small" {...params} />
                   )}
                 />
-                <FieldError errorText={errorValues.toDate} />
               </LocalizationProvider>
+              {formik.errors.toDate?<p style={{color:"red"}}>
+                {formik.errors.toDate}</p>:null}
 
               <Typography>*Comment</Typography>
               <TextareaAutosize
@@ -440,26 +450,16 @@ console.log("dfdf",total_leavess)
                 style={{ width: "96%" }}
                 variant="outlined"
                 name="comment"
-                onChange={handleFormValueChange}
-                value={formValues.comment}
+                value={formik.values.comment}
+                onChange={formik.handleChange}
+                // onBlur={formik.handleBlur}
               />
-              <FieldError key="comment" errorText={errorValues.comment} />
+              {formik.errors.comment?<p style={{color:"red"}}>
+                 {formik.errors.comment}</p>:null}
+
 
               <FieldError key="formError" errorText={errorValues.formError} />
             </Box>
-
-            <Button
-              autoFocus
-              onClick={handleClickClose}
-              style={{
-                backgroundColor: "#20ad96",
-                color: "white",
-                left: "380px",
-              }}
-            >
-              Cancel
-            </Button>
-            <Toast ref={toast} />
         
             <Button
               autoFocus
@@ -467,15 +467,39 @@ console.log("dfdf",total_leavess)
               style={{
                 backgroundColor: "#20ad96",
                 color: "white",
-                marginLeft: "395px",
+                marginLeft: "385px",
                 width: "90px",
               }}
             >
               Apply
             </Button>
+
+            <Button
+              autoFocus
+              onClick={handleClickClose}
+              style={{
+                backgroundColor: "#20ad96",
+                color: "white",
+                left:"14px"
+              }}
+            >
+              Cancel
+            </Button>
+            <Toast ref={toast} />
           </Card>
         </form>
       </BootstrapDialog>
     </div>
   );
 }
+
+// const leave_history = leaveHistory.map((leave) => {
+//   return leave.from_date;
+// });
+
+// const isapplied = leave_history.some((date) => date === newDate);
+
+// if (isapplied) {
+//   toast.showError(
+//     "Already applied"
+//   );

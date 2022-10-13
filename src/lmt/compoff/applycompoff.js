@@ -16,7 +16,7 @@ import { Select, TextareaAutosize, TextField, Chip } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DesktopDatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import LeaveService from "../lmtservices";
+import LeaveService from "../holidays/holidayservice";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import moment from "moment";
 

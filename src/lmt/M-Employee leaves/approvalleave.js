@@ -1,26 +1,18 @@
 import * as React from "react";
 import { useState } from "react";
-import MenuItem from "@mui/material/MenuItem";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { Select, TextareaAutosize, TextField,Box } from "@mui/material";
-import Button from "@mui/material/Button";
-import Grid from "@mui/material/Grid";
-import { FormControl } from "@mui/material";
-import { InputLabel } from "@mui/material";
+import { TextField,Box, Button } from "@mui/material";
 import LeaveService from "../leaves/leaveservice";
 import { useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
-import { DataGrid, GridToolbar, } from "@mui/x-data-grid";
+import {
+  DataGrid,
+  GridToolbar,
+  GridToolbarContainer,
+  GridToolbarQuickFilter
+} from "@mui/x-data-grid";
 
 const leaveService = new LeaveService();
 export default function Approvalleave() {
-  const [Fromdate, setFromdate] = useState(null);
-  const [Todate, setTodate] = useState(null);
-  const [projectName, setProjectName] = React.useState("");
-  const [value, setValue] = React.useState(0);
-  const [enable, setEnable] = React.useState(false);
   const [mleavedetails, setMLeavedetails] = React.useState([]);
   const [Approved, setApproved] = React.useState("Approved");
   const [Rejeted, setRejected] = React.useState("Rejected");
@@ -32,6 +24,7 @@ export default function Approvalleave() {
     leave_status: { choices: [] },
   });
 
+  console.log("ravi",window.name)
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -73,10 +66,10 @@ export default function Approvalleave() {
   const postManagercompoffcommentApprove = (id) => {
     const data = {
       manager_comment: manager_comment,
-      leave_status: Approved,
+     
     };
     console.log("data", data);
-    leaveService.patchManagerLeavecomment(id, data).then((_) => {
+    leaveService.patchManagerLeavecomment(id, data,"approve_leave").then((_) => {
       setcomment("");
     });
     toast.showSuccess("Approved Succssfull");
@@ -85,10 +78,10 @@ export default function Approvalleave() {
   const postManagercompoffcommentReject = (id) => {
     const data = {
       manager_comment: manager_comment,
-      leave_status: Rejeted
+     
     };
-    console.log("data", data);
-    leaveService.patchManagercompoffcomment(id, data).then(_ => {
+    console.log( data);
+    leaveService.patchManagerLeavecomment(id, data,"reject_leave").then(_ => {
       setcomment("");
     });
     toast.showError("Rejeted Succssfull");
@@ -190,153 +183,44 @@ export default function Approvalleave() {
         if (value === "Requested") {
           return (
             <>
-              <button
+              <Button
                 onClick={() => postManagercompoffcommentApprove(id)}
-                style={{ width: "80px", position: "relative", right: "6px" }}
+                style={{ width: "120px", position: "relative",right:"5px",fontSize:"12px"}}
                 value={Approved}
+                variant="outlined"
               >
                 Approve
-              </button>
+              </Button>
 
-              <button onClick={() => postManagercompoffcommentReject(id)}
+              <Button onClick={() => postManagercompoffcommentReject(id)}
                 value={Rejeted}
-               style={{ position: "relative", width: "80px" }}>
+                variant="outlined"
+               style={{ position: "relative", width: "120px",left:"5px",fontSize:"12px" }}>
                 Reject
-              </button>
+              </Button>
             </>
           );
         }
       },
     },
   ];
+  function CustomToolbar() {
+    return (
+      <GridToolbarContainer>
+        <GridToolbarQuickFilter
+          placeholder="Search"
+         style={{position:"relative",bottom:"80px"}}
+        />
+
+        <GridToolbar style={{ position: "relative", right: "220px" }} />
+      </GridToolbarContainer>
+    );
+  }
+
 
   return (
     <div>
-      <Box sx={{ flexGrow: 1, top: "50px", position: "relative" }}>
-        <Grid container spacing={2} className="text">
-          <Grid item xs={12} sm={8} lg={2} xl={2}>
-            <TextField
-              id="outlined-basic"
-              label="Fristname/Id"
-              variant="outlined"
-              onChange={(e) => setSearchField(e.target.value)}
-            />
-          </Grid>
-
-          <Grid
-            item
-            xs={12}
-            sm={8}
-            xl={2.2}
-            lg={2.5}
-            style={{ top: "8px", position: "relative" }}
-          >
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="From Date"
-                value={Fromdate}
-                onChange={(e) => setFromdate(e.target.value)}
-                renderInput={(params) => (
-                  <TextField
-                    style={{ width: "220px" }}
-                    size="small"
-                    {...params}
-                  />
-                )}
-                required
-              />
-            </LocalizationProvider>
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            sm={8}
-            xl={2.2}
-            lg={2.5}
-            style={{ top: "8px", position: "relative" }}
-          >
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="To Date"
-                value={Todate}
-                onChange={(e) => setTodate(e.target.value)}
-                renderInput={(params) => (
-                  <TextField
-                    style={{ width: "220px" }}
-                    size="small"
-                    {...params}
-                  />
-                )}
-                required
-              />
-            </LocalizationProvider>
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            sm={8}
-            xl={2.2}
-            lg={2.5}
-            style={{ top: "5px", position: "relative" }}
-          >
-            <FormControl sx={{ minWidth: 220 }}>
-              <InputLabel id="demo-simple-select-helper-label" size="small">
-                Select Leave Status
-              </InputLabel>
-
-              <Select
-                value={projectName}
-                label="Select Leave Status"
-                size="small"
-                onChange={(e) => setProjectName(e.target.value)}
-              >
-                <MenuItem>Requested</MenuItem>
-                <MenuItem>Approved</MenuItem>
-                <MenuItem>Rejected</MenuItem>
-                <MenuItem>Cancelled</MenuItem>
-              </Select>
-            </FormControl>
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            sm={8}
-            xl={2.2}
-            lg={2}
-            sx={{ position: "relative", top: "5px" }}
-          >
-            <FormControl sx={{ minWidth: 220 }}>
-              <InputLabel size="small">Select Employee</InputLabel>
-
-              <Select
-                // value={projectName}
-                label="Select Employee"
-                size="small"
-                // onChange={(e) => setProjectName(e.target.value)}
-              ></Select>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={8} xl={0.8} lg={1} className="search">
-            <Button
-              onClick={() => setEnable(!enable)}
-              style={{
-                color: "white",
-                position: "relative",
-                backgroundColor: "#20ad96",
-                top: "6px",
-              }}
-            >
-              Search
-            </Button>
-          </Grid>
-        </Grid>
-      </Box>
+      
 
       <Box
         sx={{
@@ -346,18 +230,14 @@ export default function Approvalleave() {
           top: "90px",
         }}
       >
-        {enable === true ? (
           <DataGrid
             rows={leaveDetailsData}
             columns={columns}
             pageSize={10}
             rowsPerPageOptions={[5]}
-            components={{ Toolbar: GridToolbar }}
+            components={{ Toolbar: CustomToolbar }}
             checkboxSelection
           />
-        ) : (
-          ""
-        )}
       </Box>
     </div>
   );

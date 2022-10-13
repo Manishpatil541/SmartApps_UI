@@ -3,8 +3,13 @@ import LeaveService from "./leaveservice";
 import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
-import Fullday from "./fullday";
-import Approvalleave from "../M-Employee leaves/approvalleave";
+
+
+const DEFAULT_CONTEXT_VALUE = {
+  available:0,
+};
+
+export const availablecontext = React.createContext(DEFAULT_CONTEXT_VALUE);
 
 const leaveService = new LeaveService();
 let requstedLeave,
@@ -44,6 +49,7 @@ export default function LeaveAvailability() {
   optionalRequestedLeave = optionalRequestedLeaves;
   optionalApprovedLeave = optionalApprovedLeaves;
 
+  
   const data = Leavedetails.map((Leavedetail) => {
     let totalleaves;
     let available;
@@ -126,9 +132,10 @@ export default function LeaveAvailability() {
         });
       }
     }
-
+  // window.name=available;
+    
     return {
-      ...Leavedetail,
+    ...Leavedetail,
       totalleaves,
       availedLeave,
       available,
@@ -136,7 +143,8 @@ export default function LeaveAvailability() {
     };
   });
 
-{/* <Approvalleave name={available}/> */}
+  // <availablecontext.provider value={available}></availablecontext.provider>
+
   return (
     <>
       <Box

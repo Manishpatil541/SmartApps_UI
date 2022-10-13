@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
 import CompoffService from "./compoffservice";
-import LeaveService from "../lmtservices";
+import LeaveService from "../holidays/holidayservice";
 import { Toast } from "primereact/toast";
 import { ToastContext } from "../../providers/ToastProvider";
 import CloseIcon from "@mui/icons-material/Close";
