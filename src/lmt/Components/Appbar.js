@@ -152,10 +152,6 @@ export default function ButtonAppBar() {
         anchor="left"
         open={open}
       >
-        <DrawerHeader></DrawerHeader>
-
-        <Divider />
-
         <List>
           <ListItem disablePadding>
             <ListItemButton onClick={() => navigate("/")}>
