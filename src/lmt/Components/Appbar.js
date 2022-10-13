@@ -99,7 +99,7 @@ const ButtonAppBar = ({ user }) => {
   const handleDrawerOpen = () => {
     setOpen(!open);
   };
-
+  console.log(user, "user")
   const handleDrawerClose = () => {
     setOpen(false);
   };
