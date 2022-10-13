@@ -40,6 +40,8 @@ export default class LeaveService {
     return axios.get(`api/profile/`).then(res => res.data);
   };
 
+  
+
 
   getTimeSheetdata = params => {
     return axios.get(`${params}`).then(res => res.data);

@@ -12,12 +12,10 @@ import { TextField, Box } from "@mui/material";
 import moment from "moment";
 
 const compoffservice = new CompoffService();
-let date, date1, fromDateConvertred, toDateConvertred;
+let date, date1;
 function ManagerLeaveApproval() {
   const [compoffDetails, setCompoffDetails] = useState([]);
-  const [Approved, setApproved] = useState("Approved");
-  const [Rejeted, setRejected] = useState("Rejected");
-  const [manager_comments, setcomment] = useState();
+   const [manager_comments, setcomment] = useState();
   const toast = useContext(ToastContext);
   useEffect(() => {
     compoffservice
@@ -38,14 +36,13 @@ function ManagerLeaveApproval() {
     };
   });
 
-  console.log(compoffDetails);
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comments
     };
     console.log(data);
     compoffservice
-      .patchManagercompoffcomment(id, data, "approve_compoff")
+      .patchManagercompoffcommentAvali(id, data, "approve_compoff")
       .then(_ => {
         toast.showSuccess("Approved Succssfull");
       });
@@ -53,12 +50,11 @@ function ManagerLeaveApproval() {
 
   const postManagercompoffcommentReject = id => {
     const data = {
-      manager_comment: manager_comments,
-      level1_compoffc_status: Rejeted
+      manager_comment: manager_comments
     };
     console.log(data);
     compoffservice
-      .patchManagercompoffcomment(id, data, "reject_compoff")
+      .patchManagercompoffcommentAvali(id, data, "reject_compoff")
       .then(_ => {
         setcomment("");
       });
@@ -142,20 +138,19 @@ function ManagerLeaveApproval() {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
 
+        console.log(cellvalues);
         if (value === "Requested") {
           return (
             <>
               <button
                 onClick={() => postManagercompoffcommentApprove(id)}
                 style={{ width: "80px", position: "relative", right: "10px" }}
-                value={Approved}
                 className={styles.button}
               >
                 Approve
               </button>
               <button
                 onClick={() => postManagercompoffcommentReject(id)}
-                value={Rejeted}
                 style={{ position: "relative", width: "80px" }}
                 className={styles.button}
               >
