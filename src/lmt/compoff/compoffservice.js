@@ -1,13 +1,15 @@
 import axios from "../../axiosInstance";
 export default class CompoffService {
   getCompoffDetails = data => {
-    return axios.get("api/comp_off/applied_compoff_history/", data).then(res => {
-      return res.data;
-    });
+    return axios
+      .get("api/comp_off/applied_compoff_history/", data)
+      .then(res => {
+        return res.data;
+      });
   };
 
   getCompoffDetailsAvalied = data => {
-    return axios.get("/api/comp_off/availed_compff_history/", data).then(res => {
+    return axios.get("api/comp_off/availed_compff_history/", data).then(res => {
       return res.data;
     });
   };
@@ -36,7 +38,7 @@ export default class CompoffService {
     });
   };
   getCompoffavaliedlDetails = data => {
-    return axios.get("api/comp_off/avail_compoff/", data).then(res => {
+    return axios.get("api/comp_off/availed_compff_history/", data).then(res => {
       return res.data;
     });
   };
@@ -68,15 +70,29 @@ export default class CompoffService {
       });
   };
 
-  patchCancelcompoff = (id, data) => {
-    return axios.patch(`api/comp_off/apply_compoff/${id}/`, data).then(res => {
-      return res.data;
-    });
+  patchManagercompoffcommentAvali = (id, data, actions = "") => {
+    return axios
+      .patch(
+        `api/comp_off/avail_compoff/${id}/${actions ? actions + "/" : ""}`,
+        data
+      )
+      .then(res => {
+        return res.data;
+      });
+  };
+  patchCancelcompoff = (id, actions = "") => {
+    return axios
+      .patch(`api/comp_off/apply_compoff/${id}/${actions ? actions + "/" : ""}`)
+      .then(res => {
+        return res.data;
+      });
   };
 
-  patchCancelcompoffAvail = (id, data) => {
-    return axios.patch(`api/comp_off/avail_compoff/${id}/`, data).then(res => {
-      return res.data;
-    });
+  patchCancelcompoffAvail = (id, actions = "") => {
+    return axios
+      .patch(`api/comp_off/avail_compoff/${id}/${actions ? actions + "/" : ""}`)
+      .then(res => {
+        return res.data;
+      });
   };
 }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
@@ -8,12 +8,13 @@ import ClearIcon from "@mui/icons-material/Clear";
 import { TextField, Tooltip, Chip, Typography } from "@mui/material";
 import { Box, Button } from "@mui/material";
 import styles from "./ManagerForgotswipe.module.css";
+import { ToastContext } from "../../providers/ToastProvider";
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 export default function MforgotSwipehistory() {
   const [managerForgotswipe, setMangerforgotswipe] = useState([]);
-  const [manager_comment, setcomment] = useState("");
-  const [Approved, setApproved] = useState("Approved");
-  const [Rejeted, setRejected] = useState("Rejected");
+  const [manager_comments, setcomment] = useState("");
+
+  const toast = useContext(ToastContext);
   let outime, outdate, intime, indate;
   useEffect(() => {
     getList();
@@ -69,6 +70,34 @@ export default function MforgotSwipehistory() {
     console.log(data);
     ForgotSwipeSevices.patchCancelForgotSwipe(id, data).then(_ => {
       return alert("Canceled");
+    });
+  };
+
+  const postManageForgotSwipecommentApprove = id => {
+    const data = {
+      manager_comment: manager_comments
+    };
+    console.log(data);
+    ForgotSwipeSevices.patchManagerForgotSwipeApprove(
+      id,
+      data,
+      "approve_missed_swipe"
+    ).then(_ => {
+      toast.showSuccess("Approved Succssfull");
+    });
+  };
+
+  const postManageForgotSwipecommentReject = id => {
+    const data = {
+      manager_comment: manager_comments
+    };
+    console.log(data);
+    ForgotSwipeSevices.patchManagerForgotSwipeApprove(
+      id,
+      data,
+      "reject_missed_swipe"
+    ).then(_ => {
+      toast.showSuccess("Approved Succssfull");
     });
   };
   const columns = [
@@ -156,7 +185,7 @@ export default function MforgotSwipehistory() {
         }
 
         if (status === "Approved") {
-          return <p>{manager_comment}</p>;
+          return <p>{manager_comments}</p>;
         }
       }
     },
@@ -173,14 +202,25 @@ export default function MforgotSwipehistory() {
           return (
             <>
               <button
-                style={{ width: "80px", position: "relative", right: "10px" }}
-                value={Approved}
+                style={{
+                  width: "80px",
+                  position: "relative",
+                  right: "10px",
+                  backgroundColor: "black",
+                  color: "white"
+                }}
+                onClick={() => postManageForgotSwipecommentApprove(id)}
               >
                 Approve
               </button>
               <button
-                value={Rejeted}
-                style={{ position: "relative", width: "80px" }}
+                style={{
+                  position: "relative",
+                  width: "80px",
+                  backgroundColor: "black",
+                  color: "white"
+                }}
+                onClick={() => postManageForgotSwipecommentReject(id)}
               >
                 Reject
               </button>

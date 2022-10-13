@@ -16,6 +16,8 @@ import FormControl from "@mui/material/FormControl";
 import { OutlinedInput } from "@mui/material";
 import dayjs from "dayjs";
 import { connect } from "react-redux";
+import Stack from '@mui/material/Stack';
+import HighlightOffRoundedIcon from '@mui/icons-material/HighlightOffRounded';
 import {
   LineComponent1,
   LineComponent2,
@@ -67,9 +69,8 @@ const TimeSheetTable = () => {
 
   let mon = new Date(weeks);
 
-  let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
-    1, 2, 3, 4, 5, 6, 7,
-  ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
+  let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] 
+  = [ 1, 2, 3, 4, 5, 6, 7, ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
 
   let mondayDt = moment(monday).format("YYYY-MM-DD");
   let tuesdayDt = moment(tuesday).format("YYYY-MM-DD");
@@ -88,28 +89,6 @@ const TimeSheetTable = () => {
   };
 
   let currentDate = new Date(); // get currentDate date
-
-  let first = currentDate.getDate() - currentDate.getDay(); // First day is the day of the month - the day of the week
-
-  let dd = currentDate.getDate();
-
-  let firstday = new Date(currentDate.setDate(first + 1)).toUTCString();
-
-  let seconday = new Date(currentDate.setDate(first + 2)).toUTCString();
-
-  let thirday = new Date(currentDate.setDate(first + 3)).toUTCString();
-
-  let fourth = new Date(currentDate.setDate(first + 4)).toUTCString();
-
-  let fifth = new Date(currentDate.setDate(first + 5)).toUTCString();
-
-  let sixth = new Date(currentDate.setDate(first + 6)).toUTCString();
-
-  let seventh = new Date(currentDate.setDate(first + 7)).toUTCString();
-
-  let saturdays = sixth.substr(5, 12);
-
-  let sundays = seventh.substr(5, 12);
 
   let mondayDte = moment(mondayDt).format("YYYY-MM-DDT00:00:00.000Z");
   let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
@@ -245,7 +224,7 @@ const TimeSheetTable = () => {
     saturdayColor,
     sundayColor;
   let newData = Leavedetails.concat(holidaysData, compoffdetails);
-  // console.log(tuesdayDt)
+  console.log(compoffdetails);
   {
     newData.map((Leavedetail) => {
       let days = [
@@ -329,12 +308,14 @@ const TimeSheetTable = () => {
       }
       if (
         Leavedetail.level1_compoffc_status === "Requested" &&
+        Leavedetail.from_date === tuesdayDt &&
         dayName === "Tuesday"
       ) {
         tuesdayColor = "#f48fb1";
       }
       if (
         Leavedetail.level1_compoffc_status == "Approved" &&
+        Leavedetail.from_date === tuesdayDt &&
         dayName === "Tuesday"
       ) {
         tuesdayColor = "#64ffda";
@@ -361,30 +342,31 @@ const TimeSheetTable = () => {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-      var wednesday1 = moment(thirday).format("YYYY-MM-DD");
 
       if (
         dayName === "Wednesday" &&
         Leavedetail.leave_status === "Approved" &&
-        Leavedetail.from_date === wednesday1
+        Leavedetail.from_date === wednesdayDt
       ) {
         wednesdayColor = "#ffee58";
       }
       if (
         dayName === "Wednesday" &&
         Leavedetail.leave_status === "Requested" &&
-        Leavedetail.from_date === wednesday1
+        Leavedetail.from_date === wednesdayDt
       ) {
         wednesdayColor = "#ffb74d";
-      } else if (Leavedetail.date === wednesday1) {
+      } else if (Leavedetail.date === wednesdayDt) {
         wednesdayColor = "#7e57c2";
       } else if (
         Leavedetail.level1_compoffc_status === "Requested" &&
+        Leavedetail.from_date === wednesdayDt &&
         dayName === "Wednesday"
       ) {
         wednesdayColor = "#f48fb1";
       } else if (
         Leavedetail.level1_compoffc_status == "Approved" &&
+        Leavedetail.from_date === wednesdayDt &&
         dayName === "Wednesday"
       ) {
         wednesdayColor = "#64ffda";
@@ -410,30 +392,31 @@ const TimeSheetTable = () => {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-      var thursday1 = moment(fourth).format("YYYY-MM-DD");
 
       if (
         dayName === "Thursday" &&
         Leavedetail.leave_status === "Approved" &&
-        Leavedetail.from_date === thursday1
+        Leavedetail.from_date === thursdayDt
       ) {
         thursdayColor = "#ffee58";
       }
       if (
         dayName === "Thursday" &&
         Leavedetail.leave_status === "Requested" &&
-        Leavedetail.from_date === thursday1
+        Leavedetail.from_date === thursdayDt
       ) {
         thursdayColor = "#ffb74d";
-      } else if (Leavedetail.date === thursday1) {
+      } else if (Leavedetail.date === thursdayDt) {
         thursdayColor = "#7e57c2";
       } else if (
         Leavedetail.level1_compoffc_status === "Requested" &&
+        Leavedetail.from_date === thursdayDt &&
         dayName === "Thursday"
       ) {
         thursdayColor = "#f48fb1";
       } else if (
         Leavedetail.level1_compoffc_status == "Approved" &&
+        Leavedetail.from_date === thursdayDt &&
         dayName === "Thursday"
       ) {
         thursdayColor = "#64ffda";
@@ -460,7 +443,6 @@ const TimeSheetTable = () => {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-      var friday1 = moment(fifth).format("YYYY-MM-DD");
 
       if (
         dayName === "Friday" &&
@@ -479,11 +461,13 @@ const TimeSheetTable = () => {
         fridayColor = "#7e57c2";
       } else if (
         Leavedetail.level1_compoffc_status === "Requested" &&
+        Leavedetail.from_date === fridayDt &&
         dayName === "Friday"
       ) {
         fridayColor = "#f48fb1";
       } else if (
         Leavedetail.level1_compoffc_status == "Approved" &&
+        Leavedetail.from_date === fridayDt &&
         dayName === "Friday"
       ) {
         fridayColor = "#64ffda";
@@ -622,18 +606,15 @@ const TimeSheetTable = () => {
   }
 
   function getDaysInMonth(month, year) {
-    
     let date = new Date(year, month, 1);
     let days = [];
-    
+
     while (date.getMonth() === month) {
       days.push(new Date(date));
       date.setDate(date.getDate() + 1);
     }
     return days;
   }
-
-  console.log(getDaysInMonth(5,2022))
 
 
   return (
@@ -997,10 +978,10 @@ const TimeSheetTable = () => {
                   </TableCell>
                   <TableCell>
                     <TextField
-                      label="Hrs"
+                      label="Hrs "
+                      id="outlined-basic"
                       size="small"
                       type="number"
-                      min={0}
                       name="estimated_hour"
                       style={{
                         position: "relative",
@@ -1022,6 +1003,7 @@ const TimeSheetTable = () => {
                       }}
                     ></div>
                   </TableCell>
+                  
                   <LineComponent4></LineComponent4>
                   <TableCell>
                     <TextField
@@ -1564,7 +1546,8 @@ const TimeSheetTable = () => {
                       right: "950px",
                     }}
                   >
-                    <Button onClick={() => removeFormFields(index)}>X</Button>{" "}
+                    <Button onClick={() => removeFormFields(index)}  href="#text-buttons" color="error"> <HighlightOffRoundedIcon /></Button>
+                    {" "}
                   </TableCell>
                   <LineComponent15></LineComponent15>
                   <TableCell></TableCell>
@@ -1600,6 +1583,7 @@ const TimeSheetTable = () => {
         >
           Send for Approval
         </Button>
+       
       </div>
     </div>
   );

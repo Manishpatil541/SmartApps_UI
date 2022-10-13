@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
+import { Toast } from "primereact/toast";
+import { ToastContext } from "../../providers/ToastProvider";
 import LeaveService from "../lmtservices";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
@@ -12,6 +14,7 @@ const compoffService = new CompoffService();
 
 export default function Applycompoffhistory() {
   const [compOffDetails, setCompoffDetails] = useState([]);
+  const toast = useContext(ToastContext);
   function getList() {
     compoffService
       .getCompoffDetails()
@@ -22,7 +25,7 @@ export default function Applycompoffhistory() {
   useEffect(() => {
     getList();
   }, []);
-  
+
   const data = compOffDetails.map(compOffDetail => {
     const days = [
       "Sunday",
@@ -53,16 +56,12 @@ export default function Applycompoffhistory() {
     };
   });
   const postManagercomment = id => {
-    const data = {
-      level1_compoffc_status: "Canceled"
-    };
-  
-    console.log(data);
-    compoffService.patchCancelcompoff(id, data).then(_ => {
-      return alert("Cancelled");
+    compoffService.patchCancelcompoff(id, "cancel_compoff").then(_ => {
+      toast.showError("Cancelled");
+      getList();
     });
   };
-  
+
   const columns = [
     {
       field: "id",
@@ -92,7 +91,7 @@ export default function Applycompoffhistory() {
     },
     {
       field: "total_leaves",
-      headerName: "Total Levaes",
+      headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
       align: "center"
@@ -126,29 +125,29 @@ export default function Applycompoffhistory() {
       align: "center",
       renderCell: cellvalues => {
         const from_date = cellvalues.row.from_date;
-  
+
         const date = new Date(from_date);
         date.setMonth(date.getMonth() + 3);
         var newDate = moment(date).format("YYYY-MM-DD");
-  
+
         const today = new Date();
         var newDate1 = moment(today).format("YYYY-MM-DD");
-  
+
         if (newDate1 === newDate) {
           return <p>Leave Collapsed</p>;
         }
       }
     },
-  
+
     {
       field: "comment",
       headerName: "Comments",
       width: 140,
-  
+
       headerAlign: "center",
       align: "center"
     },
-  
+
     {
       field: "Action",
       headerName: "Action",
@@ -158,7 +157,7 @@ export default function Applycompoffhistory() {
       renderCell: cellvalues => {
         const compoffc_status = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
-  
+
         if (compoffc_status === "Requested") {
           return (
             <Tooltip title="Cancel">
@@ -182,7 +181,7 @@ export default function Applycompoffhistory() {
       }
     }
   ];
-  
+
   return (
     <>
       <Applycompoff
@@ -203,4 +202,3 @@ export default function Applycompoffhistory() {
     </>
   );
 }
- 
