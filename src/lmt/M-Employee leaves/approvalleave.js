@@ -10,6 +10,7 @@ import {
   GridToolbarContainer,
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
+import { availablecontext } from '../leaves/leaveavailability';
 
 const leaveService = new LeaveService();
 export default function Approvalleave() {
@@ -19,6 +20,9 @@ export default function Approvalleave() {
   const toast = useContext(ToastContext);
   const [searchField, setSearchField] = useState("");
   const [manager_comment, setcomment] = React.useState("");
+
+  const {data} = React.useContext(availablecontext);
+console.log("data",data)
 
   const [options, setOptions] = useState({
     leave_status: { choices: [] },

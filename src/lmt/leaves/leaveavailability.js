@@ -6,7 +6,7 @@ import { LeaveContext } from "./LeaveProvider";
 
 
 const DEFAULT_CONTEXT_VALUE = {
-  available:0,
+  data:0,
 };
 
 export const availablecontext = React.createContext(DEFAULT_CONTEXT_VALUE);
@@ -19,7 +19,7 @@ let requstedLeave,
   optionalRequestedLeave,
   optionalApprovedLeave;
 
-export default function LeaveAvailability() {
+export default function LeaveAvailability({children}) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
 
@@ -133,7 +133,7 @@ export default function LeaveAvailability() {
       }
     }
   // window.name=available;
-    
+  
     return {
     ...Leavedetail,
       totalleaves,
@@ -141,12 +141,12 @@ export default function LeaveAvailability() {
       available,
       requstedLeave,
     };
-  });
 
-  // <availablecontext.provider value={available}></availablecontext.provider>
+  });
 
   return (
     <>
+    <availablecontext.provider value={{data}}>{children}</availablecontext.provider>
       <Box
         sx={{
           height: 400,
