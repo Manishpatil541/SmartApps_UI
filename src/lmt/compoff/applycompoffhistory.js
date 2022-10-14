@@ -10,6 +10,7 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import Applycompoff from "./applycompoff";
 import CompoffService from "./compoffservice";
 import moment from "moment";
+import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 const compoffService = new CompoffService();
 
 export default function Applycompoffhistory() {
@@ -165,7 +166,7 @@ export default function Applycompoffhistory() {
                 aria-label="Cancel"
                 onClick={() => postManagercomment(id)}
               >
-                <ClearIcon />
+                <HighlightOffIcon color="warning" />
               </IconButton>
             </Tooltip>
           );

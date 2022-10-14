@@ -8,7 +8,7 @@ import {
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
 import CompoffService from "../compoff/compoffservice";
-import { TextField, Box } from "@mui/material";
+import { TextField, Box, Button } from "@mui/material";
 import moment from "moment";
 
 const compoffservice = new CompoffService();
@@ -53,8 +53,7 @@ function Mangercompofftable() {
 
   const postManagercompoffcommentReject = id => {
     const data = {
-      manager_comment: manager_comments,
-       
+      manager_comment: manager_comments
     };
     console.log(data);
     compoffservice
@@ -127,7 +126,10 @@ function Mangercompofftable() {
 
         if (value === "Requested") {
           return (
-            <TextField label="  " onChange={e => setcomment(e.target.value)} />
+            <TextField  sx={{
+              '& legend': { display: 'none' },
+              '& fieldset': { top: 0 },
+            }}  size="small" onChange={e => setcomment(e.target.value)} />
           );
         }
       }
@@ -145,22 +147,25 @@ function Mangercompofftable() {
         if (value === "Requested") {
           return (
             <>
-              <button
+              <Button
+                variant="contained"
+                color="success"
+                size="small"
                 onClick={() => postManagercompoffcommentApprove(id)}
-                style={{ width: "80px", position: "relative", right: "10px" }}
-                value={Approved}
+                sx={{ right: "4px" }}
                 className={styles.button}
               >
                 Approve
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="contained"
+                color="error"
+                size="small"
                 onClick={() => postManagercompoffcommentReject(id)}
-                value={Rejeted}
-                style={{ position: "relative", width: "80px" }}
                 className={styles.button}
               >
                 Reject
-              </button>
+              </Button>
             </>
           );
         }

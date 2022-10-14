@@ -38,7 +38,9 @@ import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
+import GridViewIcon from "@mui/icons-material/GridView";
 import Select from "@mui/material/Select";
+ 
 const drawerWidth = 300;
 const top = 66;
 const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })(
@@ -138,12 +140,14 @@ const ButtonAppBar = ({ user }) => {
             edge="start"
             // sx={{ mr: 2, ...(open && { display: ' ' }) }}
           >
-            <FormControl variant="standard" sx={{ m: 1, minWidth: 150 }}>
-              <Select
-                labelId="demo-simple-select-standard-label"
-                id="demo-simple-select-standard"
-                label=" "
-              >
+            <Select
+              labelId="demo-simple-select-standard-label"
+              id="demo-simple-select-standard"
+              label=" "
+              IconComponent ={() => (
+                <GridViewIcon sx={{marginRight:"20px"}}/>
+              )}
+            >
                 <MenuItem value={10} onClick={() => navigate("/")}>
                   HOME PAGE
                 </MenuItem>
@@ -156,8 +160,7 @@ const ButtonAppBar = ({ user }) => {
                 <MenuItem value={10} onClick={() => navigate("/mt")}>
                   MT
                 </MenuItem>
-              </Select>
-            </FormControl>
+            </Select>
           </IconButton>
         </Toolbar>
       </AppBar>
