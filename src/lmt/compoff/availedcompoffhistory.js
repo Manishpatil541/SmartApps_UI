@@ -4,8 +4,7 @@ import CompoffService from "./compoffservice";
 import Availcompoff from "./availcompoff";
 import { Box, IconButton, Tooltip } from "@mui/material/";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import ClearIcon from "@mui/icons-material/Clear";
-
+import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 const compoffservice = new CompoffService();
 let toast = "";
 export default function Availedcompoffhistory({ refreshTableData }) {
@@ -120,7 +119,7 @@ export default function Availedcompoffhistory({ refreshTableData }) {
                 aria-label="Cancel"
                 onClick={() => postManagercomment(id)}
               >
-                <ClearIcon />
+               <HighlightOffIcon color="error" />
               </IconButton>
             </Tooltip>
           );
