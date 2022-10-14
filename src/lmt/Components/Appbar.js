@@ -340,28 +340,6 @@ const ButtonAppBar = ({ user }) => {
                 </ListItemButton>
               </ListItem>
             </Collapse>
-            {/* <ListItem disablePadding>
-            <ListItemButton onClick={handleClick2}>
-              <ListItemText
-                primary="CEO"
-                style={{
-                  textAlign: "center",
-            
-                }}
-              />
-              {open3 ? <ExpandLess /> : <ExpandMore />}
-            </ListItemButton>
-          </ListItem>
-          <Collapse in={open3} timeout="auto" unmountOnExit>
-            <ListItem disablePadding>
-              <ListItemButton
-                onClick={() => navigate("/lmt/compoffLeaveapprovals")}
-              >
-                <ListItemIcon></ListItemIcon>
-                <ListItemText primary="Employee compoff Levae Approvals" />
-              </ListItemButton>
-            </ListItem>
-          </Collapse> */}
           </List>
         ) : (
           ""

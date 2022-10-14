@@ -11,7 +11,6 @@ import HalfDay from "./halfday";
 import { LeaveContext } from "./LeaveProvider";
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
-
 const leaveService = new LeaveService();
 
 export default function Appliedcompoffhistory() {

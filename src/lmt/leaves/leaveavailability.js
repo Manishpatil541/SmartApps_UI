@@ -146,7 +146,7 @@ export default function LeaveAvailability({children}) {
 
   return (
     <>
-    <availablecontext.provider value={{data}}>{children}</availablecontext.provider>
+
       <Box
         sx={{
           height: 400,

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useState } from "react";
-import { TextField,Box, Button } from "@mui/material";
+import { TextField, Box, Button } from "@mui/material";
 import LeaveService from "../leaves/leaveservice";
 import { useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
@@ -8,9 +8,9 @@ import {
   DataGrid,
   GridToolbar,
   GridToolbarContainer,
-  GridToolbarQuickFilter
+  GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
-import { availablecontext } from '../leaves/leaveavailability';
+import { availablecontext } from "../leaves/leaveavailability";
 
 const leaveService = new LeaveService();
 export default function Approvalleave() {
@@ -20,15 +20,14 @@ export default function Approvalleave() {
   const toast = useContext(ToastContext);
   const [searchField, setSearchField] = useState("");
   const [manager_comment, setcomment] = React.useState("");
+  const [Leavedetails, setLeaveDetails] = React.useState([]);
 
-  const {data} = React.useContext(availablecontext);
-console.log("data",data)
-
+  let leavess;
+  console.log(Leavedetails);
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
   });
 
-  console.log("ravi",window.name)
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -53,7 +52,19 @@ console.log("data",data)
     getList();
   }, []);
 
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-availability/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
   const leaveDetailsData = React.useMemo(() => {
+    Leavedetails.map((leaves) => {
+      if (leaves.leave_type_leave === "Earned leave") {
+        leavess = leaves.available_leaves;
+      }
+    });
+    console.log(Leavedetails)
     return mleavedetails.map((d) => {
       let total =
         (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
@@ -64,30 +75,34 @@ console.log("data",data)
       return {
         ...d,
         total: total,
+        leavess: leavess-total,
       };
     });
   }, [mleavedetails]);
+
   const postManagercompoffcommentApprove = (id) => {
     const data = {
       manager_comment: manager_comment,
-     
     };
     console.log("data", data);
-    leaveService.patchManagerLeavecomment(id, data,"approve_leave").then((_) => {
-      setcomment("");
-    });
+    leaveService
+      .patchManagerLeavecomment(id, data, "approve_leave")
+      .then((_) => {
+        setcomment("");
+      });
     toast.showSuccess("Approved Succssfull");
   };
 
   const postManagercompoffcommentReject = (id) => {
     const data = {
       manager_comment: manager_comment,
-     
     };
-    console.log( data);
-    leaveService.patchManagerLeavecomment(id, data,"reject_leave").then(_ => {
-      setcomment("");
-    });
+    console.log(data);
+    leaveService
+      .patchManagerLeavecomment(id, data, "reject_leave")
+      .then((_) => {
+        setcomment("");
+      });
     toast.showError("Rejeted Succssfull");
   };
   const columns = [
@@ -149,7 +164,7 @@ console.log("data",data)
       align: "center",
     },
     {
-      field: "3",
+      field: "leavess",
       headerName: " Leave Avail",
       width: 190,
       headerAlign: "center",
@@ -164,13 +179,13 @@ console.log("data",data)
       renderCell: (cellvalues) => {
         const status = cellvalues.row.leave_status;
 
-        console.log(cellvalues);
+       
         if (status === "Requested") {
-          return <TextField  onChange={e => setcomment(e.target.value)} />;
+          return <TextField onChange={(e) => setcomment(e.target.value)} />;
         }
 
         if (status === "Approved") {
-          return <TextField  onChange={e => setcomment(e.target.value)} />;
+          return <TextField onChange={(e) => setcomment(e.target.value)} />;
         }
       },
     },
@@ -189,17 +204,29 @@ console.log("data",data)
             <>
               <Button
                 onClick={() => postManagercompoffcommentApprove(id)}
-                style={{ width: "120px", position: "relative",right:"5px",fontSize:"12px"}}
+                style={{
+                  width: "120px",
+                  position: "relative",
+                  right: "5px",
+                  fontSize: "12px",
+                }}
                 value={Approved}
                 variant="outlined"
               >
                 Approve
               </Button>
 
-              <Button onClick={() => postManagercompoffcommentReject(id)}
+              <Button
+                onClick={() => postManagercompoffcommentReject(id)}
                 value={Rejeted}
                 variant="outlined"
-               style={{ position: "relative", width: "120px",left:"5px",fontSize:"12px" }}>
+                style={{
+                  position: "relative",
+                  width: "120px",
+                  left: "5px",
+                  fontSize: "12px",
+                }}
+              >
                 Reject
               </Button>
             </>
@@ -213,7 +240,7 @@ console.log("data",data)
       <GridToolbarContainer>
         <GridToolbarQuickFilter
           placeholder="Search"
-         style={{position:"relative",bottom:"80px"}}
+          style={{ position: "relative", bottom: "80px" }}
         />
 
         <GridToolbar style={{ position: "relative", right: "220px" }} />
@@ -221,11 +248,8 @@ console.log("data",data)
     );
   }
 
-
   return (
     <div>
-      
-
       <Box
         sx={{
           height: 400,
@@ -234,14 +258,14 @@ console.log("data",data)
           top: "90px",
         }}
       >
-          <DataGrid
-            rows={leaveDetailsData}
-            columns={columns}
-            pageSize={10}
-            rowsPerPageOptions={[5]}
-            components={{ Toolbar: CustomToolbar }}
-            checkboxSelection
-          />
+        <DataGrid
+          rows={leaveDetailsData}
+          columns={columns}
+          pageSize={10}
+          rowsPerPageOptions={[5]}
+          components={{ Toolbar: CustomToolbar }}
+          checkboxSelection
+        />
       </Box>
     </div>
   );
