@@ -141,7 +141,7 @@ export default function Appliedcompoffhistory() {
       <Box
         sx={{
           height: 400,
-          width: "90%",
+          width: "100%",
           position: "relative",
           top: "60px"
         }}
