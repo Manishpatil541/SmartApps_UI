@@ -10,8 +10,47 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import Applycompoff from "./applycompoff";
 import CompoffService from "./compoffservice";
 import moment from "moment";
-import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import { alpha, styled } from "@mui/material/styles";
+import { gridClasses } from "@mui/x-data-grid";
+import { Chip } from "@mui/material";
+ 
 const compoffService = new CompoffService();
+
+const ODD_OPACITY = 0.2;
+
+const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
+  [`& .${gridClasses.row}.even`]: {
+    backgroundColor: theme.palette.grey[200],
+    "&:hover, &.Mui-hovered": {
+      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
+      "@media (hover: none)": {
+        backgroundColor: "transparent"
+      }
+    },
+    "&.Mui-selected": {
+      backgroundColor: alpha(
+        theme.palette.primary.main,
+        ODD_OPACITY + theme.palette.action.selectedOpacity
+      ),
+      "&:hover, &.Mui-hovered": {
+        backgroundColor: alpha(
+          theme.palette.primary.main,
+          ODD_OPACITY +
+            theme.palette.action.selectedOpacity +
+            theme.palette.action.hoverOpacity
+        ),
+        // Reset on touch devices, it doesn't add specificity
+        "@media (hover: none)": {
+          backgroundColor: alpha(
+            theme.palette.primary.main,
+            ODD_OPACITY + theme.palette.action.selectedOpacity
+          )
+        }
+      }
+    }
+  }
+}));
 
 export default function Applycompoffhistory() {
   const [compOffDetails, setCompoffDetails] = useState([]);
@@ -172,12 +211,33 @@ export default function Applycompoffhistory() {
           );
         }
         if (compoffc_status === "Approved") {
-          return <p>Approved</p>;
+          return <>
+        
+            <Chip
+              label="Approved"
+              variant="outlined"
+              sx={{ border: "1px solid green", color: "green" }}
+              
+            />
+            
+          </>;
         }
         if (compoffc_status === "Rejected") {
-          return <p>Rejected</p>;
+          return (
+            <Chip
+              label="Rejected"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         } else {
-          return <p>Cancelled</p>;
+          return (
+            <Chip
+              label="Cancelled"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         }
       }
     }
@@ -192,12 +252,15 @@ export default function Applycompoffhistory() {
       <Box
         sx={{ height: 400, width: "100%", position: "relative", top: "78px" }}
       >
-        <DataGrid
+        <StripedDataGrid
           rows={data}
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
+          getRowClassName={params =>
+            params.indexRelativeToCurrentPage % 2 === 0 ? "even" : "odd"
+          }
         />
       </Box>
     </>
