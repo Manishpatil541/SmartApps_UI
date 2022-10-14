@@ -16,8 +16,13 @@ const leaveService = new LeaveService();
 
 export default function Appliedcompoffhistory() {
   const toast = useContext(ToastContext);
-  const { leaveDetailsData } = React.useContext(LeaveContext);
+  // const { leaveDetailsData } = React.useContext(LeaveContext);
   const [leaveDetails, setLeaveDetails] = React.useState([]);
+
+
+  React.useEffect(() => {
+    getLeaveDetails();
+  }, []);
 
   function getLeaveDetails() {
     leaveService
@@ -26,11 +31,12 @@ export default function Appliedcompoffhistory() {
       .catch((err) => console.error(err));
   }
 
-  const postManagercomment = id => {
-    leaveService.CancelLeavesHistory(id, "cancel_leave").then(_ => {
-      toast.showError("Cancelled");
-      getLeaveDetails()
-       ;
+  const cancelLeaveStatus = id => {
+    leaveService
+    .CancelLeavesHistory(id, "cancel_leave")
+    .then(_ => {
+      toast.showError("Cancelled")
+      .final(getLeaveDetails())
     });
   };
 
@@ -106,7 +112,7 @@ export default function Appliedcompoffhistory() {
             <Tooltip title="Cancel">
               <IconButton
                 aria-label="Cancel"
-                onClick={() => postManagercomment(id)}
+                onClick={() => cancelLeaveStatus(id)}
               >
                 <HighlightOffIcon color="error" />
               </IconButton>
@@ -140,7 +146,7 @@ export default function Appliedcompoffhistory() {
         }}
       >
         <DataGrid
-          rows={leaveDetailsData}
+          rows={leaveDetails}
           columns={columns}
           pageSize={10}
           rowsPerPageOptions={[5]}
