@@ -16,8 +16,8 @@ import FormControl from "@mui/material/FormControl";
 import { OutlinedInput } from "@mui/material";
 import dayjs from "dayjs";
 import { connect } from "react-redux";
-import Stack from '@mui/material/Stack';
-import HighlightOffRoundedIcon from '@mui/icons-material/HighlightOffRounded';
+import Stack from "@mui/material/Stack";
+import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
 import {
   LineComponent1,
   LineComponent2,
@@ -69,8 +69,11 @@ const TimeSheetTable = () => {
 
   let mon = new Date(weeks);
 
-  let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] 
-  = [ 1, 2, 3, 4, 5, 6, 7, ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
+  let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
+    1, 2, 3, 4, 5, 6, 7,
+  ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
+
+  
 
   let mondayDt = moment(monday).format("YYYY-MM-DD");
   let tuesdayDt = moment(tuesday).format("YYYY-MM-DD");
@@ -80,20 +83,7 @@ const TimeSheetTable = () => {
   let saturdayDt = moment(saturday).format("YYYY-MM-DD");
   let sundayDt = moment(sunday).format("YYYY-MM-DD");
 
-  React.useEffect(() => {
-    weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
-  }, [weeksOptions]);
-
-  const handleChange = (e) => {
-    setWeeks(e.target.value);
-  };
-
-  let currentDate = new Date(); // get currentDate date
-
-  let mondayDte = moment(mondayDt).format("YYYY-MM-DDT00:00:00.000Z");
-  let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
-
-  const [formValues, setFormValues] = useState([
+  const INITIALDATA = [
     {
       project_id: "",
       project_code_assign_id: "",
@@ -107,7 +97,21 @@ const TimeSheetTable = () => {
       week_end_date: sundayDt,
       timesheet_data: [],
     },
-  ]);
+  ]
+
+  React.useEffect(() => {
+    weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
+  }, [weeksOptions]);
+
+  const handleChange = (e) => {
+    setWeeks(e.target.value);
+  };
+
+
+  let mondayDte = moment(mondayDt).format("YYYY-MM-DDT00:00:00.000Z");
+  let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
+
+  const [formValues, setFormValues] = useState(INITIALDATA);
 
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
@@ -130,7 +134,21 @@ const TimeSheetTable = () => {
       .getTimesheet()
       .then(
         (data) =>
-          data && data.length > 0 && setFormValues(handleFilterDate(data))
+          data && data.length > 0 ?  setFormValues(handleFilterDate(data)) :  setFormValues(handleFilterDate([
+            {
+              project_id: "",
+              project_code_assign_id: "",
+              project_part_id: "",
+              activity: "",
+              status: "",
+              estimated_hour: null,
+              startdate: null,
+              enddate: null,
+              week_startd_date: mondayDt,
+              week_end_date: sundayDt,
+              timesheet_data: [],
+            },
+          ]))
       );
   };
 
@@ -616,7 +634,6 @@ const TimeSheetTable = () => {
     return days;
   }
 
-
   return (
     <div style={{ top: "30px", position: "relative", alignContent: "center" }}>
       <FormControl size="small" sx={{ width: "200px" }}>
@@ -839,6 +856,7 @@ const TimeSheetTable = () => {
               </TableCell>
             </TableRow>
           </TableHead>
+
           <TableBody>
             {formValues.map((element, index) => {
               return (
@@ -1003,7 +1021,7 @@ const TimeSheetTable = () => {
                       }}
                     ></div>
                   </TableCell>
-                  
+
                   <LineComponent4></LineComponent4>
                   <TableCell>
                     <TextField
@@ -1546,8 +1564,14 @@ const TimeSheetTable = () => {
                       right: "950px",
                     }}
                   >
-                    <Button onClick={() => removeFormFields(index)}  href="#text-buttons" color="error"> <HighlightOffRoundedIcon /></Button>
-                    {" "}
+                    <Button
+                      onClick={() => removeFormFields(index)}
+                      href="#text-buttons"
+                      color="error"
+                    >
+                      {" "}
+                      <HighlightOffRoundedIcon />
+                    </Button>{" "}
                   </TableCell>
                   <LineComponent15></LineComponent15>
                   <TableCell></TableCell>
@@ -1583,7 +1607,6 @@ const TimeSheetTable = () => {
         >
           Send for Approval
         </Button>
-       
       </div>
     </div>
   );
