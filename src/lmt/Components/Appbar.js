@@ -116,9 +116,9 @@ const ButtonAppBar = ({ user }) => {
   };
 
   return (
-    <Box sx={{ display: "flex" }}>
+    <Box sx={{ display: "flex"  ,backgroundColor:"#fafafa " ,height:"800px"}}>
       <CssBaseline />
-      <AppBar position="fixed" open={open}>
+      <AppBar position="fixed" open={open}  >
         <Toolbar>
           <IconButton
             color="inherit"
@@ -170,17 +170,19 @@ const ButtonAppBar = ({ user }) => {
           width: drawerWidth,
           top: top,
           flexShrink: 0,
+          
           "& .MuiDrawer-paper": {
             width: drawerWidth,
-            boxSizing: "border-box",
+            boxSizing: "border-box",  
             top: top
           }
         }}
         variant="persistent"
         anchor="left"
         open={open}
+        
       >
-        <DrawerHeader>
+        <DrawerHeader  >
           <IconButton onClick={handleDrawerClose}>
             {theme.direction === "ltr" ? (
               <ChevronLeftIcon />
@@ -189,7 +191,7 @@ const ButtonAppBar = ({ user }) => {
             )}
           </IconButton>
         </DrawerHeader>
-        <List>
+        <List sx={{backgroundColor:"#f5f5f5"}}>
           <ListItem disablePadding>
             <ListItemButton onClick={handleClick}>
               <AccountBoxIcon />
@@ -273,7 +275,7 @@ const ButtonAppBar = ({ user }) => {
         </List>
 
         {user === "Manager" ? (
-          <List style={{ position: "relative", bottom: "20px" }}>
+          <List sx={{  backgroundColor:"#f5f5f5" }} >
             <ListItem disablePadding>
               <ListItemButton onClick={handleClick1}>
                 <ManageAccountsIcon />

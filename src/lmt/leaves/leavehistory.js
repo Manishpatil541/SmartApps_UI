@@ -16,27 +16,28 @@ const leaveService = new LeaveService();
 
 export default function Appliedcompoffhistory() {
   const toast = useContext(ToastContext);
-  // const { leaveDetailsData } = React.useContext(LeaveContext);
-  const [leaveDetails, setLeaveDetails] = React.useState([]);
+  const { leaveDetailsData } = React.useContext(LeaveContext);
+  // const [leaveDetails, setLeaveDetails] = React.useState([]);
 
 
-  React.useEffect(() => {
-    getLeaveDetails();
-  }, []);
+  // React.useEffect(() => {
+  //   getLeaveDetails();
+  // }, []);
 
-  function getLeaveDetails() {
-    leaveService
-      .getLeaveDetails("api/leave_application/leave-history/")
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
-  }
+  // function getLeaveDetails() {
+  //   leaveService
+  //     .getLeaveDetails("api/leave_application/leave-history/")
+  //     .then((res) => setLeaveDetails(res))
+  //     .catch((err) => console.error(err));
+  // }
+
 
   const cancelLeaveStatus = id => {
-    leaveService
-    .CancelLeavesHistory(id, "cancel_leave")
+    leaveService.CancelLeavesHistory(id, "cancel_leave")
     .then(_ => {
-      toast.showError("Cancelled")
-      .final(getLeaveDetails())
+      toast.showError("Cancelled");
+      //  getLeaveDetails();
+       
     });
   };
 
@@ -146,7 +147,7 @@ export default function Appliedcompoffhistory() {
         }}
       >
         <DataGrid
-          rows={leaveDetails}
+          rows={leaveDetailsData}
           columns={columns}
           pageSize={10}
           rowsPerPageOptions={[5]}
