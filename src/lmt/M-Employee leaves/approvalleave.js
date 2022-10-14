@@ -181,11 +181,18 @@ export default function Approvalleave() {
 
        
         if (status === "Requested") {
-          return <TextField onChange={(e) => setcomment(e.target.value)} />;
+          return <TextField sx={{
+            '& legend':{display:'none'},
+            '& fieldset':{top:0},
+          }} size="small" onChange={(e) => setcomment(e.target.value)} />;
         }
 
         if (status === "Approved") {
-          return <TextField onChange={(e) => setcomment(e.target.value)} />;
+          return <TextField 
+          sx={{
+            '& legend':{display:'none'},
+            '& fieldset':{top:0},}} size="small" variant="outlined" 
+          onChange={(e) => setcomment(e.target.value)} />;
         }
       },
     },
@@ -204,14 +211,16 @@ export default function Approvalleave() {
             <>
               <Button
                 onClick={() => postManagercompoffcommentApprove(id)}
-                style={{
+                sx={{
                   width: "120px",
                   position: "relative",
                   right: "5px",
                   fontSize: "12px",
                 }}
                 value={Approved}
-                variant="outlined"
+                variant="contained"
+                color="success"
+                size="small"
               >
                 Approve
               </Button>
@@ -219,12 +228,13 @@ export default function Approvalleave() {
               <Button
                 onClick={() => postManagercompoffcommentReject(id)}
                 value={Rejeted}
-                variant="outlined"
-                style={{
+                variant="contained"
+                color="error"
+                size="small"
+                sx={{
                   position: "relative",
                   width: "120px",
                   left: "5px",
-                  fontSize: "12px",
                 }}
               >
                 Reject
