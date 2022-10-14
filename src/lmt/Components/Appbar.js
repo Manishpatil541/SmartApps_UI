@@ -27,9 +27,12 @@ import AccountBoxIcon from "@mui/icons-material/AccountBox";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
+import GridViewIcon from "@mui/icons-material/GridView";
 import Select from "@mui/material/Select";
+
 const drawerWidth = 300;
 const top = 66;
+const backgroundColor = "#fafafa";
 const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })(
   ({ theme, open }) => ({
     flexGrow: 1,
@@ -103,7 +106,7 @@ const ButtonAppBar = ({ user }) => {
   };
 
   return (
-    <Box sx={{ display: "flex" }}>
+    <Box sx={{ display: "flex"}}>
       <CssBaseline />
       <AppBar position="fixed" open={open}>
         <Toolbar>
@@ -112,7 +115,7 @@ const ButtonAppBar = ({ user }) => {
             aria-label="open drawer"
             onClick={handleDrawerOpen}
             edge="start"
-            // sx={{ mr: 2, ...(open && { display: ' ' }) }}
+            
           >
             <MenuIcon />
           </IconButton>
@@ -125,28 +128,29 @@ const ButtonAppBar = ({ user }) => {
             color="inherit"
             aria-label="open drawer"
             edge="start"
-            // sx={{ mr: 2, ...(open && { display: ' ' }) }}
+            
           >
-            <FormControl variant="standard" sx={{ m: 1, minWidth: 150 }}>
-              <Select
-                labelId="demo-simple-select-standard-label"
-                id="demo-simple-select-standard"
-                label=" "
-              >
-                <MenuItem value={10} onClick={() => navigate("/")}>
-                  HOME PAGE
-                </MenuItem>
-                <MenuItem value={10} onClick={() => navigate("/crm")}>
-                  CRM
-                </MenuItem>
-                <MenuItem value={10} onClick={() => navigate("/pmt")}>
-                  PMT
-                </MenuItem>
-                <MenuItem value={10} onClick={() => navigate("/mt")}>
-                  MT
-                </MenuItem>
-              </Select>
-            </FormControl>
+            <Select
+              labelId="demo-simple-select-standard-label"
+              id="demo-simple-select-standard"
+              label=" "
+              IconComponent={() => (
+                <GridViewIcon sx={{ marginRight: "20px" }} />
+              )}
+            >
+              <MenuItem value={10} onClick={() => navigate("/")}>
+                HOME PAGE
+              </MenuItem>
+              <MenuItem value={10} onClick={() => navigate("/crm")}>
+                CRM
+              </MenuItem>
+              <MenuItem value={10} onClick={() => navigate("/pmt")}>
+                PMT
+              </MenuItem>
+              <MenuItem value={10} onClick={() => navigate("/mt")}>
+                MT
+              </MenuItem>
+            </Select>
           </IconButton>
         </Toolbar>
       </AppBar>
@@ -156,10 +160,12 @@ const ButtonAppBar = ({ user }) => {
           width: drawerWidth,
           top: top,
           flexShrink: 0,
+
           "& .MuiDrawer-paper": {
             width: drawerWidth,
             boxSizing: "border-box",
-            top: top
+            top: top,
+            backgroundColor: backgroundColor
           }
         }}
         variant="persistent"
@@ -259,7 +265,7 @@ const ButtonAppBar = ({ user }) => {
         </List>
 
         {user === "Manager" ? (
-          <List style={{ position: "relative", bottom: "20px" }}>
+          <List>
             <ListItem disablePadding>
               <ListItemButton onClick={handleClick1}>
                 <ManageAccountsIcon />

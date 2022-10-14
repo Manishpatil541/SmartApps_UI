@@ -8,14 +8,14 @@ import {
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
 import CompoffService from "../compoff/compoffservice";
-import { TextField, Box } from "@mui/material";
+import { TextField, Box,Button } from "@mui/material";
 import moment from "moment";
 
 const compoffservice = new CompoffService();
 let date, date1;
 function ManagerLeaveApproval() {
   const [compoffDetails, setCompoffDetails] = useState([]);
-   const [manager_comments, setcomment] = useState();
+  const [manager_comments, setcomment] = useState();
   const toast = useContext(ToastContext);
   useEffect(() => {
     compoffservice
@@ -123,7 +123,10 @@ function ManagerLeaveApproval() {
 
         if (value === "Requested") {
           return (
-            <TextField label="  " onChange={e => setcomment(e.target.value)} />
+            <TextField  sx={{
+              '& legend': { display: 'none' },
+              '& fieldset': { top: 0 },
+            }}  size="small" onChange={e => setcomment(e.target.value)} />
           );
         }
       }
@@ -142,20 +145,25 @@ function ManagerLeaveApproval() {
         if (value === "Requested") {
           return (
             <>
-              <button
+              <Button
+                variant="contained"
+                color="success"
+                size="small"
                 onClick={() => postManagercompoffcommentApprove(id)}
-                style={{ width: "80px", position: "relative", right: "10px" }}
+                sx={{ right: "4px" }}
                 className={styles.button}
               >
                 Approve
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="contained"
+                color="error"
+                size="small"
                 onClick={() => postManagercompoffcommentReject(id)}
-                style={{ position: "relative", width: "80px" }}
                 className={styles.button}
               >
                 Reject
-              </button>
+              </Button>
             </>
           );
         }
@@ -166,6 +174,9 @@ function ManagerLeaveApproval() {
 
         if (value === "Rejected") {
           return <p>Rejected</p>;
+        }
+        if (value === "Canceled") {
+          return <p>Canceled</p>;
         }
       }
     }

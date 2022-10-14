@@ -8,23 +8,25 @@ import {
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
 import CompoffService from "../compoff/compoffservice";
-import { TextField, Box } from "@mui/material";
+import { TextField, Box, Button } from "@mui/material";
 import moment from "moment";
 
 const compoffservice = new CompoffService();
 let date, date1, fromDateConvertred, toDateConvertred;
 function Mangercompofftable() {
   const [compoffDetails, setCompoffDetails] = useState([]);
-  const [Approved, setApproved] = useState("Approved");
-  const [Rejeted, setRejected] = useState("Rejected");
   const [manager_comments, setcomment] = useState();
   const toast = useContext(ToastContext);
   useEffect(() => {
+    getList();
+  }, []);
+
+  function getList() {
     compoffservice
       .getCompoffDetails()
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
-  }, []);
+  }
 
   const data = compoffDetails.map(compoffDetail => {
     date = new Date(compoffDetail.from_date);
@@ -48,13 +50,13 @@ function Mangercompofftable() {
       .patchManagercompoffcomment(id, data, "approve_compoff")
       .then(_ => {
         toast.showSuccess("Approved Succssfull");
+        getList();
       });
   };
 
   const postManagercompoffcommentReject = id => {
     const data = {
-      manager_comment: manager_comments,
-       
+      manager_comment: manager_comments
     };
     console.log(data);
     compoffservice
@@ -63,6 +65,7 @@ function Mangercompofftable() {
         setcomment("");
       });
     toast.showError("Rejeted Succssfull");
+    getList();
   };
   const columns = [
     {
@@ -127,7 +130,14 @@ function Mangercompofftable() {
 
         if (value === "Requested") {
           return (
-            <TextField label="  " onChange={e => setcomment(e.target.value)} />
+            <TextField
+              sx={{
+                "& legend": { display: "none" },
+                "& fieldset": { top: 0 }
+              }}
+              size="small"
+              onChange={e => setcomment(e.target.value)}
+            />
           );
         }
       }
@@ -145,22 +155,25 @@ function Mangercompofftable() {
         if (value === "Requested") {
           return (
             <>
-              <button
+              <Button
+                variant="contained"
+                color="success"
+                size="small"
                 onClick={() => postManagercompoffcommentApprove(id)}
-                style={{ width: "80px", position: "relative", right: "10px" }}
-                value={Approved}
+                sx={{ right: "4px" }}
                 className={styles.button}
               >
                 Approve
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="contained"
+                color="error"
+                size="small"
                 onClick={() => postManagercompoffcommentReject(id)}
-                value={Rejeted}
-                style={{ position: "relative", width: "80px" }}
                 className={styles.button}
               >
                 Reject
-              </button>
+              </Button>
             </>
           );
         }
@@ -171,6 +184,9 @@ function Mangercompofftable() {
 
         if (value === "Rejected") {
           return <p>Rejected</p>;
+        }
+        if (value === "Canceled") {
+          return <p>Canceled</p>;
         }
       }
     }

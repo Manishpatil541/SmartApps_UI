@@ -201,29 +201,23 @@ export default function MforgotSwipehistory() {
         if (value === "Requested") {
           return (
             <>
-              <button
-                style={{
-                  width: "80px",
-                  position: "relative",
-                  right: "10px",
-                  backgroundColor: "black",
-                  color: "white"
-                }}
+              <Button
+                variant="contained"
+                color="success"
+                size="small"
+                sx={{ right: "4px" }}
                 onClick={() => postManageForgotSwipecommentApprove(id)}
               >
                 Approve
-              </button>
-              <button
-                style={{
-                  position: "relative",
-                  width: "80px",
-                  backgroundColor: "black",
-                  color: "white"
-                }}
+              </Button>
+              <Button
+                variant="contained"
+                color="error"
+                size="small"
                 onClick={() => postManageForgotSwipecommentReject(id)}
               >
                 Reject
-              </button>
+              </Button>
             </>
           );
         }

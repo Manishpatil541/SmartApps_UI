@@ -12,8 +12,7 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import MForgotSwipe from "../ManagerForgotswipe/M-forgotswipe";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import ClearIcon from "@mui/icons-material/Clear";
-
+import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 export default function Swipe() {
   const [value, setValue] = useState(0);
@@ -162,7 +161,7 @@ export default function Swipe() {
                 aria-label="Cancel"
                 onClick={() => postManagercomment(id)}
               >
-                <ClearIcon />
+                <HighlightOffIcon color="error" />
               </IconButton>
             </Tooltip>
           );
