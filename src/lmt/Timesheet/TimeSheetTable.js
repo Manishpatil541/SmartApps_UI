@@ -126,7 +126,7 @@ const TimeSheetTable = () => {
         dayjs(item.week_end_date).isBefore(dayjs(sundayDte) + 1)
       );
     }
-    return _filteredData;
+    return _filteredData.length > 0 ? _filteredData : INITIALDATA;
   };
 
   const getTimesheet = () => {
@@ -134,21 +134,7 @@ const TimeSheetTable = () => {
       .getTimesheet()
       .then(
         (data) =>
-          data && data.length > 0 ?  setFormValues(handleFilterDate(data)) :  setFormValues(handleFilterDate([
-            {
-              project_id: "",
-              project_code_assign_id: "",
-              project_part_id: "",
-              activity: "",
-              status: "",
-              estimated_hour: null,
-              startdate: null,
-              enddate: null,
-              week_startd_date: mondayDt,
-              week_end_date: sundayDt,
-              timesheet_data: [],
-            },
-          ]))
+          data && data.length > 0 && setFormValues(handleFilterDate(data))
       );
   };
 
