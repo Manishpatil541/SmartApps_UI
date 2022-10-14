@@ -175,6 +175,9 @@ function ManagerLeaveApproval() {
         if (value === "Rejected") {
           return <p>Rejected</p>;
         }
+        if (value === "Canceled") {
+          return <p>Canceled</p>;
+        }
       }
     }
   ];

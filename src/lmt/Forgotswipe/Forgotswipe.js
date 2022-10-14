@@ -161,7 +161,7 @@ export default function Swipe() {
                 aria-label="Cancel"
                 onClick={() => postManagercomment(id)}
               >
-                <HighlightOffIcon color="warning" />
+                <HighlightOffIcon color="error" />
               </IconButton>
             </Tooltip>
           );
