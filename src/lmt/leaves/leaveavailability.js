@@ -4,13 +4,6 @@ import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
 
-
-const DEFAULT_CONTEXT_VALUE = {
-  data:0,
-};
-
-export const availablecontext = React.createContext(DEFAULT_CONTEXT_VALUE);
-
 const leaveService = new LeaveService();
 let requstedLeave,
   availedLeave,
@@ -19,7 +12,7 @@ let requstedLeave,
   optionalRequestedLeave,
   optionalApprovedLeave;
 
-export default function LeaveAvailability({children}) {
+export default function LeaveAvailability() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
 
@@ -150,10 +143,9 @@ export default function LeaveAvailability({children}) {
       <Box
         sx={{
           height: 400,
-          width: "88%",
+          width: "100%",
           position: "relative",
           top: "50px",
-          left: "100px",
         }}
       >
         <DataGrid
@@ -171,59 +163,93 @@ export default function LeaveAvailability({children}) {
 const columns = [
   {
     field: "id",
-    headerName: "Id",
     width: 120,
     headerAlign: "center",
     align: "center",
+    renderHeader: (params: GridColumnHeaderParams) => (
+      <strong style={{fontSize:"17px"}}>
+        {'ID '}
+      </strong>
+    ),
   },
   {
     field: "leave_type_leave",
-    headerName: "Leave Type",
+    // headerName: "Leave Type",
     width: 200,
     headerAlign: "center",
     align: "center",
+    renderHeader: (params: GridColumnHeaderParams) => (
+      <strong style={{fontSize:"17px"}}>
+        {'Leave Type '}
+      </strong>
+    ),
   },
   {
     field: "financial_year_year",
-    headerName: "Leave Duration",
+    // headerName: "Leave Duration",
     width: 280,
     headerAlign: "center",
     align: "center",
+    renderHeader: (params: GridColumnHeaderParams) => (
+      <strong style={{fontSize:"17px"}}>
+        {'Leave Duration'}
+      </strong>
+    ),
   },
   {
     field: "totalleaves",
-    headerName: "Total Leaves",
     width: 190,
     headerAlign: "center",
     align: "center",
+    renderHeader: (params: GridColumnHeaderParams) => (
+      <strong style={{fontSize:"17px"}}>
+        {'Total Leaves'}
+      </strong>
+    ),
   },
   {
     field: "carry_forwarded_leaves",
-    headerName: "Carry forward leaves",
     width: 190,
     headerAlign: "center",
     align: "center",
+    renderHeader: (params: GridColumnHeaderParams) => (
+      <strong style={{fontSize:"17px"}}>
+        {'center'}
+      </strong>
+    ),
   },
   {
     field: "availedLeave",
-    headerName: " Availed Leaves",
     width: 190,
     headerAlign: "center",
     align: "center",
+    renderHeader: (params: GridColumnHeaderParams) => (
+      <strong style={{fontSize:"17px"}}>
+        {'Availed Leaves'}
+      </strong>
+    ),
   },
   {
     field: "available",
-    headerName: "Available Leaves",
     width: 190,
     headerAlign: "center",
     align: "center",
+    renderHeader: (params: GridColumnHeaderParams) => (
+      <strong style={{fontSize:"17px"}}>
+        {'Available Leaves'}
+      </strong>
+    ),
   },
 
   {
     field: "requstedLeave",
-    headerName: "Requested Leaves",
     width: 190,
     headerAlign: "center",
     align: "center",
+    renderHeader: (params: GridColumnHeaderParams) => (
+      <strong style={{fontSize:"17px"}}>
+        {'Requested Leaves'}
+      </strong>
+    ),
   },
 ];
