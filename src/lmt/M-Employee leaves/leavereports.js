@@ -82,7 +82,7 @@ export default function Leavereports() {
       <Box
         sx={{
           height: 400,
-          width: "88%",
+          width: "100%",
           position: "relative",
           top: "90px",
         }}

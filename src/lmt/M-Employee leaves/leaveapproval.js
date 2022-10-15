@@ -15,11 +15,11 @@ import {
   Container,
   TableContainer,
   TableHead,
-  FormControl,
+  FormControl
 } from "@mui/material";
 import { InputLabel } from "@mui/material";
-import Stack from '@mui/material/Stack';
-import Approvalleave from './approvalleave'
+import Stack from "@mui/material/Stack";
+import Approvalleave from "./approvalleave";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -44,13 +44,13 @@ function TabPanel(props) {
 TabPanel.propTypes = {
   children: PropTypes.node,
   index: PropTypes.number.isRequired,
-  value: PropTypes.number.isRequired,
+  value: PropTypes.number.isRequired
 };
 
 function a11yProps(index) {
   return {
     id: `simple-tab-${index}`,
-    "aria-controls": `simple-tabpanel-${index}`,
+    "aria-controls": `simple-tabpanel-${index}`
   };
 }
 
@@ -62,35 +62,51 @@ export default function Leaveapproval() {
   };
 
   return (
-    <Box  
+    <Box
       sx={{
         width: "100%",
         // marginLeft:"220px",
-        top:"40px",
-        position: "relative",
-    
+        top: "50px",
+        position: "relative"
       }}
     >
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="tab">
-       
+      <Box
+        sx={{
+          borderBottom: 1,
+          borderColor: "divider",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center"
+        }}
+        className="tab"
+      >
         <Tabs
-    
-          sx={{ position:"relative",left:"450px", flexWrap: 'wrap', }}
+          sx={{
+            flexWrap: " "
+          }}
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
-         
-        
         >
-          <Tab label="Employee Leaves Approvals" {...a11yProps(0)}   className="jv"/>
-          <Tab label="Employee Leave Reports" {...a11yProps(1)}  className="jv"/>
-          <Tab label="Employee Leaves Balance" {...a11yProps(2)}  className="jv" />
+          <Tab
+            label="Employee Leaves Approvals"
+            {...a11yProps(0)}
+            className="jv"
+          />
+          <Tab
+            label="Employee Leave Reports"
+            {...a11yProps(1)}
+            className="jv"
+          />
+          <Tab
+            label="Employee Leaves Balance"
+            {...a11yProps(2)}
+            className="jv"
+          />
         </Tabs>
-         
       </Box>
       <TabPanel value={value} index={0}>
-        <Approvalleave/>
-        
+        <Approvalleave />
       </TabPanel>
       <TabPanel value={value} index={1}>
         <Leavereports />
@@ -98,10 +114,6 @@ export default function Leaveapproval() {
       <TabPanel value={value} index={2}>
         <Leavebalance />
       </TabPanel>
-      
     </Box>
   );
 }
-
-
- 

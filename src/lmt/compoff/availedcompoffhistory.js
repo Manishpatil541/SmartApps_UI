@@ -2,11 +2,48 @@ import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
 import CompoffService from "./compoffservice";
 import Availcompoff from "./availcompoff";
-import { Box, IconButton, Tooltip } from "@mui/material/";
+import { Box, IconButton, Tooltip, Chip } from "@mui/material/";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import { alpha, styled } from "@mui/material/styles";
+import { gridClasses } from "@mui/x-data-grid";
 const compoffservice = new CompoffService();
 let toast = "";
+const ODD_OPACITY = 0.2;
+
+const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
+  [`& .${gridClasses.row}.even`]: {
+    backgroundColor: theme.palette.grey[200],
+    "&:hover, &.Mui-hovered": {
+      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
+      "@media (hover: none)": {
+        backgroundColor: "transparent"
+      }
+    },
+    "&.Mui-selected": {
+      backgroundColor: alpha(
+        theme.palette.primary.main,
+        ODD_OPACITY + theme.palette.action.selectedOpacity
+      ),
+      "&:hover, &.Mui-hovered": {
+        backgroundColor: alpha(
+          theme.palette.primary.main,
+          ODD_OPACITY +
+            theme.palette.action.selectedOpacity +
+            theme.palette.action.hoverOpacity
+        ),
+        // Reset on touch devices, it doesn't add specificity
+        "@media (hover: none)": {
+          backgroundColor: alpha(
+            theme.palette.primary.main,
+            ODD_OPACITY + theme.palette.action.selectedOpacity
+          )
+        }
+      }
+    }
+  }
+}));
+
 export default function Availedcompoffhistory({ refreshTableData }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   toast = useContext(ToastContext);
@@ -35,7 +72,7 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     };
   });
 
-  const postManagercomment = id => {
+  const AvaliedCmpoffcancel = id => {
     compoffservice
       .patchCancelcompoffAvail(id, "cancel_availed_compoff")
       .then(_ => {
@@ -117,20 +154,38 @@ export default function Availedcompoffhistory({ refreshTableData }) {
             <Tooltip title="Cancel">
               <IconButton
                 aria-label="Cancel"
-                onClick={() => postManagercomment(id)}
+                onClick={() => AvaliedCmpoffcancel(id)}
               >
-               <HighlightOffIcon color="error" />
+                <HighlightOffIcon color="error" />
               </IconButton>
             </Tooltip>
           );
         }
         if (compoffc_status === "Approved") {
-          return <p>Approved</p>;
+          return (
+            <Chip
+              label="Approved "
+              variant="outlined"
+              sx={{ border: "1px solid green", color: "green" }}
+            />
+          );
         }
         if (compoffc_status === "Rejected") {
-          return <p>Rejected</p>;
+          return (
+            <Chip
+              label="Rejected"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         } else {
-          return <p>Cancelled</p>;
+          return (
+            <Chip
+              label="Cancelled"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         }
       }
     }
@@ -142,12 +197,15 @@ export default function Availedcompoffhistory({ refreshTableData }) {
       <div style={{ position: "relative", top: "80px" }}>
         <>
           <Box sx={{ height: 400, width: "100%" }}>
-            <DataGrid
+            <StripedDataGrid
               rows={data}
               columns={columns}
               pageSize={10}
               rowsPerPageOptions={[5]}
               components={{ Toolbar: GridToolbar }}
+              getRowClassName={params =>
+                params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
+              }
             />
           </Box>
         </>
