@@ -117,6 +117,7 @@ const ButtonAppBar = ({ user }) => {
             edge="start"
             
           >
+            {/* <img src="/static/media/smartenovations.946379d8b59069c0fb77.png" height="40" alt=""></img> */}
             <MenuIcon />
           </IconButton>
           <Typography variant="h6" noWrap component="div">
@@ -135,19 +136,19 @@ const ButtonAppBar = ({ user }) => {
               id="demo-simple-select-standard"
               label=" "
               IconComponent={() => (
-                <GridViewIcon sx={{ marginRight: "20px" }} />
+                <GridViewIcon sx={{ marginRight: "20px",backgroundColor:"white" }} />
               )}
             >
               <MenuItem value={10} onClick={() => navigate("/")}>
                 HOME PAGE
               </MenuItem>
-              <MenuItem value={10} onClick={() => navigate("/crm")}>
+              <MenuItem value={20} onClick={() => navigate("/crm")}>
                 CRM
               </MenuItem>
-              <MenuItem value={10} onClick={() => navigate("/pmt")}>
+              <MenuItem value={30} onClick={() => navigate("/pmt")}>
                 PMT
               </MenuItem>
-              <MenuItem value={10} onClick={() => navigate("/mt")}>
+              <MenuItem value={40} onClick={() => navigate("/mt")}>
                 MT
               </MenuItem>
             </Select>

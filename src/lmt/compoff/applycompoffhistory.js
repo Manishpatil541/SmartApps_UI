@@ -259,7 +259,7 @@ export default function Applycompoffhistory() {
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
           getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 === 0 ? "even" : "odd"
+            params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"
           }
         />
       </Box>

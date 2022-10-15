@@ -57,13 +57,9 @@ function CreateLeaves() {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-  // console.log("leave page called 1");
   return (
-    // <div className="leave1">
-    <Box sx={{ width: "100%", position: "relative", top: "40px" }}>
+    <Box sx={{ width: "100%", position: "relative", top: "50px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="app">
-        {/* <Grid container spacing={2}>
-          <Grid item xs={12} sm={6} md={8} lg={10} xl={12}> */}
         <Tabs
           sx={{ marginLeft: "40%" }}
           value={value}
