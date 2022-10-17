@@ -73,8 +73,6 @@ const TimeSheetTable = () => {
     1, 2, 3, 4, 5, 6, 7,
   ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
 
-  
-
   let mondayDt = moment(monday).format("YYYY-MM-DD");
   let tuesdayDt = moment(tuesday).format("YYYY-MM-DD");
   let wednesdayDt = moment(wednesday).format("YYYY-MM-DD");
@@ -97,7 +95,7 @@ const TimeSheetTable = () => {
       week_end_date: sundayDt,
       timesheet_data: [],
     },
-  ]
+  ];
 
   React.useEffect(() => {
     weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
@@ -107,11 +105,11 @@ const TimeSheetTable = () => {
     setWeeks(e.target.value);
   };
 
-
   let mondayDte = moment(mondayDt).format("YYYY-MM-DDT00:00:00.000Z");
   let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
 
   const [formValues, setFormValues] = useState(INITIALDATA);
+  console.log(formValues);
 
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
@@ -228,7 +226,6 @@ const TimeSheetTable = () => {
     saturdayColor,
     sundayColor;
   let newData = Leavedetails.concat(holidaysData, compoffdetails);
-  console.log(compoffdetails);
   {
     newData.map((Leavedetail) => {
       let days = [
@@ -1007,7 +1004,6 @@ const TimeSheetTable = () => {
                       }}
                     ></div>
                   </TableCell>
-
                   <LineComponent4></LineComponent4>
                   <TableCell>
                     <TextField
