@@ -1,8 +1,33 @@
 import React from "react";
-import ButtonAppBar from "../Components/Appbar";
+ 
+import { useNavigate } from "react-router-dom";
+const HeaderLMT = () => {
+  const navigate = useNavigate();
 
-const Header = () => {
-  return <div>{/* <ButtonAppBar/> */}</div>;
+  const items = [
+    {
+      // label: "Home",
+      icon: "pi pi-th-large",
+      items: [
+        {
+          label: "Smart_CRM",
+           
+          command: () => navigate("/crm"),
+        },
+        {
+          label: "Smart_LMT",
+           
+          command: () => navigate("/lmt"),
+        },
+       
+        {
+          label: "Miscellaneous Tools",
+           
+          // command: () => navigate("/lmt"),
+        },
+      ],
+ 
+}]
 };
 
-export default Header;
+export default HeaderLMT;

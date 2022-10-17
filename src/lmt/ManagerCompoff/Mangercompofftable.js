@@ -262,7 +262,7 @@ function Mangercompofftable() {
   return (
     <div>
       <Box
-        sx={{ height: 400, width: "100%", position: "relative", top: "78px" }}
+        sx={{ height: 400, width: "110%", position: "relative", top: "78px" ,right:"50px"}}
       >
         <StripedDataGrid
           components={{
