@@ -44,7 +44,6 @@ import {
   BoxComponent7,
   BoxComponent8,
 } from "./TimesheetStyles";
-import axios from "axios";
 
 const leaveService = new LeaveService();
 

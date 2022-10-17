@@ -19,6 +19,7 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { useNavigate, Outlet } from "react-router-dom";
+import InputLabel from '@mui/material/InputLabel';
 import { useState, useEffect } from "react";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
@@ -114,46 +115,32 @@ const ButtonAppBar = ({ user }) => {
       <CssBaseline />
       <AppBar position="fixed" open={open}>
         <Toolbar>
-<<<<<<< HEAD
-          {open === true ? (
-            ""
-          ) : (
-            <IconButton
-              style={{ position: "relative", top: "20px" }}
-              color="inherit"
-              aria-label="open drawer"
-              edge="start"
-            >
-            </IconButton>
-          )}
-=======
           <IconButton
             color="inherit"
             aria-label="open drawer"
-            onClick={handleDrawerOpen}
+            // onClick={handleDrawerOpen}
             edge="start"
-            
+
           >
-            {/* <img src="/static/media/smartenovations.946379d8b59069c0fb77.png" height="40" alt=""></img> */}
-            <MenuIcon />
+            {/* <MenuIcon /> */}
           </IconButton>
->>>>>>> 834b441c2624f6282e0dfa3f43538ba410cf4429
           <Typography variant="h6" noWrap component="div">
             Smart LMT
-          </Typography>
+          </Typography> 
+          {/* <FormControl sx={{ m: 1, width: 50 }} size="small"> */}
           <IconButton
-            sx={{ marginLeft: "10px" }}
+            sx={{ marginLeft: "10px", minWidth: 80 }}
             component="div"
             color="inherit"
             aria-label="open drawer"
-            edge="start"
+            edge="start"     
           >
             <Select
               labelId="demo-simple-select-standard-label"
               id="demo-simple-select-standard"
               label=" "
               IconComponent={() => (
-                <GridViewIcon sx={{ marginRight: "20px",backgroundColor:"white" }} />
+                <GridViewIcon sx={{ marginRight: "20px",color:"white" }} />
               )}
             >
               <MenuItem value={10} onClick={() => navigate("/")}>
@@ -169,14 +156,16 @@ const ButtonAppBar = ({ user }) => {
                 MT
               </MenuItem>
             </Select>
+            {/* </FormControl> */}
           </IconButton>
+
         </Toolbar>
       </AppBar>
       <Button
         sx={{
           height: "50px",
-          boxShadow: "6px 6px #f5f5f5",
-          marginTop: "72px"
+          boxShadow: "4px 4px #e0e0e0",
+          marginTop: "90px"
         }}
         onClick={handleDrawerOpen}
         variant="contained"

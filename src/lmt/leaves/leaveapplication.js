@@ -57,19 +57,12 @@ function CreateLeaves() {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-<<<<<<< HEAD
    
   return (
    
     <Box sx={{ width: "100%", position: "relative", top: "50px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="app">
          <Tabs
-=======
-  return (
-    <Box sx={{ width: "100%", position: "relative", top: "50px" }}>
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="app">
-        <Tabs
->>>>>>> 834b441c2624f6282e0dfa3f43538ba410cf4429
           sx={{ marginLeft: "40%" }}
           value={value}
           onChange={handleChange}
