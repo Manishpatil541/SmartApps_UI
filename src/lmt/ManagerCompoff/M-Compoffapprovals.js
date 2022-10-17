@@ -98,7 +98,7 @@ export default function Manangercompoff() {
   };
 
   return (
-    <Box sx={{ width: "100%", position: "relative", top: "40px" }}>
+    <Box sx={{ width: "100%", position: "relative", top: "50px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           sx={{ marginLeft: "35%" }}

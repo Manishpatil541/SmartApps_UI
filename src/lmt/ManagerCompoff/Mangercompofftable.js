@@ -9,10 +9,46 @@ import {
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
 import CompoffService from "../compoff/compoffservice";
-import { TextField, Box, Button } from "@mui/material";
+import { TextField, Box, Button, Chip } from "@mui/material";
 import moment from "moment";
+import { alpha, styled } from "@mui/material/styles";
+import { gridClasses } from "@mui/x-data-grid";
 
 const compoffservice = new CompoffService();
+const ODD_OPACITY = 0.2;
+
+const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
+  [`& .${gridClasses.row}.even`]: {
+    backgroundColor: theme.palette.grey[200],
+    "&:hover, &.Mui-hovered": {
+      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
+      "@media (hover: none)": {
+        backgroundColor: "transparent"
+      }
+    },
+    "&.Mui-selected": {
+      backgroundColor: alpha(
+        theme.palette.primary.main,
+        ODD_OPACITY + theme.palette.action.selectedOpacity
+      ),
+      "&:hover, &.Mui-hovered": {
+        backgroundColor: alpha(
+          theme.palette.primary.main,
+          ODD_OPACITY +
+            theme.palette.action.selectedOpacity +
+            theme.palette.action.hoverOpacity
+        ),
+        // Reset on touch devices, it doesn't add specificity
+        "@media (hover: none)": {
+          backgroundColor: alpha(
+            theme.palette.primary.main,
+            ODD_OPACITY + theme.palette.action.selectedOpacity
+          )
+        }
+      }
+    }
+  }
+}));
 let date, date1, fromDateConvertred, toDateConvertred;
 function Mangercompofftable() {
   const [compoffDetails, setCompoffDetails] = useState([]);
@@ -41,7 +77,7 @@ function Mangercompofftable() {
     };
   });
 
-  console.log(compoffDetails);
+  
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comments
@@ -178,14 +214,32 @@ function Mangercompofftable() {
         }
 
         if (value === "Approved") {
-          return <p>Approved</p>;
+          return (
+            <Chip
+              label="Approved "
+              variant="outlined"
+              sx={{ border: "1px solid green", color: "green" }}
+            />
+          );
         }
 
         if (value === "Rejected") {
-          return <p>Rejected</p>;
+          return (
+            <Chip
+              label="Rejected"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         }
         if (value === "Canceled") {
-          return <p>Canceled</p>;
+          return (
+            <Chip
+              label="Cancelled"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         }
       }
     }
@@ -208,7 +262,7 @@ function Mangercompofftable() {
       <Box
         sx={{ height: 400, width: "100%", position: "relative", top: "78px" }}
       >
-        <DataGrid
+        <StripedDataGrid
           components={{
             Toolbar: CustomToolbar
           }}
@@ -227,6 +281,9 @@ function Mangercompofftable() {
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
+          getRowClassName={params =>
+            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
+          }
         />
       </Box>
     </div>

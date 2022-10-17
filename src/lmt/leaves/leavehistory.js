@@ -12,100 +12,151 @@ import { LeaveContext } from "./LeaveProvider";
 import { ToastContext } from "../../providers/ToastProvider";
 import { useContext } from "react";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import { Chip } from "@mui/material";
+import { alpha, styled } from "@mui/material/styles";
+import { gridClasses } from "@mui/x-data-grid";
+
 const leaveService = new LeaveService();
+
+const ODD_OPACITY = 0.2;
+
+const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
+  [`& .${gridClasses.row}.even`]: {
+    backgroundColor: theme.palette.grey[200],
+    "&:hover, &.Mui-hovered": {
+      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
+      "@media (hover: none)": {
+        backgroundColor: "transparent",
+      },
+    },
+    "&.Mui-selected": {
+      backgroundColor: alpha(
+        theme.palette.primary.main,
+        ODD_OPACITY + theme.palette.action.selectedOpacity
+      ),
+      "&:hover, &.Mui-hovered": {
+        backgroundColor: alpha(
+          theme.palette.primary.main,
+          ODD_OPACITY +
+            theme.palette.action.selectedOpacity +
+            theme.palette.action.hoverOpacity
+        ),
+        // Reset on touch devices, it doesn't add specificity
+        "@media (hover: none)": {
+          backgroundColor: alpha(
+            theme.palette.primary.main,
+            ODD_OPACITY + theme.palette.action.selectedOpacity
+          ),
+        },
+      },
+    },
+  },
+}));
 
 export default function Appliedcompoffhistory() {
   const toast = useContext(ToastContext);
   const { leaveDetailsData } = React.useContext(LeaveContext);
-  // const [leaveDetails, setLeaveDetails] = React.useState([]);
 
-
-  // React.useEffect(() => {
-  //   getLeaveDetails();
-  // }, []);
-
-  // function getLeaveDetails() {
-  //   leaveService
-  //     .getLeaveDetails("api/leave_application/leave-history/")
-  //     .then((res) => setLeaveDetails(res))
-  //     .catch((err) => console.error(err));
-  // }
-
-
-  const cancelLeaveStatus = id => {
-    leaveService.CancelLeavesHistory(id, "cancel_leave")
-    .then(_ => {
+  const cancelLeaveStatus = (id) => {
+    leaveService.CancelLeavesHistory(id, "cancel_leave").then((_) => {
       toast.showError("Cancelled");
-      //  getLeaveDetails();
-       
     });
   };
 
-  
   const columns = [
     {
       field: "id",
-      headerName: "Id",
       width: 120,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params: GridColumnHeaderParams) => (
+        <strong style={{ fontSize: "17px" }}>{"ID"}</strong>
+      ),
     },
     {
       field: "leave",
-      headerName: "Leave",
       width: 170,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params: GridColumnHeaderParams) => (
+        <strong style={{ fontSize: "17px" }}>{"Leave"}</strong>
+      ),
     },
     {
       field: "from_date",
-      headerName: "From date",
       width: 170,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params: GridColumnHeaderParams) => (
+        <strong style={{ fontSize: "17px" }}>{"From date"}</strong>
+      ),
     },
     {
       field: "to_date",
-      headerName: "To date",
       width: 170,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params: GridColumnHeaderParams) => (
+        <strong style={{ fontSize: "17px" }}>{"To date"}</strong>
+      ),
     },
     {
       field: "leave_type",
-      headerName: "Leave type",
       width: 170,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params: GridColumnHeaderParams) => (
+        <strong style={{ fontSize: "17px" }}>{"Leave type"}</strong>
+      ),
     },
     {
       field: "total",
-      headerName: "Total Leaves",
       width: 170,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params: GridColumnHeaderParams) => (
+        <strong style={{ fontSize: "17px" }}>{"Total leaves"}</strong>
+      ),
     },
 
     {
       field: "leave_status",
-      headerName: "Leave status",
       width: 170,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params: GridColumnHeaderParams) => (
+        <strong style={{ fontSize: "17px" }}>{"Leave status"}</strong>
+      ),
     },
 
     {
       field: "comment",
-      headerName: "Comment",
       width: 170,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params: GridColumnHeaderParams) => (
+        <strong style={{ fontSize: "17px" }}>{"Comment"}</strong>
+      ),
     },
 
     {
       field: "Action",
-      headerName: "Action",
-      renderCell: cellvalues => {
+      width: 216,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params: GridColumnHeaderParams) => (
+        <strong style={{ fontSize: "17px" }}>{"Action"}</strong>
+      ),
+      renderCell: (cellvalues) => {
         const a = cellvalues.row.leave_status;
         const id = cellvalues.row.id;
         if (a === "Requested") {
@@ -121,15 +172,39 @@ export default function Appliedcompoffhistory() {
           );
         }
         if (a === "Approved") {
-          return <p>Approved</p>;
+          return (
+            <>
+              <Chip
+                label="Approved"
+                variant="outlined"
+                size="small"
+                sx={{ border: "1px solid green", color: "green" }}
+              />
+            </>
+          );
         }
+
         if (a === "Rejected") {
-          return <p>Rejected</p>;
+          return (
+            <Chip
+              label="Rejected"
+              variant="outlined"
+              size="small"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         } else {
-          return <p>Cancelled</p>;
+          return (
+            <Chip
+              label="Cancelled"
+              variant="outlined"
+              size="small"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         }
-      }
-    }
+      },
+    },
   ];
 
   return (
@@ -143,15 +218,21 @@ export default function Appliedcompoffhistory() {
           height: 400,
           width: "100%",
           position: "relative",
-          top: "60px"
+          top: "60px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
         }}
       >
-        <DataGrid
+        <StripedDataGrid
           rows={leaveDetailsData}
           columns={columns}
-          pageSize={10}
+          pageSize={4}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
+          getRowClassName={(params) =>
+            params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"
+          }
         />
       </Box>
     </>

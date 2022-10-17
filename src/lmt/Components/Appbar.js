@@ -3,6 +3,7 @@ import { connect } from "react-redux";
 import { styled, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
+import Button from "@mui/material/Button";
 import CssBaseline from "@mui/material/CssBaseline";
 import MuiAppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
@@ -17,32 +18,22 @@ import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
-import InboxIcon from "@mui/icons-material/MoveToInbox";
-import MailIcon from "@mui/icons-material/Mail";
 import { useNavigate, Outlet } from "react-router-dom";
-import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { useState, useEffect } from "react";
-import Tooltip from "@mui/material/Tooltip";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import Collapse from "@mui/material/Collapse";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
-import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
-import Grid from "@mui/material/Grid";
-import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
-import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import LeaveService from "../lmtservices";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
-import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
+import SendIcon from "@mui/icons-material/Send";
 import GridViewIcon from "@mui/icons-material/GridView";
 import Select from "@mui/material/Select";
-
+import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight";
 const drawerWidth = 300;
-const top = 66;
+const top = 74;
 const backgroundColor = "#fafafa";
 const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })(
   ({ theme, open }) => ({
@@ -97,6 +88,8 @@ const ButtonAppBar = ({ user }) => {
   const [open1, setOpen1] = useState(false);
   const [open2, setOpen2] = useState(false);
   const [open3, setOpen3] = useState(false);
+  const [color, SetColorcompoff] = useState(true);
+  const [colorleaves, SetColorleaves] = useState(false);
   const navigate = useNavigate();
 
   const handleDrawerOpen = () => {
@@ -117,10 +110,23 @@ const ButtonAppBar = ({ user }) => {
   };
 
   return (
-    <Box sx={{ display: "flex"}}>
+    <Box sx={{ display: "flex" }}>
       <CssBaseline />
       <AppBar position="fixed" open={open}>
         <Toolbar>
+<<<<<<< HEAD
+          {open === true ? (
+            ""
+          ) : (
+            <IconButton
+              style={{ position: "relative", top: "20px" }}
+              color="inherit"
+              aria-label="open drawer"
+              edge="start"
+            >
+            </IconButton>
+          )}
+=======
           <IconButton
             color="inherit"
             aria-label="open drawer"
@@ -128,8 +134,10 @@ const ButtonAppBar = ({ user }) => {
             edge="start"
             
           >
+            {/* <img src="/static/media/smartenovations.946379d8b59069c0fb77.png" height="40" alt=""></img> */}
             <MenuIcon />
           </IconButton>
+>>>>>>> 834b441c2624f6282e0dfa3f43538ba410cf4429
           <Typography variant="h6" noWrap component="div">
             Smart LMT
           </Typography>
@@ -139,33 +147,46 @@ const ButtonAppBar = ({ user }) => {
             color="inherit"
             aria-label="open drawer"
             edge="start"
-            
           >
             <Select
               labelId="demo-simple-select-standard-label"
               id="demo-simple-select-standard"
               label=" "
               IconComponent={() => (
-                <GridViewIcon sx={{ marginRight: "20px" }} />
+                <GridViewIcon sx={{ marginRight: "20px",backgroundColor:"white" }} />
               )}
             >
               <MenuItem value={10} onClick={() => navigate("/")}>
                 HOME PAGE
               </MenuItem>
-              <MenuItem value={10} onClick={() => navigate("/crm")}>
+              <MenuItem value={20} onClick={() => navigate("/crm")}>
                 CRM
               </MenuItem>
-              <MenuItem value={10} onClick={() => navigate("/pmt")}>
+              <MenuItem value={30} onClick={() => navigate("/pmt")}>
                 PMT
               </MenuItem>
-              <MenuItem value={10} onClick={() => navigate("/mt")}>
+              <MenuItem value={40} onClick={() => navigate("/mt")}>
                 MT
               </MenuItem>
             </Select>
           </IconButton>
         </Toolbar>
       </AppBar>
-
+      <Button
+        sx={{
+          height: "50px",
+          boxShadow: "6px 6px #f5f5f5",
+          marginTop: "72px"
+        }}
+        onClick={handleDrawerOpen}
+        variant="contained"
+        href="#contained-buttons"
+      >
+        {" "}
+        <KeyboardDoubleArrowRightIcon style={{
+          fontSize:"30px"
+        }} />
+      </Button>
       <Drawer
         sx={{
           width: drawerWidth,
@@ -192,6 +213,7 @@ const ButtonAppBar = ({ user }) => {
             )}
           </IconButton>
         </DrawerHeader>
+
         <List>
           <ListItem disablePadding>
             <ListItemButton onClick={handleClick}>
@@ -227,7 +249,7 @@ const ButtonAppBar = ({ user }) => {
                 />
               </ListItemButton>
             </ListItem>
-            <ListItem disablePadding>
+            <ListItem disablePadding onClick={() => SetColorcompoff(!color)}>
               <ListItemButton onClick={() => navigate("/lmt/compoff")}>
                 <ListItemIcon></ListItemIcon>
                 <ListItemText

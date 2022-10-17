@@ -2,13 +2,27 @@ import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../providers/ToastProvider";
 import ForgotSwipeSevice from "./ForgotSwipeSevice";
-import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
+import {
+  DialogContent,
+  DialogTitle,
+  DialogActions,
+  Dialog
+} from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled} from "@mui/material";
+import {
+  TextareaAutosize,
+  TextField,
+  Card,
+  Box,
+  Chip,
+  Typography,
+  Button,
+  styled
+} from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
- 
+import moment from "moment";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -63,6 +77,10 @@ export default function InTime({ refresh }) {
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [forgotSwipe, setForgotswipe] = useState([]);
 
+  useEffect(() => {
+    getList();
+  }, []);
+
   function getList() {
     forgotSwipeSevice
       .getfotgotswipe()
@@ -101,27 +119,48 @@ export default function InTime({ refresh }) {
       errors.comment = "COMMENT  IS REQUIRED!!!!";
       isValid = false;
     }
+
     setErrorValues(errors);
     return isValid;
   };
+
+  let Istime = forgotSwipe.map(forgotswipes => {
+    return forgotswipes.intime;
+  });
+
+  const newdate1 = JSON.stringify(Istime);
+  
+  const newww = newdate1.substr(2, 10);
+
+  const newdate = moment(formValues.intime).format("YYYY-MM-DD");
+  console.log("formValues.intime", newdate);
+  console.log("newww", newww);
+
+  if (newdate === newww) {
+    console.log("true");
+  }
   const onSubmitHandle = () => {
     if (validatForm()) {
-      const data = {
-        intime: formValues.intime,
-        swipe_type: swipe_type,
-        user_comment: formValues.comment
-      };
-      forgotSwipeSevice
-        .postIntime(data)
-        .then(_ => {
-          setOpen("");
-          refresh();
-          setFormValues(DEFAULT_FORM_VALUES);
-          toast.showSuccess("In Time Applied Succssfully");
-        })
-        .catch(err => {
-          console.error(err);
-        });
+      if (newdate === newww) {
+        alert("already applied");
+      } else {
+        const data = {
+          intime: formValues.intime,
+          swipe_type: swipe_type,
+          user_comment: formValues.comment
+        };
+        forgotSwipeSevice
+          .postIntime(data)
+          .then(_ => {
+            setOpen("");
+            refresh();
+            setFormValues(DEFAULT_FORM_VALUES);
+            toast.showSuccess("In Time Applied Succssfully");
+          })
+          .catch(err => {
+            console.error(err);
+          });
+      }
     }
   };
   const handleClickClose = () => {
@@ -157,8 +196,7 @@ export default function InTime({ refresh }) {
             margin: "0 auto",
             boxShadow: "5px 10px 18px #888888",
             padding: 20,
-            width:"400px",
-        
+            width: "400px"
           }}
         >
           <Box

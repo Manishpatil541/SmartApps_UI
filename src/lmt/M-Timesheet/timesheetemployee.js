@@ -50,7 +50,7 @@ export default function Timesheetemployee() {
 
   return (
     <div>
-      <Box sx={{ height: 400, width: "100%" }}>
+      <Box sx={{ height: 400, width: "100%" ,position:"relative",top:"78px"}}>
         <DataGrid
           components={{
             Toolbar: GridToolbar
@@ -62,7 +62,7 @@ export default function Timesheetemployee() {
         />
       </Box>
 
-      <TextareaAutosize  />
+      
     </div>
   );
 }

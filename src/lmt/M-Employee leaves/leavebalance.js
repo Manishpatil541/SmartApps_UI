@@ -53,7 +53,7 @@ export default function Leavebalance() {
       <Box
         sx={{
           height: 400,
-          width: "88%",
+          width: "100%",
           position: "relative",
           top: "90px",
         }}

@@ -7,13 +7,50 @@ import Outtime from "./Outtime";
 import InOuttime from "./Inout";
 import ODD from "./Odd";
 import ForgotSwipeSevice from "./ForgotSwipeSevice";
-import { Card, Box, Typography, Tab, Tabs, Grid } from "@mui/material";
+import { Card, Box, Typography, Tab, Tabs, Grid, Chip } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import MForgotSwipe from "../ManagerForgotswipe/M-forgotswipe";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import { alpha, styled } from "@mui/material/styles";
+import { gridClasses } from "@mui/x-data-grid";
+
 const ForgotSwipeSevices = new ForgotSwipeSevice();
+const ODD_OPACITY = 0.2;
+const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
+  [`& .${gridClasses.row}.even`]: {
+    backgroundColor: theme.palette.grey[200],
+    "&:hover, &.Mui-hovered": {
+      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
+      "@media (hover: none)": {
+        backgroundColor: "transparent"
+      }
+    },
+    "&.Mui-selected": {
+      backgroundColor: alpha(
+        theme.palette.primary.main,
+        ODD_OPACITY + theme.palette.action.selectedOpacity
+      ),
+      "&:hover, &.Mui-hovered": {
+        backgroundColor: alpha(
+          theme.palette.primary.main,
+          ODD_OPACITY +
+            theme.palette.action.selectedOpacity +
+            theme.palette.action.hoverOpacity
+        ),
+        // Reset on touch devices, it doesn't add specificity
+        "@media (hover: none)": {
+          backgroundColor: alpha(
+            theme.palette.primary.main,
+            ODD_OPACITY + theme.palette.action.selectedOpacity
+          )
+        }
+      }
+    }
+  }
+}));
+
 export default function Swipe() {
   const [value, setValue] = useState(0);
   const [forgotSwipe, setForgotswipe] = useState([]);
@@ -69,7 +106,7 @@ export default function Swipe() {
     };
   });
 
-  const postManagercomment = id => {
+  const ForgotSwipeCancel = id => {
     ForgotSwipeSevices.patchCancelForgotSwipe(id, "cancel_missed_swipe").then(
       _ => {
         toast.showError("Cancelled");
@@ -159,7 +196,7 @@ export default function Swipe() {
             <Tooltip title="Cancel">
               <IconButton
                 aria-label="Cancel"
-                onClick={() => postManagercomment(id)}
+                onClick={() => ForgotSwipeCancel(id)}
               >
                 <HighlightOffIcon color="error" />
               </IconButton>
@@ -167,12 +204,30 @@ export default function Swipe() {
           );
         }
         if (status === "Approved") {
-          return <p>Approved</p>;
+          return (
+            <Chip
+              label="Approved "
+              variant="outlined"
+              sx={{ border: "1px solid green", color: "green" }}
+            />
+          );
         }
         if (status === "Rejected") {
-          return <p>Rejected</p>;
+          return (
+            <Chip
+              label="Rejected"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         } else {
-          return <p>Cancelled</p>;
+          return (
+            <Chip
+              label="Cancelled"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         }
       }
     }
@@ -185,7 +240,7 @@ export default function Swipe() {
         spacing={1}
         sx={{
           position: "relative",
-          top: "60px",
+          top: "70px",
           display: "flex",
           justifyContent: "center",
           alignItems: "center"
@@ -206,14 +261,23 @@ export default function Swipe() {
       </Grid>
 
       <Box
-        sx={{ height: 400, width: "100%", position: "relative", top: "180px" }}
+        sx={{
+          height: 600,
+          width: "100%",
+          position: "relative",
+          top: "180px",
+          right: "20px"
+        }}
       >
-        <DataGrid
+        <StripedDataGrid
           rows={data}
           columns={columns}
-          pageSize={4}
+          pageSize={8}
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
+          getRowClassName={params =>
+            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
+          }
         />
       </Box>
     </div>
