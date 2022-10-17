@@ -540,29 +540,7 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
   }
 }
 
-/* @media only screen and (min-width: 1200px){
-  .git{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-    position: relative;
-    right: 20px;
-  }
-} */
 
-/* @media only screen and (min-width: 992px){
-  .git{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-    position: relative;
-    right: 20px;
-  }
-} */
 
 .table22 {
   counter-reset: rowNumber;
@@ -573,5 +551,12 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
   padding-right: 0.3em;
   text-align: right;
 }
- 
+
+#header-logo {
+  background-color: white;
+  padding: 2px;
+}
+.image{
+  margin-right: 10px;
+}
  

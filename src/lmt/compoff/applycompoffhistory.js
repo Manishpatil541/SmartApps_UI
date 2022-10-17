@@ -95,7 +95,7 @@ export default function Applycompoffhistory() {
       total_leaves: total_leaves
     };
   });
-  const postManagercomment = id => {
+  const ApplyCompoffCancel = id => {
     compoffService.patchCancelcompoff(id, "cancel_compoff").then(_ => {
       toast.showError("Cancelled");
       getList();
@@ -203,7 +203,7 @@ export default function Applycompoffhistory() {
             <Tooltip title="Cancel">
               <IconButton
                 aria-label="Cancel"
-                onClick={() => postManagercomment(id)}
+                onClick={() => ApplyCompoffCancel(id)}
               >
                 <HighlightOffIcon color="error" />
               </IconButton>
@@ -214,7 +214,7 @@ export default function Applycompoffhistory() {
           return <>
         
             <Chip
-              label="Approved"
+              label="Approved "
               variant="outlined"
               sx={{ border: "1px solid green", color: "green" }}
               
@@ -243,6 +243,7 @@ export default function Applycompoffhistory() {
     }
   ];
 
+ 
   return (
     <>
       <Applycompoff
@@ -250,16 +251,16 @@ export default function Applycompoffhistory() {
         refreshTableData={getList}
       />
       <Box
-        sx={{ height: 400, width: "100%", position: "relative", top: "78px" }}
+        sx={{ height: 500, width: "100%", position: "relative", top: "78px" }}
       >
         <StripedDataGrid
           rows={data}
           columns={columns}
-          pageSize={4}
+          pageSize={6}
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
           getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"
+            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
           }
         />
       </Box>

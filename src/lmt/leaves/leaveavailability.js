@@ -3,6 +3,7 @@ import LeaveService from "./leaveservice";
 import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
+import classes from '../home/Home.module.css'
 
 const leaveService = new LeaveService();
 let requstedLeave,
@@ -146,6 +147,9 @@ export default function LeaveAvailability() {
           width: "100%",
           position: "relative",
           top: "50px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
         }}
       >
         <DataGrid
@@ -166,8 +170,9 @@ const columns = [
     width: 120,
     headerAlign: "center",
     align: "center",
-    renderHeader: (params: GridColumnHeaderParams) => (
-      <strong style={{fontSize:"17px"}}>
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>
         {'ID '}
       </strong>
     ),
@@ -175,11 +180,12 @@ const columns = [
   {
     field: "leave_type_leave",
     // headerName: "Leave Type",
-    width: 200,
+    width: 240,
     headerAlign: "center",
     align: "center",
-    renderHeader: (params: GridColumnHeaderParams) => (
-      <strong style={{fontSize:"17px"}}>
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>
         {'Leave Type '}
       </strong>
     ),
@@ -190,30 +196,33 @@ const columns = [
     width: 280,
     headerAlign: "center",
     align: "center",
-    renderHeader: (params: GridColumnHeaderParams) => (
-      <strong style={{fontSize:"17px"}}>
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>
         {'Leave Duration'}
       </strong>
     ),
   },
   {
     field: "totalleaves",
-    width: 190,
+    width: 240,
     headerAlign: "center",
     align: "center",
-    renderHeader: (params: GridColumnHeaderParams) => (
-      <strong style={{fontSize:"17px"}}>
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>
         {'Total Leaves'}
       </strong>
     ),
   },
   {
     field: "carry_forwarded_leaves",
-    width: 190,
+    width: 240,
     headerAlign: "center",
     align: "center",
-    renderHeader: (params: GridColumnHeaderParams) => (
-      <strong style={{fontSize:"17px"}}>
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>
         {'center'}
       </strong>
     ),
@@ -223,19 +232,21 @@ const columns = [
     width: 190,
     headerAlign: "center",
     align: "center",
-    renderHeader: (params: GridColumnHeaderParams) => (
-      <strong style={{fontSize:"17px"}}>
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>
         {'Availed Leaves'}
       </strong>
     ),
   },
   {
     field: "available",
-    width: 190,
+    width: 240,
     headerAlign: "center",
     align: "center",
-    renderHeader: (params: GridColumnHeaderParams) => (
-      <strong style={{fontSize:"17px"}}>
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>
         {'Available Leaves'}
       </strong>
     ),
@@ -243,11 +254,12 @@ const columns = [
 
   {
     field: "requstedLeave",
-    width: 190,
+    width: 240,
     headerAlign: "center",
     align: "center",
-    renderHeader: (params: GridColumnHeaderParams) => (
-      <strong style={{fontSize:"17px"}}>
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>
         {'Requested Leaves'}
       </strong>
     ),

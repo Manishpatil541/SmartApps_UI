@@ -10,6 +10,7 @@ import {
   GridToolbarContainer,
   GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
+import classes from '../home/Home.module.css'
 
 const leaveService = new LeaveService();
 export default function Leavereports() {
@@ -82,9 +83,12 @@ export default function Leavereports() {
       <Box
         sx={{
           height: 400,
-          width: "88%",
+          width: "100%",
           position: "relative",
           top: "90px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
         }}
       >
         <DataGrid
@@ -105,6 +109,10 @@ const columns = [
     width: 280,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"From Date"}</strong>
+    ),
   },
   {
     field: "to_date",
@@ -112,21 +120,33 @@ const columns = [
     width: 190,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"To Date"}</strong>
+    ),
   },
 
   {
     field: "employee_name",
     headerName: " Leave Requested By",
-    width: 190,
+    width: 230,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Leave Requested By"}</strong>
+    ),
   },
   {
     field: "id",
     headerName: "Employee Id",
-    width: 120,
+    width: 220,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Employee Id"}</strong>
+    ),
   },
   {
     field: "leave_type",
@@ -134,6 +154,10 @@ const columns = [
     width: 190,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Leave Type"}</strong>
+    ),
   },
 
   {
@@ -142,6 +166,10 @@ const columns = [
     width: 190,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Leave Status"}</strong>
+    ),
   },
   {
     field: "total",
@@ -149,20 +177,32 @@ const columns = [
     width: 190,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Total"}</strong>
+    ),
   },
   {
     field: "comment",
     headerName: "user Comment",
-    width: 190,
+    width: 230,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"user Comment"}</strong>
+    ),
   },
   {
     field: "3",
     headerName: " Leave Avail",
-    width: 190,
+    width: 250,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Leave Avail"}</strong>
+    ),
   },
 ];
 

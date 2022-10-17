@@ -63,6 +63,7 @@ export default function InOuttime({ refresh }) {
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [swipe_type, setswipe_type] = useState("In and Out");
   const toast = useContext(ToastContext);
+  
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -92,6 +93,7 @@ export default function InOuttime({ refresh }) {
       isvalid = false;
     }
 
+     
     setErrorValues(errors);
     return isvalid;
   };
@@ -102,6 +104,8 @@ export default function InOuttime({ refresh }) {
     }
     return null;
   };
+
+  
   const onSubmitHandle = () => {
     if (validateForm()) {
       const data = {

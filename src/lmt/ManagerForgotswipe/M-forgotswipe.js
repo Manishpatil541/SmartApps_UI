@@ -95,16 +95,20 @@ function MForgotSwipe() {
   return (
     <div>
       <Chip
-        className="reschip"
-        label=" FORGOT SWIPE"
+        
+        label=" Employee Swipe Data"
         variant="outlined"
         style={{
           position: "relative",
           width: "240px",
-          top: "56px",
+          top: "76px",
+          left:"500px",
           fontSize: "20px",
           fontWeight: "600",
           fontFamily: "sans-serif",
+          display:"flex",
+          justifyContent:"center",
+          alignItems:"center"
            
         }}
       />
