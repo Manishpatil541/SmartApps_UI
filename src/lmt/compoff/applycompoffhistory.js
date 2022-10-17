@@ -246,12 +246,12 @@ export default function Applycompoffhistory() {
  
   return (
     <>
-      <Applycompoff
+      <Applycompoff 
         compOffDetails={compOffDetails}
         refreshTableData={getList}
       />
       <Box
-        sx={{ height: 500, width: "100%", position: "relative", top: "78px" }}
+        sx={{ height: 500, width: "112%", position: "relative", top: "78px",right:"100px" }}
       >
         <StripedDataGrid
           rows={data}
@@ -260,11 +260,7 @@ export default function Applycompoffhistory() {
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
           getRowClassName={params =>
-<<<<<<< HEAD
             params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
-=======
-            params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"
->>>>>>> 834b441c2624f6282e0dfa3f43538ba410cf4429
           }
         />
       </Box>

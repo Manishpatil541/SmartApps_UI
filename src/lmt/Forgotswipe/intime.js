@@ -111,6 +111,17 @@ export default function InTime({ refresh }) {
     let isValid = true;
     let errors = {};
 
+    const Istime = forgotSwipe.map(forgotswipes => {
+     let indate = forgotswipes.intime.substr(0, 10);
+      return forgotswipes.intime;
+    });
+ 
+    console.log(Istime)
+  
+    if (Istime!==formValues.intime) {
+      errors.intime = "  REQUIRED!!!!";
+      isValid = false;
+    }
     if (!formValues.intime) {
       errors.intime = "IN-TIME IS REQUIRED!!!!";
       isValid = false;
@@ -123,44 +134,37 @@ export default function InTime({ refresh }) {
     setErrorValues(errors);
     return isValid;
   };
+  // let newdate, intime, indate;
+  // const newDate  = moment(formValues.intime).format("YYYY-MM-DD");
+  // const Istime = forgotSwipe.map(forgotswipes => {
+  //   indate = forgotswipes.intime.substr(0, 10);
+ 
+  //   if(indate===newDate)
+  //   {
+  //     console.log("Already applied")
+  //   }
+  //   return forgotswipes.intime;
+  // });
 
-  let Istime = forgotSwipe.map(forgotswipes => {
-    return forgotswipes.intime;
-  });
-
-  const newdate1 = JSON.stringify(Istime);
-  
-  const newww = newdate1.substr(2, 10);
-
-  const newdate = moment(formValues.intime).format("YYYY-MM-DD");
-  console.log("formValues.intime", newdate);
-  console.log("newww", newww);
-
-  if (newdate === newww) {
-    console.log("true");
-  }
   const onSubmitHandle = () => {
     if (validatForm()) {
-      if (newdate === newww) {
-        alert("already applied");
-      } else {
-        const data = {
-          intime: formValues.intime,
-          swipe_type: swipe_type,
-          user_comment: formValues.comment
-        };
-        forgotSwipeSevice
-          .postIntime(data)
-          .then(_ => {
-            setOpen("");
-            refresh();
-            setFormValues(DEFAULT_FORM_VALUES);
-            toast.showSuccess("In Time Applied Succssfully");
-          })
-          .catch(err => {
-            console.error(err);
-          });
-      }
+      
+      const data = {
+        intime: formValues.intime,
+        swipe_type: swipe_type,
+        user_comment: formValues.comment
+      };
+      forgotSwipeSevice
+        .postIntime(data)
+        .then(_ => {
+          setOpen("");
+          refresh();
+          setFormValues(DEFAULT_FORM_VALUES);
+          toast.showSuccess("In Time Applied Succssfully");
+        })
+        .catch(err => {
+          console.error(err);
+        });
     }
   };
   const handleClickClose = () => {
@@ -240,12 +244,12 @@ export default function InTime({ refresh }) {
               <FieldError errorText={errorValues.intime} />
             </LocalizationProvider>
 
-            <Typography>COMMENT</Typography>
+         <Typography>COMMENT</Typography>
             <TextareaAutosize
               minRows={3}
               style={{ width: "96%" }}
               variant="outlined"
-              name="comment"
+               name="comment" 
               value={formValues.comment}
               onChange={handleFormValueChange}
             />

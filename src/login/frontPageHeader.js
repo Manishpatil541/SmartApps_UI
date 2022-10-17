@@ -71,7 +71,7 @@ function Header({ logout, isAuthenticated, user }) {
 
   const start = (
     <>
-    <div style={{ width: 350 }}>
+    <div style={{ width: 400 , }}>
       <img
         alt="logo"
         src={logo}
@@ -80,7 +80,8 @@ function Header({ logout, isAuthenticated, user }) {
         id="header-logo"
         className="mr-2"
         ></img>
-      <Link className="nav-bar-link" to="/">
+      <Link
+        className="nav-bar-link" to="/">
         SMART ENOVATIONS
       </Link>
       </div>
@@ -89,8 +90,8 @@ function Header({ logout, isAuthenticated, user }) {
 
 
   return (
-    <div className="nav-bar">
-      <Menubar model={items} start={start} />
+    <div  className="nav-bar"  >
+      <Menubar   model={items} start={start} />
     </div>
   );
 }

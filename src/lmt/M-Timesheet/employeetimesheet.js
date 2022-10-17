@@ -50,7 +50,7 @@ export default function Employeetimesheet() {
   };
 
   return (
-    <Box sx={{ width: "100%", position: "relative", top: "50px" }}>
+    <Box sx={{ width: "100%" }}>
       <Box
         sx={{
           borderBottom: 1,
