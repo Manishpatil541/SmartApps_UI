@@ -108,7 +108,6 @@ const TimeSheetTable = () => {
   let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
 
   const [formValues, setFormValues] = useState(INITIALDATA);
-  console.log(formValues);
 
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;

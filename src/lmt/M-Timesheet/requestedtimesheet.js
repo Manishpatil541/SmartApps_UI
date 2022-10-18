@@ -17,6 +17,9 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Checkbox from "@mui/material/Checkbox";
 import TextField from "@mui/material/TextField";
+import LeaveService from "./ManagerServicePage";
+
+const leaveService = new LeaveService();
 
 function createData(name, calories, fat) {
   return { name, calories, fat };
@@ -25,29 +28,59 @@ function createData(name, calories, fat) {
 const rows = [
   createData("Frozen yoghurt", 159, 6.0, 24, 4.0),
   createData("Frozen yoghurt", 159, 6.0, 24, 4.0),
-  createData("Frozen yoghurt", 159, 6.0, 24, 4.0)
+  createData("Frozen yoghurt", 159, 6.0, 24, 4.0),
 ];
 
 export default function Requestedtimesheet() {
   const [age, setAge] = React.useState("");
+  const [timeSheetData, setTimeSheetData] = React.useState([]);
+
+  console.log(timeSheetData, "kk");
 
   const handleChange = (event) => {
     setAge(event.target.value);
   };
 
+  const getTimesheet = () => {
+    leaveService.getTimesheet().then((data) => setTimeSheetData(data));
+  };
+
+  React.useEffect(() => {
+    getTimesheet();
+  }, []);
+
+  
   const label = { inputProps: { "aria-label": "Checkbox demo" } };
+
+  const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
+
+    const getDay = (datestring) => {
+      let d = new Date(datestring);
+      let dayName =  d.toString().split(" ")[0];
+      return dayName
+  }
+    let found = data.find((d) =>  d[searchKey] === searchValue);
+    if (found) {
+      return found[getKey];
+    }
+    return null;
+  };
+
 
   return (
     <Box sx={{ minWidth: 120 }}>
-      <FormControl sx={{ width: "500px" }} className="req">
-        <InputLabel>Requested timesheet</InputLabel>
+      <FormControl
+        sx={{ width: "200px", marginLeft: "40%" }}
+        size="small"
+        className="req"
+      >
+        <InputLabel>Status</InputLabel>
         <Select
           className="req2"
           sx={{ fullWidth: true }}
           variant="outlined"
-          size="small"
           value={age}
-          label="Requested timesheet"
+          label="Status"
           onChange={handleChange}
         >
           <MenuItem value={10}>Requested</MenuItem>
@@ -145,9 +178,9 @@ export default function Requestedtimesheet() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows.map((row) => (
+            {timeSheetData.map((data, index) => (
               <TableRow
-                key={row.name}
+                key={index}
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
               >
                 <TableCell component="th" scope="row">
@@ -162,6 +195,7 @@ export default function Requestedtimesheet() {
                   >
                     <TextField
                       size="small"
+                      value={data.id}
                       sx={{
                         "& legend": { display: "none" },
                         "& fieldset": { top: 0 },
@@ -169,192 +203,178 @@ export default function Requestedtimesheet() {
                     />
                   </Box>
                 </TableCell>
-                <TableCell align="left"> Employee Name</TableCell>
-                <TableCell align="left">10/17/2022</TableCell>
-                <TableCell align="left">Requested</TableCell>
+                <TableCell align="left"> {data.employee_name}</TableCell>
+                <TableCell align="left">{data.week_startd_date}</TableCell>
+                <TableCell align="left">{data.approval_status}</TableCell>
+
+                
                 <TableCell align="center">
                   <Box
                     // component="span"
-                    sx={{ border:"2px solid green ",
-                    height: 90,
-                    width: 50,  }}
+                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
                   >
                     <TextField
                       size="small"
+                      // value={
+                      //   getDataOrNull(
+                      //     data.timesheet_data,
+                      //     "entry_date",
+                      //     "2022-10-03",
+                      //     "entry_hour"
+                      //   ) || ""
+                      // }
                       sx={{
-                        width:"10px",
+                        width: "35px",
                         "& legend": { display: "none" },
                         "& fieldset": { top: 0 },
                       }}
                     />
-                     <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    
-                  </Box>
-                  
-                      
-                    
-                </TableCell>
-                <TableCell align="center"> 
-                <Box
-                    // component="span"
-                    sx={{ border: "2px solid green ",
-                    height: 90,
-                    width: 50,  }}
-                  >
                     <TextField
                       size="small"
                       sx={{
-                        width:"10px",
+                        width: "35px",
                         "& legend": { display: "none" },
                         "& fieldset": { top: 0 },
                       }}
                     />
-                     <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    
                   </Box>
                 </TableCell>
-                <TableCell align="center"> 
-                <Box
-                    sx={{ border: "2px solid green ",
-                    height: 90,
-                    width: 50,  }}
-                  >
-                    <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                     <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    
-                  </Box>
-                </TableCell>
-                <TableCell align="center"> 
-                <Box
-                    sx={{ border: "2px solid green ",
-                    height: 90,
-                    width: 50,  }}
-                  >
-                    <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                     <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    
-                  </Box>
-                </TableCell>
-                <TableCell align="center"> 
-                <Box
-                    sx={{ border: "2px solid green ",
-                    height: 90,
-                    width: 50,  }}
-                  >
-                    <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                     <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    
-                  </Box>
-                </TableCell>
-                <TableCell align="center"> 
-                <Box
-                    sx={{ border: "2px solid green ",
-                    height: 90,
-                    width: 50,  }}
-                  >
-                    <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                     <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    
-                  </Box>
-                </TableCell>
-                <TableCell align="center"> 
-                <Box
-                    sx={{ border: "2px solid green ",
-                    height: 90,
-                    width: 50,  }}
-                  >
-                    <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                     <TextField
-                      size="small"
-                      sx={{
-                        width:"10px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    
-                  </Box>
-                </TableCell>
-                
                 <TableCell align="center">
-                <Box
+                  <Box
+                    // component="span"
+                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
+                  >
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                  </Box>
+                </TableCell>
+                <TableCell align="center">
+                  <Box
+                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
+                  >
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                  </Box>
+                </TableCell>
+                <TableCell align="center">
+                  <Box
+                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
+                  >
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                  </Box>
+                </TableCell>
+                <TableCell align="center">
+                  <Box
+                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
+                  >
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                  </Box>
+                </TableCell>
+                <TableCell align="center">
+                  <Box
+                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
+                  >
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                  </Box>
+                </TableCell>
+                <TableCell align="center">
+                  <Box
+                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
+                  >
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                  </Box>
+                </TableCell>
+
+                <TableCell align="center">
+                  <Box
                     sx={{
                       width: 160,
                       maxWidth: "100%",
@@ -368,7 +388,7 @@ export default function Requestedtimesheet() {
                       }}
                     />
                   </Box>
-                  </TableCell>
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
