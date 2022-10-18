@@ -240,7 +240,8 @@ export default function Swipe() {
         spacing={1}
         sx={{
           position: "relative",
-          top: "70px",
+         
+          bottom: "60px",
           display: "flex",
           justifyContent: "center",
           alignItems: "center"
@@ -263,10 +264,11 @@ export default function Swipe() {
       <Box
         sx={{
           height: 600,
-          width: "100%",
+          width: "107%",
           position: "relative",
-          top: "180px",
-          right: "20px"
+          top: "20px",
+          right: "70px",
+          
         }}
       >
         <StripedDataGrid

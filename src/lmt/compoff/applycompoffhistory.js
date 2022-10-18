@@ -1,10 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
-import { Toast } from "primereact/toast";
 import { ToastContext } from "../../providers/ToastProvider";
-import LeaveService from "../lmtservices";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
-import ClearIcon from "@mui/icons-material/Clear";
 import Box from "@mui/material/Box";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import Applycompoff from "./applycompoff";
@@ -14,7 +11,7 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import { Chip } from "@mui/material";
- 
+
 const compoffService = new CompoffService();
 
 const ODD_OPACITY = 0.2;
@@ -211,16 +208,15 @@ export default function Applycompoffhistory() {
           );
         }
         if (compoffc_status === "Approved") {
-          return <>
-        
-            <Chip
-              label="Approved "
-              variant="outlined"
-              sx={{ border: "1px solid green", color: "green" }}
-              
-            />
-            
-          </>;
+          return (
+            <>
+              <Chip
+                label="Approved "
+                variant="outlined"
+                sx={{ border: "1px solid green", color: "green" }}
+              />
+            </>
+          );
         }
         if (compoffc_status === "Rejected") {
           return (
@@ -243,7 +239,6 @@ export default function Applycompoffhistory() {
     }
   ];
 
- 
   return (
     <>
       <Applycompoff
@@ -251,7 +246,13 @@ export default function Applycompoffhistory() {
         refreshTableData={getList}
       />
       <Box
-        sx={{ height: 500, width: "100%", position: "relative", top: "78px" }}
+        sx={{
+          height: 500,
+          width: "112%",
+          position: "relative",
+          top: "78px",
+          right: "100px"
+        }}
       >
         <StripedDataGrid
           rows={data}
@@ -260,7 +261,7 @@ export default function Applycompoffhistory() {
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
           getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
+            params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"
           }
         />
       </Box>

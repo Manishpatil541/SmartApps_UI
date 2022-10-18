@@ -34,11 +34,17 @@ const rows = [
 export default function Requestedtimesheet() {
   const [age, setAge] = React.useState("");
   const [timeSheetData, setTimeSheetData] = React.useState([]);
+  const [status, setStatus] = React.useState(" ");
 
-  console.log(timeSheetData, "kk");
+  let filteredData = timeSheetData.find(
+    (data) => data.approval_status === status
+  );
+
+  // console.log(status, "kk");s
+  console.log(timeSheetData);
 
   const handleChange = (event) => {
-    setAge(event.target.value);
+    setStatus(event.target.value);
   };
 
   const getTimesheet = () => {
@@ -49,23 +55,27 @@ export default function Requestedtimesheet() {
     getTimesheet();
   }, []);
 
-  
+  const getDay = (datestring) => {
+    let d = new Date(datestring);
+    let dayName = d.toString().split(" ")[0];
+    return dayName;
+  };
+  console.log(getDay("2022-10-10"));
   const label = { inputProps: { "aria-label": "Checkbox demo" } };
 
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
-
     const getDay = (datestring) => {
       let d = new Date(datestring);
-      let dayName =  d.toString().split(" ")[0];
-      return dayName
-  }
-    let found = data.find((d) =>  d[searchKey] === searchValue);
+      let dayName = d.toString().split(" ")[0];
+      return dayName;
+    };
+    let found = data.find((d) => getDay(d[searchKey]) === searchValue);
+ 
     if (found) {
       return found[getKey];
     }
     return null;
   };
-
 
   return (
     <Box sx={{ minWidth: 120 }}>
@@ -83,8 +93,8 @@ export default function Requestedtimesheet() {
           label="Status"
           onChange={handleChange}
         >
-          <MenuItem value={10}>Requested</MenuItem>
-          <MenuItem value={20}>Not requested</MenuItem>
+          <MenuItem value={"Requested"}>Requested</MenuItem>
+          <MenuItem value={"null"}>Not requested</MenuItem>
           {/* <MenuItem value={30}>Thirty</MenuItem> */}
         </Select>
       </FormControl>
@@ -206,8 +216,71 @@ export default function Requestedtimesheet() {
                 <TableCell align="left"> {data.employee_name}</TableCell>
                 <TableCell align="left">{data.week_startd_date}</TableCell>
                 <TableCell align="left">{data.approval_status}</TableCell>
+                {/* {data.timesheet_data.map((dt, i) => (
+                  <TableCell align="center">
+                    <Box
+                      sx={{ border: "2px solid green ", height: 90, width: 50 }}
+                    >
+                      <TextField
+                        size="small"
+                        value={dt.entry_hour}
+                        // value={
+                        //   getDataOrNull(
+                        //     data.timesheet_data,
+                        //     "entry_date",
+                        //     "monday",
+                        //     "entry_hour"
+                        //   ) || ""
+                        // }
+                        sx={{
+                          width: "35px",
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
+                      />
+                      <TextField
+                        size="small"
+                        sx={{
+                          width: "35px",
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
+                      />
+                    </Box>
+                  </TableCell>
+                ))} */}
+                <TableCell align="center">
+                  <Box
+                    // component="span"
+                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
+                  >
+                    <TextField
+                      size="small"
+                      value={
+                        getDataOrNull(
+                          data.timesheet_data,
+                          "entry_date",
+                          "Mon",
+                          "entry_hour"
+                        ) || ""
+                      }
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                    <TextField
+                      size="small"
+                      sx={{
+                        width: "35px",
+                        "& legend": { display: "none" },
+                        "& fieldset": { top: 0 },
+                      }}
+                    />
+                  </Box>
+                </TableCell>
 
-                
                 <TableCell align="center">
                   <Box
                     // component="span"
@@ -215,37 +288,14 @@ export default function Requestedtimesheet() {
                   >
                     <TextField
                       size="small"
-                      // value={
-                      //   getDataOrNull(
-                      //     data.timesheet_data,
-                      //     "entry_date",
-                      //     "2022-10-03",
-                      //     "entry_hour"
-                      //   ) || ""
-                      // }
-                      sx={{
-                        width: "35px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    <TextField
-                      size="small"
-                      sx={{
-                        width: "35px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
-                <TableCell align="center">
-                  <Box
-                    // component="span"
-                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
-                  >
-                    <TextField
-                      size="small"
+                      value={
+                        getDataOrNull(
+                          data.timesheet_data,
+                          "entry_date",
+                          "Tue",
+                          "entry_hour"
+                        ) || ""
+                      }
                       sx={{
                         width: "35px",
                         "& legend": { display: "none" },
@@ -268,6 +318,14 @@ export default function Requestedtimesheet() {
                   >
                     <TextField
                       size="small"
+                      value={
+                        getDataOrNull(
+                          data.timesheet_data,
+                          "entry_date",
+                          "Wed",
+                          "entry_hour"
+                        ) || ""
+                      }
                       sx={{
                         width: "35px",
                         "& legend": { display: "none" },
@@ -290,6 +348,14 @@ export default function Requestedtimesheet() {
                   >
                     <TextField
                       size="small"
+                      value={
+                        getDataOrNull(
+                          data.timesheet_data,
+                          "entry_date",
+                          "Thu",
+                          "entry_hour"
+                        ) || ""
+                      }
                       sx={{
                         width: "35px",
                         "& legend": { display: "none" },
@@ -312,6 +378,14 @@ export default function Requestedtimesheet() {
                   >
                     <TextField
                       size="small"
+                      value={
+                        getDataOrNull(
+                          data.timesheet_data,
+                          "entry_date",
+                          "Fri",
+                          "entry_hour"
+                        ) || ""
+                      }
                       sx={{
                         width: "35px",
                         "& legend": { display: "none" },
@@ -334,6 +408,14 @@ export default function Requestedtimesheet() {
                   >
                     <TextField
                       size="small"
+                      value={
+                        getDataOrNull(
+                          data.timesheet_data,
+                          "entry_date",
+                          "Sat",
+                          "entry_hour"
+                        ) || ""
+                      }
                       sx={{
                         width: "35px",
                         "& legend": { display: "none" },
@@ -356,6 +438,14 @@ export default function Requestedtimesheet() {
                   >
                     <TextField
                       size="small"
+                      value={
+                        getDataOrNull(
+                          data.timesheet_data,
+                          "entry_date",
+                          "Sun",
+                          "entry_hour"
+                        ) || ""
+                      }
                       sx={{
                         width: "35px",
                         "& legend": { display: "none" },

@@ -79,7 +79,7 @@ const TimeSheetTable = () => {
   let fridayDt = moment(friday).format("YYYY-MM-DD");
   let saturdayDt = moment(saturday).format("YYYY-MM-DD");
   let sundayDt = moment(sunday).format("YYYY-MM-DD");
-
+  console.log(mondayDt)
   const INITIALDATA = [
     {
       project_id: "",
