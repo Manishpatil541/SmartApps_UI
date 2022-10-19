@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   Card,
   Typography,
@@ -6,7 +6,7 @@ import {
   TextField,
   TextareaAutosize
 } from "@mui/material";
-import LeaveService from "../lmtservices";
+import LeaveService from "../Timesheet/TimesheetService";
 import Chip from "@mui/material/Chip";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import moment from "moment";
@@ -18,6 +18,40 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 export default function Timesheetemployee() {
+  const LeaveServices = new LeaveService();
+
+  const [applyTimeSheet, setApplyTimeSheet] = useState([]);
+
+  useEffect(() => {
+    LeaveServices.getTimesheet()
+      .then(res => setApplyTimeSheet(res))
+      .catch(err => console.error(err));
+  }, []);
+
+  let id, name;
+  let total = 0,
+    length,
+    startdate = [],
+    holidayDate = [];
+
+  applyTimeSheet.map(timesheet => {
+    id = timesheet.id;
+    name = timesheet.employee_name;
+    startdate = timesheet.startdate;
+  });
+  applyTimeSheet.map(hours => {
+    length = hours.timesheet_data.length;
+
+    holidayDate = hours.timesheet_data.map(value => {
+      return value.entry_hour;
+    });
+  });
+
+  const initialValue = 0;
+  total = holidayDate.reduce((p, v) => p + v, initialValue);
+
+  console.log(total);
+  startdate = moment(startdate).format("YYYY-MM-DD");
   let monday,
     monday1,
     monday2,
@@ -35,7 +69,7 @@ export default function Timesheetemployee() {
   monday = new Date(today.setDate(first));
   const mondayConverted = moment(monday).format("YYYY-MM-DD");
 
-  const first1 = today.getDate() - today.getDay() - 5;
+  const first1 = today.getDate() - today.getDay() - 6;
   monday1 = new Date(today.setDate(first1));
   const mondayConverted1 = moment(monday1).format("YYYY-MM-DD");
 
@@ -214,7 +248,24 @@ export default function Timesheetemployee() {
             </TableRow>
           </TableHead>
           <TableBody>
-            <TableRow></TableRow>
+            <TableRow>
+              <TableCell>{id}</TableCell>
+              <TableCell>{name}</TableCell>
+              <TableCell></TableCell>
+              <TableCell></TableCell>
+              <TableCell></TableCell>
+              <TableCell></TableCell>
+              <TableCell></TableCell>
+              <TableCell></TableCell>
+              <TableCell></TableCell>
+              <TableCell> </TableCell>
+              {startdate === mondayConverted1 ? (
+                <TableCell>{total}</TableCell>
+              ) : (
+                ""
+              )}
+              <TableCell> </TableCell>
+            </TableRow>
           </TableBody>
         </Table>
       </TableContainer>

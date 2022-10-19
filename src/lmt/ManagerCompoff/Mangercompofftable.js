@@ -5,6 +5,7 @@ import {
   DataGrid,
   GridToolbar,
   GridToolbarContainer,
+  GridToolbarFilterButton,
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
 import CompoffService from "../compoff/compoffservice";
@@ -81,7 +82,6 @@ function Mangercompofftable() {
     const data = {
       manager_comment: manager_comments
     };
-    console.log(data);
     compoffservice
       .patchManagercompoffcomment(id, data, "approve_compoff")
       .then(_ => {
@@ -187,7 +187,6 @@ function Mangercompofftable() {
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
-
         if (value === "Requested") {
           return (
             <>
@@ -253,7 +252,6 @@ function Mangercompofftable() {
           placeholder="Search"
           className={styles.border}
         />
-
         <GridToolbar style={{ position: "relative", right: "220px" }} />
       </GridToolbarContainer>
     );
@@ -267,6 +265,17 @@ function Mangercompofftable() {
         <StripedDataGrid
           components={{
             Toolbar: CustomToolbar
+          }}
+          sx={{
+            '.MuiDataGrid-columnSeparator': {
+              display: 'none',
+            },
+            '&.MuiDataGrid-root': {
+              border: 'none',
+            },
+            borderColor: 'primary.light',
+            boxShadow: 10,
+            border: 20,
           }}
           rows={data}
           columns={columns}

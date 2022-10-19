@@ -240,7 +240,7 @@ export default function Swipe() {
         spacing={1}
         sx={{
           position: "relative",
-         
+
           bottom: "60px",
           display: "flex",
           justifyContent: "center",
@@ -263,18 +263,17 @@ export default function Swipe() {
 
       <Box
         sx={{
-          height: 600,
-          width: "107%",
+          height: 540,
+          width: "106%",
           position: "relative",
           top: "20px",
-          right: "70px",
-          
+          right: "70px"
         }}
       >
         <StripedDataGrid
           rows={data}
           columns={columns}
-          pageSize={8}
+          pageSize={6}
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
           getRowClassName={params =>

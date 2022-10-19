@@ -19,11 +19,12 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { useNavigate, Outlet } from "react-router-dom";
+import InputLabel from '@mui/material/InputLabel';
 import { useState, useEffect } from "react";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import Collapse from "@mui/material/Collapse";
-import LeaveService from "../lmtservices";
+// import LeaveService from "../lmtservices";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 import MenuItem from "@mui/material/MenuItem";
@@ -56,22 +57,7 @@ const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })(
   })
 );
 
-const AppBar = styled(MuiAppBar, {
-  shouldForwardProp: prop => prop !== "open"
-})(({ theme, open }) => ({
-  transition: theme.transitions.create(["margin", "width"], {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.leavingScreen
-  }),
-  ...(open && {
-    // width: `calc(100% - ${drawerWidth}px)`,
-    marginLeft: `${drawerWidth}px`,
-    transition: theme.transitions.create(["margin", "width"], {
-      easing: theme.transitions.easing.easeOut,
-      duration: theme.transitions.duration.enteringScreen
-    })
-  })
-}));
+ 
 
 const DrawerHeader = styled("div")(({ theme }) => ({
   display: "flex",
@@ -82,7 +68,7 @@ const DrawerHeader = styled("div")(({ theme }) => ({
   justifyContent: "flex-end"
 }));
 
-const userTypes = new LeaveService();
+// const userTypes = new LeaveService();
 const ButtonAppBar = ({ user }) => {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
@@ -95,7 +81,7 @@ const ButtonAppBar = ({ user }) => {
   const handleDrawerOpen = () => {
     setOpen(!open);
   };
-
+  console.log(user, "user")
   const handleDrawerClose = () => {
     setOpen(false);
   };
@@ -111,6 +97,7 @@ const ButtonAppBar = ({ user }) => {
 
   return (
     <>
+
       <Header />
       <IconButton
         style={{ position: "relative", bottom: "80px", left: "280px" }}
@@ -125,11 +112,7 @@ const ButtonAppBar = ({ user }) => {
           labelId="demo-simple-select-standard-label"
           id="demo-simple-select-standard"
           label=" "
-          // IconComponent={() => (
-          //   <GridViewIcon
-          //     sx={{ marginRight: "20px", backgroundColor: "white" }}
-          //   />
-          // )}
+          
         >
           <MenuItem value={10} onClick={() => navigate("/")}>
             HOME PAGE
@@ -175,7 +158,7 @@ const ButtonAppBar = ({ user }) => {
               width: drawerWidth,
               boxSizing: "border-box",
               top: top,
-              backgroundColor: backgroundColor
+              backgroundColor: backgroundColor,
             }
           }}
           variant="persistent"

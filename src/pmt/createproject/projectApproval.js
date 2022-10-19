@@ -1,46 +1,46 @@
 import React from "react";
 import {
-  Typography, TableContainer,
-  TableHead,  OutlinedInput, Select
+  Typography,
+  TableContainer,
+  TableHead,
+  OutlinedInput,
+  Select,
 } from "@mui/material";
 import ProjectService from "../service";
-import Paper from '@mui/material/Paper';
-import Button from '@mui/material/Button';
-import { styled } from '@mui/material/styles';
-import TableCell from '@mui/material/TableCell';
-import Table from '@mui/material/Table';
-import TableRow from '@mui/material/TableRow';
-import TableBody from '@mui/material/TableBody';
+import Paper from "@mui/material/Paper";
+import Button from "@mui/material/Button";
+import { styled } from "@mui/material/styles";
+import TableCell from "@mui/material/TableCell";
+import Table from "@mui/material/Table";
+import TableRow from "@mui/material/TableRow";
+import TableBody from "@mui/material/TableBody";
 import { useNavigate } from "react-router-dom";
-import CircularProgress from '@mui/material/CircularProgress';
+import CircularProgress from "@mui/material/CircularProgress";
 import { Link } from "react-router-dom";
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import Card from '@mui/material/Card';
-
-
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import Card from "@mui/material/Card";
 
 const projectService = new ProjectService();
 
 function ProjectApproval() {
   const navigate = useNavigate();
-  const [projectDetails, setProjectDetails] = React.useState([])
-  const [projectStatus, setProjectStatus] = React.useState("")
+  const [projectDetails, setProjectDetails] = React.useState([]);
+  const [projectStatus, setProjectStatus] = React.useState("");
 
-
-  console.log(projectDetails)
+  console.log(projectDetails);
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
   });
 
   const [isLoading, setIsLoading] = React.useState(false);
 
-
   React.useEffect(() => {
     projectService
-      .getProjectDetails("/api/project_create/project-create/?project_status__in=Requested")
-      .then((res) =>
-        setProjectDetails(res))
+      .getProjectDetails(
+        "/api/project_create/project-create/?project_status__in=Requested"
+      )
+      .then((res) => setProjectDetails(res))
       .catch((err) => console.error(err));
   }, []);
 
@@ -50,7 +50,7 @@ function ProjectApproval() {
       .then((data) => {
         setOptions(data.options);
       })
-      .catch((_) => ("There was an error fetching data"));
+      .catch((_) => "There was an error fetching data");
   };
 
   React.useEffect(() => {
@@ -78,41 +78,43 @@ function ProjectApproval() {
 
   const handleSelect = (e, projectId) => {
     setIsLoading(true);
-    setProjectStatus(e.target.value)
-    postData(projectId, e.target.value)
-
+    setProjectStatus(e.target.value);
+    postData(projectId, e.target.value);
   };
 
   function refreshPage() {
     // window.location.reload(false);
     projectService
-      .getProjectDetails("/api/project_create/project-create/?project_status__in=Requested")
-      .then((res) =>
-        setProjectDetails(res))
+      .getProjectDetails(
+        "/api/project_create/project-create/?project_status__in=Requested"
+      )
+      .then((res) => setProjectDetails(res))
       .catch((err) => console.error(err));
   }
 
   const postData = (projectId, status) => {
     let data = {
-      project_status: status
-    }
+      project_status: status,
+    };
     projectService
       .patchProject(projectId, data)
       .then((_) => {
-        setProjectStatus("")
+        setProjectStatus("");
         refreshPage();
-        setIsLoading(false)
+        setIsLoading(false);
       })
       .catch((err) => {
-        console.log(err)
+        console.log(err);
       });
-  }
-
+  };
 
   return (
-    <Card  >
-      <TableContainer component={Paper}  >
-        <div className="float" style={{ display: "flex", height: "fitContent" }}>
+    <Card>
+      <TableContainer component={Paper}>
+        <div
+          className="float"
+          style={{ display: "flex", height: "fitContent" }}
+        >
           <Typography
             variant="h5"
             id="tableTitle"
@@ -126,15 +128,20 @@ function ProjectApproval() {
 
         <Table>
           <TableHead>
-            <TableRow sx={{
-              "& .MuiTableCell-root": {
-                fontWeight: 600
-              }
-            }} style={{ backgroundColor: "#e0e0e0" }}>
+            <TableRow
+              sx={{
+                "& .MuiTableCell-root": {
+                  fontWeight: 600,
+                },
+              }}
+              style={{ backgroundColor: "#e0e0e0" }}
+            >
               <TableCell sx={{ fontSize: "14px" }}>Project Name</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Project ID</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Project Scop</TableCell>
-              <TableCell sx={{ fontSize: "14px" }}>HardWare Requirement</TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>
+                HardWare Requirement
+              </TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Resource type</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Location</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Type of project</TableCell>
@@ -149,15 +156,32 @@ function ProjectApproval() {
                 <TableCell>
                   <Link to={`/pmt/editProject/${projectDetail.id}`}>
                     {projectDetail.project_name}
-                  </Link></TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{projectDetail.project_id}</TableCell>
-                <TableCell sx={{ fontSize: "16px" }} >{projectDetail.scope_of_project}</TableCell>
-                <TableCell sx={{ fontSize: "16px" }}  >{projectDetail.hardware_requirements}</TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{projectDetail.resource_type}</TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{projectDetail.working_loc}</TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{projectDetail.project_type}</TableCell>
-                <TableCell sx={{ fontSize: "15px" }}>{projectDetail.start_date}</TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{projectDetail.estimated_hours}</TableCell>
+                  </Link>
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {projectDetail.project_id}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {projectDetail.scope_of_project}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {projectDetail.hardware_requirements}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {projectDetail.resource_type}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {projectDetail.working_loc}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {projectDetail.project_type}
+                </TableCell>
+                <TableCell sx={{ fontSize: "15px" }}>
+                  {projectDetail.start_date}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {projectDetail.estimated_hours}
+                </TableCell>
                 <TableCell>
                   <Select
                     labelId="demo-simple-select-label"
@@ -170,25 +194,18 @@ function ProjectApproval() {
                     MenuProps={MenuProps}
                   >
                     {options.project_status.choices.map((name) => (
-                      <MenuItem
-                        key={name.value}
-                        value={name.value}
-                      >
+                      <MenuItem key={name.value} value={name.value}>
                         {name.display_name}
                       </MenuItem>
                     ))}
                   </Select>
-
                 </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
-
       </TableContainer>
     </Card>
-
-
   );
 }
 
