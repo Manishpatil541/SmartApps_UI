@@ -111,17 +111,7 @@ export default function InTime({ refresh }) {
     let isValid = true;
     let errors = {};
 
-    const Istime = forgotSwipe.map(forgotswipes => {
-     let indate = forgotswipes.intime.substr(0, 10);
-      return forgotswipes.intime;
-    });
- 
-    console.log(Istime)
-  
-    if (Istime!==formValues.intime) {
-      errors.intime = "  REQUIRED!!!!";
-      isValid = false;
-    }
+    
     if (!formValues.intime) {
       errors.intime = "IN-TIME IS REQUIRED!!!!";
       isValid = false;
@@ -134,17 +124,7 @@ export default function InTime({ refresh }) {
     setErrorValues(errors);
     return isValid;
   };
-  // let newdate, intime, indate;
-  // const newDate  = moment(formValues.intime).format("YYYY-MM-DD");
-  // const Istime = forgotSwipe.map(forgotswipes => {
-  //   indate = forgotswipes.intime.substr(0, 10);
- 
-  //   if(indate===newDate)
-  //   {
-  //     console.log("Already applied")
-  //   }
-  //   return forgotswipes.intime;
-  // });
+  
 
   const onSubmitHandle = () => {
     if (validatForm()) {

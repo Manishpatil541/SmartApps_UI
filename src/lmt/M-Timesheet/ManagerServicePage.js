@@ -7,6 +7,29 @@ export default class LeaveService {
         return res.data;
       });
     };
+
+    getHolidayData = () => {
+      return axios.get(`api/holiday/`).then((res) => res.data);
+    };
+
+    getCompoffavaliedlDetails = (data) => {
+      return axios
+        .get("api/comp_off/availed_compff_history/", data).then((res) => {
+          return res.data;
+        });
+    };
+
+    getLeaveDetails = (params) => {
+      return axios.get(`${params}`).then((res) => res.data);
+    };
+
+    putTimesheetData = (id, data) => {
+      return axios
+        .put(`api/timesheet/Apply_Timesheet/${id}/`, data)
+        .then((res) => {
+          return res.data;
+        });
+    };
   
   }
   

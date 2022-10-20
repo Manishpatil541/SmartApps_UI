@@ -5,10 +5,10 @@ import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Table from "./Table";
-import LeaveService from "../lmtservices";
+// import LeaveService from "../lmtservices";
 import { connect } from "react-redux";
 
-const leaveService = new LeaveService();
+// const leaveService = new LeaveService();
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;

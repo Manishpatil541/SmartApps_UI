@@ -26,6 +26,7 @@ function EmpolyeeSearch() {
     <div style={{ marginTop: "100px" }}>
       <h1>Employee Search</h1>
 
+      
       <TextField label="search employee" onChange={handleChange} />
 
       {EmpolyeeSearch.map(forgotswipe => {
@@ -59,6 +60,11 @@ function EmpolyeeSearch() {
           );
         }
       })}
+       <button >
+        <span  >Submit</span>
+        <i class="ri-check-line icon"></i>
+      </button>
+
     </div>
   );
 }

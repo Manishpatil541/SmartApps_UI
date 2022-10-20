@@ -82,7 +82,7 @@ const TimeSheetTable = () => {
   console.log(mondayDt)
   const INITIALDATA = [
     {
-      project_id: "",
+      project_id: " ",
       project_code_assign_id: "",
       project_part_id: "",
       activity: "",
@@ -90,8 +90,8 @@ const TimeSheetTable = () => {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date: mondayDt,
-      week_end_date: sundayDt,
+      week_startd_date:  mondayDt,
+      week_end_date:   sundayDt,
       timesheet_data: [],
     },
   ];
@@ -109,6 +109,7 @@ const TimeSheetTable = () => {
 
   const [formValues, setFormValues] = useState(INITIALDATA);
 
+  console.log(formValues)
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
 
