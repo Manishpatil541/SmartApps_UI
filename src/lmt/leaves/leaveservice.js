@@ -3,6 +3,7 @@ export default class LeaveService {
   getLeaveDetails = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
+  
   getLeaveOptions = () => {
     return axios
       .options("api/leave_application/leave-apply/")

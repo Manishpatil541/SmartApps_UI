@@ -271,7 +271,8 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
           top: "38px",
           width: "190px",
           backgroundColor: "#57C4BE",
-          color: "white"
+          color: "white",
+          right:"40px"
         }}
         startIcon={<AddBoxIcon />}
       >

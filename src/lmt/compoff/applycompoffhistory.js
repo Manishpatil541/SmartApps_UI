@@ -246,12 +246,12 @@ export default function Applycompoffhistory() {
  
   return (
     <>
-      <Applycompoff
+      <Applycompoff 
         compOffDetails={compOffDetails}
         refreshTableData={getList}
       />
       <Box
-        sx={{ height: 500, width: "100%", position: "relative", top: "78px" }}
+        sx={{ height: 500, width: "112%", position: "relative", top: "78px",right:"100px" }}
       >
         <StripedDataGrid
           rows={data}

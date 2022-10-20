@@ -3,7 +3,7 @@ import { Provider } from "react-redux";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
-import './index.css'
+import "./index.css";
 
 // react-grid-layout css
 import "react-grid-layout/css/styles.css";
@@ -36,40 +36,41 @@ import store from "./store";
 import FrontPage from "./login/frontpage";
 import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
-import LmtApp from './lmt/lmtapp';
-  
+import LmtApp from "./lmt/lmtapp";
+import Mtapp from "./mt/mtapp";
+
 function App() {
- 
   return (
-   
-       <>
-     
-    
-   
-    <Provider store={store}>
-      <ToastProvider>
-        <UserProvider>
-          <Routes>
-            <Route exact path="/login" element={<Login />} />
-            <Route exact path="/signup" element={<Signup />} />
-            <Route exact path="/reset-password" element={<ResetPassword />} />
-            <Route
-              exact
-              path="/password/reset/confirm/:uid/:token"
-              element={<ResetPasswordConfirm />}
-            />
-            <Route exact path="/activate/:uid/:token" element={<Activate />} />
-            <Route path="/" element={<Layout />}>
-              <Route index element={<FrontPage />} />
-              <Route exact path="/crm/*" element={<CrmApp />} />
-              <Route exact path="/pmt/*" element={<PmtApp />} />
-              <Route exact path="/lmt/*" element={<LmtApp />} />
-            </Route>
-          </Routes>
-        </UserProvider>
-      </ToastProvider>
-    </Provider>
- </>
+    <>
+      <Provider store={store}>
+        <ToastProvider>
+          <UserProvider>
+            <Routes>
+              <Route exact path="/login" element={<Login />} />
+              <Route exact path="/signup" element={<Signup />} />
+              <Route exact path="/reset-password" element={<ResetPassword />} />
+              <Route
+                exact
+                path="/password/reset/confirm/:uid/:token"
+                element={<ResetPasswordConfirm />}
+              />
+              <Route
+                exact
+                path="/activate/:uid/:token"
+                element={<Activate />}
+              />
+              <Route path="/" element={<Layout />}>
+                <Route index element={<FrontPage />} />
+                <Route exact path="/crm/*" element={<CrmApp />} />
+                <Route exact path="/pmt/*" element={<PmtApp />} />
+                <Route exact path="/lmt/*" element={<LmtApp />} />
+                <Route exact path="/mt/*" element={<Mtapp />} />
+              </Route>
+            </Routes>
+          </UserProvider>
+        </ToastProvider>
+      </Provider>
+    </>
   );
 }
 

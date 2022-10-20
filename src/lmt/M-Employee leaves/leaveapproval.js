@@ -65,9 +65,8 @@ export default function Leaveapproval() {
     <Box
       sx={{
         width: "100%",
-        // marginLeft:"220px",
-        top:"60px",
-        position: "relative",
+        position:"relative",
+        bottom:"80px"
     
       }}
     >

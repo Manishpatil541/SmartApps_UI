@@ -27,6 +27,8 @@ export default function LeaveAvailability() {
       .catch((err) => console.error(err));
   }, []);
 
+  console.log("Leavedetails",Leavedetails)
+
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")

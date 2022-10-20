@@ -1,4 +1,4 @@
-import React from "react";
+import React,{useEffect} from "react";
 import LeaveService from "./leaveservice";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
@@ -58,9 +58,14 @@ export default function Appliedcompoffhistory() {
   const toast = useContext(ToastContext);
   const { leaveDetailsData } = React.useContext(LeaveContext);
 
+  function refreshPage() {
+    window.location.reload(false);
+  }
+
   const cancelLeaveStatus = (id) => {
     leaveService.CancelLeavesHistory(id, "cancel_leave").then((_) => {
       toast.showError("Cancelled");
+      refreshPage();
     });
   };
 

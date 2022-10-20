@@ -44,7 +44,7 @@ const FrontPage = () => {
         </Paper>
         <Paper
           elevation={9}
-          onClick={() => { }}
+          onClick={() => navigate("/mt/consolidated")}
           sx={{ bgcolor: "primary.dark" ,color:"white", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}
         >
           <Typography variant="h5">Miscellaneous Tools</Typography>
