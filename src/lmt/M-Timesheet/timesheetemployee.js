@@ -50,7 +50,6 @@ export default function Timesheetemployee() {
   const initialValue = 0;
   total = holidayDate.reduce((p, v) => p + v, initialValue);
 
-  console.log(total);
   startdate = moment(startdate).format("YYYY-MM-DD");
   let monday,
     monday1,
@@ -104,6 +103,9 @@ export default function Timesheetemployee() {
   const first9 = today.getDate() - today.getDay() - 6;
   monday9 = new Date(today.setDate(first9));
   const mondayConverted9 = moment(monday9).format("YYYY-MM-DD");
+
+  console.log(applyTimeSheet);
+
   return (
     <div>
       <TableContainer
@@ -249,7 +251,7 @@ export default function Timesheetemployee() {
           </TableHead>
           <TableBody>
             <TableRow>
-              <TableCell>{id}</TableCell>
+              <TableCell></TableCell>
               <TableCell>{name}</TableCell>
               <TableCell></TableCell>
               <TableCell></TableCell>
