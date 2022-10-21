@@ -29,28 +29,50 @@ export default function Timesheetemployee() {
   }, []);
 
   let id, name;
-  let total = 0,
+  let total = [],
     length,
     startdate = [],
-    holidayDate = [];
+    getHours = [],
+    total1 = [];
+
 
   applyTimeSheet.map(timesheet => {
     id = timesheet.id;
     name = timesheet.employee_name;
-    startdate = timesheet.startdate;
-  });
-  applyTimeSheet.map(hours => {
-    length = hours.timesheet_data.length;
-
-    holidayDate = hours.timesheet_data.map(value => {
-      return value.entry_hour;
-    });
   });
 
-  const initialValue = 0;
-  total = holidayDate.reduce((p, v) => p + v, initialValue);
+  startdate = applyTimeSheet.map(start_date => {
+    return start_date.week_startd_date;
+  });
 
-  startdate = moment(startdate).format("YYYY-MM-DD");
+ 
+ let index=0;
+
+  applyTimeSheet.map((hours,index) => {
+    getHours = hours.timesheet_data.map(value => {
+      
+    
+     return  value.entry_hour});
+
+      console.log(index,getHours)
+    
+      if(index===index++)
+      {
+        total = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+        console.log(total)
+      }
+  
+
+      if(index===1)
+      {
+        total1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+        console.log(total1)
+      }
+    
+  });
+ 
+      
+ 
   let monday,
     monday1,
     monday2,
@@ -104,7 +126,12 @@ export default function Timesheetemployee() {
   monday9 = new Date(today.setDate(first9));
   const mondayConverted9 = moment(monday9).format("YYYY-MM-DD");
 
-  console.log(applyTimeSheet);
+
+  console.log(startdate)
+  console.log(mondayConverted)
+  const isvalid  = startdate.some((date)=>date===mondayConverted)
+
+  console.log(isvalid)
 
   return (
     <div>
@@ -260,14 +287,15 @@ export default function Timesheetemployee() {
               <TableCell></TableCell>
               <TableCell></TableCell>
               <TableCell></TableCell>
-              <TableCell> </TableCell>
-              {startdate === mondayConverted1 ? (
-                <TableCell>{total}</TableCell>
-              ) : (
-                ""
-              )}
-              <TableCell> </TableCell>
+
+              {isvalid&&<TableCell>{total} </TableCell>}  
+
+         <TableCell> </TableCell>  
+
+            {isvalid&&<TableCell>{total1} </TableCell>}   
             </TableRow>
+
+             
           </TableBody>
         </Table>
       </TableContainer>

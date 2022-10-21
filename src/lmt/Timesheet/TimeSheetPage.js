@@ -48,7 +48,7 @@ const Timesheet = ({ user }) => {
 
   return (
     <>
-      <Box sx={{ width: "100%", position: "relative", top: "40px" }}>
+      <Box sx={{ width: "100%", position: "relative"  }}>
         <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
           <Tabs
             value={value}

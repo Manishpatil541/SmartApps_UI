@@ -79,16 +79,7 @@ const TimeSheetTable = () => {
   let fridayDt = moment(friday).format("YYYY-MM-DD");
   let saturdayDt = moment(saturday).format("YYYY-MM-DD");
   let sundayDt = moment(sunday).format("YYYY-MM-DD");
-
-
-  console.log("sundayDt",sundayDt)
-  
-
-  console.log("mondayDt",mondayDt)
-  let sundayDtt = moment(sunday).format("DD-MM-YYYY");
-  let mondayDtt = moment(monday).format("DD-MM-YYYY");
-   
-
+  console.log(mondayDt)
   const INITIALDATA = [
     {
       project_id: "12",
@@ -99,8 +90,8 @@ const TimeSheetTable = () => {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date:  "2022-10-17",
-      week_end_date:   "2022-10-23",
+      week_startd_date:  "2022-10-03",
+      week_end_date:   "2022-10-09",
       timesheet_data: [],
     },
   ];
