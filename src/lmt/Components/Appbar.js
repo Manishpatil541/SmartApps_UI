@@ -19,6 +19,7 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { useNavigate, Outlet } from "react-router-dom";
+import InputLabel from '@mui/material/InputLabel';
 import { useState, useEffect } from "react";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
@@ -89,14 +90,13 @@ const ButtonAppBar = ({ user }) => {
   const [open1, setOpen1] = useState(false);
   const [open2, setOpen2] = useState(false);
   const [open3, setOpen3] = useState(false);
-  const [color, SetColorcompoff] = useState(true);
-  const [colorleaves, SetColorleaves] = useState(false);
+ 
   const navigate = useNavigate();
 
   const handleDrawerOpen = () => {
     setOpen(!open);
   };
-
+  console.log(user, "user")
   const handleDrawerClose = () => {
     setOpen(false);
   };
@@ -114,51 +114,51 @@ const ButtonAppBar = ({ user }) => {
     <>
       <Header />
       <IconButton
-            style={{position:"relative",bottom:"80px",left:"280px"}}
-              component="div"
-              color="inherit"
-              aria-label="open drawer"
-              edge="start"
-            >
-              <Select
-                labelId="demo-simple-select-standard-label"
-                id="demo-simple-select-standard"
-                label=" "
-                IconComponent={() => (
-                  <GridViewIcon
-                    sx={{ marginRight: "20px", backgroundColor: "white" }}
-                  />
-                )}
-              >
-                <MenuItem value={10} onClick={() => navigate("/")}>
-                  HOME PAGE
-                </MenuItem>
-                <MenuItem value={20} onClick={() => navigate("/crm")}>
-                  CRM
-                </MenuItem>
-                <MenuItem value={30} onClick={() => navigate("/pmt")}>
-                  PMT
-                </MenuItem>
-                <MenuItem value={40} onClick={() => navigate("/mt")}>
-                  MT
-                </MenuItem>
-              </Select>
-            </IconButton>
+        style={{ position: "relative", bottom: "80px", left: "280px" }}
+        component="div"
+        color="inherit"
+        aria-label="open drawer"
+        edge="start"
+      >
+        <GridViewIcon />
+
+        <Select
+          labelId="demo-simple-select-standard-label"
+          id="demo-simple-select-standard"
+          label=" "
+          // IconComponent={() => (
+          //   <GridViewIcon
+          //     sx={{ marginRight: "20px", backgroundColor: "white" }}
+          //   />
+          // )}
+        >
+          <MenuItem value={10} onClick={() => navigate("/")}>
+            HOME PAGE
+          </MenuItem>
+          <MenuItem value={20} onClick={() => navigate("/crm")}>
+            CRM
+          </MenuItem>
+          <MenuItem value={30} onClick={() => navigate("/pmt")}>
+            PMT
+          </MenuItem>
+          <MenuItem value={40} onClick={() => navigate("/mt")}>
+            MT
+          </MenuItem>
+        </Select>
+      </IconButton>
       <Box sx={{ display: "flex" }}>
         <CssBaseline />
-        
         <Button
           style={{
             height: "50px",
             boxShadow: "6px 6px #f5f5f5",
-            position:"relative",
-            bottom:"72px"
+            position: "relative",
+            bottom: "72px"
           }}
           onClick={handleDrawerOpen}
           variant="contained"
           href="#contained-buttons"
         >
-          {" "}
           <KeyboardDoubleArrowRightIcon
             style={{
               fontSize: "30px"
@@ -227,7 +227,7 @@ const ButtonAppBar = ({ user }) => {
                   />
                 </ListItemButton>
               </ListItem>
-              <ListItem disablePadding onClick={() => SetColorcompoff(!color)}>
+              <ListItem disablePadding>
                 <ListItemButton onClick={() => navigate("/lmt/compoff")}>
                   <ListItemIcon></ListItemIcon>
                   <ListItemText

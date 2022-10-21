@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
 import { Toast } from "primereact/toast";
 import CompoffService from "./compoffservice";
 import { ToastContext } from "../../providers/ToastProvider";
@@ -80,7 +80,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [holidays, setHolidays] = useState([]);
-
+ 
   useEffect(() => {
     leaveService
       .getHolidayDetails("api/holiday/")
@@ -90,6 +90,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
 
   const handleOnOpen = () => {
     setOpen(true);
+   
   };
   const handleOnCancel = () => {
     setOpen(false);
@@ -154,6 +155,9 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     }
     if (!formValues.comment) {
       errors.comment = "comment is required";
+      isValid = false;
+    } else if (formValues.comment.length < 5) {
+      errors.comment = "  Comment Must be greater than 5";
       isValid = false;
     }
     if (
@@ -272,7 +276,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
           width: "190px",
           backgroundColor: "#57C4BE",
           color: "white",
-          right:"40px"
+          right: "40px"
         }}
         startIcon={<AddBoxIcon />}
       >
@@ -355,7 +359,10 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
               variant="outlined"
               onChange={handleFormValueChange}
               value={formValues.comment}
+               
             />
+
+            
             <FieldError key="comment" errorText={errorValues.comment} />
             <FieldError key="formError" errorText={errorValues.formError} />
           </Box>

@@ -1,18 +1,18 @@
-import * as React from 'react';
-import PropTypes from 'prop-types';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import Table from "./Table"
-import LeaveService from '../lmtservices';
-
+import * as React from "react";
+import PropTypes from "prop-types";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
+import Table from "./Table";
+import LeaveService from "../lmtservices";
+import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
- 
+
   return (
     <div
       role="tabpanel"
@@ -30,56 +30,41 @@ function TabPanel(props) {
   );
 }
 
-
-
-
 TabPanel.propTypes = {
   children: PropTypes.node,
   index: PropTypes.number.isRequired,
   value: PropTypes.number.isRequired,
 };
 
-function a11yProps(index) {
+const mapStateToProps = (state) => {
   return {
-    id: `simple-tab-${index}`,
-    'aria-controls': `simple-tabpanel-${index}`,
+    user: state.user || { user: { username: "" } },
   };
-}
-
-  function Timesheet({user}) {
-
+};
+const Timesheet = ({ user }) => {
   const [value, setValue] = React.useState(0);
-  const [profileDetail, setProfileDetail] = React.useState({});
-  
-//  console.log(profileDetail)
 
-   
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
-
- 
-
-  var name = window.name.split("@smartenovations.com");
+  var name = "'s data";
 
   return (
     <>
-    
-    <Box sx={{ width: '100%',position:"relative",top:"40px" }}>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label={name} {...a11yProps(0)} />
-         
-        </Tabs>
+      <Box sx={{ width: "100%", position: "relative"  }}>
+        <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+          <Tabs
+            value={value}
+            aria-label="basic tabs example"
+          >
+            <Tab
+              label={user.username + name}
+            />
+          </Tabs>
+        </Box>
+        <TabPanel value={value} index={0}>
+          <Table />
+        </TabPanel>
       </Box>
-      <TabPanel value={value} index={0}>
-        <Table/>
-      </TabPanel>
-      
-     
-    </Box>
     </>
   );
-  
-}
-export default  Timesheet
+};
+
+export default connect(mapStateToProps)(Timesheet);

@@ -295,7 +295,7 @@ export default function MforgotSwipehistory() {
   return (
     <div>
       <Box
-        sx={{ height: 400, width: "100%", position: "relative", top: "200px" }}
+        sx={{ height: 400, width: "104%", position: "relative", top: "100px",right:"60px" }}
       >
         <StripedDataGrid
           components={{

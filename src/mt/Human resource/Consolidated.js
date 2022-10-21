@@ -9,11 +9,10 @@ import classes from "../../lmt/home/Home.module.css";
 import {
   DataGrid,
   GridToolbar,
-  GridToolbarContainer,
-  GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
 import { bottom } from "@popperjs/core";
 
+let totaldays;
 const hrservice = new HRService();
 
 const initial_values = {
@@ -56,6 +55,20 @@ function Consolidated() {
     filename: "Clue_Mediator_Report.csv",
   };
  
+  const data=sheet.map((person)=>{
+   if(person.entry_hour>0){
+     totaldays=1
+   }
+   else{
+     totaldays=0
+   }
+
+   return {
+    ...person,
+    totaldays,
+    };
+})
+ 
   return (
     <>
       <Box
@@ -69,6 +82,7 @@ function Consolidated() {
                 },
               }}
             >
+           
               <Grid>
         <Typography>*From Date</Typography>
         <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -103,26 +117,26 @@ function Consolidated() {
         </LocalizationProvider>
         </Grid>
 
-        <CSVLink {...csvreport}>
+        {/* <CSVLink {...csvreport}> */}
           <Button
             variant="outlined"
             sx={{
               color: "white",
               backgroundColor: "#20ad96",
-              maxWidth: "20%",
+              maxWidth: "10%",
               position: "relative",
               left:"600px",
-              bottom:"115px",
+              bottom:"120px",
             }}
           >
             Download
           </Button>
-        </CSVLink>
+        {/* </CSVLink> */}
         </Box>
 
       <DataGrid
         sx={{  }}
-        rows={sheet}
+        rows={data}
         columns={columns}
         pageSize={10}
         rowsPerPageOptions={[5]}
@@ -137,7 +151,7 @@ export default Consolidated;
 const columns = [
   {
     field: "id",
-    width: 280,
+    width: 180,
     headerAlign: "center",
     align: "center",
     headerClassName: "super-app-theme--header",
@@ -147,7 +161,7 @@ const columns = [
   },
   {
     field: "employee_id",
-    width: 280,
+    width: 180,
     headerAlign: "center",
     align: "center",
     headerClassName: "super-app-theme--header",
@@ -157,7 +171,7 @@ const columns = [
   },
   {
     field: "employee_name", 
-    width: 250,
+    width: 180,
     headerAlign: "center",
     align: "center",
     headerClassName: "super-app-theme--header",
@@ -166,18 +180,8 @@ const columns = [
     ),
   },
   {
-    field: "entry_hour", 
-    width: 250,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Entry hour"}</strong>
-    ),
-  },
-  {
     field: "employee_branch", 
-    width: 250,
+    width: 180,
     headerAlign: "center",
     align: "center",
     headerClassName: "super-app-theme--header",
@@ -186,13 +190,33 @@ const columns = [
     ),
   },
   {
+    field: "entry_hour", 
+    width: 180,
+    headerAlign: "center",
+    align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Entry hour"}</strong>
+    ),
+  },
+  {
     field: "entry_date", 
-    width: 250,
+    width: 180,
     headerAlign: "center",
     align: "center",
     headerClassName: "super-app-theme--header",
     renderHeader: (params) => (
       <strong className={classes.tablehead}>{"Entry date"}</strong>
+    ),
+  },
+  {
+    field: "totaldays", 
+    width: 280,
+    headerAlign: "center",
+    align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Total days of present"}</strong>
     ),
   },
 ];
