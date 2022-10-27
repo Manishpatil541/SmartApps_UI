@@ -82,7 +82,7 @@ const TimeSheetTable = () => {
   console.log(mondayDt)
   const INITIALDATA = [
     {
-      project_id: "12",
+      project_id: "",
       project_code_assign_id: "",
       project_part_id: "",
       activity: "",
@@ -90,8 +90,8 @@ const TimeSheetTable = () => {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date:  "2022-10-03",
-      week_end_date:   "2022-10-09",
+      week_startd_date:  "2022-10-10",
+      week_end_date:   "2022-10-16",
       timesheet_data: [],
     },
   ];
