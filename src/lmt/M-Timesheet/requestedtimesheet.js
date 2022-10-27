@@ -33,12 +33,12 @@ export default function Requestedtimesheet() {
   const handleChangeData = (event) => {
     setIsTrue(event.target.isTrue);
   };
-  console.log(id );
 
  
   let filteredData = timeSheetData.filter(
     (data) => data.approval_status === "Requested"
   );
+  console.log(filteredData );
 
   const handleChange = (event) => {
     setStatus(event.target.value);

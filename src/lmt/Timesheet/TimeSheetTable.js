@@ -90,8 +90,8 @@ const TimeSheetTable = () => {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date: mondayDt,
-      week_end_date: sundayDt,
+      week_startd_date:  "2022-10-10",
+      week_end_date:   "2022-10-16",
       timesheet_data: [],
     },
   ];
@@ -109,6 +109,7 @@ const TimeSheetTable = () => {
 
   const [formValues, setFormValues] = useState(INITIALDATA);
 
+  console.log(formValues)
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
 

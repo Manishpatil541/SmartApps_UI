@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   Card,
   Typography,
@@ -6,7 +6,7 @@ import {
   TextField,
   TextareaAutosize
 } from "@mui/material";
-import LeaveService from "../lmtservices";
+import LeaveService from "../Timesheet/TimesheetService";
 import Chip from "@mui/material/Chip";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import moment from "moment";
@@ -18,16 +18,62 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 export default function Timesheetemployee() {
-  let monday,
-    monday1,
-    monday2,
-    monday3,
-    monday4,
-    monday5,
-    monday6,
-    monday7,
-    monday8,
-    monday9;
+  const LeaveServices = new LeaveService();
+
+  const [applyTimeSheet, setApplyTimeSheet] = useState([]);
+
+  useEffect(() => {
+    LeaveServices.getTimesheet()
+      .then(res => setApplyTimeSheet(res))
+      .catch(err => console.error(err));
+  }, []);
+
+  let id, name = [];
+  let total = [],
+    length,
+    startdate = [],
+    getHours = [],
+    total1 = [],
+    total2 = [];
+
+  applyTimeSheet.map(timesheet => {
+    id = timesheet.id;
+    name = timesheet.employee_name;
+  });
+
+  startdate = applyTimeSheet.map(start_date => {
+    return start_date.week_startd_date;
+  });
+
+  name = applyTimeSheet.map(name => {
+    return name.employee_name;
+  });
+  const uniqueArray = [...new Set(name)]
+  console.log(uniqueArray)
+
+  applyTimeSheet.map((hours, index) => {
+    getHours = hours.timesheet_data.map(value => {
+      return value.entry_hour
+    });
+
+    // console.log(index,getHours)
+
+    if (index === 0) {
+      total = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+    }
+
+
+    if (index === 1) {
+      total1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+    }
+
+    if (index === 2) {
+      total2 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+    }
+
+  });
+
+  let monday, monday1, monday2, monday3, monday4, monday5, monday6, monday7, monday8, monday9;
 
   const today = new Date();
 
@@ -35,7 +81,7 @@ export default function Timesheetemployee() {
   monday = new Date(today.setDate(first));
   const mondayConverted = moment(monday).format("YYYY-MM-DD");
 
-  const first1 = today.getDate() - today.getDay() - 5;
+  const first1 = today.getDate() - today.getDay() - 6;
   monday1 = new Date(today.setDate(first1));
   const mondayConverted1 = moment(monday1).format("YYYY-MM-DD");
 
@@ -70,11 +116,17 @@ export default function Timesheetemployee() {
   const first9 = today.getDate() - today.getDay() - 6;
   monday9 = new Date(today.setDate(first9));
   const mondayConverted9 = moment(monday9).format("YYYY-MM-DD");
+
+  const isvalid = startdate.some((date) => date === mondayConverted)
+  const isvalid1 = startdate.some((date) => date === mondayConverted1)
+  const isvalid2 = startdate.some((date) => date === mondayConverted2)
+  const isvalid3 = startdate.some((date) => date === mondayConverted3)
+
   return (
     <div>
       <TableContainer
         component={Paper}
-        style={{ marginTop: "80px", position: "relative", right: "40px" }}
+        style={{ marginTop: "80px", position: "relative", right: "100px" }}
       >
         <Table>
           <TableHead>
@@ -214,7 +266,32 @@ export default function Timesheetemployee() {
             </TableRow>
           </TableHead>
           <TableBody>
-            <TableRow></TableRow>
+
+            {uniqueArray.map(name => {
+              return (<>
+                <TableRow>
+
+
+                  <TableCell></TableCell>
+                  <TableCell>{name}</TableCell>
+
+
+                  <TableCell>0</TableCell>
+                  <TableCell>0</TableCell>
+                  <TableCell>0</TableCell>
+                  <TableCell>0</TableCell>
+                  <TableCell>0</TableCell>
+                  <TableCell>0</TableCell>
+                  {isvalid3 && <TableCell>{total2} </TableCell>}
+
+                  {isvalid2 && <TableCell>{total1} </TableCell>}
+                  {isvalid1 && <TableCell>{total} </TableCell>}  
+                  <TableCell>0 </TableCell>
+
+                </TableRow>
+              </>)
+            })}
+
           </TableBody>
         </Table>
       </TableContainer>
