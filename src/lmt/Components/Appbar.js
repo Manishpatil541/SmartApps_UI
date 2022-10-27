@@ -37,7 +37,7 @@ import Header from "../../login/frontPageHeader";
 import { UserContext } from "../../providers/UserProvider";
 import styless from "./Appbar.module.css"
 const drawerWidth = 300;
-const top = 82;
+const top = 81;
 const backgroundColor = "#fafafa";
 const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })(
   ({ theme, open }) => ({
@@ -182,7 +182,6 @@ const ButtonAppBar = () => {
       </ul>
       <Box sx={{ display: "flex" }}>
         <CssBaseline />
-
         <Button
           style={{
             height: "50px",

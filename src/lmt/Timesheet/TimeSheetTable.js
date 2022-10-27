@@ -65,7 +65,7 @@ const TimeSheetTable = () => {
     activity: { choices: [] },
     status: { choices: [] },
   });
-
+   console.log(options.project_id)
   let mon = new Date(weeks);
 
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [

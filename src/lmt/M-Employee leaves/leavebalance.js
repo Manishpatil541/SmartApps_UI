@@ -10,6 +10,7 @@ import {
   GridToolbarContainer,
   GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
+import classes from '../home/Home.module.css'
 
 const leaveService = new LeaveService();
 export default function Leavebalance() {
@@ -56,6 +57,9 @@ export default function Leavebalance() {
           width: "100%",
           position: "relative",
           top: "90px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
         }}
       >
         <DataGrid
@@ -76,40 +80,64 @@ const columns = [
     width: 280,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"From Date"}</strong>
+    ),
   },
   {
     field: "to_date",
     headerName: "To Date",
-    width: 190,
+    width: 250,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"To Date"}</strong>
+    ),
   },
   {
     field: "employee_name",
     headerName: " Leave Requested By",
-    width: 190,
+    width: 300,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Leave Requested By"}</strong>
+    ),
   },
   {
     field: "id",
     headerName: "Employee Id",
-    width: 120,
+    width: 300,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Employee Id"}</strong>
+    ),
   },
   {
     field: "leave_type",
     headerName: " Leave Type",
-    width: 190,
+    width: 300,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Leave Type"}</strong>
+    ),
   },
   {
     field: "3",
     headerName: " Leave Avail",
-    width: 190,
+    width: 300,
     headerAlign: "center",
     align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Leave Avail"}</strong>
+    ),
   },
 ];

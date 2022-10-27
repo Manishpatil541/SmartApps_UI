@@ -11,6 +11,7 @@ import {
   GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
 import { availablecontext } from "../leaves/leaveavailability";
+import classes from '../home/Home.module.css'
 
 const leaveService = new LeaveService();
 export default function Approvalleave() {
@@ -108,31 +109,46 @@ export default function Approvalleave() {
   const columns = [
     {
       field: "from_date",
-      headerName: "   From Date",
       width: 280,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"From Date"}</strong>
+      ),
     },
     {
       field: "to_date",
       headerName: "To Date",
-      width: 190,
+      width: 220,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"To Date"}</strong>
+      ),
     },
     {
       field: "employee_name",
       headerName: " Leave Requested By",
-      width: 190,
+      width: 280,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{" Leave Requested By"}</strong>
+      ),
     },
     {
       field: "id",
       headerName: "Employee Id",
-      width: 120,
+      width: 210,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Employee Id"}</strong>
+      ),
     },
     {
       field: "leave_type",
@@ -140,6 +156,10 @@ export default function Approvalleave() {
       width: 190,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave Type"}</strong>
+      ),
     },
 
     {
@@ -148,6 +168,10 @@ export default function Approvalleave() {
       width: 190,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave Status"}</strong>
+      ),
     },
     {
       field: "total",
@@ -155,6 +179,10 @@ export default function Approvalleave() {
       width: 190,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Total"}</strong>
+      ),
     },
     {
       field: "comment",
@@ -162,20 +190,32 @@ export default function Approvalleave() {
       width: 190,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"user Comment"}</strong>
+      ),
     },
     {
       field: "leavess",
       headerName: " Leave Avail",
-      width: 190,
+      width: 220,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave Avail"}</strong>
+      ),
     },
     {
       field: "requstedLeave",
       headerName: "Manager Comment",
-      width: 190,
+      width: 220,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Manager Comment"}</strong>
+      ),
       renderCell: (cellvalues) => {
         const status = cellvalues.row.leave_status;
 
@@ -199,9 +239,13 @@ export default function Approvalleave() {
     {
       field: "Action",
       headerName: " Action",
-      width: 140,
+      width: 210,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Action"}</strong>
+      ),
       renderCell: (cellvalues) => {
         const value = cellvalues.row.leave_status;
         const id = cellvalues.row.id;
@@ -266,6 +310,9 @@ export default function Approvalleave() {
           width: "100%",
           position: "relative",
           top: "90px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
         }}
       >
         <DataGrid
@@ -274,7 +321,7 @@ export default function Approvalleave() {
           pageSize={10}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: CustomToolbar }}
-          checkboxSelection
+          // checkboxSelection
         />
       </Box>
     </div>
