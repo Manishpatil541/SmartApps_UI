@@ -220,7 +220,7 @@ const ExcelAppBar = ({ user }) => {
                 <ListItemButton onClick={() => navigate("/mt/consolidated")}>
                   <ListItemIcon></ListItemIcon>
                   <ListItemText
-                    primary="Consolidated excel timesheet"
+                    primary="Consolidated timesheet"
                     style={{ position: "relative", left: "20px" }}
                   />
                 </ListItemButton>

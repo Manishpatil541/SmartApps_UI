@@ -58,14 +58,10 @@ export default function Appliedcompoffhistory() {
   const toast = useContext(ToastContext);
   const { leaveDetailsData } = React.useContext(LeaveContext);
 
-  function refreshPage() {
-    window.location.reload(false);
-  }
 
   const cancelLeaveStatus = (id) => {
     leaveService.CancelLeavesHistory(id, "cancel_leave").then((_) => {
       toast.showError("Cancelled");
-      refreshPage();
     });
   };
 
@@ -97,7 +93,7 @@ export default function Appliedcompoffhistory() {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"From date"}</strong>
+        <strong className={classes.tablehead}>{"from_date"}</strong>
       ),
     },
     {

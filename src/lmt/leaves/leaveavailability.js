@@ -225,7 +225,7 @@ const columns = [
     headerClassName: "super-app-theme--header",
     renderHeader: (params) => (
       <strong className={classes.tablehead}>
-        {'center'}
+        {'Carry forwarded leaves'}
       </strong>
     ),
   },

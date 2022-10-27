@@ -11,6 +11,7 @@ import {
   GridToolbar,
 } from "@mui/x-data-grid";
 import { bottom } from "@popperjs/core";
+import moment from "moment";
 
 let totaldays;
 const hrservice = new HRService();
@@ -42,7 +43,6 @@ function Consolidated() {
       .catch((err) => console.error(err));
   }
 
-  console.log("sheet", sheet);
 
   const headers = [
     { label: "id", key: "id" },
@@ -65,10 +65,97 @@ function Consolidated() {
 
    return {
     ...person,
-    totaldays,
+    totaldays, 
     };
 })
- 
+const date  = moment(formValues.fromdate).format("YYYY-MM-DD")
+const date1  = moment(formValues.todate).format("YYYY-MM-DD")
+
+var getDaysArray = function(start, end) {
+  for(var arr=[],dt=new Date(start); dt<=new Date(end); dt.setDate(dt.getDate()+1)){
+      arr.push(new Date(dt));
+  }
+  return arr;
+};
+var daylist = getDaysArray(new Date ("2018-05-01"),new Date("2018-05-05"));
+daylist.map((v)=>v.toISOString().slice(0,10)).join("")
+console.log("daylists",daylist)
+const r  = moment(daylist).format("YYYY-MM-DD")
+  
+ console.log("r",r)
+const columns = [
+  {
+    field: "id",
+    width: 180,
+    headerAlign: "center",
+    align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"ID"}</strong>
+    ),
+  },
+  {
+    field: "employee_id",
+    width: 180,
+    headerAlign: "center",
+    align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Employee ID"}</strong>
+    ),
+  },
+  {
+    field: "employee_name", 
+    width: 180,
+    headerAlign: "center",
+    align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Employee name"}</strong>
+    ),
+  },
+  {
+    field: "employee_branch", 
+    width: 180,
+    headerAlign: "center",
+    align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Employee branch"}</strong>
+    ),
+  },
+  {
+    field: "entry_hour", 
+    width: 220,
+    headerAlign: "center",
+    align: "center",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{date}</strong>
+    ),
+       
+  },
+  {
+    field: "entry_date", 
+    width: 180,
+    headerAlign: "center",
+    align: "center",
+    headerClassName: "super-app-theme--header",
+    renderHeader: (params) => (
+      <strong className={classes.tablehead}>{"Entry date"}</strong>
+    ),
+  },
+  // {
+  //   field: "totaldays", 
+  //   width: 280,
+  //   headerAlign: "center",
+  //   align: "center",
+  //   headerClassName: "super-app-theme--header",
+  //   renderHeader: (params) => (
+  //     <strong className={classes.tablehead}>{"Total days of present"}</strong>
+  //   ),
+  // },
+];
+
   return (
     <>
       <Box
@@ -144,79 +231,9 @@ function Consolidated() {
       />
     </>
   );
+  
 }
 
 export default Consolidated;
 
-const columns = [
-  {
-    field: "id",
-    width: 180,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"ID"}</strong>
-    ),
-  },
-  {
-    field: "employee_id",
-    width: 180,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Employee ID"}</strong>
-    ),
-  },
-  {
-    field: "employee_name", 
-    width: 180,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Employee name"}</strong>
-    ),
-  },
-  {
-    field: "employee_branch", 
-    width: 180,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Employee branch"}</strong>
-    ),
-  },
-  {
-    field: "entry_hour", 
-    width: 180,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Entry hour"}</strong>
-    ),
-  },
-  {
-    field: "entry_date", 
-    width: 180,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Entry date"}</strong>
-    ),
-  },
-  {
-    field: "totaldays", 
-    width: 280,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Total days of present"}</strong>
-    ),
-  },
-];
+ 

@@ -14,6 +14,15 @@ export default class LeaveService {
         };
       });
   };
+  // postLeaveDetails = (id,data,actions = "") => {
+  //   return axios
+  //     // .post("api/leave_application/leave-apply/", data)request_leave
+  //     .post(`api/leave_application/leave-apply/${id}/${  actions ? actions + "/" : ""}`, data)
+  //     .then((res) => {
+  //       return res.data;
+  //     });
+  // };
+
   postLeaveDetails = (data) => {
     return axios
       .post("api/leave_application/leave-apply/", data)
