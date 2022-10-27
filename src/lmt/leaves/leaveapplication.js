@@ -58,7 +58,7 @@ function CreateLeaves() {
     setValue(newValue);
   };
   return (
-    <Box sx={{ width: "100%", position: "relative",bottom:"70px"}}>
+    <Box sx={{ width: "100%", position: "relative",bottom:"170px"}}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="app">
         <Tabs
           sx={{ marginLeft: "40%" }}
