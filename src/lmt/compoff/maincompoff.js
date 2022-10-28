@@ -48,7 +48,7 @@ export default function ManiCompoff() {
       sx={{
         width: "100%",
         position:"relative",
-        bottom:"180px"
+        bottom:"80px"
       }}
     >
       <Box

@@ -3,14 +3,14 @@ import { ToastContext } from "../../providers/ToastProvider";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import Box from "@mui/material/Box";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar, GridToolbarContainer, GridToolbarExport, GridToolbarColumnsButton, GridToolbarFilterButton } from "@mui/x-data-grid";
 import Applycompoff from "./applycompoff";
 import CompoffService from "./compoffservice";
 import moment from "moment";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
-import { Chip } from "@mui/material";
+import { Chip, Grid } from "@mui/material";
 
 const compoffService = new CompoffService();
 
@@ -34,8 +34,8 @@ const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
         backgroundColor: alpha(
           theme.palette.primary.main,
           ODD_OPACITY +
-            theme.palette.action.selectedOpacity +
-            theme.palette.action.hoverOpacity
+          theme.palette.action.selectedOpacity +
+          theme.palette.action.hoverOpacity
         ),
         // Reset on touch devices, it doesn't add specificity
         "@media (hover: none)": {
@@ -122,7 +122,7 @@ export default function Applycompoffhistory() {
     {
       field: "leave_type",
       headerName: "Leave Type",
-      width: 140,
+      width: 150,
       headerAlign: "center",
       align: "center"
     },
@@ -179,7 +179,7 @@ export default function Applycompoffhistory() {
     {
       field: "comment",
       headerName: "Comments",
-      width: 140,
+      width: 150,
 
       headerAlign: "center",
       align: "center"
@@ -239,6 +239,16 @@ export default function Applycompoffhistory() {
     }
   ];
 
+  function CustomToolbar() {
+    return (
+      <GridToolbarContainer>
+
+        {/* <GridToolbarColumnsButton style={{position:"relative",left:" ",backgroundColor:"#6366f1",color:"white"}}/> */}
+        <GridToolbarFilterButton style={{backgroundColor: "#6366f1", color: "white" }} />
+        <GridToolbarExport style={{ position: "relative", left: "1090px", backgroundColor: "#6366f1", color: "white" }} />
+      </GridToolbarContainer>
+    );
+  }
   return (
     <>
       <Applycompoff
@@ -259,7 +269,7 @@ export default function Applycompoffhistory() {
           columns={columns}
           pageSize={6}
           rowsPerPageOptions={[1]}
-          components={{ Toolbar: GridToolbar }}
+          components={{ Toolbar: CustomToolbar }}
           getRowClassName={params =>
             params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"
           }
