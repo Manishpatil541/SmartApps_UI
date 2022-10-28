@@ -28,49 +28,7 @@ export default function Timesheetemployee() {
       .catch(err => console.error(err));
   }, []);
 
-  let id, name = [];
-  let total = [],
-    length,
-    startdate = [],
-    getHours = [],
-    total1 = [],
-    total2 = [];
 
-   
-
-  startdate = applyTimeSheet.map(start_date => {
-    return start_date.week_startd_date;
-  });
-
-  name = applyTimeSheet.map(name => {
-    return name.employee_name;
-  });
-  const uniqueArray = [...new Set(name)]
-  // console.log(uniqueArray)
-
-  applyTimeSheet.map((hours, index) => {
-
-     
-    getHours = hours.timesheet_data.map(value => {
-      return value.entry_hour
-    });
-
-     console.log(index,getHours,hours.employee_name)
-
-    if (index === 0) {
-      total = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
-    }
-
-
-    if (index === 1) {
-      total1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
-    }
-
-    if (index === 2) {
-      total2 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
-    }
-
-  });
 
   let monday, monday1, monday2, monday3, monday4, monday5, monday6, monday7, monday8, monday9;
 
@@ -116,11 +74,58 @@ export default function Timesheetemployee() {
   monday9 = new Date(today.setDate(first9));
   const mondayConverted9 = moment(monday9).format("YYYY-MM-DD");
 
+
+
+  let id, name = [];
+  let total = [],
+    length,
+    startdate = [],
+    getHours = [],
+    total1 = [],
+    total2 = [],
+    total3 = [];
+
+
+
+  startdate = applyTimeSheet.map(start_date => {
+    return start_date.week_startd_date;
+  });
+
+  name = applyTimeSheet.map(name => {
+    return name.employee_name;
+  });
+  const uniqueArray = [...new Set(name)]
+  // console.log(uniqueArray)
+
+   
+  applyTimeSheet.map((hours, index) => {
+
+
+    getHours = hours.timesheet_data.map(value => {
+      return value.entry_hour
+    });
+
+    //console.log(index, getHours, hours.employee_name, hours.week_startd_date)
+
+    if (hours.week_startd_date === mondayConverted3) {
+      total = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+     // console.log("total", total)
+    }
+    if (hours.week_startd_date === mondayConverted2) {
+      total1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+      //console.log("total1", total1)
+    }
+    if (hours.week_startd_date === mondayConverted1) {
+      total2 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+      //console.log("total1", total2)
+    }
+  });
+
+
   const isvalid = startdate.some((date) => date === mondayConverted)
   const isvalid1 = startdate.some((date) => date === mondayConverted1)
   const isvalid2 = startdate.some((date) => date === mondayConverted2)
   const isvalid3 = startdate.some((date) => date === mondayConverted3)
-
   return (
     <div>
       <TableContainer
@@ -269,8 +274,6 @@ export default function Timesheetemployee() {
             {uniqueArray.map(name => {
               return (<>
                 <TableRow>
-
-
                   <TableCell></TableCell>
                   <TableCell>{name}</TableCell>
                   <TableCell>0</TableCell>
@@ -279,10 +282,10 @@ export default function Timesheetemployee() {
                   <TableCell>0</TableCell>
                   <TableCell>0</TableCell>
                   <TableCell>0</TableCell>
-                  {isvalid3 && <TableCell>{total2} </TableCell>}
+                  {isvalid3 && <TableCell>{total} </TableCell>}
 
                   {isvalid2 && <TableCell>{total1} </TableCell>}
-                  {isvalid1 && <TableCell>{total} </TableCell>}
+                  {isvalid1 && <TableCell>{total2} </TableCell>}
                   <TableCell>0 </TableCell>
 
                 </TableRow>

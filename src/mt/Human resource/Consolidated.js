@@ -83,7 +83,7 @@ function Consolidated() {
   };
   var daylist = getDaysArray(new Date(date), new Date(date1));
   const b = daylist.map((v) => {
-    return moment(v).format("YYYY-MM-DD");
+    return  moment(v).format("YYYY-MM-DD");
   });
 
   const columns = [
@@ -129,7 +129,7 @@ function Consolidated() {
     },
 
     {
-      field: "entry_hour",
+      field: '',
       width: 400,
       headerAlign: "center",
       align: "center",

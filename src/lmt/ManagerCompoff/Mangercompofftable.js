@@ -266,17 +266,7 @@ function Mangercompofftable() {
           components={{
             Toolbar: CustomToolbar
           }}
-          sx={{
-            '.MuiDataGrid-columnSeparator': {
-              display: 'none',
-            },
-            '&.MuiDataGrid-root': {
-              border: 'none',
-            },
-            borderColor: 'primary.light',
-            boxShadow: 10,
-            border: 20,
-          }}
+          
           rows={data}
           columns={columns}
           pageSize={4}

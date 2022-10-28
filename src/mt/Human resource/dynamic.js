@@ -33,3 +33,61 @@ export default function Dynamic() {
     </div>
   );
 }
+
+// import React, { useEffect, useState } from "react";
+// import ReactDOM from "react-dom";
+// import MUIDataTable from "mui-datatables";
+
+// const Dynamic = () => {
+//   function handleChange(event) {
+//     setState({ value: event.target.value });
+//   }
+
+//   const [state, setState] = useState({ value: "coconut" });
+
+//   const [columns, setColumns] = useState([
+//     {
+//       name: "Column 1",
+//       options: {}
+//     },
+//     {
+//       name: "Column with Input",
+//       options: {
+//         customBodyRender: (value, tableMeta, updateValue) => {
+//           return (
+//             <div>
+//               <select value={state.value} onChange={handleChange}>
+//                 <option value="grapefruit">Grapefruit</option>
+//                 <option value="lime">Lime</option>
+//                 <option value="coconut">Coconut</option>
+//                 <option value="mango">Mango</option>
+//               </select>
+//             </div>
+//           );
+//         }
+//       }
+//     }
+//   ]);
+
+//   const options = {
+//     responsive: "scroll"
+//   };
+
+//   const addColumn = () => {
+//     const editableColumns = [...columns];
+//     editableColumns.push({
+//       name: "NewColumn"
+//     });
+//     setColumns(editableColumns);
+//   };
+//   const data = [["value", "value for input"], ["value", "value for input"]];
+
+//   return (
+//     <React.Fragment>
+//       <MUIDataTable columns={columns} options={options} data={data} />
+//       <button onClick={addColumn}>Add Column</button>
+//     </React.Fragment>
+//   );
+// };
+
+// export default Dynamic;
