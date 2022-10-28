@@ -36,10 +36,7 @@ export default function Timesheetemployee() {
     total1 = [],
     total2 = [];
 
-  applyTimeSheet.map(timesheet => {
-    id = timesheet.id;
-    name = timesheet.employee_name;
-  });
+   
 
   startdate = applyTimeSheet.map(start_date => {
     return start_date.week_startd_date;
@@ -49,14 +46,16 @@ export default function Timesheetemployee() {
     return name.employee_name;
   });
   const uniqueArray = [...new Set(name)]
-  console.log(uniqueArray)
+  // console.log(uniqueArray)
 
   applyTimeSheet.map((hours, index) => {
+
+     
     getHours = hours.timesheet_data.map(value => {
       return value.entry_hour
     });
 
-    // console.log(index,getHours)
+     console.log(index,getHours,hours.employee_name)
 
     if (index === 0) {
       total = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
@@ -274,8 +273,6 @@ export default function Timesheetemployee() {
 
                   <TableCell></TableCell>
                   <TableCell>{name}</TableCell>
-
-
                   <TableCell>0</TableCell>
                   <TableCell>0</TableCell>
                   <TableCell>0</TableCell>
@@ -285,7 +282,7 @@ export default function Timesheetemployee() {
                   {isvalid3 && <TableCell>{total2} </TableCell>}
 
                   {isvalid2 && <TableCell>{total1} </TableCell>}
-                  {isvalid1 && <TableCell>{total} </TableCell>}  
+                  {isvalid1 && <TableCell>{total} </TableCell>}
                   <TableCell>0 </TableCell>
 
                 </TableRow>

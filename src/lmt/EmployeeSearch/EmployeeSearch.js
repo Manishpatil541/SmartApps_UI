@@ -23,8 +23,8 @@ function EmpolyeeSearch() {
 
   const result = empolyeeSearch.filter((user) => user.username.startsWith(searchField))
   return (
-    <>
-      <div  >
+    
+      <div  style={{position:"relative",bottom:"140px"}}>
         <h1>Employee Search</h1>
         <TextField label="search" onChange={handleChange} value={searchField} autoFocus={true} />
         <IconButton
@@ -56,6 +56,6 @@ function EmpolyeeSearch() {
           })}
         </Box>
       </div>
-    </>);
+   );
 }
 export default EmpolyeeSearch;

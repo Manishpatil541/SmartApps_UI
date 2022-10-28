@@ -10,6 +10,7 @@ import CreateLeaves from '../lmt/leaves/leaveapplication'
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import Consolidated from "./Human resource/Consolidated";
 import ExcelAppBar from './Components/appbar'
+import Dynamic from './Human resource/dynamic'
 function Mtapp() {
     return (
         <ScopedCssBaseline>
@@ -23,6 +24,7 @@ function Mtapp() {
             }
           >
             <Route path="consolidated" element={<Consolidated />} />
+            <Route path="dynamic" element={<Dynamic />} />
            </Route>
         </Routes>
       </ScopedCssBaseline>

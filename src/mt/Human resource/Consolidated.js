@@ -51,11 +51,16 @@ function Consolidated() {
     filename: "Clue_Mediator_Report.csv",
   };
 
+  const students = [1,"employee_name", "Subject", "Marks", "sd", "df", "t"];
+
+   
+
   const data = sheet.map((person) => {
     if (person.entry_hour > 0) {
-      totaldays = 1;
-    } else {
-      totaldays = 0;
+      totaldays = 1
+    }
+    else {
+      totaldays = 0
     }
 
     return {
@@ -65,44 +70,22 @@ function Consolidated() {
   });
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
-  
-  
-  // var getDaysArray = function (start, end) {
-  //   for (
-  //     var arr = [], dt = new Date(start);
-  //     dt <= new Date(end);
-  //     dt.setDate(dt.getDate() + 1)
-  //   ) {
-  //     arr.push(new Date(dt));
-  //   }
-  //   return arr;
-  // };
-  // let dateConverted;
-  // var daylist = getDaysArray(new Date(date), new Date(date1));
-  // dateConverted  =  daylist.map((v) => {
 
-  //   dateConverted = moment(v).format("YYYY-MM-DD");
-  //  return v;
-    
-  //   // dateConverted = moment(v).format("YYYY-MM-DD");
-    
-  //   // console.log("dateConverted", dateConverted);
-  // });
-  //  console.log("dateConverted", dateConverted,);
+  var getDaysArray = function (start, end) {
+    for (
+      var arr = [], dt = new Date(start);
+      dt <= new Date(end);
+      dt.setDate(dt.getDate() + 1)
+    ) {
+      arr.push(new Date(dt));
+    }
+    return arr;
+  };
+  var daylist = getDaysArray(new Date(date), new Date(date1));
+  const b = daylist.map((v) => {
+    return moment(v).format("YYYY-MM-DD");
+  });
 
-  var listDate = [];
-var startDate =date;
-var endDate = date1;
-var dateMove = new Date(startDate);
-var strDate = startDate;
-
-while (strDate < endDate){
-  var strDate = dateMove.toISOString().slice(0,10);
-  listDate.push(strDate);
-  dateMove.setDate(dateMove.getDate()+1);
-};
-console.log(listDate);
-    
   const columns = [
     {
       field: "id",
@@ -115,11 +98,11 @@ console.log(listDate);
       ),
     },
     {
-      field: "employee_id",
+      field:"employee_id",
       width: 180,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header",
+     headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Employee ID"}</strong>
       ),
@@ -131,7 +114,7 @@ console.log(listDate);
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Employee name"}</strong>
+        <strong className={classes.tablehead}>{"Employee Name"}</strong>
       ),
     },
     {
@@ -141,28 +124,30 @@ console.log(listDate);
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Employee branch"}</strong>
+        <strong className={classes.tablehead}>{"Employee Branch"}</strong>
       ),
     },
+
     {
       field: "entry_hour",
-      width: 220,
+      width: 400,
       headerAlign: "center",
       align: "center",
+
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{date}</strong>
+         <strong className={classes.tablehead}>{b}</strong>
       ),
     },
-    {
-      field: "entry_date",
-      width: 180,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Entry date"}</strong>
-      ),
-    },
+    // {
+    //   field: "entry_date",
+    //   width: 180,
+    //   headerAlign: "center",
+    //   align: "center",
+    //   headerClassName: "super-app-theme--header",
+    //   renderHeader: (params) => (
+    //     <strong className={classes.tablehead}>{"Entry date"}</strong>
+    //   ),
+    // },
     // {
     //   field: "totaldays",
     //   width: 280,
@@ -225,6 +210,7 @@ console.log(listDate);
         {/* <CSVLink {...csvreport}> */}
         <Button
           variant="outlined"
+          // onClick={addColumn}
           sx={{
             color: "white",
             backgroundColor: "#20ad96",
@@ -237,8 +223,6 @@ console.log(listDate);
           Download
         </Button>
         {/* </CSVLink> */}
-
-   
       </Box>
 
       <DataGrid
