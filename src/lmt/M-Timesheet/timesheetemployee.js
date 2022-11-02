@@ -39,13 +39,13 @@ export default function Timesheetemployee() {
     name = timesheet.employee_name;
     startdate = timesheet.startdate;
   });
-  applyTimeSheet.map(hours => {
-    length = hours.timesheet_data.length;
+  // applyTimeSheet.map(hours => {
+  //   // length = hours.timesheet_data.length;
 
-    holidayDate = hours.timesheet_data.map(value => {
-      return value.entry_hour;
-    });
-  });
+  //   holidayDate = hours.timesheet_data.map(value => {
+  //     return value.entry_hour;
+  //   });
+  // });
 
   const initialValue = 0;
   total = holidayDate.reduce((p, v) => p + v, initialValue);
