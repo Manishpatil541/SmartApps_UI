@@ -30,6 +30,15 @@ export default class LeaveService {
           return res.data;
         });
     };
+
+    getTimesheetOptions = () => {
+      return axios.options("api/timesheet/Apply_Timesheet/").then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+    };
   
   }
   
