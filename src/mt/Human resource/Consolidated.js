@@ -82,10 +82,27 @@ function Consolidated() {
 
     return moment(v).format("YYYY-MM-DD")
   })
+  // console.log('b',b)
 
+  const CUSTOM_COLUMNS = b.map((item, index) => {
  
-  
+    return {
+      field: "entry_hour",
+      width: 180,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{item}</strong>
+      ),
+    }
+  })
+
+  console.log(CUSTOM_COLUMNS)
+
+
   const columns = [
+
     {
       field: "id",
       width: 180,
@@ -106,7 +123,9 @@ function Consolidated() {
         <strong className={classes.tablehead}>{"Employee ID"}</strong>
       ),
     },
+
     {
+
       field: "employee_name",
       width: 180,
       headerAlign: "center",
@@ -126,43 +145,17 @@ function Consolidated() {
         <strong className={classes.tablehead}>{"Employee branch"}</strong>
       ),
     },
-
-
-
-    {
-      field: "entry_hour",
-      width: 400,
-      headerAlign: "center",
-      align: "center",
-
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{b}</strong>
-
-      )
-
-
-
-    },
-    {
-      field: "entry_date",
-      width: 180,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Entry date"}</strong>
-      ),
-    },
+    ...CUSTOM_COLUMNS
     // {
-    //   field: "totaldays", 
-    //   width: 280,
+    //   field: "entry_hour",
+    //   width: 400,
     //   headerAlign: "center",
     //   align: "center",
-    //   headerClassName: "super-app-theme--header",
     //   renderHeader: (params) => (
-    //     <strong className={classes.tablehead}>{"Total days of present"}</strong>
-    //   ),
+    //     <strong className={classes.tablehead}>{b}</strong>)
     // },
+
+
   ];
 
   return (
@@ -205,9 +198,7 @@ function Consolidated() {
               size="small"
               label="To Date"
               value={formValues.todate}
-              onChange={(value) =>
-                handleFormValues({ target: { name: "todate", value: value } })
-              }
+              onChange={(value) => handleFormValues({ target: { name: "todate", value: value } })}
               renderInput={(params) => <TextField size="small" {...params} />}
             />
           </LocalizationProvider>

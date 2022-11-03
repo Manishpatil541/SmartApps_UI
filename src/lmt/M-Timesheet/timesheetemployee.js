@@ -1,14 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Card,
-  Typography,
-  Box,
-  TextField,
-  TextareaAutosize
-} from "@mui/material";
 import LeaveService from "../Timesheet/TimesheetService";
-import Chip from "@mui/material/Chip";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import moment from "moment";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -17,16 +8,21 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+
+import styles from "./ManagerTimsheet.module.css"
 export default function Timesheetemployee() {
-  const LeaveServices = new LeaveService();
+  const timesheetService = new LeaveService();
 
   const [applyTimeSheet, setApplyTimeSheet] = useState([]);
 
   useEffect(() => {
-    LeaveServices.getTimesheet()
+
+    timesheetService.getTimesheet()
+
       .then(res => setApplyTimeSheet(res))
       .catch(err => console.error(err));
   }, []);
+
 
 
 
@@ -75,57 +71,48 @@ export default function Timesheetemployee() {
   const mondayConverted9 = moment(monday9).format("YYYY-MM-DD");
 
 
-
-  let id, name = [];
-  let total = [],
-    length,
-    startdate = [],
-    getHours = [],
-    total1 = [],
-    total2 = [],
-    total3 = [];
+  let uniqueid = [...new Set(applyTimeSheet.map(item => item.employee_id))];
 
 
 
-  startdate = applyTimeSheet.map(start_date => {
-    return start_date.week_startd_date;
-  });
+ 
 
-  name = applyTimeSheet.map(name => {
-    return name.employee_name;
-  });
-  const uniqueArray = [...new Set(name)]
-  // console.log(uniqueArray)
-
-   
-  applyTimeSheet.map((hours, index) => {
+  let getHours = [], total = [];
 
 
-    getHours = hours.timesheet_data.map(value => {
-      return value.entry_hour
-    });
+  const entryHours = (data) => {
+    let found = applyTimeSheet.find((d) => d.employee_id === data);
 
-    //console.log(index, getHours, hours.employee_name, hours.week_startd_date)
 
-    if (hours.week_startd_date === mondayConverted3) {
-      total = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
-     // console.log("total", total)
+
+    if (found) {
+      applyTimeSheet.map((hours) => {
+        getHours = hours.timesheet_data.map(value => {
+          return value.entry_hour
+        });
+
+
+        total = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+
+      })
+      return total;
     }
-    if (hours.week_startd_date === mondayConverted2) {
-      total1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
-      //console.log("total1", total1)
-    }
-    if (hours.week_startd_date === mondayConverted1) {
-      total2 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
-      //console.log("total1", total2)
-    }
-  });
 
 
-  const isvalid = startdate.some((date) => date === mondayConverted)
-  const isvalid1 = startdate.some((date) => date === mondayConverted1)
-  const isvalid2 = startdate.some((date) => date === mondayConverted2)
-  const isvalid3 = startdate.some((date) => date === mondayConverted3)
+
+    return "";
+  };
+
+  const getName = (data) => {
+    let found = applyTimeSheet.find((d) => d.employee_id === data);
+    if (found) {
+      return found["employee_name"];
+    }
+    return "";
+  };
+
+
+
   return (
     <div>
       <TableContainer
@@ -135,162 +122,67 @@ export default function Timesheetemployee() {
         <Table>
           <TableHead>
             <TableRow style={{ backgroundColor: "#eceff1" }}>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p> Employee ID</p>
+              <TableCell align="center"  >
+                <p className={styles.tablecell}> Employee ID</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>Employee Name</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>Employee Name</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted9}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted9}</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted8}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted8}</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted7}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted7}</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted6}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted6}</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted5}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted5}</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted4}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted4}</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted3}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted3}</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted2}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted2}</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted1}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted1}</p>
               </TableCell>
-              <TableCell
-                align="center"
-                sx={{
-                  fontWeight: "600",
-                  color: "black",
-                  fontSize: "16px",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                <p>{mondayConverted}</p>
+              <TableCell align="center">
+                <p className={styles.tablecell}>{mondayConverted}</p>
               </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
 
-            {uniqueArray.map(name => {
+            {uniqueid.map(values => {
+
               return (<>
                 <TableRow>
+                  <TableCell>{values}</TableCell>
+                  <TableCell> {getName(values)}  </TableCell>
                   <TableCell></TableCell>
-                  <TableCell>{name}</TableCell>
-                  <TableCell>0</TableCell>
-                  <TableCell>0</TableCell>
-                  <TableCell>0</TableCell>
-                  <TableCell>0</TableCell>
-                  <TableCell>0</TableCell>
-                  <TableCell>0</TableCell>
-                  {isvalid3 && <TableCell>{total} </TableCell>}
-
-                  {isvalid2 && <TableCell>{total1} </TableCell>}
-                  {isvalid1 && <TableCell>{total2} </TableCell>}
-                  <TableCell>0 </TableCell>
+                  <TableCell></TableCell>
+                  <TableCell></TableCell>
+                  <TableCell></TableCell>
+                  <TableCell></TableCell>
+                  <TableCell></TableCell>
+                  <TableCell> </TableCell>
+                  <TableCell></TableCell>
+                  <TableCell></TableCell>
+                  <TableCell>{entryHours(values)}</TableCell>
 
                 </TableRow>
               </>)
             })}
+
 
           </TableBody>
         </Table>
@@ -298,3 +190,36 @@ export default function Timesheetemployee() {
     </div>
   );
 }
+
+  // applyTimeSheet.map((hours, index) => {
+  //   getHours = hours.timesheet_data.map(value => {
+  //     return value.entry_hour
+  //   });
+  //   console.log(getHours)
+
+  //   // console.log(index, getHours, hours.employee_name, hours.week_startd_date)
+
+  //   if (hours.week_startd_date === mondayConverted && hours.employee_name==="Raju") {
+  //     total = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+  //     //  console.log("total", total)
+  //   }
+  //   if (hours.week_startd_date === mondayConverted1 && hours.employee_name==="Raju") {
+  //     total1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+  //     // console.log("total1", total1)
+  //   }
+  //   if (hours.week_startd_date === mondayConverted3 && hours.employee_name==="Raju") {
+  //     total2 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+  //    console.log("total1", total2)
+  //   }
+
+  //   if (hours.week_startd_date === mondayConverted1 && hours.employee_name==="jnanesh") {
+  //     total4 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+  //      console.log("total", total4)
+  //   }
+  // });
+
+
+  // const isvalid = startdate.some((date) => date === mondayConverted)
+  // const isvalid1 = startdate.some((date) => date === mondayConverted1)
+  // const isvalid2 = startdate.some((date) => date === mondayConverted3)
+  // const isvalid3 = startdate.some((date) => date === mondayConverted4)

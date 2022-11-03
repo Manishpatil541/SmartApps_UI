@@ -243,9 +243,9 @@ export default function Applycompoffhistory() {
     return (
       <GridToolbarContainer>
 
-        {/* <GridToolbarColumnsButton style={{position:"relative",left:" ",backgroundColor:"#6366f1",color:"white"}}/> */}
-        <GridToolbarFilterButton style={{backgroundColor: "#6366f1", color: "white" }} />
-        <GridToolbarExport style={{ position: "relative", left: "1090px", backgroundColor: "#6366f1", color: "white" }} />
+        <GridToolbarColumnsButton style={{   backgroundColor: "#6366f1", color: "white" }} />
+        <GridToolbarFilterButton style={{ position: "relative", left: "10px ",backgroundColor: "#6366f1", color: "white" }} />
+        <GridToolbarExport style={{ position: "relative", left: "990px", backgroundColor: "#6366f1", color: "white" }} />
       </GridToolbarContainer>
     );
   }

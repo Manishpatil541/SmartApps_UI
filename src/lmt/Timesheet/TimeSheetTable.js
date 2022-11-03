@@ -65,7 +65,7 @@ const TimeSheetTable = () => {
     activity: { choices: [] },
     status: { choices: [] },
   });
-   console.log(options.project_id)
+  console.log(options.project_id)
   let mon = new Date(weeks);
 
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
@@ -90,8 +90,8 @@ const TimeSheetTable = () => {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date:  "2022-10-03",
-      week_end_date:   "2022-10-09",
+      week_startd_date: "2022-11-01",
+      week_end_date: "2022-11-08",
       timesheet_data: [],
     },
   ];
@@ -1016,8 +1016,8 @@ const TimeSheetTable = () => {
                       value={
                         element.startdate
                           ? new Date(element.startdate)
-                              .toISOString()
-                              .split(".")[0]
+                            .toISOString()
+                            .split(".")[0]
                           : null
                       }
                       onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1038,8 +1038,8 @@ const TimeSheetTable = () => {
                       value={
                         element.enddate
                           ? new Date(element.enddate)
-                              .toISOString()
-                              .split(".")[0]
+                            .toISOString()
+                            .split(".")[0]
                           : null
                       }
                       onChange={(e) => handleTimesheetWeekChange(index, e)}
