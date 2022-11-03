@@ -10,19 +10,16 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { bottom } from "@popperjs/core";
 import moment from "moment";
 
-let totaldays;
 const hrservice = new HRService();
 
 const initial_values = {
   fromdate: null,
   todate: null,
-  name: "",
 };
 function Consolidated() {
   const [formValues, setFormvalues] = useState(initial_values);
   const [sheet, setSheet] = useState([]);
 
-  console.log(formValues);
   const handleFormValues = (e) => {
     setFormvalues({
       ...formValues,
@@ -40,6 +37,8 @@ function Consolidated() {
       .catch((err) => console.error(err));
   }
 
+  
+
   const headers = [
     { label: "id", key: "id" },
     { label: "employee_id", key: "employee_id" },
@@ -51,23 +50,12 @@ function Consolidated() {
     filename: "Clue_Mediator_Report.csv",
   };
 
-  const students = [1,"employee_name", "Subject", "Marks", "sd", "df", "t"];
-
-   
-
   const data = sheet.map((person) => {
-    if (person.entry_hour > 0) {
-      totaldays = 1
-    }
-    else {
-      totaldays = 0
-    }
-
     return {
       ...person,
-      totaldays,
     };
   });
+  console.log("data",data)
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
@@ -76,16 +64,39 @@ function Consolidated() {
       var arr = [], dt = new Date(start);
       dt <= new Date(end);
       dt.setDate(dt.getDate() + 1)
-    ) {
+    )
+     {
       arr.push(new Date(dt));
     }
     return arr;
   };
   var daylist = getDaysArray(new Date(date), new Date(date1));
   const b = daylist.map((v) => {
-    return  moment(v).format("YYYY-MM-DD");
+    return moment(v).format("YYYY-MM-DD");
   });
 
+  let Entryhour;
+  const CUSTOM_COLUMNS = b.map((item) => {
+    sheet.map((person)=>{
+      Entryhour=person.entry_hour
+      console.log("person",person)
+
+    })
+    console.log('Entryhour',Entryhour)
+    
+    return {
+      width: 180,
+      field:item ,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: () => {
+        return  <strong className={classes.tablehead}>{item}</strong>;
+      },
+    };
+  });
+
+  console.log("Custom_column", CUSTOM_COLUMNS);
   const columns = [
     {
       field: "id",
@@ -98,11 +109,11 @@ function Consolidated() {
       ),
     },
     {
-      field:"employee_id",
+      field: "employee_id",
       width: 180,
       headerAlign: "center",
       align: "center",
-     headerClassName: "super-app-theme--header",
+      headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Employee ID"}</strong>
       ),
@@ -127,17 +138,8 @@ function Consolidated() {
         <strong className={classes.tablehead}>{"Employee Branch"}</strong>
       ),
     },
+    ...CUSTOM_COLUMNS,
 
-    {
-      field: '',
-      width: 400,
-      headerAlign: "center",
-      align: "center",
-
-      renderHeader: (params) => (
-         <strong className={classes.tablehead}>{b}</strong>
-      ),
-    },
     // {
     //   field: "entry_date",
     //   width: 180,
@@ -146,16 +148,6 @@ function Consolidated() {
     //   headerClassName: "super-app-theme--header",
     //   renderHeader: (params) => (
     //     <strong className={classes.tablehead}>{"Entry date"}</strong>
-    //   ),
-    // },
-    // {
-    //   field: "totaldays",
-    //   width: 280,
-    //   headerAlign: "center",
-    //   align: "center",
-    //   headerClassName: "super-app-theme--header",
-    //   renderHeader: (params) => (
-    //     <strong className={classes.tablehead}>{"Total days of present"}</strong>
     //   ),
     // },
   ];
@@ -208,7 +200,7 @@ function Consolidated() {
         </Grid>
 
         {/* <CSVLink {...csvreport}> */}
-        <Button
+        {/* <Button
           variant="outlined"
           // onClick={addColumn}
           sx={{
@@ -223,10 +215,10 @@ function Consolidated() {
           Download
         </Button>
         {/* </CSVLink> */}
-      </Box>
+      </Box> 
 
       <DataGrid
-        sx={{}}
+        sx={{height: 350}}
         rows={data}
         columns={columns}
         pageSize={10}
