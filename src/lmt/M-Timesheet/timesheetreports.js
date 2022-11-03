@@ -21,6 +21,8 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import TableRow from "@mui/material/TableRow";
 import LeaveService from "./ManagerServicePage";
 import TableBody from "@mui/material/TableBody";
+import Fuse from "fuse.js";
+// import SearchBar from "material-ui-search-bar";
 
 const leaveService = new LeaveService();
 
@@ -38,9 +40,12 @@ export default function Timesheetreports() {
   const [startDate, setStartDate] = React.useState(null);
   const [toDate, setToDate] = React.useState(null);
   const [filteredTimeSheetData, setfilteredData] = React.useState([]);
+  const [filterValue, setFilterValue] = React.useState("");
+  const [query, setQuery] = React.useState("");
+  const [searched, setSearched] = React.useState("");
+  const [rows, setRows] = React.useState(timeSheetData);
 
-  console.log(filteredTimeSheetData, "kff");
-
+  console.log(timeSheetData);
   const handleChange = (event) => {
     setAge(event.target.value);
   };
@@ -48,6 +53,53 @@ export default function Timesheetreports() {
   const getTimesheet = () => {
     leaveService.getTimesheet().then((data) => setTimeSheetData(data));
   };
+
+  const handleFilter = (e) => {
+    console.log(e.target.value, "kk");
+    if (e.target.value == "") {
+      setFilterValue(e.target.value);
+    } else {
+      const result =
+        timeSheetData.length > 0
+          ? timeSheetData.filter((item) =>
+              item.project_id.includes(e.target.value)
+            )
+          : "";
+      setTimeSheetData(result);
+    }
+  };
+
+  const fuse = new Fuse(filteredTimeSheetData, {
+    keys: ["project_id"],
+  });
+
+  const results = fuse.search(query);
+  const searchResults = query
+    ? results.map((character) => character.item)
+    : filteredTimeSheetData;
+
+  function hadleOnSearch({ currentTarget }) {
+    setQuery(currentTarget.value);
+  }
+
+  const handleFilterDate = () => {
+    let _filteredData = timeSheetData;
+    if (startDate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.week_startd_date).isAfter(dayjs(startDate))
+      );
+    }
+    if (toDate) {
+      _filteredData = _filteredData.filter((item) =>
+        dayjs(item.week_startd_date).isBefore(dayjs(toDate) + 1)
+      );
+    }
+    setfilteredData(_filteredData);
+  };
+
+  React.useEffect(() => {
+    handleFilterDate();
+  }, [timeSheetData, startDate, toDate]);
 
   const [options, setOptions] = React.useState({
     supervisor: { choices: [] },
@@ -70,43 +122,13 @@ export default function Timesheetreports() {
     getOptions();
   }, []);
 
-  const handleFilterDate = () => {
-    let _filteredData = timeSheetData;
-    if (startDate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.week_startd_date).isAfter(dayjs(startDate))
-      );
-    }
-    if (toDate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.week_startd_date).isBefore(dayjs(toDate) + 1)
-      );
-    }
-    setfilteredData(_filteredData);
-  };
-
-  React.useEffect(() => {
-    handleFilterDate();
-  }, [timeSheetData, startDate, toDate]);
+ 
 
   React.useEffect(() => {
     getTimesheet();
   }, []);
 
   const label = { inputProps: { "aria-label": "Checkbox demo" } };
-
-  const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
-    const getDay = (datestring) => {
-      let d = new Date(datestring);
-      let dayName = d.toString().split(" ")[0];
-      return dayName;
-    };
-    let found = data.find((d) => getDay(d[searchKey]) === searchValue);
-    if (found) {
-      return found[getKey];
-    }
-    return "";
-  };
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -119,12 +141,16 @@ export default function Timesheetreports() {
     },
   };
 
-  const getColor = (data = [], searchKey, searchValue, getKey) => {
-    const getDay = (datestring) => {
-      let d = new Date(datestring);
-      let dayName = d.toString().split(" ")[0];
-      return dayName;
-    };
+  const requestSearch = (searchedVal) => {
+    const filteredRows = timeSheetData.filter((row) => {
+      return row.name.toLowerCase().includes(searchedVal.toLowerCase());
+    });
+    setRows(filteredRows);
+  };
+
+  const cancelSearch = () => {
+    setSearched("");
+    requestSearch(searched);
   };
 
   return (
@@ -167,26 +193,15 @@ export default function Timesheetreports() {
           </Grid>
 
           <Grid item xs={12} sm={8} lg={2.2} xl={1.8}>
-            {/* <InputLabel sx={{ color: "#000000" }}  id="demo-simple-select-label"> Employee Grade</InputLabel> */}
-            <FormControl size="small">
-              <InputLabel
-                sx={{ color: "#000000" }}
-                id="demo-simple-select-label"
-              >
-                Select Project
-              </InputLabel>
-              <Select
-                labelId="demo-simple-select-label"
-                sx={{ width: "180px", height: "35px" }}
-                id="demo-simple-select"
-                value={age}
-                label="Employee"
-                size="small"
-                onChange={handleChange}
-              >
-                <MenuItem value={10}>Smart Apps</MenuItem>
-              </Select>
-            </FormControl>
+            <TextField
+              id="outlined-basic"
+              label="Search Project..."
+              variant="outlined"
+              size="small"
+              onChange = {(e) => handleFilter(e)}
+            >
+            </TextField>
+           
           </Grid>
 
           <Grid item xs={12} sm={8} lg={2.2} xl={1.8}>
@@ -293,12 +308,7 @@ export default function Timesheetreports() {
                 >
                   Date
                 </TableCell>
-                <TableCell
-                  align="left"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                >
-                  Day
-                </TableCell>
+
                 <TableCell
                   align="left"
                   sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
@@ -328,14 +338,19 @@ export default function Timesheetreports() {
                   align="left"
                   sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                 >
-                  Entry Description
+                  Activity
                 </TableCell>
-
                 <TableCell
                   align="left"
                   sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
                 >
-                  Activities
+                  Day
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                >
+                  Description
                 </TableCell>
                 <TableCell
                   align="left"
@@ -346,22 +361,56 @@ export default function Timesheetreports() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {filteredTimeSheetData.map((data, index) => (
-                <TableRow>
+              {searchResults.map((data, index) => (
+                <TableRow key={index}>
                   <TableCell align="left"> {data.week_startd_date}</TableCell>
-                  <TableCell align="left"> {data.employee_name}</TableCell>
-                  <TableCell align="left">{data.id}</TableCell>
-                  <TableCell align="left">{data.approval_status}</TableCell>
+                  {/* <TableCell align="left">  </TableCell> */}
+                  <TableCell align="left">{data.project_id}</TableCell>
+                  <TableCell align="left">{data.project_id}</TableCell>
                   <TableCell align="left">{data.project_part_id}</TableCell>
                   <TableCell align="left">{data.employee_name}</TableCell>
-                  <TableCell align="left">{data.approval_status}</TableCell>
                   <TableCell align="left">{data.activity}</TableCell>
-                  {data.timesheet_data.map((c, i) => (
+                  <TableCell>
+                    <Table>
+                      <TableBody>
+                        {data.timesheet_data.map((c, i) => (
+                          <TableRow key={i}>
+                            <TableCell align="left">{c.entry_date}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </TableCell>
+                  <TableCell>
+                    <Table>
+                      <TableBody>
+                        {data.timesheet_data.map((c, i) => (
+                          <TableRow key={i}>
+                            <TableCell align="left">
+                              {c.entry_description}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </TableCell>
+                  <TableCell>
+                    <Table>
+                      <TableBody>
+                        {data.timesheet_data.map((c, i) => (
+                          <TableRow key={i}>
+                            <TableCell align="left"> {c.entry_hour}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </TableCell>
+                  {/* {data.timesheet_data.map((c, i) => (
                     <TableRow key={i}>
                       <TableCell align="left"> {c.entry_description}</TableCell>
                       <TableCell align="left"> {c.entry_hour}</TableCell>
                     </TableRow>
-                  ))}
+                  ))} */}
                 </TableRow>
               ))}
             </TableBody>
