@@ -275,7 +275,6 @@ const todate1 = new Date(formik.values.toDate);
 const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
 const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
  
- let id=80
   const handleSubmit = () => {
     formik.handleSubmit();
 

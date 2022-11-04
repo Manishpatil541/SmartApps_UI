@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { connect } from "react-redux";
 import { styled, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -20,7 +20,6 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { useNavigate, Outlet } from "react-router-dom";
 import InputLabel from '@mui/material/InputLabel';
-import { useState, useEffect } from "react";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import Collapse from "@mui/material/Collapse";
@@ -35,7 +34,7 @@ import Select from "@mui/material/Select";
 import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight";
 import Header from "../../login/frontPageHeader";
 import { UserContext } from "../../providers/UserProvider";
- 
+
 const drawerWidth = 300;
 const top = 81;
 const backgroundColor = "#fafafa";
@@ -77,10 +76,11 @@ const ButtonAppBar = () => {
   const [open1, setOpen1] = useState(false);
   const [open2, setOpen2] = useState(false);
   const [open3, setOpen3] = useState(false);
-
-  const user = React.useContext(UserContext);
+  const [color, setColorleaves] = useState(null);
+  const [textColor, setTextColor] = useState("black");
+  const user = useContext(UserContext);
   const navigate = useNavigate();
-
+ 
   const handleDrawerOpen = () => {
     setOpen(!open);
   };
@@ -98,6 +98,10 @@ const ButtonAppBar = () => {
     setOpen3(!open3);
   };
 
+  const colors = () => {
+    setColorleaves("black")
+    setTextColor("white")
+  }
   return (
     <>
 
@@ -118,9 +122,7 @@ const ButtonAppBar = () => {
           label=" "
 
         >
-          <MenuItem value={10} onClick={() => navigate("/")}>
-            HOME PAGE
-          </MenuItem>
+
           <MenuItem value={20} onClick={() => navigate("/crm")}>
             CRM
           </MenuItem>
@@ -132,7 +134,7 @@ const ButtonAppBar = () => {
           </MenuItem>
         </Select>
       </IconButton>
-       
+
       <Box sx={{ display: "flex" }}>
         <CssBaseline />
         <Button
@@ -205,7 +207,7 @@ const ButtonAppBar = () => {
               </ListItemButton>
             </ListItem>
             <Collapse in={open1} timeout="auto" unmountOnExit>
-              <ListItem disablePadding>
+              <ListItem disablePadding onClick={colors} style={{ backgroundColor: `${color}`, color: `${textColor}` }}>
                 <ListItemButton onClick={() => navigate("/lmt/createLeaves")}>
                   <ListItemIcon></ListItemIcon>
                   <ListItemText
@@ -214,7 +216,7 @@ const ButtonAppBar = () => {
                   />
                 </ListItemButton>
               </ListItem>
-              <ListItem disablePadding>
+              <ListItem disablePadding    >
                 <ListItemButton onClick={() => navigate("/lmt/compoff")}>
                   <ListItemIcon></ListItemIcon>
                   <ListItemText

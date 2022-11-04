@@ -29,60 +29,60 @@ function Header({ logout, isAuthenticated, user }) {
 
   const items = isAuthenticated
     ? [
-        {
-          label: profileImage ? (
-            <Avatar image={profileImage} shape="circle" />
-          ) : (
+      {
+        label: profileImage ? (
+          <Avatar image={profileImage} shape="circle" />
+        ) : (
             <Avatar
               icon="pi pi-user"
               style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
               shape="circle"
             />
           ),
-          items: [
-           
-            {
-              label: "Profile",
-              icon: "pi pi-user",
-              command: () => navigate("/crm/profile"),
-            },
-            {
-              label: "Change Password",
-              icon: "pi pi-key",
-              command: () => navigate("/crm/change_password"),
-            },
-            {
-              label: "Log Out",
-              icon: "pi pi-power-off",
-              command: () => logout(),
-            },
-            
-          ],
-        
-        },
-      ]
+        items: [
+
+          {
+            label: "Profile",
+            icon: "pi pi-user",
+            command: () => navigate("/crm/profile"),
+          },
+          {
+            label: "Change Password",
+            icon: "pi pi-key",
+            command: () => navigate("/crm/change_password"),
+          },
+          {
+            label: "Log Out",
+            icon: "pi pi-power-off",
+            command: () => logout(),
+          },
+
+        ],
+
+      },
+    ]
     : // not authenticated show only forgot password link
-      [
-        {
-          label: "Forgot Password",
-          command: () => navigate("/reset-password"),
-        },
-      ];
+    [
+      {
+        label: "Forgot Password",
+        command: () => navigate("/reset-password"),
+      },
+    ];
 
   const start = (
     <>
-    <div style={{ width: 400 , }}>
-      <img
-        alt="logo"
-        src={logo}
-        height="40"
-        width="70"
-        id="header-logo"
-        className="mr-2"
+      <div style={{ width: 400, }}>
+        <img
+          alt="logo"
+          src={logo}
+          height="40"
+          width="70"
+          id="header-logo"
+          className="mr-2"
         ></img>
-      <Link
-        className="nav-bar-link" to="/">
-        SMART ENOVATIONS
+        <Link
+          className="nav-bar-link" to="/">
+          Smart Enovations
       </Link>
       </div>
     </>
@@ -90,8 +90,8 @@ function Header({ logout, isAuthenticated, user }) {
 
 
   return (
-    <div  className="nav-bar"  >
-      <Menubar   model={items} start={start} />
+    <div className="nav-bar"  >
+      <Menubar model={items} start={start} />
     </div>
   );
 }

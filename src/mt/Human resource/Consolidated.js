@@ -37,35 +37,47 @@ function Consolidated() {
       .catch((err) => console.error(err));
   }
 
-  
-
-  const headers = [
-    { label: "id", key: "id" },
-    { label: "employee_id", key: "employee_id" },
-  ];
-
-  const csvreport = {
-    data: sheet,
-    headers: headers,
-    filename: "Clue_Mediator_Report.csv",
-  };
-
-  const data = sheet.map((person) => {
-    return {
-      ...person,
-    };
-  });
-  console.log("data",data)
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
+  // const headers = [
+  //   { label: "id", key: "id" },
+  //   { label: "employee_id", key: "employee_id" },
+  // ];
+
+  // const csvreport = {
+  //   data: sheet,
+  //   headers: headers,
+  //   filename: "Clue_Mediator_Report.csv",
+  // };
+//   const uniqueID = [...new Set(sheet.map((id) => id.employee_id))];
+//   let hours;
+// const data=uniqueID.map(id=>{
+//   sheet.filter((value)=>value.employee_id===id)
+// })
+// console.log('data',data)
+  
+
+  const uniqueID = [...new Set(sheet.map((id) => id.employee_id))];
+  console.log(uniqueID)
+  let hours;
+  const data = sheet.map((person) => {
+    if (person.entry_date === date &&  person.employee_id) {
+      hours = person.entry_hour;
+    }
+    return {
+      ...person,
+      [person.entry_date]: hours,
+    };
+  });
+
+  console.log("data",data)
   var getDaysArray = function (start, end) {
     for (
       var arr = [], dt = new Date(start);
       dt <= new Date(end);
       dt.setDate(dt.getDate() + 1)
-    )
-     {
+    ) {
       arr.push(new Date(dt));
     }
     return arr;
@@ -77,37 +89,19 @@ function Consolidated() {
 
   let Entryhour;
   const CUSTOM_COLUMNS = b.map((item) => {
-    sheet.map((person)=>{
-      Entryhour=person.entry_hour
-      console.log("person",person)
-
-    })
-    console.log('Entryhour',Entryhour)
-    
     return {
       width: 180,
-      field:item ,
+      field: item,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: () => {
-        return  <strong className={classes.tablehead}>{item}</strong>;
+        return <strong className={classes.tablehead}>{item}</strong>;
       },
     };
   });
 
-  console.log("Custom_column", CUSTOM_COLUMNS);
   const columns = [
-    {
-      field: "id",
-      width: 180,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"ID"}</strong>
-      ),
-    },
     {
       field: "employee_id",
       width: 180,
@@ -117,7 +111,9 @@ function Consolidated() {
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Employee ID"}</strong>
       ),
+   
     },
+
     {
       field: "employee_name",
       width: 180,
@@ -145,7 +141,6 @@ function Consolidated() {
     //   width: 180,
     //   headerAlign: "center",
     //   align: "center",
-    //   headerClassName: "super-app-theme--header",
     //   renderHeader: (params) => (
     //     <strong className={classes.tablehead}>{"Entry date"}</strong>
     //   ),
@@ -215,10 +210,10 @@ function Consolidated() {
           Download
         </Button>
         {/* </CSVLink> */}
-      </Box> 
+      </Box>
 
       <DataGrid
-        sx={{height: 350}}
+        sx={{ height: 350 }}
         rows={data}
         columns={columns}
         pageSize={10}

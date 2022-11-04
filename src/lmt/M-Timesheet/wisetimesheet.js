@@ -1,141 +1,291 @@
-import React from 'react'
-import { Select, TextareaAutosize, TextField } from "@mui/material";
-import { useState } from "react";
-import Button from "@mui/material/Button";
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import Card from "@mui/material/Card";
-import Chip from "@mui/material/Chip";
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
-import { InputLabel } from '@mui/material';
-import { styled } from '@mui/material/styles';
-import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
-import MenuItem from "@mui/material/MenuItem";
-import { Container, TableContainer, TableHead, FormControl } from "@mui/material";
-import Wisehistory from './wisehistory'
-
+import React, { useState, useEffect } from "react";
+import LeaveService from "../Timesheet/TimesheetService";
+import moment from "moment";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+ 
 export default function Wisetimesheet() {
-  const [age, setAge] = React.useState('');
+    const LeaveServices = new LeaveService();
 
-  const handleChange1 = (event) => {
-      setAge(event.target.value);
-  };
+    const [applyTimeSheet, setApplyTimeSheet] = useState([]);
+
+    useEffect(() => {
+        LeaveServices.getTimesheet()
+            .then(res => setApplyTimeSheet(res))
+            .catch(err => console.error(err));
+    }, []);
 
 
-  const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-    ...theme.typography.body2,
-    padding: theme.spacing(1),
-    textAlign: 'center',
-    color: theme.palette.text.secondary,
-}));
+
+    let monday, monday1, monday2, monday3, monday4, monday5, monday6, monday7, monday8, monday9;
+
+    const today = new Date();
+
+    const first = today.getDate() - today.getDay() + 1;
+    monday = new Date(today.setDate(first));
+    const mondayConverted = moment(monday).format("YYYY-MM-DD");
+
+    const first1 = today.getDate() - today.getDay() - 6;
+    monday1 = new Date(today.setDate(first1));
+    const mondayConverted1 = moment(monday1).format("YYYY-MM-DD");
+
+    const first2 = today.getDate() - today.getDay() - 6;
+    monday2 = new Date(today.setDate(first2));
+    const mondayConverted2 = moment(monday2).format("YYYY-MM-DD");
+
+    const first3 = today.getDate() - today.getDay() - 6;
+    monday3 = new Date(today.setDate(first3));
+    const mondayConverted3 = moment(monday3).format("YYYY-MM-DD");
+
+    const first4 = today.getDate() - today.getDay() - 6;
+    monday4 = new Date(today.setDate(first4));
+    const mondayConverted4 = moment(monday4).format("YYYY-MM-DD");
+
+    const first5 = today.getDate() - today.getDay() - 6;
+    monday5 = new Date(today.setDate(first5));
+    const mondayConverted5 = moment(monday5).format("YYYY-MM-DD");
+
+    const first6 = today.getDate() - today.getDay() - 6;
+    monday6 = new Date(today.setDate(first6));
+    const mondayConverted6 = moment(monday6).format("YYYY-MM-DD");
+
+    const first7 = today.getDate() - today.getDay() - 6;
+    monday7 = new Date(today.setDate(first7));
+    const mondayConverted7 = moment(monday7).format("YYYY-MM-DD");
+
+    const first8 = today.getDate() - today.getDay() - 6;
+    monday8 = new Date(today.setDate(first8));
+    const mondayConverted8 = moment(monday8).format("YYYY-MM-DD");
+
+    const first9 = today.getDate() - today.getDay() - 6;
+    monday9 = new Date(today.setDate(first9));
+    const mondayConverted9 = moment(monday9).format("YYYY-MM-DD");
+
+
+
+    let name = [],
+        total = [],
+        startdate = [],
+        getHours = [],
+        total1 = [],
+        total2 = [],
+        total3 = [];
+
+
+
+    startdate = applyTimeSheet.map(start_date => {
+        return start_date.week_startd_date;
+    });
+
+    name = applyTimeSheet.map(name => {
+        return name.employee_name;
+    });
+    const uniqueArray = [...new Set(name)]
+
+
+
+    applyTimeSheet.map((hours, index) => {
+
+
+        getHours = hours.timesheet_data.map(value => {
+            return value.entry_hour
+        });
+
+        // console.log(index, getHours, hours.employee_name, hours.week_startd_date)
+
+        if (hours.week_startd_date === mondayConverted) {
+            total = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+            // console.log("total", total)
+        }
+        if (hours.week_startd_date === mondayConverted1) {
+            total1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+            // console.log("total1", total1)
+        }
+        if (hours.week_startd_date === mondayConverted3) {
+            total2 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+            // console.log("total1", total2)
+        }
+    });
+
+
+    const isvalid = startdate.some((date) => date === mondayConverted)
+    const isvalid1 = startdate.some((date) => date === mondayConverted1)
+    const isvalid2 = startdate.some((date) => date === mondayConverted3)
+    const isvalid3 = startdate.some((date) => date === mondayConverted4)
 
     return (
-        <div>
-            {/* <Chip
-              label="Employee wise sheet"
-              variant="outlined"
-              style={{
-                position:"relative",
-                left:"530px",
-                width: "340px",
-                marginBottom: "10px",
-                fontSize: "20px",
-                fontWeight: "600",
-                // backgroundColor:"#056449"
-              }}
-            /> */}
-              <Box sx={{ flexGrow: 1,top:"50px",position:"relative"}}>
-                <Grid container spacing={2} className="text1">
-                <Grid    item xs={12} sm={8}   lg={2.3} xl={1.8} sx={{position:"relative",bottom:"22px"}}>
-                      <Typography sx={{width:"220px"}}>Search Employee</Typography> 
-                        <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">First Name</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
-                            sx={{ width: "180px", height: "35px" }}
-                            id="demo-simple-select"
-                            value={age}
-                            label="First Name"
-                            size="small"
-                            onChange={handleChange1}
-                        >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
-                        </FormControl>
-                    </Grid>
-                    {/* <Grid item xs={12} sm={8} xl={2} lg={0.2} className="search1">
-            <h6 style={{position:"relative",top:"15px",right:"15px"}}>or</h6>
-        </Grid>
-                    <Grid    item xs={12} sm={8}   lg={2} xl={1.5} >
-                      {/* <Typography>Search Employee</Typography>  */}
-                        {/* <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">Employee ID</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
-                            sx={{ width: "180px", height: "35px" }}
-                            id="demo-simple-select"
-                            value={age}
-                            label="Employee ID"
-                            size="small"
-                            onChange={handleChange1}
-                        >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
-                        </FormControl>
-                    </Grid>  */}
+        < >
+            <TableContainer
+                component={Paper}
+                style={{ marginTop: "80px", position: "relative", right: "100px" }}
+            >
+                <Table>
+                    <TableHead>
+                        <TableRow style={{ backgroundColor: "#eceff1" }}>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p> Employee ID</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>Employee Name</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted9}</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted8}</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted7}</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted6}</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted5}</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted4}</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted3}</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted2}</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted1}</p>
+                            </TableCell>
+                            <TableCell
+                                align="center"
+                                sx={{
+                                    fontWeight: "600",
+                                    color: "black",
+                                    fontSize: "16px",
+                                    whiteSpace: "nowrap"
+                                }}
+                            >
+                                <p>{mondayConverted}</p>
+                            </TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
 
-                    <Grid    item xs={12} sm={8}   lg={2.3} xl={1.8} >
-                        <FormControl size="small">
-                        <InputLabel sx={{ color: "#000000", }}  
-                         id="demo-simple-select-label">Select Employee</InputLabel>
-                        <Select
-                            labelId="demo-simple-select-label"
-                            sx={{ width: "180px", height: "35px" }}
-                            id="demo-simple-select"
-                            value={age}
-                            label=" Select Employee"
-                            onChange={handleChange1}
-                        >
-                            <MenuItem value={10}>HR</MenuItem>
-                            <MenuItem value={20}>User</MenuItem>
-                            <MenuItem value={30}>Delivery Head</MenuItem>
-                            <MenuItem value={30}>Admin HR</MenuItem>
-                        </Select>
-                        </FormControl>
-                    </Grid>
+                        {uniqueArray.map(name => {
+                            return (<>
+                                <TableRow>
+                                    <TableCell></TableCell>
+                                    <TableCell>{name}</TableCell>
+                                    <TableCell>0</TableCell>
+                                    <TableCell>0</TableCell>
+                                    <TableCell>0</TableCell>
+                                    <TableCell>0</TableCell>
+                                    <TableCell>0</TableCell>
+                                    <TableCell>0</TableCell>
+                                    {isvalid2 && <TableCell>{total2} </TableCell>}
+                                    <TableCell>0</TableCell>
+                                    {isvalid1 && <TableCell>{total1} </TableCell>}
+                                    {isvalid && <TableCell>{total} </TableCell>}
 
-                    
-                    
-                    <Grid item xs={12} sm={8} xl={0.8} lg={1} className="button">
-                        <Button style={{backgroundColor: "#20ad96",
-                        color:"white",}}>Search</Button>
-                      
-                        </Grid>
-                        {/* <div style={{top:"60px",position:"relative",right:"450px"}}>
-                        <FormControlLabel control={<Checkbox defaultChecked />} label="Include Inactive Employees" />
-                        </div> */}
-                </Grid>
+                                </TableRow>
+                            </>)
+                        })}
 
-                
-            </Box>
-            
-            <Wisehistory/>
-        </div>
-    )
+                    </TableBody>
+                </Table>
+            </TableContainer>
+        </ >
+    );
 }
-
-
-
-

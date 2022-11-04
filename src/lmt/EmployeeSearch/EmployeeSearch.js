@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import EmployeeSearchService from "./EmployeeSearchService";
-import { Select, Typography, Box, TextField, IconButton } from "@mui/material";
+import { Select, Typography, Box, TextField, IconButton, Autocomplete } from "@mui/material";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import classes from "./Employee.module.css";
 const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
   const [searchField, setSearchField] = useState("");
@@ -21,7 +22,9 @@ function EmpolyeeSearch() {
     setSearchField(e.target.value);
   };
 
+
   const result = empolyeeSearch.filter((user) => user.username.startsWith(searchField))
+
   return (
 
     <div>
@@ -35,13 +38,7 @@ function EmpolyeeSearch() {
 
       </IconButton>
 
-      <Box
-        style={{
-          position: "relative",
-          top: "140px",
-          backgroundColor: "#f2f2f2"
-        }}
-      >
+      {searchField === "" ? "" : <div className={classes.card}>
         {result.map((re) => {
           return (<>
             {searchField === "" ? "" : <>
@@ -54,7 +51,8 @@ function EmpolyeeSearch() {
               <p style={{ display: "block" }}>Contact No  </p>  </>}
           </>)
         })}
-      </Box>
+      </div>}
+ 
     </div>
   );
 }
