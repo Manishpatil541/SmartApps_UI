@@ -9,6 +9,7 @@ import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { bottom } from "@popperjs/core";
 import moment from "moment";
+import dayjs from "dayjs";
 
 const hrservice = new HRService();
 
@@ -27,51 +28,47 @@ function Consolidated() {
     });
   };
 
-  useEffect(() => {
-    getList();
-  }, []);
   function getList() {
     hrservice
       .getHrDetails()
       .then((res) => setSheet(res))
       .catch((err) => console.error(err));
   }
+  
+  useEffect(() => {
+    getList();
+  }, []);
 
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
-  // const headers = [
-  //   { label: "id", key: "id" },
-  //   { label: "employee_id", key: "employee_id" },
-  // ];
+  let uniqueID = [...new Set(sheet.map((id) => id.employee_id))];
 
-  // const csvreport = {
-  //   data: sheet,
-  //   headers: headers,
-  //   filename: "Clue_Mediator_Report.csv",
-  // };
-//   const uniqueID = [...new Set(sheet.map((id) => id.employee_id))];
-//   let hours;
-// const data=uniqueID.map(id=>{
-//   sheet.filter((value)=>value.employee_id===id)
-// })
-// console.log('data',data)
+   uniqueID= uniqueID.sort((a,b)=>a-b)
+
+  // console.log('uniqueID',uniqueID)
   
+  let new_data = new Map();
 
-  const uniqueID = [...new Set(sheet.map((id) => id.employee_id))];
-  console.log(uniqueID)
+  for (let obj of sheet) {
+    new_data.set(obj.employee_id, obj);
+  }
+  let out = [...new_data.values()];
+
   let hours;
-  const data = sheet.map((person) => {
-    if (person.entry_date === date &&  person.employee_id) {
+  const data = out.map((person) => {
+
+    if (person.entry_date === date ||person.entry_date === date1  ||  person.employee_id) {
       hours = person.entry_hour;
+      console.log( "hours",hours)
     }
+ 
     return {
       ...person,
       [person.entry_date]: hours,
     };
   });
 
-  console.log("data",data)
   var getDaysArray = function (start, end) {
     for (
       var arr = [], dt = new Date(start);
@@ -87,7 +84,6 @@ function Consolidated() {
     return moment(v).format("YYYY-MM-DD");
   });
 
-  let Entryhour;
   const CUSTOM_COLUMNS = b.map((item) => {
     return {
       width: 180,
@@ -111,7 +107,6 @@ function Consolidated() {
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Employee ID"}</strong>
       ),
-   
     },
 
     {
@@ -135,16 +130,6 @@ function Consolidated() {
       ),
     },
     ...CUSTOM_COLUMNS,
-
-    // {
-    //   field: "entry_date",
-    //   width: 180,
-    //   headerAlign: "center",
-    //   align: "center",
-    //   renderHeader: (params) => (
-    //     <strong className={classes.tablehead}>{"Entry date"}</strong>
-    //   ),
-    // },
   ];
 
   return (
