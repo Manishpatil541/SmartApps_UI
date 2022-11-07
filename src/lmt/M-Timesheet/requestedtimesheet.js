@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState , useContext} from "react";
 import Box from "@mui/material/Box";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -16,6 +16,8 @@ import Checkbox from "@mui/material/Checkbox";
 import TextField from "@mui/material/TextField";
 import LeaveService from "./ManagerServicePage";
 import Button from "@mui/material/Button";
+import { ToastContext } from "../../providers/ToastProvider";
+
 
 const leaveService = new LeaveService();
 
@@ -25,10 +27,11 @@ export default function Requestedtimesheet() {
   const [compoffdetails, setCompoffDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [timeSheetData, setTimeSheetData] = React.useState([]);
+  const[managerComment, setManagerComment] = useState("")
   const [status, setStatus] = React.useState(" ");
   const [_, setIsTrue] = React.useState(false);
+  const toast = useContext(ToastContext);
 
-  console.log(selectedData , "kk");
   let filteredData = timeSheetData.filter(
     (data) => data.approval_status === "Requested"
   );
@@ -66,42 +69,23 @@ export default function Requestedtimesheet() {
     leaveService.getTimesheet().then((data) => setTimeSheetData(data));
   };
 
-  const handleAddData = (data) => {
+  //   const handleAddData = (data) => {
 
-      selectedData.push(data);
-
-};
-
-  // const handleAddData = (data) => {
-     
-  //     if (data.id) {
-  //       const objWithIdIndex = selectedData.findIndex((obj) => obj.id === data.id);
-  //       selectedData.splice(objWithIdIndex, 1);
-
-  //       return selectedData;
-  //     } else {
   //       selectedData.push(data);
-  //     }
-     
+  //   console.log(selectedData , "kk");
+
   // };
-
-  // const handleAddData = (data) => {
-  //   selectedData.map((dt) => {
-  //     if (data.id) {
-  //       const objWithIdIndex = dt.findIndex((obj) => obj.id === data.id);
-  //       dt.splice(objWithIdIndex, 1);
-
-  //       return dt;
-  //     } else {
-  //       selectedData.push(data);
-  //     }
-  //   });
-  // };
-
-
-  // React.useEffect(() => {
-  //   handleAddData();
-  // }, [selectedData]);
+  
+  function handleAddData(item) {
+    var index = selectedData.findIndex(x => x.id == item.id)
+    if (index == -1) {
+      selectedData.push(item);
+    }else {
+      selectedData.splice(index, 1);
+    }
+    console.log(selectedData)
+  }
+  
 
   React.useEffect(() => {
     getTimesheet();
@@ -109,12 +93,13 @@ export default function Requestedtimesheet() {
 
   const handleSubmit = () => {
     selectedData.map((data) => {
-      data = { ...data, approval_status: "Approved" };
+      data = { ...data, approval_status: "Approved", manager_comment:managerComment };
 
       leaveService
         .putTimesheetData(data.id, data)
         .then((res) => {
           getTimesheet();
+          toast.showSuccess("TimeSheet Approved  Succssfully !!!!");
         })
         .catch((err) => {
           console.log(err);
@@ -450,7 +435,7 @@ export default function Requestedtimesheet() {
                       >
                         <TextField
                           size="small"
-                          disabled={tuesdayColor ? "#7e57c2" : ""}
+                          // disabled={tuesdayColor ? "#7e57c2" : ""}
                           value={
                             getDataOrNull(
                               data.timesheet_data,
@@ -470,7 +455,7 @@ export default function Requestedtimesheet() {
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
 
-                            backgroundColor: tuesdayColor,
+                            // backgroundColor: tuesdayColor,
                           }}
                         />
                         <TextField
@@ -711,6 +696,8 @@ export default function Requestedtimesheet() {
                       >
                         <TextField
                           size="small"
+                          // value={ManagerComment}
+                          onChange={e => setManagerComment(e.target.value)}
                           sx={{
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
