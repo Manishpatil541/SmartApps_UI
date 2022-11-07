@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import LeaveService from "../Timesheet/TimesheetService";
+// import LeaveService from "../Timesheet/TimesheetService";
 import styles from "./ManagerTimsheet.module.css"
 import Requestedtimesheet from "./requestedtimesheet";
 import moment from "moment";
@@ -12,20 +12,24 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Button, TextField, Box, Checkbox } from "@mui/material";
 import ColorBox from "../Timesheet/ColorBox";
-
+import LeaveService from "./ManagerServicePage";
 
 export default function Timesheetemployee() {
   const timesheetService = new LeaveService();
+  const leaveService = new LeaveService();
   const [applyTimeSheet, setApplyTimeSheet] = useState([]);
   const [visible, setVisible] = useState(false);
   const [id, setId] = React.useState([]);
+  const [selectedData, setData] =useState([])
+   
 
+
+  const getTimesheet = () => {
+    leaveService.getTimesheet().then((data) => setApplyTimeSheet(data));
+  };
   useEffect(() => {
-    timesheetService.getTimesheet()
-      .then(res => setApplyTimeSheet(res))
-      .catch(err => console.error(err));
+    getTimesheet();
   }, []);
-
 
   let filteredData = applyTimeSheet.filter(
     (data) => data.approval_status === "Requested"
@@ -165,7 +169,20 @@ export default function Timesheetemployee() {
  
   const finalData  = filteredData.filter((value)=>value.employee_id===visible);
 
-   
+  const handleSubmit = () => {
+    selectedData.map((data) => {
+      data = { ...data, approval_status: "Approved" };
+
+      leaveService
+        .putTimesheetData(data.id, data)
+        .then((res) => {
+          getTimesheet();
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    });
+  };
   return (
     <div>
       <TableContainer
@@ -661,7 +678,7 @@ export default function Timesheetemployee() {
         
         
         <div style={{ justifyContent: "center" }}>
-        <Button sx={{ marginTop: "3%", marginLeft: "45%" }} variant="contained" color="success">
+        <Button  onClick={handleSubmit} sx={{ marginTop: "3%", marginLeft: "45%" }} variant="contained" color="success">
           Approve Selected
       </Button>
         <Button sx={{ marginTop: "3%", marginLeft: "45%" }} variant="contained" color="error">

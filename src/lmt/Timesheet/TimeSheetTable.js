@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState , useContext} from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -14,9 +14,13 @@ import moment from "moment";
 import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
 import { OutlinedInput } from "@mui/material";
+import { Toast } from "primereact/toast";
+import { ToastContext } from "../../providers/ToastProvider";
 import dayjs from "dayjs";
 import { connect } from "react-redux";
 import Stack from "@mui/material/Stack";
+import { useFormik } from 'formik';
+ import * as Yup from 'yup';
 import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
 import {
   LineComponent1,
@@ -57,6 +61,7 @@ const TimeSheetTable = () => {
   const [weeksOptions, setWeeksOptions] = useState([]);
   const [weeks, setWeeks] = useState("");
   const [dt, setDt] = useState([]);
+  const toast = useContext(ToastContext);
 
   const [options, setOptions] = useState({
     project_id: { choices: [] },
@@ -79,10 +84,11 @@ const TimeSheetTable = () => {
   let fridayDt = moment(friday).format("YYYY-MM-DD");
   let saturdayDt = moment(saturday).format("YYYY-MM-DD");
   let sundayDt = moment(sunday).format("YYYY-MM-DD");
-  console.log(mondayDt)
+
+  
   const INITIALDATA = [
     {
-      project_id: "",
+      project_id: " ",
       project_code_assign_id: "",
       project_part_id: "",
       activity: "",
@@ -90,8 +96,8 @@ const TimeSheetTable = () => {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date: "2022-10-17",
-      week_end_date: "2022-10-23",
+      week_startd_date: "2022-11-07",
+      week_end_date:  "2022-11-14",
       timesheet_data: [],
     },
   ];
@@ -109,7 +115,7 @@ const TimeSheetTable = () => {
 
   const [formValues, setFormValues] = useState(INITIALDATA);
 
-  console.log(formValues)
+   
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
 
@@ -165,11 +171,39 @@ const TimeSheetTable = () => {
       .catch((err) => console.error(err));
   }
 
-  const handleSubmit = (isSendForApproval = false) => {
+  const handleSubmitApproval = (isSendForApproval = false) => {
     formValues.map((data) => {
       if (isSendForApproval) {
         data = { ...data, approval_status: "Requested" };
       }
+       
+      let timeSheetData =  data.timesheet_data.length 
+      console.log(data)
+
+      if (data.id) {
+        leaveService
+          .putTimesheet(data.id, data)
+          .then((res) => {
+            getTimesheet();
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+          console.log("data ok")
+      }
+      else  {
+        toast.showError(" Fill all the fields")
+      }
+    });
+  };
+
+
+  const handleSubmit = ( ) => {
+    formValues.map((data) => {
+      // if (isSendForApproval) {
+      //   data = { ...data, approval_status: "Requested" };
+      // }
+
       if (data.id) {
         leaveService
           .putTimesheet(data.id, data)
@@ -185,6 +219,7 @@ const TimeSheetTable = () => {
           .then((res) => {
             getTimesheet();
             setTimeSheetData(res);
+            toast.showSuccess("TimeSheet Applied   Succssfully !!!!");
           })
           .catch((err) => {
             console.error(err);
@@ -509,9 +544,9 @@ const TimeSheetTable = () => {
           let foundIndex = formValue.timesheet_data.findIndex(
             (d) => d["entry_date"] === dt
           );
-
+            
           let timesheet_data = formValue.timesheet_data;
-
+           console.log(timesheet_data.length , "kk")
           if (foundIndex > -1) {
             timesheet_data[foundIndex] = {
               ...timesheet_data[foundIndex],
@@ -615,6 +650,39 @@ const TimeSheetTable = () => {
     }
     return days;
   }
+
+  const formik = useFormik({
+    initialValues: {
+      project_id: " ",
+      project_code_assign_id: "",
+      project_part_id: "",
+      activity: "",
+      status: "",
+      estimated_hour: null,
+      startdate: null,
+      enddate: null,
+      week_startd_date:  mondayDt,
+      week_end_date:   sundayDt,
+      timesheet_data: [],
+    },
+    validationSchema: Yup.object({
+      project_id: Yup.string()
+        .required('Required'),
+        project_code_assign_id: Yup.string()
+        .required('Required'),
+        project_part_id: Yup.string().required('Required'),
+        activity: Yup.string().required('Required'),
+        status: Yup.string().required('Required'),
+        estimated_hour: Yup.string().required('Required'),
+        startdate: Yup.string().required('Required'),
+        enddate: Yup.string().required('Required'),
+        week_startd_date: Yup.string().required('Required'),
+        week_end_date: Yup.string().required('Required'),
+    }),
+    onSubmit: values => {
+      alert(JSON.stringify(values, null, 2));
+    },
+  });
 
   return (
     <div style={{ top: "30px", position: "relative", alignContent: "center" }}>
@@ -1555,8 +1623,8 @@ const TimeSheetTable = () => {
                     </Button>{" "}
                   </TableCell>
                   <LineComponent15></LineComponent15>
-                  <TableCell></TableCell>
-                  <LineComponent16></LineComponent16>
+                  <TableCell></TableCell> 
+                   <LineComponent16></LineComponent16>
                 </TableRow>
               );
             })}
@@ -1582,7 +1650,7 @@ const TimeSheetTable = () => {
         </Button>
         <Button
           variant="outlined"
-          onClick={() => handleSubmit(true)}
+          onClick={() => handleSubmitApproval(true)}
           style={{ marginLeft: "20px", width: "200px" }}
           disabled={disableSendForApproval}
         >
