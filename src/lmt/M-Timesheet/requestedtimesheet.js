@@ -107,6 +107,22 @@ export default function Requestedtimesheet() {
     });
   };
 
+  const handleSubmitReject = () => {
+    selectedData.map((data) => {
+      data = { ...data, approval_status: "Rejected", manager_comment:managerComment };
+
+      leaveService
+        .putTimesheetData(data.id, data)
+        .then((res) => {
+          getTimesheet();
+          toast.showError("TimeSheet Rejected  Succssfully !!!!");
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    });
+  };
+
   let mondayColor, tuesdayColor;
   let newData = Leavedetails.concat(holidaysData, compoffdetails);
 
@@ -721,6 +737,7 @@ export default function Requestedtimesheet() {
               Approve Selected
             </Button>
             <Button
+            onClick={handleSubmitReject}
               sx={{ marginTop: "3%", marginLeft: "45%" }}
               variant="contained"
               color="error"
