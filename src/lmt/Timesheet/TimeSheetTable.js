@@ -96,12 +96,14 @@ const TimeSheetTable = () => {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date: "2022-11-07",
-      week_end_date:  "2022-11-14",
+      week_startd_date: mondayDt  ,
+      week_end_date:   sundayDt  ,
       timesheet_data: [],
     },
   ];
 
+  console.log(timeSheetData)
+  
   React.useEffect(() => {
     weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
   }, [weeksOptions]);
@@ -115,7 +117,7 @@ const TimeSheetTable = () => {
 
   const [formValues, setFormValues] = useState(INITIALDATA);
 
-   
+   console.log(formValues)
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
 
@@ -178,8 +180,6 @@ const TimeSheetTable = () => {
       }
        
       let timeSheetData =  data.timesheet_data.length 
-      console.log(data)
-
       if (data.id) {
         leaveService
           .putTimesheet(data.id, data)
@@ -189,7 +189,7 @@ const TimeSheetTable = () => {
           .catch((err) => {
             console.error(err);
           });
-          console.log("data ok")
+          
       }
       else  {
         toast.showError(" Fill all the fields")
@@ -198,12 +198,11 @@ const TimeSheetTable = () => {
   };
 
 
-  const handleSubmit = ( ) => {
+  const handleSubmit = (isSendForApproval = false ) => {
     formValues.map((data) => {
-      // if (isSendForApproval) {
-      //   data = { ...data, approval_status: "Requested" };
-      // }
-
+      if (isSendForApproval) {
+        data = { ...data, approval_status: "Requested" };
+      }
       if (data.id) {
         leaveService
           .putTimesheet(data.id, data)
@@ -546,7 +545,7 @@ const TimeSheetTable = () => {
           );
             
           let timesheet_data = formValue.timesheet_data;
-           console.log(timesheet_data.length , "kk")
+          
           if (foundIndex > -1) {
             timesheet_data[foundIndex] = {
               ...timesheet_data[foundIndex],
@@ -1650,7 +1649,7 @@ const TimeSheetTable = () => {
         </Button>
         <Button
           variant="outlined"
-          onClick={() => handleSubmitApproval(true)}
+          onClick={() => handleSubmit(true)}
           style={{ marginLeft: "20px", width: "200px" }}
           disabled={disableSendForApproval}
         >
