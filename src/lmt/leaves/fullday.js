@@ -409,7 +409,7 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
                   variant="outlined"
                   size="small"
                   label="From Date"
-                  value={formValues.fromDate}
+                  // value={formValues.fromDate}
                   name="fromDate"
                   value={formik.values.fromDate}
                   onChange={(value) =>

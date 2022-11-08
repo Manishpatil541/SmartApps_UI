@@ -89,7 +89,7 @@ export default function ColorBox() {
           <Item1>Leave Approved</Item1>
         </Grid>
         <Grid item xs={12} sm={8} xl={1.5} lg={2}>
-          <Item2>Half Day Leave Approved</Item2>
+          <Item2 sx={{whiteSpace:"nowrap"}}>Half Day Leave Approved</Item2>
         </Grid>
         <Grid item xs={12} sm={8} xl={1.3} lg={2}>
           <Item3>Hours Filled</Item3>
@@ -104,10 +104,10 @@ export default function ColorBox() {
           <Item6>Weekend</Item6>
         </Grid>
         <Grid item xs={12} sm={8} xl={1.5} lg={2}>
-          <Item7>Compoff Leave Requested</Item7>
+          <Item7  sx={{whiteSpace:"nowrap"}}>Compoff Leave Requested</Item7>
         </Grid>
         <Grid item xs={12} sm={8} xl={1.5} lg={2}>
-          <Item8>Compoff Leave Approved</Item8>
+          <Item8  sx={{whiteSpace:"nowrap"}}>Compoff Leave Approved</Item8>
         </Grid>
       </Grid>
     </Box>

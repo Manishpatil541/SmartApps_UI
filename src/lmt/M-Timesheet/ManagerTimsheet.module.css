@@ -1,7 +1,27 @@
-.tablecell{
-    font-weight: bold;
-    color:black;
-    font-size: 16px;
-    white-space: nowrap;
-    
+.tablecell {
+	font-weight: bold;
+	color: black;
+	font-size: 16px;
+	white-space: nowrap;
+	text-align: center;
+}
+.tableheadcell {
+	font-weight: 600;
+	color: black;
+	font-size: 16px;
+	text-align: center;
+}
+.tablecellvalues {
+	border: 1px solid black;
+	position: relative;
+	top: 4px;
+}
+
+.tablecellvaluesh {
+	border: 1px solid black;
+}
+.box {
+	border: 1px solid black;
+	height: 90px;
+	width: 60px;
 }

@@ -5,10 +5,7 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import Paper from "@mui/material/Paper";
-import Grid from "@mui/material/Grid";
-import { styled } from "@mui/material/styles";
 import ColorBox from "../Timesheet/ColorBox";
-import Requestedhistory from "./requestedhistory";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -18,27 +15,48 @@ import TableRow from "@mui/material/TableRow";
 import Checkbox from "@mui/material/Checkbox";
 import TextField from "@mui/material/TextField";
 import LeaveService from "./ManagerServicePage";
-import Button from '@mui/material/Button';
+import Button from "@mui/material/Button";
 
 const leaveService = new LeaveService();
 
-
-
 export default function Requestedtimesheet() {
-  const [id, setId] = React.useState([]);
+  const [selectedData, setData] = React.useState([]);
+  const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const [compoffdetails, setCompoffDetails] = React.useState([]);
+  const [holidaysData, setHolidaysData] = React.useState([]);
   const [timeSheetData, setTimeSheetData] = React.useState([]);
-  const [status, setStatus] = React.useState("Requested");
-  const [isTrue, setIsTrue] = React.useState(false);
+  const [status, setStatus] = React.useState(" ");
+  const [_, setIsTrue] = React.useState(false);
 
-  const handleChangeData = (event) => {
-    setIsTrue(event.target.isTrue);
-  };
-
- 
+  console.log(selectedData , "kk");
   let filteredData = timeSheetData.filter(
     (data) => data.approval_status === "Requested"
   );
-  console.log(filteredData );
+
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+  React.useEffect(() => {
+    getHoliday();
+  }, []);
+
+  const getHoliday = () => {
+    leaveService
+      .getHolidayData()
+      .then((res) => setHolidaysData(res))
+      .catch((err) => console.error(err));
+  };
+
+  React.useEffect(() => {
+    leaveService
+      .getCompoffavaliedlDetails()
+      .then((res) => setCompoffDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
 
   const handleChange = (event) => {
     setStatus(event.target.value);
@@ -49,14 +67,164 @@ export default function Requestedtimesheet() {
   };
 
   const handleAddData = (data) => {
-     id.push(data)
-  }
+
+      selectedData.push(data);
+
+};
+
+  // const handleAddData = (data) => {
+     
+  //     if (data.id) {
+  //       const objWithIdIndex = selectedData.findIndex((obj) => obj.id === data.id);
+  //       selectedData.splice(objWithIdIndex, 1);
+
+  //       return selectedData;
+  //     } else {
+  //       selectedData.push(data);
+  //     }
+     
+  // };
+
+  // const handleAddData = (data) => {
+  //   selectedData.map((dt) => {
+  //     if (data.id) {
+  //       const objWithIdIndex = dt.findIndex((obj) => obj.id === data.id);
+  //       dt.splice(objWithIdIndex, 1);
+
+  //       return dt;
+  //     } else {
+  //       selectedData.push(data);
+  //     }
+  //   });
+  // };
+
+
+  // React.useEffect(() => {
+  //   handleAddData();
+  // }, [selectedData]);
 
   React.useEffect(() => {
     getTimesheet();
   }, []);
 
-  const label = { inputProps: { "aria-label": "Checkbox demo" } };
+  const handleSubmit = () => {
+    selectedData.map((data) => {
+      data = { ...data, approval_status: "Approved" };
+
+      leaveService
+        .putTimesheetData(data.id, data)
+        .then((res) => {
+          getTimesheet();
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    });
+  };
+
+  let mondayColor, tuesdayColor;
+  let newData = Leavedetails.concat(holidaysData, compoffdetails);
+
+  {
+    newData.map((Leavedetail) => {
+      let days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+
+      let d = new Date(Leavedetail.from_date);
+      let dayName = days[d.getDay()];
+      {
+        if (
+          dayName === "Monday" &&
+          Leavedetail.leave_status === "Approved"
+          // Leavedetail.from_date === mondayDt
+        ) {
+          mondayColor = "#ffee58";
+        }
+        if (
+          dayName === "Monday" &&
+          Leavedetail.leave_status === "Requested"
+          // Leavedetail.from_date === mondayDt
+        ) {
+          mondayColor = "#ffb74d";
+        } else if (
+          Leavedetail.level1_compoffc_status === "Requested" &&
+          dayName === "Monday"
+        ) {
+          mondayColor = "#f48fb1";
+        } else if (
+          Leavedetail.level1_compoffc_status == "Approved" &&
+          dayName === "Monday"
+        ) {
+          mondayColor = "#64ffda";
+        } else if (
+          Leavedetail.leave == "Halfday_Leave" &&
+          dayName === "Monday" &&
+          Leavedetail.leave_status === "Approved"
+        ) {
+          mondayColor = "#64b5f6";
+        }
+      }
+    });
+  }
+
+  {
+    newData.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Approved"
+        // Leavedetail.from_date === tuesdayDt
+      ) {
+        tuesdayColor = "#ffee58";
+      }
+      if (
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Requested"
+        // Leavedetail.from_date === tuesdayDt
+      ) {
+        tuesdayColor = "#ffb74d";
+      }
+      if (
+        Leavedetail.level1_compoffc_status === "Requested" &&
+        // Leavedetail.from_date === tuesdayDt
+        dayName === "Tuesday"
+      ) {
+        tuesdayColor = "#f48fb1";
+      }
+      if (
+        Leavedetail.level1_compoffc_status == "Approved" &&
+        // Leavedetail.from_date === tuesdayDt &&
+        dayName === "Tuesday"
+      ) {
+        tuesdayColor = "#64ffda";
+      }
+      if (
+        Leavedetail.leave == "Halfday_Leave" &&
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Approved"
+      ) {
+        tuesdayColor = "#64b5f6";
+      }
+    });
+  }
 
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     const getDay = (datestring) => {
@@ -65,472 +233,518 @@ export default function Requestedtimesheet() {
       return dayName;
     };
     let found = data.find((d) => getDay(d[searchKey]) === searchValue);
-
     if (found) {
       return found[getKey];
     }
-    return  "";
+    return "";
   };
 
-  const handleRowClicked = (row) => {
-    const timeSheetData = timeSheetData.map((item) => {
-      if (row.id !== item.id) {
-        return item;
+  const getColor = (data = [], searchKey, searchValue, getKey) => {
+    const getDay = (datestring) => {
+      let d = new Date(datestring);
+      let dayName = d.toString().split(" ")[0];
+      return dayName;
+    };
+
+    let date = data.find((dt) => getDay(dt[searchKey]) === searchValue);
+
+    if (date) {
+      if (date[getKey] === Leavedetails.leave_status) {
+        return "#ffb74d";
       }
-
-      return {
-        ...item,
-      };
-    });
-
-    // setData(updatedData);
+      return "";
+    }
   };
 
   return (
     <div>
-
-    <Box sx={{ minWidth: 120 }}>
-      <FormControl
-        sx={{ width: "200px", marginLeft: "40%" }}
-        size="small"
-        className="req"
-      >
-        <InputLabel>Status</InputLabel>
-        <Select
-          className="req2"
-          sx={{ fullWidth: true }}
-          variant="outlined"
-          // value={age}
-          label="Status"
-          onChange={handleChange}
+      <Box sx={{ minWidth: 120 }}>
+        <FormControl
+          sx={{ width: "200px", marginLeft: "40%" }}
+          size="small"
+          className="req"
         >
-          <MenuItem value={"Requested"}>Requested</MenuItem>
-          
-        </Select>
-      </FormControl>
-      <div style={{ marginTop: "40px" }}>
-        <ColorBox />
-      </div>
-      {/* <Requestedhistory/> */}
+          <InputLabel>Status</InputLabel>
+          <Select
+            className="req2"
+            sx={{ fullWidth: true }}
+            variant="outlined"
+            // value={age}
+            label="Status"
+            onChange={handleChange}
+          >
+            <MenuItem value={"Requested"}>Requested</MenuItem>
+            <MenuItem value={"Not-Requested"}>Not-Requested</MenuItem>
+          </Select>
+        </FormControl>
+      </Box>
+      {status == "Requested" ? (
+        <div style={{ marginTop: "40px" }}>
+          <ColorBox />
+          <TableContainer sx={{ marginTop: "10px" }} component={Paper}>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
+                <TableRow style={{ backgroundColor: "#4db6ac" }}>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Select
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Employee ID
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Employee Name
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Week Start Date
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Status
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Mon
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Tue
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Wed
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Thu
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Fri
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Sat
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Sun
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                  >
+                    Manager Comment
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {filteredData.map((data, index) => (
+                  <TableRow
+                    key={index}
+                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  >
+                    <TableCell component="th" scope="row">
+                      <Checkbox onClick={() => handleAddData(data)} />
+                    </TableCell>
+                    <TableCell align="left">
+                      <Box
+                        sx={{
+                          width: 70,
+                          maxWidth: "100%",
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          value={data.employee_id}
+                          sx={{
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
+                    <TableCell align="left"> {data.employee_name}</TableCell>
+                    <TableCell align="left">{data.week_startd_date}</TableCell>
+                    <TableCell align="left">{data.approval_status}</TableCell>
 
-      <TableContainer sx={{ marginTop: "10px" }} component={Paper}>
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
-            <TableRow style={{ backgroundColor: "#4db6ac" }}>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Select
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Employee ID
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Employee Name
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Week Start Date
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Status
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Mon
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Tue
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Wed
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Thu
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Fri
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Sat
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Sun
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Manager Comment
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {filteredData.map((data, index) => (
-              <TableRow
-                key={index}
-                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-              >
-                <TableCell component="th" scope="row">
-                  <Checkbox 
-                    onClick={() => handleAddData(data)}
-                  />
-                </TableCell>
-                <TableCell align="left">
-                  <Box
-                    sx={{
-                      width: 70,
-                      maxWidth: "100%",
-                    }}
-                  >
-                    <TextField
-                      size="small"
-                      value={data.id}
-                      sx={{
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
-                <TableCell align="left"> {data.employee_name}</TableCell>
-                <TableCell align="left">{data.week_startd_date}</TableCell>
-                <TableCell align="left">{data.approval_status}</TableCell>
+                    <TableCell align="center">
+                      <Box
+                        // component="span"
+                        sx={{
+                          border: "2px solid green ",
+                          height: 90,
+                          width: 60,
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Mon",
+                              "entry_date"
+                            ).split("-")[2] || ""
+                          }
+                          sx={{
+                            width: "45px",
 
-                <TableCell align="center">
-                  <Box
-                    // component="span"
-                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
-                  >
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Mon",
-                          "entry_date"
-                        ).split('-' )[2] || ""
-                      }
-                      sx={{
-                        width: "40px",
-                        
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Mon",
-                          "entry_hour"
-                        ) || ""
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Mon",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
 
-                <TableCell align="center">
-                  <Box
-                    // component="span"
-                    sx={{ border: "2px solid green ", height: 90, width: 60 }}
-                  >
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Tue",
-                          "entry_date"
-                          ).split('-' )[2]  || ""
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Tue",
-                          "entry_hour"
-                        ) || ""
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
-                <TableCell align="center">
-                  <Box
-                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
-                  >
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Wed",
-                          "entry_date"
-                        ).split('-' )[2]  || " " 
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Wed",
-                          "entry_hour"
-                        ) || ""
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
-                <TableCell align="center">
-                  <Box
-                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
-                  >
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Thu",
-                          "entry_date"
-                        ).split('-' )[2]  || " " 
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Thu",
-                          "entry_hour"
-                        ) || ""
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
-                <TableCell align="center">
-                  <Box
-                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
-                  >
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Fri",
-                          "entry_date"
-                        ).split('-' )[2]  || " " 
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Fri",
-                          "entry_hour"
-                        ) || ""
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
-                <TableCell align="center">
-                  <Box
-                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
-                  >
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Sat",
-                          "entry_date"
-                        ).split('-' )[2]  || " " 
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Sat",
-                          "entry_hour"
-                        ) || ""
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
-                <TableCell align="center">
-                  <Box
-                    sx={{ border: "2px solid green ", height: 90, width: 50 }}
-                  >
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Sun",
-                          "entry_date"
-                        ).split('-')[2] || ""
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                    <TextField
-                      size="small"
-                      value={
-                        getDataOrNull(
-                          data.timesheet_data,
-                          "entry_date",
-                          "Sun",
-                          "entry_hour"
-                        )  || " " 
-                      }
-                      sx={{
-                        width: "40px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
+                    <TableCell align="center">
+                      <Box
+                        sx={{
+                          border: "2px solid green ",
+                          height: 90,
+                          width: 60,
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          disabled={tuesdayColor ? "#7e57c2" : ""}
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Tue",
+                              "entry_date"
+                            ).split("-")[2] || ""
+                          }
+                          backgroundColor={getColor(
+                            data.timesheet_data,
+                            "entry_date",
+                            "Tue",
+                            "entry_date"
+                          )}
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
 
-                <TableCell align="center">
-                  <Box
-                    sx={{
-                      width: 160,
-                      maxWidth: "100%",
-                    }}
-                  >
-                    <TextField
-                      size="small"
-                      sx={{
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </Box>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Box>
-    <div style={{ justifyContent:"center" }}>
-    <Button sx={{  marginTop:"3%", marginLeft:"45%" }} variant="contained" color="success">
-      Approve Selected
-      </Button>
-      <Button sx={{  marginTop:"3%", marginLeft:"45%" }} variant="contained" color="error">
-      Reject Selected
-      </Button>
+                            backgroundColor: tuesdayColor,
+                          }}
+                        />
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Tue",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Box
+                        sx={{
+                          border: "2px solid green ",
+                          height: 90,
+                          width: 60,
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Wed",
+                              "entry_date"
+                            ).split("-")[2] || " "
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Wed",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Box
+                        sx={{
+                          border: "2px solid green ",
+                          height: 90,
+                          width: 60,
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Thu",
+                              "entry_date"
+                            ).split("-")[2] || " "
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Thu",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Box
+                        sx={{
+                          border: "2px solid green ",
+                          height: 90,
+                          width: 60,
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Fri",
+                              "entry_date"
+                            ).split("-")[2] || " "
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Fri",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Box
+                        sx={{
+                          border: "2px solid green ",
+                          height: 90,
+                          width: 60,
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Sat",
+                              "entry_date"
+                            ).split("-")[2] || " "
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Sat",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Box
+                        sx={{
+                          border: "2px solid green ",
+                          height: 90,
+                          width: 60,
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Sun",
+                              "entry_date"
+                            ).split("-")[2] || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Sun",
+                              "entry_hour"
+                            ) || " "
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
+
+                    <TableCell align="center">
+                      <Box
+                        sx={{
+                          width: 160,
+                          maxWidth: "100%",
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          sx={{
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+
+          <div style={{ justifyContent: "center" }}>
+            <Button
+              onClick={handleSubmit}
+              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              variant="contained"
+              color="success"
+            >
+              Approve Selected
+            </Button>
+            <Button
+              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              variant="contained"
+              color="error"
+            >
+              Reject Selected
+            </Button>
+          </div>
+        </div>
+      ) : (
+        ""
+      )}
     </div>
-    </div>
-    
   );
 }
