@@ -36,6 +36,7 @@ export default function Requestedtimesheet() {
     (data) => data.approval_status === "Requested"
   );
 
+  console.log(Leavedetails)
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -712,7 +713,6 @@ export default function Requestedtimesheet() {
                       >
                         <TextField
                           size="small"
-                          // value={ManagerComment}
                           onChange={e => setManagerComment(e.target.value)}
                           sx={{
                             "& legend": { display: "none" },
