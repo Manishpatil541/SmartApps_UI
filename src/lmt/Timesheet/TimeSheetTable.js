@@ -70,7 +70,7 @@ const TimeSheetTable = () => {
     activity: { choices: [] },
     status: { choices: [] },
   });
-
+  console.log(options.project_id)
   let mon = new Date(weeks);
 
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
@@ -1044,11 +1044,11 @@ const TimeSheetTable = () => {
                   </TableCell>
                   <TableCell>
                     <TextField
-                      label="Hrs "
-                      id="outlined-basic"
+                      label="Hrs"
                       size="small"
                       type="number"
                       name="estimated_hour"
+                      min={0}
                       style={{
                         position: "relative",
                         right: "400px",
@@ -1082,8 +1082,8 @@ const TimeSheetTable = () => {
                       value={
                         element.startdate
                           ? new Date(element.startdate)
-                              .toISOString()
-                              .split(".")[0]
+                            .toISOString()
+                            .split(".")[0]
                           : null
                       }
                       onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1104,8 +1104,8 @@ const TimeSheetTable = () => {
                       value={
                         element.enddate
                           ? new Date(element.enddate)
-                              .toISOString()
-                              .split(".")[0]
+                            .toISOString()
+                            .split(".")[0]
                           : null
                       }
                       onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1223,8 +1223,7 @@ const TimeSheetTable = () => {
                     <TextField
                       label=" Hrs "
                       size="small"
-                      // type="number"
-                      name=" entry_hour"
+                      name="entry_hour"
                       disabled={tuesdayColor ? "#7e57c2" : ""}
                       type="number"
                       min={0}

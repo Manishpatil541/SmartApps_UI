@@ -240,7 +240,6 @@ export default function Swipe() {
         spacing={1}
         sx={{
           position: "relative",
-
           bottom: "60px",
           display: "flex",
           justifyContent: "center",
@@ -266,7 +265,7 @@ export default function Swipe() {
           height: 540,
           width: "106%",
           position: "relative",
-          top: "20px",
+          top:"40px",
           right: "70px"
         }}
       >

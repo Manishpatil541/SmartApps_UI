@@ -1,16 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import EmployeeSearchService from "./EmployeeSearchService";
-import { Select, Typography, Box, TextField } from "@mui/material";
+import { Select, Typography, Box, TextField, IconButton, Autocomplete } from "@mui/material";
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import classes from "./Employee.module.css";
  
 const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
   const [searchField, setSearchField] = useState("");
-  const [query, setQuery] = useState("");
-  const [EmpolyeeSearch, setEmpolyeeSearch] = useState([]);
-  const [filteredData, setfilteredData] = useState([]);
+  const [empolyeeSearch, setEmpolyeeSearch] = useState([]);
 
   useEffect(() => {
     getList();
+
   }, []);
   function getList() {
     EmployeeSearchservice.getEmplyeesearch()
@@ -22,49 +23,37 @@ function EmpolyeeSearch() {
     setSearchField(e.target.value);
   };
 
+
+  const result = empolyeeSearch.filter((user) => user.username.startsWith(searchField))
+
   return (
-    <div style={{ marginTop: "100px" }}>
+
+    <div>
       <h1>Employee Search</h1>
+      <TextField label="search" onChange={handleChange} value={searchField} autoFocus={true} />
+      <IconButton
+        style={{ position: "relative", right: "40px", top: "10px" }}
+        onClick={() => setSearchField("")}
+      >
+        <HighlightOffIcon color="error" />
 
-      
-      <TextField label="search employee" onChange={handleChange} />
+      </IconButton>
 
-      {EmpolyeeSearch.map(forgotswipe => {
-        if (searchField === forgotswipe.username) {
-          return (
-            <>
-              <Box
-                style={{
-                  position: "relative",
-                  top: "140px",
-                  backgroundColor: "#f2f2f2"
-                }}
-              >
-                <p style={{ display: "block" }}>Employee ID:{forgotswipe.id}</p>
-                <p style={{ display: "block" }}>Name:{forgotswipe.username}</p>
-                <p style={{ display: "block" }}>
-                  Blood Group:{forgotswipe.blood_group}
-                </p>
-                <p style={{ display: "block" }}>
-                  Reporting Manager:{forgotswipe.reports_to}
-                </p>
-                <p style={{ display: "block" }}>Location:{"India"}</p>
-                <p style={{ display: "block" }}>
-                  Employee Email:{forgotswipe.email}
-                </p>
-                <p style={{ display: "block" }}>
-                  Contact No:{forgotswipe.email}
-                </p>
-              </Box>
-            </>
-          );
-        }
-      })}
-       <button >
-        <span  >Submit</span>
-        <i class="ri-check-line icon"></i>
-      </button>
-
+      {searchField === "" ? "" : <div className={classes.card}>
+        {result.map((re) => {
+          return (<>
+            {searchField === "" ? "" : <>
+              < p style={{ display: "block" }}>Employee ID:{re.id}</p>
+              <p style={{ display: "block" }}>Name: {re.username}</p>
+              <p style={{ display: "block" }}>Blood Group:{re.blood_group}</p>
+              <p style={{ display: "block" }}> Reporting Manager:{re.reports_to} </p>
+              <p style={{ display: "block" }}>Location:{"India"}</p>
+              <p style={{ display: "block" }}>Employee Email:{re.email}</p>
+              <p style={{ display: "block" }}>Contact No  </p>  </>}
+          </>)
+        })}
+      </div>}
+ 
     </div>
   );
 }

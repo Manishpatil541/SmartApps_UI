@@ -1,4 +1,4 @@
-import * as React from "react";
+import React,{useEffect} from "react";
 import LeaveService from "./leaveservice";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
@@ -15,6 +15,7 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { Chip } from "@mui/material";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+import classes from "../home/Home.module.css"
 
 const leaveService = new LeaveService();
 
@@ -57,6 +58,7 @@ export default function Appliedcompoffhistory() {
   const toast = useContext(ToastContext);
   const { leaveDetailsData } = React.useContext(LeaveContext);
 
+
   const cancelLeaveStatus = (id) => {
     leaveService.CancelLeavesHistory(id, "cancel_leave").then((_) => {
       toast.showError("Cancelled");
@@ -66,73 +68,73 @@ export default function Appliedcompoffhistory() {
   const columns = [
     {
       field: "id",
-      width: 120,
+      width: 170,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params: GridColumnHeaderParams) => (
-        <strong style={{ fontSize: "17px" }}>{"ID"}</strong>
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"ID"}</strong>
       ),
     },
     {
       field: "leave",
-      width: 170,
+      width: 210,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params: GridColumnHeaderParams) => (
-        <strong style={{ fontSize: "17px" }}>{"Leave"}</strong>
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave"}</strong>
       ),
     },
     {
       field: "from_date",
-      width: 170,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params: GridColumnHeaderParams) => (
-        <strong style={{ fontSize: "17px" }}>{"From date"}</strong>
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"from_date"}</strong>
       ),
     },
     {
       field: "to_date",
-      width: 170,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params: GridColumnHeaderParams) => (
-        <strong style={{ fontSize: "17px" }}>{"To date"}</strong>
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"To date"}</strong>
       ),
     },
     {
       field: "leave_type",
-      width: 170,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params: GridColumnHeaderParams) => (
-        <strong style={{ fontSize: "17px" }}>{"Leave type"}</strong>
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave type"}</strong>
       ),
     },
     {
       field: "total",
-      width: 170,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params: GridColumnHeaderParams) => (
-        <strong style={{ fontSize: "17px" }}>{"Total leaves"}</strong>
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Total leaves"}</strong>
       ),
     },
 
     {
       field: "leave_status",
-      width: 170,
+      width: 210,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params: GridColumnHeaderParams) => (
-        <strong style={{ fontSize: "17px" }}>{"Leave status"}</strong>
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave status"}</strong>
       ),
     },
 
@@ -142,8 +144,8 @@ export default function Appliedcompoffhistory() {
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params: GridColumnHeaderParams) => (
-        <strong style={{ fontSize: "17px" }}>{"Comment"}</strong>
+      renderHeader: (params) => (
+        <strong  className={classes.tablehead}>{"Comment"}</strong>
       ),
     },
 
@@ -153,8 +155,8 @@ export default function Appliedcompoffhistory() {
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params: GridColumnHeaderParams) => (
-        <strong style={{ fontSize: "17px" }}>{"Action"}</strong>
+      renderHeader: (params) => (
+        <strong  className={classes.tablehead} >{"Action"}</strong>
       ),
       renderCell: (cellvalues) => {
         const a = cellvalues.row.leave_status;

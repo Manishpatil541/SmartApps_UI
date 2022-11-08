@@ -58,7 +58,7 @@ function CreateLeaves() {
     setValue(newValue);
   };
   return (
-    <Box sx={{ width: "100%" }}>
+    <Box sx={{ width: "100%", position: "relative",bottom:"70px"}}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }} className="app">
         <Tabs
           sx={{ marginLeft: "40%" }}
@@ -71,9 +71,7 @@ function CreateLeaves() {
           <Tab
             className="lv"
             sx={{
-              borderRadius: "15px", //#eceff1
-              // marginRight: "10px",
-              // fontWeight: "600px",
+              borderRadius: "15px",
             }}
             label="Leave Application"
             {...a11yProps(0)}
@@ -89,12 +87,6 @@ function CreateLeaves() {
         </Grid> */}
       </Box>
       <TabPanel value={value} index={0}>
-        <div className="full">
-          <div>{/* <Fullday /> */}</div>
-          <div style={{ position: "relative", left: "180px", bottom: "37px" }}>
-            {/* <HalfDay /> */}
-          </div>
-        </div>
 
         <div style={{ marginTop: 10 }}>
           <LeaveHistory />

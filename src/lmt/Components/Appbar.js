@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { connect } from "react-redux";
 import { styled, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -20,7 +20,6 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { useNavigate, Outlet } from "react-router-dom";
 import InputLabel from '@mui/material/InputLabel';
-import { useState, useEffect } from "react";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import Collapse from "@mui/material/Collapse";
@@ -34,8 +33,10 @@ import GridViewIcon from "@mui/icons-material/GridView";
 import Select from "@mui/material/Select";
 import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight";
 import Header from "../../login/frontPageHeader";
+import { UserContext } from "../../providers/UserProvider";
+
 const drawerWidth = 300;
-const top = 82;
+const top = 81;
 const backgroundColor = "#fafafa";
 const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })(
   ({ theme, open }) => ({
@@ -57,7 +58,7 @@ const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })(
   })
 );
 
- 
+
 
 const DrawerHeader = styled("div")(({ theme }) => ({
   display: "flex",
@@ -68,20 +69,22 @@ const DrawerHeader = styled("div")(({ theme }) => ({
   justifyContent: "flex-end"
 }));
 
-// const userTypes = new LeaveService();
-const ButtonAppBar = ({ user }) => {
+
+const ButtonAppBar = () => {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [open1, setOpen1] = useState(false);
   const [open2, setOpen2] = useState(false);
   const [open3, setOpen3] = useState(false);
- 
+  const [color, setColorleaves] = useState(null);
+  const [textColor, setTextColor] = useState("black");
+  const user = useContext(UserContext);
   const navigate = useNavigate();
-
+ 
   const handleDrawerOpen = () => {
     setOpen(!open);
   };
-  console.log(user, "user")
+
   const handleDrawerClose = () => {
     setOpen(false);
   };
@@ -95,10 +98,15 @@ const ButtonAppBar = ({ user }) => {
     setOpen3(!open3);
   };
 
+  const colors = () => {
+    setColorleaves("black")
+    setTextColor("white")
+  }
   return (
     <>
 
       <Header />
+
       <IconButton
         style={{ position: "relative", bottom: "80px", left: "280px" }}
         component="div"
@@ -112,11 +120,9 @@ const ButtonAppBar = ({ user }) => {
           labelId="demo-simple-select-standard-label"
           id="demo-simple-select-standard"
           label=" "
-          
+
         >
-          <MenuItem value={10} onClick={() => navigate("/")}>
-            HOME PAGE
-          </MenuItem>
+
           <MenuItem value={20} onClick={() => navigate("/crm")}>
             CRM
           </MenuItem>
@@ -128,15 +134,15 @@ const ButtonAppBar = ({ user }) => {
           </MenuItem>
         </Select>
       </IconButton>
+
       <Box sx={{ display: "flex" }}>
         <CssBaseline />
-
         <Button
           style={{
             height: "50px",
             boxShadow: "6px 6px #f5f5f5",
             position: "relative",
-            bottom: "72px"
+            bottom: "66px"
           }}
           onClick={handleDrawerOpen}
           variant="contained"
@@ -170,8 +176,8 @@ const ButtonAppBar = ({ user }) => {
               {theme.direction === "ltr" ? (
                 <ChevronLeftIcon />
               ) : (
-                <ChevronRightIcon />
-              )}
+                  <ChevronRightIcon />
+                )}
             </IconButton>
           </DrawerHeader>
 
@@ -201,7 +207,7 @@ const ButtonAppBar = ({ user }) => {
               </ListItemButton>
             </ListItem>
             <Collapse in={open1} timeout="auto" unmountOnExit>
-              <ListItem disablePadding>
+              <ListItem disablePadding onClick={colors} style={{ backgroundColor: `${color}`, color: `${textColor}` }}>
                 <ListItemButton onClick={() => navigate("/lmt/createLeaves")}>
                   <ListItemIcon></ListItemIcon>
                   <ListItemText
@@ -210,7 +216,7 @@ const ButtonAppBar = ({ user }) => {
                   />
                 </ListItemButton>
               </ListItem>
-              <ListItem disablePadding>
+              <ListItem disablePadding    >
                 <ListItemButton onClick={() => navigate("/lmt/compoff")}>
                   <ListItemIcon></ListItemIcon>
                   <ListItemText
@@ -257,8 +263,7 @@ const ButtonAppBar = ({ user }) => {
               </ListItem>
             </Collapse>
           </List>
-
-          {user === "Manager" ? (
+          {user.hasPermission(["Manager", "Admin"]) ?
             <List>
               <ListItem disablePadding>
                 <ListItemButton onClick={handleClick1}>
@@ -334,9 +339,7 @@ const ButtonAppBar = ({ user }) => {
                 </ListItem>
               </Collapse>
             </List>
-          ) : (
-            ""
-          )}
+            : null}
 
           <Divider />
         </Drawer>
@@ -345,15 +348,12 @@ const ButtonAppBar = ({ user }) => {
 
           <Outlet />
         </Main>
+
       </Box>
     </>
   );
 };
 
-const mapStateToProps = state => {
-  return {
-    user: state.user.group
-  };
-};
 
-export default connect(mapStateToProps)(ButtonAppBar);
+
+export default ButtonAppBar;

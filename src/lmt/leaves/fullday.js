@@ -121,6 +121,8 @@ export default function Fullday() {
   const [leavedetails, setLeaveDetails] = useState([]);
   const [holiday, setHoliday] = useState([]);
 
+
+  
   const { getLeaveDetails: refreshLeaveDetails,approvedLeaves,requestedLeaves,CasualRequestedLeaves,
     CasualApprovedLeaves,optionalRequestedLeaves,optionalApprovedLeaves} =
     React.useContext(LeaveContext);
@@ -157,6 +159,11 @@ export default function Fullday() {
       .catch((err) => console.error(err));
   }, []);
 
+ 
+  // const id  = leaveHistory.map((leave)=>{
+  //     return  leave.id
+  // })
+// console.log(id)
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-availability/")
@@ -268,7 +275,7 @@ const todate1 = new Date(formik.values.toDate);
 const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
 const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
  
- 
+ let id=80
   const handleSubmit = () => {
     formik.handleSubmit();
 
@@ -289,7 +296,7 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
       {
         toast.showError("select other day because you are choosing holiday date")
       }
-     else if (isvalid && (EarnedLeave>=1)||(casualLeave>=1)||(OptionalLeave>=1) )   
+     else if (isvalid)   
       {
       const data = {
         leave_type: formik.values.type,

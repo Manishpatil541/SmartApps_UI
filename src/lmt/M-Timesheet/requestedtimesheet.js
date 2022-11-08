@@ -1,4 +1,4 @@
-import React, { useState , useContext} from "react";
+import React, { useState, useContext } from "react";
 import Box from "@mui/material/Box";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -18,7 +18,6 @@ import LeaveService from "./ManagerServicePage";
 import Button from "@mui/material/Button";
 import { ToastContext } from "../../providers/ToastProvider";
 
-
 const leaveService = new LeaveService();
 
 export default function Requestedtimesheet() {
@@ -27,16 +26,15 @@ export default function Requestedtimesheet() {
   const [compoffdetails, setCompoffDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [timeSheetData, setTimeSheetData] = React.useState([]);
-  const[managerComment, setManagerComment] = useState("")
-  const [status, setStatus] = React.useState(" ");
+  const [managerComment, setManagerComment] = useState("");
+  const [status, setStatus] = React.useState(null);
   const [_, setIsTrue] = React.useState(false);
   const toast = useContext(ToastContext);
 
   let filteredData = timeSheetData.filter(
-    (data) => data.approval_status === "Requested"
+    (data) => data.approval_status === status
   );
 
-  console.log(Leavedetails)
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -70,23 +68,15 @@ export default function Requestedtimesheet() {
     leaveService.getTimesheet().then((data) => setTimeSheetData(data));
   };
 
-  //   const handleAddData = (data) => {
-
-  //       selectedData.push(data);
-  //   console.log(selectedData , "kk");
-
-  // };
-  
   function handleAddData(item) {
-    var index = selectedData.findIndex(x => x.id == item.id)
+    var index = selectedData.findIndex((x) => x.id == item.id);
     if (index == -1) {
       selectedData.push(item);
-    }else {
+    } else {
       selectedData.splice(index, 1);
     }
-    console.log(selectedData)
+    console.log(selectedData);
   }
-  
 
   React.useEffect(() => {
     getTimesheet();
@@ -94,7 +84,11 @@ export default function Requestedtimesheet() {
 
   const handleSubmit = () => {
     selectedData.map((data) => {
-      data = { ...data, approval_status: "Approved", manager_comment:managerComment };
+      data = {
+        ...data,
+        approval_status: "Approved",
+        manager_comment: managerComment,
+      };
 
       leaveService
         .putTimesheetData(data.id, data)
@@ -110,7 +104,11 @@ export default function Requestedtimesheet() {
 
   const handleSubmitReject = () => {
     selectedData.map((data) => {
-      data = { ...data, approval_status: "Rejected", manager_comment:managerComment };
+      data = {
+        ...data,
+        approval_status: "Rejected",
+        manager_comment: managerComment,
+      };
 
       leaveService
         .putTimesheetData(data.id, data)
@@ -241,21 +239,33 @@ export default function Requestedtimesheet() {
     return "";
   };
 
+  // {
+  //   data.timesheet_data, "entry_date", "Tue", "entry_date";
+  // }
+
   const getColor = (data = [], searchKey, searchValue, getKey) => {
     const getDay = (datestring) => {
       let d = new Date(datestring);
       let dayName = d.toString().split(" ")[0];
       return dayName;
     };
-
     let date = data.find((dt) => getDay(dt[searchKey]) === searchValue);
-
+     console.log(date)
     if (date) {
-      if (date[getKey] === Leavedetails.leave_status) {
+      if (
+        date[searchKey] === Leavedetails.to_date
+        //  &&
+        // Leavedetails.leave_status == "Approved"
+      ) {
         return "#ffb74d";
       }
-      return "";
-    }
+      if (
+        date["date"] === holidaysData.date
+      ) {
+        return "#7e57c2";
+      }
+  }
+    return ""
   };
 
   return (
@@ -276,11 +286,11 @@ export default function Requestedtimesheet() {
             onChange={handleChange}
           >
             <MenuItem value={"Requested"}>Requested</MenuItem>
-            <MenuItem value={"Not-Requested"}>Not-Requested</MenuItem>
+            <MenuItem value={"Not_Requested"}>Not-Requested</MenuItem>
           </Select>
         </FormControl>
       </Box>
-      {status == "Requested" ? (
+      {status === null ? "" : (
         <div style={{ marginTop: "40px" }}>
           <ColorBox />
           <TableContainer sx={{ marginTop: "10px" }} component={Paper}>
@@ -418,7 +428,6 @@ export default function Requestedtimesheet() {
                           }
                           sx={{
                             width: "45px",
-
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
                           }}
@@ -437,11 +446,15 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Mon",
+                              "entry_date"),
                           }}
                         />
                       </Box>
                     </TableCell>
-
                     <TableCell align="center">
                       <Box
                         sx={{
@@ -461,18 +474,11 @@ export default function Requestedtimesheet() {
                               "entry_date"
                             ).split("-")[2] || ""
                           }
-                          backgroundColor={getColor(
-                            data.timesheet_data,
-                            "entry_date",
-                            "Tue",
-                            "entry_date"
-                          )}
                           sx={{
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
-
-                            // backgroundColor: tuesdayColor,
+                          
                           }}
                         />
                         <TextField
@@ -489,6 +495,12 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Tue",
+                              "entry_date"
+                            ),
                           }}
                         />
                       </Box>
@@ -515,6 +527,7 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                            
                           }}
                         />
                         <TextField
@@ -531,6 +544,12 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Wed",
+                              "entry_date"
+                            ),
                           }}
                         />
                       </Box>
@@ -557,6 +576,7 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                          
                           }}
                         />
                         <TextField
@@ -573,6 +593,12 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Thu",
+                              "entry_date"
+                            ),
                           }}
                         />
                       </Box>
@@ -599,6 +625,7 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                            
                           }}
                         />
                         <TextField
@@ -615,6 +642,11 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Fri",
+                              "entry_date"),
                           }}
                         />
                       </Box>
@@ -641,6 +673,7 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                           
                           }}
                         />
                         <TextField
@@ -657,6 +690,11 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Sat",
+                              "entry_date"),
                           }}
                         />
                       </Box>
@@ -670,7 +708,7 @@ export default function Requestedtimesheet() {
                         }}
                       >
                         <TextField
-                          size="small"
+                          size="small" 
                           value={
                             getDataOrNull(
                               data.timesheet_data,
@@ -683,6 +721,7 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                           
                           }}
                         />
                         <TextField
@@ -699,6 +738,11 @@ export default function Requestedtimesheet() {
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Sun",
+                              "entry_date"),
                           }}
                         />
                       </Box>
@@ -713,7 +757,7 @@ export default function Requestedtimesheet() {
                       >
                         <TextField
                           size="small"
-                          onChange={e => setManagerComment(e.target.value)}
+                          onChange={(e) => setManagerComment(e.target.value)}
                           sx={{
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
@@ -737,7 +781,7 @@ export default function Requestedtimesheet() {
               Approve Selected
             </Button>
             <Button
-            onClick={handleSubmitReject}
+              onClick={handleSubmitReject}
               sx={{ marginTop: "3%", marginLeft: "45%" }}
               variant="contained"
               color="error"
@@ -746,9 +790,7 @@ export default function Requestedtimesheet() {
             </Button>
           </div>
         </div>
-      ) : (
-        ""
-      )}
+      ) }
     </div>
   );
 }
