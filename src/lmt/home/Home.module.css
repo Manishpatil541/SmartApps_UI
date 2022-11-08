@@ -1,4 +1,8 @@
-.tablehead
+.tableheads
 {
     font-size: 17px;
+}
+.sheet{
+    position: relative;
+    left: 20px;
 }

@@ -42,6 +42,7 @@ function Consolidated() {
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
+  console.log('sheet',sheet)
   let uniqueID = [...new Set(sheet.map((id) => id.employee_id))];
 
    uniqueID= uniqueID.sort((a,b)=>a-b)
@@ -58,7 +59,7 @@ function Consolidated() {
   let hours;
   const data = out.map((person) => {
 
-    if (person.entry_date === date ||person.entry_date === date1  ||  person.employee_id) {
+    if (person.entry_date === date || person.entry_date === date1  ||  person.employee_id) {
       hours = person.entry_hour;
       console.log( "hours",hours)
     }
