@@ -12,7 +12,9 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Button, TextField, Box, Checkbox } from "@mui/material";
+import { Button, TextField, Box, Checkbox, Typography } from "@mui/material";
+import { Stack } from "@mui/system";
+// import SearchBar from "material-ui-search-bar";
 
 
 export default function Wisetimesheet() {
@@ -24,7 +26,9 @@ export default function Wisetimesheet() {
     const [selectedData, setData] = useState([])
     const [status, setStatus] = useState(" ");
     const [search, setSearch] = useState();
+    const [searchName, setSearchName] = useState();
     const toast = useContext(ToastContext);
+    // const [searched, setSearched] = useState<string>("");
 
     let filteredData = applyTimeSheet.filter(
         (data) => data.approval_status === "Requested"
@@ -84,7 +88,7 @@ export default function Wisetimesheet() {
 
     let uniqueid = [...new Set(applyTimeSheet.map(item => item.employee_id))];
     uniqueid = uniqueid.sort((a, b) => a - b)
- 
+
 
     let getHours = [],
         totalMondayConverted = "",
@@ -98,10 +102,10 @@ export default function Wisetimesheet() {
         totalmondayConverted8 = "",
         totalmondayConverted9 = "";
 
-
+    let names;
     const getName = (data) => {
         let found = applyTimeSheet.find((d) => d.employee_id === data);
-        
+
         if (found) {
 
             applyTimeSheet.map((hours) => {
@@ -140,11 +144,17 @@ export default function Wisetimesheet() {
                 if (hours.week_startd_date === mondayConverted9 && hours.employee_id === data) {
                     totalmondayConverted9 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
                 }
+
+                names = applyTimeSheet.map((names) => {
+                    return names.employee_name
+                })
+
             })
             return found["employee_name"];
         }
         return "";
     };
+
 
     const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
         const getDay = (datestring) => {
@@ -169,16 +179,11 @@ export default function Wisetimesheet() {
     };
 
     const finalData = filteredData.filter((value) => value.employee_id === visible);
-    
-    
-    console.log("search",[search])
-    
-    console.log("uniqueid",uniqueid)
-    if(search===uniqueid)
-    {
-        console.log("true")
-    }
-  
+
+
+
+
+
     const handleSubmit = () => {
         selectedData.map((data) => {
             data = { ...data, approval_status: "Approved" };
@@ -195,57 +200,78 @@ export default function Wisetimesheet() {
         });
     };
 
+    // const requestSearch = (searchedVal: string) => {
+    //     const filteredRows = originalRows.filter((row) => {
+    //       return row.name.toLowerCase().includes(searchedVal.toLowerCase());
+    //     });
+    //     setRows(filteredRows);
+    //   };
+    
+    //   const cancelSearch = () => {
+    //     setSearched("");
+    //     requestSearch(searched);
+    //   };
 
     return (
         <div>
-            <TextField label="search" value={search} onChange={(e) => setSearch(e.target.value)} />
-            {search&&
-            <TableContainer
-                component={Paper}
-                style={{ marginTop: "80px", position: "relative", right: "60px" }}
-            >
-                <Table>
-                    <TableHead>
-                        <TableRow style={{ backgroundColor: "#eceff1" }}>
-                            <TableCell  >
-                                <p className={styles.tablecell}> Employee ID</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>Employee Name</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted9}</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted8}</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted7}</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted6}</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted5}</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted4}</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted3}</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted2}</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted1}</p>
-                            </TableCell>
-                            <TableCell>
-                                <p className={styles.tablecell}>{mondayConverted}</p>
-                            </TableCell>
-                        </TableRow>
-                    </TableHead>
-                     
+            {/* <SearchBar
+                value={searched}
+                onChange={(searchVal) => requestSearch(searchVal)}
+                onCancelSearch={() => cancelSearch()}
+            /> */}
+            <TextField placeholder="Enter Employee ID" value={search} onChange={(e) => setSearch(e.target.value)} />
+
+            <Typography>--OR--</Typography>
+
+            <TextField placeholder="Enter Employee Name" value={searchName} onChange={(e) => setSearchName(e.target.value)} />
+
+            {searchName &&
+                <TableContainer
+                    component={Paper}
+                    style={{ marginTop: "80px", position: "relative", right: "60px" }}
+                >
+                    <Table>
+                        <TableHead>
+                            <TableRow style={{ backgroundColor: "#eceff1" }}>
+                                <TableCell  >
+                                    <p className={styles.tablecell}> Employee ID</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>Employee Name</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted9}</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted8}</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted7}</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted6}</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted5}</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted4}</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted3}</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted2}</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted1}</p>
+                                </TableCell>
+                                <TableCell>
+                                    <p className={styles.tablecell}>{mondayConverted}</p>
+                                </TableCell>
+                            </TableRow>
+                        </TableHead>
+
                         <TableBody>
 
                             {uniqueid.map(values => {
@@ -269,8 +295,8 @@ export default function Wisetimesheet() {
                                 </>)
                             })}
                         </TableBody>
-                </Table>
-            </TableContainer>}
+                    </Table>
+                </TableContainer>}
             {visible && <>
                 <div style={{ position: "relative", top: "60px", right: "60px" }}>
                     <ColorBox />

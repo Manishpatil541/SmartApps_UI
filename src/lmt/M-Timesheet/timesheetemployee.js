@@ -99,8 +99,17 @@ export default function Timesheetemployee() {
     totalmondayConverted6 = "",
     totalmondayConverted7 = "",
     totalmondayConverted8 = "",
-    totalmondayConverted9 = "";
-
+    totalmondayConverted9 = "",
+    mondayStatus = "",
+    mondayStatus1 = "",
+    mondayStatus2 = "",
+    mondayStatus3 = "",
+    mondayStatus4 = "",
+    mondayStatus5 = "",
+    mondayStatus6 = "",
+    mondayStatus7 = "",
+    mondayStatus8 = "",
+    mondayStatus9 = "";
 
   const getName = (data) => {
     let found = applyTimeSheet.find((d) => d.employee_id === data);
@@ -113,6 +122,7 @@ export default function Timesheetemployee() {
 
         if (hours.week_startd_date === mondayConverted && hours.employee_id === data) {
           totalMondayConverted = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          mondayStatus = hours.approval_status
         }
 
         if (hours.week_startd_date === mondayConverted3 && hours.employee_id === data) {
@@ -120,35 +130,37 @@ export default function Timesheetemployee() {
         }
         if (hours.week_startd_date === mondayConverted1 && hours.employee_id === data) {
           totalmondayConverted1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          mondayStatus1 = hours.approval_status
         }
         if (hours.week_startd_date === mondayConverted2 && hours.employee_id === data) {
           totalmondayConverted2 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          mondayStatus2 = hours.approval_status
         }
         if (hours.week_startd_date === mondayConverted4 && hours.employee_id === data) {
           totalmondayConverted4 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          mondayStatus4 = hours.approval_status
         }
         if (hours.week_startd_date === mondayConverted5 && hours.employee_id === data) {
           totalmondayConverted5 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          mondayStatus5 = hours.approval_status
         }
         if (hours.week_startd_date === mondayConverted6 && hours.employee_id === data) {
           totalmondayConverted6 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          mondayStatus6 = hours.approval_status
         }
         if (hours.week_startd_date === mondayConverted7 && hours.employee_id === data) {
           totalmondayConverted7 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          mondayStatus7 = hours.approval_status
         }
         if (hours.week_startd_date === mondayConverted8 && hours.employee_id === data) {
-          totalmondayConverted7 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          totalmondayConverted8 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          mondayStatus8 = hours.approval_status
         }
         if (hours.week_startd_date === mondayConverted9 && hours.employee_id === data) {
           totalmondayConverted9 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          mondayStatus9 = hours.approval_status
         }
       })
-      const status = applyTimeSheet.map((value) => {
-   
-        return value.approval_status
-         
-      })
-      console.log("s", status )
       return found["employee_name"];
     }
     return "";
@@ -156,7 +168,7 @@ export default function Timesheetemployee() {
 
 
 
-   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
+  const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     const getDay = (datestring) => {
       let d = new Date(datestring);
       let dayName = d.toString().split(" ")[0];
@@ -252,16 +264,16 @@ export default function Timesheetemployee() {
                     <Button variant="outlined" onClick={() => setVisible(values)}>{values}</Button>
                   </TableCell>
                   <TableCell align="center"> {getName(values)}  </TableCell>
-                  {totalmondayConverted9 === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalmondayConverted9}</TableCell>}
-                  {totalmondayConverted8 === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalmondayConverted8}</TableCell>}
-                  {totalmondayConverted7 === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalmondayConverted7}</TableCell>}
-                  {totalmondayConverted6 === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalmondayConverted6}</TableCell>}
-                  {totalmondayConverted5 === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalmondayConverted5}</TableCell>}
-                  {totalmondayConverted4 === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalmondayConverted4}</TableCell>}
-                  {totalmondayConverted3 === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalmondayConverted3}</TableCell>}
-                  {totalmondayConverted2 === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalmondayConverted2}</TableCell>}
-                  {totalmondayConverted1 === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalmondayConverted1}</TableCell>}
-                  {totalMondayConverted === "" ? <TableCell align="center">0</TableCell> : <TableCell align="center">{totalMondayConverted}</TableCell>}
+                  <TableCell sx={{ color: mondayStatus9 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted9 === "" ? 0 : totalmondayConverted9}</TableCell>
+                  <TableCell sx={{ color: mondayStatus8 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted8 === "" ? 0 : totalmondayConverted8}</TableCell>
+                  <TableCell sx={{ color: mondayStatus7 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted7 === "" ? 0 : totalmondayConverted7}</TableCell>
+                  <TableCell sx={{ color: mondayStatus6 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted6 === "" ? 0 : totalmondayConverted6}</TableCell>
+                  <TableCell sx={{ color: mondayStatus5 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted5 === "" ? 0 : totalmondayConverted5}</TableCell>
+                  <TableCell sx={{ color: mondayStatus4 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted4 === "" ? 0 : totalmondayConverted4}</TableCell>
+                  <TableCell sx={{ color: mondayStatus3 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted3 === "" ? 0 : totalmondayConverted3}</TableCell>
+                  <TableCell sx={{ color: mondayStatus2 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted2 === "" ? 0 : totalmondayConverted2}</TableCell>
+                  <TableCell sx={{ color: mondayStatus1 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted1 === "" ? 0 : totalmondayConverted1}</TableCell>
+                  <TableCell sx={{ color: mondayStatus === "Requested"  ? "red" : "green" }} align="center">{totalMondayConverted === ""  ? 0 : totalMondayConverted}</TableCell>
                 </TableRow>
               </>)
             })}
@@ -309,7 +321,7 @@ export default function Timesheetemployee() {
                           maxWidth: "100%",
                         }}
                       >
-                        <TextField size="small"   value={data.id} />
+                        <TextField size="small" value={data.id} />
                       </Box>
                     </TableCell>
                     <TableCell align="left"> {data.employee_name}</TableCell>
@@ -467,7 +479,7 @@ export default function Timesheetemployee() {
                               "Sat",
                               "entry_date"
                             ).split('-')[2] || " "
-                         }
+                          }
                         />
                         <TextField
                           size="small"
@@ -512,7 +524,7 @@ export default function Timesheetemployee() {
                       </Box>
                     </TableCell>
                     <TableCell align="center">
-                      <TextField size="small" label="Comment"/>
+                      <TextField size="small" label="Comment" />
                     </TableCell>
                   </TableRow>
                 ))}
