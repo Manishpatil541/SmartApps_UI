@@ -6,26 +6,21 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import HRService from "./hrservice";
 import { CSVLink } from "react-csv";
 import classes from "../../lmt/home/Home.module.css";
-import {
-  DataGrid,
-  GridToolbar,
-} from "@mui/x-data-grid";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { bottom } from "@popperjs/core";
 import moment from "moment";
+import dayjs from "dayjs";
 
-let totaldays;
 const hrservice = new HRService();
 
 const initial_values = {
   fromdate: null,
   todate: null,
-  name: "",
 };
 function Consolidated() {
   const [formValues, setFormvalues] = useState(initial_values);
   const [sheet, setSheet] = useState([]);
 
-  console.log(formValues);
   const handleFormValues = (e) => {
     setFormvalues({
       ...formValues,
@@ -33,86 +28,77 @@ function Consolidated() {
     });
   };
 
-  useEffect(() => {
-    getList();
-  }, []);
   function getList() {
     hrservice
       .getHrDetails()
       .then((res) => setSheet(res))
       .catch((err) => console.error(err));
   }
+  
+  useEffect(() => {
+    getList();
+  }, []);
 
+  const date = moment(formValues.fromdate).format("YYYY-MM-DD");
+  const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
-  const headers = [
-    { label: "id", key: "id" },
-    { label: "employee_id", key: "employee_id" },
-  ];
+  console.log('sheet',sheet)
+  let uniqueID = [...new Set(sheet.map((id) => id.employee_id))];
 
-  const csvreport = {
-    data: sheet,
-    headers: headers,
-    filename: "Clue_Mediator_Report.csv",
-  };
+   uniqueID= uniqueID.sort((a,b)=>a-b)
 
-  const data = sheet.map((person) => {
-    if (person.entry_hour > 0) {
-      totaldays = 1
+  // console.log('uniqueID',uniqueID)
+  
+  let new_data = new Map();
+
+  for (let obj of sheet) {
+    new_data.set(obj.employee_id, obj);
+  }
+  let out = [...new_data.values()];
+
+  let hours;
+  const data = out.map((person) => {
+
+    if (person.entry_date === date || person.entry_date === date1  ||  person.employee_id) {
+      hours = person.entry_hour;
+      console.log( "hours",hours)
     }
-    else {
-      totaldays = 0
-    }
-
+ 
     return {
       ...person,
-      totaldays,
+      [person.entry_date]: hours,
     };
-  })
-  const date = moment(formValues.fromdate).format("YYYY-MM-DD")
-  const date1 = moment(formValues.todate).format("YYYY-MM-DD")
+  });
 
   var getDaysArray = function (start, end) {
-    for (var arr = [], dt = new Date(start); dt <= new Date(end); dt.setDate(dt.getDate() + 1)) {
+    for (
+      var arr = [], dt = new Date(start);
+      dt <= new Date(end);
+      dt.setDate(dt.getDate() + 1)
+    ) {
       arr.push(new Date(dt));
     }
     return arr;
   };
   var daylist = getDaysArray(new Date(date), new Date(date1));
   const b = daylist.map((v) => {
+    return moment(v).format("YYYY-MM-DD");
+  });
 
-    return moment(v).format("YYYY-MM-DD")
-  })
-  // console.log('b',b)
-
-  const CUSTOM_COLUMNS = b.map((item, index) => {
- 
+  const CUSTOM_COLUMNS = b.map((item) => {
     return {
-      field: "entry_hour",
       width: 180,
+      field: item,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{item}</strong>
-      ),
-    }
-  })
-
-  console.log(CUSTOM_COLUMNS)
-
+      renderHeader: () => {
+        return <strong className={classes.tablehead}>{item}</strong>;
+      },
+    };
+  });
 
   const columns = [
-
-    {
-      field: "id",
-      width: 180,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"ID"}</strong>
-      ),
-    },
     {
       field: "employee_id",
       width: 180,
@@ -125,14 +111,13 @@ function Consolidated() {
     },
 
     {
-
       field: "employee_name",
       width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Employee name"}</strong>
+        <strong className={classes.tablehead}>{"Employee Name"}</strong>
       ),
     },
     {
@@ -142,20 +127,10 @@ function Consolidated() {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Employee branch"}</strong>
+        <strong className={classes.tablehead}>{"Employee Branch"}</strong>
       ),
     },
-    ...CUSTOM_COLUMNS
-    // {
-    //   field: "entry_hour",
-    //   width: 400,
-    //   headerAlign: "center",
-    //   align: "center",
-    //   renderHeader: (params) => (
-    //     <strong className={classes.tablehead}>{b}</strong>)
-    // },
-
-
+    ...CUSTOM_COLUMNS,
   ];
 
   return (
@@ -171,7 +146,6 @@ function Consolidated() {
           },
         }}
       >
-
         <Grid>
           <Typography>*From Date</Typography>
           <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -198,15 +172,18 @@ function Consolidated() {
               size="small"
               label="To Date"
               value={formValues.todate}
-              onChange={(value) => handleFormValues({ target: { name: "todate", value: value } })}
+              onChange={(value) =>
+                handleFormValues({ target: { name: "todate", value: value } })
+              }
               renderInput={(params) => <TextField size="small" {...params} />}
             />
           </LocalizationProvider>
         </Grid>
 
         {/* <CSVLink {...csvreport}> */}
-        <Button
+        {/* <Button
           variant="outlined"
+          // onClick={addColumn}
           sx={{
             color: "white",
             backgroundColor: "#20ad96",
@@ -217,12 +194,12 @@ function Consolidated() {
           }}
         >
           Download
-          </Button>
+        </Button>
         {/* </CSVLink> */}
       </Box>
 
       <DataGrid
-        sx={{}}
+        sx={{ height: 350 }}
         rows={data}
         columns={columns}
         pageSize={10}
@@ -231,8 +208,6 @@ function Consolidated() {
       />
     </>
   );
-
 }
 
 export default Consolidated;
-

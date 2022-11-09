@@ -225,6 +225,15 @@ const ExcelAppBar = ({ user }) => {
                   />
                 </ListItemButton>
               </ListItem>
+              <ListItem disablePadding>
+                <ListItemButton onClick={() => navigate("/mt/dynamic")}>
+                  <ListItemIcon></ListItemIcon>
+                  <ListItemText
+                    primary="Consolidated timesheet1"
+                    style={{ position: "relative", left: "20px" }}
+                  />
+                </ListItemButton>
+              </ListItem>
             </Collapse>
           </List>
 
