@@ -44,8 +44,8 @@ export default function Timesheetreports() {
   const [query, setQuery] = React.useState("");
   const [searched, setSearched] = React.useState("");
   const [rows, setRows] = React.useState(timeSheetData);
+  const [ nestedData, setNestedData] = React.useState([]);
 
-   
   const handleChange = (event) => {
     setAge(event.target.value);
   };
@@ -55,7 +55,7 @@ export default function Timesheetreports() {
   };
 
   const handleFilter = (e) => {
-    console.log(e.target.value, "kk");
+    
     if (e.target.value == "") {
       setFilterValue(e.target.value);
     } else {
@@ -100,6 +100,14 @@ export default function Timesheetreports() {
   React.useEffect(() => {
     handleFilterDate();
   }, [timeSheetData, startDate, toDate]);
+   
+  console.log(nestedData, "kk");
+  const resume = timeSheetData.map(dataIn => {
+         dataIn.timesheet_data.map( dt => {
+          
+         }
+    )
+  });
 
   const [options, setOptions] = React.useState({
     supervisor: { choices: [] },
@@ -308,6 +316,12 @@ export default function Timesheetreports() {
                 >
                   Date
                 </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                >
+                  Day
+                </TableCell>
 
                 <TableCell
                   align="left"
@@ -361,10 +375,12 @@ export default function Timesheetreports() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {searchResults.map((data, index) => (
+            
+
+              {/* {searchResults.map((data, index) => (
                 <TableRow key={index}>
                   <TableCell align="left"> {data.week_startd_date}</TableCell>
-                  <TableCell align="left">  </TableCell>
+                  <TableCell align="left">{data.project_id}</TableCell>
                   <TableCell align="left">{data.project_id}</TableCell>
                   <TableCell align="left">{data.project_id}</TableCell>
                   <TableCell align="left">{data.project_part_id}</TableCell>
@@ -405,14 +421,8 @@ export default function Timesheetreports() {
                       </TableBody>
                     </Table>
                   </TableCell>
-                  {/* {data.timesheet_data.map((c, i) => (
-                    <TableRow key={i}>
-                      <TableCell align="left"> {c.entry_description}</TableCell>
-                      <TableCell align="left"> {c.entry_hour}</TableCell>
-                    </TableRow>
-                  ))} */}
                 </TableRow>
-              ))}
+              ))} */}
             </TableBody>
           </Table>
         </TableContainer>
