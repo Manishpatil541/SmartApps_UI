@@ -102,6 +102,7 @@ const TimeSheetTable = () => {
     },
   ];
 
+  console.log(timeSheetData)
   
   React.useEffect(() => {
     weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
@@ -116,7 +117,7 @@ const TimeSheetTable = () => {
 
   const [formValues, setFormValues] = useState(INITIALDATA);
 
-   
+   console.log(formValues)
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
 
