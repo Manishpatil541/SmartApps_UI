@@ -234,6 +234,15 @@ const ExcelAppBar = ({ user }) => {
                   />
                 </ListItemButton>
               </ListItem>
+              <ListItem disablePadding>
+                <ListItemButton onClick={() => navigate("/mt/addholiday")}>
+                  <ListItemIcon></ListItemIcon>
+                  <ListItemText
+                    primary="Addholidays"
+                    style={{ position: "relative", left: "20px" }}
+                  />
+                </ListItemButton>
+              </ListItem>
             </Collapse>
           </List>
 

@@ -42,33 +42,45 @@ function Consolidated() {
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
-  console.log('sheet',sheet)
-  let uniqueID = [...new Set(sheet.map((id) => id.employee_id))];
-
-   uniqueID= uniqueID.sort((a,b)=>a-b)
-
-  // console.log('uniqueID',uniqueID)
-  
-  let new_data = new Map();
-
-  for (let obj of sheet) {
-    new_data.set(obj.employee_id, obj);
-  }
-  let out = [...new_data.values()];
-
-  let hours;
-  const data = out.map((person) => {
-
-    if (person.entry_date === date || person.entry_date === date1  ||  person.employee_id) {
-      hours = person.entry_hour;
-      console.log( "hours",hours)
-    }
  
+  const uniqueEmployeeId = [...new Set(sheet.map((d) => d.employee_id))];
+
+  // console.log(uniqueEmployeeId);
+
+  const rows = uniqueEmployeeId.map((id) => {
+    const employee_data = sheet.find((d) => d.employee_id === id);
+    // console.log('employee_data',employee_data);
+
+    const datewise_data_list = sheet.filter((d) => d.employee_id === id);
+    // console.log('datewise_data_list',datewise_data_list);
+
+
+    const datewise_data = Object.assign(
+      {},
+
+      ...datewise_data_list.map((d) => {
+        return {
+          [d.entry_date]: d.entry_hour,
+        };
+      })
+    );
+
+    // console.log('data',datewise_data)
+
     return {
-      ...person,
-      [person.entry_date]: hours,
+      id: id,
+
+      employee_id: id,
+
+      employee_name: employee_data.employee_name,
+
+      employee_branch: employee_data.employee_branch,
+
+      ...datewise_data,
     };
   });
+  
+    console.log(rows);
 
   var getDaysArray = function (start, end) {
     for (
@@ -87,13 +99,13 @@ function Consolidated() {
 
   const CUSTOM_COLUMNS = b.map((item) => {
     return {
-      width: 180,
+      width: 80,
       field: item,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: () => {
-        return <strong className={classes.tablehead}>{item}</strong>;
+        return <strong className={`${classes.tablehead} ${classes.rotate}`}>{item}</strong>;
       },
     };
   });
@@ -200,10 +212,12 @@ function Consolidated() {
 
       <DataGrid
         sx={{ height: 350 }}
-        rows={data}
+        rows={rows}
         columns={columns}
+        headerRowHeight={123}
         pageSize={10}
-        rowsPerPageOptions={[5]}
+        rowsPerPageOptions={[15]}
+        minHeight={500}
         components={{ Toolbar: GridToolbar }}
       />
     </>
