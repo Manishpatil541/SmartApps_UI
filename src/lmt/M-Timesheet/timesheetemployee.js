@@ -185,9 +185,15 @@ export default function Timesheetemployee() {
     return "";
   };
 
-  const handleAddData = (data) => {
-    selectedData.push(data);
-  };
+  function handleAddData(item) {
+    var index = selectedData.findIndex((x) => x.id == item.id);
+    if (index == -1) {
+      selectedData.push(item);
+    } else {
+      selectedData.splice(index, 1);
+    }
+    console.log(selectedData);
+  }
 
   const handleChange = (event) => {
     setStatus(event.target.value);
@@ -551,17 +557,17 @@ export default function Timesheetemployee() {
                       </Box>
                     </TableCell>
                     <TableCell align="center">
-                    <TextField
-                          multiline
-                          maxRows={3}
-                          onChange={(e) =>
-                            handleChangeManagerComment(e.target.value, index)
-                          }
-                          sx={{
-                            "& legend": { display: "none" },
-                            "& fieldset": { top: 0 },
-                          }}
-                        />
+                      <TextField
+                        multiline
+                        maxRows={3}
+                        onChange={(e) =>
+                          handleChangeManagerComment(e.target.value, index)
+                        }
+                        sx={{
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
+                      />
                     </TableCell>
                   </TableRow>
                 ))}
@@ -573,7 +579,7 @@ export default function Timesheetemployee() {
           <Button onClick={handleSubmit} sx={{ marginTop: "6%", marginLeft: "45%" }} variant="contained" color="success">
             Approve Selected
       </Button>
-          <Button    onClick={handleSubmitReject}sx={{ marginTop: "3%", marginLeft: "45%" }} variant="contained" color="error">
+          <Button onClick={handleSubmitReject} sx={{ marginTop: "3%", marginLeft: "45%" }} variant="contained" color="error">
             Reject Selected
       </Button>
         </div>
