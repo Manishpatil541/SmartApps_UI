@@ -45,7 +45,7 @@ export default function Timesheetreports() {
   const [searched, setSearched] = React.useState("");
   const [rows, setRows] = React.useState(timeSheetData);
 
-  console.log(timeSheetData);
+   
   const handleChange = (event) => {
     setAge(event.target.value);
   };
@@ -364,7 +364,7 @@ export default function Timesheetreports() {
               {searchResults.map((data, index) => (
                 <TableRow key={index}>
                   <TableCell align="left"> {data.week_startd_date}</TableCell>
-                  {/* <TableCell align="left">  </TableCell> */}
+                  <TableCell align="left">  </TableCell>
                   <TableCell align="left">{data.project_id}</TableCell>
                   <TableCell align="left">{data.project_id}</TableCell>
                   <TableCell align="left">{data.project_part_id}</TableCell>
