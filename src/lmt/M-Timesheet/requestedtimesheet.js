@@ -784,12 +784,7 @@ export default function Requestedtimesheet() {
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
                             input: { color: colour },
-                            backgroundColor: getColor(
-                              data.timesheet_data,
-                              "entry_date",
-                              "Sun",
-                              addDays(data.week_startd_date, 6)
-                            ),
+                            backgroundColor: "#bdbdbd"
                           }}
                         />
                       </Box>
