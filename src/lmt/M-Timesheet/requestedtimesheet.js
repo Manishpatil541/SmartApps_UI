@@ -260,6 +260,7 @@ export default function Requestedtimesheet() {
 
     let found = data.find((dt) => getDay(dt[searchKey]) === searchValue);
     console.log(compoffdetails);
+    console.log(holidaysData);
 
     if (ifholidayDtfound) {
       if (dt === ifholidayDtfound["date"]) {
@@ -267,12 +268,39 @@ export default function Requestedtimesheet() {
       }
     }
     if (ifLeaveDtfound) {
-      if (dt === ifLeaveDtfound["from_date"]) {
+      if (
+        dt === ifLeaveDtfound["from_date"] &&
+        ifLeaveDtfound["leave_status"] == "Requested" &&
+        ifLeaveDtfound["leave"] == "Fullday_Leave"
+      ) {
         return "#ffb74d";
+      }
+      if (
+        dt === ifLeaveDtfound["from_date"] &&
+        ifLeaveDtfound["leave_status"] == "Approved" &&
+        ifLeaveDtfound["leave"] == "Fullday_Leave"
+      ) {
+        return "#ffee58";
+      }
+      if (
+        dt === ifLeaveDtfound["from_date"] &&
+        ifLeaveDtfound["leave_status"] == "Approved" &&
+        ifLeaveDtfound["leave"] == "Halfday_Leave"
+      ) {
+        return  "#64b5f6";
       }
     }
     if (ifCompOffDtfound) {
-      if (dt === ifCompOffDtfound["from_date"]) {
+      if (
+        dt === ifCompOffDtfound["from_date"] &&
+        ifCompOffDtfound["level1_compoffc_status"] == "Requested"
+      ) {
+        return "#f48fb1";
+      }
+      if (
+        dt === ifCompOffDtfound["from_date"] &&
+        ifCompOffDtfound["level1_compoffc_status"] == "Approved"
+      ) {
         return "#64ffda";
       }
     }
@@ -756,12 +784,7 @@ export default function Requestedtimesheet() {
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
                             input: { color: colour },
-                            backgroundColor: getColor(
-                              data.timesheet_data,
-                              "entry_date",
-                              "Sun",
-                              addDays(data.week_startd_date, 6)
-                            ),
+                            backgroundColor: "#bdbdbd"
                           }}
                         />
                       </Box>
