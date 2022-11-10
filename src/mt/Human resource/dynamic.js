@@ -53,7 +53,7 @@ export default function Dynamic() {
   }
   let out = [...new_data.values()];
 
-  let hours;
+
 
   var getDaysArray = function (start, end) {
     for (
@@ -70,34 +70,47 @@ export default function Dynamic() {
     return moment(v).format("YYYY-MM-DD");
   });
 
+ 
   let uniqueID = [...new Set(sheets.map((id) => id.employee_id))];
 
   uniqueID = uniqueID.sort((a, b) => a - b);
-  console.log(sheets);
-  let hourss;
+
+  let hour = [];
   const getName = (data) => {
     let found = sheets.find((d) => d.employee_id === data);
     if (found) {
+
+      sheets.map((v) => {
+
+        const is  = b.every((dates)=>dates===date)
+        
+
+        if (is && v.employee_id===data  ) {
+
+          hour = v.entry_hour
+          console.log("hour",v.employee_name)
+           
+        }
+
+      })
+
+
+
       return found["employee_name"];
     }
 
     return "";
   };
- 
+
   const getBranch = (data) => {
     let found = sheets.find((d) => d.employee_id === data);
     if (found) {
-      sheets.map((d) => {
-        if (d.entry_date === date &&  d.entry_date===date1 || d.employee_id === data) {
-       
-          hourss= d.entry_hour;
-        }
-      });
+
       return found["employee_branch"];
     }
     return "";
   };
-  console.log("hourss",hourss );
+
   return (
     <div>
       <Box
@@ -185,17 +198,13 @@ export default function Dynamic() {
           </TableHead>
           <TableBody sx={{ direction: "desc" }}>
             {uniqueID.map((sheet) => {
-              // let hours;
-              // if (sheet.entry_date === b && sheet.employee_id) {
-              //   hours = sheet.entry_hour;
-              //   console.log( "hours",hours)
-              // }
+
               return (
                 <TableRow>
                   <TableCell align="center">{sheet}</TableCell>
                   <TableCell align="center">{getName(sheet)}</TableCell>
                   <TableCell align="center">{getBranch(sheet)}</TableCell>
-                  <TableCell align="center">{hourss}</TableCell>
+                  <TableCell align="center">{hour}</TableCell>
                   {/* <TableCell align="right">{sheet.protein}</TableCell> */}
                 </TableRow>
               );

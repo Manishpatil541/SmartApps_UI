@@ -23,6 +23,7 @@ export default function Timesheetemployee() {
   const [id, setId] = React.useState([]);
   const [selectedData, setData] = useState([])
   const [status, setStatus] = React.useState(" ");
+  const [managerComment, setManagerComment] = useState([]);
   const toast = useContext(ToastContext);
 
   let filteredData = applyTimeSheet.filter(
@@ -127,6 +128,8 @@ export default function Timesheetemployee() {
 
         if (hours.week_startd_date === mondayConverted3 && hours.employee_id === data) {
           totalmondayConverted3 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+
+          mondayStatus3 = hours.approval_status
         }
         if (hours.week_startd_date === mondayConverted1 && hours.employee_id === data) {
           totalmondayConverted1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
@@ -193,6 +196,10 @@ export default function Timesheetemployee() {
 
   const finalData = filteredData.filter((value) => value.employee_id === visible);
 
+  const handleChangeManagerComment = (value, index) => {
+    managerComment[index] = value;
+    setManagerComment(managerComment);
+  };
   const handleSubmit = () => {
     selectedData.map((data) => {
       data = { ...data, approval_status: "Approved" };
@@ -202,6 +209,26 @@ export default function Timesheetemployee() {
         .then((res) => {
           getTimesheet();
           toast.showSuccess("Approved")
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    });
+  };
+
+  const handleSubmitReject = () => {
+    selectedData.map((data) => {
+      data = {
+        ...data,
+        approval_status: "Rejected",
+        manager_comment: managerComment,
+      };
+
+      leaveService
+        .putTimesheetData(data.id, data)
+        .then((res) => {
+          getTimesheet();
+          toast.showError("TimeSheet Rejected  Succssfully !!!!");
         })
         .catch((err) => {
           console.log(err);
@@ -264,16 +291,16 @@ export default function Timesheetemployee() {
                     <Button variant="outlined" onClick={() => setVisible(values)}>{values}</Button>
                   </TableCell>
                   <TableCell align="center"> {getName(values)}  </TableCell>
-                  <TableCell sx={{ color: mondayStatus9 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted9 === "" ? 0 : totalmondayConverted9}</TableCell>
-                  <TableCell sx={{ color: mondayStatus8 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted8 === "" ? 0 : totalmondayConverted8}</TableCell>
-                  <TableCell sx={{ color: mondayStatus7 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted7 === "" ? 0 : totalmondayConverted7}</TableCell>
-                  <TableCell sx={{ color: mondayStatus6 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted6 === "" ? 0 : totalmondayConverted6}</TableCell>
-                  <TableCell sx={{ color: mondayStatus5 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted5 === "" ? 0 : totalmondayConverted5}</TableCell>
-                  <TableCell sx={{ color: mondayStatus4 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted4 === "" ? 0 : totalmondayConverted4}</TableCell>
-                  <TableCell sx={{ color: mondayStatus3 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted3 === "" ? 0 : totalmondayConverted3}</TableCell>
-                  <TableCell sx={{ color: mondayStatus2 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted2 === "" ? 0 : totalmondayConverted2}</TableCell>
-                  <TableCell sx={{ color: mondayStatus1 === "Requested" ? "red" : "green" }} align="center">{totalmondayConverted1 === "" ? 0 : totalmondayConverted1}</TableCell>
-                  <TableCell sx={{ color: mondayStatus === "Requested"  ? "red" : "green" }} align="center">{totalMondayConverted === ""  ? 0 : totalMondayConverted}</TableCell>
+                  <TableCell sx={{ color: mondayStatus9 === "Requested" || mondayStatus9 === "" ? "red" : "green" }} align="center">{totalmondayConverted9 === "" ? 0 : totalmondayConverted9}</TableCell>
+                  <TableCell sx={{ color: mondayStatus8 === "Requested" || mondayStatus8 === "" ? "red" : "green" }} align="center">{totalmondayConverted8 === "" ? 0 : totalmondayConverted8}</TableCell>
+                  <TableCell sx={{ color: mondayStatus7 === "Requested" || mondayStatus7 === "" ? "red" : "green" }} align="center">{totalmondayConverted7 === "" ? 0 : totalmondayConverted7}</TableCell>
+                  <TableCell sx={{ color: mondayStatus6 === "Requested" || mondayStatus6 === "" ? "red" : "green" }} align="center">{totalmondayConverted6 === "" ? 0 : totalmondayConverted6}</TableCell>
+                  <TableCell sx={{ color: mondayStatus5 === "Requested" || mondayStatus5 === "" ? "red" : "green" }} align="center">{totalmondayConverted5 === "" ? 0 : totalmondayConverted5}</TableCell>
+                  <TableCell sx={{ color: mondayStatus4 === "Requested" || mondayStatus4 === "" ? "red" : "green" }} align="center">{totalmondayConverted4 === "" ? 0 : totalmondayConverted4}</TableCell>
+                  <TableCell sx={{ color: mondayStatus3 === "Requested" || mondayStatus3 === "" ? "red" : "green" }} align="center">{totalmondayConverted3 === "" ? 0 : totalmondayConverted3}</TableCell>
+                  <TableCell sx={{ color: mondayStatus2 === "Requested" || mondayStatus2 === "" ? "red" : "green" }} align="center">{totalmondayConverted2 === "" ? 0 : totalmondayConverted2}</TableCell>
+                  <TableCell sx={{ color: mondayStatus1 === "Requested" || mondayStatus1 === "" ? "red" : "green" }} align="center">{totalmondayConverted1 === "" ? 0 : totalmondayConverted1}</TableCell>
+                  <TableCell sx={{ color: mondayStatus === "Requested" || mondayStatus === "" ? "red" : "green" }} align="center">{totalMondayConverted === "" ? 0 : totalMondayConverted}</TableCell>
                 </TableRow>
               </>)
             })}
@@ -524,7 +551,17 @@ export default function Timesheetemployee() {
                       </Box>
                     </TableCell>
                     <TableCell align="center">
-                      <TextField size="small" label="Comment" />
+                    <TextField
+                          multiline
+                          maxRows={3}
+                          onChange={(e) =>
+                            handleChangeManagerComment(e.target.value, index)
+                          }
+                          sx={{
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
                     </TableCell>
                   </TableRow>
                 ))}
@@ -536,7 +573,7 @@ export default function Timesheetemployee() {
           <Button onClick={handleSubmit} sx={{ marginTop: "6%", marginLeft: "45%" }} variant="contained" color="success">
             Approve Selected
       </Button>
-          <Button sx={{ marginTop: "3%", marginLeft: "45%" }} variant="contained" color="error">
+          <Button    onClick={handleSubmitReject}sx={{ marginTop: "3%", marginLeft: "45%" }} variant="contained" color="error">
             Reject Selected
       </Button>
         </div>

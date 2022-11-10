@@ -26,6 +26,7 @@ function EmpolyeeSearch() {
 
   const result = empolyeeSearch.filter((user) => user.username.startsWith(searchField))
 
+  console.log("result",result);
   return (
 
     <div>

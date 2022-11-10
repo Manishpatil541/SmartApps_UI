@@ -59,7 +59,7 @@ function Consolidated() {
   let hours;
   const data = out.map((person) => {
 
-    if (person.entry_date === date || person.entry_date === date1  ||  person.employee_id) {
+    if (person.entry_date === date && person.entry_date === date1  &&  person.employee_id) {
       hours = person.entry_hour;
       console.log( "hours",hours)
     }
