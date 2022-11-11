@@ -30,4 +30,16 @@ getHolidayOptions = () => {
 getHolidayData = () => {
   return axios.get(`api/holiday/`).then((res) => res.data);
 };
+
+patchHoliday = (id, data) => {
+  return axios
+    .patch(`/api/holiday/${id}/`, data)
+    .then((res) => {
+      return res.data;
+    });
+};
+
+deleteHolidays = (id) => {
+  return axios.delete(`/api/holiday/${id}`)
+}
 }

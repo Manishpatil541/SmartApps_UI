@@ -23,6 +23,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+import HolidayTable from "./HolidayTable";
 
 const leaveService = new HRService();
 function Addholiday() {
@@ -32,11 +33,14 @@ function Addholiday() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   // const [count,setCount]=React.useState(0);
 
-  React.useEffect(() => {
+  const getList =()=> {
     leaveService
       .getHolidayDetails("api/holiday/")
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
+  }
+  React.useEffect(() => {
+    getList();
   }, []);
 
   console.log("fromdate", Fromdate);
@@ -83,6 +87,10 @@ function Addholiday() {
     getOptions();
   }, []);
 
+  const deleteRow = (id) => {
+    leaveService.deleteHolidays(id);
+    getList();
+  };
   return (
     <div>
       <Card
@@ -174,9 +182,9 @@ function Addholiday() {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              marginLeft: "195px",
+              position:"relative",
+              left:"205px",
               width: "160px",
-              padding: 10,
             }}
           >
             Add Holiday
@@ -189,7 +197,7 @@ function Addholiday() {
           maxWidth: 1000,
           position: "relative",
           left: "220px",
-          top:"100px",
+          top: "100px",
           boxShadow: "5px 10px 18px #888888",
         }}
       >
@@ -221,18 +229,31 @@ function Addholiday() {
                 >
                   Location
                 </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  Select
+                </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {Leavedetails.map((Leavedetail) => {
-
                 return (
                   <TableRow>
                     <TableCell align="center">{Leavedetail.id}</TableCell>
                     <TableCell align="center">{Leavedetail.holiday}</TableCell>
                     <TableCell align="center">{Leavedetail.date}</TableCell>
                     <TableCell align="center">{Leavedetail.location}</TableCell>
-                    {/* <TableCell align="center">{dayName}</TableCell> */}
+                    <TableCell align="center">
+                      <Button
+                        variant="outlined"
+                        color="error"
+                        onClick={() => deleteRow(Leavedetail.id)}
+                      >
+                        Delete
+                      </Button>
+                    </TableCell>
                   </TableRow>
                 );
               })}

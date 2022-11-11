@@ -39,6 +39,7 @@ function Consolidated() {
     getList();
   }, []);
 
+  let totalleaves;
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
@@ -54,11 +55,11 @@ function Consolidated() {
     const datewise_data_list = sheet.filter((d) => d.employee_id === id);
     // console.log('datewise_data_list',datewise_data_list);
 
-
     const datewise_data = Object.assign(
       {},
-
       ...datewise_data_list.map((d) => {
+         totalleaves = datewise_data_list.map(d => d.entry_hour).reduce((a, c) => { return a + c });
+        console.log('totalleaves',totalleaves);
         return {
           [d.entry_date]: d.entry_hour,
         };
@@ -76,7 +77,10 @@ function Consolidated() {
 
       employee_branch: employee_data.employee_branch,
 
+      totalleaves:totalleaves,
+
       ...datewise_data,
+      
     };
   });
   
@@ -143,6 +147,17 @@ function Consolidated() {
       ),
     },
     ...CUSTOM_COLUMNS,
+
+    {
+      field: "totalleaves",
+      width: 180,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Total of days present"}</strong>
+      ),
+    },
   ];
 
   return (
