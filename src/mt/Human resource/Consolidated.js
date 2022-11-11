@@ -99,13 +99,13 @@ function Consolidated() {
 
   const CUSTOM_COLUMNS = b.map((item) => {
     return {
-      width: 80,
+      width: 100,
       field: item,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: () => {
-        return <strong className={`${classes.tablehead} ${classes.rotate}`}>{item}</strong>;
+        return <strong  className={`${classes.tablehead} ${classes.rotate}`}>{item}</strong>;
       },
     };
   });
@@ -214,7 +214,7 @@ function Consolidated() {
         sx={{ height: 350 }}
         rows={rows}
         columns={columns}
-        headerRowHeight={123}
+        headerHeight={90}
         pageSize={10}
         rowsPerPageOptions={[15]}
         minHeight={500}

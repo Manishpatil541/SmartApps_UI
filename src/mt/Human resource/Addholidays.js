@@ -16,12 +16,28 @@ import { useState } from "react";
 import Button from "@mui/material/Button";
 import HRService from "./hrservice";
 import moment from "moment";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
 
 const leaveService = new HRService();
 function Addholiday() {
   const [Fromdate, setFormdate] = useState(null);
   const [holiday, setHoliday] = useState("");
   const [location, setLocation] = useState("");
+  const [Leavedetails, setLeaveDetails] = React.useState([]);
+  // const [count,setCount]=React.useState(0);
+
+  React.useEffect(() => {
+    leaveService
+      .getHolidayDetails("api/holiday/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
 
   console.log("fromdate", Fromdate);
   let newDate = moment(Fromdate).format("YYYY-MM-DD");
@@ -167,6 +183,63 @@ function Addholiday() {
           </Button>
         </Box>
       </Card>
+      <Box
+        sx={{
+          width: "100%",
+          maxWidth: 1000,
+          position: "relative",
+          left: "220px",
+          top:"100px",
+          boxShadow: "5px 10px 18px #888888",
+        }}
+      >
+        <TableContainer component={Paper}>
+          <Table sx={{ minWidth: 550 }} aria-label="simple table">
+            <TableHead>
+              <TableRow sx={{ backgroundColor: "#eceff1" }}>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  S.NO
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  Holiday Name
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  Date
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  Location
+                </TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {Leavedetails.map((Leavedetail) => {
+
+                return (
+                  <TableRow>
+                    <TableCell align="center">{Leavedetail.id}</TableCell>
+                    <TableCell align="center">{Leavedetail.holiday}</TableCell>
+                    <TableCell align="center">{Leavedetail.date}</TableCell>
+                    <TableCell align="center">{Leavedetail.location}</TableCell>
+                    {/* <TableCell align="center">{dayName}</TableCell> */}
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Box>
     </div>
   );
 }
