@@ -1,13 +1,29 @@
 import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import { ToastContext } from "../../providers/ToastProvider";
-import ForgotSwipeSevice from "./ForgotSwipeSevice";
-import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
+import { ToastContext } from "../../../providers/ToastProvider";
+import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
+import {
+  DialogContent,
+  DialogTitle,
+  DialogActions,
+  Dialog
+} from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled} from "@mui/material";
+import {
+  TextareaAutosize,
+  TextField,
+  Card,
+  Box,
+  Chip,
+  Typography,
+  Button,
+  styled
+} from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import moment from "moment";
+import styles from "../ManagerForgotSwipe/ManagerForgotswipe.module.css"
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -16,6 +32,15 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
     padding: theme.spacing(1)
   }
 }));
+
+const styleButton = {
+  height: '40px',
+ 	width: '180px',
+	fontSize: '20px',
+	whiteSpace: 'nowrap',
+	color: 'white',
+  backgroundColor: '#57C4BE',
+}
 
 const BootstrapDialogTitle = props => {
   const { children, onClose, ...other } = props;
@@ -45,57 +70,45 @@ BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
   onClose: PropTypes.func.isRequired
 };
-
 const DEFAULT_FORM_VALUES = {
   intime: null,
-  outtime: null,
   comment: ""
 };
 const DEFAULT_ERROR_VALUES = {
   intime: null,
-  outtime: null,
   comment: ""
 };
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function InOuttime({ refresh }) {
+export default function InTime({ refresh }) {
   const [open, setOpen] = useState(false);
+  const [swipe_type, setswipe_type] = useState("In Time");
+  const toast = useContext(ToastContext);
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
-  const [swipe_type, setswipe_type] = useState("In and Out");
-  const toast = useContext(ToastContext);
-  
+  const [forgotSwipe, setForgotswipe] = useState([]);
+
+  useEffect(() => {
+    getList();
+  }, []);
+
+  function getList() {
+    forgotSwipeSevice
+      .getfotgotswipe()
+      .then(res => setForgotswipe(res))
+      .catch(err => console.error(err));
+  }
   const handleClickOpen = () => {
     setOpen(true);
   };
   const handleClose = () => {
     setOpen(false);
   };
-  
+
   const handleFormValueChange = e => {
     setFormValues({
       ...formValues,
       [e.target.name]: e.target.value
     });
-  };
-  const validateForm = () => {
-    let isvalid = true;
-    let errors = {};
-    if (!formValues.intime) {
-      errors.intime = "IN-TIME IS REQUIRED!!!!";
-      isvalid = false;
-    }
-    if (!formValues.outtime) {
-      errors.outtime = "OUT-TIME IS REQUIRED!!!!";
-      isvalid = false;
-    }
-    if (!formValues.comment) {
-      errors.comment = "Comment IS REQUIRED!!!!";
-      isvalid = false;
-    }
-
-     
-    setErrorValues(errors);
-    return isvalid;
   };
 
   const FieldError = ({ errorText = "" }) => {
@@ -104,22 +117,40 @@ export default function InOuttime({ refresh }) {
     }
     return null;
   };
+  const validatForm = () => {
+    let isValid = true;
+    let errors = {};
 
-  
+
+    if (!formValues.intime) {
+      errors.intime = "IN-TIME IS REQUIRED!!!!";
+      isValid = false;
+    }
+    if (!formValues.comment) {
+      errors.comment = "COMMENT  IS REQUIRED!!!!";
+      isValid = false;
+    }
+
+    setErrorValues(errors);
+    return isValid;
+  };
+
+
   const onSubmitHandle = () => {
-    if (validateForm()) {
+    if (validatForm()) {
+
       const data = {
         intime: formValues.intime,
-        outtime: formValues.intime,
         swipe_type: swipe_type,
         user_comment: formValues.comment
       };
       forgotSwipeSevice
-        .postInOuttime(data)
+        .postIntime(data)
         .then(_ => {
           setOpen("");
           refresh();
-          toast.showSuccess("In and Out Applied Succssfully");
+          setFormValues(DEFAULT_FORM_VALUES);
+          toast.showSuccess("In Time Applied Succssfully");
         })
         .catch(err => {
           console.error(err);
@@ -129,40 +160,18 @@ export default function InOuttime({ refresh }) {
   const handleClickClose = () => {
     setOpen(false);
   };
+
+
+
   return (
     <div>
-      <Button
-        style={{
-          height: "40px",
-          width: "180px",
-          position: "relative",
-          whiteSpace: "nowrap",
-          padding: "20px",
-          fontSize: "20px",
-          fontFamily: "Raleway  Regular",
-          color: "white",
-          backgroundColor: "#57C4BE"
-        }}
-        onClick={handleClickOpen}
-      >
-        IN-OUT-TIME
-      </Button>
+      <Button onClick={handleClickOpen} size="large" variant="contained">IN-TIME</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-        <Card
-          style={{
-            maxWidth: 400,
-            padding: "20px 5px",
-            margin: "0 auto",
-            boxShadow: "5px 10px 18px #888888",
-            padding: 20,
-            width: "400px",
-            height: "auto"
-          }}
-        >
+        <Card className={styles.card}>
           <Box
             component="form"
             sx={{
@@ -175,7 +184,7 @@ export default function InOuttime({ refresh }) {
             }}
           >
             <Chip
-              label="IN-OUT TIME"
+              label="IN-TIME"
               className="chip"
               style={{
                 width: "160px",
@@ -187,7 +196,6 @@ export default function InOuttime({ refresh }) {
             />
 
             <Typography>IN-TIME</Typography>
-
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DateTimePicker
                 sx={{ fullWidth: true }}
@@ -200,34 +208,9 @@ export default function InOuttime({ refresh }) {
                     target: { name: "intime", value: value }
                   })
                 }
-                renderInput={params => (
-                  <TextField TextField size="small" {...params} />
-                )}
-                required
+                renderInput={params => <TextField size="small" {...params} />}
               />
               <FieldError errorText={errorValues.intime} />
-            </LocalizationProvider>
-
-            <Typography>OUT-TIME</Typography>
-
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DateTimePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="OUT-TIME"
-                value={formValues.outtime}
-                onChange={value =>
-                  handleFormValueChange({
-                    target: { name: "outtime", value: value }
-                  })
-                }
-                renderInput={params => (
-                  <TextField TextField size="small" {...params} />
-                )}
-                required
-              />
-              <FieldError errorText={errorValues.outtime} />
             </LocalizationProvider>
 
             <Typography>COMMENT</Typography>
@@ -235,13 +218,12 @@ export default function InOuttime({ refresh }) {
               minRows={3}
               style={{ width: "96%" }}
               variant="outlined"
+              name="comment"
               value={formValues.comment}
               onChange={handleFormValueChange}
-              name="comment"
             />
             <FieldError key="comment" errorText={errorValues.comment} />
             <FieldError key="formError" errorText={errorValues.formError} />
-
             <Button
               style={{
                 color: "white",
@@ -259,7 +241,7 @@ export default function InOuttime({ refresh }) {
                 backgroundColor: "#20ad96",
                 color: "white",
                 position: "relative",
-                top: "10px"
+                top: "10px "
               }}
             >
               Cancel

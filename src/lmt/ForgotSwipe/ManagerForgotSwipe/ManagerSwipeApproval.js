@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import MforgotSwipehistory from "./Swipehistory";
 import moment from "moment";
 import dayjs from "dayjs";
-import { ToastContext } from "../../providers/ToastProvider";
-import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
+import { ToastContext } from "../../../providers/ToastProvider";
+import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -13,8 +13,8 @@ import { TextField, Box, Chip, makeStyles, Select } from "@mui/material";
 import { MenuItem, InputLabel, FormControl, Button } from "@mui/material";
 import { Typography, Tooltip, IconButton, Link } from "@mui/material";
 import { display, Stack } from "@mui/system";
-
-const ForgotSwipeSevices = new ForgotSwipeSevice();
+ 
+const forgotSwipeSevice = new ForgotSwipeSevice();
 function MForgotSwipe() {
   const [filteredData, setfilteredData] = useState([]);
   const [Fromdate, setFromdate] = useState(null);
@@ -37,7 +37,7 @@ function MForgotSwipe() {
 
   let newDate = moment(Fromdate).format("YYYY-MM-DD");
   let newDate1 = moment(Todate).format("YYYY-MM-DD");
-  console.log("");
+
   const handleChange1 = newValue => {
     setFromdate(newValue);
   };
@@ -46,7 +46,7 @@ function MForgotSwipe() {
   };
 
   const getOptions = () => {
-    ForgotSwipeSevices.getMforgotswipe()
+    forgotSwipeSevice.getMforgotswipe()
       .then(data => {
         setOptions(data.options);
       })
@@ -58,7 +58,7 @@ function MForgotSwipe() {
   }, []);
 
   function getList() {
-    ForgotSwipeSevices.getfotgotswipe()
+    forgotSwipeSevice.getfotgotswipe()
       .then(res => setMforgotswipe(res))
       .catch(err => console.error(err));
   }
@@ -74,7 +74,7 @@ function MForgotSwipe() {
     };
 
     console.log(data);
-    ForgotSwipeSevices.patchManagercomment(id, data).then(_ => {
+    forgotSwipeSevice.patchManagercomment(id, data).then(_ => {
       setcomment("");
     });
     toast.showSuccess("Approved Succssfull");
@@ -86,35 +86,35 @@ function MForgotSwipe() {
     };
 
     console.log(data);
-    ForgotSwipeSevices.patchManagercomment(id, data).then(_ => {
+    forgotSwipeSevice.patchManagercomment(id, data).then(_ => {
       setcomment("");
     });
     toast.showError("Rejected Succssfull");
   };
-
+ 
   return (
     <div>
       <Chip
-        
+
         label=" Employee Swipe Data"
         variant="outlined"
         style={{
           position: "relative",
           width: "240px",
           bottom: "40px",
-          left:"500px",
+          left: "500px",
           fontSize: "20px",
           fontWeight: "600",
           fontFamily: "sans-serif",
-          display:"flex",
-          justifyContent:"center",
-          alignItems:"center"
-           
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center"
+
         }}
       />
-
+   
       <div>
-        <MforgotSwipehistory  />
+        {/* <MforgotSwipehistory /> */}
       </div>
     </div>
   );

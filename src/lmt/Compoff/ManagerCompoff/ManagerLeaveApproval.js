@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import Mcompoffleaveapprovals from "./Mcompoffleaveapprovals";
-import CompoffService from "../compoff/compoffservice";
-import Mangercompofftable from "./Mangercompofftable";
+import Mcompoffleaveapprovals from "../ManagerCompoff/Mcompoffleaveapprovals";
+import CompoffService from "../CompoffService/CompoffService";
+import Mangercompofftable from "../ManagerCompoff/Mangercompofftable";
 import moment from "moment";
 import dayjs from "dayjs";
-import { ToastContext } from "../../providers/ToastProvider";
 import { Tabs, Typography,Box,Tab } from "@mui/material";
 import styles from "./ManagerCompoff.module.css";
+import { ToastContext } from "../../../providers/ToastProvider";
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -55,7 +55,7 @@ export default function Manangercompoff() {
   const [query, setQuery] = useState("");
   const [searchField, setSearchField] = useState("");
 
-  const toast = useContext(ToastContext);
+   const toast = useContext(ToastContext);
   const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] }
   });
@@ -98,7 +98,7 @@ export default function Manangercompoff() {
   };
 
   return (
-    <Box sx={{ width: "100%" ,position:"relative",bottom:"78px"}}>
+    <Box sx={{ width: "100%"}}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           sx={{ marginLeft: "35%" }}

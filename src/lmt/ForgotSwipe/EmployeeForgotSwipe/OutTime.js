@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import { ToastContext } from "../../providers/ToastProvider";
-import ForgotSwipeSevice from "./ForgotSwipeSevice";
-import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
+import { ToastContext } from "../../../providers/ToastProvider";
+import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
+import { DialogContent, DialogTitle, DialogActions, Dialog } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled} from "@mui/material";
+import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-
+import styles from "../ManagerForgotSwipe/ManagerForgotswipe.module.css"
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -122,36 +122,13 @@ export default function Outtime({ refresh }) {
 
   return (
     <div>
-      <Button
-        style={{
-          height: "40px",
-          position: "relative",
-          width: "180px",
-          whiteSpace: "nowrap",
-          fontFamily: "Raleway  Regular",
-          fontSize: "20px",
-          color: "white",
-          backgroundColor: "#57C4BE"
-        }}
-        onClick={handleClickOpen}
-      >
-        OUT-TIME
-      </Button>
+      <Button  size="large" variant="contained" onClick={handleClickOpen}>OUT-TIME</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-        <Card
-          style={{
-            maxWidth: 400,
-            padding: "20px 5px",
-            margin: "0 auto",
-            boxShadow: "5px 10px 18px #888888",
-            padding: 20,
-            width: "400px"
-          }}
-        >
+        <Card className={styles.card}>
           <Box
             component="form"
             sx={{

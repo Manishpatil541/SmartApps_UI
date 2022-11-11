@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
-import Compoffavailability from "./compoffavailability";
-import Applycompoffhistory from "./applycompoffhistory";
-import Availedcompoffhistory from "./availedcompoffhistory";
+import Compoffavailability from "./CompoffAvailable"
+import Applycompoffhistory from "../EmployeeCompoff/AppliedCompoffHistory";
+import Availedcompoffhistory from "../EmployeeCompoff/AvalidCompoffHistory";
 import { Box, Tabs, Tab, Typography } from "@mui/material";
 
 export default function ManiCompoff() {
@@ -44,13 +44,7 @@ export default function ManiCompoff() {
     };
   }
   return (
-    <Box
-      sx={{
-        width: "100%",
-        position:"relative",
-        bottom:"80px"
-      }}
-    >
+    <Box sx={{width:"100%"}}>
       <Box
         sx={{ borderBottom: 1, borderColor: "divider" }}
         style={{

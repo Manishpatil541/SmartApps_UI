@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import { ToastContext } from "../../providers/ToastProvider";
-import ForgotSwipeSevice from "./ForgotSwipeSevice";
+import { ToastContext } from "../../../providers/ToastProvider";
+import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
 import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled} from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import styles from "../ManagerForgotSwipe/ManagerForgotswipe.module.css"
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -57,26 +58,27 @@ const DEFAULT_ERROR_VALUES = {
   comment: ""
 };
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function ODD({ refresh }) {
+export default function InOuttime({ refresh }) {
   const [open, setOpen] = useState(false);
-  const [formValues, setFormvalues] = useState(DEFAULT_FORM_VALUES);
+  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
-  const [swipe_type, setswipe_type] = useState("ODD");
+  const [swipe_type, setswipe_type] = useState("In and Out");
   const toast = useContext(ToastContext);
+  
   const handleClickOpen = () => {
     setOpen(true);
   };
   const handleClose = () => {
     setOpen(false);
   };
-
+  
   const handleFormValueChange = e => {
-    setFormvalues({
+    setFormValues({
       ...formValues,
       [e.target.name]: e.target.value
     });
   };
-  const validateFrom = () => {
+  const validateForm = () => {
     let isvalid = true;
     let errors = {};
     if (!formValues.intime) {
@@ -91,6 +93,8 @@ export default function ODD({ refresh }) {
       errors.comment = "Comment IS REQUIRED!!!!";
       isvalid = false;
     }
+
+     
     setErrorValues(errors);
     return isvalid;
   };
@@ -102,23 +106,22 @@ export default function ODD({ refresh }) {
     return null;
   };
 
+  
   const onSubmitHandle = () => {
-    if (validateFrom()) {
+    if (validateForm()) {
       const data = {
         intime: formValues.intime,
-        outtime: formValues.outtime,
+        outtime: formValues.intime,
         swipe_type: swipe_type,
         user_comment: formValues.comment
       };
       forgotSwipeSevice
-        .postOdd(data)
+        .postInOuttime(data)
         .then(_ => {
           setOpen("");
-          setFormvalues(DEFAULT_FORM_VALUES);
           refresh();
-          toast.showSuccess("ODD Applied Succssfully");
+          toast.showSuccess("In and Out Applied Succssfully");
         })
-
         .catch(err => {
           console.error(err);
         });
@@ -129,36 +132,13 @@ export default function ODD({ refresh }) {
   };
   return (
     <div>
-      <Button
-        style={{
-          height: "40px",
-          position: "relative",
-          width: "180px",
-          fontFamily: "Raleway  Regular",
-          fontSize: "20px",
-          color: "white",
-          backgroundColor: "#57C4BE"
-        }}
-        onClick={handleClickOpen}
-      >
-        ODD
-      </Button>
+      <Button size="large" variant="contained" onClick={handleClickOpen} > IN-OUT-TIME </Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
         open={open}
       >
-        <Card
-          style={{
-            maxWidth: 400,
-            padding: "20px 5px",
-            margin: "0 auto",
-            boxShadow: "5px 10px 18px #888888",
-            padding: 20,
-            width: "400px",
-          
-          }}
-        >
+        <Card className={styles.card}>
           <Box
             component="form"
             sx={{
@@ -171,7 +151,7 @@ export default function ODD({ refresh }) {
             }}
           >
             <Chip
-              label="ODD"
+              label="IN-OUT TIME"
               className="chip"
               style={{
                 width: "160px",
@@ -231,9 +211,9 @@ export default function ODD({ refresh }) {
               minRows={3}
               style={{ width: "96%" }}
               variant="outlined"
-              name="comment"
               value={formValues.comment}
               onChange={handleFormValueChange}
+              name="comment"
             />
             <FieldError key="comment" errorText={errorValues.comment} />
             <FieldError key="formError" errorText={errorValues.formError} />

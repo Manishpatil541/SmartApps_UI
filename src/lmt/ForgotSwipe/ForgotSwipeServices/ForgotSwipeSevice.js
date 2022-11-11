@@ -1,4 +1,4 @@
-import axios from "../../axiosInstance";
+import axios from "../../../axiosInstance";
 
 export default class ForgotSwipeSevice {
   postIntime = data => {

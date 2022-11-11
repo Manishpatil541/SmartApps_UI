@@ -325,7 +325,7 @@ const ButtonAppBar = () => {
                 </ListItem>
 
                 <ListItem disablePadding>
-                  <ListItemButton onClick={() => navigate("/lmt/MforgotSwipe")}>
+                  <ListItemButton onClick={() => navigate("/lmt/ManagerForgotSwipe")}>
                     <ListItemIcon></ListItemIcon>
                     <ListItemText
                       primary="Employee swipe data"

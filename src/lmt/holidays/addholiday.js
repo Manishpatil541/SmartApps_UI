@@ -75,7 +75,7 @@ function Addholiday() {
           width: "40%",
           position: "relative",
           left: "390px",
-          top: "30px",
+          
         }}
       >
         <Box

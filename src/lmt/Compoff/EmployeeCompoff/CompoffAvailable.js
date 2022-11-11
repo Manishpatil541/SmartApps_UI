@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import CompoffService from "./compoffservice";
-import Availcompoff from "./availcompoff";
-import { Box, Chip } from "@mui/material/";
+import CompoffService from "../CompoffService/CompoffService";
+import Availcompoff from "./AvailCompoff";
+import { Box, Chip } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+ 
 
 const compoffservice = new CompoffService();
 let total_leaves = 0;
@@ -92,7 +93,7 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
           <DataGrid
             rows={data}
             columns={columns}
-            components={{ Toolbar: GridToolbar }}
+            components={{ Toolbar: GridToolbar}}
             rowsPerPageOptions={[]}
           />
         </Box>

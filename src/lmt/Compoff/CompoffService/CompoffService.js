@@ -1,4 +1,4 @@
-import axios from "../../axiosInstance";
+import axios from "../../../axiosInstance";
 export default class CompoffService {
   getCompoffDetails = data => {
     return axios

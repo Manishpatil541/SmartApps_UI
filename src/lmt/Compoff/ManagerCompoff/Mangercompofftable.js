@@ -1,17 +1,18 @@
 import React, { useState, useEffect, useContext } from "react";
-import { ToastContext } from "../../providers/ToastProvider";
 import styles from "./ManagerCompoff.module.css";
 import {
   DataGrid,
   GridToolbar,
   GridToolbarContainer,
+  GridToolbarFilterButton,
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
-import CompoffService from "../compoff/compoffservice";
+import CompoffService from "../CompoffService/CompoffService";
 import { TextField, Box, Button, Chip } from "@mui/material";
 import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+import { ToastContext } from "../../../providers/ToastProvider";
 
 const compoffservice = new CompoffService();
 const ODD_OPACITY = 0.2;
@@ -48,17 +49,21 @@ const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
     }
   }
 }));
-let date, date1;
-function ManagerLeaveApproval() {
+let date, date1, fromDateConvertred, toDateConvertred;
+function Mangercompofftable() {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [manager_comments, setcomment] = useState();
   const toast = useContext(ToastContext);
   useEffect(() => {
+    getList();
+  }, []);
+
+  function getList() {
     compoffservice
-      .getCompoffDetailsAvalied()
+      .getCompoffDetails()
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
-  }, []);
+  }
 
   const data = compoffDetails.map(compoffDetail => {
     date = new Date(compoffDetail.from_date);
@@ -72,15 +77,16 @@ function ManagerLeaveApproval() {
     };
   });
 
+  
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comments
     };
-    console.log(data);
     compoffservice
-      .patchManagercompoffcommentAvali(id, data, "approve_compoff")
+      .patchManagercompoffcomment(id, data, "approve_compoff")
       .then(_ => {
         toast.showSuccess("Approved Succssfull");
+        getList();
       });
   };
 
@@ -90,11 +96,12 @@ function ManagerLeaveApproval() {
     };
     console.log(data);
     compoffservice
-      .patchManagercompoffcommentAvali(id, data, "reject_compoff")
+      .patchManagercompoffcomment(id, data, "reject_compoff")
       .then(_ => {
         setcomment("");
       });
     toast.showError("Rejeted Succssfull");
+    getList();
   };
   const columns = [
     {
@@ -180,8 +187,6 @@ function ManagerLeaveApproval() {
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
-
-        console.log(cellvalues);
         if (value === "Requested") {
           return (
             <>
@@ -247,7 +252,6 @@ function ManagerLeaveApproval() {
           placeholder="Search"
           className={styles.border}
         />
-
         <GridToolbar style={{ position: "relative", right: "220px" }} />
       </GridToolbarContainer>
     );
@@ -256,12 +260,13 @@ function ManagerLeaveApproval() {
   return (
     <div>
       <Box
-        sx={{ height: 400, width: "110%", position: "relative", top: "78px" ,right:"50px"}}
+        sx={{ height: 400, width: "100%", position: "relative", top: "78px",left:"40px" }}
       >
         <StripedDataGrid
           components={{
             Toolbar: CustomToolbar
           }}
+          
           rows={data}
           columns={columns}
           pageSize={4}
@@ -275,4 +280,4 @@ function ManagerLeaveApproval() {
   );
 }
 
-export default ManagerLeaveApproval;
+export default Mangercompofftable;

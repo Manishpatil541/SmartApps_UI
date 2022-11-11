@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import ForgotSwipeSevice from "../Forgotswipe/ForgotSwipeSevice";
+import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -7,8 +7,8 @@ import IconButton from "@mui/material/IconButton";
 import ClearIcon from "@mui/icons-material/Clear";
 import { TextField, Tooltip, Chip, Typography } from "@mui/material";
 import { Box, Button } from "@mui/material";
-import styles from "./ManagerForgotswipe.module.css";
-import { ToastContext } from "../../providers/ToastProvider";
+// import styles from "./ManagerForgotswipe.module.css"
+import { ToastContext } from "../../../providers/ToastProvider";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 const ForgotSwipeSevices = new ForgotSwipeSevice();
@@ -285,7 +285,7 @@ export default function MforgotSwipehistory() {
       <GridToolbarContainer>
         <GridToolbarQuickFilter
           placeholder="Search"
-          className={styles.border}
+          // className={styles.border}
         />
 
         <GridToolbar style={{ position: "relative", right: "220px" }} />

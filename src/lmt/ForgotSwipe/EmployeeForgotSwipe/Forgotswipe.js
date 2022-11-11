@@ -1,16 +1,15 @@
 import React, { useState, useEffect, useContext } from "react";
 import { Toast } from "primereact/toast";
-import { ToastContext } from "../../providers/ToastProvider";
-import PropTypes, { func } from "prop-types";
-import Intime from "./intime";
-import Outtime from "./Outtime";
-import InOuttime from "./Inout";
+import { ToastContext } from "../../../providers/ToastProvider";
+import PropTypes from "prop-types";
+import Intime from "./InTime";
+import Outtime from "./OutTime";
+import InOuttime from "./InOut";
 import ODD from "./Odd";
-import ForgotSwipeSevice from "./ForgotSwipeSevice";
+import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
 import { Card, Box, Typography, Tab, Tabs, Grid, Chip } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
-import MForgotSwipe from "../ManagerForgotswipe/M-forgotswipe";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";
@@ -36,8 +35,8 @@ const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
         backgroundColor: alpha(
           theme.palette.primary.main,
           ODD_OPACITY +
-            theme.palette.action.selectedOpacity +
-            theme.palette.action.hoverOpacity
+          theme.palette.action.selectedOpacity +
+          theme.palette.action.hoverOpacity
         ),
         // Reset on touch devices, it doesn't add specificity
         "@media (hover: none)": {
@@ -232,19 +231,15 @@ export default function Swipe() {
       }
     }
   ];
-
+ 
   return (
     <div>
       <Grid
         container
-        spacing={1}
-        sx={{
-          position: "relative",
-          bottom: "60px",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center"
-        }}
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+        spacing={{ xs: 2, md: 3 }}
       >
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <Intime refresh={getList} />
@@ -263,10 +258,10 @@ export default function Swipe() {
       <Box
         sx={{
           height: 540,
-          width: "106%",
+          width: "100%",
           position: "relative",
-          top:"40px",
-          right: "70px"
+          top: "40px",
+          
         }}
       >
         <StripedDataGrid
@@ -280,6 +275,8 @@ export default function Swipe() {
           }
         />
       </Box>
+
+     
     </div>
   );
 }

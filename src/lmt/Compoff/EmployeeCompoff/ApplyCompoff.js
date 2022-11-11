@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext, useRef } from "react";
 import { Toast } from "primereact/toast";
-import CompoffService from "./compoffservice";
-import { ToastContext } from "../../providers/ToastProvider";
+import CompoffService from "../CompoffService/CompoffService";
+import { ToastContext } from "../../../providers/ToastProvider";
 import PropTypes from "prop-types";
 import { Card, Box, Typography, Button, styled } from "@mui/material";
 import {
@@ -13,10 +13,9 @@ import {
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { Select, TextareaAutosize, TextField, Chip } from "@mui/material";
-import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { DesktopDatePicker } from "@mui/x-date-pickers";
+import { DateTimePicker, LocalizationProvider, DesktopDatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import LeaveService from "../holidays/holidayservice";
+import LeaveService from "../../holidays/holidayservice";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import moment from "moment";
 
@@ -80,7 +79,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
   const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [holidays, setHolidays] = useState([]);
- 
+
   useEffect(() => {
     leaveService
       .getHolidayDetails("api/holiday/")
@@ -90,7 +89,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
 
   const handleOnOpen = () => {
     setOpen(true);
-   
+
   };
   const handleOnCancel = () => {
     setOpen(false);
@@ -209,12 +208,12 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const onSubmitHandle = () => {
     convertDate();
 
-    
+
     const isOnHoliday = holidayDate.some(date => date === newDate);
 
     let isvalid = true;
     if (validateForm()) {
-    
+
       if (!isOnHoliday) {
         if (
           fromdateDay === "Monday" ||
@@ -263,22 +262,55 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const displayErrorDayname = () => {
     toast.current.show({
       severity: "error",
+      duration: 102000,
       summary:
         "Please choose different day ,because you have selected working day(s)"
     });
   };
 
+  var a = 0;
+  function onMouseOver() {
+    if ((formValues.fromDate === null && a == 0)) {
+      buttonMoveLeft();
+
+      a = 1;
+      return false;
+    }
+    if ((formValues.fromDate === null && a == 1)) {
+      buttonMoveRight();
+      a = 2;
+      return false;
+    }
+    if ((formValues.fromDate === null && a == 2)) {
+      buttonMoveLeft();
+      a = 1;
+      return false;
+    }
+    else {
+      document.getElementById('submit-btn').style.cursor = 'pointer';
+      return false;
+    };
+  }
+  function buttonMoveLeft() {
+    const button = document.getElementById('submit-btn');
+    button.style.transform = 'translateX(-160%)';
+    displayErrorDayname()
+  };
+
+  function buttonMoveRight() {
+    const button = document.getElementById('submit-btn');
+    button.style.transform = 'translateX(0%)';
+  };
   return (
     <div>
       <Button
         variant="contained"
         onClick={handleOnOpen}
         style={{
-          top: "38px",
           width: "190px",
           backgroundColor: "#57C4BE",
           color: "white",
-          right: "40px"
+
         }}
         startIcon={<AddBoxIcon />}
       >
@@ -361,10 +393,10 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
               variant="outlined"
               onChange={handleFormValueChange}
               value={formValues.comment}
-               
+
             />
 
-            
+
             <FieldError key="comment" errorText={errorValues.comment} />
             <FieldError key="formError" errorText={errorValues.formError} />
           </Box>
@@ -373,6 +405,8 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
             <Button
               style={{ backgroundColor: "#20ad96", color: "white" }}
               onClick={onSubmitHandle}
+              onMouseOver={onMouseOver}
+              id="submit-btn"
             >
               Apply
             </Button>

@@ -1,5 +1,5 @@
 .tablecell {
-	font-weight: bold;
+	font-weight: 600;
 	color: black;
 	font-size: 16px;
 	white-space: nowrap;
@@ -11,17 +11,9 @@
 	font-size: 16px;
 	text-align: center;
 }
-.tablecellvalues {
-	border: 1px solid black;
-	position: relative;
-	top: 4px;
-}
-
-.tablecellvaluesh {
-	border: 1px solid black;
-}
+ 
 .box {
-	border: 1px solid black;
-	height: 90px;
-	width: 60px;
+	border: 2px solid green;
+	height: 50;
+	width: 40;
 }
