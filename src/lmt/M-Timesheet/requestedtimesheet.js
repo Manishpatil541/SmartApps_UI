@@ -36,6 +36,12 @@ export default function Requestedtimesheet() {
     (data) => data.approval_status === status
   );
 
+  const [checked, setChecked] = React.useState([true, false ]);
+
+  const handleChange1 = (event) => {
+    setChecked([event.target.checked ]);
+  };
+
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -113,7 +119,7 @@ export default function Requestedtimesheet() {
       data = {
         ...data,
         approval_status: "Rejected",
-        manager_comment:managerComment[index],
+        manager_comment: managerComment[index],
       };
 
       leaveService
@@ -146,16 +152,7 @@ export default function Requestedtimesheet() {
     return new Date(Date.parse(date) + n * oneDayInMs);
   };
 
-  // {
-  //   data.timesheet_data, "entry_date", "Tue", "entry_date";
-  // }
-
   const getColor = (data = [], searchKey, searchValue, date) => {
-    const getDay = (datestring) => {
-      let d = new Date(datestring);
-      let dayName = d.toString().split(" ")[0];
-      return dayName;
-    };
     let dt = moment(date).format("YYYY-MM-DD");
 
     let ifholidayDtfound = holidaysData.find((item) => item.date === dt);
@@ -187,7 +184,7 @@ export default function Requestedtimesheet() {
         ifLeaveDtfound["leave_status"] == "Approved" &&
         ifLeaveDtfound["leave"] == "Halfday_Leave"
       ) {
-        return  "#64b5f6";
+        return "#64b5f6";
       }
     }
     if (ifCompOffDtfound) {
@@ -327,7 +324,10 @@ export default function Requestedtimesheet() {
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
                     <TableCell component="th" scope="row">
-                      <Checkbox onClick={() => handleAddData(data)} />
+                      <Checkbox
+                        checked={checked[0]}
+                        onClick={() => handleAddData(data)}
+                      />
                     </TableCell>
                     <TableCell align="left">
                       <Box
@@ -684,7 +684,7 @@ export default function Requestedtimesheet() {
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
                             input: { color: colour },
-                            backgroundColor: "#bdbdbd"
+                            backgroundColor: "#bdbdbd",
                           }}
                         />
                       </Box>
@@ -714,11 +714,24 @@ export default function Requestedtimesheet() {
               </TableBody>
             </Table>
           </TableContainer>
-
-          <div style={{ justifyContent: "center" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center ",
+            }}
+          >
+            <Button
+              sx={{ marginTop: "3%", marginLeft: "5%" }}
+              variant="contained"
+              onChange={handleChange1}
+            >
+              Select All
+            </Button>
             <Button
               onClick={handleSubmit}
-              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              sx={{ marginTop: "3%", marginLeft: "5%" }}
               variant="contained"
               color="success"
             >
@@ -726,7 +739,7 @@ export default function Requestedtimesheet() {
             </Button>
             <Button
               onClick={handleSubmitReject}
-              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              sx={{ marginTop: "3%", marginLeft: "5%" }}
               variant="contained"
               color="error"
             >
