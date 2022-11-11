@@ -64,6 +64,11 @@ export default function Holiday() {
     setValue(newValue);
   };
 
+  let d=new Date();
+  let currentyear=d.getFullYear()
+  let previousyear=currentyear-1;
+  let comingyear=currentyear+1;
+
   return (
     <Box
       sx={{
@@ -81,8 +86,9 @@ export default function Holiday() {
           aria-label="basic tabs example"
           sx={{ position: "relative", left: "235px" }}
         >
-          <Tab label="2022" {...a11yProps(0)} />
-          <Tab label="2021" {...a11yProps(1)} />
+          <Tab label={comingyear} {...a11yProps(0)} />
+          <Tab label={currentyear} {...a11yProps(1)} />
+          <Tab label={previousyear} {...a11yProps(2)} />
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>

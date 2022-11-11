@@ -58,7 +58,8 @@ function Consolidated() {
     const datewise_data = Object.assign(
       {},
       ...datewise_data_list.map((d) => {
-         totalleaves = datewise_data_list.map(d => d.entry_hour).reduce((a, c) => { return a + c });
+        
+         totalleaves = datewise_data_list.map(d => d.entry_hour).reduce((a, c) =>  a + c );
         console.log('totalleaves',totalleaves);
         return {
           [d.entry_date]: d.entry_hour,
@@ -138,7 +139,7 @@ function Consolidated() {
     },
     {
       field: "employee_branch",
-      width: 180,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",

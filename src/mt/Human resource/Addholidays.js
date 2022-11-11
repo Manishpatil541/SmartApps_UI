@@ -63,6 +63,7 @@ function Addholiday() {
         setFormdate("");
         setHoliday("");
         setLocation("");
+        getList();
       })
       .catch((err) => {
         console.error(err);
