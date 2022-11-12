@@ -207,6 +207,7 @@
       "jsx",
       "node"
     ],
+    "description": "https://github.com/mui/mui-x/blob/v5.6.1/docs/data/data-grid/filtering/ControlledFilters.js",
     "watchPlugins": [
       "jest-watch-typeahead/filename",
       "jest-watch-typeahead/testname"
