@@ -21,6 +21,10 @@ function Consolidated() {
   const [formValues, setFormvalues] = useState(initial_values);
   const [sheet, setSheet] = useState([]);
 
+  let totalleaves;
+  const date = moment(formValues.fromdate).format("YYYY-MM-DD");
+  const date1 = moment(formValues.todate).format("YYYY-MM-DD");
+
   const handleFormValues = (e) => {
     setFormvalues({
       ...formValues,
@@ -39,35 +43,39 @@ function Consolidated() {
     getList();
   }, []);
 
-  let totalleaves;
-  const date = moment(formValues.fromdate).format("YYYY-MM-DD");
-  const date1 = moment(formValues.todate).format("YYYY-MM-DD");
-
+ 
+let sum;
  
   const uniqueEmployeeId = [...new Set(sheet.map((d) => d.employee_id))];
 
-  // console.log(uniqueEmployeeId);
 
   const rows = uniqueEmployeeId.map((id) => {
     const employee_data = sheet.find((d) => d.employee_id === id);
-    // console.log('employee_data',employee_data);
-
-    const datewise_data_list = sheet.filter((d) => d.employee_id === id);
-    // console.log('datewise_data_list',datewise_data_list);
-
+ 
+    const datewise_data_list = sheet.filter((d) => d.employee_id === id && d.entry_date === date && d.entry_date===date1 )
+    
+    // const hrs = datewise_data_list.filter((dt) => dt.entry_date === date&&dt.entry_date === date1)
+    
     const datewise_data = Object.assign(
       {},
       ...datewise_data_list.map((d) => {
-        
-         totalleaves = datewise_data_list.map(d => d.entry_hour).reduce((a, c) =>  a + c );
-        console.log('totalleaves',totalleaves);
+        sum = datewise_data_list.reduce((accumulator, object) => {
+          return accumulator + object.entry_hour;
+        }, 0);
+      // console.log('sum',sum)
+        // if (date&&date1===d.entry_hour){
+        //     totalleaves = datewise_data_list.map(d => d.entry_hour).reduce((a, c) =>  a + c );
+           
+        // }
+        //  totalleaves = datewise_data_list.map(d => d.entry_hour).reduce((a, c) =>  a + c );
+       
         return {
-          [d.entry_date]: d.entry_hour,
+          [d.entry_date]: sum,
         };
       })
     );
 
-    // console.log('data',datewise_data)
+    
 
     return {
       id: id,
@@ -77,6 +85,7 @@ function Consolidated() {
       employee_name: employee_data.employee_name,
 
       employee_branch: employee_data.employee_branch,
+      sum:employee_data.entry_hour,
 
       totalleaves:totalleaves,
 
@@ -85,7 +94,7 @@ function Consolidated() {
     };
   });
   
-    console.log(rows);
+    
 
   var getDaysArray = function (start, end) {
     for (
@@ -149,16 +158,16 @@ function Consolidated() {
     },
     ...CUSTOM_COLUMNS,
 
-    {
-      field: "totalleaves",
-      width: 180,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Total of days present"}</strong>
-      ),
-    },
+    // {
+    //   field: "totalleaves",
+    //   width: 180,
+    //   headerAlign: "center",
+    //   align: "center",
+    //   headerClassName: "super-app-theme--header",
+    //   renderHeader: (params) => (
+    //     <strong className={classes.tablehead}>{"Total of days present"}</strong>
+    //   ),
+    // },
   ];
 
   return (

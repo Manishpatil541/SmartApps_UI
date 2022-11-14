@@ -100,7 +100,6 @@ function Addholiday() {
           width: "40%",
           position: "relative",
           left: "390px",
-          top: "30px",
         }}
       >
         <Box
@@ -198,7 +197,7 @@ function Addholiday() {
           maxWidth: 1000,
           position: "relative",
           left: "220px",
-          top: "100px",
+          top: "70px",
           boxShadow: "5px 10px 18px #888888",
         }}
       >
