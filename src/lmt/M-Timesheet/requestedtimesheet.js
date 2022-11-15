@@ -36,6 +36,12 @@ export default function Requestedtimesheet() {
     (data) => data.approval_status === status
   );
 
+  const [checked, setChecked] = React.useState([true, false ]);
+
+  const handleChange1 = (event) => {
+    setChecked([event.target.checked ]);
+  };
+
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -109,120 +115,24 @@ export default function Requestedtimesheet() {
   };
 
   const handleSubmitReject = () => {
-    selectedData.map((data) => {
+    selectedData.map((data, index) => {
       data = {
         ...data,
         approval_status: "Rejected",
-        manager_comment: managerComment,
+        manager_comment: managerComment[index],
       };
 
       leaveService
         .putTimesheetData(data.id, data)
         .then((res) => {
           getTimesheet();
-          toast.showError("TimeSheet Rejected  Succssfully !!!!");
+          toast.showSuccess("TimeSheet Rejected  Succssfully !!!!");
         })
         .catch((err) => {
           console.log(err);
         });
     });
   };
-
-  let mondayColor, tuesdayColor;
-  let newData = Leavedetails.concat(holidaysData, compoffdetails);
-
-  {
-    newData.map((Leavedetail) => {
-      let days = [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-      ];
-
-      let d = new Date(Leavedetail.from_date);
-      let dayName = days[d.getDay()];
-      {
-        if (dayName === "Monday" && Leavedetail.leave_status === "Approved") {
-          mondayColor = "#ffee58";
-        }
-        if (dayName === "Monday" && Leavedetail.leave_status === "Requested") {
-          mondayColor = "#ffb74d";
-        } else if (
-          Leavedetail.level1_compoffc_status === "Requested" &&
-          dayName === "Monday"
-        ) {
-          mondayColor = "#f48fb1";
-        } else if (
-          Leavedetail.level1_compoffc_status == "Approved" &&
-          dayName === "Monday"
-        ) {
-          mondayColor = "#64ffda";
-        } else if (
-          Leavedetail.leave == "Halfday_Leave" &&
-          dayName === "Monday" &&
-          Leavedetail.leave_status === "Approved"
-        ) {
-          mondayColor = "#64b5f6";
-        }
-      }
-    });
-  }
-
-  {
-    newData.map((Leavedetail) => {
-      var days = [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-      ];
-      var d = new Date(Leavedetail.from_date);
-      var dayName = days[d.getDay()];
-
-      if (
-        dayName === "Tuesday" &&
-        Leavedetail.leave_status === "Approved"
-        // Leavedetail.from_date === tuesdayDt
-      ) {
-        tuesdayColor = "#ffee58";
-      }
-      if (
-        dayName === "Tuesday" &&
-        Leavedetail.leave_status === "Requested"
-        // Leavedetail.from_date === tuesdayDt
-      ) {
-        tuesdayColor = "#ffb74d";
-      }
-      if (
-        Leavedetail.level1_compoffc_status === "Requested" &&
-        // Leavedetail.from_date === tuesdayDt
-        dayName === "Tuesday"
-      ) {
-        tuesdayColor = "#f48fb1";
-      }
-      if (
-        Leavedetail.level1_compoffc_status == "Approved" &&
-        // Leavedetail.from_date === tuesdayDt &&
-        dayName === "Tuesday"
-      ) {
-        tuesdayColor = "#64ffda";
-      }
-      if (
-        Leavedetail.leave == "Halfday_Leave" &&
-        dayName === "Tuesday" &&
-        Leavedetail.leave_status === "Approved"
-      ) {
-        tuesdayColor = "#64b5f6";
-      }
-    });
-  }
 
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     const getDay = (datestring) => {
@@ -242,25 +152,12 @@ export default function Requestedtimesheet() {
     return new Date(Date.parse(date) + n * oneDayInMs);
   };
 
-  // {
-  //   data.timesheet_data, "entry_date", "Tue", "entry_date";
-  // }
-
   const getColor = (data = [], searchKey, searchValue, date) => {
-    const getDay = (datestring) => {
-      let d = new Date(datestring);
-      let dayName = d.toString().split(" ")[0];
-      return dayName;
-    };
     let dt = moment(date).format("YYYY-MM-DD");
 
     let ifholidayDtfound = holidaysData.find((item) => item.date === dt);
     let ifLeaveDtfound = Leavedetails.find((item) => item.from_date === dt);
     let ifCompOffDtfound = compoffdetails.find((item) => item.from_date === dt);
-
-    let found = data.find((dt) => getDay(dt[searchKey]) === searchValue);
-    console.log(compoffdetails);
-    console.log(holidaysData);
 
     if (ifholidayDtfound) {
       if (dt === ifholidayDtfound["date"]) {
@@ -287,7 +184,7 @@ export default function Requestedtimesheet() {
         ifLeaveDtfound["leave_status"] == "Approved" &&
         ifLeaveDtfound["leave"] == "Halfday_Leave"
       ) {
-        return  "#64b5f6";
+        return "#64b5f6";
       }
     }
     if (ifCompOffDtfound) {
@@ -427,7 +324,10 @@ export default function Requestedtimesheet() {
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
                     <TableCell component="th" scope="row">
-                      <Checkbox onClick={() => handleAddData(data)} />
+                      <Checkbox
+                        checked={checked[0]}
+                        onClick={() => handleAddData(data)}
+                      />
                     </TableCell>
                     <TableCell align="left">
                       <Box
@@ -784,7 +684,7 @@ export default function Requestedtimesheet() {
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
                             input: { color: colour },
-                            backgroundColor: "#bdbdbd"
+                            backgroundColor: "#bdbdbd",
                           }}
                         />
                       </Box>
@@ -814,11 +714,24 @@ export default function Requestedtimesheet() {
               </TableBody>
             </Table>
           </TableContainer>
-
-          <div style={{ justifyContent: "center" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center ",
+            }}
+          >
+            <Button
+              sx={{ marginTop: "3%", marginLeft: "5%" }}
+              variant="contained"
+              onChange={handleChange1}
+            >
+              Select All
+            </Button>
             <Button
               onClick={handleSubmit}
-              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              sx={{ marginTop: "3%", marginLeft: "5%" }}
               variant="contained"
               color="success"
             >
@@ -826,7 +739,7 @@ export default function Requestedtimesheet() {
             </Button>
             <Button
               onClick={handleSubmitReject}
-              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              sx={{ marginTop: "3%", marginLeft: "5%" }}
               variant="contained"
               color="error"
             >

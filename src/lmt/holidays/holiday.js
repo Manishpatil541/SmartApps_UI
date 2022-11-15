@@ -12,7 +12,11 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import LeaveService from "./holidayservice";
-
+import Select from '@mui/material/Select';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import FormControl from '@mui/material/FormControl';
+import Button from '@mui/material/Button';
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -49,9 +53,20 @@ function a11yProps(index) {
 const leaveService = new LeaveService();
 
 export default function Holiday() {
+
+
   const [value, setValue] = React.useState(0);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const [holidaydate, setHolidayDate] = React.useState("");
+  const [age, setAge] = React.useState('');
+  const [filteredData, setFilteredData] = React.useState([]);
+
+  // const handleChange1 = (event) => {
+  //   setAge(event.target.value);
+  // };
   // const [count,setCount]=React.useState(0);
+  
+let holidayData = Leavedetails.filter((dt) => (dt.date).slice(0,4) == age )
 
   React.useEffect(() => {
     leaveService
@@ -64,6 +79,11 @@ export default function Holiday() {
     setValue(newValue);
   };
 
+  let d = new Date();
+  let currentyear = d.getFullYear();
+  let previousyear = currentyear - 1;
+  let comingyear = currentyear + 1;
+
   return (
     <Box
       sx={{
@@ -74,17 +94,34 @@ export default function Holiday() {
         boxShadow: "5px 10px 18px #888888",
       }}
     >
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+      <FormControl sx={{width:"140px",marginLeft:"230px",top:"10px"}} size="small" fullWidth>
+        <InputLabel id="demo-simple-select-label">Select Year</InputLabel>
+        <Select
+          labelId="demo-simple-select-label"
+          id="demo-simple-select"
+          value={age}
+          label="Select Year"
+          onChange={(e)=>setAge(e.target.value)}
+        >
+          <MenuItem value={ previousyear}> {previousyear}</MenuItem>
+          <MenuItem value={currentyear}>{currentyear} </MenuItem>
+          
+        </Select>
+      </FormControl>
+      
+
+      {/* <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
           sx={{ position: "relative", left: "235px" }}
         >
-          <Tab label="2022" {...a11yProps(0)} />
-          <Tab label="2021" {...a11yProps(1)} />
+          <Tab label={currentyear} {...a11yProps(0)} />
+          <Tab label={previousyear} {...a11yProps(1)} />
         </Tabs>
-      </Box>
+      </Box> */}
+
       <TabPanel value={value} index={0}>
         <TableContainer component={Paper}>
           <Table sx={{ minWidth: 550 }} aria-label="simple table">
@@ -123,87 +160,36 @@ export default function Holiday() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {Leavedetails.map((Leavedetail) => {
+              {holidayData.map((Leavedetail) => {
                 // console.log(Leavedetail.id);
+                  var date = Leavedetail.date.substr(8, 9);
+                  var month = Leavedetail.date.substr(5, 2);
+                  var day = Leavedetail.date.substr(0, 4);
+                  var days = [
+                    "Sunday",
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                  ];
+                  var d = new Date(Leavedetail.date);
+                  var dayName = days[d.getDay()];
 
-                var date = Leavedetail.date.substr(8, 9);
-                var month = Leavedetail.date.substr(5, 2);
-                var day = Leavedetail.date.substr(0, 4);
-                var days = [
-                  "Sunday",
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                ];
-                var d = new Date(Leavedetail.date);
-                var dayName = days[d.getDay()];
-
-                return (
-                  <TableRow>
-                    <TableCell align="center">{Leavedetail.id}</TableCell>
-                    <TableCell align="center">{Leavedetail.holiday}</TableCell>
-                    <TableCell align="center">{date}</TableCell>
-                    <TableCell align="center">{month}</TableCell>
-                    <TableCell align="center">{dayName}</TableCell>
-                  </TableRow>
-                );
+                  return (
+                    <TableRow>
+                      <TableCell align="center">{Leavedetail.id}</TableCell>
+                      <TableCell align="center">
+                        {Leavedetail.holiday}
+                      </TableCell>
+                      <TableCell align="center">{date}</TableCell>
+                      <TableCell align="center">{month}</TableCell>
+                      <TableCell align="center">{dayName}</TableCell>
+                    </TableRow>
+                  );
               })}
             </TableBody>
-          </Table>
-        </TableContainer>
-        {/* </Card> */}
-      </TabPanel>
-      <TabPanel value={value} index={1}>
-        <TableContainer component={Paper}>
-          <Table sx={{ minWidth: 550 }} aria-label="simple table">
-            <TableHead>
-              <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                <TableCell sx={{ fontWeight: "600" }}>S.NO</TableCell>
-                <TableCell
-                  align="right"
-                  sx={{ fontWeight: "600", fontSize: "15px" }}
-                >
-                  Holiday
-                </TableCell>
-                <TableCell
-                  align="right"
-                  sx={{ fontWeight: "600", fontSize: "15px" }}
-                >
-                  Date
-                </TableCell>
-                <TableCell
-                  align="right"
-                  sx={{ fontWeight: "600", fontSize: "15px" }}
-                >
-                  Month
-                </TableCell>
-                <TableCell
-                  align="right"
-                  sx={{ fontWeight: "600", fontSize: "15px" }}
-                >
-                  Day
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            {/* <TableBody>
-          {rows.map((row) => (
-            <TableRow
-              key={row.name}
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-            >
-              <TableCell component="th" scope="row">
-                {row.name}
-              </TableCell>
-              <TableCell align="right">{row.calories}</TableCell>
-              <TableCell align="right">{row.fat}</TableCell>
-              <TableCell align="right">{row.carbs}</TableCell>
-              <TableCell align="right">{row.protein}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody> */}
           </Table>
         </TableContainer>
         {/* </Card> */}

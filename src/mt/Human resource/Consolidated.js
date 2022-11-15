@@ -21,6 +21,10 @@ function Consolidated() {
   const [formValues, setFormvalues] = useState(initial_values);
   const [sheet, setSheet] = useState([]);
 
+  let totalleaves;
+  const date = moment(formValues.fromdate).format("YYYY-MM-DD");
+  const date1 = moment(formValues.todate).format("YYYY-MM-DD");
+
   const handleFormValues = (e) => {
     setFormvalues({
       ...formValues,
@@ -34,39 +38,48 @@ function Consolidated() {
       .then((res) => setSheet(res))
       .catch((err) => console.error(err));
   }
-  
+
   useEffect(() => {
     getList();
   }, []);
 
-  const date = moment(formValues.fromdate).format("YYYY-MM-DD");
-  const date1 = moment(formValues.todate).format("YYYY-MM-DD");
+  // console.log('sheet',sheet)
 
-  console.log('sheet',sheet)
-  let uniqueID = [...new Set(sheet.map((id) => id.employee_id))];
+  let sum;
 
-   uniqueID= uniqueID.sort((a,b)=>a-b)
+  let uniqueEmployeeId = [...new Set(sheet.map((d) => d.employee_id))];
 
-  // console.log('uniqueID',uniqueID)
-  
-  let new_data = new Map();
-
-  for (let obj of sheet) {
-    new_data.set(obj.employee_id, obj);
-  }
-  let out = [...new_data.values()];
-
-  let hours;
-  const data = out.map((person) => {
-
-    if (person.entry_date === date && person.entry_date === date1  &&  person.employee_id) {
-      hours = person.entry_hour;
-      console.log( "hours",hours)
-    }
+  uniqueEmployeeId = uniqueEmployeeId.sort((a,b)=>a-b)
+  const rows = uniqueEmployeeId.map((id) => {
+    const employee_data = sheet.find((d) => d.employee_id === id);
+    const datewise_data_list = sheet.filter((d) =>d.employee_id === id);
+     const datewise_data = Object.assign(
+      {},
+      ...datewise_data_list.map((d) => {
  
+        sum = datewise_data_list
+          .filter((b) => b.entry_date === d.entry_date )
+          .reduce((accumulator, object) => {
+            return accumulator + object.entry_hour;
+          }, 0);
+         
+
+        return {
+          [d.entry_date]: sum,
+        };
+      })
+    );
+
     return {
-      ...person,
-      [person.entry_date]: hours,
+      id: id,
+
+      employee_id: id,
+
+      employee_name: employee_data.employee_name,
+
+      employee_branch: employee_data.employee_branch,
+
+      ...datewise_data,
     };
   });
 
@@ -81,19 +94,23 @@ function Consolidated() {
     return arr;
   };
   var daylist = getDaysArray(new Date(date), new Date(date1));
-  const b = daylist.map((v) => {
+  const dates = daylist.map((v) => {
     return moment(v).format("YYYY-MM-DD");
   });
 
-  const CUSTOM_COLUMNS = b.map((item) => {
+  const CUSTOM_COLUMNS = dates.map((item) => {
     return {
-      width: 180,
+      width: 100,
       field: item,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: () => {
-        return <strong className={classes.tablehead}>{item}</strong>;
+        return (
+          <strong className={`${classes.tablehead} ${classes.rotate}`}>
+            {item}
+          </strong>
+        );
       },
     };
   });
@@ -122,7 +139,7 @@ function Consolidated() {
     },
     {
       field: "employee_branch",
-      width: 180,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -131,6 +148,17 @@ function Consolidated() {
       ),
     },
     ...CUSTOM_COLUMNS,
+
+    // {
+    //   field: "totalleaves",
+    //   width: 180,
+    //   headerAlign: "center",
+    //   align: "center",
+    //   headerClassName: "super-app-theme--header",
+    //   renderHeader: (params) => (
+    //     <strong className={classes.tablehead}>{"Total of days present"}</strong>
+    //   ),
+    // },
   ];
 
   return (
@@ -142,12 +170,12 @@ function Consolidated() {
             m: 0,
             width: "46%",
             marginLeft: "1ch",
-            marginTop: "1ch",
+            marginTop: "3ch",
           },
         }}
       >
-        <Grid>
-          <Typography>*From Date</Typography>
+        <Grid sx={{position: "relative", left: "36px",}}>
+          {/* <Typography>*From Date</Typography> */}
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
               sx={{ fullWidth: true }}
@@ -163,8 +191,8 @@ function Consolidated() {
           </LocalizationProvider>
         </Grid>
 
-        <Grid sx={{ position: "relative", left: "290px", bottom: "74px" }}>
-          <Typography>*To Date</Typography>
+        <Grid sx={{ position: "relative", left: "320px", bottom: "66px" }}>
+          {/* <Typography>*To Date</Typography> */}
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
               sx={{ fullWidth: true }}
@@ -199,11 +227,13 @@ function Consolidated() {
       </Box>
 
       <DataGrid
-        sx={{ height: 350 }}
-        rows={data}
+        sx={{ height: 450 ,width:'95%',marginLeft:'40px'}}
+        rows={rows}
         columns={columns}
+        headerHeight={90}
         pageSize={10}
-        rowsPerPageOptions={[5]}
+        rowsPerPageOptions={[10]}
+        minHeight={500}
         components={{ Toolbar: GridToolbar }}
       />
     </>

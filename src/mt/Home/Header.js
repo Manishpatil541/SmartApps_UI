@@ -1,0 +1,59 @@
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { Menubar } from "primereact/menubar";
+import { InputText } from "primereact/inputtext";
+import { Link } from "react-router-dom";
+
+const HeaderMT = () => {
+  const navigate = useNavigate();
+
+  const items = [
+    {
+      label: " Consolidated Timesheet",
+      command: () => navigate("/mt/consolidated"),
+    },
+    {
+      label: "Add  Holidays",
+      command: () => navigate("/mt/addholiday"),
+    },
+
+    {
+      label: "Profile",
+      items: [
+        {
+          label: "Profile",
+          icon: "pi pi-user",
+          command: () => navigate("/crm/profile"),
+        },
+        {
+          label: "Change Password",
+          icon: "pi pi-key",
+          command: () => navigate("/crm/change_password"),
+        },
+        {
+          label: "Log Out",
+          icon: "pi pi-power-off",
+          //   command: () => logout(),
+        },
+      ],
+    },
+  ];
+
+  const start = (
+    <div>
+      <Link className="nav-bar-link" to="/">
+        SMART PMT
+      </Link>
+    </div>
+  );
+
+  return (
+    <div>
+      <div style={{ width: "100%" }} className="card">
+        <Menubar model={items} start={start} />
+      </div>
+    </div>
+  );
+};
+
+export default HeaderMT;

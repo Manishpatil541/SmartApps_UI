@@ -6,3 +6,8 @@
     position: relative;
     left: 20px;
 }
+.rotate{
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+}

@@ -59,7 +59,7 @@ export default function India() {
       </Box>
       <TabPanel value={value} index={0}>
         <Holiday/>
-        <Addholiday/>
+        {/* <Addholiday/> */}
       </TabPanel>
       <TabPanel value={value} index={1}>
         Item Two
