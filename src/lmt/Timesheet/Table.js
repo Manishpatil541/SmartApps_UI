@@ -7,6 +7,7 @@ import Box from "@mui/material/Box";
 import Field from "./ColorBox";
 import { DataGrid } from "@mui/x-data-grid";
 import TimeSheetTable from "./TimeSheetTable";
+import ColorBox from "./ColorBox";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -68,13 +69,16 @@ export default function Table() {
   const today = new Date();
   return (
     <Box sx={{ width: "100%" }}>
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+      {/* <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           value={value}
         >
           <Tab label={mondays + "-" + "to" + "-" + sundays} {...a11yProps(0)} />
          
         </Tabs>
+      </Box> */}
+      <Box>
+        <ColorBox/>
       </Box>
 
       <TabPanel value={value} index={0}>
