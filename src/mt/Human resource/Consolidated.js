@@ -38,44 +38,37 @@ function Consolidated() {
       .then((res) => setSheet(res))
       .catch((err) => console.error(err));
   }
-  
+
   useEffect(() => {
     getList();
   }, []);
 
- 
-let sum;
- 
-  const uniqueEmployeeId = [...new Set(sheet.map((d) => d.employee_id))];
+  // console.log('sheet',sheet)
 
+  let sum;
 
+  let uniqueEmployeeId = [...new Set(sheet.map((d) => d.employee_id))];
+
+  uniqueEmployeeId = uniqueEmployeeId.sort((a,b)=>a-b)
   const rows = uniqueEmployeeId.map((id) => {
     const employee_data = sheet.find((d) => d.employee_id === id);
- 
-    const datewise_data_list = sheet.filter((d) => d.employee_id === id && d.entry_date === date && d.entry_date===date1 )
-    
-    // const hrs = datewise_data_list.filter((dt) => dt.entry_date === date&&dt.entry_date === date1)
-    
-    const datewise_data = Object.assign(
+    const datewise_data_list = sheet.filter((d) =>d.employee_id === id);
+     const datewise_data = Object.assign(
       {},
       ...datewise_data_list.map((d) => {
-        sum = datewise_data_list.reduce((accumulator, object) => {
-          return accumulator + object.entry_hour;
-        }, 0);
-      // console.log('sum',sum)
-        // if (date&&date1===d.entry_hour){
-        //     totalleaves = datewise_data_list.map(d => d.entry_hour).reduce((a, c) =>  a + c );
-           
-        // }
-        //  totalleaves = datewise_data_list.map(d => d.entry_hour).reduce((a, c) =>  a + c );
-       
+ 
+        sum = datewise_data_list
+          .filter((b) => b.entry_date === d.entry_date )
+          .reduce((accumulator, object) => {
+            return accumulator + object.entry_hour;
+          }, 0);
+         
+
         return {
           [d.entry_date]: sum,
         };
       })
     );
-
-    
 
     return {
       id: id,
@@ -85,16 +78,10 @@ let sum;
       employee_name: employee_data.employee_name,
 
       employee_branch: employee_data.employee_branch,
-      sum:employee_data.entry_hour,
-
-      totalleaves:totalleaves,
 
       ...datewise_data,
-      
     };
   });
-  
-    
 
   var getDaysArray = function (start, end) {
     for (
@@ -107,11 +94,11 @@ let sum;
     return arr;
   };
   var daylist = getDaysArray(new Date(date), new Date(date1));
-  const b = daylist.map((v) => {
+  const dates = daylist.map((v) => {
     return moment(v).format("YYYY-MM-DD");
   });
 
-  const CUSTOM_COLUMNS = b.map((item) => {
+  const CUSTOM_COLUMNS = dates.map((item) => {
     return {
       width: 100,
       field: item,
@@ -119,7 +106,11 @@ let sum;
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: () => {
-        return <strong  className={`${classes.tablehead} ${classes.rotate}`}>{item}</strong>;
+        return (
+          <strong className={`${classes.tablehead} ${classes.rotate}`}>
+            {item}
+          </strong>
+        );
       },
     };
   });
@@ -179,12 +170,12 @@ let sum;
             m: 0,
             width: "46%",
             marginLeft: "1ch",
-            marginTop: "1ch",
+            marginTop: "3ch",
           },
         }}
       >
-        <Grid>
-          <Typography>*From Date</Typography>
+        <Grid sx={{position: "relative", left: "36px",}}>
+          {/* <Typography>*From Date</Typography> */}
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
               sx={{ fullWidth: true }}
@@ -200,8 +191,8 @@ let sum;
           </LocalizationProvider>
         </Grid>
 
-        <Grid sx={{ position: "relative", left: "290px", bottom: "74px" }}>
-          <Typography>*To Date</Typography>
+        <Grid sx={{ position: "relative", left: "320px", bottom: "66px" }}>
+          {/* <Typography>*To Date</Typography> */}
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
               sx={{ fullWidth: true }}
@@ -236,12 +227,12 @@ let sum;
       </Box>
 
       <DataGrid
-        sx={{ height: 350 }}
+        sx={{ height: 450 ,width:'95%',marginLeft:'40px'}}
         rows={rows}
         columns={columns}
         headerHeight={90}
         pageSize={10}
-        rowsPerPageOptions={[15]}
+        rowsPerPageOptions={[10]}
         minHeight={500}
         components={{ Toolbar: GridToolbar }}
       />

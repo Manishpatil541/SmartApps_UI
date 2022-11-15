@@ -12,6 +12,7 @@ import Consolidated from "./Human resource/Consolidated";
 import ExcelAppBar from './Components/appbar'
 import Dynamic from './Human resource/dynamic'
 import Addholiday from './Human resource/Addholidays'
+import HeaderMT from "./Home/Header";
 function Mtapp() {
     return (
         <ScopedCssBaseline>
@@ -20,7 +21,8 @@ function Mtapp() {
             path="/"
             element={
               <>
-                <ExcelAppBar />
+                <HeaderMT />
+                <Outlet/>
               </>
             }
           >

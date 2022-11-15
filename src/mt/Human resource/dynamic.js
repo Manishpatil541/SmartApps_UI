@@ -538,7 +538,6 @@ export default function Dynamic() {
     };
   });
 
-  console.log(rows);
 
   return (
     <Box sx={{ height: 400, width: "100%" }}>
@@ -552,5 +551,5 @@ export default function Dynamic() {
         experimentalFeatures={{ newEditingApi: true }}
       />
     </Box>
-  );
+  )
 }

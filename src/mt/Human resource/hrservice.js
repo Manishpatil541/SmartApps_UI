@@ -42,4 +42,10 @@ patchHoliday = (id, data) => {
 deleteHolidays = (id) => {
   return axios.delete(`/api/holiday/${id}`)
 }
+
+getEntryHours = (dates) => {
+  return axios
+    .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}`)
+    .then((res) => res.data);
+};
 }

@@ -14,7 +14,7 @@ export default class LeaveService {
 
     getCompoffavaliedlDetails = (data) => {
       return axios
-        .get("api/comp_off/availed_compff_history/", data).then((res) => {
+        .get("api/comp_off/avail_compoff/", data).then((res) => {
           return res.data;
         });
     };

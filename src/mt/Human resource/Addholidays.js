@@ -23,7 +23,6 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import HolidayTable from "./HolidayTable";
 
 const leaveService = new HRService();
 function Addholiday() {
@@ -99,7 +98,8 @@ function Addholiday() {
           boxShadow: "5px 10px 18px #888888",
           width: "40%",
           position: "relative",
-          left: "390px",
+          left: "520px",
+          top:'50px'
         }}
       >
         <Box
@@ -183,7 +183,7 @@ function Addholiday() {
               backgroundColor: "#20ad96",
               color: "white",
               position:"relative",
-              left:"205px",
+              left:"270px",
               width: "160px",
             }}
           >
@@ -196,8 +196,8 @@ function Addholiday() {
           width: "100%",
           maxWidth: 1000,
           position: "relative",
-          left: "220px",
-          top: "70px",
+          left: "400px",
+          top: "100px",
           boxShadow: "5px 10px 18px #888888",
         }}
       >

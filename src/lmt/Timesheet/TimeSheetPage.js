@@ -5,6 +5,7 @@ import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Table from "./Table";
+import TimeSheetTable from "./TimeSheetTable";
 // import LeaveService from "../lmtservices";
 import { connect } from "react-redux";
 
@@ -49,19 +50,19 @@ const Timesheet = ({ user }) => {
   return (
     <>
       <Box sx={{ width: "100%", position: "relative"  }}>
-        <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-          <Tabs
+        {/* <Box sx={{ borderBottom: 1, borderColor: "divider" }}> */}
+          {/* <Tabs
             value={value}
             aria-label="basic tabs example"
           >
             <Tab
               label={user.username + name}
             />
-          </Tabs>
-        </Box>
-        <TabPanel value={value} index={0}>
-          <Table />
-        </TabPanel>
+          </Tabs> */}
+        {/* </Box> */}
+      
+          <TimeSheetTable />
+        
       </Box>
     </>
   );

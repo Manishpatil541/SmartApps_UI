@@ -61,9 +61,9 @@ export default function Holiday() {
   const [age, setAge] = React.useState('');
   const [filteredData, setFilteredData] = React.useState([]);
 
-  const handleChange1 = (event) => {
-    setAge(event.target.value);
-  };
+  // const handleChange1 = (event) => {
+  //   setAge(event.target.value);
+  // };
   // const [count,setCount]=React.useState(0);
   
 let holidayData = Leavedetails.filter((dt) => (dt.date).slice(0,4) == age )
@@ -94,14 +94,14 @@ let holidayData = Leavedetails.filter((dt) => (dt.date).slice(0,4) == age )
         boxShadow: "5px 10px 18px #888888",
       }}
     >
-      <FormControl sx={{width:"100px",marginLeft:"250px",top:"10px"}} size="small" fullWidth>
+      <FormControl sx={{width:"140px",marginLeft:"230px",top:"10px"}} size="small" fullWidth>
         <InputLabel id="demo-simple-select-label">Select Year</InputLabel>
         <Select
           labelId="demo-simple-select-label"
           id="demo-simple-select"
           value={age}
           label="Select Year"
-          onChange={handleChange1}
+          onChange={(e)=>setAge(e.target.value)}
         >
           <MenuItem value={ previousyear}> {previousyear}</MenuItem>
           <MenuItem value={currentyear}>{currentyear} </MenuItem>
@@ -162,7 +162,6 @@ let holidayData = Leavedetails.filter((dt) => (dt.date).slice(0,4) == age )
             <TableBody>
               {holidayData.map((Leavedetail) => {
                 // console.log(Leavedetail.id);
-                if (Leavedetail.date && currentyear) {
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
                   var day = Leavedetail.date.substr(0, 4);
@@ -189,82 +188,12 @@ let holidayData = Leavedetails.filter((dt) => (dt.date).slice(0,4) == age )
                       <TableCell align="center">{dayName}</TableCell>
                     </TableRow>
                   );
-                }
               })}
             </TableBody>
           </Table>
         </TableContainer>
         {/* </Card> */}
       </TabPanel>
-      {/* <TabPanel value={value} index={1}>
-        <TableContainer component={Paper}>
-          <Table sx={{ minWidth: 550 }} aria-label="simple table">
-            <TableHead>
-              <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                <TableCell sx={{ fontWeight: "600" }}>S.NO</TableCell>
-                <TableCell
-                  align="right"
-                  sx={{ fontWeight: "600", fontSize: "15px" }}
-                >
-                  Holiday
-                </TableCell>
-                <TableCell
-                  align="right"
-                  sx={{ fontWeight: "600", fontSize: "15px" }}
-                >
-                  Date
-                </TableCell>
-                <TableCell
-                  align="right"
-                  sx={{ fontWeight: "600", fontSize: "15px" }}
-                >
-                  Month
-                </TableCell>
-                <TableCell
-                  align="right"
-                  sx={{ fontWeight: "600", fontSize: "15px" }}
-                >
-                  Day
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {Leavedetails.map((Leavedetail) => {
-                // console.log(Leavedetail.id);
-                if(Leavedetail.date&&previousyear){
-                    
-               
-
-                var date = Leavedetail.date.substr(8, 9);
-                var month = Leavedetail.date.substr(5, 2);
-                var day = Leavedetail.date.substr(0, 4);
-                var days = [
-                  "Sunday",
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                ];
-                var d = new Date(Leavedetail.date);
-                var dayName = days[d.getDay()];
-
-                return (
-                  <TableRow>
-                    <TableCell align="center">{Leavedetail.id}</TableCell>
-                    <TableCell align="center">{Leavedetail.holiday}</TableCell>
-                    <TableCell align="center">{date}</TableCell>
-                    <TableCell align="center">{month}</TableCell>
-                    <TableCell align="center">{dayName}</TableCell>
-                  </TableRow>
-                );
-              }})} 
-            
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </TabPanel> */}
     </Box>
   );
 }
