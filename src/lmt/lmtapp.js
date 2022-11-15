@@ -35,9 +35,11 @@ import Leaveapproval from "./M-Employee leaves/leaveapproval";
 import Fullday from "./leaves/fullday";
 import Halfday from "./leaves/halfday";
 import LeaveAvailability from "./leaves/leaveavailability";
-import Timesheet from "./Timesheet/TimeSheetPage";
+// import Timesheet from "./Timesheet/TimeSheetPage";
+import TimeSheetPage from "./Timesheet/EmployeeTimesheet/TimeSheetPage";
+
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
-import Employeetimesheet from "./M-Timesheet/employeetimesheet";
+import Employeetimesheet from "./Timesheet/managerTimesheet/employeetimesheet";
 import LeaveHistory from "./leaves/leavehistory";
 import { Box } from "@mui/material";
 import ManiCompoff from "./Compoff/./EmployeeCompoff/MainCompoff";
@@ -63,7 +65,7 @@ function LmtApp() {
           <Route path="createleaves" element={<CreateLeaves />} />
           <Route path="compoff" element={<ManiCompoff />} />
           <Route path="india" element={<India />} />
-          <Route path="timesheet" element={<Timesheet />} />
+          <Route path="timesheet" element={<TimeSheetPage />} />
           <Route path="Swipe" element={<Swipe />} />
           <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
           <Route path="leaveapproval" element={<Leaveapproval />} />

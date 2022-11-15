@@ -4,7 +4,6 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import Table from "./Table";
 import TimeSheetTable from "./TimeSheetTable";
 // import LeaveService from "../lmtservices";
 import { connect } from "react-redux";
@@ -50,7 +49,7 @@ const Timesheet = ({ user }) => {
 
   return (
     <>
-      <Box sx={{ width: "100%", position: "relative"  }}>
+      <Box sx={{ width: "100%", margin:"2%",  paddingRight:"2%"  }}>
         <Box sx={{ paddingBottom:"8px" }}>
           {/* <Tabs
             value={value}

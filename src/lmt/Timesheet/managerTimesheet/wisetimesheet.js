@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useContext } from "react";
-import styles from "./ManagerTimsheet.module.css"
+import styles from "../ManagerTimsheet.module.css"
 import Requestedtimesheet from "./requestedtimesheet";
-import ColorBox from "../Timesheet/ColorBox";
-import LeaveService from "./ManagerServicePage";
-import { ToastContext } from "../../providers/ToastProvider";
+import ColorBox from "../EmployeeTimesheet/ColorBox";
+import LeaveService from "../ManagerServicePage";
+import { ToastContext } from "../../../providers/ToastProvider";
 import moment from "moment";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";

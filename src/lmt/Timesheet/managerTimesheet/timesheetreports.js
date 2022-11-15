@@ -1,7 +1,7 @@
 import * as React from "react";
 import { alpha, styled } from "@mui/material/styles";
 import Box from "@mui/material/Box";
-import LeaveService from "./ManagerServicePage";
+import LeaveService from "../ManagerServicePage";
 import { DataGrid, GridToolbar, gridClasses } from "@mui/x-data-grid";
 import { CustomFooterTotalComponent } from "./customFooter.js";
 
