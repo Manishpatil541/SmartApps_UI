@@ -8,6 +8,7 @@ import Table from "./Table";
 import TimeSheetTable from "./TimeSheetTable";
 // import LeaveService from "../lmtservices";
 import { connect } from "react-redux";
+import ColorBox from "./ColorBox";
 
 // const leaveService = new LeaveService();
 
@@ -50,16 +51,17 @@ const Timesheet = ({ user }) => {
   return (
     <>
       <Box sx={{ width: "100%", position: "relative"  }}>
-        {/* <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-          <Tabs
+        <Box sx={{ paddingBottom:"8px" }}>
+          {/* <Tabs
             value={value}
             aria-label="basic tabs example"
           >
             <Tab
               label={user.username + name}
             />
-          </Tabs>
-        </Box> */}
+          </Tabs> */}
+       <ColorBox/>
+        </Box>
       
           <TimeSheetTable />
         
