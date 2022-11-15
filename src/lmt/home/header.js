@@ -4,8 +4,11 @@ import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import { UserContext } from "../../providers/UserProvider";
+import Header from "../../login/frontPageHeader"
 
-const HeaderLMT = () => {
+import logout from "../../login/actions/auth"
+
+const HeaderLMT = ({ logout }) => {
 
   const navigate = useNavigate();
   const user = useContext(UserContext);
@@ -32,7 +35,7 @@ const HeaderLMT = () => {
           {
             label: "Miscellaneous Tools",
 
-            // command: () => navigate("/lmt"),
+            command: () => navigate("/mt"),
           },
         ],
       },
@@ -87,6 +90,29 @@ const HeaderLMT = () => {
 
             command: () => navigate("/lmt/ManagerForgotSwipe"),
           },
+
+        ],
+      },
+
+      {
+        label: "Profile",
+        items: [
+          {
+            label: "Profile",
+            icon: "pi pi-user",
+            command: () => navigate("/crm/profile"),
+          },
+          {
+            label: "Change Password",
+            icon: "pi pi-key",
+            command: () => navigate("/crm/change_password"),
+          },
+          {
+            label: "Log Out",
+            icon: "pi pi-power-off",
+            command: () => logout(),
+          },
+
         ],
       },
     ]
@@ -111,7 +137,7 @@ const HeaderLMT = () => {
           {
             label: "Miscellaneous Tools",
 
-            // command: () => navigate("/lmt"),
+            command: () => navigate("/mt"),
           },
         ],
       },
@@ -142,6 +168,29 @@ const HeaderLMT = () => {
         label: "Employee  Search",
         command: () => navigate("/lmt/empolyeeSearch"),
       },
+
+       
+      { 
+        label: "Profile",
+        items: [
+          {
+            label: "Profile",
+            icon: "pi pi-user",
+            command: () => navigate("/crm/profile"),
+          },
+          {
+            label: "Change Password",
+            icon: "pi pi-key",
+            command: () => navigate("/crm/change_password"),
+          },
+          {
+            label: "Log Out",
+            icon: "pi pi-power-off",
+            command: () => logout(),
+          },
+
+        ],
+      },
     ]
 
   }
@@ -163,6 +212,7 @@ const HeaderLMT = () => {
         <Menubar
           model={items} start={start} />
       </div>
+      {/* <Header/> */}
     </div>
   );
 };

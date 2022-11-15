@@ -7,4 +7,15 @@ getHrDetails = data => {
     return res.data;
   });
 };
+
+getLeaveOptions = () => {
+  return axios
+    .options("api/Trainee_confirm/")
+    .then((response) => {
+      return {
+        options: response.data.actions.POST,
+        default: response.data.default,
+      };
+    });
+};
 }

@@ -231,15 +231,13 @@ export default function Swipe() {
       }
     }
   ];
- 
+
   return (
     <div>
       <Grid
         container
-        direction="row"
-        justifyContent="center"
-        alignItems="center"
-        spacing={{ xs: 2, md: 3 }}
+        spacing={{ xs: 2, }}
+        style={{position:"relative",top:"20px",left:"400px"}}
       >
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <Intime refresh={getList} />
@@ -258,10 +256,11 @@ export default function Swipe() {
       <Box
         sx={{
           height: 540,
-          width: "100%",
+          width: "90%",
           position: "relative",
-          top: "40px",
-          
+          top: "90px",
+          left: "80px"
+
         }}
       >
         <StripedDataGrid
@@ -276,7 +275,7 @@ export default function Swipe() {
         />
       </Box>
 
-     
+
     </div>
   );
 }

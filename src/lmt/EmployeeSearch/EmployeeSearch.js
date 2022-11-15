@@ -26,13 +26,10 @@ function EmpolyeeSearch() {
 
   const result = empolyeeSearch.filter((user) => user.username.startsWith(searchField) || user.id == searchField)
 
-function mouseOver()
-{
-
-}
+ 
   return (
 
-    <div>
+    <div style={{position:"relative",left:"700px",top:"40px"}}>
       <h1>Employee Search</h1>
       <TextField label="search" onChange={handleChange} value={searchField} autoFocus={true} />
       <IconButton

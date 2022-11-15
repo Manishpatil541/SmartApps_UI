@@ -234,6 +234,16 @@ const ExcelAppBar = ({ user }) => {
                   />
                 </ListItemButton>
               </ListItem>
+
+              <ListItem disablePadding>
+                <ListItemButton onClick={() => navigate("/mt/confrimTrainee")}>
+                  <ListItemIcon></ListItemIcon>
+                  <ListItemText
+                    primary="Confirm Trainee"
+                    style={{ position: "relative", left: "20px" }}
+                  />
+                </ListItemButton>
+              </ListItem>
             </Collapse>
           </List>
 

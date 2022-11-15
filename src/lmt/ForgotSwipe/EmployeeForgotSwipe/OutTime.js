@@ -48,11 +48,11 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const DEFAULT_FORM_VALUES = {
-  outtime: "",
+  outtime: null,
   comment: ""
 };
 const DEFAULT_ERROR_VALUES = {
-  outtime: "",
+  outtime: null,
   comment: ""
 };
 const forgotSwipeSevice = new ForgotSwipeSevice();

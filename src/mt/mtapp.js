@@ -11,6 +11,7 @@ import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import Consolidated from "./Human resource/Consolidated";
 import ExcelAppBar from './Components/appbar'
 import Dynamic from './Human resource/dynamic'
+import ConfirmTrainee from "./Human resource/ConfirmTrainee";
 function Mtapp() {
     return (
         <ScopedCssBaseline>
@@ -25,6 +26,7 @@ function Mtapp() {
           >
             <Route path="consolidated" element={<Consolidated />} />
             <Route path="dynamic" element={<Dynamic />} />
+            <Route path="confrimTrainee" element={<ConfirmTrainee />} />
            </Route>
         </Routes>
       </ScopedCssBaseline>
