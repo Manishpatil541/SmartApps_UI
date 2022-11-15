@@ -37,6 +37,33 @@ export default function Requestedtimesheet() {
 
   let mon = new Date(weeks);
 
+  function getMondayOfCurrentWeek() {
+    const today = new Date();
+    const first = today.getDate() - today.getDay() + 1;
+    const monday = new Date(today.setDate(first));
+    return monday;
+  }
+
+  let currMonday = getMondayOfCurrentWeek();
+
+  function getPreviousDay(currMonday, number) {
+    let date = new Date(currMonday);
+    const previous = new Date(date.getTime());
+    previous.setDate(date.getDate() - number);
+    return previous;
+  }
+
+  // let listOfWeeks = [0, 7, 14, 21, 28].map((t) =>
+  //  moment( getPreviousDay(currMonday, t)).format("YYYY-MM-DD")
+  // );
+
+   let listOfWeeks = [0, 7, 14, 21, 28].map((t) =>
+   ( getPreviousDay(currMonday, t)).toString().slice(3, 16)
+  );
+  console.log(listOfWeeks);
+  console.log(weeksOptions);
+ 
+
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
     1, 2, 3, 4, 5, 6, 7,
   ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
@@ -90,6 +117,27 @@ export default function Requestedtimesheet() {
     getOptions();
   }, []);
 
+  React.useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+  React.useEffect(() => {
+    leaveService
+      .getHolidayData()
+      .then((res) => setHolidaysData(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+  React.useEffect(() => {
+    leaveService
+      .getCompoffavaliedlDetails()
+      .then((res) => setCompoffDetails(res))
+      .catch((err) => console.error(err));
+  }, []);
+
   const handleFilterDate = (rowData) => {
     let _filteredData = rowData;
 
@@ -118,13 +166,6 @@ export default function Requestedtimesheet() {
   React.useEffect(() => {
     getTimesheet();
   }, [mondayDte]);
-
-  // let filteredData = timeSheetData.filter(
-  //   (data) => data.approval_status === status
-  // );
-  let Date1 = "20-11-22";
-
-  const [age, setAge] = React.useState("");
 
   React.useEffect(() => {
     weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
@@ -302,8 +343,311 @@ export default function Requestedtimesheet() {
     },
   };
 
+  let mondayColor,
+    tuesdayColor,
+    wednesdayColor,
+    thursdayColor,
+    fridayColor,
+    saturdayColor,
+    sundayColor;
+
+  let newData = Leavedetails.concat(holidaysData, compoffdetails);
+
+  {
+    newData.map((Leavedetail) => {
+      let days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+
+      let d = new Date(Leavedetail.from_date);
+      let dayName = days[d.getDay()];
+      {
+        if (
+          dayName === "Monday" &&
+          Leavedetail.leave_status === "Approved" &&
+          Leavedetail.from_date === mondayDt
+        ) {
+          mondayColor = "#ffee58";
+        }
+        if (
+          dayName === "Monday" &&
+          Leavedetail.leave_status === "Requested" &&
+          Leavedetail.from_date === mondayDt
+        ) {
+          mondayColor = "#ffb74d";
+        } else if (Leavedetail.date === mondayDt) {
+          mondayColor = "#7e57c2";
+        } else if (
+          Leavedetail.level1_compoffc_status === "Requested" &&
+          dayName === "Monday"
+        ) {
+          mondayColor = "#f48fb1";
+        } else if (
+          Leavedetail.level1_compoffc_status == "Approved" &&
+          dayName === "Monday"
+        ) {
+          mondayColor = "#64ffda";
+        } else if (
+          Leavedetail.leave == "Halfday_Leave" &&
+          dayName === "Monday" &&
+          Leavedetail.leave_status === "Approved"
+        ) {
+          mondayColor = "#64b5f6";
+        }
+      }
+    });
+  }
+  {
+    newData.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Approved" &&
+        Leavedetail.from_date === tuesdayDt
+      ) {
+        tuesdayColor = "#ffee58";
+      }
+      if (
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Requested" &&
+        Leavedetail.from_date === tuesdayDt
+      ) {
+        tuesdayColor = "#ffb74d";
+      } else if (Leavedetail.date === tuesdayDt) {
+        tuesdayColor = "#7e57c2";
+      }
+      if (
+        Leavedetail.level1_compoffc_status === "Requested" &&
+        Leavedetail.from_date === tuesdayDt &&
+        dayName === "Tuesday"
+      ) {
+        tuesdayColor = "#f48fb1";
+      }
+      if (
+        Leavedetail.level1_compoffc_status == "Approved" &&
+        Leavedetail.from_date === tuesdayDt &&
+        dayName === "Tuesday"
+      ) {
+        tuesdayColor = "#64ffda";
+      }
+      if (
+        Leavedetail.leave == "Halfday_Leave" &&
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Approved"
+      ) {
+        tuesdayColor = "#64b5f6";
+      }
+    });
+  }
+  {
+    newData.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (
+        dayName === "Wednesday" &&
+        Leavedetail.leave_status === "Approved" &&
+        Leavedetail.from_date === wednesdayDt
+      ) {
+        wednesdayColor = "#ffee58";
+      }
+      if (
+        dayName === "Wednesday" &&
+        Leavedetail.leave_status === "Requested" &&
+        Leavedetail.from_date === wednesdayDt
+      ) {
+        wednesdayColor = "#ffb74d";
+      } else if (Leavedetail.date === wednesdayDt) {
+        wednesdayColor = "#7e57c2";
+      } else if (
+        Leavedetail.level1_compoffc_status === "Requested" &&
+        Leavedetail.from_date === wednesdayDt &&
+        dayName === "Wednesday"
+      ) {
+        wednesdayColor = "#f48fb1";
+      } else if (
+        Leavedetail.level1_compoffc_status == "Approved" &&
+        Leavedetail.from_date === wednesdayDt &&
+        dayName === "Wednesday"
+      ) {
+        wednesdayColor = "#64ffda";
+      } else if (
+        Leavedetail.leave == "Halfday_Leave" &&
+        dayName === "Wednesday" &&
+        Leavedetail.leave_status === "Approved"
+      ) {
+        wednesdayColor = "#64b5f6";
+      }
+    });
+  }
+  {
+    newData.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (
+        dayName === "Thursday" &&
+        Leavedetail.leave_status === "Approved" &&
+        Leavedetail.from_date === thursdayDt
+      ) {
+        thursdayColor = "#ffee58";
+      }
+      if (
+        dayName === "Thursday" &&
+        Leavedetail.leave_status === "Requested" &&
+        Leavedetail.from_date === thursdayDt
+      ) {
+        thursdayColor = "#ffb74d";
+      } else if (Leavedetail.date === thursdayDt) {
+        thursdayColor = "#7e57c2";
+      } else if (
+        Leavedetail.level1_compoffc_status === "Requested" &&
+        Leavedetail.from_date === thursdayDt &&
+        dayName === "Thursday"
+      ) {
+        thursdayColor = "#f48fb1";
+      } else if (
+        Leavedetail.level1_compoffc_status == "Approved" &&
+        Leavedetail.from_date === thursdayDt &&
+        dayName === "Thursday"
+      ) {
+        thursdayColor = "#64ffda";
+      } else if (
+        Leavedetail.leave == "Halfday_Leave" &&
+        dayName === "Thursday" &&
+        Leavedetail.leave_status === "Approved"
+      ) {
+        thursdayColor = "#64b5f6";
+      }
+    });
+  }
+
+  {
+    newData.map((Leavedetail) => {
+      var days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var d = new Date(Leavedetail.from_date);
+      var dayName = days[d.getDay()];
+
+      if (
+        dayName === "Friday" &&
+        Leavedetail.leave_status === "Approved" &&
+        Leavedetail.from_date === fridayDt
+      ) {
+        fridayColor = "#ffee58";
+      }
+      if (
+        dayName === "Friday" &&
+        Leavedetail.leave_status === "Requested" &&
+        Leavedetail.from_date === fridayDt
+      ) {
+        fridayColor = "#ffb74d";
+      } else if (Leavedetail.date === fridayDt) {
+        fridayColor = "#7e57c2";
+      } else if (
+        Leavedetail.level1_compoffc_status === "Requested" &&
+        Leavedetail.from_date === fridayDt &&
+        dayName === "Friday"
+      ) {
+        fridayColor = "#f48fb1";
+      } else if (
+        Leavedetail.level1_compoffc_status == "Approved" &&
+        Leavedetail.from_date === fridayDt &&
+        dayName === "Friday"
+      ) {
+        fridayColor = "#64ffda";
+      } else if (
+        Leavedetail.leave === "Halfday_Leave" &&
+        dayName === "Friday" &&
+        Leavedetail.leave_status === "Approved"
+      ) {
+        fridayColor = "#64b5f6";
+      }
+    });
+  }
+
+  const getColumnTotalHrs = () => {
+    let dt = formValues.map((element) => {
+      let data1 = element.timesheet_data;
+      if (data1.length > 0) {
+        return data1.reduce((sum, ele) => {
+          let result = Number(sum) || 0;
+
+          return result + (Number(ele.entry_hour) || 0);
+        }, 0);
+      }
+      return 0;
+    });
+    return dt.reduce((a, b) => a + b, 0);
+  };
+
+  const getDailyHrs = (day) => {
+    const getDay = (datestring) => {
+      let d = new Date(datestring);
+      let dayName = d.toString().split(" ")[0];
+      return dayName;
+    };
+
+    let dt = formValues.map((element) => {
+      let data1 = element.timesheet_data;
+
+      let dayData = data1.filter((dt) => getDay(dt.entry_date) == day);
+
+      if (dayData.length > 0) {
+        return dayData.reduce((sum, ele) => {
+          let result = Number(sum) || 0;
+          return result + (Number(ele.entry_hour) || 0);
+        }, 0);
+      }
+      return 0;
+    });
+    return dt.reduce((a, b) => a + b, 0);
+  };
+
   return (
-    <div style={{ marginTop: "40px" }}>
+    <Box style={{ width: "100%" }}>
       <FormControl size="small" sx={{ width: "200px" }}>
         <InputLabel id="demo-simple-select-label">Select Week</InputLabel>
         <Select
@@ -322,10 +666,7 @@ export default function Requestedtimesheet() {
           ))}
         </Select>
       </FormControl>
-      <TableContainer
-        sx={{ marginTop: "10px", maxWidth: "1500px" }}
-        component={Paper}
-      >
+      <TableContainer sx={{ maxWidth: "1500px" }} component={Paper}>
         <Table sx={{}} aria-label="simple table">
           <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
             <TableRow style={{ backgroundColor: "#4db6ac" }}>
@@ -382,40 +723,43 @@ export default function Requestedtimesheet() {
                 align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
-                Mon
-                {Date1}
+                {mondayDt}. Mon
               </TableCell>
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
-                Tue
-                {Date1}
+                {tuesdayDt}. Tue
               </TableCell>
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
-                Wed
-                {Date1}
+                {wednesdayDt}. Wed
               </TableCell>
               <TableCell
                 align="left"
                 sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
               >
-                Thu
-                {Date1}
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-              >
-                Fri
-                {Date1}
+                {thursdayDt}. Thu
               </TableCell>
               <TableCell
                 align="left"
                 sx={{
+                  whiteSpace: "normal",
+                  wordWrap: "break-word",
+                  fontWeight: "600",
+                  color: "black",
+                  fontSize: "16px",
+                }}
+              >
+                {fridayDt}. Fri
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{
+                  whiteSpace: "normal",
+                  wordWrap: "break-word",
                   fontWeight: "600",
                   color: "black",
                   fontSize: "16px",
@@ -423,15 +767,19 @@ export default function Requestedtimesheet() {
                   wordWrap: "break-word",
                 }}
               >
-                Sat
-                {Date1}
+                {saturdayDt}. Sat
               </TableCell>
               <TableCell
                 align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                sx={{
+                  whiteSpace: "normal",
+                  wordWrap: "break-word",
+                  fontWeight: "600",
+                  color: "black",
+                  fontSize: "16px",
+                }}
               >
-                Sun
-                {Date1}
+                {sundayDt}. Sun
               </TableCell>
               <TableCell
                 align="left"
@@ -662,10 +1010,10 @@ export default function Requestedtimesheet() {
                     <TextField
                       label=" Hrs "
                       size="small"
-                      // disabled={mondayColor ? "#7e57c2" : ""}
+                      disabled={mondayColor ? "#7e57c2" : ""}
                       sx={{
                         width: "50px",
-                        // backgroundColor: mondayColor,
+                        backgroundColor: mondayColor,
                       }}
                       name="entry_hour"
                       value={
@@ -686,6 +1034,7 @@ export default function Requestedtimesheet() {
                       }
                     />
                     <TextField
+                      disabled={mondayColor ? "#7e57c2" : ""}
                       multiline
                       maxRows={2}
                       sx={{
@@ -714,6 +1063,7 @@ export default function Requestedtimesheet() {
                   <TableCell component="th" scope="row" align="center">
                     <TextField
                       size="small"
+                      disabled={tuesdayColor ? "#7e57c2" : ""}
                       label="hrs"
                       value={
                         getDataOrNull(
@@ -732,10 +1082,12 @@ export default function Requestedtimesheet() {
                         )
                       }
                       sx={{
+                        backgroundColor: tuesdayColor,
                         width: "50px",
                       }}
                     />
                     <TextField
+                      disabled={tuesdayColor ? "#7e57c2" : ""}
                       multiline
                       maxRows={2}
                       value={
@@ -765,6 +1117,7 @@ export default function Requestedtimesheet() {
                     <TextField
                       size="small"
                       label="hrs"
+                      disabled={wednesdayColor ? "#7e57c2" : ""}
                       value={
                         getDataOrNull(
                           element.timesheet_data,
@@ -783,11 +1136,13 @@ export default function Requestedtimesheet() {
                       }
                       sx={{
                         width: "50px",
+                        backgroundColor: wednesdayColor,
                       }}
                     />
                     <TextField
                       multiline
                       maxRows={2}
+                      disabled={wednesdayColor ? "#7e57c2" : ""}
                       value={
                         getDataOrNull(
                           element.timesheet_data,
@@ -830,14 +1185,17 @@ export default function Requestedtimesheet() {
                         )
                       }
                       size="small"
+                      disabled={thursdayColor ? "#7e57c2" : ""}
                       label="hrs"
                       sx={{
                         width: "50px",
+                        backgroundColor: thursdayColor,
                       }}
                     />
                     <TextField
                       multiline
                       maxRows={2}
+                      disabled={thursdayColor ? "#7e57c2" : ""}
                       value={
                         getDataOrNull(
                           element.timesheet_data,
@@ -864,6 +1222,7 @@ export default function Requestedtimesheet() {
                   <TableCell component="th" scope="row" align="center">
                     <TextField
                       size="small"
+                      disabled={fridayColor ? "#7e57c2" : ""}
                       label="hrs"
                       value={
                         getDataOrNull(
@@ -883,11 +1242,13 @@ export default function Requestedtimesheet() {
                       }
                       sx={{
                         width: "50px",
+                        backgroundColor: fridayColor,
                       }}
                     />
                     <TextField
                       multiline
                       maxRows={2}
+                      disabled={fridayColor ? "#7e57c2" : ""}
                       value={
                         getDataOrNull(
                           element.timesheet_data,
@@ -1036,69 +1397,118 @@ export default function Requestedtimesheet() {
             })}
           </TableBody>
           <TableHead>
-            {formValues.map((element, index) => {
-              return (
-                <TableRow sx={{ backgroundColor: "#b2dfdb" }}>
-                  <TableCell sx={{ border: "1px solid black", padding: "4px",  textAlign: "center" }}>
-                    Total
-                  </TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  >
-                  </TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell
-                    sx={{ border: "1px solid black", padding: "4px" }}
-                  ></TableCell>
-                  <TableCell sx={{ border: "1px solid black", padding: "4px" , textAlign: "center"}}>
-                  {getTotalHours(element.timesheet_data)}
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      border: "1px solid black",
-                      padding: "4px",
-                      textAlign: "center",
-                    }}
-                  >
-                  </TableCell>
-                </TableRow>
-              );
-            })}
+            <TableRow sx={{ backgroundColor: "#b2dfdb" }}>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              >
+                Total
+              </TableCell>
+              <TableCell
+                sx={{ border: "1px solid black", padding: "4px" }}
+              ></TableCell>
+              <TableCell
+                sx={{ border: "1px solid black", padding: "4px" }}
+              ></TableCell>
+              <TableCell
+                sx={{ border: "1px solid black", padding: "4px" }}
+              ></TableCell>
+              <TableCell
+                sx={{ border: "1px solid black", padding: "4px" }}
+              ></TableCell>
+              <TableCell
+                sx={{ border: "1px solid black", padding: "4px" }}
+              ></TableCell>
+              <TableCell
+                sx={{ border: "1px solid black", padding: "4px" }}
+              ></TableCell>
+              <TableCell
+                sx={{ border: "1px solid black", padding: "4px" }}
+              ></TableCell>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              >
+                {getDailyHrs("Mon")}
+              </TableCell>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              >
+                {getDailyHrs("Tue")}
+              </TableCell>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              >
+                {getDailyHrs("Wed")}
+              </TableCell>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              >
+                {getDailyHrs("Thu")}
+              </TableCell>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              >
+                {getDailyHrs("Fri")}
+              </TableCell>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              >
+                {" "}
+                {getDailyHrs("Sat")}{" "}
+              </TableCell>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              >
+                {getDailyHrs("Sun")}
+              </TableCell>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              >
+                {getColumnTotalHrs(formValues.timesheet_data)}
+              </TableCell>
+              <TableCell
+                sx={{
+                  border: "1px solid black",
+                  padding: "4px",
+                  textAlign: "center",
+                }}
+              ></TableCell>
+            </TableRow>
           </TableHead>
         </Table>
       </TableContainer>
@@ -1135,6 +1545,6 @@ export default function Requestedtimesheet() {
           Send For Approval
         </Button>
       </div>
-    </div>
+    </Box>
   );
 }

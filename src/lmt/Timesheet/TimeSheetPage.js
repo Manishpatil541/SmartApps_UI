@@ -50,16 +50,16 @@ const Timesheet = ({ user }) => {
   return (
     <>
       <Box sx={{ width: "100%", position: "relative"  }}>
-        {/* <Box sx={{ borderBottom: 1, borderColor: "divider" }}> */}
-          {/* <Tabs
+        {/* <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+          <Tabs
             value={value}
             aria-label="basic tabs example"
           >
             <Tab
               label={user.username + name}
             />
-          </Tabs> */}
-        {/* </Box> */}
+          </Tabs>
+        </Box> */}
       
           <TimeSheetTable />
         
