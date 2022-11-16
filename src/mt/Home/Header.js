@@ -18,6 +18,11 @@ const HeaderMT = () => {
     },
 
     {
+      label: "Confirm Trainee",
+      command: () => navigate("/mt/confirmtrainee"),
+    },
+
+    {
       label: "Profile",
       items: [
         {

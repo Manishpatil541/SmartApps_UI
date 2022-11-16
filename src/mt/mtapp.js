@@ -12,6 +12,7 @@ import Consolidated from "./Human resource/Consolidated";
 import Dynamic from './Human resource/dynamic'
 import Addholiday from './Human resource/Addholidays'
 import HeaderMT from "./Home/Header";
+import ConfirmTrainee from "./Human resource/ConfirmTrainee";
 function Mtapp() {
     return (
         <ScopedCssBaseline>
@@ -28,6 +29,7 @@ function Mtapp() {
             <Route path="consolidated" element={<Consolidated />} />
             <Route path="dynamic" element={<Dynamic />} />
             <Route path="addholiday" element={<Addholiday />} />
+            <Route path="confirmtrainee" element={<ConfirmTrainee />} />
            </Route>
         </Routes>
       </ScopedCssBaseline>

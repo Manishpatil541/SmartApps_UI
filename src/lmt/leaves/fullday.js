@@ -77,7 +77,7 @@ const isNotValidDate = (
   leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
   leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
 
-   
+
 
   return !(
     (formValueFromDate < leaveHistoryFromDate &&
@@ -112,7 +112,7 @@ const DEFAULT_ERROR_VALUES = {
 
 const leaveService = new LeaveService();
 export default function Fullday() {
-  const [open, setOpen] =useState(false);
+  const [open, setOpen] = useState(false);
   const [fullday, setFullday] = useState("Fullday_Leave");
   const toast = useContext(ToastContext);
   const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
@@ -122,33 +122,33 @@ export default function Fullday() {
   const [holiday, setHoliday] = useState([]);
 
 
-  
-  const { getLeaveDetails: refreshLeaveDetails,approvedLeaves,requestedLeaves,CasualRequestedLeaves,
-    CasualApprovedLeaves,optionalRequestedLeaves,optionalApprovedLeaves} =
+
+  const { getLeaveDetails: refreshLeaveDetails, approvedLeaves, requestedLeaves, CasualRequestedLeaves,
+    CasualApprovedLeaves, optionalRequestedLeaves, optionalApprovedLeaves } =
     React.useContext(LeaveContext);
 
 
   const formik = useFormik({
     initialValues: {
-     
-      fromDate:null,
-      toDate:null,
+
+      fromDate: null,
+      toDate: null,
       type: "",
       comment: "",
     },
-    onSubmit:(values)=>{
+    onSubmit: (values) => {
       console.log(values)
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
-      fromDate:  Yup.string().required("From Date is required").nullable(true),
-      toDate:  Yup.string().required("To Date is required").nullable(true),
+      fromDate: Yup.string().required("From Date is required").nullable(true),
+      toDate: Yup.string().required("To Date is required").nullable(true),
       comment: Yup.string()
         .max(15, "must be 15 characters")
         .required("Comment is required"),
     }),
   });
-  
+
   const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
   const newDate1 = moment(formik.values.toDate).format("YYYY-MM-DD");
 
@@ -159,11 +159,15 @@ export default function Fullday() {
       .catch((err) => console.error(err));
   }, []);
 
- 
-  // const id  = leaveHistory.map((leave)=>{
-  //     return  leave.id
-  // })
-// console.log(id)
+  let idss = 0;
+  let id = leaveHistory.map((leave) => {
+    idss = leave.id + 1;
+  })
+
+
+  console.log("leaveHistory", leaveHistory)
+  console.log("idss", idss)
+
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-availability/")
@@ -212,14 +216,14 @@ export default function Fullday() {
 
     if (
       formik.values.fromDate &&
-      formik.values.toDate&&
-      formik.values.fromDate<=  formik.values.toDate
+      formik.values.toDate &&
+      formik.values.fromDate <= formik.values.toDate
     ) {
       const isNewDateNotValid = leaveHistory.some((leaveData) =>
         isNotValidDate(
           new Date(leaveData.from_date),
           new Date(leaveData.to_date),
-          formik.values.fromDate ,
+          formik.values.fromDate,
           formik.values.toDate
         )
       );
@@ -240,8 +244,8 @@ export default function Fullday() {
     return holiday.date;
   });
 
-   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const from_Day = formik.values.fromDate=== null ? null : new Date(formik.values.fromDate)
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const from_Day = formik.values.fromDate === null ? null : new Date(formik.values.fromDate)
   const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
 
   const to_Day = formik.values.toDate === null ? null : new Date(formik.values.toDate);
@@ -251,85 +255,83 @@ export default function Fullday() {
   let casualLeave;
   let OptionalLeave;
   leavedetails.map(leavedetail => {
-    const leaveType =leavedetail.leave_type_leave;
+    const leaveType = leavedetail.leave_type_leave;
 
-  if(leaveType==='Casual leave')
-  {
-    casualLeave = leavedetail.available_leaves-CasualRequestedLeaves-CasualApprovedLeaves;
-  }
-  
-  if(leaveType==='Earned leave')
-  {
-    EarnedLeave = leavedetail.available_leaves-requestedLeaves-approvedLeaves;
-    console.log(EarnedLeave)
-  }
-  if(leaveType==='Optional leave')
-  {
-    OptionalLeave = leavedetail.available_leaves-optionalRequestedLeaves-optionalApprovedLeaves;
-  }
-});
+    if (leaveType === 'Casual leave') {
+      casualLeave = leavedetail.available_leaves - CasualRequestedLeaves - CasualApprovedLeaves;
+    }
+
+    if (leaveType === 'Earned leave') {
+      EarnedLeave = leavedetail.available_leaves - requestedLeaves - approvedLeaves;
+      console.log(EarnedLeave)
+    }
+    if (leaveType === 'Optional leave') {
+      OptionalLeave = leavedetail.available_leaves - optionalRequestedLeaves - optionalApprovedLeaves;
+    }
+  });
 
 
-const fromdate1 = new Date(formik.values.fromDate);
-const todate1 = new Date(formik.values.toDate);
-const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
-const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
- 
+  const fromdate1 = new Date(formik.values.fromDate);
+  const todate1 = new Date(formik.values.toDate);
+  const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
+  const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
+
   const handleSubmit = () => {
     formik.handleSubmit();
 
     const isOnHoliday = holidayDate.some(date => date === newDate);
 
- 
+
     let isvalid = true;
     if (validateForm()) {
       if (fromdateDay === 'Saturday' || fromdateDay === 'Sunday') {
         displayErrorDayname();
         isvalid = false;
       }
-      if (todateDay === 'Saturday' || todateDay === 'Sunday' ) {
+      if (todateDay === 'Saturday' || todateDay === 'Sunday') {
         displayErrorDayname();
         isvalid = false;
       }
-      if(isOnHoliday)
-      {
+      if (isOnHoliday) {
         toast.showError("select other day because you are choosing holiday date")
       }
-     else if (isvalid)   
-      {
-      const data = {
-        leave_type: formik.values.type,
-        from_date: newDate,
-        to_date: newDate1,
-        comment: formik.values.comment,
-        leave: fullday,
-      };
-      leaveService
-        .postLeaveDetails(data)
-        .then((_) => {
-          setOpen("");
-          refreshLeaveDetails();
-          formik.resetForm();
-          setFormValues(DEFAULT_FORM_VALUES)
-          toast.showSuccess("Fullday Leave Applied Succssfully");
-        })
-        .catch((err) => {
-          console.error(err);
-        });
-    }
-    else{
-      toast.showError('No leave balance')
-    }
-     
-  };
-}
+      else if (isvalid) {
+        const data = {
+          leave_type: formik.values.type,
+          from_date: newDate,
+          to_date: newDate1,
+          comment: formik.values.comment,
+          leave: fullday,
+
+        };
+
+        leaveService
+          .postLeaveDetails(data)
+        leaveService.postLeaveDetailspatch(data, idss, "request_leave")
+          .then((_) => {
+            setOpen("");
+            refreshLeaveDetails();
+            formik.resetForm();
+            setFormValues(DEFAULT_FORM_VALUES)
+            toast.showSuccess("Fullday Leave Applied Succssfully");
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      }
+      else {
+        toast.showError('No leave balance')
+      }
+
+    };
+  }
 
   const displayErrorDayname = () => {
     toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
 
   }
   const displayErrorhoidayname = () => {
-    toast.current.show({ severity: 'error', summary: "Your leaves are not available"});
+    toast.current.show({ severity: 'error', summary: "Your leaves are not available" });
 
   }
 
@@ -391,7 +393,7 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
                 label="Select Type"
                 value={formik.values.type}
                 onChange={formik.handleChange}
-                // onBlur={formik.handleBlur}
+              // onBlur={formik.handleBlur}
               >
                 {options.leave_type.choices.map((name) => (
                   <MenuItem key={name.value} value={name.value}>
@@ -399,8 +401,8 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
                   </MenuItem>
                 ))}
               </Select>
-              {formik.errors.type?<p style={{color:"red"}}>
-                {formik.errors.type}</p>:null}
+              {formik.errors.type ? <p style={{ color: "red" }}>
+                {formik.errors.type}</p> : null}
 
               <Typography>*From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -422,8 +424,8 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
                   )}
                 />
               </LocalizationProvider>
-              {formik.errors.fromDate?<p style={{color:"red"}}>
-                {formik.errors.fromDate}</p>:null}
+              {formik.errors.fromDate ? <p style={{ color: "red" }}>
+                {formik.errors.fromDate}</p> : null}
 
               <Typography>*To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -444,8 +446,8 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
                   )}
                 />
               </LocalizationProvider>
-              {formik.errors.toDate?<p style={{color:"red"}}>
-                {formik.errors.toDate}</p>:null}
+              {formik.errors.toDate ? <p style={{ color: "red" }}>
+                {formik.errors.toDate}</p> : null}
 
               <Typography>*Comment</Typography>
               <TextareaAutosize
@@ -458,15 +460,15 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
                 name="comment"
                 value={formik.values.comment}
                 onChange={formik.handleChange}
-                // onBlur={formik.handleBlur}
+              // onBlur={formik.handleBlur}
               />
-              {formik.errors.comment?<p style={{color:"red"}}>
-                 {formik.errors.comment}</p>:null}
+              {formik.errors.comment ? <p style={{ color: "red" }}>
+                {formik.errors.comment}</p> : null}
 
 
               <FieldError key="formError" errorText={errorValues.formError} />
             </Box>
-        
+
             <Button
               // autoFocus
               // size="large"
@@ -490,7 +492,7 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
               style={{
                 backgroundColor: "#20ad96",
                 color: "white",
-                left:"14px"
+                left: "14px"
               }}
             >
               Cancel

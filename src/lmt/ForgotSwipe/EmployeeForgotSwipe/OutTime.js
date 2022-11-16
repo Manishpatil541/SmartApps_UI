@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
-import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
+import ForgotSwipeSevice from "../ForgotSwipeSevice";
 import { DialogContent, DialogTitle, DialogActions, Dialog } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import styles from "../ManagerForgotSwipe/ManagerForgotswipe.module.css"
+import styles from "../ManagerForgotswipe.module.css"
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)

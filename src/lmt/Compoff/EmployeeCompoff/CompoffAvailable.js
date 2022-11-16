@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import CompoffService from "../CompoffService/CompoffService";
+import CompoffService from "../CompoffService";
 import Availcompoff from "./AvailCompoff";
 import { Box, Chip } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
@@ -39,28 +39,28 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
     {
       field: "leavetype",
       headerName: "Leave Type",
-      width: 220,
+      width: 300,
       headerAlign: "center",
       align: "center"
     },
     {
       field: "availed_compoff",
       headerName: "Availed Compoffs",
-      width: 200,
+      width: 300,
       headerAlign: "center",
       align: "center"
     },
     {
       field: "available_compoff",
       headerName: "Available Compoffs",
-      width: 200,
+      width: 300,
       headerAlign: "center",
       align: "center"
     },
     {
       field: "requested_compoff",
       headerName: "Requested Compoffs",
-      width: 220,
+      width: 300,
       headerAlign: "center",
       align: "center"
     },

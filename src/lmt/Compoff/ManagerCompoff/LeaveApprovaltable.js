@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../../providers/ToastProvider";
-import styles from "./ManagerCompoff.module.css";
+import styles from "../ManagerCompoff.module.css";
 import {
   DataGrid,
   GridToolbar,
   GridToolbarContainer,
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
-import CompoffService from "../CompoffService/CompoffService";
+import CompoffService from "../CompoffService";
 import { TextField, Box, Button, Chip } from "@mui/material";
 import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";

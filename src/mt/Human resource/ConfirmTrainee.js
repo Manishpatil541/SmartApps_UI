@@ -12,18 +12,19 @@ import HRService from "./hrservice";
 import Button from "@mui/material/Button"
 const hrservice = new HRService();
 const initialValues =
-    {
-        location: '',
-        employeeName: '',
-        designation: '',
-        date: null
-    };
+{
+    location: '',
+    employeeName: '',
+    designation: '',
+    date: null
+};
 function ConfirmTrainee() {
 
     const [formValues, setFormValues] = useState(initialValues);
     const [options, setOptions] = useState({
         work_zone: { choices: [] },
         designation: { choices: [] },
+        username: { choices: [] },
     });
 
 
@@ -48,7 +49,7 @@ function ConfirmTrainee() {
     }
 
     return (
-        <div  className="top_menu" >
+        <div className="top_menu" >
             <label style={{ top: '15px', position: 'relative', left: '10px' }}><b>Select Location:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, position: 'relative', left: '7px' }} size="small">
 
@@ -68,9 +69,13 @@ function ConfirmTrainee() {
             <label style={{ top: '15px', position: 'relative' }}><b>Employee Name:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, }} size="small">
 
-                <Select name="location" value={formValues.name} onChange={handleFormValues}>
+                <Select name="employeeName" value={formValues.name} onChange={handleFormValues}>
 
-                    {}
+                {options.username.choices.map((name) => (
+                        <MenuItem key={name.value} value={name.value}>
+                            {name.display_name}
+                        </MenuItem>
+                    ))}
                 </Select>
             </FormControl><br />
             <label style={{ top: '15px', position: 'relative', left: '30px' }}><b>Designation:</b></label>
@@ -97,7 +102,7 @@ function ConfirmTrainee() {
                 />
             </LocalizationProvider>
 
-            <Button variant="contained" style={{ position: "relative", top: "70px", right: "80px" }}>Convert</Button>
+            <Button variant="contained" style={{ position: "relative", top: "20px", left: "110px" }}>Convert</Button>
         </div>
     );
 }
