@@ -16,6 +16,10 @@ const HeaderMT = () => {
       label: "Add  Holidays",
       command: () => navigate("/mt/addholiday"),
     },
+    {
+      label: "Leave Balance Details ",
+      command: () => navigate("/mt/leavebalancereport"),
+    },
 
     {
       label: "Profile",

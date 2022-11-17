@@ -13,6 +13,8 @@ import ExcelAppBar from './Components/appbar'
 import Dynamic from './Human resource/dynamic'
 import Addholiday from './Human resource/Addholidays'
 import HeaderMT from "./Home/Header";
+import LeaveBalanceReport from "./Human resource/leavebalancereport";
+
 function Mtapp() {
     return (
         <ScopedCssBaseline>
@@ -29,6 +31,7 @@ function Mtapp() {
             <Route path="consolidated" element={<Consolidated />} />
             <Route path="dynamic" element={<Dynamic />} />
             <Route path="addholiday" element={<Addholiday />} />
+            <Route path="leavebalancereport" element={<LeaveBalanceReport />} />
            </Route>
         </Routes>
       </ScopedCssBaseline>
