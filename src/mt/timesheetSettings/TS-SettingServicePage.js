@@ -8,4 +8,16 @@ export default class ServicePage {
     });
   };
 
+  getOpenTimesheet = (data) => {
+    return axios.get("api/timesheet/open_timesheet/", data).then((res) => {
+      return res.data;
+    });
+  };
+
+  postOpenTimesheet = (data) => {
+    return axios.post("api/timesheet/open_timesheet/", data).then((res) => {
+      return res.data;
+    });
+  };
+
 }

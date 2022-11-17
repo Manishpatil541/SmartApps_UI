@@ -24,7 +24,7 @@ import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
 
 const leaveService = new LeaveService();
 
-export default function Requestedtimesheet() {
+export default function TimeSheetTable() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
@@ -34,9 +34,18 @@ export default function Requestedtimesheet() {
   const [weeks, setWeeks] = useState("");
   const [dt, setDt] = useState([]);
   const toast = useContext(ToastContext);
+  const [OpenTimeSheetData, setOpenTimeSheetData] = React.useState([]);
+
+  const getOpenTimesheetData = () => {
+    leaveService.getOpenTimesheet().then((data) => setOpenTimeSheetData(data));
+  };
+
+  React.useEffect(() => {
+    getOpenTimesheetData();
+  }, []);
 
   let mon = new Date(weeks);
-   
+
   function getMondayOfCurrentWeek() {
     const today = new Date();
     const first = today.getDate() - today.getDay() + 1;
@@ -53,16 +62,18 @@ export default function Requestedtimesheet() {
     return previous;
   }
 
-  let listOfWeeks = [0, 7, 14, 21, 28].map((t) =>
-  ( getPreviousDay(currMonday, t)).toString().slice(3, 16)
- );
-  // React.useEffect(() => {
-  //   listOfWeeks.length > 0 && setWeeks(listOfWeeks[1]);
-  // }, [listOfWeeks]);
- 
+  let listOfWeeks = [0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70].map((t) =>
+    getPreviousDay(currMonday, t).toString().slice(3, 16)
+  );
+  let CurrWeek = OpenTimeSheetData[0]?.modified_week;
+
+  let filterDate = listOfWeeks.filter((dt) => new Date(dt) >= new Date(CurrWeek));
+  console.log(listOfWeeks );
+  console.log(filterDate );
+  console.log(new Date(CurrWeek) );
 
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
-   0, 1, 2, 3, 4, 5, 6, 
+    0, 1, 2, 3, 4, 5, 6,
   ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
 
   let mondayDt = moment(monday).format("YYYY-MM-DD");
@@ -656,10 +667,8 @@ export default function Requestedtimesheet() {
           // onChange={(e) => setWeeks(e.target.value)}
           onChange={(e) => handleChange(e)}
         >
-          {listOfWeeks.map((name, id) => (
-            <MenuItem   value={name}>
-              {name}
-            </MenuItem>
+          {filterDate.map((name, id) => (
+            <MenuItem value={name}>{name}</MenuItem>
           ))}
         </Select>
       </FormControl>

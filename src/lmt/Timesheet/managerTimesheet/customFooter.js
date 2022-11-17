@@ -4,8 +4,7 @@ import Box from "@mui/material/Box";
 
 function CustomFooterTotalComponent(props) {
   return (
-    <Box sx={{ padding: "10px", display: "flex" }}>
-    Total Hours : {props.total}</Box>
+    <Box sx={{ padding: "10px", display: "flex" }}>Total : {props.total}</Box>
   );
 }
 
