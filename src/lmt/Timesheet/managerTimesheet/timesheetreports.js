@@ -122,15 +122,11 @@ export default function DataGridDemo() {
       width: 130,
       editable: true,
       renderCell: (params) => {
-     
         
-         
       },
     },
   ];
 
-  // dt.reduce((a, b) => a + b, 0);
- 
   React.useEffect(() => {
     getTimesheet();
   }, []);
@@ -171,9 +167,6 @@ export default function DataGridDemo() {
     });
   });
 
-  console.log( rows);
-
-
   return (
     <Box
       sx={{
@@ -195,7 +188,6 @@ export default function DataGridDemo() {
       /> */}
 
       <DataGrid
-        // rows={rows}
         columns={columns}
         rows={rows}
         filterModel={filterModel}
@@ -211,20 +203,26 @@ export default function DataGridDemo() {
           params.indexRelativeToCurrentPage % 2 === 0 ? "even" : "odd"
         }
         onStateChange={(state) => {
+          console.log(state)
           const visibleRows = state.filter.visibleRowsLookup;
           let visibleItems = [];
           for (const [id, value] of Object.entries(visibleRows)) {
+            console.log(id, value)
+             
             if (value === true) {
-              visibleItems.push(id);
+              visibleItems.push(Number(id));
             }
           }
-          const res = rows.filter((item) => visibleItems.includes(item.id));
-
+        
+          const res = Object.entries(visibleRows).length  > 0 ? rows.filter((item) => visibleItems.includes(item.id)) : rows
+          
           const total = res
             .map((item) => item.entry_hour)
             .reduce((a, b) => a + b, 0);
+            console.log(res, rows, total)
 
           setTotal(total);
+          console.log(total, visibleItems)
         }}
       />
     </Box>
