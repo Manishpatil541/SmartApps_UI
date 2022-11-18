@@ -307,7 +307,7 @@ export default function Fullday() {
 
         leaveService
           .postLeaveDetails(data)
-        leaveService.postLeaveDetailspatch(data, idss, "request_leave")
+        // leaveService.postLeaveDetailspatch(data, idss, "request_leave")
           .then((_) => {
             setOpen("");
             refreshLeaveDetails();

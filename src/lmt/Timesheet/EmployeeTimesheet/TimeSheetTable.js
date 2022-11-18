@@ -7,7 +7,7 @@ import Select from "@mui/material/Select";
 import Paper from "@mui/material/Paper";
 import moment from "moment";
 import dayjs from "dayjs";
-import ColorBox from "../Timesheet/ColorBox";
+import ColorBox from "./ColorBox";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -17,9 +17,9 @@ import TableRow from "@mui/material/TableRow";
 import Checkbox from "@mui/material/Checkbox";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
-import LeaveService from "./TimesheetService";
+import LeaveService from "../TimesheetService";
 import { OutlinedInput } from "@mui/material";
-import { ToastContext } from "../../providers/ToastProvider";
+import { ToastContext } from "../../../providers/ToastProvider";
 import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
 
 const leaveService = new LeaveService();
@@ -663,7 +663,7 @@ export default function Requestedtimesheet() {
           ))}
         </Select>
       </FormControl>
-      <TableContainer sx={{ maxWidth: "1500px" }} component={Paper}>
+      <TableContainer component={Paper}>
         <Table sx={{}} aria-label="simple table">
           <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
             <TableRow style={{ backgroundColor: "#4db6ac" }}>

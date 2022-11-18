@@ -1,8 +1,6 @@
-import * as React from "react";
-import { useState } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { TextField, Box, Button } from "@mui/material";
 import LeaveService from "../leaves/leaveservice";
-import { useContext } from "react";
 import { ToastContext } from "../../providers/ToastProvider";
 import {
   DataGrid,
@@ -15,16 +13,16 @@ import classes from '../home/Home.module.css'
 
 const leaveService = new LeaveService();
 export default function Approvalleave() {
-  const [mleavedetails, setMLeavedetails] = React.useState([]);
-  const [Approved, setApproved] = React.useState("Approved");
-  const [Rejeted, setRejected] = React.useState("Rejected");
+  const [mleavedetails, setMLeavedetails] = useState([]);
+  const [Approved, setApproved] = useState("Approved");
+  const [Rejeted, setRejected] = useState("Rejected");
   const toast = useContext(ToastContext);
   const [searchField, setSearchField] = useState("");
-  const [manager_comment, setcomment] = React.useState("");
-  const [Leavedetails, setLeaveDetails] = React.useState([]);
+  const [manager_comment, setcomment] = useState("");
+  const [Leavedetails, setLeaveDetails] = useState([]);
 
   let leavess;
-  console.log(Leavedetails);
+
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
   });
@@ -38,7 +36,7 @@ export default function Approvalleave() {
       .catch((_) => "There was an error fetching data");
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     getOptions();
   }, []);
 
@@ -49,47 +47,41 @@ export default function Approvalleave() {
       .catch((err) => console.error(err));
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     getList();
   }, []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-availability/")
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
-  const leaveDetailsData = React.useMemo(() => {
-    Leavedetails.map((leaves) => {
-      if (leaves.leave_type_leave === "Earned leave") {
-        leavess = leaves.available_leaves;
-      }
-    });
-    console.log(Leavedetails)
-    return mleavedetails.map((d) => {
-      let total =
-        (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
 
-      if (d.leave === "Halfday_Leave") {
-        total = 0.5;
-      }
-      return {
-        ...d,
-        total: total,
-        leavess: leavess-total,
-      };
-    });
-  }, [mleavedetails]);
+  const result = mleavedetails.filter((data) => data.employee_name.startsWith(searchField) || data.id == searchField)
+ 
+  const leaveDetailsData = result.map((d) => {
+    let total =
+      (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
+    return {
+      ...d,
+      total: total,
+      leavess: leavess,
+
+    };
+  });
+
 
   const postManagercompoffcommentApprove = (id) => {
     const data = {
       manager_comment: manager_comment,
     };
-    console.log("data", data);
+    ;
     leaveService
       .patchManagerLeavecomment(id, data, "approve_leave")
       .then((_) => {
         setcomment("");
+        getList();
       });
     toast.showSuccess("Approved Succssfull");
   };
@@ -98,11 +90,12 @@ export default function Approvalleave() {
     const data = {
       manager_comment: manager_comment,
     };
-    console.log(data);
+
     leaveService
       .patchManagerLeavecomment(id, data, "reject_leave")
       .then((_) => {
         setcomment("");
+        getList();
       });
     toast.showError("Rejeted Succssfull");
   };
@@ -175,7 +168,7 @@ export default function Approvalleave() {
     },
     {
       field: "total",
-      headerName: "Total",
+      headerName: "Total Leaves",
       width: 190,
       headerAlign: "center",
       align: "center",
@@ -192,7 +185,7 @@ export default function Approvalleave() {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"user Comment"}</strong>
+        <strong className={classes.tablehead}>{"User Comment"}</strong>
       ),
     },
     {
@@ -205,9 +198,39 @@ export default function Approvalleave() {
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Leave Avail"}</strong>
       ),
+
+      renderCell: (params) => {
+
+        const leave = params.row.leave_type;
+
+        if (leave === "Earned leave") {
+          Leavedetails.filter((leaves) => {
+            if (leaves.leave_type_leave === leave) {
+              leavess = leaves.available_leaves;
+            }
+          })
+          return leavess;
+        }
+        if (leave === "Casual leave") {
+          Leavedetails.filter((leaves) => {
+            if (leaves.leave_type_leave === leave) {
+              leavess = leaves.available_leaves;
+            }
+          })
+          return leavess;
+        }
+        if (leave === "optional leave") {
+          Leavedetails.filter((leaves) => {
+            if (leaves.leave_type_leave === leave) {
+              leavess = leaves.available_leaves;
+            }
+          })
+          return leavess;
+        }
+      }
     },
     {
-      field: "requstedLeave",
+      field: "manager_comment",
       headerName: "Manager Comment",
       width: 220,
       headerAlign: "center",
@@ -218,21 +241,11 @@ export default function Approvalleave() {
       ),
       renderCell: (cellvalues) => {
         const status = cellvalues.row.leave_status;
-
-       
-        if (status === "Requested") {
+        if (status) {
           return <TextField sx={{
-            '& legend':{display:'none'},
-            '& fieldset':{top:0},
+            '& legend': { display: 'none' },
+            '& fieldset': { top: 0 },
           }} size="small" onChange={(e) => setcomment(e.target.value)} />;
-        }
-
-        if (status === "Approved") {
-          return <TextField 
-          sx={{
-            '& legend':{display:'none'},
-            '& fieldset':{top:0},}} size="small" variant="outlined" 
-          onChange={(e) => setcomment(e.target.value)} />;
         }
       },
     },
@@ -255,12 +268,7 @@ export default function Approvalleave() {
             <>
               <Button
                 onClick={() => postManagercompoffcommentApprove(id)}
-                sx={{
-                  width: "120px",
-                  position: "relative",
-                  right: "5px",
-                  fontSize: "12px",
-                }}
+                sx={{ position: "relative", right: "5px", }}
                 value={Approved}
                 variant="contained"
                 color="success"
@@ -268,45 +276,36 @@ export default function Approvalleave() {
               >
                 Approve
               </Button>
-
               <Button
                 onClick={() => postManagercompoffcommentReject(id)}
                 value={Rejeted}
                 variant="contained"
                 color="error"
-                size="small"
-                sx={{
-                  position: "relative",
-                  width: "120px",
-                  left: "5px",
-                }}
-              >
+                size="small">
                 Reject
               </Button>
             </>
           );
         }
+        if (value === "Approved") {
+          return <p>Approved</p>
+        }
+        if (value === "Rejected") {
+          return <p>Rejected</p>
+        }
       },
     },
   ];
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-        <GridToolbarQuickFilter
-          placeholder="Search"
-          style={{ position: "relative", bottom: "80px" }}
-        />
-
-        <GridToolbar style={{ position: "relative", right: "220px" }} />
-      </GridToolbarContainer>
-    );
-  }
 
   return (
     <div>
+      <TextField sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+        value={searchField}
+        onChange={(e) => setSearchField(e.target.value)}
+        placeholder="Enter employee Id/Name" />
       <Box
         sx={{
-          height: 400,
+          height: 500,
           width: "100%",
           position: "relative",
           top: "90px",
@@ -315,14 +314,14 @@ export default function Approvalleave() {
           },
         }}
       >
-        <DataGrid
+        {searchField && <DataGrid
           rows={leaveDetailsData}
           columns={columns}
           pageSize={10}
           rowsPerPageOptions={[5]}
-          components={{ Toolbar: CustomToolbar }}
-          // checkboxSelection
-        />
+          components={{ Toolbar: GridToolbar }}
+        // checkboxSelection
+        />}
       </Box>
     </div>
   );

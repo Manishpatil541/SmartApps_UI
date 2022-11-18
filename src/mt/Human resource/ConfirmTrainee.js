@@ -49,7 +49,7 @@ function ConfirmTrainee() {
     }
 
     return (
-        <div className="top_menu" >
+        <div>
             <label style={{ top: '15px', position: 'relative', left: '10px' }}><b>Select Location:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, position: 'relative', left: '7px' }} size="small">
 
