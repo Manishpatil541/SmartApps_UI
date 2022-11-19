@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext, useRef } from "react";
 import { Toast } from "primereact/toast";
-import CompoffService from "../CompoffService/CompoffService";
+import CompoffService from "../CompoffService";
 import { ToastContext } from "../../../providers/ToastProvider";
 import PropTypes from "prop-types";
 import { Card, Box, Typography, Button, styled } from "@mui/material";

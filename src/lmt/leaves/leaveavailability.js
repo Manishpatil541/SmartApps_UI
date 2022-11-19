@@ -17,8 +17,8 @@ export default function LeaveAvailability() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
 
-  const { approvedLeaves,requestedLeaves,CasualRequestedLeaves,
-    CasualApprovedLeaves,optionalRequestedLeaves,optionalApprovedLeaves} = React.useContext(LeaveContext);
+  const { approvedLeaves, requestedLeaves, CasualRequestedLeaves,
+    CasualApprovedLeaves, optionalRequestedLeaves, optionalApprovedLeaves } = React.useContext(LeaveContext);
 
   React.useEffect(() => {
     leaveService
@@ -27,8 +27,6 @@ export default function LeaveAvailability() {
       .catch((err) => console.error(err));
   }, []);
 
-  console.log("Leavedetails",Leavedetails)
-
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -36,108 +34,11 @@ export default function LeaveAvailability() {
       .catch((err) => console.error(err));
   }, []);
 
-  requstedLeave = requestedLeaves;
-  availedLeave = approvedLeaves;
 
-  casualrequstedLeave = CasualRequestedLeaves;
-  casualapprovedleave = CasualApprovedLeaves;
-
-  optionalRequestedLeave = optionalRequestedLeaves;
-  optionalApprovedLeave = optionalApprovedLeaves;
-
-  
   const data = Leavedetails.map((Leavedetail) => {
-    let totalleaves;
-    let available;
- 
-    if (Leavedetail.leave_type_leave === "Earned leave") {
-      totalleaves = 16;
-  //     const date = new Date();
-  //    date.setMonth(date.getMonth()+1)
-  //    console.log("date",date)
-    
-      
-  //  if(new Date())
-  //  {
-  //   available = Leavedetail.available_leaves+1;
-  //   console.log("ssdd",date )
-  //  }
-      
-     available = Leavedetail.available_leaves - approvedLeaves - requestedLeaves;
-      requstedLeave = requestedLeaves;
-      availedLeave = approvedLeaves;
-      
-      Leavedetails1.map((Leavedetail1) => {
-        if (Leavedetail1.leave_status === "Rejected" &&Leavedetail1.leave_type === "Earned leave" &&
-                Leavedetail1.leave === "Halfday_Leave") {
-                available = Leavedetail.available_leaves + requstedLeave;
-              }
-              if (Leavedetail1.leave_status === "Rejected" &&Leavedetail1.leave_type === "Earned leave" &&
-                Leavedetail1.leave === "Fullday_Leave") {
-                available = Leavedetail.available_leaves + availedLeave;
-              }
-      });
-    }
-    if (Leavedetail.leave_type_leave === "Casual leave") {
-      totalleaves = 5;
-      available =Leavedetail.available_leaves -CasualApprovedLeaves -CasualRequestedLeaves;
-      availedLeave = CasualApprovedLeaves;
-      requstedLeave = CasualRequestedLeaves;
-      {
-        Leavedetails1.map((Leavedetail1) => {
-          if (
-            Leavedetail1.leave_status === "Rejected" &&
-            Leavedetail1.leave_type === "Casual leave" &&
-            Leavedetail1.leave === "Halfday_Leave"
-          ) {
-            available =Leavedetail.available_leaves + CasualRequestedLeaves;
-          }
-          if (
-            Leavedetail1.leave_status === "Rejected" &&
-            Leavedetail1.leave_type === "Casual leave" &&
-            Leavedetail1.leave === "Fullday_Leave"
-          ) {
-            available = Leavedetail.available_leaves + CasualApprovedLeaves;
-          }
-        });
-      }
-
-    }
-    if (Leavedetail.leave_type_leave === "Optional leave") {
-      totalleaves = 2;
-      available =Leavedetail.available_leaves -optionalApprovedLeaves -optionalRequestedLeaves;
-      availedLeave = optionalApprovedLeaves;
-      requstedLeave = optionalRequestedLeaves;
-
-      {
-        Leavedetails1.map((Leavedetail1) => {
-          if (
-            Leavedetail1.leave_status === "Rejected" &&
-            Leavedetail1.leave_type === "Optional leave" &&
-            Leavedetail1.leave === "Halfday_Leave"
-          ) {
-            available =Leavedetail.available_leaves + optionalRequestedLeaves;
-          }
-          if (
-            Leavedetail1.leave_status === "Rejected" &&
-            Leavedetail1.leave_type === "Optional leave" &&
-            Leavedetail1.leave === "Fullday_Leave"
-          ) {
-            available =Leavedetail.available_leaves + optionalApprovedLeaves;
-          }
-        });
-      }
-    }
-  // window.name=available;
-  
     return {
-    ...Leavedetail,
-      totalleaves,
-      availedLeave,
-      available,
-      requstedLeave,
+      ...Leavedetail,
     };
-
   });
 
   return (
@@ -230,7 +131,7 @@ const columns = [
     ),
   },
   {
-    field: "availedLeave",
+    field: "availed_leaves",
     width: 190,
     headerAlign: "center",
     align: "center",
@@ -242,7 +143,7 @@ const columns = [
     ),
   },
   {
-    field: "available",
+    field: "available_leaves",
     width: 240,
     headerAlign: "center",
     align: "center",
@@ -255,7 +156,7 @@ const columns = [
   },
 
   {
-    field: "requstedLeave",
+    field: "requested_leaves",
     width: 240,
     headerAlign: "center",
     align: "center",

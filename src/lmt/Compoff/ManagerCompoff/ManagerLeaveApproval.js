@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
 import Mcompoffleaveapprovals from "../ManagerCompoff/Mcompoffleaveapprovals";
-import CompoffService from "../CompoffService/CompoffService";
+import CompoffService from "../CompoffService";
 import Mangercompofftable from "../ManagerCompoff/Mangercompofftable";
 import moment from "moment";
 import dayjs from "dayjs";
 import { Tabs, Typography,Box,Tab } from "@mui/material";
-import styles from "./ManagerCompoff.module.css";
+import styles from "../ManagerCompoff.module.css";
 import { ToastContext } from "../../../providers/ToastProvider";
 function TabPanel(props) {
   const { children, value, index, ...other } = props;

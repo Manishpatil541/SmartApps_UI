@@ -17,10 +17,13 @@ const HeaderMT = () => {
       command: () => navigate("/mt/addholiday"),
     },
     {
-      label: "Timesheet Settings",
-      command: () => navigate("/mt/timeSheetSettings"),
+      label: "Leave Balance Details ",
+      command: () => navigate("/mt/leavebalancereport"),
     },
-
+    {
+      label: "Confirm Trainee ",
+      command: () => navigate("/mt/confirmTrainee"),
+    },
     {
       label: "Profile",
       items: [

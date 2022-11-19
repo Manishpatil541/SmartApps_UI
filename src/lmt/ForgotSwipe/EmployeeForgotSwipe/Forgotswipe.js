@@ -6,7 +6,7 @@ import Intime from "./InTime";
 import Outtime from "./OutTime";
 import InOuttime from "./InOut";
 import ODD from "./Odd";
-import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
+import ForgotSwipeSevice from "../ForgotSwipeSevice";
 import { Card, Box, Typography, Tab, Tabs, Grid, Chip } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";

@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import moment from "moment";
 import dayjs from "dayjs";
 import { ToastContext } from "../../../providers/ToastProvider";
-import CompoffService from "../CompoffService/CompoffService";
+import CompoffService from "../CompoffService";
 import Mangercompofftable from "./Mangercompofftable";
 import ManagerLeaveApproval from "./LeaveApprovaltable";
 

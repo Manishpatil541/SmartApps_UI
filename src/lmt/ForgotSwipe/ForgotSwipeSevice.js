@@ -1,4 +1,4 @@
-import axios from "../../../axiosInstance";
+import axios from "../../axiosInstance";
 
 export default class ForgotSwipeSevice {
   postIntime = data => {
@@ -62,6 +62,17 @@ export default class ForgotSwipeSevice {
       )
       .then(res => {
         return res.data;
+      });
+  };
+
+  getLeaveOptions = () => {
+    return axios
+      .options("api/forget_swipe/Forget_swipe")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
       });
   };
 }

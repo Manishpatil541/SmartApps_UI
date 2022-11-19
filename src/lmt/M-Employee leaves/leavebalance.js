@@ -1,59 +1,154 @@
-import React, { useState } from "react";
-import Box from "@mui/material/Box";
-import { styled } from "@mui/material/styles";
-import Paper from "@mui/material/Paper";
+import React, { useState, useEffect, useContext } from "react";
+import { TextField, Box, Button } from "@mui/material";
 import LeaveService from "../leaves/leaveservice";
-
+import { ToastContext } from "../../providers/ToastProvider";
 import {
   DataGrid,
   GridToolbar,
   GridToolbarContainer,
   GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
-import classes from '../home/Home.module.css'
+import { availablecontext } from "../leaves/leaveavailability";
+import classes from '../home/Home.module.css';
 
 const leaveService = new LeaveService();
 export default function Leavebalance() {
-  const [age, setAge] = React.useState("");
-  const [Leavedetails, setLeaveDetails] = React.useState([]);
-  const [enable, setEnable] = React.useState(false);
+  const [mleavedetails, setMLeavedetails] = useState([]);
+  const [Approved, setApproved] = useState("Approved");
+  const [Rejeted, setRejected] = useState("Rejected");
+  const toast = useContext(ToastContext);
+  const [searchField, setSearchField] = useState("");
+  const [manager_comment, setcomment] = useState("");
+  let leavess;
+  const [options, setOptions] = useState({
+    leave_status: { choices: [] },
+  });
 
-  React.useEffect(() => {
+  const getOptions = () => {
     leaveService
-      .getLeaveDetails("api/leave_application/leave-history/")
-      .then((res) => setLeaveDetails(res))
+      .getLeaveOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  useEffect(() => {
+    getOptions();
+  }, []);
+  useEffect(() => {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-availability/")
+      .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
   }, []);
 
-  const handleChange1 = (event) => {
-    setAge(event.target.value);
-  };
+  let result ="0";
+    result = mleavedetails.filter((data) => data.employee_name_user.startsWith(searchField) || data.employee_name == searchField)
 
-  const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-    ...theme.typography.body2,
-    padding: theme.spacing(1),
-    textAlign: "center",
-    color: theme.palette.text.secondary,
-  }));
 
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-        <GridToolbarQuickFilter
-          placeholder="Search"
-          style={{ position: "relative", bottom: "80px" }}
-        />
+ 
+  const leaveDetailsData = result.map((d) => {
+    let total =
+      (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
 
-        <GridToolbar style={{ position: "relative", right: "220px" }} />
-      </GridToolbarContainer>
-    );
-  }
+    let from_date, todate;
+    if (d.leave_type_leave === "Earned leave" || d.leave_type_leave === "Casual leave") {
+      from_date = d.financial_year_year;
+      from_date = from_date.substr(0, 10)
+      todate = d.financial_year_year;
+      todate = todate.substr(13, 20)
+    }
+    if (d.leave_type_leave === "optional leave") {
+      from_date = d.financial_year_year;
+      from_date = from_date.substr(0, 10)
+      todate = d.financial_year_year;
+      todate = todate.substr(13, 20)
+    }
+
+    return {
+      ...d,
+      total: total,
+      leavess: leavess,
+      from_date: from_date,
+      todate: todate,
+
+    };
+  });
+ 
+  const columns = [
+    {
+      field: "from_date",
+      width: 280,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"From Date"}</strong>
+      ),
+    },
+    {
+      field: "todate",
+      width: 220,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"To Date"}</strong>
+      ),
+    },
+    {
+      field: "employee_name_user",
+      width: 280,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{" Employee Name"}</strong>
+      ),
+    },
+    {
+      field: "employee_name",
+      width: 300,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Employee Id"}</strong>
+      ),
+    },
+    {
+      field: "leave_type_leave",
+      width: 290,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave Type"}</strong>
+      ),
+    },
+
+    {
+      field: "available_leaves",
+      width: 180,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leaves Available"}</strong>
+      ),
+    },
+  ];
+
   return (
     <div>
+      <TextField  
+        value={searchField}
+        onChange={(e) => setSearchField(e.target.value)}
+        placeholder="Enter employee Id/Name" />
       <Box
         sx={{
-          height: 400,
+          height: 460,
           width: "100%",
           position: "relative",
           top: "90px",
@@ -62,82 +157,15 @@ export default function Leavebalance() {
           },
         }}
       >
-        <DataGrid
-          rows={Leavedetails}
+         <DataGrid
+          rows={leaveDetailsData}
           columns={columns}
           pageSize={10}
-          rowsPerPageOptions={[5]}
-          components={{ Toolbar: CustomToolbar }}
+          rowsPerPageOptions={[10]}
+          components={{ Toolbar: GridToolbar }}
+        // checkboxSelection
         />
       </Box>
     </div>
   );
 }
-const columns = [
-  {
-    field: "from_date",
-    headerName: "   From Date",
-    width: 280,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"From Date"}</strong>
-    ),
-  },
-  {
-    field: "to_date",
-    headerName: "To Date",
-    width: 250,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"To Date"}</strong>
-    ),
-  },
-  {
-    field: "employee_name",
-    headerName: " Leave Requested By",
-    width: 300,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Leave Requested By"}</strong>
-    ),
-  },
-  {
-    field: "id",
-    headerName: "Employee Id",
-    width: 300,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Employee Id"}</strong>
-    ),
-  },
-  {
-    field: "leave_type",
-    headerName: " Leave Type",
-    width: 300,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Leave Type"}</strong>
-    ),
-  },
-  {
-    field: "3",
-    headerName: " Leave Avail",
-    width: 300,
-    headerAlign: "center",
-    align: "center",
-    headerClassName: "super-app-theme--header",
-    renderHeader: (params) => (
-      <strong className={classes.tablehead}>{"Leave Avail"}</strong>
-    ),
-  },
-];

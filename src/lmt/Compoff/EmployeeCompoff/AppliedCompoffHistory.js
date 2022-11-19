@@ -5,7 +5,7 @@ import Tooltip from "@mui/material/Tooltip";
 import Box from "@mui/material/Box";
 import { DataGrid, GridToolbar, GridToolbarContainer, GridToolbarExport, GridToolbarColumnsButton, GridToolbarFilterButton } from "@mui/x-data-grid";
 import Applycompoff from "./ApplyCompoff"
-import CompoffService from "../CompoffService/CompoffService";
+import CompoffService from "../CompoffService";
 import moment from "moment";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";

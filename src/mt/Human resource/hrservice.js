@@ -59,4 +59,36 @@ getEntryHours = (dates) => {
     .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}`)
     .then((res) => res.data);
 };
+
+getLeaveReport = data => {
+  return axios.get("/api/leave_application/leave-report/", data).then(res => {
+    return res.data;
+  });
+};
+
+getLeaveBalance = data => {
+  return axios.get("/api/profile/", data).then(res => {
+    return res.data;
+  });
+};
+getLeavebalanceOptions = () => {
+  return axios.options("/api/profile/").then((response) => {
+    return {
+      options: response.data.actions.POST,
+      default: response.data.default,
+    };
+  });
+};
+
+postConfrimTrainee = (data,id) => {
+  return axios.put(`api/Trainee_confirm/${id}/`, data).then((res) => {
+    return res.data;
+  });
+};
+
+getConfrimTrainee = (data) => {
+  return axios.get("api/Trainee_confirm/", data).then((res) => {
+    return res.data;
+  });
+};
 }

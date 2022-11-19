@@ -427,7 +427,7 @@ export default function Wisetimesheet() {
                 >
                     <Table>
                         <TableHead>
-                            <TableRow style={{ backgroundColor: "#eceff1" }}>
+                            <TableRow style={{ backgroundColor: "#4db6ac" }}>
                                 <TableCell  >
                                     <p className={styles.tablecell}> Employee ID</p>
                                 </TableCell>

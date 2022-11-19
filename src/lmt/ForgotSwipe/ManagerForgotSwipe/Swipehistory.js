@@ -1,55 +1,27 @@
 import React, { useState, useEffect, useContext } from "react";
-import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
+import ForgotSwipeSevice from "../ForgotSwipeSevice";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
 import ClearIcon from "@mui/icons-material/Clear";
-import { TextField, Tooltip, Chip, Typography } from "@mui/material";
+import { TextField, Tooltip, Chip, Typography, FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { Box, Button } from "@mui/material";
 // import styles from "./ManagerForgotswipe.module.css"
 import { ToastContext } from "../../../providers/ToastProvider";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 const ForgotSwipeSevices = new ForgotSwipeSevice();
-const ODD_OPACITY = 0.2;
+const initialValues =
+{
+  leaveType: '',
 
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-            theme.palette.action.selectedOpacity +
-            theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
+};
 export default function MforgotSwipehistory() {
   const [managerForgotswipe, setMangerforgotswipe] = useState([]);
   const [manager_comments, setcomment] = useState("");
-
+  const [formValues, setFormValues] = useState(initialValues);
+  const [searchField, setSearchField] = useState("");
   const toast = useContext(ToastContext);
   let outime, outdate, intime, indate;
   useEffect(() => {
@@ -61,7 +33,32 @@ export default function MforgotSwipehistory() {
       .catch(err => console.error(err));
   }
 
-  const data = managerForgotswipe.map(forgotswipe => {
+  const [options, setOptions] = useState({
+    status: { choices: [] },
+  });
+
+  const getOptions = () => {
+    ForgotSwipeSevices
+      .getLeaveOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  useEffect(() => {
+    getOptions();
+  }, []);
+
+  const handleFormValues = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    })
+  }
+  const result = managerForgotswipe.filter((data) => data.status.startsWith(formValues.leaveType) && data.employee_name_user.startsWith(searchField))
+
+  const data = result.map(forgotswipe => {
     if (forgotswipe.intime === null) {
       intime = forgotswipe.intime;
     } else {
@@ -108,6 +105,7 @@ export default function MforgotSwipehistory() {
       return alert("Canceled");
     });
   };
+
 
   const postManageForgotSwipecommentApprove = id => {
     const data = {
@@ -280,26 +278,31 @@ export default function MforgotSwipehistory() {
     }
   ];
 
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-        <GridToolbarQuickFilter
-          placeholder="Search"
-          // className={styles.border}
-        />
 
-        <GridToolbar style={{ position: "relative", right: "220px" }} />
-      </GridToolbarContainer>
-    );
-  }
   return (
     <div>
+      <div style={{ position: "relative", left: "40px" ,top:"80px"}}>
+        <TextField
+          value={searchField}
+          onChange={(e) => setSearchField(e.target.value)}
+          placeholder="Enter employee Id/Name" />
+        <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
+          <InputLabel>Status</InputLabel>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+            {options.status.choices.map((name) => (
+              <MenuItem key={name.value} value={name.display_name}>
+                {name.display_name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </div>
       <Box
-        sx={{ height: 400, width: "104%", position: "relative", top: "100px",right:"60px" }}
+        sx={{ height: 400, width: "98%", position: "relative", top: "120px", left: "20px" }}
       >
-        <StripedDataGrid
+        <DataGrid
           components={{
-            Toolbar: CustomToolbar
+            Toolbar: GridToolbar
           }}
           rows={data}
           columns={columns}

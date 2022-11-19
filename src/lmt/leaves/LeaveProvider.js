@@ -62,7 +62,7 @@ export default ({ children }) => {
     return approvedSum;
   }, [leaveDetailsData]);
 
-  console.log("leaveDetailsData",leaveDetailsData)
+  console.log("approvedLeaves",approvedLeaves)
 
   const requestedLeaves = React.useMemo(() => {
     let requestSum = 0;
@@ -78,6 +78,7 @@ export default ({ children }) => {
     return requestSum;
 
   }, [leaveDetailsData]);
+  console.log("requestedLeaves",requestedLeaves)
 
   const optionalApprovedLeaves = React.useMemo(() => {
     let approvedSum = 0;

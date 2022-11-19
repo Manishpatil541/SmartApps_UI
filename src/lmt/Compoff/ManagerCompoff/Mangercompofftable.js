@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import styles from "./ManagerCompoff.module.css";
+import styles from "../ManagerCompoff.module.css";
 import {
   DataGrid,
   GridToolbar,
@@ -7,52 +7,26 @@ import {
   GridToolbarFilterButton,
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
-import CompoffService from "../CompoffService/CompoffService";
-import { TextField, Box, Button, Chip } from "@mui/material";
+import CompoffService from "../CompoffService";
+import { TextField, Box, Button, Chip, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import { ToastContext } from "../../../providers/ToastProvider";
 
-const compoffservice = new CompoffService();
-const ODD_OPACITY = 0.2;
+const initialValues =
+{
+  leaveType: '',
 
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-            theme.palette.action.selectedOpacity +
-            theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
+};
+const compoffservice = new CompoffService();
+
 let date, date1, fromDateConvertred, toDateConvertred;
 function Mangercompofftable() {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [manager_comments, setcomment] = useState();
+  const [formValues, setFormValues] = useState(initialValues);
+  const [searchField, setSearchField] = useState("");
   const toast = useContext(ToastContext);
   useEffect(() => {
     getList();
@@ -65,19 +39,44 @@ function Mangercompofftable() {
       .catch(err => console.error(err));
   }
 
-  const data = compoffDetails.map(compoffDetail => {
+
+  const [options, setOptions] = useState({
+    level1_compoffc_status: { choices: [] },
+  });
+
+  const getOptions = () => {
+    compoffservice
+      .getLeaveOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  useEffect(() => {
+    getOptions();
+  }, []);
+
+  const result = compoffDetails.filter((data) => data.level1_compoffc_status.startsWith(formValues.leaveType) && data.employee_name_compoff.startsWith(searchField))
+ 
+  const data = result.map(compoffDetail => {
     date = new Date(compoffDetail.from_date);
     date1 = new Date(compoffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
     const total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-
     return {
       ...compoffDetail,
       Total_Leavs: total_leaves
     };
   });
 
-  
+  const handleFormValues = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    })
+  }
+
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comments
@@ -245,35 +244,37 @@ function Mangercompofftable() {
     }
   ];
 
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-        <GridToolbarQuickFilter
-          placeholder="Search"
-          className={styles.border}
-        />
-        <GridToolbar style={{ position: "relative", right: "220px" }} />
-      </GridToolbarContainer>
-    );
-  }
-
+   
   return (
     <div>
+      <div style={{position:"relative",left:"40px"}}> 
+      <TextField
+        value={searchField}
+        onChange={(e) => setSearchField(e.target.value)}
+        placeholder="Enter employee Id/Name" />
+      <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
+        <InputLabel>Status</InputLabel>
+        <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+          {options.level1_compoffc_status.choices.map((name) => (
+            <MenuItem key={name.value} value={name.display_name}>
+              {name.display_name}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+      </div>
       <Box
-        sx={{ height: 400, width: "100%", position: "relative", top: "78px",left:"40px" }}
+        sx={{ height: 400, width: "100%", position: "relative", top: "78px", left: "40px" }}
       >
-        <StripedDataGrid
+        <DataGrid
           components={{
-            Toolbar: CustomToolbar
+            Toolbar: GridToolbar
           }}
-          
           rows={data}
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
-          getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
-          }
+
         />
       </Box>
     </div>
