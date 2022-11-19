@@ -27,6 +27,7 @@ export default function Timesheetemployee() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [compoffdetails, setCompoffDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
+  const [finalData, setFinalData] = React.useState([]);
   const toast = useContext(ToastContext);
 
   // let filteredData = applyTimeSheet.filter(
@@ -137,7 +138,7 @@ export default function Timesheetemployee() {
         if (hours.week_startd_date === mondayConverted1 && hours.employee_id === data) {
           totalmondayConverted1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
           mondayStatus1 = hours.approval_status
-         
+
         }
         if (hours.week_startd_date === mondayConverted2 && hours.employee_id === data) {
           totalmondayConverted2 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
@@ -173,7 +174,7 @@ export default function Timesheetemployee() {
     return "";
   };
 
- 
+
 
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     const getDay = (datestring) => {
@@ -204,7 +205,9 @@ export default function Timesheetemployee() {
   };
 
 
-  const finalData = applyTimeSheet.filter((value) => value.employee_id === visible);
+  let dt = applyTimeSheet.filter((value) => value.employee_id === visible);
+
+  console.log(dt)
 
   const handleChangeManagerComment = (value, index) => {
     managerComment[index] = value;
@@ -227,7 +230,7 @@ export default function Timesheetemployee() {
   };
 
   const handleSubmitReject = () => {
-    selectedData.map((data,index) => {
+    selectedData.map((data, index) => {
       data = {
         ...data,
         approval_status: "Rejected",
@@ -429,15 +432,34 @@ export default function Timesheetemployee() {
     }
     return "";
   };
+
+  const handleChangeCheck = (e) => {
+    const { name, checked } = e.target;
+
+    if (name === "allSelect") {
+      let tempUser = finalData.map((dt) => {
+        return { ...dt, isChecked: true };
+      });
+
+      setFinalData(tempUser);
+    } else {
+      let tempUser = finalData.map((dt) => {
+        return dt.id === Number(name) ? { ...dt, isChecked: checked } : dt;
+      });
+
+      setFinalData(tempUser);
+
+    }
+  };
   return (
     <div>
       <TableContainer
         component={Paper}
-        style={{ marginTop: "80px"}}
+        style={{ marginTop: "80px" }}
       >
         <Table>
-          <TableHead>
-            <TableRow style={{ backgroundColor: "#eceff1" }}>
+          <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
+            <TableRow style={{ backgroundColor: "#4db6ac" }}>
               <TableCell  >
                 <p className={styles.tablecell}> Employee ID</p>
               </TableCell>
@@ -486,7 +508,7 @@ export default function Timesheetemployee() {
                     <Button variant="outlined" onClick={() => setVisible(values)}>{values}</Button>
                   </TableCell>
                   <TableCell align="center"> {getName(values)}  </TableCell>
-                  <TableCell sx={{ color: mondayStatus9 === "Requested" || mondayStatus9 === "" ? "red" : "green" }} align="center">{totalmondayConverted9 === ""  ? 0 : totalmondayConverted9}</TableCell>
+                  <TableCell sx={{ color: mondayStatus9 === "Requested" || mondayStatus9 === "" ? "red" : "green" }} align="center">{totalmondayConverted9 === "" ? 0 : totalmondayConverted9}</TableCell>
                   <TableCell sx={{ color: mondayStatus8 === "Requested" || mondayStatus8 === "" ? "red" : "green" }} align="center">{totalmondayConverted8 === "" ? 0 : totalmondayConverted8}</TableCell>
                   <TableCell sx={{ color: mondayStatus7 === "Requested" || mondayStatus7 === "" ? "red" : "green" }} align="center">{totalmondayConverted7 === "" ? 0 : totalmondayConverted7}</TableCell>
                   <TableCell sx={{ color: mondayStatus6 === "Requested" || mondayStatus6 === "" ? "red" : "green" }} align="center">{totalmondayConverted6 === "" ? 0 : totalmondayConverted6}</TableCell>
@@ -494,7 +516,7 @@ export default function Timesheetemployee() {
                   <TableCell sx={{ color: mondayStatus4 === "Requested" || mondayStatus4 === "" ? "red" : "green" }} align="center">{totalmondayConverted4 === "" ? 0 : totalmondayConverted4}</TableCell>
                   <TableCell sx={{ color: mondayStatus3 === "Requested" || mondayStatus3 === "" ? "red" : "green" }} align="center">{totalmondayConverted3 === "" ? 0 : totalmondayConverted3}</TableCell>
                   <TableCell sx={{ color: mondayStatus2 === "Requested" || mondayStatus2 === "" ? "red" : "green" }} align="center">{totalmondayConverted2 === "" ? 0 : totalmondayConverted2}</TableCell>
-                  <TableCell sx={{ color: mondayStatus1 === "Requested" || mondayStatus1 === "" ? "red" : "green" }} align="center">{totalmondayConverted1 === ""  ? 0 : totalmondayConverted1}</TableCell>
+                  <TableCell sx={{ color: mondayStatus1 === "Requested" || mondayStatus1 === "" ? "red" : "green" }} align="center">{totalmondayConverted1 === "" ? 0 : totalmondayConverted1}</TableCell>
                   <TableCell sx={{ color: mondayStatus === "Requested" || mondayStatus === "" ? "red" : "green" }} align="center">{totalMondayConverted === "" ? 0 : totalMondayConverted}</TableCell>
                 </TableRow>
               </>)
@@ -503,7 +525,7 @@ export default function Timesheetemployee() {
         </Table>
       </TableContainer>
       {visible &&
-        <div style={{ position: "relative", top: "60px"}}>
+        <div style={{ position: "relative", top: "60px" }}>
           <ColorBox />
           <TableContainer sx={{ marginTop: "10px" }} component={Paper}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
@@ -525,7 +547,7 @@ export default function Timesheetemployee() {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {finalData.map((data, index) => (
+                {dt.map((data, index) => (
                   <TableRow
                     key={index}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
@@ -919,10 +941,24 @@ export default function Timesheetemployee() {
             </Table>
           </TableContainer>
 
-          <div style={{ justifyContent: "center" }}>
+          <div style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center ",
+          }}>
+
+            <Button
+              sx={{ marginTop: "3%", marginLeft: "2%" }}
+              variant="contained"
+              name="allSelect"
+              onClick={handleChangeCheck}
+            >
+              Select All
+            </Button>
             <Button
               onClick={handleSubmit}
-              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              sx={{ marginTop: "3%", marginLeft: "2%" }}
               variant="contained"
               color="success"
             >
@@ -930,7 +966,7 @@ export default function Timesheetemployee() {
             </Button>
             <Button
               onClick={handleSubmitReject}
-              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              sx={{ marginTop: "3%", marginLeft: "2%" }}
               variant="contained"
               color="error"
             >
