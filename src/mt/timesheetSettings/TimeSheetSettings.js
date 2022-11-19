@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { Box, Tabs, Tab, Typography } from "@mui/material";
 import EnableTimeSheet from "./EnableTimesheet";
+import SelectApp from "./OpenTimesheet";
+import BlockApp from "./BlockTimeSheet";
 
 export default function TimeSheetSettings() {
   const [value, setValue] = useState(0);
@@ -41,6 +43,7 @@ export default function TimeSheetSettings() {
       "aria-controls": `simple-tabpanel-${index}`
     };
   }
+  
   return (
     <Box sx={{width:"100%"}}>
       <Box
@@ -75,10 +78,10 @@ export default function TimeSheetSettings() {
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        {/* <Applycompoffhistory /> */}
+        <SelectApp />
       </TabPanel>
       <TabPanel value={value} index={1}>
-        {/* <Availedcompoffhistory /> */}
+        <BlockApp />
       </TabPanel>
       <TabPanel value={value} index={2}>
       <EnableTimeSheet/>

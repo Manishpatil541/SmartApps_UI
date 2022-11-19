@@ -6,121 +6,126 @@ import { DataGrid, GridToolbar, gridClasses } from "@mui/x-data-grid";
 import { CustomFooterTotalComponent } from "./customFooter.js";
 
 const leaveService = new LeaveService();
-const ODD_OPACITY = 0.2;
-const columns = [
-  {
-    field: "entry_date",
-    headerName: "Date",
-    headerClassName: "super-app-theme--header",
-    width: 140,
-    editable: true,
-  },
-  {
-    field: "entry_day",
-    headerName: "Day",
-    headerClassName: "super-app-theme--header",
-    width: 140,
-    editable: true,
-  },
-  {
-    field: "project_id",
-    headerName: "Project ID",
-    headerClassName: "super-app-theme--header",
-    width: 130,
-    editable: true,
-  },
-  {
-    field: "project_name",
-    headerName: "Project Name",
-    headerClassName: "super-app-theme--header",
-    width: 170,
-    editable: true,
-  },
-
-  {
-    field: "project_code_assign_id",
-    headerClassName: "super-app-theme--header",
-    headerName: "Project Code",
-    width: 180,
-    editable: true,
-  },
-  {
-    field: "project_part_id",
-    headerName: "Part No",
-    headerClassName: "super-app-theme--header",
-    width: 120,
-    editable: true,
-  },
-  {
-    field: "employee_name",
-    headerName: "Employee Name",
-    headerClassName: "super-app-theme--header",
-    width: 150,
-    editable: true,
-  },
-  {
-    field: "entry_description",
-    headerName: "Entry Description",
-    headerClassName: "super-app-theme--header",
-    width: 200,
-    editable: true,
-  },
-  {
-    field: "activity",
-    headerName: "Activity",
-    headerClassName: "super-app-theme--header",
-    width: 150,
-    editable: true,
-  },
-
-  {
-    field: "entry_hour",
-    headerName: "Entry Hours",
-    headerClassName: "super-app-theme--header",
-    width: 130,
-    editable: true,
-  },
-];
-
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent",
-      },
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-            theme.palette.action.selectedOpacity +
-            theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          ),
-        },
-      },
-    },
-  },
-}));
 
 export default function DataGridDemo() {
   const [timeSheetData, setTimeSheetData] = React.useState([]);
   const [total, setTotal] = React.useState(0);
+  const [entryHr, setEntryHr] = React.useState([]);
   const getTimesheet = () => {
     leaveService.getTimesheet().then((data) => setTimeSheetData(data));
   };
+
+  const ODD_OPACITY = 0.2;
+
+  const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
+    [`& .${gridClasses.row}.even`]: {
+      backgroundColor: theme.palette.grey[200],
+      "&:hover, &.Mui-hovered": {
+        backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
+        "@media (hover: none)": {
+          backgroundColor: "transparent",
+        },
+      },
+      "&.Mui-selected": {
+        backgroundColor: alpha(
+          theme.palette.primary.main,
+          ODD_OPACITY + theme.palette.action.selectedOpacity
+        ),
+        "&:hover, &.Mui-hovered": {
+          backgroundColor: alpha(
+            theme.palette.primary.main,
+            ODD_OPACITY +
+              theme.palette.action.selectedOpacity +
+              theme.palette.action.hoverOpacity
+          ),
+          // Reset on touch devices, it doesn't add specificity
+          "@media (hover: none)": {
+            backgroundColor: alpha(
+              theme.palette.primary.main,
+              ODD_OPACITY + theme.palette.action.selectedOpacity
+            ),
+          },
+        },
+      },
+    },
+  }));
+
+  const columns = [
+    {
+      field: "entry_date",
+      headerName: "Date",
+      headerClassName: "super-app-theme--header",
+      width: 140,
+      editable: true,
+    },
+    {
+      field: "entry_day",
+      headerName: "Day",
+      headerClassName: "super-app-theme--header",
+      width: 140,
+      editable: true,
+    },
+    {
+      field: "project_id",
+      headerName: "Project ID",
+      headerClassName: "super-app-theme--header",
+      width: 130,
+      editable: true,
+    },
+    {
+      field: "project_name",
+      headerName: "Project Name",
+      headerClassName: "super-app-theme--header",
+      width: 170,
+      editable: true,
+    },
+
+    {
+      field: "project_code_assign_id",
+      headerClassName: "super-app-theme--header",
+      headerName: "Project Code",
+      width: 180,
+      editable: true,
+    },
+    {
+      field: "project_part_id",
+      headerName: "Part No",
+      headerClassName: "super-app-theme--header",
+      width: 120,
+      editable: true,
+    },
+    {
+      field: "employee_name",
+      headerName: "Employee Name",
+      headerClassName: "super-app-theme--header",
+      width: 150,
+      editable: true,
+    },
+    {
+      field: "entry_description",
+      headerName: "Entry Description",
+      headerClassName: "super-app-theme--header",
+      width: 200,
+      editable: true,
+    },
+    {
+      field: "activity",
+      headerName: "Activity",
+      headerClassName: "super-app-theme--header",
+      width: 150,
+      editable: true,
+    },
+    {
+      field: "entry_hour",
+      headerName: "Entry Hours",
+      headerClassName: "super-app-theme--header",
+      width: 130,
+      editable: true,
+      renderCell: (params) => {
+        
+      },
+    },
+  ];
 
   React.useEffect(() => {
     getTimesheet();
@@ -131,14 +136,13 @@ export default function DataGridDemo() {
     let day = date.toLocaleString("en-us", { weekday: "long" });
     return day;
   };
-  // console.log(getDay("01/05/2020"));
 
   const [filterModel, setFilterModel] = React.useState({
     items: [
       {
-        columnField: " ",
+        columnField: "entry_hour ",
         operatorValue: ">",
-        value: "200",
+        value: " ",
       },
     ],
   });
@@ -183,8 +187,7 @@ export default function DataGridDemo() {
         components={{ Toolbar: GridToolbar }}
       /> */}
 
-      <StripedDataGrid
-        // rows={rows}
+      <DataGrid
         columns={columns}
         rows={rows}
         filterModel={filterModel}
@@ -197,8 +200,30 @@ export default function DataGridDemo() {
           footer: { total },
         }}
         getRowClassName={(params) =>
-          params.indexRelativeToCurrentPage % 2 === 0 ? 'even' : 'odd'
+          params.indexRelativeToCurrentPage % 2 === 0 ? "even" : "odd"
         }
+        onStateChange={(state) => {
+          console.log(state)
+          const visibleRows = state.filter.visibleRowsLookup;
+          let visibleItems = [];
+          for (const [id, value] of Object.entries(visibleRows)) {
+            console.log(id, value)
+             
+            if (value === true) {
+              visibleItems.push(Number(id));
+            }
+          }
+        
+          const res = Object.entries(visibleRows).length  > 0 ? rows.filter((item) => visibleItems.includes(item.id)) : rows
+          
+          const total = res
+            .map((item) => item.entry_hour)
+            .reduce((a, b) => a + b, 0);
+            console.log(res, rows, total)
+
+          setTotal(total);
+          console.log(total, visibleItems)
+        }}
       />
     </Box>
   );

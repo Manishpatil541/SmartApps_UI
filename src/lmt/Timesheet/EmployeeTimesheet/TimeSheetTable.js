@@ -24,7 +24,7 @@ import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
 
 const leaveService = new LeaveService();
 
-export default function Requestedtimesheet() {
+export default function TimeSheetTable() {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
@@ -34,6 +34,15 @@ export default function Requestedtimesheet() {
   const [weeks, setWeeks] = useState("");
   const [dt, setDt] = useState([]);
   const toast = useContext(ToastContext);
+  const [OpenTimeSheetData, setOpenTimeSheetData] = React.useState([]);
+
+  const getOpenTimesheetData = () => {
+    leaveService.getOpenTimesheet().then((data) => setOpenTimeSheetData(data));
+  };
+
+  React.useEffect(() => {
+    getOpenTimesheetData();
+  }, []);
 
   let mon = new Date(weeks);
 
@@ -53,16 +62,17 @@ export default function Requestedtimesheet() {
     return previous;
   }
 
-  let listOfWeeks = [0, 7, 14, 21, 28].map((t) =>
-  ( getPreviousDay(currMonday, t)).toString().slice(3, 16)
- );
-  // React.useEffect(() => {
-  //   listOfWeeks.length > 0 && setWeeks(listOfWeeks[1]);
-  // }, [listOfWeeks]);
- 
+  let listOfWeeks = [0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70].map((t) =>
+    getPreviousDay(currMonday, t).toString().slice(3, 16)
+  );
+  let CurrWeek = OpenTimeSheetData[0]?.modified_week;
+
+  let filterDate = listOfWeeks.filter(
+    (dt) => new Date(dt) >= new Date(CurrWeek)
+  );
 
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
-   0, 1, 2, 3, 4, 5, 6, 
+    0, 1, 2, 3, 4, 5, 6,
   ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
 
   let mondayDt = moment(monday).format("YYYY-MM-DD");
@@ -164,10 +174,7 @@ export default function Requestedtimesheet() {
     getTimesheet();
   }, [mondayDte]);
 
-  // React.useEffect(() => {
-  //   weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
-  // }, [weeksOptions]);
-
+  
   const handleChange = (e) => {
     setWeeks(e.target.value);
   };
@@ -181,14 +188,6 @@ export default function Requestedtimesheet() {
   let date = new Date();
   let month = date.getMonth();
   let year = new Date().getFullYear();
-
-  // React.useEffect(() => {
-  //   weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
-  // }, [weeksOptions]);
-
-  // React.useEffect(() => {
-  //   setWeeksOptions(getWeeksInMonth(year, month));
-  // }, []);
 
   function getWeeksInMonth(year, month) {
     let monthStart = moment().year(year).month(month).date(1);
@@ -246,35 +245,6 @@ export default function Requestedtimesheet() {
     let newFormValues = [...formValues];
     newFormValues.splice(i, 1);
     setFormValues(newFormValues);
-  };
-
-  const handleSubmit = (isSendForApproval = false) => {
-    formValues.map((data) => {
-      if (isSendForApproval) {
-        data = { ...data, approval_status: "Requested" };
-      }
-      if (data.id) {
-        leaveService
-          .putTimesheet(data.id, data)
-          .then((res) => {
-            getTimesheet();
-          })
-          .catch((err) => {
-            console.error(err);
-          });
-      } else {
-        leaveService
-          .postTimesheet(data)
-          .then((res) => {
-            getTimesheet();
-            setTimeSheetData(res);
-            toast.showSuccess("TimeSheet Applied   Succssfully !!!!");
-          })
-          .catch((err) => {
-            console.error(err);
-          });
-      }
-    });
   };
 
   const handleDayDataChange = (value, key, index, dt) => {
@@ -605,6 +575,67 @@ export default function Requestedtimesheet() {
     });
   }
 
+  let num4 = fridayColor ? 1 : 0;
+  let num3 = thursdayColor ? 1 : 0;
+  let num2 = wednesdayColor ? 1 : 0;
+  let num1 = tuesdayColor ? 1 : 0;
+  let num = mondayColor ? 1 : 0;
+  let list = [num, num1, num2, num3, num4];
+
+  let len = formValues.map((dt) => dt.timesheet_data.length)
+  let listlen = list.reduce((a, b) => a + b, 0)
+  let sum = listlen + len[0]
+  // console.log(sum, "kk")
+
+  const handleSendForApproval = () => {
+    formValues.map((data) => {
+      data = { ...data, approval_status: "Requested" };
+      
+      if (data.id && sum >= 5) {
+        leaveService
+        .putTimesheet(data.id, data)
+        .then((res) => {
+          toast.showSuccess("TimeSheet Sent for Approval !!!!");
+          getTimesheet();
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+      } else {
+        toast.showError("Error.... Fill All the fields ");
+      }
+    });
+  };
+
+  const handleSubmit = (isSendForApproval = false) => {
+    formValues.map((data) => {
+      // if (isSendForApproval) {
+      //   data = { ...data, approval_status: "Requested" };
+      // }
+      if (data.id) {
+        leaveService
+          .putTimesheet(data.id, data)
+          .then((res) => {
+            getTimesheet();
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      } else {
+        leaveService
+          .postTimesheet(data)
+          .then((res) => {
+            getTimesheet();
+            setTimeSheetData(res);
+            toast.showSuccess("TimeSheet Applied   Succssfully !!!!");
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      }
+    });
+  };
+
   const getColumnTotalHrs = () => {
     let dt = formValues.map((element) => {
       let data1 = element.timesheet_data;
@@ -656,10 +687,8 @@ export default function Requestedtimesheet() {
           // onChange={(e) => setWeeks(e.target.value)}
           onChange={(e) => handleChange(e)}
         >
-          {listOfWeeks.map((name, id) => (
-            <MenuItem   value={name}>
-              {name}
-            </MenuItem>
+          {filterDate.map((name, id) => (
+            <MenuItem value={name}>{name}</MenuItem>
           ))}
         </Select>
       </FormControl>
@@ -1534,7 +1563,8 @@ export default function Requestedtimesheet() {
           Save
         </Button>
         <Button
-          onClick={() => handleSubmit(true)}
+          // onClick={() => handleSubmit(true)}
+          onClick={() => handleSendForApproval( )}
           disabled={disableSendForApproval}
           sx={{ marginTop: "3%", marginLeft: "5%" }}
           variant="contained"

@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import Box from "@mui/material/Box";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -31,16 +31,44 @@ export default function Requestedtimesheet() {
   const [status, setStatus] = React.useState(null);
   const [_, setIsTrue] = React.useState(false);
   const toast = useContext(ToastContext);
+  const [filteredDt, setFilteredDt] = useState([]);
+  const [filtered, setFiltered] = useState([]);
 
-  let filteredData = timeSheetData.filter(
-    (data) => data.approval_status === status
-  );
+  console.log(filteredDt);
+  useEffect(() => {
+    let filteredData = timeSheetData.filter(
+      (data) => data.approval_status === status
+    );
+    setFilteredDt(filteredData);
+  }, [status]);
 
-  const [checked, setChecked] = React.useState([true, false ]);
+  // let filteredData = timeSheetData.filter(
+  //   (data) => data.approval_status === status
+  // );
 
-  const handleChange1 = (event) => {
-    setChecked([event.target.checked ]);
+  const handleChangeCheck = (e) => {
+    const { name, checked } = e.target;
+
+    if (name === "allSelect") {
+      let tempUser = filteredDt.map((dt) => {
+        return { ...dt, isChecked: true };
+      });
+
+      setFilteredDt(tempUser);
+    } else {
+      let tempUser = filteredDt.map((dt) => {
+        return dt.id === Number(name) ? { ...dt, isChecked: checked } : dt;
+      });
+
+      setFilteredDt(tempUser);
+    }
   };
+
+  // const [checked, setChecked] = React.useState([true, false ]);
+
+  // const handleChange1 = (event) => {
+  //   setChecked([event.target.checked ]);
+  // };
 
   React.useEffect(() => {
     leaveService
@@ -75,15 +103,15 @@ export default function Requestedtimesheet() {
     leaveService.getTimesheet().then((data) => setTimeSheetData(data));
   };
 
-  function handleAddData(item) {
-    var index = selectedData.findIndex((x) => x.id == item.id);
-    if (index == -1) {
-      selectedData.push(item);
-    } else {
-      selectedData.splice(index, 1);
-    }
-    console.log(selectedData);  
-  }
+  // function handleAddData(item) {
+  //   var index = selectedData.findIndex((x) => x.id == item.id);
+  //   if (index == -1) {
+  //     selectedData.push(item);
+  //   } else {
+  //     selectedData.splice(index, 1);
+  //   }
+  //   console.log(selectedData);
+  // }
 
   React.useEffect(() => {
     getTimesheet();
@@ -95,7 +123,9 @@ export default function Requestedtimesheet() {
   };
 
   const handleSubmit = () => {
-    selectedData.map((data, index) => {
+    let dt = filteredDt.filter((d) => d.isChecked == true);
+    console.log(dt, "dt");
+    dt.map((data, index) => {
       data = {
         ...data,
         approval_status: "Approved",
@@ -115,7 +145,8 @@ export default function Requestedtimesheet() {
   };
 
   const handleSubmitReject = () => {
-    selectedData.map((data, index) => {
+    let dt = filteredDt.filter((d) => d.isChecked == true);
+    dt.map((data, index) => {
       data = {
         ...data,
         approval_status: "Rejected",
@@ -318,15 +349,20 @@ export default function Requestedtimesheet() {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {filteredData.map((data, index) => (
+                {filteredDt.map((data, index) => (
                   <TableRow
                     key={index}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
                     <TableCell component="th" scope="row">
-                      <Checkbox
-                        checked={checked[0]}
-                        onClick={() => handleAddData(data)}
+                    
+                      <input
+                        type="checkbox"
+                        className="form-check-input"
+                        name={data.id}
+                        value={data?.isChecked}
+                        checked={data?.isChecked || false}
+                        onChange={handleChangeCheck}
                       />
                     </TableCell>
                     <TableCell align="left">
@@ -722,10 +758,12 @@ export default function Requestedtimesheet() {
               alignItems: "center ",
             }}
           >
+           
             <Button
               sx={{ marginTop: "3%", marginLeft: "5%" }}
               variant="contained"
-              onChange={handleChange1}
+              name="allSelect"
+              onClick={handleChangeCheck}
             >
               Select All
             </Button>

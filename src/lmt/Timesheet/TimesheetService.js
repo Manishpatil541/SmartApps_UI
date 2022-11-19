@@ -46,4 +46,10 @@ export default class LeaveService {
     });
   };
 
+  getOpenTimesheet = (data) => {
+    return axios.get("api/timesheet/open_timesheet/", data).then((res) => {
+      return res.data;
+    });
+  };
+
 }
