@@ -217,7 +217,7 @@ export default function Appliedcompoffhistory() {
       </div>
       <Box
         sx={{
-          height: 400,
+          height: 500,
           width: "100%",
           position: "relative",
           top: "60px",
@@ -229,8 +229,8 @@ export default function Appliedcompoffhistory() {
         <StripedDataGrid
           rows={leaveDetailsData}
           columns={columns}
-          pageSize={4}
-          rowsPerPageOptions={[5]}
+          pageSize={10}
+          rowsPerPageOptions={[10]}
           components={{ Toolbar: GridToolbar }}
           getRowClassName={(params) =>
             params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"

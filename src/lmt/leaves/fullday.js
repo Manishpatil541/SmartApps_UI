@@ -167,7 +167,7 @@ export default function Fullday() {
 
   console.log("leaveHistory", leaveHistory)
   console.log("idss", idss)
-
+  
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-availability/")

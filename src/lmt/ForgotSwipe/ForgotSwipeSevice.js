@@ -64,4 +64,15 @@ export default class ForgotSwipeSevice {
         return res.data;
       });
   };
+
+  getLeaveOptions = () => {
+    return axios
+      .options("api/forget_swipe/Forget_swipe")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  };
 }

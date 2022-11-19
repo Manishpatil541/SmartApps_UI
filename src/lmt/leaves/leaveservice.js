@@ -49,7 +49,7 @@ export default class LeaveService {
   patchManagerLeavecomment = (id, data, actions = "") => {
     return axios
       .patch(
-        `api/leave_application/leave-apply/${id}/${
+        `api/leave_application/leave_arc/${id}/${
         actions ? actions + "/" : ""
         }`,
         data
@@ -64,7 +64,7 @@ export default class LeaveService {
   CancelLeavesHistory = (id, actions = "") => {
     return axios
       .patch(
-        `api/leave_application/leave-apply/${id}/${
+        `api/leave_application/leave_arc/${id}/${
         actions ? actions + "/" : ""
         }`,
 

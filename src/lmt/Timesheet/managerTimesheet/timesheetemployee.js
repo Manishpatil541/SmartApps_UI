@@ -137,6 +137,7 @@ export default function Timesheetemployee() {
         if (hours.week_startd_date === mondayConverted1 && hours.employee_id === data) {
           totalmondayConverted1 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
           mondayStatus1 = hours.approval_status
+         
         }
         if (hours.week_startd_date === mondayConverted2 && hours.employee_id === data) {
           totalmondayConverted2 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
@@ -172,7 +173,7 @@ export default function Timesheetemployee() {
     return "";
   };
 
-
+ 
 
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     const getDay = (datestring) => {
@@ -485,7 +486,7 @@ export default function Timesheetemployee() {
                     <Button variant="outlined" onClick={() => setVisible(values)}>{values}</Button>
                   </TableCell>
                   <TableCell align="center"> {getName(values)}  </TableCell>
-                  <TableCell sx={{ color: mondayStatus9 === "Requested" || mondayStatus9 === "" ? "red" : "green" }} align="center">{totalmondayConverted9 === "" ? 0 : totalmondayConverted9}</TableCell>
+                  <TableCell sx={{ color: mondayStatus9 === "Requested" || mondayStatus9 === "" ? "red" : "green" }} align="center">{totalmondayConverted9 === ""  ? 0 : totalmondayConverted9}</TableCell>
                   <TableCell sx={{ color: mondayStatus8 === "Requested" || mondayStatus8 === "" ? "red" : "green" }} align="center">{totalmondayConverted8 === "" ? 0 : totalmondayConverted8}</TableCell>
                   <TableCell sx={{ color: mondayStatus7 === "Requested" || mondayStatus7 === "" ? "red" : "green" }} align="center">{totalmondayConverted7 === "" ? 0 : totalmondayConverted7}</TableCell>
                   <TableCell sx={{ color: mondayStatus6 === "Requested" || mondayStatus6 === "" ? "red" : "green" }} align="center">{totalmondayConverted6 === "" ? 0 : totalmondayConverted6}</TableCell>
@@ -493,7 +494,7 @@ export default function Timesheetemployee() {
                   <TableCell sx={{ color: mondayStatus4 === "Requested" || mondayStatus4 === "" ? "red" : "green" }} align="center">{totalmondayConverted4 === "" ? 0 : totalmondayConverted4}</TableCell>
                   <TableCell sx={{ color: mondayStatus3 === "Requested" || mondayStatus3 === "" ? "red" : "green" }} align="center">{totalmondayConverted3 === "" ? 0 : totalmondayConverted3}</TableCell>
                   <TableCell sx={{ color: mondayStatus2 === "Requested" || mondayStatus2 === "" ? "red" : "green" }} align="center">{totalmondayConverted2 === "" ? 0 : totalmondayConverted2}</TableCell>
-                  <TableCell sx={{ color: mondayStatus1 === "Requested" || mondayStatus1 === "" ? "red" : "green" }} align="center">{totalmondayConverted1 === "" ? 0 : totalmondayConverted1}</TableCell>
+                  <TableCell sx={{ color: mondayStatus1 === "Requested" || mondayStatus1 === "" ? "red" : "green" }} align="center">{totalmondayConverted1 === ""  ? 0 : totalmondayConverted1}</TableCell>
                   <TableCell sx={{ color: mondayStatus === "Requested" || mondayStatus === "" ? "red" : "green" }} align="center">{totalMondayConverted === "" ? 0 : totalMondayConverted}</TableCell>
                 </TableRow>
               </>)

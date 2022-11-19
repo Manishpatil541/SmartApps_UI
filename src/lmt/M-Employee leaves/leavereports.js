@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import { TextField, Box, Button } from "@mui/material";
+import { TextField, Box, Button, Select, InputLabel } from "@mui/material";
 import LeaveService from "../leaves/leaveservice";
 import { ToastContext } from "../../providers/ToastProvider";
 import {
@@ -10,7 +10,13 @@ import {
 } from "@mui/x-data-grid";
 import { availablecontext } from "../leaves/leaveavailability";
 import classes from '../home/Home.module.css';
+import FormControl from '@mui/material/FormControl';
+import MenuItem from '@mui/material/MenuItem';
+const initialValues =
+{
+  leaveType: '',
 
+};
 const leaveService = new LeaveService();
 export default function Leavereports() {
   const [mleavedetails, setMLeavedetails] = useState([]);
@@ -20,6 +26,7 @@ export default function Leavereports() {
   const [searchField, setSearchField] = useState("");
   const [manager_comment, setcomment] = useState("");
   const [Leavedetails, setLeaveDetails] = useState([]);
+  const [formValues, setFormValues] = useState(initialValues);
 
   let leavess;
 
@@ -58,8 +65,8 @@ export default function Leavereports() {
       .catch((err) => console.error(err));
   }, []);
 
-  const result = mleavedetails.filter((data) => data.employee_name.startsWith(searchField) || data.id == searchField)
-  console.log("result", result)
+  const result = mleavedetails.filter((data) => data.leave_status.startsWith(formValues.leaveType) && data.employee_name.startsWith(searchField))
+
   const leaveDetailsData = result.map((d) => {
     let total =
       (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
@@ -71,6 +78,12 @@ export default function Leavereports() {
     };
   });
 
+  const handleFormValues = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    })
+  }
   const columns = [
     {
       field: "from_date",
@@ -105,7 +118,7 @@ export default function Leavereports() {
       ),
     },
     {
-      field: "id",
+      field: "employee_name_id",
       headerName: "Employee Id",
       width: 210,
       headerAlign: "center",
@@ -206,10 +219,21 @@ export default function Leavereports() {
 
   return (
     <div>
-      <TextField sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+      <TextField
         value={searchField}
         onChange={(e) => setSearchField(e.target.value)}
         placeholder="Enter employee Id/Name" />
+
+      <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
+        <InputLabel>Status</InputLabel>
+        <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+          {options.leave_status.choices.map((name) => (
+            <MenuItem key={name.value} value={name.display_name}>
+              {name.display_name}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
       <Box
         sx={{
           height: 500,
@@ -221,14 +245,14 @@ export default function Leavereports() {
           },
         }}
       >
-        {searchField && <DataGrid
+        <DataGrid
           rows={leaveDetailsData}
           columns={columns}
           pageSize={10}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
         // checkboxSelection
-        />}
+        />
       </Box>
     </div>
   );

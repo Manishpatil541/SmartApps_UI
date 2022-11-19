@@ -43,27 +43,42 @@ export default function Leavebalance() {
       .catch((err) => console.error(err));
   }, []);
 
-  const result = mleavedetails.filter((data) => data.employee_name_user.startsWith(searchField) || data.employee_name == searchField)
-   
+  let result ="0";
+    result = mleavedetails.filter((data) => data.employee_name_user.startsWith(searchField) || data.employee_name == searchField)
+
+
+ 
   const leaveDetailsData = result.map((d) => {
     let total =
       (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
 
-      const from_date = d.financial_year_year;
-
-      console.log(from_date.slice(0,10))
+    let from_date, todate;
+    if (d.leave_type_leave === "Earned leave" || d.leave_type_leave === "Casual leave") {
+      from_date = d.financial_year_year;
+      from_date = from_date.substr(0, 10)
+      todate = d.financial_year_year;
+      todate = todate.substr(13, 20)
+    }
+    if (d.leave_type_leave === "optional leave") {
+      from_date = d.financial_year_year;
+      from_date = from_date.substr(0, 10)
+      todate = d.financial_year_year;
+      todate = todate.substr(13, 20)
+    }
 
     return {
       ...d,
       total: total,
       leavess: leavess,
+      from_date: from_date,
+      todate: todate,
 
     };
   });
-
+ 
   const columns = [
     {
-      field: "financial_year_year",
+      field: "from_date",
       width: 280,
       headerAlign: "center",
       align: "center",
@@ -73,7 +88,7 @@ export default function Leavebalance() {
       ),
     },
     {
-      field: "financial_year_year",
+      field: "todate",
       width: 220,
       headerAlign: "center",
       align: "center",
@@ -115,7 +130,7 @@ export default function Leavebalance() {
 
     {
       field: "available_leaves",
-      width: 240,
+      width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -127,13 +142,13 @@ export default function Leavebalance() {
 
   return (
     <div>
-      <TextField sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+      <TextField  
         value={searchField}
         onChange={(e) => setSearchField(e.target.value)}
         placeholder="Enter employee Id/Name" />
       <Box
         sx={{
-          height: 500,
+          height: 460,
           width: "100%",
           position: "relative",
           top: "90px",
@@ -142,14 +157,14 @@ export default function Leavebalance() {
           },
         }}
       >
-        {searchField && <DataGrid
+         <DataGrid
           rows={leaveDetailsData}
           columns={columns}
           pageSize={10}
-          rowsPerPageOptions={[5]}
+          rowsPerPageOptions={[10]}
           components={{ Toolbar: GridToolbar }}
         // checkboxSelection
-        />}
+        />
       </Box>
     </div>
   );

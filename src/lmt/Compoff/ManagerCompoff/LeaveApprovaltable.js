@@ -1,57 +1,28 @@
+
+
 import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../../providers/ToastProvider";
 import styles from "../ManagerCompoff.module.css";
-import {
-  DataGrid,
-  GridToolbar,
-  GridToolbarContainer,
-  GridToolbarQuickFilter
-} from "@mui/x-data-grid";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import CompoffService from "../CompoffService";
 import { TextField, Box, Button, Chip } from "@mui/material";
 import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+const initialValues =
+{
+  leaveType: '',
 
+};
 const compoffservice = new CompoffService();
-const ODD_OPACITY = 0.2;
 
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-          theme.palette.action.selectedOpacity +
-          theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
 let date, date1;
 function ManagerLeaveApproval() {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [manager_comments, setcomment] = useState();
+  const [formValues, setFormValues] = useState(initialValues);
+  const [searchField, setSearchField] = useState("");
   const toast = useContext(ToastContext);
   useEffect(() => {
     compoffservice
@@ -60,7 +31,31 @@ function ManagerLeaveApproval() {
       .catch(err => console.error(err));
   }, []);
 
-  const data = compoffDetails.map(compoffDetail => {
+  const [options, setOptions] = useState({
+    level1_compoffc_status: { choices: [] },
+  });
+
+  const getOptions = () => {
+    compoffservice
+      .getLeaveOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  useEffect(() => {
+    getOptions();
+  }, []);
+  const handleFormValues = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    })
+  }
+  const result = compoffDetails.filter((data) => data.level1_compoffc_status.startsWith(formValues.leaveType))
+
+  const data = result.map(compoffDetail => {
     date = new Date(compoffDetail.from_date);
     date1 = new Date(compoffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
@@ -72,6 +67,7 @@ function ManagerLeaveApproval() {
     };
   });
 
+  console.log(formValues.leaveType)
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comments
@@ -102,14 +98,14 @@ function ManagerLeaveApproval() {
       headerName: "Employee Id",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
     },
     {
       field: "from_date",
       headerName: "From Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
     },
 
     {
@@ -117,35 +113,35 @@ function ManagerLeaveApproval() {
       headerName: " To Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
     },
     {
       field: "employee_name_compoff",
       headerName: "Compoff Requested By",
       width: 220,
       headerAlign: "center",
-      align: "center"
+      align: "center",
     },
     {
       field: "level1_compoffc_status",
       headerName: "CompOff Status",
       width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
     },
     {
       field: "Total_Leavs",
       headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
     },
     {
       field: "comment",
       headerName: "User Comment",
       width: 180,
       headerAlign: "center",
-      align: "center"
+      align: "center",
     },
 
     {
@@ -156,7 +152,6 @@ function ManagerLeaveApproval() {
       align: "center",
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
-
         if (value === "Requested") {
           return (
             <TextField
@@ -180,8 +175,6 @@ function ManagerLeaveApproval() {
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
-
-        console.log(cellvalues);
         if (value === "Requested") {
           return (
             <>
@@ -240,33 +233,36 @@ function ManagerLeaveApproval() {
     }
   ];
 
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-        <GridToolbarQuickFilter
-          placeholder="Search"
-          className={styles.border}
-        />
 
-        <GridToolbar style={{ position: "relative", right: "220px" }} />
-      </GridToolbarContainer>
-    );
-  }
 
   return (
     <div>
-      <Box sx={{ height: 400, width: "100%", position: "relative", top: "78px",  left:"20px"}}>
-        <StripedDataGrid
+      <div style={{ position: "relative", left: "40px" }}>
+        <TextField
+          value={searchField}
+          onChange={(e) => setSearchField(e.target.value)}
+          placeholder="Enter employee Id/Name" />
+        <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
+          <InputLabel>Status</InputLabel>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+            {options.level1_compoffc_status.choices.map((name) => (
+              <MenuItem key={name.value} value={name.display_name}>
+                {name.display_name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </div>
+      <Box sx={{ height: 400, width: "100%", position: "relative", top: "78px", left: "20px" }}>
+        <DataGrid
           components={{
-            Toolbar: CustomToolbar
+            Toolbar: GridToolbar
           }}
           rows={data}
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
-          getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
-          }
+
         />
       </Box>
     </div>

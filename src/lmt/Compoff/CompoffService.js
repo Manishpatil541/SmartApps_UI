@@ -2,7 +2,7 @@ import axios from "../../axiosInstance";
 export default class CompoffService {
   getCompoffDetails = data => {
     return axios
-      .get("api/comp_off/applied_compoff_history/", data)
+      .get("api/comp_off/apply_compoff/", data)
       .then(res => {
         return res.data;
       });
@@ -93,6 +93,17 @@ export default class CompoffService {
       .patch(`api/comp_off/avail_compoff/${id}/${actions ? actions + "/" : ""}`)
       .then(res => {
         return res.data;
+      });
+  };
+
+  getLeaveOptions = () => {
+    return axios
+      .options("api/comp_off/apply_compoff/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
       });
   };
 }
