@@ -14,6 +14,7 @@ import Addholiday from './Human resource/Addholidays'
 import HeaderMT from "./Home/Header";
 import LeaveBalanceReport from "./Human resource/leavebalancereport";
 import ConfirmTrainee from "./Human resource/ConfirmTrainee";
+import TimeSheetSettings from "./timesheetSettings/TimeSheetSettings";
 
 function Mtapp() {
     return (
@@ -32,6 +33,7 @@ function Mtapp() {
             <Route path="dynamic" element={<Dynamic />} />
             <Route path="addholiday" element={<Addholiday />} />
             <Route path="leavebalancereport" element={<LeaveBalanceReport />} />
+            <Route path="timesheetsettings" element={<TimeSheetSettings />} />
             <Route path="confirmTrainee" element={<ConfirmTrainee />} />
            </Route>
         </Routes>

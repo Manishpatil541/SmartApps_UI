@@ -25,6 +25,10 @@ const HeaderMT = () => {
       command: () => navigate("/mt/confirmTrainee"),
     },
     {
+      label: "TimeSheet Settings ",
+      command: () => navigate("/mt/timesheetsettings"),
+    },
+    {
       label: "Profile",
       items: [
         {
