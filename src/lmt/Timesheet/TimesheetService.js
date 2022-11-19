@@ -52,4 +52,10 @@ export default class LeaveService {
     });
   };
 
+  getBlockTimesheet = (data) => {
+    return axios.get("api/timesheet/block_timesheet/", data).then((res) => {
+      return res.data;
+    });
+  };
+
 }

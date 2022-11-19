@@ -35,7 +35,21 @@ export default function TimeSheetTable() {
   const [dt, setDt] = useState([]);
   const toast = useContext(ToastContext);
   const [OpenTimeSheetData, setOpenTimeSheetData] = React.useState([]);
+  const [status, setStatus] = React.useState(" ");
+   
 
+
+  const getBlockTimesheetData = () => {
+    leaveService
+      .getBlockTimesheet()
+      .then((data) => setStatus(data[0]?.block_enblock));
+  };
+  // console.log(status[0]?.block_enblock);
+
+  React.useEffect(() => {
+    getBlockTimesheetData();
+  }, []);
+  
   const getOpenTimesheetData = () => {
     leaveService.getOpenTimesheet().then((data) => setOpenTimeSheetData(data));
   };
@@ -85,6 +99,10 @@ export default function TimeSheetTable() {
 
   let mondayDte = moment(mondayDt).format("YYYY-MM-DDT00:00:00.000Z");
   let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
+  let mondayDte1 = moment(mondayDt).format("YYYY-MM-DD");
+  let sundayDt1 = moment(sundayDt).format("YYYY-MM-DD");
+
+
 
   const INITIALDATA = [
     {
@@ -96,13 +114,13 @@ export default function TimeSheetTable() {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date: mondayDt,
-      week_end_date: sundayDt,
+      week_startd_date: mondayDte1,
+      week_end_date: sundayDt1,
       timesheet_data: [],
     },
   ];
   const [formValues, setFormValues] = useState(INITIALDATA);
-
+  console.log(mondayDt)
   const [options, setOptions] = useState({
     project_id: { choices: [] },
     project_code_assign_id: { choices: [] },
@@ -687,13 +705,13 @@ export default function TimeSheetTable() {
           // onChange={(e) => setWeeks(e.target.value)}
           onChange={(e) => handleChange(e)}
         >
-          {filterDate.map((name, id) => (
+          {listOfWeeks.map((name, id) => (
             <MenuItem value={name}>{name}</MenuItem>
           ))}
         </Select>
       </FormControl>
-      <TableContainer component={Paper}>
-        <Table sx={{}} aria-label="simple table">
+      <TableContainer sx={{display:false }} component={Paper}>
+        <Table sx={{ disabled:"true"}} aria-label="simple table">
           <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
             <TableRow style={{ backgroundColor: "#4db6ac" }}>
               <TableCell
@@ -827,6 +845,9 @@ export default function TimeSheetTable() {
               </TableCell>
             </TableRow>
           </TableHead>
+          {status === true ? (
+        ""
+      ) : (
           <TableBody>
             {formValues.map((element, index) => {
               return (
@@ -1422,6 +1443,7 @@ export default function TimeSheetTable() {
               );
             })}
           </TableBody>
+   )}
           <TableHead>
             <TableRow sx={{ backgroundColor: "#b2dfdb" }}>
               <TableCell
