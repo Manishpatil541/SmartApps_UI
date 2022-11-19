@@ -29,9 +29,9 @@ export default function Timesheetemployee() {
   const [holidaysData, setHolidaysData] = React.useState([]);
   const toast = useContext(ToastContext);
 
-  let filteredData = applyTimeSheet.filter(
-    (data) => data.approval_status === "Requested"
-  );
+  // let filteredData = applyTimeSheet.filter(
+  //   (data) => data.approval_status === "Requested"
+  // );
 
   const getTimesheet = () => {
     leaveService.getTimesheet().then((data) => setApplyTimeSheet(data));
@@ -204,7 +204,7 @@ export default function Timesheetemployee() {
   };
 
 
-  const finalData = filteredData.filter((value) => value.employee_id === visible);
+  const finalData = applyTimeSheet.filter((value) => value.employee_id === visible);
 
   const handleChangeManagerComment = (value, index) => {
     managerComment[index] = value;
