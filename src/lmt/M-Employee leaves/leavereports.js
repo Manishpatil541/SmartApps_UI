@@ -65,7 +65,8 @@ export default function Leavereports() {
       .catch((err) => console.error(err));
   }, []);
 
-  const result = mleavedetails.filter((data) => data.leave_status.startsWith(formValues.leaveType) && data.employee_name.startsWith(searchField))
+ 
+  const result = mleavedetails.filter((data) => data.leave_status.startsWith(formValues.leaveType) && data.employee_name_id.startsWith(searchField))
 
   const leaveDetailsData = result.map((d) => {
     let total =

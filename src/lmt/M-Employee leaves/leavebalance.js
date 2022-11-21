@@ -44,7 +44,7 @@ export default function Leavebalance() {
   }, []);
 
   let result ="0";
-    result = mleavedetails.filter((data) => data.employee_name_user.startsWith(searchField) || data.employee_name == searchField)
+    result = mleavedetails.filter((data) => data.employee_name_user.startsWith(searchField) || data.employee_name_id == searchField)
 
 
  

@@ -4,69 +4,33 @@ import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
 import classes from '../home/Home.module.css'
+import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
-let requstedLeave,
-  availedLeave,
-  casualrequstedLeave,
-  casualapprovedleave,
-  optionalRequestedLeave,
-  optionalApprovedLeave;
+ 
 
-export default function LeaveAvailability() {
+ function LeaveAvailability({user}) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [Leavedetails1, setLeaveDetails1] = React.useState([]);
 
-  const { approvedLeaves, requestedLeaves, CasualRequestedLeaves,
-    CasualApprovedLeaves, optionalRequestedLeaves, optionalApprovedLeaves } = React.useContext(LeaveContext);
-
+   
   React.useEffect(() => {
     leaveService
-      .getLeaveDetails("api/leave_application/leave-availability/")
+      .getLeaveDetails(`api/leave_application/leave-availability/?employee_name=${user}`)
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
 
+
   React.useEffect(() => {
-    leaveService
-      .getLeaveDetails("api/leave_application/leave-history/")
-      .then((res) => setLeaveDetails1(res))
-      .catch((err) => console.error(err));
+    // leaveService
+    //   //.getLeaveDetails("api/leave_application/leave-history/")
+      // .then((res) => setLeaveDetails1(res))
+      // .catch((err) => console.error(err));
   }, []);
 
 
-  const data = Leavedetails.map((Leavedetail) => {
-    return {
-      ...Leavedetail,
-    };
-  });
-
-  return (
-    <>
-
-      <Box
-        sx={{
-          height: 400,
-          width: "100%",
-          position: "relative",
-          top: "50px",
-          "& .super-app-theme--header": {
-            backgroundColor: "#20ad96",
-          },
-        }}
-      >
-        <DataGrid
-          rows={data}
-          columns={columns}
-          pageSize={10}
-          rowsPerPageOptions={[5]}
-          components={{ Toolbar: GridToolbar }}
-        />
-      </Box>
-    </>
-  );
-}
-
+  
 const columns = [
   {
     field: "id",
@@ -107,7 +71,7 @@ const columns = [
     ),
   },
   {
-    field: "totalleaves",
+    field: "total_leaves_for_year",
     width: 240,
     headerAlign: "center",
     align: "center",
@@ -168,3 +132,42 @@ const columns = [
     ),
   },
 ];
+  const data = Leavedetails.map((Leavedetail) => {
+    return {
+      ...Leavedetail,
+    };
+  });
+
+  return (
+    <>
+
+      <Box
+        sx={{
+          height: 400,
+          width: "100%",
+          position: "relative",
+          top: "50px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
+        }}
+      >
+        <DataGrid
+          rows={data}
+          columns={columns}
+          pageSize={10}
+          rowsPerPageOptions={[5]}
+          components={{ Toolbar: GridToolbar }}
+        />
+      </Box>
+    </>
+  );
+}
+ 
+const mapStateToProps = (state) => {
+  return {
+    user: state.user.id,
+  };
+};
+
+export default connect(mapStateToProps)(LeaveAvailability);

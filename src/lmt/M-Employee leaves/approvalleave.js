@@ -8,13 +8,14 @@ import classes from '../home/Home.module.css'
 import FormControl from '@mui/material/FormControl';
 import MenuItem from '@mui/material/MenuItem';
 import { Select } from "@mui/material";
+import { connect } from "react-redux";
 const initialValues =
 {
   leaveType: '',
 
 };
 const leaveService = new LeaveService();
-export default function Approvalleave() {
+function Approvalleave({ user }) {
   const [mleavedetails, setMLeavedetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
   const [Rejeted, setRejected] = useState("Rejected");
@@ -44,7 +45,7 @@ export default function Approvalleave() {
 
   function getList() {
     leaveService
-      .getmanagerleaves("api/leave_application/leave-history/")
+      .getmanagerleaves(`api/leave_application/leave-history/?employee_name__reports_to=${user}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
   }
@@ -55,22 +56,26 @@ export default function Approvalleave() {
 
   useEffect(() => {
     leaveService
-      .getLeaveDetails("api/leave_application/leave-availability/")
+      .getLeaveDetails(`api/leave_application/leave-availability/?employee_name__reports_to=${user}`)
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
 
-  const result = mleavedetails.filter((data) => data.leave_status.startsWith(formValues.leaveType) && data.employee_name.startsWith(searchField))
+
+   
+  const result = mleavedetails.filter((data) => data.leave_status.startsWith(formValues.leaveType) || data.employee_name_id == searchField)
+
+
   const leaveDetailsData = result.map((d) => {
-    let total =
-      (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
+
     return {
       ...d,
-      total: total,
-      leavess: leavess,
+     leavess: leavess,
 
     };
   });
+
+  console.log("user", user)
 
   const handleFormValues = (e) => {
     setFormValues({
@@ -106,7 +111,7 @@ export default function Approvalleave() {
     toast.showError("Rejeted Succssfull");
   };
 
-  
+
   const columns = [
     {
       field: "from_date",
@@ -175,7 +180,7 @@ export default function Approvalleave() {
       ),
     },
     {
-      field: "total",
+      field: "total_leaves",
       headerName: "Total Leaves",
       width: 190,
       headerAlign: "center",
@@ -197,7 +202,7 @@ export default function Approvalleave() {
       ),
     },
     {
-      field: "leavess",
+      field: "available_leaves",
       headerName: " Leave Avail",
       width: 220,
       headerAlign: "center",
@@ -210,6 +215,8 @@ export default function Approvalleave() {
       renderCell: (params) => {
 
         const leave = params.row.leave_type;
+
+        console.log(params)
 
         if (leave === "Earned leave") {
           Leavedetails.filter((leaves) => {
@@ -345,3 +352,12 @@ export default function Approvalleave() {
     </div>
   );
 }
+
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user.id,
+  };
+};
+
+export default connect(mapStateToProps)(Approvalleave);

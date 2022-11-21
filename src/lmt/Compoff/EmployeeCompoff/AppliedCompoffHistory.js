@@ -11,50 +11,15 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import { Chip, Grid } from "@mui/material";
+import { connect } from "react-redux";
 
 const compoffService = new CompoffService();
-
-const ODD_OPACITY = 0.2;
-
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-          theme.palette.action.selectedOpacity +
-          theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
-
-export default function Applycompoffhistory() {
+function Applycompoffhistory({ user }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   const toast = useContext(ToastContext);
   function getList() {
     compoffService
-      .getCompoffDetails()
+      .getCompoffDetails(`api/comp_off/apply_compoff/?employee_name=${user}`)
       .then(data => setCompoffDetails(data))
       .catch(err => console.error(err));
   }
@@ -62,6 +27,8 @@ export default function Applycompoffhistory() {
   useEffect(() => {
     getList();
   }, []);
+
+  console.log(compOffDetails)
 
   const data = compOffDetails.map(compOffDetail => {
     const days = [
@@ -239,16 +206,6 @@ export default function Applycompoffhistory() {
     }
   ];
 
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-
-        <GridToolbarColumnsButton style={{   backgroundColor: "#6366f1", color: "white" }} />
-        <GridToolbarFilterButton style={{ position: "relative", left: "10px ",backgroundColor: "#6366f1", color: "white" }} />
-        <GridToolbarExport style={{ position: "relative", left: "1270px", backgroundColor: "#6366f1", color: "white" }} />
-      </GridToolbarContainer>
-    );
-  }
   return (
     <>
       <Applycompoff
@@ -257,24 +214,30 @@ export default function Applycompoffhistory() {
       />
       <Box
         sx={{
-          height: 460,
+          height: 560,
           width: "100%",
           position: "relative",
           top: "40px",
-        
+
         }}
       >
-        <StripedDataGrid
+        <DataGrid
           rows={data}
           columns={columns}
-          pageSize={6}
+          pageSize={8}
           rowsPerPageOptions={[1]}
-          components={{ Toolbar: CustomToolbar }}
-          getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"
-          }
+          components={{ Toolbar: GridToolbar }}
+
         />
       </Box>
     </>
   );
 }
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user.id,
+  };
+};
+
+export default connect(mapStateToProps)(Applycompoffhistory);

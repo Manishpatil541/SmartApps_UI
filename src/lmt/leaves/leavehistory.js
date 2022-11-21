@@ -1,4 +1,4 @@
-import React,{useEffect} from "react";
+import React, { useEffect, useState, useContext } from "react";
 import LeaveService from "./leaveservice";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
@@ -10,60 +10,48 @@ import Fullday from "./fullday";
 import HalfDay from "./halfday";
 import { LeaveContext } from "./LeaveProvider";
 import { ToastContext } from "../../providers/ToastProvider";
-import { useContext } from "react";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { Chip } from "@mui/material";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import classes from "../home/Home.module.css"
+import { connect } from "react-redux";
+
 
 const leaveService = new LeaveService();
-
-const ODD_OPACITY = 0.2;
-
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent",
-      },
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-            theme.palette.action.selectedOpacity +
-            theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          ),
-        },
-      },
-    },
-  },
-}));
-
-export default function Appliedcompoffhistory() {
+function Appliedcompoffhistory({ user }) {
   const toast = useContext(ToastContext);
-  const { leaveDetailsData } = React.useContext(LeaveContext);
+  // const { leaveDetailsData } = React.useContext(LeaveContext);
+  const [leaveHistory, setLeaveHistory] = useState([])
+
+let userId = user.id || ""
+  console.log("user", user)
+
+  function getList() {
+    leaveService
+      .getLeaveDetails(`api/leave_application/leave-history/?employee_name=${userId }`)
+      .then(res => setLeaveHistory(res))
+      .catch(err => console.log(err))
+  }
+  useEffect(() => {
+    getList();
+  }, [])
+
+  
 
 
   const cancelLeaveStatus = (id) => {
     leaveService.CancelLeavesHistory(id, "cancel_leave").then((_) => {
       toast.showError("Cancelled");
+      getList();
     });
   };
+  const data = leaveHistory.map((values) => {
+
+    return {
+      ...values,
+    }
+  })
 
   const columns = [
     {
@@ -93,7 +81,7 @@ export default function Appliedcompoffhistory() {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"from_date"}</strong>
+        <strong className={classes.tablehead}>{"From Date"}</strong>
       ),
     },
     {
@@ -103,7 +91,7 @@ export default function Appliedcompoffhistory() {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"To date"}</strong>
+        <strong className={classes.tablehead}>{"To Date"}</strong>
       ),
     },
     {
@@ -117,7 +105,7 @@ export default function Appliedcompoffhistory() {
       ),
     },
     {
-      field: "total",
+      field: "total_leaves",
       width: 200,
       headerAlign: "center",
       align: "center",
@@ -145,7 +133,7 @@ export default function Appliedcompoffhistory() {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong  className={classes.tablehead}>{"Comment"}</strong>
+        <strong className={classes.tablehead}>{"Comment"}</strong>
       ),
     },
 
@@ -156,7 +144,7 @@ export default function Appliedcompoffhistory() {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong  className={classes.tablehead} >{"Action"}</strong>
+        <strong className={classes.tablehead} >{"Action"}</strong>
       ),
       renderCell: (cellvalues) => {
         const a = cellvalues.row.leave_status;
@@ -226,17 +214,24 @@ export default function Appliedcompoffhistory() {
           },
         }}
       >
-        <StripedDataGrid
-          rows={leaveDetailsData}
+        <DataGrid
+          rows={data}
           columns={columns}
           pageSize={10}
           rowsPerPageOptions={[10]}
           components={{ Toolbar: GridToolbar }}
-          getRowClassName={(params) =>
-            params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"
-          }
+
         />
       </Box>
     </>
   );
 }
+
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Appliedcompoffhistory);

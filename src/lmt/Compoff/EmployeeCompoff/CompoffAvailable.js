@@ -3,11 +3,12 @@ import CompoffService from "../CompoffService";
 import Availcompoff from "./AvailCompoff";
 import { Box, Chip } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { connect } from "react-redux";
  
 
 const compoffservice = new CompoffService();
 let total_leaves = 0;
-export default function Compoffavailability({ refreshCompoffavailability }) {
+  function Compoffavailability({ refreshCompoffavailability ,user}) {
   const [compOffDetails, setCompoffDetails] = useState([]);
 
   useEffect(() => {
@@ -16,10 +17,12 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
 
   function getList() {
     compoffservice
-      .getCompoffavailabelDetails()
+      .getCompoffavailabelDetails(`api/comp_off/compoff_availability/?employee=${user}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
+
+  console.log(compOffDetails)
 
   const data = compOffDetails.map(compOffDetail => {
     return {
@@ -101,3 +104,10 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user.id,
+  };
+};
+
+export default connect(mapStateToProps)(Compoffavailability);

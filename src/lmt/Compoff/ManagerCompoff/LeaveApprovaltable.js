@@ -1,5 +1,3 @@
-
-
 import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../../providers/ToastProvider";
 import styles from "../ManagerCompoff.module.css";
@@ -10,6 +8,7 @@ import { TextField, Box, Button, Chip } from "@mui/material";
 import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+import { connect } from "react-redux";
 const initialValues =
 {
   leaveType: '',
@@ -18,17 +17,21 @@ const initialValues =
 const compoffservice = new CompoffService();
 
 let date, date1;
-function ManagerLeaveApproval() {
+function ManagerLeaveApproval({user}) {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [manager_comments, setcomment] = useState();
   const [formValues, setFormValues] = useState(initialValues);
   const [searchField, setSearchField] = useState("");
   const toast = useContext(ToastContext);
-  useEffect(() => {
+  console.log(user)
+  function getList() {
     compoffservice
-      .getCompoffDetailsAvalied()
+      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?employee_name=${user}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
+  }
+  useEffect(() => {
+    getList()
   }, []);
 
   const [options, setOptions] = useState({
@@ -53,6 +56,7 @@ function ManagerLeaveApproval() {
       [e.target.name]: e.target.value
     })
   }
+  console.log(compoffDetails)
   const result = compoffDetails.filter((data) => data.level1_compoffc_status.startsWith(formValues.leaveType))
 
   const data = result.map(compoffDetail => {
@@ -67,16 +71,17 @@ function ManagerLeaveApproval() {
     };
   });
 
-  console.log(formValues.leaveType)
+
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comments
     };
     console.log(data);
     compoffservice
-      .patchManagercompoffcommentAvali(id, data, "approve_compoff")
+      .patchManagercompoffcommentAvali(id, data, "approve_availed_compoff")
       .then(_ => {
         toast.showSuccess("Approved Succssfull");
+        getList();
       });
   };
 
@@ -86,9 +91,10 @@ function ManagerLeaveApproval() {
     };
     console.log(data);
     compoffservice
-      .patchManagercompoffcommentAvali(id, data, "reject_compoff")
+      .patchManagercompoffcommentAvali(id, data, "reject_availed_compoff")
       .then(_ => {
         setcomment("");
+        getList();
       });
     toast.showError("Rejeted Succssfull");
   };
@@ -269,4 +275,10 @@ function ManagerLeaveApproval() {
   );
 }
 
-export default ManagerLeaveApproval;
+const mapStateToProps = (state) => {
+  return {
+    user: state.user.id,
+  };
+};
+
+export default connect(mapStateToProps)(ManagerLeaveApproval);

@@ -1,4 +1,4 @@
-import  React from 'react';
+import React, { useState } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
@@ -6,31 +6,84 @@ import LeaveAvailability from './leaveavailability';
 import LeaveHistory from './leavehistory';
 import LeaveProvider from './LeaveProvider';
 import TabPanel from '@mui/lab/TabPanel';
-import TabContext from '@mui/lab/TabContext';
-import TabList from '@mui/lab/TabList';
 
+import TabList from '@mui/lab/TabList';
+import PropTypes from "prop-types";
+import { Typography } from '@mui/material';
 function CreateLeaves() {
-const [ value, setValue ] = React.useState(0);
+	const [value, setValue] = useState(0);
 
 	const handleChange = (event, newValue) => {
 		setValue(newValue);
 	};
+
+	function TabPanel(props) {
+		const { children, value, index, ...other } = props;
+		return (
+			<div
+				role="tabpanel"
+				hidden={value !== index}
+				id={`simple-tabpanel-${index}`}
+				aria-labelledby={`simple-tab-${index}`}
+				{...other}
+			>
+				{value === index && (
+					<Box sx={{ p: 3 }}>
+						<Typography>{children}</Typography>
+					</Box>
+				)}
+			</div>
+		);
+	}
+
+	TabPanel.propTypes = {
+		children: PropTypes.node,
+		index: PropTypes.number.isRequired,
+		value: PropTypes.number.isRequired
+	};
+
+	function a11yProps(index) {
+		return {
+			id: `simple-tab-${index}`,
+			"aria-controls": `simple-tabpanel-${index}`
+		};
+	}
 	return (
-		<Box sx={{ width: '100%', bgcolor: 'background.paper' }}>
-			<TabContext value={value}>
-				<Box sx={{ borderBottom: 1, borderColor: 'primary' }}>
-					<TabList textColor="secondary" indicatorColor="secondary" onChange={handleChange} centered>
-						<Tab label="Leave Application" value="1" />
-						<Tab label="Leave Availability" value="2" />
-					</TabList>
-				</Box>
-				<TabPanel value="1">
-					<LeaveHistory />
-				</TabPanel>
-				<TabPanel value="2">
-					<LeaveAvailability />
-				</TabPanel>
-			</TabContext>
+		<Box sx={{ width: "100%" }}>
+			<Box
+				sx={{ borderBottom: 1, borderColor: "divider" }}
+				style={{
+					display: "flex",
+					alignItems: "center",
+					justifyContent: "center"
+				}}
+			>
+				<Tabs
+					className="applycompoff"
+					value={value}
+					onChange={handleChange}
+					aria-label="basic tabs example"
+				>
+					<Tab
+						sx={{ marginRight: "10px", borderRadius: "15px" }}
+						label="Leave Application"
+						{...a11yProps(0)}
+					/>
+					<Tab
+						sx={{ marginRight: "10px", borderRadius: "15px" }}
+						label="Leave Availability"
+						{...a11yProps(1)}
+					/>
+
+				</Tabs>
+			</Box>
+			<TabPanel value={value} index={0}>
+				<LeaveHistory />
+			</TabPanel>
+			<TabPanel value={value} index={1}>
+				<LeaveAvailability />
+			</TabPanel>
+
 		</Box>
 	);
 }

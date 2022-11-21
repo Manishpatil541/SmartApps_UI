@@ -7,55 +7,25 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+import { connect } from "react-redux";
 const compoffservice = new CompoffService();
 let toast = "";
-const ODD_OPACITY = 0.2;
+ 
 
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-            theme.palette.action.selectedOpacity +
-            theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
-
-export default function Availedcompoffhistory({ refreshTableData }) {
+ function Availedcompoffhistory({ refreshTableData,user }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   toast = useContext(ToastContext);
   function getList() {
     compoffservice
-      .getCompoffavaliedlDetails()
+      .getCompoffavaliedlDetails(`api/comp_off/avail_compoff/?employee_name=${user}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
   useEffect(() => {
     getList();
   }, []);
+
+ 
 
   const data = compOffDetails.map(compOffDetail => {
     let d = new Date(compOffDetail.from_date);
@@ -194,18 +164,16 @@ export default function Availedcompoffhistory({ refreshTableData }) {
   return (
     <>
       <Availcompoff refreshTableData={getList} />
-      <div style={{ position: "relative", top: "80px" }}>
+      <div style={{ position: "relative", top: "80px" }}> 
         <>
-          <Box sx={{ height: 400, width: "100%" }}>
-            <StripedDataGrid
+          <Box sx={{ height: 500, width: "100%" }}>
+            <DataGrid
               rows={data}
               columns={columns}
-              pageSize={10}
+              pageSize={8}
               rowsPerPageOptions={[5]}
               components={{ Toolbar: GridToolbar }}
-              getRowClassName={params =>
-                params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
-              }
+               
             />
           </Box>
         </>
@@ -213,3 +181,10 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     </>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user.id,
+  };
+};
+
+export default connect(mapStateToProps)(Availedcompoffhistory);
