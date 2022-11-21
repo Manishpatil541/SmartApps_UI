@@ -1,4 +1,3 @@
- 
 import {
   BrowserRouter as Router,
   Outlet,
@@ -11,6 +10,7 @@ import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import Consolidated from "./Human resource/Consolidated";
 import Dynamic from './Human resource/dynamic'
 import Addholiday from './Human resource/Addholidays'
+import Payslip from './payslip_generate/Payslip'
 import HeaderMT from "./Home/Header";
 function Mtapp() {
     return (
@@ -28,6 +28,7 @@ function Mtapp() {
             <Route path="consolidated" element={<Consolidated />} />
             <Route path="dynamic" element={<Dynamic />} />
             <Route path="addholiday" element={<Addholiday />} />
+            <Route path="payslip" element={<Payslip />} />
            </Route>
         </Routes>
       </ScopedCssBaseline>

@@ -16,6 +16,10 @@ const HeaderMT = () => {
       label: "Add  Holidays",
       command: () => navigate("/mt/addholiday"),
     },
+    {
+      label: "Payslip",
+      command: () => navigate("/mt/payslip"),
+    },
 
     {
       label: "Profile",

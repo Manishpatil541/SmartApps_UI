@@ -42,7 +42,7 @@ function Addholiday() {
     getList();
   }, []);
 
-  console.log("fromdate", Fromdate);
+  // console.log("fromdate", Fromdate);
   let newDate = moment(Fromdate).format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
