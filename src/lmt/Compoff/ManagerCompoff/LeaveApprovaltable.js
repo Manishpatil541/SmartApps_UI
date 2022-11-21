@@ -26,7 +26,7 @@ function ManagerLeaveApproval({user}) {
   console.log(user)
   function getList() {
     compoffservice
-      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?employee_name=${user}`)
+      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?employee_name__reports_to=${user}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }

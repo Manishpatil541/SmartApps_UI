@@ -1,17 +1,22 @@
 import React, { useState, useEffect, useContext } from "react";
 import { TextField, Box, Button, InputLabel, Typography } from "@mui/material";
-import LeaveService from "../leaves/leaveservice";
-import { ToastContext } from "../../providers/ToastProvider";
+import LeaveService from "../leaveservice";
+import { ToastContext } from "../../../providers/ToastProvider";
 import { DataGrid, GridToolbar, } from "@mui/x-data-grid";
-import { availablecontext } from "../leaves/leaveavailability";
-import classes from '../home/Home.module.css'
+import classes from '../../home/Home.module.css'
 import FormControl from '@mui/material/FormControl';
 import MenuItem from '@mui/material/MenuItem';
 import { Select } from "@mui/material";
 import { connect } from "react-redux";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import moment from "moment";
 const initialValues =
 {
   leaveType: '',
+  fromDate: null,
+  toDate: null,
+  searchField:''
 
 };
 const leaveService = new LeaveService();
@@ -43,39 +48,48 @@ function Approvalleave({ user }) {
     getOptions();
   }, []);
 
+  console.log(formValues.fromDate)
+
+  const fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
+  const toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+
+  console.log(fromDateConvert)
+  console.log(mleavedetails)
   function getList() {
     leaveService
-      .getmanagerleaves(`api/leave_application/leave-history/?employee_name__reports_to=${user}`)
+      .getmanagerleaves(`api/leave_application/leave-history/?from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}&leave_status=${formValues.leaveType}&employee_name=${searchField}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
   }
 
   useEffect(() => {
     getList();
-  }, []);
+
+  }, [formValues.fromDate, formValues.toDate, formValues.leaveType, searchField]);
 
   useEffect(() => {
     leaveService
-      .getLeaveDetails(`api/leave_application/leave-availability/?employee_name__reports_to=${user}`)
+      .getLeaveDetails(`api/leave_application/leave-availability/?from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}&leave_status=${formValues.leaveType}&employee_name=${searchField}`)
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
-  }, []);
+  }, [formValues.fromDate, formValues.toDate, formValues.leaveType, searchField]);
 
 
-   
-  const result = mleavedetails.filter((data) => data.leave_status.startsWith(formValues.leaveType) || data.employee_name_id == searchField)
+  console.log(mleavedetails)
+
+  // const result = mleavedetails.filter((data) => data.leave_status.startsWith(formValues.leaveType) && data.employee_name_id == searchField)
 
 
-  const leaveDetailsData = result.map((d) => {
+  const leaveDetailsData = mleavedetails.map((d) => {
 
     return {
       ...d,
-     leavess: leavess,
+      leavess: leavess,
 
     };
   });
 
-  console.log("user", user)
+
 
   const handleFormValues = (e) => {
     setFormValues({
@@ -315,8 +329,8 @@ function Approvalleave({ user }) {
   return (
     <div>
       <TextField
-        value={searchField}
-        onChange={(e) => setSearchField(e.target.value)}
+        value={formValues.searchField}
+        onChange={handleFormValues}
         placeholder="Enter employee Id/Name" />
       <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
         <InputLabel>Status</InputLabel>
@@ -328,6 +342,41 @@ function Approvalleave({ user }) {
           ))}
         </Select>
       </FormControl>
+
+      <Typography>From Date</Typography>
+      <LocalizationProvider dateAdapter={AdapterDateFns}>
+        <DesktopDatePicker
+          sx={{ fullWidth: true }}
+          variant="outlined"
+          size="small"
+          label="From Date"
+          value={formValues.fromDate}
+          onChange={value =>
+            handleFormValues({
+              target: { name: "fromDate", value: value }
+            })
+          }
+          renderInput={params => <TextField size="small" {...params} />}
+        />
+
+      </LocalizationProvider>
+      <Typography>To Date</Typography>
+      <LocalizationProvider dateAdapter={AdapterDateFns}>
+        <DesktopDatePicker
+          sx={{ fullWidth: true }}
+          variant="outlined"
+          size="small"
+          label="To Date"
+          value={formValues.toDate}
+          onChange={value =>
+            handleFormValues({
+              target: { name: "toDate", value: value }
+            })
+          }
+          renderInput={params => <TextField size="small" {...params} />}
+        />
+
+      </LocalizationProvider>
 
       <Box
         sx={{

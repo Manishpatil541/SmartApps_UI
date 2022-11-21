@@ -5,6 +5,9 @@ export default class CompoffService {
     return axios.get(`${params}`).then((res) => res.data);
   };
   
+  getCompoffDetailsManager = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
   getCompoffDetailsAvalied = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };

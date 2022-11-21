@@ -6,7 +6,7 @@ import {
   Routes
   // useRouteMatch
 } from "react-router-dom";
-import CreateLeaves from '../lmt/leaves/leaveapplication'
+import CreateLeaves from '../lmt/leaves/EmployeeLeaves/LeaveApplication'
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import Consolidated from "./Human resource/Consolidated";
 import Dynamic from './Human resource/dynamic'

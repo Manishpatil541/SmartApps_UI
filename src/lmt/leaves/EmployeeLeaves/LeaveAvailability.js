@@ -1,9 +1,9 @@
 import * as React from "react";
-import LeaveService from "./leaveservice";
+import LeaveService from "../leaveservice";
 import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
 import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
-import classes from '../home/Home.module.css'
+import classes from '../../home/Home.module.css'
 import { connect } from "react-redux";
 
 const leaveService = new LeaveService();

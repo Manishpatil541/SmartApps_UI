@@ -13,6 +13,7 @@ import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import { ToastContext } from "../../../providers/ToastProvider";
+import { connect } from "react-redux";
 
 const initialValues =
 {
@@ -22,7 +23,7 @@ const initialValues =
 const compoffservice = new CompoffService();
 
 let date, date1, fromDateConvertred, toDateConvertred;
-function Mangercompofftable() {
+function Mangercompofftable({user}) {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [manager_comments, setcomment] = useState();
   const [formValues, setFormValues] = useState(initialValues);
@@ -34,12 +35,14 @@ function Mangercompofftable() {
 
   function getList() {
     compoffservice
-      .getCompoffDetails()
+      .getCompoffDetailsManager(`api/comp_off/availed_compff_history/?employee_name__reports_to=${user}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
 
 
+  console.log(compoffDetails)
+  console.log(user)
   const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] },
   });
@@ -57,9 +60,10 @@ function Mangercompofftable() {
     getOptions();
   }, []);
 
-  const result = compoffDetails.filter((data) => data.level1_compoffc_status.startsWith(formValues.leaveType) && data.employee_name_compoff.startsWith(searchField))
  
-  const data = result.map(compoffDetail => {
+  //const result = compoffDetails.filter((data) => data.level1_compoffc_status.startsWith(formValues.leaveType) && data.employee_name_compoff.startsWith(searchField))
+ 
+  const data = compoffDetails.map(compoffDetail => {
     date = new Date(compoffDetail.from_date);
     date1 = new Date(compoffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
@@ -280,5 +284,10 @@ function Mangercompofftable() {
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state?.user.id,
+  };
+};
 
-export default Mangercompofftable;
+export default connect(mapStateToProps)(Mangercompofftable);

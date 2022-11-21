@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
-import LeaveAvailability from './leaveavailability';
-import LeaveHistory from './leavehistory';
-import LeaveProvider from './LeaveProvider';
+import LeaveAvailability from '../EmployeeLeaves/LeaveAvailability';
+import LeaveHistory from '../EmployeeLeaves/LeaveHistory';
+import LeaveProvider from '../EmployeeLeaves/LeaveProvider';
 import TabPanel from '@mui/lab/TabPanel';
 
 import TabList from '@mui/lab/TabList';

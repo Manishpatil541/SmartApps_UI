@@ -14,43 +14,11 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+import { connect } from "react-redux";
 
 const ForgotSwipeSevices = new ForgotSwipeSevice();
-const ODD_OPACITY = 0.2;
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-          theme.palette.action.selectedOpacity +
-          theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
 
-export default function Swipe() {
+function Swipe({ user }) {
   const [value, setValue] = useState(0);
   const [forgotSwipe, setForgotswipe] = useState([]);
   const toast = useContext(ToastContext);
@@ -63,7 +31,7 @@ export default function Swipe() {
     getList();
   }, []);
   function getList() {
-    ForgotSwipeSevices.getfotgotswipe()
+    ForgotSwipeSevices.getfotgotswipe(`api/forget_swipe/Forget_swipe/?employee_name=${user}`)
       .then(res => setForgotswipe(res))
       .catch(err => console.error(err));
   }
@@ -237,7 +205,7 @@ export default function Swipe() {
       <Grid
         container
         spacing={{ xs: 2, }}
-        style={{position:"relative",top:"20px",left:"400px"}}
+        style={{ position: "relative", top: "20px", left: "400px" }}
       >
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <Intime refresh={getList} />
@@ -263,15 +231,13 @@ export default function Swipe() {
 
         }}
       >
-        <StripedDataGrid
+        <DataGrid
           rows={data}
           columns={columns}
           pageSize={6}
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
-          getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
-          }
+
         />
       </Box>
 
@@ -279,3 +245,11 @@ export default function Swipe() {
     </div>
   );
 }
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Swipe);

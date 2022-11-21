@@ -1,18 +1,19 @@
 import React, { useState, useEffect, useContext } from "react";
 import { TextField, Box, Button } from "@mui/material";
-import LeaveService from "../leaves/leaveservice";
-import { ToastContext } from "../../providers/ToastProvider";
+import LeaveService from "../leaveservice";
+import { ToastContext } from "../../../providers/ToastProvider";
 import {
   DataGrid,
   GridToolbar,
   GridToolbarContainer,
   GridToolbarQuickFilter,
 } from "@mui/x-data-grid";
-import { availablecontext } from "../leaves/leaveavailability";
-import classes from '../home/Home.module.css';
+import { availablecontext } from "../EmployeeLeaves/LeaveAvailability";
+import classes from '../../home/Home.module.css';
+import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
-export default function Leavebalance() {
+  function Leavebalance({user}) {
   const [mleavedetails, setMLeavedetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
   const [Rejeted, setRejected] = useState("Rejected");
@@ -38,7 +39,7 @@ export default function Leavebalance() {
   }, []);
   useEffect(() => {
     leaveService
-      .getLeaveDetails("api/leave_application/leave-availability/")
+      .getLeaveDetails(`api/leave_application/leave-availability/?employee_name__reports_to=${user}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
   }, []);
@@ -48,7 +49,7 @@ export default function Leavebalance() {
 
 
  
-  const leaveDetailsData = result.map((d) => {
+  const leaveDetailsData = mleavedetails.map((d) => {
     let total =
       (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
 
@@ -169,3 +170,10 @@ export default function Leavebalance() {
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user.id,
+  };
+};
+
+export default connect(mapStateToProps)(Leavebalance);
