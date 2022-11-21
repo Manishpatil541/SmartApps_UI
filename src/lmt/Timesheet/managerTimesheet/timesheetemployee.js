@@ -552,8 +552,12 @@ export default function Timesheetemployee() {
                     key={index}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
+                    
                     <TableCell component="th" scope="row">
-                      <Checkbox onClick={() => handleAddData(data)} />
+                      <Checkbox 
+                      // disabled ={data.approval_status ?  "Requested"  : ""}
+                      disabled ={(data.approval_status) == "Requested" ?  false : true}
+                      onClick={() => handleAddData(data)} />
                     </TableCell>
                     <TableCell align="left">
                       <Box
@@ -946,10 +950,10 @@ export default function Timesheetemployee() {
             flexDirection: "row",
             justifyContent: "center",
             alignItems: "center ",
+            marginBottom:"20px"
           }}>
-
             <Button
-              sx={{ marginTop: "3%", marginLeft: "2%" }}
+              sx={{ margin: "2%", marginLeft: "2%" }}
               variant="contained"
               name="allSelect"
               onClick={handleChangeCheck}
@@ -958,7 +962,7 @@ export default function Timesheetemployee() {
             </Button>
             <Button
               onClick={handleSubmit}
-              sx={{ marginTop: "3%", marginLeft: "2%" }}
+              sx={{ margin: "2%", marginLeft: "2%" }}
               variant="contained"
               color="success"
             >
@@ -966,7 +970,7 @@ export default function Timesheetemployee() {
             </Button>
             <Button
               onClick={handleSubmitReject}
-              sx={{ marginTop: "3%", marginLeft: "2%" }}
+              sx={{ margin: "2%", marginLeft: "2%" }}
               variant="contained"
               color="error"
             >

@@ -715,122 +715,122 @@ export default function TimeSheetTable() {
           <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
             <TableRow style={{ backgroundColor: "#4db6ac" }}>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Project
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Project Code
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Part Number
               </TableCell>
 
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Activities
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Est.Hours
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 StartDate
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 EndDate
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Status
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
-                {mondayDt}. Mon
+                Monday {mondayDt}
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
-                {tuesdayDt}. Tue
+                Tuesday {tuesdayDt}
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
-                {wednesdayDt}. Wed
+               Wednesday {wednesdayDt}
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
-                {thursdayDt}. Thu
+              Thursday {thursdayDt}
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                   fontWeight: "600",
                   color: "black",
-                  fontSize: "16px",
+                  fontSize: "15px",
                 }}
               >
-                {fridayDt}. Fri
+               Friday {fridayDt}
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                   fontWeight: "600",
                   color: "black",
-                  fontSize: "16px",
+                  fontSize: "15px",
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                 }}
               >
-                {saturdayDt}. Sat
+                Saturday {saturdayDt}
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                   fontWeight: "600",
                   color: "black",
-                  fontSize: "16px",
+                  fontSize: "15px",
                 }}
               >
-                {sundayDt}. Sun
+               Sunday {sundayDt}
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{
                   fontWeight: "600",
                   color: "black",
-                  fontSize: "16px",
+                  fontSize: "15px",
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                 }}
@@ -838,8 +838,8 @@ export default function TimeSheetTable() {
                 Total
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Action
               </TableCell>
