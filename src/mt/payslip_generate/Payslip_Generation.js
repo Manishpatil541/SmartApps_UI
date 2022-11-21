@@ -23,23 +23,24 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function Payslip_Generation() {
   const [data, setData] = useState([])
- 
+
   useEffect(() => {
     payslipservice
       .getPayslipData()
       .then((res) => setData(res))
       .catch((err) => console.error(err));
   }, []);
+
   let finalDate = new Date().toLocaleString('en-in', { month: 'long', year: 'numeric' })
 
   return (
     <>
-      <Item>Salary Slip for {finalDate} Month</Item>
+      {/* <Item>Salary Slip for {finalDate} Month</Item>
       <PDFViewer width="100%" height="1000">
         <MyDocument />
-      </PDFViewer>
+      </PDFViewer> */}
 
-      {/* <Box>
+      <Box>
         <Grid
           container
           direction="column"
@@ -50,25 +51,34 @@ export default function Payslip_Generation() {
           {
             data && data.map((d) => {
               return <>
-                <Grid item xs={3} sm={6} lg={12}>
-                  <Item key={d.id}>Salary Slip for the {finalDate}</Item>
-                </Grid>
-                <Grid item xs={3} sm={6} lg={12} >
-                  <PDFDownloadLink key={d.id} document={<MyDocument />} fileName={`${d.employee_name}_smart_payslip_${finalDate}`}>
-                    {({ loading }) =>
-                      loading ? (
-                        <Button>Loading Document</Button>
-                      ) : (
-                        <Button variant='contained'>Download</Button>
-                      )
-                    }
-                  </PDFDownloadLink>
+                <Grid container spacing={2}>
+                  <Grid item xs>
+
+                  </Grid>
+                  <Grid item xs={6}>
+                    <Item key={d.id}>Salary Slip for the {finalDate}</Item>
+                  </Grid>
+                  <Grid item xs>
+                    View
+                  </Grid>
+                  <Grid item xs>
+                    <PDFDownloadLink key={d.id} document={<MyDocument />} fileName={`${d.employee_name}_smart_payslip_${finalDate}`}>
+                      {({ loading }) =>
+                        loading ? (
+                          <Button>Loading Document</Button>
+                        ) : (
+                          <Button variant='contained'>Download</Button>
+                        )
+                      }
+                    </PDFDownloadLink>
+                  </Grid>
+
                 </Grid>
               </>
             })
           }
         </Grid>
-      </Box> */}
+      </Box>
     </>
   );
 }

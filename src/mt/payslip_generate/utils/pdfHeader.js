@@ -146,6 +146,13 @@ const styles = StyleSheet.create({
     }
 });
 
+
+const getNumber = (amount) => {
+    let amt = atw.toWords(parseInt(amount));
+    const [amountInWords, _] = amt.split("Rupees");
+    return amountInWords;
+};
+
 const PdfTemplate = () => {
     const [data, setData] = useState([])
 
@@ -157,7 +164,6 @@ const PdfTemplate = () => {
     }, []);
 
     const da = data && data[0]
-    console.log(da)
     if (!da) return null
     return (
         <Document>
@@ -183,7 +189,7 @@ const PdfTemplate = () => {
                         </View>
                         <View>
                             <Text style={{ textAlign: "left", height: 18 }}>
-                                No of Days to pay :
+                                No of Days to pay : 31
                             </Text>
                         </View>
                         <View>
@@ -199,7 +205,7 @@ const PdfTemplate = () => {
                     <View style={styles.LeftContainer}>
                         <View>
                             <Text style={{ textAlign: "left", height: 18 }}>
-                                Bank Account No : 1029438355
+                                Bank Account No : {da?.acc_no}
                             </Text>
                         </View>
                         <View>
@@ -240,20 +246,20 @@ const PdfTemplate = () => {
                     <View style={styles.BodyPdf}>
                         <Text styles={styles.noOfUnit}>Total</Text>
                         <View style={{ paddingTop: 20 }}>
-                            <Text style={{ height: 30, paddingLeft: 10, textAlign: "left" }}>
-                                -
+                            <Text style={{ height: 30, textAlign: "center" }}>
+                                {da?.basic_stipend}
                             </Text>
-                            <Text style={{ height: 30, paddingLeft: 10, textAlign: "left" }}>
-                                -
+                            <Text style={{ height: 30, textAlign: "center" }}>
+                                {da?.hra}
                             </Text>
-                            <Text style={{ height: 30, paddingLeft: 10, textAlign: "left" }}>
-                                -
+                            <Text style={{ height: 30, textAlign: "center" }}>
+                                {da?.conveyance}
                             </Text>
-                            <Text style={{ height: 30, paddingLeft: 10, textAlign: "left" }}>
-                                -
+                            <Text style={{ height: 30, textAlign: "center" }}>
+                                {da?.special_pay}
                             </Text>
-                            <Text style={{ height: 30, paddingLeft: 10, textAlign: "left" }}>
-                                -
+                            <Text style={{ height: 30, textAlign: "center" }}>
+                                {da?.others}
                             </Text>
                         </View>
                     </View>
@@ -278,29 +284,30 @@ const PdfTemplate = () => {
                     <View style={styles.BodyPdf}>
                         <Text styles={styles.amount}>Total</Text>
                         <View style={{ paddingTop: 20 }}>
-                            <Text style={{ height: 30, paddingLeft: 10, textAlign: "left" }}>
-                                -
+                            <Text style={{ height: 30, textAlign: "center" }}>
+                                {da?.pf}
                             </Text>
-                            <Text style={{ height: 30, paddingLeft: 10, textAlign: "left" }}>
-                                -
+                            <Text style={{ height: 30, textAlign: "center" }}>
+                                {da?.professional_tax}
                             </Text>
-                            <Text style={{ height: 30, paddingLeft: 10, textAlign: "left" }}>
-                                -
+                            <Text style={{ height: 30, textAlign: "center" }}>
+                                {da?.esic}
                             </Text>
-                            <Text style={{ height: 30, paddingLeft: 10, textAlign: "left" }}>
-                                -
+                            <Text style={{ height: 30, textAlign: "center" }}>
+                                {da?.others_deduction}
                             </Text>
                         </View>
                     </View>
                 </View>
                 <View style={styles.calculations}>
-                    <Text >Total Earnings : </Text>
-                    <Text >Total Deductions : </Text>
-                    <Text >Net Pay : </Text>
+                    <Text >Total Earnings :  {da?.total_earning}</Text>
+                    <Text >Total Deductions :   {da?.total_deduction}</Text>
+                    <Text >Net Pay :   {da?.netpay}</Text>
                 </View>
                 <View style={styles.words}>
-                    <Text >Rupees Only </Text>
+                    <Text>Amount in Words : {getNumber(da?.netpay)} Only</Text>
                 </View>
+
                 <View style={styles.footer}>
                     <Text>
                         This is a Computer geneated document, hence no signature is Required.
