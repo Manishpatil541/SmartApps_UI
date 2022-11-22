@@ -1,4 +1,4 @@
- 
+
 import {
   BrowserRouter as Router,
   Outlet,
@@ -13,28 +13,33 @@ import Dynamic from './Human resource/dynamic'
 import Addholiday from './Human resource/Addholidays'
 import HeaderMT from "./Home/Header";
 import ConfirmTrainee from "./Human resource/ConfirmTrainee";
+import Policy from "./policy/Policy"
+
 function Mtapp() {
-    return (
-        <ScopedCssBaseline>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <HeaderMT />
-                <Outlet/>
-              </>
-            }
-          >
-            <Route path="consolidated" element={<Consolidated />} />
-            <Route path="dynamic" element={<Dynamic />} />
-            <Route path="addholiday" element={<Addholiday />} />
-            <Route path="confirmtrainee" element={<ConfirmTrainee />} />
-           </Route>
-        </Routes>
-      </ScopedCssBaseline>
-   
-    )
+  return (
+    <ScopedCssBaseline>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <HeaderMT />
+              <Outlet />
+            </>
+          }
+        >
+          <Route path="consolidated" element={<Consolidated />} />
+          <Route path="dynamic" element={<Dynamic />} />
+          <Route path="addholiday" element={<Addholiday />} />
+          <Route path="confirmtrainee" element={<ConfirmTrainee />} />
+          <Route path="policy" element={<Policy />} />
+          {/* <Route exact path="add-policy" element={<AddPolicy />} /> */}
+
+        </Route>
+      </Routes>
+    </ScopedCssBaseline>
+
+  )
 }
 
 export default Mtapp

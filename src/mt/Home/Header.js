@@ -23,6 +23,11 @@ const HeaderMT = () => {
     },
 
     {
+      label: "Policy",
+      command: () => navigate("/mt/policy"),
+    },
+
+    {
       label: "Profile",
       items: [
         {
