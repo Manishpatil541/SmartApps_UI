@@ -19,6 +19,8 @@ const HeaderMT = () => {
     {
       label: "Leave Balance Details ",
       command: () => navigate("/mt/leavebalancereport"),
+      label: "Payslip",
+      command: () => navigate("/mt/payslip"),
     },
 
     {

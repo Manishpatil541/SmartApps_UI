@@ -82,7 +82,7 @@ export default function Requestedtimesheet() {
     } else {
       selectedData.splice(index, 1);
     }
-    console.log(selectedData);
+    console.log(selectedData);  
   }
 
   React.useEffect(() => {

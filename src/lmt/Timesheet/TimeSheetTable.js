@@ -53,19 +53,16 @@ export default function Requestedtimesheet() {
     return previous;
   }
 
-  // let listOfWeeks = [0, 7, 14, 21, 28].map((t) =>
-  //  moment( getPreviousDay(currMonday, t)).format("YYYY-MM-DD")
-  // );
-
-   let listOfWeeks = [0, 7, 14, 21, 28].map((t) =>
-   ( getPreviousDay(currMonday, t)).toString().slice(3, 16)
-  );
-  console.log(listOfWeeks);
-  console.log(weeksOptions);
+  let listOfWeeks = [0, 7, 14, 21, 28].map((t) =>
+  ( getPreviousDay(currMonday, t)).toString().slice(3, 16)
+ );
+  // React.useEffect(() => {
+  //   listOfWeeks.length > 0 && setWeeks(listOfWeeks[1]);
+  // }, [listOfWeeks]);
  
 
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
-    1, 2, 3, 4, 5, 6, 7,
+   0, 1, 2, 3, 4, 5, 6, 
   ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
 
   let mondayDt = moment(monday).format("YYYY-MM-DD");
@@ -167,9 +164,9 @@ export default function Requestedtimesheet() {
     getTimesheet();
   }, [mondayDte]);
 
-  React.useEffect(() => {
-    weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
-  }, [weeksOptions]);
+  // React.useEffect(() => {
+  //   weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
+  // }, [weeksOptions]);
 
   const handleChange = (e) => {
     setWeeks(e.target.value);
@@ -185,13 +182,13 @@ export default function Requestedtimesheet() {
   let month = date.getMonth();
   let year = new Date().getFullYear();
 
-  React.useEffect(() => {
-    weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
-  }, [weeksOptions]);
+  // React.useEffect(() => {
+  //   weeksOptions.length > 0 && setWeeks(weeksOptions[1].weekStart);
+  // }, [weeksOptions]);
 
-  React.useEffect(() => {
-    setWeeksOptions(getWeeksInMonth(year, month));
-  }, []);
+  // React.useEffect(() => {
+  //   setWeeksOptions(getWeeksInMonth(year, month));
+  // }, []);
 
   function getWeeksInMonth(year, month) {
     let monthStart = moment().year(year).month(month).date(1);
@@ -659,9 +656,9 @@ export default function Requestedtimesheet() {
           // onChange={(e) => setWeeks(e.target.value)}
           onChange={(e) => handleChange(e)}
         >
-          {weeksOptions.map((name, id) => (
-            <MenuItem key={id} value={name.weekStart}>
-              {name.weekStart}
+          {listOfWeeks.map((name, id) => (
+            <MenuItem   value={name}>
+              {name}
             </MenuItem>
           ))}
         </Select>

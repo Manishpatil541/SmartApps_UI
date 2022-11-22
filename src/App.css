@@ -1,4 +1,4 @@
- /* .App ul {
+/* .App ul {
      list-style: none;
  }
  
@@ -143,13 +143,13 @@
      .flex-container {
           position: relative;
             /* top:140px;  */
-          /* left:60px;
+/* left:60px;
         
        
        
      }
  } */
- /* @media (max-width: 600px)  and (max-width:960px) {
+/* @media (max-width: 600px)  and (max-width:960px) {
     .flex-container1 {
         position: relative;
          left: 80px;
@@ -303,8 +303,7 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
  
 
   */
- 
- 
+
 /* .center
 {
   position: absolute;
@@ -322,10 +321,6 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
 }
  
   */
- 
-  
- 
- 
 
 /* .compoffhistory
 {
@@ -334,18 +329,14 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
   top: 100%;
   transform: translate(-60%, -50%);
   padding: 10px; */
- 
- 
- 
-.SimpleMediaQuery
-{
-  position: absolute;
-   left:4%;
-  top: 30%;
-  
-  padding: 10px;
-}   
 
+.SimpleMediaQuery {
+	position: absolute;
+	left: 4%;
+	top: 30%;
+
+	padding: 10px;
+}
 
 /* 
 @media (max-width:600px)
@@ -402,7 +393,7 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
     position: relative;
     right: 20px; 
      /* width: 300px; */
-  /* }
+/* }
 
    .table1 
   {
@@ -416,7 +407,7 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
     position: relative;
     right: 50px;
     /* width: 100px; */
-  /* }
+/* }
   .jv{
     width: 20px;
   }
@@ -437,10 +428,10 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
     width: 250px;
   } */
 
-  /* .req1{
+/* .req1{
     width: 50px;
   } */
-  /* .search{
+/* .search{
     position: relative;
     left: 70px;
   }
@@ -479,85 +470,87 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
 } 
  }    */
 
+/*17-08-2022*/
+/*for responsive page*/
+@media screen and (max-width: 600px) {
+	.mforgot {
+		width: 100%;
 
- /*17-08-2022*/
- /*for responsive page*/
- @media screen and (max-width:600px)
- {
-.mforgot
-  {
-  width: 100%;
-  
- display: flex;
- flex-direction: column;
- align-items: center;
- justify-content: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+	.reschip {
+		width: 100%;
+		position: relative;
+		left: 60px;
+	}
+	.forgotswipe {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		top: 40px;
+		right: 196px;
+	}
+	.applycompoff {
+		width: 100%;
 
-  }
-.reschip
-{
-  width: 100%;
-   position: relative;
-   left: 60px;
-}
-.forgotswipe
-  {
-  width: 100%;
- display: flex;
- flex-direction: column;
- align-items: center;
- justify-content: center;
- position: relative;
- top:40px;
- right:196px;
-
-  }
-  .applycompoff
-  {
-    width: 100%;
-  
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    right: 20px;
-    font-size: 10px;
-  }
- }
- 
-
-
-@media only screen and (max-width: 600px){
-  .git{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    position: relative;
-    right: 20px;
-  }
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		right: 20px;
+		font-size: 10px;
+	}
 }
 
-
+@media only screen and (max-width: 600px) {
+	.git {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-direction: column;
+		position: relative;
+		right: 20px;
+	}
+}
 
 .table22 {
-  counter-reset: rowNumber;
-}table22 tr::before {
-  display: table-cell;
-  counter-increment: rowNumber;
-  content: counter(rowNumber) ".";
-  padding-right: 0.3em;
-  text-align: right;
+	counter-reset: rowNumber;
+}
+table22 tr::before {
+	display: table-cell;
+	counter-increment: rowNumber;
+	content: counter(rowNumber) ".";
+	padding-right: 0.3em;
+	text-align: right;
 }
 
 #header-logo {
-  background-color: white;
-  padding: 2px;
+	background-color: white;
+	padding: 2px;
 }
-.image{
-  margin-right: 10px;
+.image {
+	margin-right: 10px;
+}
+.top_menu {
+	background-color: #f5f5f5;
+	box-shadow: 0px 4px 6px #000;
+	-moz-box-shadow: 0px 4px 6px #000;
+	-webkit-box-shadow: 0px 4px 6px #000;
+  width:  400px;
+  height: 400px;
+  overflow: hidden;
+   position: relative;
+   left:480px;
+   padding: 20px;
+   margin: 20px
 }
 
 .top_menu {

@@ -1,4 +1,3 @@
- 
 import {
   BrowserRouter as Router,
   Outlet,
@@ -9,9 +8,9 @@ import {
 import CreateLeaves from '../lmt/leaves/leaveapplication'
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import Consolidated from "./Human resource/Consolidated";
-import ExcelAppBar from './Components/appbar'
 import Dynamic from './Human resource/dynamic'
 import Addholiday from './Human resource/Addholidays'
+import Payslip from './payslip_generate/Payslip'
 import HeaderMT from "./Home/Header";
 import LeaveBalanceReport from "./Human resource/leavebalancereport";
 
@@ -32,6 +31,7 @@ function Mtapp() {
             <Route path="dynamic" element={<Dynamic />} />
             <Route path="addholiday" element={<Addholiday />} />
             <Route path="leavebalancereport" element={<LeaveBalanceReport />} />
+            <Route path="payslip" element={<Payslip />} />
            </Route>
         </Routes>
       </ScopedCssBaseline>

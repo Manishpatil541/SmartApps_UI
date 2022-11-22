@@ -3,7 +3,7 @@ import EmployeeSearchService from "./EmployeeSearchService";
 import { Select, Typography, Box, TextField, IconButton, Autocomplete } from "@mui/material";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import classes from "./Employee.module.css";
- 
+
 const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
   const [searchField, setSearchField] = useState("");
@@ -24,12 +24,12 @@ function EmpolyeeSearch() {
   };
 
 
-  const result = empolyeeSearch.filter((user) => user.username.startsWith(searchField))
+  const result = empolyeeSearch.filter((user) => user.username.startsWith(searchField) || user.id == searchField)
 
-  console.log("result",result);
+ 
   return (
 
-    <div>
+    <div style={{position:"relative",left:"700px",top:"40px"}}>
       <h1>Employee Search</h1>
       <TextField label="search" onChange={handleChange} value={searchField} autoFocus={true} />
       <IconButton
@@ -44,17 +44,18 @@ function EmpolyeeSearch() {
         {result.map((re) => {
           return (<>
             {searchField === "" ? "" : <>
-              < p style={{ display: "block" }}>Employee ID:{re.id}</p>
-              <p style={{ display: "block" }}>Name: {re.username}</p>
-              <p style={{ display: "block" }}>Blood Group:{re.blood_group}</p>
-              <p style={{ display: "block" }}> Reporting Manager:{re.reports_to} </p>
-              <p style={{ display: "block" }}>Location:{"India"}</p>
-              <p style={{ display: "block" }}>Employee Email:{re.email}</p>
-              <p style={{ display: "block" }}>Contact No  </p>  </>}
+              < p style={{ display: "block" }}>Employee ID<span style={{ position: "relative", left: "220px" }}>{re.id}</span> </p>
+              <p style={{ display: "block" }}>Name <span style={{ position: "relative", left: "260px" }}>{re.username}</span> </p>
+              <p style={{ display: "block" }}>Blood Group:<span style={{ position: "relative", left: "120px" }}>{re.blood_group}</span> </p>
+              <p style={{ display: "block" }}> Reporting Manager<span style={{ position: "relative", left: "180px" }}>{re.reports_to}</span>  </p>
+              <p style={{ display: "block" }}>Location<span style={{ position: "relative", left: "240px" }}>{"India"}</span> </p>
+              <p style={{ display: "block" }}>Employee Email<span style={{ position: "relative", left: "180px" }}>{re.email}</span> </p>
+              <p style={{ display: "block" }}>Contact No <span style={{ position: "relative", left: "160px" }}></span> </p>  </>}
           </>)
         })}
       </div>}
- 
+
+       
     </div>
   );
 }

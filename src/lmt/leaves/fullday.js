@@ -468,7 +468,10 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
             </Box>
         
             <Button
-              autoFocus
+              // autoFocus
+              // size="large"
+              variant="contained"
+              // color="success"
               onClick={handleSubmit}
               style={{
                 backgroundColor: "#20ad96",
@@ -481,8 +484,9 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
             </Button>
 
             <Button
-              autoFocus
+              // autoFocus
               onClick={handleClickClose}
+              variant="contained"
               style={{
                 backgroundColor: "#20ad96",
                 color: "white",

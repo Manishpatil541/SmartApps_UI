@@ -35,19 +35,17 @@ import Leaveapproval from "./M-Employee leaves/leaveapproval";
 import Fullday from "./leaves/fullday";
 import Halfday from "./leaves/halfday";
 import LeaveAvailability from "./leaves/leaveavailability";
-import Swipe from "./Forgotswipe/Forgotswipe";
 import Timesheet from "./Timesheet/TimeSheetPage";
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
 import Employeetimesheet from "./M-Timesheet/employeetimesheet";
-import { Component } from "react";
-import MForgotSwipe from "./ManagerForgotswipe/M-forgotswipe";
 import LeaveHistory from "./leaves/leavehistory";
 import { Box } from "@mui/material";
-import ManiCompoff from "./compoff/maincompoff";
-import Manangercompoff from "./ManagerCompoff/M-Compoffapprovals";
-import ButtonAppBar from "./Components/Appbar";
+import ManiCompoff from "./Compoff/./EmployeeCompoff/MainCompoff";
+import Manangercompoff from "./Compoff/ManagerCompoff/ManagerLeaveApproval"
 import HeaderLMT from "../lmt/home/header";
-
+import Swipe from "./ForgotSwipe/EmployeeForgotSwipe/Forgotswipe";
+import MForgotSwipe from "./ForgotSwipe/ManagerForgotSwipe/ManagerSwipeApproval";
+ 
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -56,8 +54,9 @@ function LmtApp() {
           path="/"
           element={
             <>
-              <ButtonAppBar />
-               
+              {/* <ButtonAppBar /> */}
+              <HeaderLMT/>
+              <Outlet />
             </>
           }
         >
@@ -69,7 +68,7 @@ function LmtApp() {
           <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
           <Route path="leaveapproval" element={<Leaveapproval />} />
           <Route path="employeetimesheet" element={<Employeetimesheet />} />
-          <Route path="MforgotSwipe" element={<MForgotSwipe />} />
+          <Route path=" ManagerForgotSwipe" element={<MForgotSwipe />} />
           <Route path="leaveHistory" element={<LeaveHistory />} />
           <Route path="managerCompoff" element={<Manangercompoff />} />
         </Route>

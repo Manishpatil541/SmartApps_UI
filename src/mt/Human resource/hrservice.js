@@ -8,6 +8,17 @@ getHrDetails = data => {
   });
 };
 
+getLeaveOptions = () => {
+  return axios
+    .options("api/Trainee_confirm/")
+    .then((response) => {
+      return {
+        options: response.data.actions.POST,
+        default: response.data.default,
+      };
+    });
+};
+
 getHolidayDetails = (params) => {
   return axios.get(`${params}`).then((res) => res.data);
 };
