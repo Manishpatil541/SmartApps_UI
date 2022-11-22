@@ -183,7 +183,7 @@ function Addholiday() {
               backgroundColor: "#20ad96",
               color: "white",
               position:"relative",
-              left:"270px",
+              left:"300px",
               width: "160px",
             }}
           >
@@ -196,7 +196,7 @@ function Addholiday() {
           width: "100%",
           maxWidth: 1000,
           position: "relative",
-          left: "400px",
+          left: "435px",
           top: "100px",
           boxShadow: "5px 10px 18px #888888",
         }}

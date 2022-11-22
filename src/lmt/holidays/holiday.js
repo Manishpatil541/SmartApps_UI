@@ -56,7 +56,7 @@ const leaveService = new LeaveService();
 export default function Holiday() {
 
 
-  const [value, setValue] = React.useState('');
+  const [value, setValue] = React.useState(0);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaydate, setHolidayDate] = React.useState("");
   const [age, setAge] = React.useState('');
@@ -67,7 +67,8 @@ export default function Holiday() {
   // };
   // const [count,setCount]=React.useState(0);
   
-// let holidayData = Leavedetails.filter((dt) => (dt.date).slice(0,4) == age )
+// let holidayData = Leavedetails.filter((dt) => (dt.date).slice(0,4) == value )
+console.log('Leavedetails',Leavedetails)
 
   React.useEffect(() => {
     leaveService
@@ -84,7 +85,30 @@ export default function Holiday() {
   let currentyear = d.getFullYear();
   let previousyear = currentyear - 1;
   let comingyear = currentyear + 1;
+  console.log('currentyear',currentyear)
 
+  const result = Leavedetails.filter((data)=>{
+    let dates = data.date.substr(0,4);
+       if(dates==currentyear)
+      {
+        return {
+          ...data,
+       }
+      }
+      
+  })
+  const result1 = Leavedetails.filter((data)=>{
+    let dates = data.date.substr(0,4);
+       if(dates==previousyear)
+      {
+        return {
+          ...data,
+       }
+      }
+      
+  })
+  console.log('result',result)
+ 
   return (
     <Box
       sx={{
@@ -120,7 +144,7 @@ export default function Holiday() {
           sx={{ position: "relative", left: "235px" }}
         >
           <Tab label={currentyear}  {...a11yProps(0)} />
-          <Tab label={comingyear}  {...a11yProps(1)} />
+          <Tab label={previousyear}  {...a11yProps(1)} />
         </Tabs>
       </Box>
 
@@ -162,7 +186,7 @@ export default function Holiday() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {Leavedetails.map((Leavedetail) => {
+              {result.map((Leavedetail) => {
                 // console.log(Leavedetail.id);
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
@@ -235,7 +259,7 @@ export default function Holiday() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {Leavedetails.map((Leavedetail) => {
+              {result1.map((Leavedetail) => {
                 // console.log(Leavedetail.id);
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
