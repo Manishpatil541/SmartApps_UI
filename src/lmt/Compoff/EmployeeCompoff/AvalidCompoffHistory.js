@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../../providers/ToastProvider";
-import CompoffService from "../CompoffService/CompoffService";
+import CompoffService from "../CompoffService";
 import Availcompoff from "./AvailCompoff";
 import { Box, IconButton, Tooltip, Chip } from "@mui/material/";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
@@ -106,14 +106,14 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     {
       field: "leave_type",
       headerName: "Leave Type",
-      width: 140,
+      width: 160,
       headerAlign: "center",
       align: "center"
     },
     {
       field: "total_leaves",
       headerName: "Total Leaves",
-      width: 180,
+      width: 200,
       headerAlign: "center",
       align: "center"
     },
@@ -135,14 +135,14 @@ export default function Availedcompoffhistory({ refreshTableData }) {
     {
       field: "comment",
       headerName: "Comments",
-      width: 140,
+      width: 200,
       headerAlign: "center",
       align: "center"
     },
     {
       field: "Action",
       headerName: "Action",
-      width: 120,
+      width: 200,
       headerAlign: "center",
       align: "center",
       renderCell: cellvalues => {

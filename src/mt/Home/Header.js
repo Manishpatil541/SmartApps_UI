@@ -24,6 +24,16 @@ const HeaderMT = () => {
     },
 
     {
+      label: "Confirm Trainee",
+      command: () => navigate("/mt/confirmtrainee"),
+    },
+
+    {
+      label: "Policy",
+      command: () => navigate("/mt/policy"),
+    },
+
+    {
       label: "Profile",
       items: [
         {

@@ -4,7 +4,7 @@ import MforgotSwipehistory from "./Swipehistory";
 import moment from "moment";
 import dayjs from "dayjs";
 import { ToastContext } from "../../../providers/ToastProvider";
-import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
+import ForgotSwipeSevice from "../ForgotSwipeSevice";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -102,7 +102,8 @@ function MForgotSwipe() {
           position: "relative",
           width: "240px",
           bottom: "40px",
-          left: "500px",
+          left: "40%",
+          top:"20px",
           fontSize: "20px",
           fontWeight: "600",
           fontFamily: "sans-serif",
@@ -112,9 +113,9 @@ function MForgotSwipe() {
 
         }}
       />
-   
+    
       <div>
-        {/* <MforgotSwipehistory /> */}
+        <MforgotSwipehistory />
       </div>
     </div>
   );

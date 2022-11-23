@@ -5,7 +5,6 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import { UserContext } from "../../providers/UserProvider";
 import Header from "../../login/frontPageHeader"
-
 import logout from "../../login/actions/auth"
 
 const HeaderLMT = ({ logout }) => {
@@ -16,9 +15,7 @@ const HeaderLMT = ({ logout }) => {
   let items;
   if (user.hasPermission(["Manager", "Admin"])) {
     items = [
-
       {
-        // label: "Home",
         icon: "pi pi-th-large",
         items: [
           {
@@ -67,7 +64,6 @@ const HeaderLMT = ({ logout }) => {
 
       {
         label: "Employee Reports",
-        // icon: "pi pi-th-large",
         items: [
           {
             label: "Employee Leaves",
@@ -120,7 +116,6 @@ const HeaderLMT = ({ logout }) => {
   else {
     items = [
       {
-        // label: "Home",
         icon: "pi pi-th-large",
         items: [
           {
@@ -141,7 +136,6 @@ const HeaderLMT = ({ logout }) => {
           },
         ],
       },
-
 
       {
         label: "Leaves",
@@ -168,9 +162,7 @@ const HeaderLMT = ({ logout }) => {
         label: "Employee  Search",
         command: () => navigate("/lmt/empolyeeSearch"),
       },
-
-       
-      { 
+      {
         label: "Profile",
         items: [
           {
@@ -188,31 +180,24 @@ const HeaderLMT = ({ logout }) => {
             icon: "pi pi-power-off",
             command: () => logout(),
           },
-
         ],
       },
     ]
-
   }
 
   const start = (
-    <div  >
-
+    <div>
       <Link className="nav-bar-link" to="/">
         SMART PMT
       </Link>
     </div>
   );
-
-
-
   return (
-    <div >
+    <div>
       <div style={{ width: "100%" }} className="card" >
-        <Menubar
+        <Menubar  
           model={items} start={start} />
       </div>
-      {/* <Header/> */}
     </div>
   );
 };

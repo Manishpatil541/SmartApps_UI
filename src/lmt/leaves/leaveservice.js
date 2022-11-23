@@ -3,7 +3,7 @@ export default class LeaveService {
   getLeaveDetails = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
-  
+
   getLeaveOptions = () => {
     return axios
       .options("api/leave_application/leave-apply/")
@@ -31,6 +31,13 @@ export default class LeaveService {
       });
   };
 
+  postLeaveDetailspatch = (data,id, actions = "") => {
+    return axios
+      .patch(`api/leave_application/leave-apply/${id}/${actions ? actions + "/" : ""}`, data)
+      .then((res) => {
+        return res.data;
+      });
+  };
   getHolidayDetails = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
@@ -43,7 +50,7 @@ export default class LeaveService {
     return axios
       .patch(
         `api/leave_application/leave-apply/${id}/${
-          actions ? actions + "/" : ""
+        actions ? actions + "/" : ""
         }`,
         data
       )
@@ -53,14 +60,14 @@ export default class LeaveService {
   };
 
 
-  
-  CancelLeavesHistory = (id,  actions = "") => {
+
+  CancelLeavesHistory = (id, actions = "") => {
     return axios
       .patch(
         `api/leave_application/leave-apply/${id}/${
-          actions ? actions + "/" : ""
+        actions ? actions + "/" : ""
         }`,
-         
+
       )
       .then((res) => {
         return res.data;

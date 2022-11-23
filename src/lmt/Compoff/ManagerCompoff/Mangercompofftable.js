@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import styles from "./ManagerCompoff.module.css";
+import styles from "../ManagerCompoff.module.css";
 import {
   DataGrid,
   GridToolbar,
@@ -7,7 +7,7 @@ import {
   GridToolbarFilterButton,
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
-import CompoffService from "../CompoffService/CompoffService";
+import CompoffService from "../CompoffService";
 import { TextField, Box, Button, Chip } from "@mui/material";
 import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";

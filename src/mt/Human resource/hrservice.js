@@ -1,42 +1,58 @@
 import axios from "../../axiosInstance";
 
 export default class HRService {
- 
-getHrDetails = data => {
-  return axios.get("/api/timesheet/excel/", data).then(res => {
-    return res.data;
-  });
-};
 
-getLeaveOptions = () => {
-  return axios
-    .options("api/Trainee_confirm/")
-    .then((response) => {
+  getHrDetails = data => {
+    return axios.get("/api/timesheet/excel/", data).then(res => {
+      return res.data;
+    });
+  };
+
+  getLeaveOptions = () => {
+    return axios
+      .options("api/Trainee_confirm/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  };
+
+  getHolidayDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+
+  postHolidayDetails = (data) => {
+    return axios.post("api/holiday/", data).then((res) => {
+      return res.data;
+    });
+  };
+
+  getHolidayOptions = () => {
+    return axios.options("api/holiday/").then((response) => {
       return {
         options: response.data.actions.POST,
         default: response.data.default,
       };
     });
-};
+  };
 
-getHolidayDetails = (params) => {
-  return axios.get(`${params}`).then((res) => res.data);
-};
+  getHolidayData = () => {
+    return axios.get(`api/holiday/`).then((res) => res.data);
+  };
 
-postHolidayDetails = (data) => {
-  return axios.post("api/holiday/", data).then((res) => {
-    return res.data;
-  });
-};
+  patchHoliday = (id, data) => {
+    return axios
+      .patch(`/api/holiday/${id}/`, data)
+      .then((res) => {
+        return res.data;
+      });
+  };
 
-getHolidayOptions = () => {
-  return axios.options("api/holiday/").then((response) => {
-    return {
-      options: response.data.actions.POST,
-      default: response.data.default,
-    };
-  });
-};
+  deleteHolidays = (id) => {
+    return axios.delete(`/api/holiday/${id}`)
+  }
 
 getHolidayData = () => {
   return axios.get(`api/holiday/`).then((res) => res.data);
@@ -79,4 +95,14 @@ getLeavebalanceOptions = () => {
     };
   });
 };
+  getEntryHours = (dates) => {
+    return axios
+      .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}`)
+      .then((res) => res.data);
+  };
+
+
+  getProfileDetails = (user) => {
+    return axios.get(`api/profile/${user.id}`).then((res) => res.data);
+  };
 }
