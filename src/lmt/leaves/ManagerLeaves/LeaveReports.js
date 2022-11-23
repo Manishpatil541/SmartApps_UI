@@ -73,14 +73,14 @@ function Leavereports({ user }) {
 
   useEffect(() => {
     getList();
-  }, []);
+  }, [formValues]);
 
   useEffect(() => {
     leaveService
       .getLeaveDetails(`api/leave_application/leave-availability/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}&employee_name=${formValues.employee}`)
       .then((res) => setLeavesAvailable(res))
       .catch((err) => console.error(err));
-  }, []);
+  }, [formValues]);
 
   const leaveDetailsData = mleavedetails.map((d) => {
     return {

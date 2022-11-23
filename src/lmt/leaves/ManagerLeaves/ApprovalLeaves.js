@@ -75,8 +75,7 @@ function Approvalleave({ user }) {
       .catch((err) => console.error(err));
   }, [formValues]);
 
-
-  console.log(mleavedetails)
+ 
   const leaveDetailsData = mleavedetails.map((d) => {
     return {
       ...d,

@@ -113,7 +113,7 @@ function Mangercompofftable({ user }) {
   };
   const columns = [
     {
-      field: "id",
+      field: "employee_name",
       headerName: "Employee Id",
       width: 160,
       headerAlign: "center",
@@ -135,7 +135,7 @@ function Mangercompofftable({ user }) {
       align: "center"
     },
     {
-      field: "employee_name_compoff",
+      field: "applied_employee_name",
       headerName: "Compoff Requested By",
       width: 220,
       headerAlign: "center",
