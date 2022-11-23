@@ -11,13 +11,20 @@ import { Box, Button } from "@mui/material";
 import { ToastContext } from "../../../providers/ToastProvider";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+import { connect } from "react-redux";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 const initialValues =
 {
   leaveType: '',
+  fromDate: null,
+  toDate: null,
+  searchField: "",
+  employee:""
 
 };
-export default function MforgotSwipehistory() {
+function MforgotSwipehistory({ user }) {
   const [managerForgotswipe, setMangerforgotswipe] = useState([]);
   const [manager_comments, setcomment] = useState("");
   const [formValues, setFormValues] = useState(initialValues);
@@ -28,14 +35,15 @@ export default function MforgotSwipehistory() {
     getList();
   }, []);
   function getList() {
-    ForgotSwipeSevices.getfotgotswipe()
+    ForgotSwipeSevices.getfotgotswipe(`api/forget_swipe/Forget_swipe/?employee_name__reports_to=${user}`)
       .then(res => setMangerforgotswipe(res))
       .catch(err => console.error(err));
   }
 
   const [options, setOptions] = useState({
-    status: { choices: [] },
+    swipe_type: { choices: [] },
   });
+
 
   const getOptions = () => {
     ForgotSwipeSevices
@@ -56,9 +64,8 @@ export default function MforgotSwipehistory() {
       [e.target.name]: e.target.value
     })
   }
-  const result = managerForgotswipe.filter((data) => data.status.startsWith(formValues.leaveType) && data.employee_name_user.startsWith(searchField))
 
-  const data = result.map(forgotswipe => {
+  const data = managerForgotswipe.map(forgotswipe => {
     if (forgotswipe.intime === null) {
       intime = forgotswipe.intime;
     } else {
@@ -281,7 +288,7 @@ export default function MforgotSwipehistory() {
 
   return (
     <div>
-      <div style={{ position: "relative", left: "40px" ,top:"80px"}}>
+      <div style={{ position: "relative", left: "40px", top: "80px" , }}>
         <TextField
           value={searchField}
           onChange={(e) => setSearchField(e.target.value)}
@@ -289,13 +296,61 @@ export default function MforgotSwipehistory() {
         <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
           <InputLabel>Status</InputLabel>
           <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
-            {options.status.choices.map((name) => (
+            {options.swipe_type.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
               </MenuItem>
             ))}
           </Select>
         </FormControl>
+        <FormControl sx={{ mt: 1, minWidth: 170, }}   >
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <DesktopDatePicker
+            sx={{ fullWidth: true }}
+            variant="outlined"
+            size="small"
+            label="From Date"
+            value={formValues.fromDate}
+            onChange={value =>
+              handleFormValues({
+                target: { name: "fromDate", value: value }
+              })
+            }
+            renderInput={params => <TextField size="small" {...params} />}
+          />
+
+        </LocalizationProvider>
+      </FormControl>
+
+      <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <DesktopDatePicker
+            sx={{ fullWidth: true }}
+            variant="outlined"
+            size="small"
+            label="To Date"
+            value={formValues.toDate}
+            onChange={value =>
+              handleFormValues({
+                target: { name: "toDate", value: value }
+              })
+            }
+            renderInput={params => <TextField size="small" {...params} />}
+          />
+
+        </LocalizationProvider>
+      </FormControl>
+
+      <FormControl sx={{ m: 1, minWidth: 170, }}   >
+        <InputLabel>Select Employee</InputLabel>
+        <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+          {managerForgotswipe.map((name) => (
+            <MenuItem key={name.id} value={name.employee_name_id}>
+              {name.employee_name_id}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
       </div>
       <Box
         sx={{ height: 400, width: "98%", position: "relative", top: "120px", left: "20px" }}
@@ -308,11 +363,16 @@ export default function MforgotSwipehistory() {
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
-          getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
-          }
+
         />
       </Box>
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user.id,
+  };
+};
+
+export default connect(mapStateToProps)(MforgotSwipehistory);

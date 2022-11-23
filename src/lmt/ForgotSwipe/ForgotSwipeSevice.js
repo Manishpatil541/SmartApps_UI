@@ -26,6 +26,7 @@ export default class ForgotSwipeSevice {
   getfotgotswipe = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
+  
   patchManagercomment = (id, data) => {
     return axios
       .patch(`api/forget_swipe/Forget_swipe/${id}/`, data)

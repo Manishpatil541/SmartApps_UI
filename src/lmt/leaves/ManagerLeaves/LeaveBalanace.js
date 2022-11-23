@@ -78,6 +78,27 @@ const leaveService = new LeaveService();
   });
  
   const columns = [
+
+    {
+      field: "employee_name",
+      width: 280,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{" Employee Name"}</strong>
+      ),
+    },
+    {
+      field: "employee_name_user",
+      width: 300,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Employee Id"}</strong>
+      ),
+    },
     {
       field: "from_date",
       width: 280,
@@ -98,26 +119,7 @@ const leaveService = new LeaveService();
         <strong className={classes.tablehead}>{"To Date"}</strong>
       ),
     },
-    {
-      field: "employee_name_user",
-      width: 280,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{" Employee Name"}</strong>
-      ),
-    },
-    {
-      field: "employee_name",
-      width: 300,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Employee Id"}</strong>
-      ),
-    },
+    
     {
       field: "leave_type_leave",
       width: 290,

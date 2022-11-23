@@ -248,7 +248,7 @@ function Swipe({ user }) {
 
 const mapStateToProps = (state) => {
   return {
-    user: state.user,
+    user: state.user.id,
   };
 };
 

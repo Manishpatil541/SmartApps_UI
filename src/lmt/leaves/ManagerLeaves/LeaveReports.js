@@ -13,20 +13,27 @@ import classes from '../../home/Home.module.css';
 import FormControl from '@mui/material/FormControl';
 import MenuItem from '@mui/material/MenuItem';
 import { connect } from "react-redux";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import moment from "moment";
 const initialValues =
 {
   leaveType: '',
+  fromDate: null,
+  toDate: null,
+  searchField: "",
+  employee: ""
 
 };
 const leaveService = new LeaveService();
-  function Leavereports({user}) {
+function Leavereports({ user }) {
   const [mleavedetails, setMLeavedetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
   const [Rejeted, setRejected] = useState("Rejected");
   const toast = useContext(ToastContext);
   const [searchField, setSearchField] = useState("");
   const [manager_comment, setcomment] = useState("");
-  const [Leavedetails, setLeaveDetails] = useState([]);
+  const [leavesAvailable, setLeavesAvailable] = useState([]);
   const [formValues, setFormValues] = useState(initialValues);
 
   let leavess;
@@ -47,10 +54,19 @@ const leaveService = new LeaveService();
   useEffect(() => {
     getOptions();
   }, []);
+  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
+  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+
+  if (formValues.fromDate === null) {
+    fromDateConvert = ""
+  }
+  if (formValues.toDate === null) {
+    toDateConvert = ""
+  }
 
   function getList() {
     leaveService
-      .getmanagerleaves(`api/leave_application/leave-history/?employee_name__reports_to=${user}`)
+      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}&employee_name=${formValues.employee}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
   }
@@ -61,20 +77,14 @@ const leaveService = new LeaveService();
 
   useEffect(() => {
     leaveService
-      .getLeaveDetails(`api/leave_application/leave-availability/?employee_name__reports_to=${user}`)
-      .then((res) => setLeaveDetails(res))
+      .getLeaveDetails(`api/leave_application/leave-availability/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}&employee_name=${formValues.employee}`)
+      .then((res) => setLeavesAvailable(res))
       .catch((err) => console.error(err));
   }, []);
 
- 
-  //const result = mleavedetails.filter((data) => data.leave_status.startsWith(formValues.leaveType) && data.employee_name_id.startsWith(searchField))
-
   const leaveDetailsData = mleavedetails.map((d) => {
-    let total =
-      (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
     return {
       ...d,
-      total: total,
       leavess: leavess,
 
     };
@@ -87,6 +97,17 @@ const leaveService = new LeaveService();
     })
   }
   const columns = [
+    {
+      field: "employee_name",
+      headerName: "Employee Name",
+      width: 210,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Employee Name"}</strong>
+      ),
+    },
     {
       field: "from_date",
       width: 280,
@@ -106,28 +127,6 @@ const leaveService = new LeaveService();
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"To Date"}</strong>
-      ),
-    },
-    {
-      field: "employee_name",
-      headerName: " Leave Requested By",
-      width: 280,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{" Leave Requested By"}</strong>
-      ),
-    },
-    {
-      field: "employee_name_id",
-      headerName: "Employee Id",
-      width: 210,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Employee Id"}</strong>
       ),
     },
     {
@@ -154,19 +153,19 @@ const leaveService = new LeaveService();
       ),
     },
     {
-      field: "total",
+      field: "total_leaves",
       headerName: "Total Leaves",
       width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Total"}</strong>
+        <strong className={classes.tablehead}>{"Total Leaves"}</strong>
       ),
     },
     {
       field: "comment",
-      headerName: "user Comment",
+      headerName: "User Comment",
       width: 190,
       headerAlign: "center",
       align: "center",
@@ -183,7 +182,7 @@ const leaveService = new LeaveService();
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Leave Avail"}</strong>
+        <strong className={classes.tablehead}>{"Leaves Availlable"}</strong>
       ),
 
       renderCell: (params) => {
@@ -191,7 +190,7 @@ const leaveService = new LeaveService();
         const leave = params.row.leave_type;
 
         if (leave === "Earned leave") {
-          Leavedetails.filter((leaves) => {
+          leavesAvailable.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;
             }
@@ -199,7 +198,7 @@ const leaveService = new LeaveService();
           return leavess;
         }
         if (leave === "Casual leave") {
-          Leavedetails.filter((leaves) => {
+          leavesAvailable.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;
             }
@@ -207,7 +206,7 @@ const leaveService = new LeaveService();
           return leavess;
         }
         if (leave === "optional leave") {
-          Leavedetails.filter((leaves) => {
+          leavesAvailable.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;
             }
@@ -232,6 +231,54 @@ const leaveService = new LeaveService();
           {options.leave_status.choices.map((name) => (
             <MenuItem key={name.value} value={name.display_name}>
               {name.display_name}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+      <FormControl sx={{ mt: 1, minWidth: 170, }}   >
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <DesktopDatePicker
+            sx={{ fullWidth: true }}
+            variant="outlined"
+            size="small"
+            label="From Date"
+            value={formValues.fromDate}
+            onChange={value =>
+              handleFormValues({
+                target: { name: "fromDate", value: value }
+              })
+            }
+            renderInput={params => <TextField size="small" {...params} />}
+          />
+
+        </LocalizationProvider>
+      </FormControl>
+
+      <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <DesktopDatePicker
+            sx={{ fullWidth: true }}
+            variant="outlined"
+            size="small"
+            label="To Date"
+            value={formValues.toDate}
+            onChange={value =>
+              handleFormValues({
+                target: { name: "toDate", value: value }
+              })
+            }
+            renderInput={params => <TextField size="small" {...params} />}
+          />
+
+        </LocalizationProvider>
+      </FormControl>
+
+      <FormControl sx={{ m: 1, minWidth: 170, }}   >
+        <InputLabel>Select Employee</InputLabel>
+        <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+          {mleavedetails.map((name) => (
+            <MenuItem key={name.id} value={name.employee_name_id}>
+              {name.employee_name_id}
             </MenuItem>
           ))}
         </Select>
