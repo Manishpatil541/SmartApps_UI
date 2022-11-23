@@ -13,7 +13,7 @@ const HeaderMT = () => {
       command: () => navigate("/mt/consolidated"),
     },
     {
-      label: "Add  Holidays",
+      label: "Holidays",
       command: () => navigate("/mt/addholiday"),
     },
     {
@@ -36,14 +36,7 @@ const HeaderMT = () => {
       label: "PaySlip UploadTemplate",
       command: () => navigate("/mt/import"),
     },
-    {
-      label: "Leave Balance Details ",
-      command: () => navigate("/mt/leavebalancereport"),
-    },
-    {
-      label: "Confirm Trainee ",
-      command: () => navigate("/mt/confirmTrainee"),
-    },
+    
     {
       label: "Policy",
       command: () => navigate("/mt/policy"),
