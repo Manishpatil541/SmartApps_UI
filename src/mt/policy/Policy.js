@@ -39,7 +39,6 @@ function Policy({ user }) {
     const ViewHandleOpen = () => setViewPolicy(true)
     const ViewHandleClose = () => setViewPolicy(false);
 
-
     const [options, setOptions] = useState({
         user_type: { choices: [] },
         status: { choices: [] },
@@ -61,8 +60,6 @@ function Policy({ user }) {
                 .catch((err) => console.error(err));
         }
     }, [user]);
-
-    console.log(profileDetail)
 
     let userRole = profileDetail.role
     console.log(userRole)
@@ -90,7 +87,6 @@ function Policy({ user }) {
         setFilePath(e.target.files[0]);
     };
 
-    console.log(selectedUri)
     const handleOnSubmit = (e) => {
         e.preventDefault();
         let formData = new FormData()
@@ -137,8 +133,6 @@ function Policy({ user }) {
         ViewHandleOpen();
     }
 
-    console.log(selectedUri);
-
     const docs = [
         { uri: selectedUri },
     ];
@@ -151,6 +145,7 @@ function Policy({ user }) {
                 justifyContent="center"
                 alignItems="center"
                 paddingTop={5}
+                paddingBottom={5}
             >
                 {
                     userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
@@ -160,32 +155,42 @@ function Policy({ user }) {
                             Add Policy</Button> : null
                 }
             </Grid>
-            <Grid>
-                <Modal
-                    open={open}
-                    onClose={handleClose}
-                    aria-labelledby="modal-modal-title"
-                    aria-describedby="modal-modal-description"
+            <Modal
+                style={{
+                    justifyContent: "center",
+                    alignItems: "center"
+                }}
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="modal-modal-title"
+                aria-describedby="modal-modal-description"
+            >
+                <Card
+                    style={{
+
+                        marginTop: "10%",
+                        marginLeft: "25%",
+                        marginRight: "25%",
+                        boxShadow: "5px 10px 18px #888888",
+                    }}
                 >
-                    <Card
+                    <Box
+                        component="form" //#f3e5f5
                         sx={{
-                            boxShadow: "5px 10px 18px #888888",
-                            width: "40%",
-                            position: "absolute",
-                            left: "450px",
-                            top: '10%'
+
+                            "& > :not(style)": {
+                                m: 0,
+                                width: "96%",
+                                marginLeft: "2.5ch",
+                                marginTop: "2ch",
+                            },
                         }}
                     >
-                        <Box
-                            component="form" //#f3e5f5
-                            sx={{
-                                "& > :not(style)": {
-                                    m: 0,
-                                    width: "96%",
-                                    marginLeft: "1ch",
-                                    marginTop: "1ch",
-                                },
-                            }}
+                        <Grid
+                            container
+                            direction="row"
+                            justifyContent="center"
+                            alignItems="center"
                         >
                             <Chip
                                 label="Add Policies"
@@ -193,93 +198,98 @@ function Policy({ user }) {
                                 style={{
                                     backgroundColor: "#20ad96",
                                     color: "white",
-                                    marginLeft: "23%",
                                     width: "340px",
                                     fontSize: "20px",
                                     fontWeight: "600",
                                 }}
-                            />
-                            <TextField
-                                label="Policy Name"
-                                value={policyName}
-                                onChange={(e) => setPolicyName(e.target.value)}
-                            />
-                            <Select name="user_type"
-                                label="User Type"
-                                value={userType}
-                                onChange={e => setUserType(e.target.value)}
-                            >
-                                {options.user_type.choices.map((name) => (
-                                    <MenuItem key={name.value} value={name.value}>
-                                        {name.display_name}
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                            <Select name="staus"
-                                label="Status"
-                                value={status}
-                                onChange={e => setStatus(e.target.value)}
-                            >
-                                {options.status.choices.map((name) => (
-                                    <MenuItem key={name.value} value={name.value}>
-                                        {name.display_name}
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                            <Select name="created_by"
-                                label="Created By"
-                                value={createdby}
-                                onChange={e => setCreatedBy(e.target.value)}
-                            >
-                                {options.created_by.choices.map((name) => (
-                                    <MenuItem key={name.value} value={name.value}>
-                                        {name.display_name}
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                            <input
-                                type="file"
-                                name="file_path"
-                                id="icon-button-photo"
-                                accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                            /></Grid>
+                        <TextField
+                            label="Policy Name"
+                            value={policyName}
+                            onChange={(e) => setPolicyName(e.target.value)}
+                        />
+                        <Select name="user_type"
+                            label="User Type"
+                            value={userType}
+                            onChange={e => setUserType(e.target.value)}
+                        >
+                            {options.user_type.choices.map((name) => (
+                                <MenuItem key={name.value} value={name.value}>
+                                    {name.display_name}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                        <Select name="staus"
+                            label="Status"
+                            value={status}
+                            onChange={e => setStatus(e.target.value)}
+                        >
+                            {options.status.choices.map((name) => (
+                                <MenuItem key={name.value} value={name.value}>
+                                    {name.display_name}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                        <Select name="created_by"
+                            label="Created By"
+                            value={createdby}
+                            onChange={e => setCreatedBy(e.target.value)}
+                        >
+                            {options.created_by.choices.map((name) => (
+                                <MenuItem key={name.value} value={name.value}>
+                                    {name.display_name}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                        <input
+                            type="file"
+                            name="file_path"
+                            id="icon-button-photo"
+                            accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,
                                 application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/html"
-                                onChange={handleOnChange}
-                            />
-                            <label htmlFor="icon-button-photo">
-                                Upload Files
-                                <IconButton color="primary" component="span">
-                                    <UploadFileIcon />
-                                </IconButton>
-                            </label>
+                            onChange={handleOnChange}
+                        />
+                        <label htmlFor="icon-button-photo">
+                            Upload Files
+                            <IconButton color="primary" component="span">
+                                <UploadFileIcon />
+                            </IconButton>
+                        </label>
+                        <Grid
+                            container
+                            direction="row"
+                            justifyContent="center"
+                            alignItems="center"
+                            paddingTop={5}
+                            paddingBottom={5}
+                        >
                             <Button
-                                variant="outlined"
+                                variant="contained"
+                                size="large"
                                 onClick={handleOnSubmit}
                                 style={{
-                                    backgroundColor: "#3352FF",
+                                    backgroundColor: "blue",
                                     color: "white",
-                                    position: "relative",
-                                    left: "220px",
-                                    width: "160px",
+                                    width: "320px",
+                                    fontSize: "20px",
+                                    fontWeight: "550",
                                 }}
                             >
                                 Add Policy
                             </Button>
-                        </Box>
-                    </Card>
-                </Modal>
-            </Grid>
+                        </Grid>
+                    </Box>
+                </Card>
+            </Modal>
             <Box
-                sx={{
-                    width: "100%",
-                    maxWidth: 1000,
-                    position: "relative",
-                    left: "400px",
-                    top: "100px",
+                style={{
+                    marginLeft: "15%",
+                    marginRight: "15%",
                     boxShadow: "5px 10px 18px #888888",
                 }}
             >
                 <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 550 }} aria-label="simple table">
+                    <Table sx={{ minWidth: 550, justifyContent: "center" }} aria-label="simple table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: "#eceff1" }}>
                                 <TableCell
@@ -322,7 +332,10 @@ function Policy({ user }) {
                                         <TableCell align="center">
                                             <Button
                                                 onClick={() => handleViewDoc(PolicyDetail.filepath)}
-                                                sx={style}>
+                                                sx={style}
+                                                variant="contained"
+                                                color="success"
+                                            >
                                                 View</Button>
                                         </TableCell>
                                         <Card
@@ -340,16 +353,20 @@ function Policy({ user }) {
                                                 aria-labelledby="modal-modal-title"
                                                 aria-describedby="modal-modal-description"
                                             >
-                                                <Box sx={{
-                                                    width: "90%",
-                                                    height: "98%",
-                                                    maxWidth: 1000,
-                                                    position: "relative",
-                                                    left: "400px",
-                                                    top: "10px",
-                                                    bottom: "10px",
-                                                    boxShadow: "5px 10px 18px #888888",
-                                                }}>
+                                                <Box
+                                                    sx={{
+                                                        width: "90%",
+                                                        height: "98%",
+                                                        maxWidth: 900,
+                                                        position: "relative",
+                                                        // right: "200px",
+                                                        left: "650px",
+                                                        justifyContent: "center",
+                                                        top: "10px",
+                                                        bottom: "10px",
+                                                        boxShadow: "5px 10px 18px #888888",
+                                                    }}
+                                                >
                                                     <DocViewer
                                                         documents={docs}
                                                         pluginRenderers={DocViewerRenderers}
