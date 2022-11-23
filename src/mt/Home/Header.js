@@ -17,10 +17,25 @@ const HeaderMT = () => {
       command: () => navigate("/mt/addholiday"),
     },
     {
-      label: "Payslip",
+      label: "Leave Balance Details ",
+      command: () => navigate("/mt/leavebalancereport"),
+    },
+    {
+      label: "Confirm Trainee ",
+      command: () => navigate("/mt/confirmTrainee"),
+    },
+    {
+      label: "TimeSheet Settings ",
+      command: () => navigate("/mt/timesheetsettings"),
+    },
+    {
+      label: "Pay Slip",
       command: () => navigate("/mt/payslip"),
     },
-
+    {
+      label: "PaySlip UploadTemplate",
+      command: () => navigate("/mt/import"),
+    },
     {
       label: "Profile",
       items: [
