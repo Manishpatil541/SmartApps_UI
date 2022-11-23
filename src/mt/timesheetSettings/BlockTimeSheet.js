@@ -22,15 +22,15 @@ function BlockApp() {
   const [blockTimeSheetData, setBlockTimeSheetData] = React.useState([]);
   const toast = useContext(ToastContext);
 
-  const getOpenTimesheetData = () => {
+  const getTimesheetData = () => {
     timesheetService
       .getBlockTimesheet()
       .then((data) => setBlockTimeSheetData(data));
   };
-  console.log(blockTimeSheetData);
+  console.log(blockTimeSheetData[0]?.block_enblock);
 
   React.useEffect(() => {
-    getOpenTimesheetData();
+    getTimesheetData();
   }, []);
 
   const handleSubmit = () => {

@@ -7,6 +7,7 @@
     "@amcharts/amcharts4-fonts": "^4.0.1",
     "@amcharts/amcharts4-geodata": "^4.1.22",
     "@babel/core": "^7.16.0",
+    "@cyntler/react-doc-viewer": "^1.10.0",
     "@date-io/date-fns": "^2.13.1",
     "@date-io/dayjs": "^1.3.13",
     "@date-io/moment": "^2.13.1",
@@ -64,6 +65,7 @@
     "file-loader": "^6.2.0",
     "file-saver": "^2.0.5",
     "flag-icon-css": "^3.5.0",
+    "form-data": "^4.0.0",
     "formik": "^2.2.9",
     "fs-extra": "^10.0.0",
     "fuse.js": "^2.7.4",
@@ -98,6 +100,7 @@
     "react-app-polyfill": "^3.0.0",
     "react-bootstrap": "^2.2.1",
     "react-csv": "^2.2.2",
+    "react-doc-viewer": "^0.1.5",
     "react-dom": "^17.0.2",
     "react-grid-layout": "^1.3.4",
     "react-hook-form": "^7.36.1",
@@ -130,7 +133,8 @@
     "webpack-manifest-plugin": "^4.0.2",
     "workbox-webpack-plugin": "^6.4.1",
     "xlsx": "^0.18.5",
-    "yup": "^0.32.11"
+    "yup": "^0.32.11",
+    "zustand": "^4.1.4"
   },
   "scripts": {
     "start": "node scripts/start.js",
@@ -159,7 +163,7 @@
   "devDependencies": {
     "axios": "^0.26.1",
     "babel-plugin-styled-components": "^2.0.7",
-    "bootstrap": "^5.2.0",
+    "bootstrap": "^5.2.2",
     "buffer": "^6.0.3",
     "react-dev-utils": "^12.0.1"
   },

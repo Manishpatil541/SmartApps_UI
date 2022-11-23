@@ -18,6 +18,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import styles from "../consolidated.module.css";
+import data from "./data";
 import { ValueService } from "ag-grid-community";
 import json from "./jsondata.json";
 
@@ -71,24 +72,24 @@ export default function LeaveBalanceReport() {
   );
 
   // console.log('leaveBalanced',leaveBalanced);
+ 
+//  leaveBalanced.map((d) => {
+//     const   balance = leavedates.filter((v) => v.employee_id === d.employee_id);
+      
+//     const ad = balance.map((d)=>{
+//       let total =
+//         (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
 
-  //  leaveBalanced.map((d) => {
-  //     const   balance = leavedates.filter((v) => v.employee_id === d.employee_id);
+//         // console.log("total",total,d.associate_name,d.from_date,d.employee_name)
 
-  //     const ad = balance.map((d)=>{
-  //       let total =
-  //         (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
-
-  //         // console.log("total",total,d.associate_name,d.from_date,d.employee_name)
-
-  //       return{
-  //         employee_id:d.employee_id,
-  //         name:d.associate_name,
-  //         total:total
-  //       }
-  //   })
-
-  //   });
+//       return{
+//         employee_id:d.employee_id,
+//         name:d.associate_name,
+//         total:total
+//       }
+//   })
+      
+//   });
 
   const leaveDetailsData = React.useMemo(() => {
     return leavedates.map((d) => {
@@ -101,23 +102,23 @@ export default function LeaveBalanceReport() {
     });
   }, [leavedates]);
 
-  leaveBalanced.map((d) => {
+   leaveBalanced.map((d) => {
     const balance = leaveDetailsData.filter((v) => v.employee_id === d.employee_id);
-    console.log('balance', balance)
+    console.log('balance',balance)
   });
+  
+//  const approvedLeaves = React.useMemo(() => {
+//   let approvedSum = 0;
 
-  //  const approvedLeaves = React.useMemo(() => {
-  //   let approvedSum = 0;
-
-  //   for (let i = 0; i < leaveDetailsData.length; i++) {
-  //       approvedSum += leaveDetailsData[i].total;
-  //       // console.log("Approved Sum --,", approvedSum);
-  //   }
-  //   return approvedSum;
-  // }, [leaveDetailsData]);
-  // console.log(" approvedLeaves", approvedLeaves)
-  console.log(" leaveDetailsData", leaveDetailsData)
-
+//   for (let i = 0; i < leaveDetailsData.length; i++) {
+//       approvedSum += leaveDetailsData[i].total;
+//       // console.log("Approved Sum --,", approvedSum);
+//   }
+//   return approvedSum;
+// }, [leaveDetailsData]);
+// console.log(" approvedLeaves", approvedLeaves)
+console.log(" leaveDetailsData", leaveDetailsData)
+ 
   return (
     <div>
       <label className={styles.label}>

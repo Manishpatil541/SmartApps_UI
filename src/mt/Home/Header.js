@@ -25,6 +25,31 @@ const HeaderMT = () => {
       command: () => navigate("/mt/confirmTrainee"),
     },
     {
+      label: "TimeSheet Settings ",
+      command: () => navigate("/mt/timesheetsettings"),
+    },
+    {
+      label: "Pay Slip",
+      command: () => navigate("/mt/payslip"),
+    },
+    {
+      label: "PaySlip UploadTemplate",
+      command: () => navigate("/mt/import"),
+    },
+    {
+      label: "Leave Balance Details ",
+      command: () => navigate("/mt/leavebalancereport"),
+    },
+    {
+      label: "Confirm Trainee ",
+      command: () => navigate("/mt/confirmTrainee"),
+    },
+    {
+      label: "Policy",
+      command: () => navigate("/mt/policy"),
+    },
+
+    {
       label: "Profile",
       items: [
         {
