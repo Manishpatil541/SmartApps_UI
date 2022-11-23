@@ -35,11 +35,8 @@ function Appliedcompoffhistory({ user }) {
     getList();
   }, [ ])
 
- 
-  
-console.log(user)
-
-  const cancelLeaveStatus = (id) => {
+   
+   const cancelLeaveStatus = (id) => {
     leaveService.CancelLeavesHistory(id, "cancel_leave").then((_) => {
       toast.showError("Cancelled");
       getList();
@@ -198,9 +195,9 @@ console.log(user)
 
   return (
     <>
-      <Fullday />
+      <Fullday refresh={getList}/>
       <div style={{ position: "relative", left: "180px", bottom: "37px" }}>
-        <HalfDay />
+        <HalfDay refresh={getList}/>
       </div>
       <Box
         sx={{

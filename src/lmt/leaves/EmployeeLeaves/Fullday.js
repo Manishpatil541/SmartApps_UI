@@ -111,7 +111,7 @@ const DEFAULT_ERROR_VALUES = {
 };
 
 const leaveService = new LeaveService();
-export default function Fullday() {
+export default function Fullday({refresh}) {
   const [open, setOpen] = useState(false);
   const [fullday, setFullday] = useState("Fullday_Leave");
   const toast = useContext(ToastContext);
@@ -120,13 +120,6 @@ export default function Fullday() {
   const [leaveHistory, setLeaveHistory] = useState([]);
   const [leavedetails, setLeaveDetails] = useState([]);
   const [holiday, setHoliday] = useState([]);
-
-
-
-  const { getLeaveDetails: refreshLeaveDetails, approvedLeaves, requestedLeaves, CasualRequestedLeaves,
-    CasualApprovedLeaves, optionalRequestedLeaves, optionalApprovedLeaves } =
-    React.useContext(LeaveContext);
-
 
   const formik = useFormik({
     initialValues: {
@@ -159,15 +152,10 @@ export default function Fullday() {
       .catch((err) => console.error(err));
   }, []);
 
-  let idss = 0;
-  let id = leaveHistory.map((leave) => {
-    idss = leave.id + 1;
-  })
 
 
-  console.log("leaveHistory", leaveHistory)
-  console.log("idss", idss)
-  
+
+
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-availability/")
@@ -251,24 +239,6 @@ export default function Fullday() {
   const to_Day = formik.values.toDate === null ? null : new Date(formik.values.toDate);
   const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
 
-  let EarnedLeave;
-  let casualLeave;
-  let OptionalLeave;
-  leavedetails.map(leavedetail => {
-    const leaveType = leavedetail.leave_type_leave;
-
-    if (leaveType === 'Casual leave') {
-      casualLeave = leavedetail.available_leaves - CasualRequestedLeaves - CasualApprovedLeaves;
-    }
-
-    if (leaveType === 'Earned leave') {
-      EarnedLeave = leavedetail.available_leaves - requestedLeaves - approvedLeaves;
-      console.log(EarnedLeave)
-    }
-    if (leaveType === 'Optional leave') {
-      OptionalLeave = leavedetail.available_leaves - optionalRequestedLeaves - optionalApprovedLeaves;
-    }
-  });
 
 
   const fromdate1 = new Date(formik.values.fromDate);
@@ -307,10 +277,9 @@ export default function Fullday() {
 
         leaveService
           .postLeaveDetails(data)
-        // leaveService.postLeaveDetailspatch(data, idss, "request_leave")
           .then((_) => {
             setOpen("");
-            refreshLeaveDetails();
+            refresh()
             formik.resetForm();
             setFormValues(DEFAULT_FORM_VALUES)
             toast.showSuccess("Fullday Leave Applied Succssfully");
@@ -505,13 +474,4 @@ export default function Fullday() {
   );
 }
 
-// const leave_history = leaveHistory.map((leave) => {
-//   return leave.from_date;
-// });
-
-// const isapplied = leave_history.some((date) => date === newDate);
-
-// if (isapplied) {
-//   toast.showError(
-//     "Already applied"
-//   );
+ 

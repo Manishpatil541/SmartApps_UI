@@ -12,6 +12,7 @@ import { availablecontext } from "../EmployeeLeaves/LeaveAvailability";
 import classes from '../../home/Home.module.css';
 import { connect } from "react-redux";
 
+
 const leaveService = new LeaveService();
   function Leavebalance({user}) {
   const [mleavedetails, setMLeavedetails] = useState([]);

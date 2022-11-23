@@ -78,7 +78,7 @@ function CreateLeaves() {
 				</Tabs>
 			</Box>
 			<TabPanel value={value} index={0}>
-				<LeaveHistory />
+				<LeaveHistory  />
 			</TabPanel>
 			<TabPanel value={value} index={1}>
 				<LeaveAvailability />

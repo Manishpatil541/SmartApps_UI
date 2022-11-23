@@ -34,20 +34,31 @@ function Mangercompofftable({ user }) {
   const [formValues, setFormValues] = useState(initialValues);
   const [searchField, setSearchField] = useState("");
   const toast = useContext(ToastContext);
+
+
+
+  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
+  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+
+  if (formValues.fromDate === null) {
+    fromDateConvert = ""
+  }
+  if (formValues.toDate === null) {
+    toDateConvert = ""
+  }
   useEffect(() => {
     getList();
-  }, []);
+  }, [formValues]);
 
   function getList() {
     compoffservice
-      .getCompoffDetailsManager(`api/comp_off/availed_compff_history/?employee_name__reports_to=${user}`)
+      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
 
 
-  console.log(compoffDetails)
-  console.log(user)
+
   const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] },
   });
@@ -66,7 +77,6 @@ function Mangercompofftable({ user }) {
   }, []);
 
 
-  //const result = compoffDetails.filter((data) => data.level1_compoffc_status.startsWith(formValues.leaveType) && data.employee_name_compoff.startsWith(searchField))
 
   const data = compoffDetails.map(compoffDetail => {
     date = new Date(compoffDetail.from_date);
@@ -117,14 +127,16 @@ function Mangercompofftable({ user }) {
       headerName: "Employee Id",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
       field: "from_date",
       headerName: "From Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
 
     {
@@ -132,35 +144,40 @@ function Mangercompofftable({ user }) {
       headerName: " To Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
       field: "applied_employee_name",
       headerName: "Compoff Requested By",
       width: 220,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
       field: "level1_compoffc_status",
       headerName: "CompOff Status",
       width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
       field: "Total_Leavs",
       headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
       field: "comment",
       headerName: "User Comment",
       width: 180,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
 
     {
@@ -169,6 +186,7 @@ function Mangercompofftable({ user }) {
       width: 200,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
 
@@ -189,9 +207,10 @@ function Mangercompofftable({ user }) {
     {
       field: "Action",
       headerName: " Action",
-      width: 140,
+      width: 150,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
@@ -322,7 +341,11 @@ function Mangercompofftable({ user }) {
         </FormControl>
       </div>
       <Box
-        sx={{ height: 400, width: "100%", position: "relative", top: "78px", left: "40px" }}
+        sx={{
+          height: 400, width: "100%", position: "relative", top: "78px", left: "40px", "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
+        }}
       >
         <DataGrid
           components={{

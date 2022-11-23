@@ -17,28 +17,38 @@ const initialValues =
   fromDate: null,
   toDate: null,
   searchField: "",
-  employee:""
+  employee: ""
 
 };
 const compoffservice = new CompoffService();
 
 let date, date1;
-function ManagerLeaveApproval({user}) {
+function ManagerLeaveApproval({ user }) {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [manager_comments, setcomment] = useState();
   const [formValues, setFormValues] = useState(initialValues);
   const [searchField, setSearchField] = useState("");
   const toast = useContext(ToastContext);
-  console.log(user)
+
+
+  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
+  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+
+  if (formValues.fromDate === null) {
+    fromDateConvert = ""
+  }
+  if (formValues.toDate === null) {
+    toDateConvert = ""
+  }
   function getList() {
     compoffservice
-      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?employee_name__reports_to=${user}`)
+      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
   useEffect(() => {
     getList()
-  }, []);
+  }, [formValues]);
 
   const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] },
@@ -62,10 +72,8 @@ function ManagerLeaveApproval({user}) {
       [e.target.name]: e.target.value
     })
   }
-  console.log(compoffDetails)
-  const result = compoffDetails.filter((data) => data.level1_compoffc_status.startsWith(formValues.leaveType))
 
-  const data = result.map(compoffDetail => {
+  const data = compoffDetails.map(compoffDetail => {
     date = new Date(compoffDetail.from_date);
     date1 = new Date(compoffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
@@ -106,11 +114,20 @@ function ManagerLeaveApproval({user}) {
   };
   const columns = [
     {
-      field: "id",
+      field: "employee_name",
       headerName: "Employee Id",
       width: 160,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+    },
+    {
+      field: "applied_employee_name",
+      headerName: "Compoff Requested By",
+      width: 220,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "from_date",
@@ -118,6 +135,7 @@ function ManagerLeaveApproval({user}) {
       width: 140,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -126,20 +144,16 @@ function ManagerLeaveApproval({user}) {
       width: 140,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
-    {
-      field: "employee_name_compoff",
-      headerName: "Compoff Requested By",
-      width: 220,
-      headerAlign: "center",
-      align: "center",
-    },
+
     {
       field: "level1_compoffc_status",
       headerName: "CompOff Status",
       width: 200,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "Total_Leavs",
@@ -147,6 +161,7 @@ function ManagerLeaveApproval({user}) {
       width: 160,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "comment",
@@ -154,6 +169,7 @@ function ManagerLeaveApproval({user}) {
       width: 180,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -162,6 +178,7 @@ function ManagerLeaveApproval({user}) {
       width: 200,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         if (value === "Requested") {
@@ -184,6 +201,7 @@ function ManagerLeaveApproval({user}) {
       width: 140,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
@@ -251,7 +269,7 @@ function ManagerLeaveApproval({user}) {
     <div>
       <div className={styles.boxShadow}>
         <TextField
-        sx={{m:2}}
+          sx={{ m: 2 }}
           value={searchField}
           onChange={(e) => setSearchField(e.target.value)}
           placeholder="Enter employee Id/Name" />
@@ -265,56 +283,60 @@ function ManagerLeaveApproval({user}) {
             ))}
           </Select>
         </FormControl>
-        <FormControl sx={{ ml:2,mt: 2.6, minWidth: 170, }}   >
-        <LocalizationProvider dateAdapter={AdapterDateFns}>
-          <DesktopDatePicker
-            sx={{ fullWidth: true }}
-            variant="outlined"
-            size="small"
-            label="From Date"
-            value={formValues.fromDate}
-            onChange={value =>
-              handleFormValues({
-                target: { name: "fromDate", value: value }
-              })
-            }
-            renderInput={params => <TextField size="small" {...params} />}
-          />
+        <FormControl sx={{ ml: 2, mt: 2.6, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="From Date"
+              value={formValues.fromDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "fromDate", value: value }
+                })
+              }
+              renderInput={params => <TextField size="small" {...params} />}
+            />
 
-        </LocalizationProvider>
-      </FormControl>
+          </LocalizationProvider>
+        </FormControl>
 
-      <FormControl sx={{ mt: 2.6, ml: 2, minWidth: 170, }}   >
-        <LocalizationProvider dateAdapter={AdapterDateFns}>
-          <DesktopDatePicker
-            sx={{ fullWidth: true }}
-            variant="outlined"
-            size="small"
-            label="To Date"
-            value={formValues.toDate}
-            onChange={value =>
-              handleFormValues({
-                target: { name: "toDate", value: value }
-              })
-            }
-            renderInput={params => <TextField size="small" {...params} />}
-          />
+        <FormControl sx={{ mt: 2.6, ml: 2, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="To Date"
+              value={formValues.toDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "toDate", value: value }
+                })
+              }
+              renderInput={params => <TextField size="small" {...params} />}
+            />
 
-        </LocalizationProvider>
-      </FormControl>
+          </LocalizationProvider>
+        </FormControl>
 
-      <FormControl sx={{ m: 2.6, minWidth: 170, }}   >
-        <InputLabel>Select Employee</InputLabel>
-        <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
-          {compoffDetails.map((name) => (
-            <MenuItem key={name.id} value={name.employee_name_id}>
-              {name.employee_name_id}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
+        <FormControl sx={{ m: 2.6, minWidth: 170, }}   >
+          <InputLabel>Select Employee</InputLabel>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+            {compoffDetails.map((name) => (
+              <MenuItem key={name.id} value={name.employee_name_id}>
+                {name.employee_name_id}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
       </div>
-      <Box sx={{ height: 400, width: "100%", position: "relative", top: "78px", left: "40px" }}>
+      <Box sx={{
+        height: 400, width: "100%", position: "relative", top: "78px", left: "40px", "& .super-app-theme--header": {
+          backgroundColor: "#20ad96",
+        },
+      }}>
         <DataGrid
           components={{
             Toolbar: GridToolbar
