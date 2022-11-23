@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
-import CompoffService from "../CompoffService/CompoffService";
+import CompoffService from "../CompoffService";
 import LeaveService from "../../holidays/holidayservice";
 import { Toast } from "primereact/toast";
 import { ToastContext } from "../../../providers/ToastProvider";
@@ -91,7 +91,7 @@ export default function Availcompoff({ refreshTableData }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   const [compoffAvalied, setCompoffAvalied] = useState([]);
   const [holidays, setHolidays] = useState([]);
-
+  const [commentTouched, setCommentTouched] = useState(false);
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -304,10 +304,17 @@ export default function Availcompoff({ refreshTableData }) {
       summary: "Select Difffernt Date to apply!!!!"
     });
   };
+
+  const commentBlur  = ()=>{
+    setCommentTouched(true)
+  }
+  const name = formValues.comments.trim()==="";
+    const is =  name && commentTouched
   return (
     <>
       <Button
         variant="contained"
+
         sx={{ width: "5%" }}
         onClick={handleClickOpen}
         style={{
@@ -430,13 +437,16 @@ export default function Availcompoff({ refreshTableData }) {
                 name="comments"
                 value={formValues.comments}
                 onChange={handleFormvalues}
+                onBlur={commentBlur}
               />
               {formValues.comments === "" ? (
                 <p style={{ color: "red" }}>{formErrors.comments}</p>
               ) : (
                 ""
               )}
+              {is&&<p style={{color:"red"}}> Please Enter the comment</p>}
 
+              
               <DialogActions>
                 <Toast ref={toast} />
                 <Button

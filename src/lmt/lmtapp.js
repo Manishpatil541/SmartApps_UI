@@ -68,7 +68,7 @@ function LmtApp() {
           <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
           <Route path="leaveapproval" element={<Leaveapproval />} />
           <Route path="employeetimesheet" element={<Employeetimesheet />} />
-          <Route path=" ManagerForgotSwipe" element={<MForgotSwipe />} />
+          <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
           <Route path="leaveHistory" element={<LeaveHistory />} />
           <Route path="managerCompoff" element={<Manangercompoff />} />
         </Route>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import ForgotSwipeSevice from "../ForgotSwipeServices/ForgotSwipeSevice";
+import ForgotSwipeSevice from "../ForgotSwipeSevice";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -285,7 +285,7 @@ export default function MforgotSwipehistory() {
       <GridToolbarContainer>
         <GridToolbarQuickFilter
           placeholder="Search"
-          // className={styles.border}
+          style={{ position: "relative", bottom: "60px",left:"20px" }}
         />
 
         <GridToolbar style={{ position: "relative", right: "220px" }} />
@@ -295,7 +295,7 @@ export default function MforgotSwipehistory() {
   return (
     <div>
       <Box
-        sx={{ height: 400, width: "104%", position: "relative", top: "100px",right:"60px" }}
+        sx={{ height: 400, width: "98%", position: "relative", top: "180px",left:"20px" }}
       >
         <StripedDataGrid
           components={{
