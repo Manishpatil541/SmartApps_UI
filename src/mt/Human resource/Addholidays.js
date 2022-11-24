@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
 import {
@@ -23,16 +23,36 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+import { connect } from "react-redux";
+import Dynamic from "./dynamic";
 
 const leaveService = new HRService();
-function Addholiday() {
+function Addholiday({ user }) {
   const [Fromdate, setFormdate] = useState(null);
   const [holiday, setHoliday] = useState("");
   const [location, setLocation] = useState("");
   const [Leavedetails, setLeaveDetails] = React.useState([]);
-  // const [count,setCount]=React.useState(0);
+  const [profileDetail, setProfileDetail] = useState({});
 
-  const getList =()=> {
+
+  const getProfile = useCallback(() => {
+    if (user) {
+      leaveService
+        .getProfileDetails(user)
+        .then((response) => setProfileDetail(response))
+        .catch((err) => console.error(err));
+    }
+  }, [user]);
+
+  console.log('profileDetail',profileDetail)
+  let userRole = profileDetail.role
+
+  useEffect(() => {
+    getProfile();
+}, [getProfile]);
+
+
+  const getList = () => {
     leaveService
       .getHolidayDetails("api/holiday/")
       .then((res) => setLeaveDetails(res))
@@ -42,7 +62,7 @@ function Addholiday() {
     getList();
   }, []);
 
-  // console.log("fromdate", Fromdate);
+ 
   let newDate = moment(Fromdate).format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
@@ -93,13 +113,18 @@ function Addholiday() {
   };
   return (
     <div>
+
+      {
+        userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+          
+      
       <Card
         sx={{
           boxShadow: "5px 10px 18px #888888",
           width: "40%",
           position: "relative",
           left: "520px",
-          top:'50px'
+          top: '50px'
         }}
       >
         <Box
@@ -164,17 +189,7 @@ function Addholiday() {
             ))}
           </Select>
 
-          {/* <Typography>Select to view Clients</Typography>
-            <Select
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              name="Select Type"
-              label="Select Type"
-            //   value={SelectType}
-            //   onChange={(e) => setSelectType(e.target.value)}
-              required
-            /> */}
+
 
           <Button
             variant="outlined"
@@ -182,21 +197,21 @@ function Addholiday() {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              position:"relative",
-              left:"270px",
+              position: "relative",
+              left: "300px",
               width: "160px",
             }}
           >
             Add Holiday
           </Button>
         </Box>
-      </Card>
+      </Card>:''}
       <Box
         sx={{
           width: "100%",
           maxWidth: 1000,
           position: "relative",
-          left: "400px",
+          left: "435px",
           top: "100px",
           boxShadow: "5px 10px 18px #888888",
         }}
@@ -264,5 +279,14 @@ function Addholiday() {
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
 
-export default Addholiday;
+
+export default connect(mapStateToProps)(Addholiday);
+
+
+

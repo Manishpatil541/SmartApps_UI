@@ -8,9 +8,26 @@ const HeaderMT = () => {
   const navigate = useNavigate();
 
   const items = [
+    // {
+    //   label: " Consolidated Timesheet",
+    //   command: () => navigate("/mt/consolidated"),
+    // },
     {
-      label: " Consolidated Timesheet",
-      command: () => navigate("/mt/consolidated"),
+      label: "Consolidated",
+      items: [
+        {
+          label: " Consolidated Timesheet",
+
+          command: () => navigate("/mt/consolidated"),
+        },
+        {
+          label: "Consolidated Timesheet 1",
+
+          command: () => navigate("/mt/dynamic"),
+        },
+
+
+      ],
     },
     {
       label: "Holidays",
@@ -36,7 +53,7 @@ const HeaderMT = () => {
       label: "PaySlip UploadTemplate",
       command: () => navigate("/mt/import"),
     },
-    
+
     {
       label: "Policy",
       command: () => navigate("/mt/policy"),

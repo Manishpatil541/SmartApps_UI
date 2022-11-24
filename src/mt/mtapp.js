@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> 1c90abc88bb5121a3d46ef43f0f208eb3c8b27ed
 import {
   BrowserRouter as Router,
   Outlet,

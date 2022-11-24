@@ -62,7 +62,7 @@ function Policy({ user }) {
     }, [user]);
 
     let userRole = profileDetail.role
-    console.log(userRole)
+    console.log('userRole', userRole)
 
     useEffect(() => {
         getProfile();

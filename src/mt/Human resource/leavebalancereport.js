@@ -21,6 +21,7 @@ import styles from "../consolidated.module.css";
 import data from "./data";
 import { ValueService } from "ag-grid-community";
 import json from "./jsondata.json";
+import { getMonth } from "date-fns";
 
 const hrservice = new HRService();
 const initialValues = {
@@ -73,51 +74,65 @@ export default function LeaveBalanceReport() {
 
   // console.log('leaveBalanced',leaveBalanced);
  
-//  leaveBalanced.map((d) => {
-//     const   balance = leavedates.filter((v) => v.employee_id === d.employee_id);
-      
-//     const ad = balance.map((d)=>{
-//       let total =
-//         (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
+const leavedata=leavedates.map((d) => {
+  let total =
+    (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
+  return {
+    ...d,
+    total: total,
+  };
+});
 
-//         // console.log("total",total,d.associate_name,d.from_date,d.employee_name)
+console.log('leavedata',leavedata)
 
-//       return{
-//         employee_id:d.employee_id,
-//         name:d.associate_name,
-//         total:total
-//       }
-//   })
-      
-//   });
+const a  = leavedata.map((r)=>{
+  return r.employee_name
+})
 
-  const leaveDetailsData = React.useMemo(() => {
-    return leavedates.map((d) => {
-      let total =
-        (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
-      return {
-        ...d,
-        total: total,
-      };
-    });
-  }, [leavedates]);
+const result = leaveBalanced.filter((d)=>d.id===a)
 
-   leaveBalanced.map((d) => {
-    const balance = leaveDetailsData.filter((v) => v.employee_id === d.employee_id);
-    console.log('balance',balance)
-  });
+
   
-//  const approvedLeaves = React.useMemo(() => {
-//   let approvedSum = 0;
+ const a3 = leaveBalanced.map(t1 => ({...t1, ...leavedata.find(t2 => t2.employee_name === t1.id)}))
+//  console.log("asfdfaf",a3)
 
-//   for (let i = 0; i < leaveDetailsData.length; i++) {
-//       approvedSum += leaveDetailsData[i].total;
-//       // console.log("Approved Sum --,", approvedSum);
-//   }
-//   return approvedSum;
-// }, [leaveDetailsData]);
-// console.log(" approvedLeaves", approvedLeaves)
-console.log(" leaveDetailsData", leaveDetailsData)
+// var dt = new Date();
+
+// let current=dt.getMonth()
+// console.log('dt',current)
+
+// function toMonthName(monthNumber) {
+//   const date = new Date();
+//   date.setMonth(monthNumber - 1);
+
+//   // 👇️ using visitor's default locale
+//   return date.toLocaleString([], {
+//     month: 'long',
+//   });
+// }
+
+// console.log(toMonthName(1)); // 👉️ "January"
+// console.log(toMonthName(2)); // 👉️ "February"
+// console.log(toMonthName(3)); // 👉️ "March"
+
+const monthNames = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+const d = new Date();
+console.log("The current month is " + monthNames[d.getMonth()-7]);
+console.log("The current month is " + monthNames[d.getMonth()-6]);
+console.log("The current month is " + monthNames[d.getMonth()-5]);
+console.log("The current month is " + monthNames[d.getMonth()-4]);
+console.log("The current month is " + monthNames[d.getMonth()-3]);
+console.log("The current month is " + monthNames[d.getMonth()-2]);
+console.log("The current month is " + monthNames[d.getMonth()-1]);
+console.log("The current month is " + monthNames[d.getMonth()]);
+console.log("The current month is " + monthNames[d.getMonth()+1]);
+
+
+
+
  
   return (
     <div>
@@ -178,15 +193,15 @@ console.log(" leaveDetailsData", leaveDetailsData)
       <Box
         sx={{
           width: "100%",
-          maxWidth: 1000,
+          maxWidth: 1500,
           position: "relative",
-          left: "400px",
+          left:'200px',
           top: "100px",
           boxShadow: "5px 10px 18px #888888",
         }}
       >
         <TableContainer component={Paper}>
-          <Table sx={{ minWidth: 550 }} aria-label="simple table">
+          <Table sx={{ minWidth: 750 }} aria-label="simple table">
             <TableHead>
               <TableRow sx={{ backgroundColor: "#eceff1" }}>
                 <TableCell
@@ -231,10 +246,89 @@ console.log(" leaveDetailsData", leaveDetailsData)
                 >
                   DOJ
                 </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  April-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  may-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  June-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  July-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  July-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  August-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  September-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  October-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  Novemeber-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  December-2022
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  January-2023
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  February-2023
+                </TableCell>
+                <TableCell
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                >
+                  March-2023
+                </TableCell>
+
               </TableRow>
             </TableHead>
             <TableBody>
-              {leaveBalanced.map((balancereport) => {
+              {a3.map((balancereport) => {
                 return (
                   <TableRow>
                     <TableCell align="center">{balancereport.id}</TableCell>
@@ -254,7 +348,7 @@ console.log(" leaveDetailsData", leaveDetailsData)
                     <TableCell align="center">
                       {balancereport.date_of_joining}
                     </TableCell>
-                    {/* <TableCell align="center">{balancereport.date_of_birth}</TableCell> */}
+                    <TableCell align="center">{balancereport.total}</TableCell>
                   </TableRow>
                 );
               })}
