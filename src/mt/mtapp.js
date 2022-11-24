@@ -8,13 +8,13 @@ import {
 import CreateLeaves from '../lmt/leaves/leaveapplication'
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import Consolidated from "./Human resource/Consolidated";
-import Dynamic from './Human resource/dynamic'
 import Addholiday from './Human resource/Addholidays'
 import Payslip from './payslip_generate/Payslip'
 import HeaderMT from "./Home/Header";
 import ConfirmTrainee from "./Human resource/ConfirmTrainee";
 import Policy from "./policy/Policy"
 import LeaveBalanceReport from "./Human resource/leavebalancereport";
+import Dynamic from "./Human resource/dynamic";
 
 function Mtapp() {
   return (
