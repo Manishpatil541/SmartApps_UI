@@ -30,7 +30,7 @@ function MforgotSwipehistory({ user }) {
   const [managerForgotswipe, setMangerforgotswipe] = useState([]);
   const [manager_comments, setcomment] = useState("");
   const [formValues, setFormValues] = useState(initialValues);
-  const [searchField, setSearchField] = useState("");
+  const [profileDetails, setProfileDetails] = useState([]);
   const toast = useContext(ToastContext);
   let outime, outdate, intime, indate;
 
@@ -43,11 +43,19 @@ function MforgotSwipehistory({ user }) {
   if (formValues.toDate === null) {
     toDateConvert = ""
   }
+
+  useEffect(() => {
+    user && ForgotSwipeSevices
+      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+      .then((res) => setProfileDetails(res))
+      .catch((err) => console.error(err));
+
+  }, [])
   useEffect(() => {
     getList();
   }, [formValues]);
   function getList() {
-    ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}`)
+   user &&  ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
       .then(res => setMangerforgotswipe(res))
       .catch(err => console.error(err));
   }
@@ -324,13 +332,23 @@ function MforgotSwipehistory({ user }) {
   return (
     <div>
       <div className={styles.boxShadow}>
-        <TextField
+        {/* <TextField
           value={searchField}
           onChange={(e) => setSearchField(e.target.value)}
-          placeholder="Enter employee Id/Name" />
-        <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
+          placeholder="Enter employee Id/Name" /> */}
+        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+          <InputLabel>Select Employee</InputLabel>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+            {profileDetails.map((name) => (
+              <MenuItem key={name.id} value={name.username}>
+                {name.username}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{ minWidth: 170, }}  >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
             {options.swipe_type.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
@@ -351,7 +369,7 @@ function MforgotSwipehistory({ user }) {
                   target: { name: "fromDate", value: value }
                 })
               }
-              renderInput={params => <TextField size="small" {...params} />}
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
             />
 
           </LocalizationProvider>
@@ -370,22 +388,13 @@ function MforgotSwipehistory({ user }) {
                   target: { name: "toDate", value: value }
                 })
               }
-              renderInput={params => <TextField size="small" {...params} />}
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
             />
 
           </LocalizationProvider>
         </FormControl>
 
-        <FormControl sx={{ m: 1, minWidth: 170, }}   >
-          <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
-            {managerForgotswipe.map((name) => (
-              <MenuItem key={name.id} value={name.employee_name_id}>
-                {name.employee_name_id}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+
       </div>
       <Box
         sx={{
@@ -412,7 +421,7 @@ function MforgotSwipehistory({ user }) {
 }
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 

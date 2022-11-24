@@ -67,8 +67,8 @@ function Leavereports({ user }) {
   }
 
   useEffect(() => {
-    leaveService
-      .getProfileDetails(`api/profile/?reports_to=${user}`)
+    user && leaveService
+      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
       .then((res) => setProfileDetails(res))
       .catch((err) => console.error(err));
 
@@ -80,8 +80,8 @@ function Leavereports({ user }) {
   })
 
   function getList() {
-    leaveService
-      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}&employee_name=${id}`)
+   user && leaveService
+      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
   }
@@ -91,8 +91,8 @@ function Leavereports({ user }) {
   }, [formValues]);
 
   useEffect(() => {
-    leaveService
-      .getLeaveDetails(`api/leave_application/leave-availability/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}&employee_name=${id}`)
+   user &&  leaveService
+      .getLeaveDetails(`api/leave_application/leave-availability/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then((res) => setLeavesAvailable(res))
       .catch((err) => console.error(err));
   }, [formValues]);
@@ -235,15 +235,24 @@ function Leavereports({ user }) {
   return (
     <div>
       <div className={styles.boxShadow}>
-        <TextField
+        {/* <TextField
           name="searchField"
           value={formValues.searchField}
           onChange={handleFormValues}
-          placeholder="Enter employee Id/Name" />
-
-        <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
+          placeholder="Enter employee Id/Name" /> */}
+        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+          <InputLabel>Select Employee</InputLabel>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+            {profileDetails.map((name) => (
+              <MenuItem key={name.id} value={name.username}>
+                {name.username}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{   minWidth: 170, }}   >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
             {options.leave_status.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
@@ -264,7 +273,7 @@ function Leavereports({ user }) {
                   target: { name: "fromDate", value: value }
                 })
               }
-              renderInput={params => <TextField size="small" {...params} />}
+              renderInput={params => <TextField  style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
             />
 
           </LocalizationProvider>
@@ -283,22 +292,13 @@ function Leavereports({ user }) {
                   target: { name: "toDate", value: value }
                 })
               }
-              renderInput={params => <TextField size="small" {...params} />}
+              renderInput={params => <TextField  style={{ position: "relative", bottom: "8px", left: "6px" }}{...params} />}
             />
 
           </LocalizationProvider>
         </FormControl>
 
-        <FormControl sx={{ m: 1, minWidth: 170, }}   >
-          <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
-            {profileDetails.map((name) => (
-              <MenuItem key={name.id} value={name.username}>
-                {name.username}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+
       </div>
       <Box
         sx={{
@@ -325,7 +325,7 @@ function Leavereports({ user }) {
 }
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 

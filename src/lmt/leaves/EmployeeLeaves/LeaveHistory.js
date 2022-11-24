@@ -16,7 +16,7 @@ import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import classes from "../../home/Home.module.css"
 import { connect } from "react-redux";
- 
+
 
 
 const leaveService = new LeaveService();
@@ -25,18 +25,18 @@ function Appliedcompoffhistory({ user }) {
   // const { leaveDetailsData } = React.useContext(LeaveContext);
   const [leaveHistory, setLeaveHistory] = useState([])
 
-   function getList() {
-    leaveService
-      .getLeaveDetails(`api/leave_application/leave-history/?employee_name=${user}`)
+  function getList() {
+    user && leaveService
+      .getLeaveDetails(`api/leave_application/leave-history/?employee_name=${user.id}`)
       .then(res => setLeaveHistory(res))
       .catch(err => console.log(err))
   }
   useEffect(() => {
     getList();
-  }, [ ])
+  }, [])
 
-   
-   const cancelLeaveStatus = (id) => {
+
+  const cancelLeaveStatus = (id) => {
     leaveService.CancelLeavesHistory(id, "cancel_leave").then((_) => {
       toast.showError("Cancelled");
       getList();
@@ -195,9 +195,9 @@ function Appliedcompoffhistory({ user }) {
 
   return (
     <>
-      <Fullday refresh={getList}/>
+      <Fullday refresh={getList} />
       <div style={{ position: "relative", left: "180px", bottom: "37px" }}>
-        <HalfDay refresh={getList}/>
+        <HalfDay refresh={getList} />
       </div>
       <Box
         sx={{
@@ -226,7 +226,7 @@ function Appliedcompoffhistory({ user }) {
 
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 

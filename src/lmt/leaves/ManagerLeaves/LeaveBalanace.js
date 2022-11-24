@@ -146,7 +146,7 @@ const leaveService = new LeaveService();
 
   return (
     <div>
-      <TextField  
+      <TextField autoFocus={true}  sx={{display:"flex",justifyContent:"center",alignItems:"center"}}
         value={searchField}
         onChange={(e) => setSearchField(e.target.value)}
         placeholder="Enter employee Id/Name" />
@@ -175,7 +175,7 @@ const leaveService = new LeaveService();
 }
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 

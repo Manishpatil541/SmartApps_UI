@@ -78,4 +78,8 @@ export default class ForgotSwipeSevice {
         };
       });
   };
+
+  getProfileDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
 }

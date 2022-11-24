@@ -61,19 +61,19 @@ function Approvalleave({ user }) {
     toDateConvert = ""
   }
   function getList() {
-    leaveService
-      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}&employee_name=${id}`)
+    user && leaveService
+      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
   }
 
   useEffect(() => {
-    leaveService
-      .getProfileDetails(`api/profile/?reports_to=${user}`)
+    user && leaveService
+      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
       .then((res) => setProfileDetails(res))
       .catch((err) => console.error(err));
 
-  }, [ ])
+  }, [])
 
   const a = profileDetails.filter((d) => d.username === formValues.employee || d.username === formValues.searchField)
   const id = a.map((d) => {
@@ -84,15 +84,12 @@ function Approvalleave({ user }) {
     getList();
   }, [formValues]);
 
-
   useEffect(() => {
-    leaveService
-      .getLeaveDetails(`api/leave_application/leave-availability/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user}&employee_name=${id}`)
+    user && leaveService
+      .getLeaveDetails(`api/leave_application/leave-availability/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, [formValues]);
-
-
 
   const leaveDetailsData = mleavedetails.map((d) => {
     return {
@@ -118,8 +115,9 @@ function Approvalleave({ user }) {
       .then((_) => {
         setcomment("");
         getList();
+        toast.showSuccess("Approved Succssfull");
       });
-    toast.showSuccess("Approved Succssfull");
+     
   };
 
   const postManagercompoffcommentReject = (id) => {
@@ -132,8 +130,9 @@ function Approvalleave({ user }) {
       .then((_) => {
         setcomment("");
         getList();
+        toast.showError("Rejeted Succssfull");
       });
-    toast.showError("Rejeted Succssfull");
+    
   };
 
 
@@ -332,26 +331,36 @@ function Approvalleave({ user }) {
   return (
     <div>
       <div className={styles.boxShadow}>
-        <TextField
+        {/* <TextField
           name="searchField"
           value={formValues.searchField}
           onChange={handleFormValues}
-          placeholder="Enter employee Id/Name" />
-        <FormControl sx={{ m: 1, minWidth: 170, }}   >
+          placeholder="Enter employee Id/Name" /> */}
+
+        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+          <InputLabel>Select Employee</InputLabel>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+            {profileDetails.map((name) => (
+              <MenuItem key={name.id} value={name.username}>
+                {name.username}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{ minWidth: 170, }}   >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
             {options.leave_status.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
               </MenuItem>
             ))}
           </Select>
-
         </FormControl>
         <FormControl sx={{ mt: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <LocalizationProvider dateAdapter={AdapterDateFns} >
             <DesktopDatePicker
-              sx={{ fullWidth: true }}
+              sx={{ fullWidth: true, }}
               variant="outlined"
               size="small"
               label="From Date"
@@ -361,13 +370,12 @@ function Approvalleave({ user }) {
                   target: { name: "fromDate", value: value }
                 })
               }
-              renderInput={params => <TextField size="small" {...params} />}
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}   {...params} />}
             />
-
           </LocalizationProvider>
         </FormControl>
 
-        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
+        <FormControl sx={{ mt: 1, ml: 1, minWidth: 150, }}   >
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
               sx={{ fullWidth: true }}
@@ -380,21 +388,9 @@ function Approvalleave({ user }) {
                   target: { name: "toDate", value: value }
                 })
               }
-              renderInput={params => <TextField size="small" {...params} />}
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
             />
-
           </LocalizationProvider>
-        </FormControl>
-
-        <FormControl sx={{ m: 1, minWidth: 170, }}   >
-          <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
-            {profileDetails.map((name) => (
-              <MenuItem key={name.id} value={name.username}>
-                {name.username}
-              </MenuItem>
-            ))}
-          </Select>
         </FormControl>
       </div>
       <Box
@@ -424,7 +420,7 @@ function Approvalleave({ user }) {
 
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 

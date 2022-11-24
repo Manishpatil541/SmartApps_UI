@@ -25,11 +25,10 @@ function EmpolyeeSearch() {
 
 
   const result = empolyeeSearch.filter((user) => user.username.startsWith(searchField) || user.id == searchField)
-
  
   return (
 
-    <div style={{position:"relative",left:"700px",top:"40px"}}>
+    <div style={{position:"absolute",top:"80px", left:"100px"}}>
       <h1>Employee Search</h1>
       <TextField label="search" onChange={handleChange} value={searchField} autoFocus={true} />
       <IconButton
@@ -39,6 +38,8 @@ function EmpolyeeSearch() {
         <HighlightOffIcon color="error" />
 
       </IconButton>
+      
+ {result.length===0?<p style={{color:"red",position:"absolute",top:"120px"}}>please enter the valid Name or ID</p>:''}
 
       {searchField === "" ? "" : <div className={classes.card}>
         {result.map((re) => {
