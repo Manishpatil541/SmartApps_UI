@@ -18,8 +18,8 @@ function Applycompoffhistory({ user }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   const toast = useContext(ToastContext);
   function getList() {
-    compoffService
-      .getCompoffDetails(`api/comp_off/apply_compoff/?employee_name=${user}`)
+   user &&  compoffService
+      .getCompoffDetails(`api/comp_off/applied_compoff_history/?employee_name=${user.id}`)
       .then(data => setCompoffDetails(data))
       .catch(err => console.error(err));
   }
@@ -28,9 +28,7 @@ function Applycompoffhistory({ user }) {
     getList();
   }, []);
 
-  console.log(compOffDetails)
-
-  const data = compOffDetails.map(compOffDetail => {
+   const data = compOffDetails.map(compOffDetail => {
     const days = [
       "Sunday",
       "Monday",
@@ -72,54 +70,62 @@ function Applycompoffhistory({ user }) {
       headerName: "ID",
       width: 100,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "from_date",
       headerName: "From Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "to_date",
       headerName: "To Date",
-      width: 140
+      width: 140,
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "leave_type",
       headerName: "Leave Type",
       width: 150,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "total_leaves",
       headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "level1_approve_or_reject_by",
       headerName: "Approve/Rejected By",
       width: 210,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "level1_compoffc_status",
       headerName: "Compoff Status",
       width: 180,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "date_of_expiry",
       headerName: "Date of Expiry",
       width: 180,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "leave_collapsed",
@@ -127,6 +133,7 @@ function Applycompoffhistory({ user }) {
       width: 180,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const from_date = cellvalues.row.from_date;
 
@@ -147,9 +154,9 @@ function Applycompoffhistory({ user }) {
       field: "comment",
       headerName: "Comments",
       width: 150,
-
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -158,6 +165,7 @@ function Applycompoffhistory({ user }) {
       width: 120,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const compoffc_status = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
@@ -218,6 +226,9 @@ function Applycompoffhistory({ user }) {
           width: "100%",
           position: "relative",
           top: "40px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
 
         }}
       >
@@ -236,7 +247,7 @@ function Applycompoffhistory({ user }) {
 
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 

@@ -10,14 +10,14 @@ import { gridClasses } from "@mui/x-data-grid";
 import { connect } from "react-redux";
 const compoffservice = new CompoffService();
 let toast = "";
- 
 
- function Availedcompoffhistory({ refreshTableData,user }) {
+
+function Availedcompoffhistory({ refreshTableData, user }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   toast = useContext(ToastContext);
   function getList() {
-    compoffservice
-      .getCompoffavaliedlDetails(`api/comp_off/avail_compoff/?employee_name=${user}`)
+    user && compoffservice
+      .getCompoffavaliedlDetails(`api/comp_off/availed_compff_history/?employee_name=${user.id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
@@ -25,7 +25,7 @@ let toast = "";
     getList();
   }, []);
 
- 
+
 
   const data = compOffDetails.map(compOffDetail => {
     let d = new Date(compOffDetail.from_date);
@@ -57,49 +57,56 @@ let toast = "";
       headerName: "ID",
       width: 100,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "from_date",
       headerName: "From Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "to_date",
       headerName: "To Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "leave_type",
       headerName: "Leave Type",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "total_leaves",
       headerName: "Total Leaves",
       width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "level1_approve_or_reject_by",
       headerName: "Approve/Rejected By",
       width: 210,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "level1_compoffc_status",
       headerName: "Compoff Status",
       width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -107,7 +114,8 @@ let toast = "";
       headerName: "Comments",
       width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "Action",
@@ -115,6 +123,7 @@ let toast = "";
       width: 200,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const compoffc_status = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
@@ -164,16 +173,20 @@ let toast = "";
   return (
     <>
       <Availcompoff refreshTableData={getList} />
-      <div style={{ position: "relative", top: "80px" }}> 
+      <div style={{ position: "relative", top: "80px" }}>
         <>
-          <Box sx={{ height: 500, width: "100%" }}>
+          <Box sx={{
+            height: 500, width: "100%", "& .super-app-theme--header": {
+              backgroundColor: "#20ad96",
+            },
+          }}>
             <DataGrid
               rows={data}
               columns={columns}
               pageSize={8}
               rowsPerPageOptions={[5]}
               components={{ Toolbar: GridToolbar }}
-               
+
             />
           </Box>
         </>
@@ -183,7 +196,7 @@ let toast = "";
 }
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 

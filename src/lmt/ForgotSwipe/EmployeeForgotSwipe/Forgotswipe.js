@@ -31,7 +31,7 @@ function Swipe({ user }) {
     getList();
   }, []);
   function getList() {
-    ForgotSwipeSevices.getfotgotswipe(`api/forget_swipe/Forget_swipe/?employee_name=${user}`)
+  user &&   ForgotSwipeSevices.getfotgotswipe(`api/forget_swipe/Forget_swipe/?employee_name=${user.id}`)
       .then(res => setForgotswipe(res))
       .catch(err => console.error(err));
   }
@@ -83,19 +83,14 @@ function Swipe({ user }) {
   };
 
   const columns = [
-    {
-      field: "id",
-      headerName: "ID",
-      width: 100,
-      headerAlign: "center",
-      align: "center"
-    },
+     
     {
       field: "swipe_type",
       headerName: "Swipe Type",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -103,56 +98,64 @@ function Swipe({ user }) {
       headerName: "In Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "intime",
       headerName: "In Time",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "outdate",
       headerName: "Out Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "outime",
       headerName: "Out Time",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "user_comment",
       headerName: "User Comment",
-      width: 140,
+      width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "status",
       headerName: "Status",
-      width: 140,
+      width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "manager_comment",
       headerName: " Manager Comment",
-      width: 140,
+      width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "Action",
       headerName: " Action",
-      width: 140,
+      width: 178,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
 
       renderCell: cellvalues => {
         const status = cellvalues.row.status;
@@ -227,7 +230,10 @@ function Swipe({ user }) {
           width: "90%",
           position: "relative",
           top: "90px",
-          left: "80px"
+          left: "80px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
 
         }}
       >
@@ -248,7 +254,7 @@ function Swipe({ user }) {
 
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 

@@ -14,6 +14,8 @@ import { gridClasses } from "@mui/x-data-grid";
 import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import moment from "moment";
+import styles from "../../Compoff/ManagerCompoff.module.css";
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 const initialValues =
 {
@@ -21,25 +23,44 @@ const initialValues =
   fromDate: null,
   toDate: null,
   searchField: "",
-  employee:""
+  employee: ""
 
 };
 function MforgotSwipehistory({ user }) {
   const [managerForgotswipe, setMangerforgotswipe] = useState([]);
   const [manager_comments, setcomment] = useState("");
   const [formValues, setFormValues] = useState(initialValues);
-  const [searchField, setSearchField] = useState("");
+  const [profileDetails, setProfileDetails] = useState([]);
   const toast = useContext(ToastContext);
   let outime, outdate, intime, indate;
+
+  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
+  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+
+  if (formValues.fromDate === null) {
+    fromDateConvert = ""
+  }
+  if (formValues.toDate === null) {
+    toDateConvert = ""
+  }
+
+  useEffect(() => {
+    user && ForgotSwipeSevices
+      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+      .then((res) => setProfileDetails(res))
+      .catch((err) => console.error(err));
+
+  }, [])
   useEffect(() => {
     getList();
-  }, []);
+  }, [formValues]);
   function getList() {
-    ForgotSwipeSevices.getfotgotswipe(`api/forget_swipe/Forget_swipe/?employee_name__reports_to=${user}`)
+   user &&  ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
       .then(res => setMangerforgotswipe(res))
       .catch(err => console.error(err));
   }
 
+  console.log(managerForgotswipe)
   const [options, setOptions] = useState({
     swipe_type: { choices: [] },
   });
@@ -125,6 +146,7 @@ function MforgotSwipehistory({ user }) {
       "approve_missed_swipe"
     ).then(_ => {
       toast.showSuccess("Approved Succssfull");
+      getList();
     });
   };
 
@@ -139,6 +161,7 @@ function MforgotSwipehistory({ user }) {
       "reject_missed_swipe"
     ).then(_ => {
       toast.showSuccess("Approved Succssfull");
+      getList();
     });
   };
   const columns = [
@@ -147,7 +170,8 @@ function MforgotSwipehistory({ user }) {
       headerName: "ID",
       width: 100,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -155,14 +179,16 @@ function MforgotSwipehistory({ user }) {
       headerName: "Employee name",
       width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "swipe_type",
       headerName: "Swipe Type",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -170,42 +196,48 @@ function MforgotSwipehistory({ user }) {
       headerName: "In Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "intime",
       headerName: "In Time",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "outdate",
       headerName: "Out Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "outime",
       headerName: "Out Time",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "user_comment",
       headerName: "User Comment",
       width: 180,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "status",
       headerName: "Status",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "manager_comment",
@@ -213,6 +245,7 @@ function MforgotSwipehistory({ user }) {
       width: 200,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const status = cellvalues.row.status;
 
@@ -236,6 +269,7 @@ function MforgotSwipehistory({ user }) {
       width: 140,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.status;
         const id = cellvalues.row.id;
@@ -272,6 +306,15 @@ function MforgotSwipehistory({ user }) {
             />
           );
         }
+        if (value === "Approved") {
+          return (
+            <Chip
+              label="Approved "
+              variant="outlined"
+              sx={{ border: "1px solid green", color: "green" }}
+            />
+          );
+        }
         if (value === "Canceled") {
           return (
             <Chip
@@ -288,14 +331,24 @@ function MforgotSwipehistory({ user }) {
 
   return (
     <div>
-      <div style={{ position: "relative", left: "40px", top: "80px" , }}>
-        <TextField
+      <div className={styles.boxShadow}>
+        {/* <TextField
           value={searchField}
           onChange={(e) => setSearchField(e.target.value)}
-          placeholder="Enter employee Id/Name" />
-        <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
+          placeholder="Enter employee Id/Name" /> */}
+        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+          <InputLabel>Select Employee</InputLabel>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+            {profileDetails.map((name) => (
+              <MenuItem key={name.id} value={name.username}>
+                {name.username}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{ minWidth: 170, }}  >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
             {options.swipe_type.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
@@ -304,56 +357,53 @@ function MforgotSwipehistory({ user }) {
           </Select>
         </FormControl>
         <FormControl sx={{ mt: 1, minWidth: 170, }}   >
-        <LocalizationProvider dateAdapter={AdapterDateFns}>
-          <DesktopDatePicker
-            sx={{ fullWidth: true }}
-            variant="outlined"
-            size="small"
-            label="From Date"
-            value={formValues.fromDate}
-            onChange={value =>
-              handleFormValues({
-                target: { name: "fromDate", value: value }
-              })
-            }
-            renderInput={params => <TextField size="small" {...params} />}
-          />
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="From Date"
+              value={formValues.fromDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "fromDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
+            />
 
-        </LocalizationProvider>
-      </FormControl>
+          </LocalizationProvider>
+        </FormControl>
 
-      <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
-        <LocalizationProvider dateAdapter={AdapterDateFns}>
-          <DesktopDatePicker
-            sx={{ fullWidth: true }}
-            variant="outlined"
-            size="small"
-            label="To Date"
-            value={formValues.toDate}
-            onChange={value =>
-              handleFormValues({
-                target: { name: "toDate", value: value }
-              })
-            }
-            renderInput={params => <TextField size="small" {...params} />}
-          />
+        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="To Date"
+              value={formValues.toDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "toDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
+            />
 
-        </LocalizationProvider>
-      </FormControl>
+          </LocalizationProvider>
+        </FormControl>
 
-      <FormControl sx={{ m: 1, minWidth: 170, }}   >
-        <InputLabel>Select Employee</InputLabel>
-        <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
-          {managerForgotswipe.map((name) => (
-            <MenuItem key={name.id} value={name.employee_name_id}>
-              {name.employee_name_id}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
+
       </div>
       <Box
-        sx={{ height: 400, width: "98%", position: "relative", top: "120px", left: "20px" }}
+        sx={{
+          height: 400, width: "98%", position: "relative", top: "120px",
+          left: "20px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
+        }}
       >
         <DataGrid
           components={{
@@ -371,7 +421,7 @@ function MforgotSwipehistory({ user }) {
 }
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 

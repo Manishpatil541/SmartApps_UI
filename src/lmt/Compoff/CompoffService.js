@@ -101,4 +101,8 @@ export default class CompoffService {
         };
       });
   };
+
+  getProfileDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
 }

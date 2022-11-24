@@ -12,6 +12,7 @@ import { availablecontext } from "../EmployeeLeaves/LeaveAvailability";
 import classes from '../../home/Home.module.css';
 import { connect } from "react-redux";
 
+
 const leaveService = new LeaveService();
   function Leavebalance({user}) {
   const [mleavedetails, setMLeavedetails] = useState([]);
@@ -145,7 +146,7 @@ const leaveService = new LeaveService();
 
   return (
     <div>
-      <TextField  
+      <TextField autoFocus={true}  sx={{display:"flex",justifyContent:"center",alignItems:"center"}}
         value={searchField}
         onChange={(e) => setSearchField(e.target.value)}
         placeholder="Enter employee Id/Name" />
@@ -174,7 +175,7 @@ const leaveService = new LeaveService();
 }
 const mapStateToProps = (state) => {
   return {
-    user: state.user.id,
+    user: state.user,
   };
 };
 
