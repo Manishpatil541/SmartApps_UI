@@ -48,6 +48,7 @@ import HeaderLMT from "../lmt/home/header";
 import Swipe from "./ForgotSwipe/EmployeeForgotSwipe/Forgotswipe";
 import MForgotSwipe from "./ForgotSwipe/ManagerForgotSwipe/ManagerSwipeApproval";
  import Leaveapproval from "./leaves/ManagerLeaves/LeavesTabPage"
+import Birthday from "./EmployeeSearch/Birthday";
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -73,6 +74,7 @@ function LmtApp() {
           <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
           <Route path="leaveHistory" element={<LeaveHistory />} />
           <Route path="managerCompoff" element={<Manangercompoff />} />
+          <Route path="date" element={<Birthday />} />
         </Route>
       </Routes>
     </ScopedCssBaseline>

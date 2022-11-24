@@ -3,6 +3,7 @@ import EmployeeSearchService from "./EmployeeSearchService";
 import { Select, Typography, Box, TextField, IconButton, Autocomplete } from "@mui/material";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import classes from "./Employee.module.css";
+ 
 
 const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
@@ -22,8 +23,6 @@ function EmpolyeeSearch() {
   const handleChange = e => {
     setSearchField(e.target.value);
   };
-
-
   const result = empolyeeSearch.filter((user) => user.username.startsWith(searchField) || user.id == searchField)
  
   return (
@@ -56,7 +55,7 @@ function EmpolyeeSearch() {
         })}
       </div>}
 
-       
+        
     </div>
   );
 }

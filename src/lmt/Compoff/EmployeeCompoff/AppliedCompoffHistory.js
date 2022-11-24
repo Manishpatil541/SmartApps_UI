@@ -3,7 +3,8 @@ import { ToastContext } from "../../../providers/ToastProvider";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import Box from "@mui/material/Box";
-import { DataGrid, GridToolbar, GridToolbarContainer, GridToolbarExport, GridToolbarColumnsButton, GridToolbarFilterButton } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar, GridToolbarContainer, GridToolbarExport,    } from "@mui/x-data-grid";
+
 import Applycompoff from "./ApplyCompoff"
 import CompoffService from "../CompoffService";
 import moment from "moment";
@@ -18,7 +19,7 @@ function Applycompoffhistory({ user }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   const toast = useContext(ToastContext);
   function getList() {
-   user &&  compoffService
+    user && compoffService
       .getCompoffDetails(`api/comp_off/applied_compoff_history/?employee_name=${user.id}`)
       .then(data => setCompoffDetails(data))
       .catch(err => console.error(err));
@@ -28,7 +29,7 @@ function Applycompoffhistory({ user }) {
     getList();
   }, []);
 
-   const data = compOffDetails.map(compOffDetail => {
+  const data = compOffDetails.map(compOffDetail => {
     const days = [
       "Sunday",
       "Monday",
@@ -232,6 +233,9 @@ function Applycompoffhistory({ user }) {
 
         }}
       >
+         
+        />
+
         <DataGrid
           rows={data}
           columns={columns}
@@ -241,6 +245,8 @@ function Applycompoffhistory({ user }) {
 
         />
       </Box>
+
+      
     </>
   );
 }

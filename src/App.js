@@ -65,6 +65,8 @@ function App() {
                 <Route exact path="/pmt/*" element={<PmtApp />} />
                 <Route exact path="/lmt/*" element={<LmtApp />} />
                 <Route exact path="/mt/*" element={<Mtapp />} />
+
+            
               </Route>
             </Routes>
           </UserProvider>
