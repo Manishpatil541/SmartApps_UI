@@ -167,7 +167,8 @@ function Availedcompoffhistory({ refreshTableData, user }) {
           );
         }
       }
-    }
+    },
+     
   ];
 
   return (

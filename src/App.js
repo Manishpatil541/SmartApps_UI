@@ -38,10 +38,11 @@ import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
 import LmtApp from "./lmt/lmtapp";
 import Mtapp from "./mt/mtapp";
+import Birthday from "./lmt/EmployeeSearch/Birthday";
 
 function App() {
   return (
-    <>
+    <> 
       <Provider store={store}>
         <ToastProvider>
           <UserProvider>
@@ -66,12 +67,14 @@ function App() {
                 <Route exact path="/lmt/*" element={<LmtApp />} />
                 <Route exact path="/mt/*" element={<Mtapp />} />
 
-            
+             
               </Route>
             </Routes>
           </UserProvider>
         </ToastProvider>
       </Provider>
+      
+      {/* <Birthday /> */}
     </>
   );
 }
