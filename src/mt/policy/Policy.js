@@ -5,6 +5,7 @@ import {
     Card,
     Select,
     TextField,
+    Typography,
 } from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import Button from "@mui/material/Button";
@@ -23,6 +24,8 @@ import Paper from "@mui/material/Paper";
 import DocViewer, { DocViewerRenderers } from "@cyntler/react-doc-viewer";
 import Grid from '@mui/material/Grid';
 import { connect } from "react-redux";
+import FormControl from '@mui/material/FormControl';
+import InputLabel from '@mui/material/InputLabel';
 
 const policyservice = new PolicyService();
 
@@ -203,44 +206,61 @@ function Policy({ user }) {
                                     fontWeight: "600",
                                 }}
                             /></Grid>
+                        {/* <FormControl fullWidth> */}
                         <TextField
                             label="Policy Name"
                             value={policyName}
                             onChange={(e) => setPolicyName(e.target.value)}
                         />
-                        <Select name="user_type"
-                            label="User Type"
-                            value={userType}
-                            onChange={e => setUserType(e.target.value)}
-                        >
-                            {options.user_type.choices.map((name) => (
-                                <MenuItem key={name.value} value={name.value}>
-                                    {name.display_name}
-                                </MenuItem>
-                            ))}
-                        </Select>
-                        <Select name="staus"
-                            label="Status"
-                            value={status}
-                            onChange={e => setStatus(e.target.value)}
-                        >
-                            {options.status.choices.map((name) => (
-                                <MenuItem key={name.value} value={name.value}>
-                                    {name.display_name}
-                                </MenuItem>
-                            ))}
-                        </Select>
-                        <Select name="created_by"
-                            label="Created By"
-                            value={createdby}
-                            onChange={e => setCreatedBy(e.target.value)}
-                        >
-                            {options.created_by.choices.map((name) => (
-                                <MenuItem key={name.value} value={name.value}>
-                                    {name.display_name}
-                                </MenuItem>
-                            ))}
-                        </Select>
+                        <FormControl fullWidth>
+                            <InputLabel id="demo-simple-select-label">User Type</InputLabel>
+                            <Select
+                                labelId="demo-simple-select-label"
+                                id="demo-simple-select"
+                                label="User Type"
+                                value={userType}
+                                onChange={e => setUserType(e.target.value)}
+                            >
+                                {options.user_type.choices.map((name) => (
+                                    <MenuItem key={name.value} value={name.value}>
+                                        {name.display_name}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
+
+                        <FormControl fullWidth>
+                            <InputLabel id="demo-simple-select-label">Status</InputLabel>
+                            <Select
+                                labelId="demo-simple-select-label"
+                                id="demo-simple-select"
+                                label="Status"
+                                value={status}
+                                onChange={e => setStatus(e.target.value)}
+                            >
+                                {options.status.choices.map((name) => (
+                                    <MenuItem key={name.value} value={name.value}>
+                                        {name.display_name}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
+                        <FormControl fullWidth>
+                            <InputLabel id="demo-simple-select-label">Created By</InputLabel>
+                            <Select
+                                labelId="demo-simple-select-label"
+                                id="demo-simple-select"
+                                label="Created By"
+                                value={createdby}
+                                onChange={e => setCreatedBy(e.target.value)}
+                            >
+                                {options.created_by.choices.map((name) => (
+                                    <MenuItem key={name.value} value={name.value}>
+                                        {name.display_name}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
                         <input
                             type="file"
                             name="file_path"
@@ -249,12 +269,14 @@ function Policy({ user }) {
                                 application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/html"
                             onChange={handleOnChange}
                         />
-                        <label htmlFor="icon-button-photo">
-                            Upload Files
-                            <IconButton color="primary" component="span">
-                                <UploadFileIcon />
-                            </IconButton>
-                        </label>
+                        <FormControl >
+                            <label htmlFor="icon-button-photo" style={{ justifyContent: "center", margin: "auto" }}>
+                                Upload Files
+                                <IconButton color="primary" component="span">
+                                    <UploadFileIcon />
+                                </IconButton>
+                            </label>
+                        </FormControl>
                         <Grid
                             container
                             direction="row"
@@ -273,6 +295,8 @@ function Policy({ user }) {
                                     width: "320px",
                                     fontSize: "20px",
                                     fontWeight: "550",
+                                    justifyContent: "center",
+                                    margin: "auto"
                                 }}
                             >
                                 Add Policy
@@ -289,7 +313,7 @@ function Policy({ user }) {
                 }}
             >
                 <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 550, justifyContent: "center" }} aria-label="simple table">
+                    <Table sx={{ minWidth: 550, justifyContent: "center", margin: "auto" }} aria-label="simple table">
                         <TableHead>
                             <TableRow sx={{ backgroundColor: "#eceff1" }}>
                                 <TableCell

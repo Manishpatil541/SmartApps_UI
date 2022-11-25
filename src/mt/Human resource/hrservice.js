@@ -92,4 +92,8 @@ export default class HRService {
     });
   };
 
+  getProfileDetails = (user) => {
+    return axios.get(`api/profile/${user.id}`).then((res) => res.data);
+  };
+
 }
