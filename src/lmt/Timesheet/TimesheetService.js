@@ -1,7 +1,6 @@
-import axios from "../../axiosInstance"
+import axios from "../../axiosInstance";
 
 export default class LeaveService {
-
   getLeaveDetails = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
@@ -12,7 +11,7 @@ export default class LeaveService {
   //   });
   // };
 
-  getTimesheet = (params ) => {
+  getTimesheet = (params) => {
     return axios.get(`${params}`).then((res) => {
       return res.data;
     });
@@ -28,9 +27,18 @@ export default class LeaveService {
     return axios.get(`api/holiday/`).then((res) => res.data);
   };
 
-  getCompoffavaliedlDetails = (data) => {
+  // getCompoffavaliedlDetails = (data) => {
+  //   return axios
+  //     .get("api/comp_off/availed_compff_history/", data)
+  //     .then((res) => {
+  //       return res.data;
+  //     });
+  // };
+
+  getCompoffavaliedlDetails = (params) => {
     return axios
-      .get("api/comp_off/availed_compff_history/", data).then((res) => {
+    .get(`${params}`)
+      .then((res) => {
         return res.data;
       });
   };
@@ -63,5 +71,4 @@ export default class LeaveService {
       return res.data;
     });
   };
-
 }
