@@ -80,36 +80,24 @@ function Compoffavailability({ refreshCompoffavailability, user }) {
   ];
 
   return (
-    <div>
-      <Chip
-        label=" Compoff Availability"
-        variant="outlined"
-        style={{
-          marginLeft: "40%",
-          width: "270px",
-          marginBottom: "10px",
-          fontSize: "20px",
-          fontWeight: "600"
+    <>
+      <Box
+        sx={{
+          height: 400, width: "100%", position: "relative", top: "78px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
         }}
-      />
-      <>
-        <Box
-          sx={{
-            height: 400, width: "100%", position: "relative", top: "78px",
-            "& .super-app-theme--header": {
-              backgroundColor: "#20ad96",
-            },
-          }}
-        >
-          <DataGrid
-            rows={data}
-            columns={columns}
-            components={{ Toolbar: GridToolbar }}
-            rowsPerPageOptions={[]}
-          />
-        </Box>
-      </>
-    </div>
+      >
+        <DataGrid
+          rows={data}
+          columns={columns}
+          components={{ Toolbar: GridToolbar }}
+          rowsPerPageOptions={[]}
+        />
+      </Box>
+    </>
+
   );
 }
 const mapStateToProps = (state) => {
