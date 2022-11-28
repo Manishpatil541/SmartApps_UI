@@ -6,8 +6,14 @@ export default class LeaveService {
     return axios.get(`${params}`).then((res) => res.data);
   };
 
-  getTimesheet = (data) => {
-    return axios.get("api/timesheet/Apply_Timesheet/", data).then((res) => {
+  // getTimesheet = (data) => {
+  //   return axios.get("api/timesheet/Apply_Timesheet/", data).then((res) => {
+  //     return res.data;
+  //   });
+  // };
+
+  getTimesheet = (params ) => {
+    return axios.get(`${params}`).then((res) => {
       return res.data;
     });
   };

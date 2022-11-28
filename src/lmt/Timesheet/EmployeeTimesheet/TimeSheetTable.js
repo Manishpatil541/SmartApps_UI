@@ -21,10 +21,11 @@ import LeaveService from "../TimesheetService";
 import { OutlinedInput } from "@mui/material";
 import { ToastContext } from "../../../providers/ToastProvider";
 import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
+import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
 
-export default function TimeSheetTable() {
+ function TimeSheetTable({user}) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
@@ -120,7 +121,7 @@ export default function TimeSheetTable() {
     },
   ];
   const [formValues, setFormValues] = useState(INITIALDATA);
-  console.log(mondayDt)
+  console.log(formValues)
   const [options, setOptions] = useState({
     project_id: { choices: [] },
     project_code_assign_id: { choices: [] },
@@ -180,8 +181,8 @@ export default function TimeSheetTable() {
   };
 
   const getTimesheet = () => {
-    leaveService
-      .getTimesheet()
+    user && leaveService
+      .getTimesheet( `api/timesheet/Apply_Timesheet/?employee_name=${user.id}`)
       .then(
         (data) =>
           data && data.length > 0 && setFormValues(handleFilterDate(data))
@@ -1597,3 +1598,11 @@ export default function TimeSheetTable() {
     </Box>
   );
 }
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(TimeSheetTable);
