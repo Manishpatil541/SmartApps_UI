@@ -10,7 +10,7 @@ import {
 import MenuItem from "@mui/material/MenuItem";
 import Button from "@mui/material/Button";
 import PolicyService from "./policyservice";
-import IconButton from '@material-ui/core/IconButton';
+import IconButton from '@mui/material/IconButton';
 import UploadFileIcon from '@mui/icons-material/UploadFile';
 import Modal from '@mui/material/Modal';
 import FormData from 'form-data';
@@ -127,9 +127,12 @@ function Policy({ user }) {
             .then((res) => setPolicyDetails(res))
             .catch((err) => console.error(err));
     }
+    console.log(policyDetails)
+
     useEffect(() => {
         getPolicyList();
     }, []);
+
 
     const handleViewDoc = (filepath) => {
         setSelectedUri(filepath);
@@ -386,6 +389,7 @@ function Policy({ user }) {
                                                         // right: "200px",
                                                         left: "650px",
                                                         justifyContent: "center",
+                                                        margin: "auto",
                                                         top: "10px",
                                                         bottom: "10px",
                                                         boxShadow: "5px 10px 18px #888888",

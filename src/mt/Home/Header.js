@@ -60,6 +60,11 @@ const HeaderMT = () => {
     },
 
     {
+      label: "Add User",
+      command: () => navigate("/mt/users"),
+    },
+
+    {
       label: "Profile",
       items: [
         {

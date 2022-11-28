@@ -15,8 +15,10 @@ import HeaderMT from "./Home/Header";
 import LeaveBalanceReport from "./Human resource/leavebalancereport";
 import ConfirmTrainee from "./Human resource/ConfirmTrainee";
 import TimeSheetSettings from "./timesheetSettings/TimeSheetSettings";
-import Policy from "./policy/Policy"
-import UploadTemplate from "./upload_payslip/upload_template"
+import Policy from "./policy/Policy";
+import UploadTemplate from "./upload_payslip/upload_template";
+import User from "./users/user";
+import AddUser from "./users/adduser"
 
 function Mtapp() {
   return (
@@ -40,6 +42,8 @@ function Mtapp() {
           <Route path="payslip" element={<Payslip />} />
           <Route path="import" element={<UploadTemplate />} />
           <Route path="policy" element={<Policy />} />
+          <Route path="users" element={<User />} />
+          <Route path="adduser" element={<AddUser />} />
 
         </Route>
       </Routes>
