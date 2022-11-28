@@ -15,11 +15,11 @@ import { TextareaAutosize, TextField, Typography } from "@mui/material";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import LeaveService from "./leaveservice";
+import LeaveService from "../leaveservice";
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
-import { ToastContext } from "../../providers/ToastProvider";
+import { ToastContext } from "../../../providers/ToastProvider";
 import { useContext } from "react";
 import { LeaveContext } from "./LeaveProvider";
 import { Toast } from "primereact/toast";
@@ -109,7 +109,7 @@ const DEFAULT_ERROR_VALUES = {
   formError: "",
 };
 const leaveService = new LeaveService();
-export default function HalfDay() {
+export default function HalfDay({refresh}) {
   const [open, setOpen] = React.useState(false);
   const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
   const toast = useContext(ToastContext);
@@ -141,8 +141,7 @@ export default function HalfDay() {
 
   let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
   let newDate1 = moment(formik.values.toDate).format("YYYY-MM-DD");
-
-  console.log(formik.errors);
+ 
 
   const { getLeaveDetails: refreshLeaveDetails } =
     React.useContext(LeaveContext);
@@ -276,7 +275,7 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
           .postLeaveDetails(data)
           .then((_) => {
             setOpen("");
-            refreshLeaveDetails();
+            refresh();
             formik.resetForm();
             setFormValues(DEFAULT_FORM_VALUES);
             toast.showSuccess("Halfday Leave Applied Succssfully");

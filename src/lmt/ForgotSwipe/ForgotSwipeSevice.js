@@ -21,12 +21,15 @@ export default class ForgotSwipeSevice {
       return res.data;
     });
   };
-  getfotgotswipe = data => {
-    return axios.get("api/forget_swipe/Forget_swipe/", data).then(res => {
-      return res.data;
-    });
-  };
+  
 
+  getfotgotswipe = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+  
+  getfotgotswipeManager = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
   patchManagercomment = (id, data) => {
     return axios
       .patch(`api/forget_swipe/Forget_swipe/${id}/`, data)
@@ -74,5 +77,9 @@ export default class ForgotSwipeSevice {
           default: response.data.default,
         };
       });
+  };
+
+  getProfileDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
   };
 }

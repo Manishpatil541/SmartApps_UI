@@ -3,11 +3,11 @@ import CompoffService from "../CompoffService";
 import Availcompoff from "./AvailCompoff";
 import { Box, Chip } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
- 
+import { connect } from "react-redux";
 
 const compoffservice = new CompoffService();
-let total_leaves = 0;
-export default function Compoffavailability({ refreshCompoffavailability }) {
+
+function Compoffavailability({ refreshCompoffavailability, user }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
 
   useEffect(() => {
@@ -15,8 +15,8 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
   }, []);
 
   function getList() {
-    compoffservice
-      .getCompoffavailabelDetails()
+    user && compoffservice
+      .getCompoffavailabelDetails(`api/comp_off/compoff_availability/?employee=${user.id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
@@ -33,7 +33,8 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
       headerName: "ID",
       width: 100,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -41,35 +42,40 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
       headerName: "Leave Type",
       width: 300,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "availed_compoff",
       headerName: "Availed Compoffs",
       width: 300,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "available_compoff",
       headerName: "Available Compoffs",
       width: 300,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "requested_compoff",
       headerName: "Requested Compoffs",
       width: 300,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "collapsed_compoff",
       headerName: "Collapsed Compoffs",
-      width: 220,
+      width: 250,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     }
   ];
 
@@ -88,12 +94,17 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
       />
       <>
         <Box
-          sx={{ height: 400, width: "100%", position: "relative", top: "78px" }}
+          sx={{
+            height: 400, width: "100%", position: "relative", top: "78px",
+            "& .super-app-theme--header": {
+              backgroundColor: "#20ad96",
+            },
+          }}
         >
           <DataGrid
             rows={data}
             columns={columns}
-            components={{ Toolbar: GridToolbar}}
+            components={{ Toolbar: GridToolbar }}
             rowsPerPageOptions={[]}
           />
         </Box>
@@ -101,3 +112,10 @@ export default function Compoffavailability({ refreshCompoffavailability }) {
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Compoffavailability);

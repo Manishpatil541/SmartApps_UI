@@ -8,12 +8,29 @@ const HeaderMT = () => {
   const navigate = useNavigate();
 
   const items = [
+    // {
+    //   label: " Consolidated Timesheet",
+    //   command: () => navigate("/mt/consolidated"),
+    // },
     {
-      label: " Consolidated Timesheet",
-      command: () => navigate("/mt/consolidated"),
+      label: "Consolidated",
+      items: [
+        {
+          label: " Consolidated Timesheet",
+
+          command: () => navigate("/mt/consolidated"),
+        },
+        {
+          label: "Consolidated Timesheet 1",
+
+          command: () => navigate("/mt/dynamic"),
+        },
+
+
+      ],
     },
     {
-      label: "Add  Holidays",
+      label: "Holidays",
       command: () => navigate("/mt/addholiday"),
     },
     {
@@ -28,6 +45,25 @@ const HeaderMT = () => {
       label: "TimeSheet Settings ",
       command: () => navigate("/mt/timesheetsettings"),
     },
+    {
+      label: "Pay Slip",
+      command: () => navigate("/mt/payslip"),
+    },
+    {
+      label: "PaySlip UploadTemplate",
+      command: () => navigate("/mt/import"),
+    },
+
+    {
+      label: "Policy",
+      command: () => navigate("/mt/policy"),
+    },
+
+    {
+      label: "Add User",
+      command: () => navigate("/mt/users"),
+    },
+
     {
       label: "Profile",
       items: [

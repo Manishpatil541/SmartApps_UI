@@ -11,50 +11,15 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import { Chip, Grid } from "@mui/material";
+import { connect } from "react-redux";
 
 const compoffService = new CompoffService();
-
-const ODD_OPACITY = 0.2;
-
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-          theme.palette.action.selectedOpacity +
-          theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
-
-export default function Applycompoffhistory() {
+function Applycompoffhistory({ user }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   const toast = useContext(ToastContext);
   function getList() {
-    compoffService
-      .getCompoffDetails()
+   user &&  compoffService
+      .getCompoffDetails(`api/comp_off/applied_compoff_history/?employee_name=${user.id}`)
       .then(data => setCompoffDetails(data))
       .catch(err => console.error(err));
   }
@@ -63,7 +28,7 @@ export default function Applycompoffhistory() {
     getList();
   }, []);
 
-  const data = compOffDetails.map(compOffDetail => {
+   const data = compOffDetails.map(compOffDetail => {
     const days = [
       "Sunday",
       "Monday",
@@ -105,54 +70,62 @@ export default function Applycompoffhistory() {
       headerName: "ID",
       width: 100,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "from_date",
       headerName: "From Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "to_date",
       headerName: "To Date",
-      width: 140
+      width: 140,
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "leave_type",
       headerName: "Leave Type",
       width: 150,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "total_leaves",
       headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "level1_approve_or_reject_by",
       headerName: "Approve/Rejected By",
       width: 210,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "level1_compoffc_status",
       headerName: "Compoff Status",
       width: 180,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "date_of_expiry",
       headerName: "Date of Expiry",
       width: 180,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "leave_collapsed",
@@ -160,6 +133,7 @@ export default function Applycompoffhistory() {
       width: 180,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const from_date = cellvalues.row.from_date;
 
@@ -180,9 +154,9 @@ export default function Applycompoffhistory() {
       field: "comment",
       headerName: "Comments",
       width: 150,
-
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -191,6 +165,7 @@ export default function Applycompoffhistory() {
       width: 120,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const compoffc_status = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
@@ -239,16 +214,6 @@ export default function Applycompoffhistory() {
     }
   ];
 
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-
-        <GridToolbarColumnsButton style={{   backgroundColor: "#6366f1", color: "white" }} />
-        <GridToolbarFilterButton style={{ position: "relative", left: "10px ",backgroundColor: "#6366f1", color: "white" }} />
-        <GridToolbarExport style={{ position: "relative", left: "1270px", backgroundColor: "#6366f1", color: "white" }} />
-      </GridToolbarContainer>
-    );
-  }
   return (
     <>
       <Applycompoff
@@ -257,24 +222,33 @@ export default function Applycompoffhistory() {
       />
       <Box
         sx={{
-          height: 460,
+          height: 560,
           width: "100%",
           position: "relative",
           top: "40px",
-        
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
+
         }}
       >
-        <StripedDataGrid
+        <DataGrid
           rows={data}
           columns={columns}
-          pageSize={6}
+          pageSize={8}
           rowsPerPageOptions={[1]}
-          components={{ Toolbar: CustomToolbar }}
-          getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 !== 0 ? "even" : "odd"
-          }
+          components={{ Toolbar: GridToolbar }}
+
         />
       </Box>
     </>
   );
 }
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Applycompoffhistory);

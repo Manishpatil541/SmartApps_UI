@@ -4,8 +4,8 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import Leavereports from "./leavereports";
-import Leavebalance from "./leavebalance";
+import Leavereports from "../ManagerLeaves/LeaveReports";
+import Leavebalance from "../ManagerLeaves/LeaveBalanace";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 import Paper from "@mui/material/Paper";
@@ -19,7 +19,7 @@ import {
 } from "@mui/material";
 import { InputLabel } from "@mui/material";
 import Stack from "@mui/material/Stack";
-import Approvalleave from "./approvalleave";
+import Approvalleave from "../ManagerLeaves/ApprovalLeaves";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;

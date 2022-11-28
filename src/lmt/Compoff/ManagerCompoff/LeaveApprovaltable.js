@@ -1,5 +1,3 @@
-
-
 import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../../providers/ToastProvider";
 import styles from "../ManagerCompoff.module.css";
@@ -10,26 +8,56 @@ import { TextField, Box, Button, Chip } from "@mui/material";
 import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+import { connect } from "react-redux";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 const initialValues =
 {
   leaveType: '',
+  fromDate: null,
+  toDate: null,
+  searchField: "",
+  employee: ""
 
 };
 const compoffservice = new CompoffService();
 
 let date, date1;
-function ManagerLeaveApproval() {
+function ManagerLeaveApproval({ user }) {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [manager_comments, setcomment] = useState();
   const [formValues, setFormValues] = useState(initialValues);
   const [searchField, setSearchField] = useState("");
+  const [profileDetails, setProfileDetails] = useState([]);
   const toast = useContext(ToastContext);
+
+
+  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
+  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+
+  if (formValues.fromDate === null) {
+    fromDateConvert = ""
+  }
+  if (formValues.toDate === null) {
+    toDateConvert = ""
+  }
   useEffect(() => {
-    compoffservice
-      .getCompoffDetailsAvalied()
+    user && compoffservice
+      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+      .then((res) => setProfileDetails(res))
+      .catch((err) => console.error(err));
+
+  }, [])
+
+  function getList() {
+    user && compoffservice
+      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
-  }, []);
+  }
+  useEffect(() => {
+    getList()
+  }, [formValues]);
 
   const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] },
@@ -53,9 +81,8 @@ function ManagerLeaveApproval() {
       [e.target.name]: e.target.value
     })
   }
-  const result = compoffDetails.filter((data) => data.level1_compoffc_status.startsWith(formValues.leaveType))
 
-  const data = result.map(compoffDetail => {
+  const data = compoffDetails.map(compoffDetail => {
     date = new Date(compoffDetail.from_date);
     date1 = new Date(compoffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
@@ -67,15 +94,17 @@ function ManagerLeaveApproval() {
     };
   });
 
-  console.log(formValues.leaveType)
+
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comments
     };
     console.log(data);
     compoffservice
-      .patchManagercompoffcommentAvali(id, data, "approve_compoff")
+      .patchManagercompoffcommentAvali(id, data, "approve_availed_compoff")
       .then(_ => {
+        setcomment("");
+        getList();
         toast.showSuccess("Approved Succssfull");
       });
   };
@@ -86,19 +115,30 @@ function ManagerLeaveApproval() {
     };
     console.log(data);
     compoffservice
-      .patchManagercompoffcommentAvali(id, data, "reject_compoff")
+      .patchManagercompoffcommentAvali(id, data, "reject_availed_compoff")
       .then(_ => {
         setcomment("");
+        getList();
+        toast.showError("Rejeted Succssfull");
       });
-    toast.showError("Rejeted Succssfull");
+   
   };
   const columns = [
     {
-      field: "id",
+      field: "employee_name",
       headerName: "Employee Id",
       width: 160,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
+    },
+    {
+      field: "applied_employee_name",
+      headerName: "Compoff Requested By",
+      width: 220,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "from_date",
@@ -106,6 +146,7 @@ function ManagerLeaveApproval() {
       width: 140,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -114,20 +155,16 @@ function ManagerLeaveApproval() {
       width: 140,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
-    {
-      field: "employee_name_compoff",
-      headerName: "Compoff Requested By",
-      width: 220,
-      headerAlign: "center",
-      align: "center",
-    },
+
     {
       field: "level1_compoffc_status",
       headerName: "CompOff Status",
       width: 200,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "Total_Leavs",
@@ -135,6 +172,7 @@ function ManagerLeaveApproval() {
       width: 160,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "comment",
@@ -142,6 +180,7 @@ function ManagerLeaveApproval() {
       width: 180,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -150,6 +189,7 @@ function ManagerLeaveApproval() {
       width: 200,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         if (value === "Requested") {
@@ -172,6 +212,7 @@ function ManagerLeaveApproval() {
       width: 140,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
@@ -237,14 +278,25 @@ function ManagerLeaveApproval() {
 
   return (
     <div>
-      <div style={{ position: "relative", left: "40px" }}>
-        <TextField
+      <div className={styles.boxShadow}>
+        {/* <TextField
+          sx={{ m: 2 }}
           value={searchField}
           onChange={(e) => setSearchField(e.target.value)}
-          placeholder="Enter employee Id/Name" />
-        <FormControl sx={{ m: 1, minWidth: 170, }} size="small" >
+          placeholder="Enter employee Id/Name" /> */}
+        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+          <InputLabel>Select Employee</InputLabel>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+            {profileDetails.map((name) => (
+              <MenuItem key={name.id} value={name.username}>
+                {name.username}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{ minWidth: 170, }}   >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "50px", bottom: "4px" }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px" }}>
             {options.level1_compoffc_status.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
@@ -252,8 +304,49 @@ function ManagerLeaveApproval() {
             ))}
           </Select>
         </FormControl>
+        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="From Date"
+              value={formValues.fromDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "fromDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}   {...params} />}
+            />
+
+          </LocalizationProvider>
+        </FormControl>
+
+        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="To Date"
+              value={formValues.toDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "toDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
+            />
+
+          </LocalizationProvider>
+        </FormControl>
       </div>
-      <Box sx={{ height: 400, width: "100%", position: "relative", top: "78px", left: "20px" }}>
+      <Box sx={{
+        height: 400, width: "100%", position: "relative", top: "78px", left: "40px", "& .super-app-theme--header": {
+          backgroundColor: "#20ad96",
+        },
+      }}>
         <DataGrid
           components={{
             Toolbar: GridToolbar
@@ -262,11 +355,16 @@ function ManagerLeaveApproval() {
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
-
         />
       </Box>
     </div>
   );
 }
 
-export default ManagerLeaveApproval;
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(ManagerLeaveApproval);

@@ -1,6 +1,6 @@
 import React from "react";
-import LeaveService from "./leaveservice";
-import {cancelContext} from './leavehistory'
+import LeaveService from "../leaveservice";
+import {cancelContext} from './LeaveHistory'
 
 const DEFAULT_CONTEXT_VALUE = {
   leaveDetailsData: [],

@@ -29,25 +29,25 @@ import AssignProjectCode from "../pmt/assignprojectcode/AssignProjectCode";
 import ProjectReport from "../pmt/projectreport/ProjectReport";
 import ConfirmrProject from "../pmt/options/confirmProject";
 import ClosedProjects from "../pmt/createproject/closedProjects";
-import CreateLeaves from "./leaves/leaveapplication";
+import CreateLeaves from "./leaves/EmployeeLeaves/LeaveApplication";
 import India from "./holidays/india";
-import Leaveapproval from "./M-Employee leaves/leaveapproval";
-import Fullday from "./leaves/fullday";
-import Halfday from "./leaves/halfday";
-import LeaveAvailability from "./leaves/leaveavailability";
+ 
+import Fullday from "./leaves/EmployeeLeaves/Fullday";
+import Halfday from "./leaves/EmployeeLeaves/Halfday";
+import LeaveAvailability from "./leaves/EmployeeLeaves/LeaveAvailability";
 // import Timesheet from "./Timesheet/TimeSheetPage";
 import TimeSheetPage from "./Timesheet/EmployeeTimesheet/TimeSheetPage";
 
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
 import Employeetimesheet from "./Timesheet/managerTimesheet/employeetimesheet";
-import LeaveHistory from "./leaves/leavehistory";
+import LeaveHistory from "./leaves/EmployeeLeaves/LeaveHistory";
 import { Box } from "@mui/material";
 import ManiCompoff from "./Compoff/./EmployeeCompoff/MainCompoff";
 import Manangercompoff from "./Compoff/ManagerCompoff/ManagerLeaveApproval"
 import HeaderLMT from "../lmt/home/header";
 import Swipe from "./ForgotSwipe/EmployeeForgotSwipe/Forgotswipe";
 import MForgotSwipe from "./ForgotSwipe/ManagerForgotSwipe/ManagerSwipeApproval";
- 
+ import Leaveapproval from "./leaves/ManagerLeaves/LeavesTabPage"
 function LmtApp() {
   return (
     <ScopedCssBaseline>

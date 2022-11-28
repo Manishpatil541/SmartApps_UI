@@ -14,6 +14,7 @@ export default class LeaveService {
         };
       });
   };
+  
   // postLeaveDetails = (id,data,actions = "") => {
   //   return axios
   //     // .post("api/leave_application/leave-apply/", data)request_leave
@@ -46,6 +47,9 @@ export default class LeaveService {
     return axios.get(`${params}`).then((res) => res.data);
   };
 
+  getProfileDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
   patchManagerLeavecomment = (id, data, actions = "") => {
     return axios
       .patch(
