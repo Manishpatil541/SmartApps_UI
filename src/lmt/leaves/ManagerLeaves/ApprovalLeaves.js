@@ -117,7 +117,7 @@ function Approvalleave({ user }) {
         getList();
         toast.showSuccess("Approved Succssfull");
       });
-     
+
   };
 
   const postManagercompoffcommentReject = (id) => {
@@ -132,7 +132,7 @@ function Approvalleave({ user }) {
         getList();
         toast.showError("Rejeted Succssfull");
       });
-    
+
   };
 
 
@@ -173,7 +173,7 @@ function Approvalleave({ user }) {
 
 
     {
-      field: "leave_type",
+      field: "leave_type_name",
       headerName: " Leave Type",
       width: 190,
       headerAlign: "center",
@@ -346,7 +346,9 @@ function Approvalleave({ user }) {
               </MenuItem>
             ))}
           </Select>
+          {mleavedetails.length === 0 && <span>No Data Available!!!</span>}
         </FormControl>
+
         <FormControl sx={{ minWidth: 170, }}   >
           <InputLabel>Status</InputLabel>
           <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>

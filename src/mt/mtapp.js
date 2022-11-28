@@ -18,6 +18,7 @@ import ConfirmTrainee from "./Human resource/ConfirmTrainee";
 import TimeSheetSettings from "./timesheetSettings/TimeSheetSettings";
 import Policy from "./policy/Policy"
 import UploadTemplate from "./upload_payslip/upload_template"
+import AssignLeave from "./Human resource/AssignLeave";
 
 function Mtapp() {
   return (
@@ -41,10 +42,11 @@ function Mtapp() {
           <Route path="payslip" element={<Payslip />} />
           <Route path="import" element={<UploadTemplate />} />
           <Route path="policy" element={<Policy />} />
+          <Route path="assignleave" element={<AssignLeave />} />
 
         </Route>
       </Routes>
-    </ScopedCssBaseline>
+    </ScopedCssBaseline> 
 
   )
 }

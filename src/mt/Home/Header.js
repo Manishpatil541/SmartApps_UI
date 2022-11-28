@@ -16,10 +16,7 @@ const HeaderMT = () => {
       label: "Holidays",
       command: () => navigate("/mt/addholiday"),
     },
-    {
-      label: "Leave Balance Details ",
-      command: () => navigate("/mt/leavebalancereport"),
-    },
+     
     {
       label: "Confirm Trainee ",
       command: () => navigate("/mt/confirmTrainee"),
@@ -40,6 +37,21 @@ const HeaderMT = () => {
     {
       label: "Policy",
       command: () => navigate("/mt/policy"),
+    },
+
+    {
+      label:"Leaves Details",
+      items:[
+
+        {
+          label: "Leave Balance Details ",
+          command: () => navigate("/mt/leavebalancereport"),
+        },
+        {
+          label: "Assign leave ",
+          command: () => navigate("/mt/assignleave"),
+        },
+      ],
     },
 
     {

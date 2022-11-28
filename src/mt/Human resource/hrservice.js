@@ -133,4 +133,24 @@ getConfrimTrainee = (data) => {
       .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}`)
       .then((res) => res.data);
   };
+
+  getAssignLeaveOptions = () => {
+    return axios
+      .options("api/leave_application/assign-leave/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  }
+  getleaveAvailibity = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+
+  postAssignLeave = (data) => {
+    return axios.post(`/api/leave_application/assign-leave/`, data).then((res) => {
+      return res.data;
+    });
+  };
 }
