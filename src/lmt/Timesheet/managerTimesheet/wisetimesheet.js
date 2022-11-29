@@ -12,21 +12,28 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Button, TextField, Box, Checkbox, Typography } from "@mui/material";
+import { Button, TextField, Box, Checkbox, Typography, FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { Stack } from "@mui/system";
+import { connect } from "react-redux";
+const initialValues =
+{
 
-export default function Wisetimesheet() {
+    employee: ""
+
+};
+function Wisetimesheet({ user }) {
     const leaveService = new LeaveService();
     const [applyTimeSheet, setApplyTimeSheet] = useState([]);
     const [visible, setVisible] = useState(false);
-    const [id, setId] = React.useState([]);
     const [selectedData, setData] = useState([])
     const [status, setStatus] = useState(" ");
-    const [searchField, setSearchField] = useState("");
     const [Leavedetails, setLeaveDetails] = React.useState([]);
+    const [Leavedetails1, setLeaveDetails1] = React.useState([]);
     const [compoffdetails, setCompoffDetails] = React.useState([]);
     const [holidaysData, setHolidaysData] = React.useState([]);
     const [managerComment, setManagerComment] = useState([]);
+    const [profileDetails, setProfileDetails] = useState([])
+    const [formValues, setFormValues] = useState(initialValues);
     const toast = useContext(ToastContext);
 
     let filteredData = applyTimeSheet.filter(
@@ -34,16 +41,37 @@ export default function Wisetimesheet() {
     );
 
     useEffect(() => {
+        user && leaveService
+            .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+            .then((res) => setProfileDetails(res))
+            .catch((err) => console.error(err));
+
+    }, [])
+
+    const a = profileDetails.filter((d) => d.username === formValues.employee)
+    const id = a.map((d) => {
+        return d.id
+    })
+
+
+    useEffect(() => {
+        user && leaveService
+            .getDetails(`api/timesheet/Apply_Timesheet/?employee_name=${id}`)
+            .then((res) => setLeaveDetails1(res))
+            .catch((err) => console.error(err));
+    }, [formValues]);
+
+    let ids = Leavedetails1.map((value) => {
+        return value.employee_id
+    })
+    ids = [...new Set(ids)]
+
+    useEffect(() => {
         getTimesheet();
     }, []);
     const getTimesheet = () => {
         leaveService.getTimesheet().then((data) => setApplyTimeSheet(data));
     };
-    let result = applyTimeSheet.filter((user) => user.employee_name.startsWith(searchField) || user.employee_id == searchField)
-    let ids = result.map((value) => {
-        return value.employee_id
-    })
-    ids = [...new Set(ids)]
     let monday, monday1, monday2, monday3, monday4, monday5, monday6, monday7, monday8, monday9;
     const today = new Date();
 
@@ -416,15 +444,32 @@ export default function Wisetimesheet() {
         }
         return "";
     };
+    const handleFormValues = (e) => {
+        setFormValues({
+            ...formValues,
+            [e.target.name]: e.target.value
+        })
+    }
     return (
 
         <div>
-            <TextField label="search" placeholder="Enter the Name / ID" onChange={(e) => setSearchField(e.target.value)} value={searchField} autoFocus={true} />
-            {searchField && <>
+
+            <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+                <InputLabel>Select Employee</InputLabel>
+                <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+                    {profileDetails.map((name) => (
+                        <MenuItem key={name.id} value={name.username}>
+                            {name.username}
+                        </MenuItem>
+                    ))}
+                </Select>
+            </FormControl>
+            <>
                 <TableContainer
                     component={Paper}
-                    style={{ marginTop: "80px"}}
+                    style={{ marginTop: "80px" }}
                 >
+                    {Leavedetails1.length === 0 && <span style={{ color: "red" }}>No Data Available!!!</span>}
                     <Table>
                         <TableHead>
                             <TableRow style={{ backgroundColor: "#4db6ac" }}>
@@ -493,16 +538,16 @@ export default function Wisetimesheet() {
 
                         </TableBody>
                     </Table>
-                </TableContainer></>}
+                </TableContainer></>
             {visible &&
-                <div style={{ position: "relative", top: "60px"  }}>
+                <div style={{ position: "relative", top: "60px" }}>
                     <ColorBox />
                     <TableContainer sx={{ marginTop: "10px" }} component={Paper}>
                         <Table sx={{ minWidth: 650 }} aria-label="simple table">
                             <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
                                 <TableRow style={{ backgroundColor: "#4db6ac" }}>
-                                    <TableCell className={styles.tableheadcell}>Select 
-                                     </TableCell>
+                                    <TableCell className={styles.tableheadcell}>Select
+                                    </TableCell>
                                     <TableCell className={styles.tableheadcell}> Employee ID </TableCell>
                                     <TableCell className={styles.tableheadcell}> Employee Name</TableCell>
                                     <TableCell className={styles.tableheadcell}> Week Start Date </TableCell>
@@ -920,7 +965,7 @@ export default function Wisetimesheet() {
                             color="success"
                         >
                             Approve Selected
-            </Button>
+                        </Button>
                         <Button
                             onClick={handleSubmitReject}
                             sx={{ marginTop: "3%", marginLeft: "45%" }}
@@ -928,9 +973,17 @@ export default function Wisetimesheet() {
                             color="error"
                         >
                             Reject Selected
-            </Button>
+                        </Button>
                     </div>
                 </div>}
         </div>
     );
 }
+
+const mapStateToProps = (state) => {
+    return {
+        user: state.user,
+    };
+};
+
+export default connect(mapStateToProps)(Wisetimesheet);

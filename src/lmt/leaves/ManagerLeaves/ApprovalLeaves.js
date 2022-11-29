@@ -229,11 +229,7 @@ function Approvalleave({ user }) {
       ),
 
       renderCell: (params) => {
-
-        const leave = params.row.leave_type;
-
-
-
+        const leave = params.row.leave_type_name;
         if (leave === "Earned leave") {
           Leavedetails.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
@@ -331,12 +327,6 @@ function Approvalleave({ user }) {
   return (
     <div>
       <div className={styles.boxShadow}>
-        {/* <TextField
-          name="searchField"
-          value={formValues.searchField}
-          onChange={handleFormValues}
-          placeholder="Enter employee Id/Name" /> */}
-
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
           <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
@@ -418,8 +408,6 @@ function Approvalleave({ user }) {
     </div>
   );
 }
-
-
 const mapStateToProps = (state) => {
   return {
     user: state.user,
