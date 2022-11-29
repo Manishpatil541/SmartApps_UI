@@ -19,6 +19,7 @@ import Policy from "./policy/Policy";
 import UploadTemplate from "./upload_payslip/upload_template";
 import User from "./users/user";
 import AddUser from "./users/adduser"
+import AssignLeave from "./Human resource/AssignLeave";
 
 function Mtapp() {
   return (
@@ -47,7 +48,7 @@ function Mtapp() {
 
         </Route>
       </Routes>
-    </ScopedCssBaseline>
+    </ScopedCssBaseline> 
 
   )
 }

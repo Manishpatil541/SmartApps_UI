@@ -283,11 +283,6 @@ function Mangercompofftable({ user }) {
   return (
     <div>
       <div className={styles.boxShadow}>
-        {/* <TextField
-          sx={{ m: 2 }}
-          value={searchField}
-          onChange={(e) => setSearchField(e.target.value)}
-          placeholder="Enter employee Id/Name" /> */}
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
           <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>

@@ -39,18 +39,16 @@ const leaveService = new LeaveService();
     getOptions();
   }, []);
   useEffect(() => {
-    leaveService
-      .getLeaveDetails(`api/leave_application/leave-availability/?employee_name__reports_to=${user}`)
+   user &&  leaveService
+      .getLeaveDetails(`api/leave_application/leave-availability/?employee_name__reports_to=${user.id}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
   }, []);
 
-  let result ="0";
-    result = mleavedetails.filter((data) => data.employee_name_user.startsWith(searchField) || data.employee_name_id == searchField)
+ let result ="0";
+    result = mleavedetails.filter((data) => data.employee_name_user.startsWith(searchField) || data.employee_name == searchField)
 
-
- 
-  const leaveDetailsData = mleavedetails.map((d) => {
+  const leaveDetailsData = result.map((d) => {
     let total =
       (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
 

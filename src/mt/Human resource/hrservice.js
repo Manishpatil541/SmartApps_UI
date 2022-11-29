@@ -96,4 +96,23 @@ export default class HRService {
     return axios.get(`api/profile/${user.id}`).then((res) => res.data);
   };
 
+  getAssignLeaveOptions = () => {
+    return axios
+      .options("api/leave_application/assign-leave/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  }
+  getleaveAvailibity = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+
+  postAssignLeave = (data) => {
+    return axios.post(`/api/leave_application/assign-leave/`, data).then((res) => {
+      return res.data;
+    });
+  };
 }

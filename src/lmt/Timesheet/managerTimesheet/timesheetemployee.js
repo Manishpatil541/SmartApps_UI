@@ -13,9 +13,10 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Button, TextField, Box, Checkbox } from "@mui/material";
+import { connect } from "react-redux";
 
 
-export default function Timesheetemployee() {
+ function Timesheetemployee({ user }) {
 
   const leaveService = new LeaveService();
   const [applyTimeSheet, setApplyTimeSheet] = useState([]);
@@ -35,8 +36,13 @@ export default function Timesheetemployee() {
   // );
 
   const getTimesheet = () => {
-    leaveService.getTimesheet().then((data) => setApplyTimeSheet(data));
+    user && leaveService
+    .getTimesheet(
+      `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
+    )
+    .then((data) => setApplyTimeSheet(data));
   };
+
   useEffect(() => {
     getTimesheet();
   }, []);
@@ -981,3 +987,10 @@ export default function Timesheetemployee() {
     </div>
   );
 }
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(Timesheetemployee);

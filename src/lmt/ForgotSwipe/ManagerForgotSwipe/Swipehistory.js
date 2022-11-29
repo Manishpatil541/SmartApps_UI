@@ -55,7 +55,7 @@ function MforgotSwipehistory({ user }) {
     getList();
   }, [formValues]);
   function getList() {
-   user &&  ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
+    user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
       .then(res => setMangerforgotswipe(res))
       .catch(err => console.error(err));
   }
@@ -332,10 +332,6 @@ function MforgotSwipehistory({ user }) {
   return (
     <div>
       <div className={styles.boxShadow}>
-        {/* <TextField
-          value={searchField}
-          onChange={(e) => setSearchField(e.target.value)}
-          placeholder="Enter employee Id/Name" /> */}
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
           <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
