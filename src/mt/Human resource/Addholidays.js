@@ -25,12 +25,11 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { connect } from "react-redux";
 import Dynamic from "./dynamic";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 const leaveService = new HRService();
 function Addholiday({ user }) {
-  const [Fromdate, setFormdate] = useState(null);
-  const [holiday, setHoliday] = useState("");
-  const [location, setLocation] = useState("");
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [profileDetail, setProfileDetail] = useState({});
 
@@ -62,36 +61,51 @@ function Addholiday({ user }) {
     getList();
   }, []);
 
+  const formik = useFormik({
+    initialValues: {
+
+      fromDate: null,
+      location: "",
+      holiday: "",
+    },
+    onSubmit: (values) => {
+      console.log(values)
+    },
+    validationSchema: Yup.object({
+      fromDate: Yup.string().required("From Date is required").nullable(true),
+      location: Yup.string().required("Location is required"),
+      holiday: Yup.string()
+        .max(15, "must be 15 characters")
+        .required("holiday is required"),
+    }),
+  });
+
+
  
-  let newDate = moment(Fromdate).format("YYYY-MM-DD");
+  let newDate = moment(formik.values.fromdate).format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
     location: { choices: [] },
   });
 
   const onSubmitHandle = () => {
+    formik.handleSubmit();
     const data = {
       date: newDate,
-      holiday: holiday,
-      location: location,
+      holiday:formik.values.holiday,
+      location: formik.values.location,
       // comment: comment,
     };
     leaveService
       .postHolidayDetails(data)
       .then((_) => {
-        setFormdate("");
-        setHoliday("");
-        setLocation("");
         getList();
+        formik.resetForm();
       })
       .catch((err) => {
         console.error(err);
       });
     // navigate("/lmt/createleaves");
-  };
-
-  const handleChange = (newValue) => {
-    setFormdate(newValue);
   };
 
   const getOptions = () => {
@@ -123,7 +137,7 @@ function Addholiday({ user }) {
           boxShadow: "5px 10px 18px #888888",
           width: "40%",
           position: "relative",
-          left: "520px",
+          left: "580px",
           top: '50px'
         }}
       >
@@ -156,30 +170,40 @@ function Addholiday({ user }) {
               sx={{ fullWidth: true }}
               variant="outlined"
               size="small"
+              name="fromDate"
               label="Form Date"
-              value={Fromdate}
-              //  onChange={(e) => setFormdate(e.target.value)}
-              onChange={handleChange}
+              value={formik.values.fromDate}
+              onChange={(value) =>
+                formik.handleChange({
+                  target: { name: "fromDate", value: value },
+                })
+              }
               renderInput={(params) => <TextField size="small" {...params} />}
               required
             />
           </LocalizationProvider>
+          {formik.errors.fromDate ? <p style={{ color: "red" }}>
+                {formik.errors.fromDate}</p> : null}
 
           {/* <Typography>Select Type</Typography> */}
           <TextField
             label="holiday"
-            value={holiday}
-            onChange={(e) => setHoliday(e.target.value)}
+            name="holiday"
+            value={formik.values.holiday}
+            onChange={formik.handleChange}
           />
+          {formik.errors.holiday ? <p style={{ color: "red" }}>
+                {formik.errors.holiday}</p> : null}
+
           <Typography>Location</Typography>
           <Select
             sx={{ fullWidth: true }}
             variant="outlined"
             size="small"
-            name="Select Type"
+            name="location"
             label="Location"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
+            value={formik.values.location}
+            onChange={formik.handleChange}
             required
           >
             {options.location.choices.map((name) => (
@@ -188,9 +212,11 @@ function Addholiday({ user }) {
               </MenuItem>
             ))}
           </Select>
+          {formik.errors.location ? <p style={{ color: "red" }}>
+                {formik.errors.location}</p> : null}
 
-
-
+        
+         <div>
           <Button
             variant="outlined"
             onClick={onSubmitHandle}
@@ -198,12 +224,14 @@ function Addholiday({ user }) {
               backgroundColor: "#20ad96",
               color: "white",
               position: "relative",
-              left: "300px",
+              left: "295px",
               width: "160px",
+              bottom:'4px'
             }}
           >
             Add Holiday
           </Button>
+          </div>
         </Box>
       </Card>:''}
       <Box
@@ -211,7 +239,7 @@ function Addholiday({ user }) {
           width: "100%",
           maxWidth: 1000,
           position: "relative",
-          left: "435px",
+          left: "485px",
           top: "100px",
           boxShadow: "5px 10px 18px #888888",
         }}

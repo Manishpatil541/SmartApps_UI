@@ -77,7 +77,7 @@ getEntryHours = (dates) => {
 };
 
 getLeaveReport = data => {
-  return axios.get("/api/leave_application/leave-report/", data).then(res => {
+  return axios.get("/api/leave_application/leave-report/EL//", data).then(res => {
     return res.data;
   });
 };

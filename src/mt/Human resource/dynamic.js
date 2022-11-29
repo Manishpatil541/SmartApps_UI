@@ -59,35 +59,21 @@ function Consolidated() {
     return moment(v).format("YYYY-MM-DD");
   });
 
- 
-
-  // const days = [
-  //   "Sunday",
-  //   "Monday",
-  //   "Tuesday",
-  //   "Wednesday",
-  //   "Thursday",
-  //   "Friday",
-  //   "Saturday"
-  // ];
-  // const from_Day =new Date(date);
-  // const fromdateDay =  days[from_Day.getDay()];
-  // console.log(fromdateDay)
 
 
   const CUSTOM_COLUMNS = dateStrArr.map((item) => {
-      const days = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday"
-  ];
-  const from_Day =new Date(item);
-  const fromdateDay =  days[from_Day.getDay()];
-  console.log(fromdateDay)
+    const days = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ];
+    const from_Day = new Date(item);
+    const fromdateDay = days[from_Day.getDay()];
+    console.log(fromdateDay)
     return {
       width: 100,
       field: item,
@@ -207,7 +193,7 @@ function Consolidated() {
         <strong className={classes.tablehead}>{"Total no of leaves"}</strong>
       ),
     },
-    
+
     {
       field: "total_hour",
       width: 200,
@@ -218,7 +204,7 @@ function Consolidated() {
         <strong className={classes.tablehead}>{"Total hours"}</strong>
       ),
     },
-   
+
   ];
 
 
@@ -232,9 +218,10 @@ function Consolidated() {
       let total_no_of_leaves = 0
       let total_days_of_present = 0
       let day_data = {}
+      let total = 0
 
       d.datewise_data.forEach(date_data => {
-       if (date_data.leave_type === "EL") {
+        if (date_data.leave_type === "EL") {
           no_of_el += 1
           day_data[date_data.entry_date] = 'EL'
         } else if (date_data.leave_type === "CL") {
@@ -245,23 +232,25 @@ function Consolidated() {
           day_data[date_data.entry_date] = 'LOP'
         }
 
-        // else if (day_data[date_data.entry_date] = date_data.entry_hour) {
-        //   total_hour  = total_hour+1;
-        // }
-        else {
-          day_data[date_data.entry_date] = date_data.entry_hour
+
+        else if (day_data[date_data.entry_date] = date_data.entry_hour) {
           total_hour += parseInt(date_data.entry_hour)
+
+          if (day_data[date_data.entry_date] = date_data.entry_hour) {
+            total += 1;
+            // total = total + total_no_of_leaves
+            // console.log('total',total)
+          }
         }
- 
+
       })
 
       total_no_of_leaves = no_of_cl + no_of_el + no_of_lop;
-      total_days_of_present = total_no_of_leaves + total_hour-total_hour+0;
-     
-      // if(total_hour > 1){
-      //  return total_days_of_present=0;
-       
-      // }
+      total_days_of_present = total_no_of_leaves + total;
+
+
+      // console.log(total_hour)
+
       return {
         id: d.employee_id,
         ...d,
@@ -279,7 +268,7 @@ function Consolidated() {
   return (
     <>
       <Box
-        component="form" //#f3e5f5
+        component="form" 
         sx={{
           "& > :not(style)": {
             m: 0,
