@@ -8,33 +8,33 @@ import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
+import Papa from 'papaparse'
 
 const Input = styled('input')({
   display: 'none',
 });
 
 const UploadTemplate = () => {
-  const [state_files, setState_Files] = useState(null);
+  const [userJSON, setUserJSON] = useState()
+  const [uploadedCSV, setUploadedCSV] = useState(null)
 
-  const UploadFiles = function (event) {
-    setState_Files(event);
-  };
+    const handleCSVSubmit = (e) => {
+        e.preventDefault()
 
-  const InsertFiles = async function () {
-    const formData = new FormData();
-    for (let index = 0; index < state_files.length; index++) {
-      formData.append("files", state_files[index]);
+        Papa.parse(uploadedCSV, {
+            header: true,
+            complete: (results) => {
+                console.log({ results })
+                setUserJSON(results)
+            },
+        })
     }
 
-    await axios
-      .post("", formData)
-      .then((response) => {
-        console.log(response.data);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
+    const handleCSVUpload = (e) => {
+        console.log(e.target.files[0])
+        setUploadedCSV(e.target.files[0])
+    }
+
   return (
     <>
       <Grid
@@ -47,7 +47,7 @@ const UploadTemplate = () => {
         <Stack direction="row" alignItems="center" spacing={2}>
           <label htmlFor="contained-button-file">
             <Input accept="image/*" id="contained-button-file" multiple type="file" />
-            <Button variant="contained" component="span">
+            <Button variant="contained" component="span" onChange={handleCSVSubmit}>
               Upload All Files
             </Button>
           </label>
@@ -64,4 +64,5 @@ const UploadTemplate = () => {
 };
 
 export default UploadTemplate
+
 

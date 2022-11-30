@@ -93,7 +93,7 @@ function User() {
                 <Button
                     variant="contained"
                     onClick={(_) => {
-                        navigate(`/mt/adduser/`);
+                        navigate(`/mt/adduser`);
                     }}
                 >
                     Add User</Button>
