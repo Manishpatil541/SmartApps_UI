@@ -18,7 +18,7 @@ import TimeSheetSettings from "./timesheetSettings/TimeSheetSettings";
 import Policy from "./policy/Policy";
 import UploadTemplate from "./upload_payslip/upload_template";
 import User from "./users/user";
-import AddUser from "./users/adduser"
+import AddUser from "./users/adduser";
 
 function Mtapp() {
   return (
