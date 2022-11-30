@@ -29,23 +29,26 @@ import AssignProjectCode from "../pmt/assignprojectcode/AssignProjectCode";
 import ProjectReport from "../pmt/projectreport/ProjectReport";
 import ConfirmrProject from "../pmt/options/confirmProject";
 import ClosedProjects from "../pmt/createproject/closedProjects";
-import CreateLeaves from "./leaves/leaveapplication";
+import CreateLeaves from "./leaves/EmployeeLeaves/LeaveApplication";
 import India from "./holidays/india";
-import Leaveapproval from "./M-Employee leaves/leaveapproval";
-import Fullday from "./leaves/fullday";
-import Halfday from "./leaves/halfday";
-import LeaveAvailability from "./leaves/leaveavailability";
-import Timesheet from "./Timesheet/TimeSheetPage";
+ 
+import Fullday from "./leaves/EmployeeLeaves/Fullday";
+import Halfday from "./leaves/EmployeeLeaves/Halfday";
+import LeaveAvailability from "./leaves/EmployeeLeaves/LeaveAvailability";
+// import Timesheet from "./Timesheet/TimeSheetPage";
+import TimeSheetPage from "./Timesheet/EmployeeTimesheet/TimeSheetPage";
+
 import EmpolyeeSearch from "./EmployeeSearch/EmployeeSearch";
-import Employeetimesheet from "./M-Timesheet/employeetimesheet";
-import LeaveHistory from "./leaves/leavehistory";
+import Employeetimesheet from "./Timesheet/managerTimesheet/employeetimesheet";
+import LeaveHistory from "./leaves/EmployeeLeaves/LeaveHistory";
 import { Box } from "@mui/material";
 import ManiCompoff from "./Compoff/./EmployeeCompoff/MainCompoff";
 import Manangercompoff from "./Compoff/ManagerCompoff/ManagerLeaveApproval"
 import HeaderLMT from "../lmt/home/header";
 import Swipe from "./ForgotSwipe/EmployeeForgotSwipe/Forgotswipe";
 import MForgotSwipe from "./ForgotSwipe/ManagerForgotSwipe/ManagerSwipeApproval";
- 
+ import Leaveapproval from "./leaves/ManagerLeaves/LeavesTabPage"
+import Birthday from "./EmployeeSearch/Birthday";
 function LmtApp() {
   return (
     <ScopedCssBaseline>
@@ -63,7 +66,7 @@ function LmtApp() {
           <Route path="createleaves" element={<CreateLeaves />} />
           <Route path="compoff" element={<ManiCompoff />} />
           <Route path="india" element={<India />} />
-          <Route path="timesheet" element={<Timesheet />} />
+          <Route path="timesheet" element={<TimeSheetPage />} />
           <Route path="Swipe" element={<Swipe />} />
           <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
           <Route path="leaveapproval" element={<Leaveapproval />} />
@@ -71,6 +74,7 @@ function LmtApp() {
           <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
           <Route path="leaveHistory" element={<LeaveHistory />} />
           <Route path="managerCompoff" element={<Manangercompoff />} />
+          <Route path="date" element={<Birthday />} />
         </Route>
       </Routes>
     </ScopedCssBaseline>

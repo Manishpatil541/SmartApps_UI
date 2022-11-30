@@ -11,7 +11,7 @@ import { bottom } from "@popperjs/core";
 import moment from "moment";
 import { data } from './sandbox'
 import styled from "styled-components";
-import styles from "../consolidated.module.css";
+import styles from "../Consolidated.module.css";
 
 const hrservice = new HRService();
 

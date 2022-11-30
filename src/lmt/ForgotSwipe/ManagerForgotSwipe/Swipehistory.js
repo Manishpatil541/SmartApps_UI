@@ -5,60 +5,85 @@ import { GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
 import ClearIcon from "@mui/icons-material/Clear";
-import { TextField, Tooltip, Chip, Typography } from "@mui/material";
+import { TextField, Tooltip, Chip, Typography, FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { Box, Button } from "@mui/material";
 // import styles from "./ManagerForgotswipe.module.css"
 import { ToastContext } from "../../../providers/ToastProvider";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+import { connect } from "react-redux";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import moment from "moment";
+import styles from "../../Compoff/ManagerCompoff.module.css";
 const ForgotSwipeSevices = new ForgotSwipeSevice();
-const ODD_OPACITY = 0.2;
+const initialValues =
+{
+  leaveType: '',
+  fromDate: null,
+  toDate: null,
+  searchField: "",
+  employee: ""
 
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-            theme.palette.action.selectedOpacity +
-            theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
-export default function MforgotSwipehistory() {
+};
+function MforgotSwipehistory({ user }) {
   const [managerForgotswipe, setMangerforgotswipe] = useState([]);
   const [manager_comments, setcomment] = useState("");
-
+  const [formValues, setFormValues] = useState(initialValues);
+  const [profileDetails, setProfileDetails] = useState([]);
   const toast = useContext(ToastContext);
   let outime, outdate, intime, indate;
+
+  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
+  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+
+  if (formValues.fromDate === null) {
+    fromDateConvert = ""
+  }
+  if (formValues.toDate === null) {
+    toDateConvert = ""
+  }
+
+  useEffect(() => {
+    user && ForgotSwipeSevices
+      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+      .then((res) => setProfileDetails(res))
+      .catch((err) => console.error(err));
+
+  }, [])
   useEffect(() => {
     getList();
-  }, []);
+  }, [formValues]);
   function getList() {
-    ForgotSwipeSevices.getfotgotswipe()
+   user &&  ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
       .then(res => setMangerforgotswipe(res))
       .catch(err => console.error(err));
+  }
+
+  console.log(managerForgotswipe)
+  const [options, setOptions] = useState({
+    swipe_type: { choices: [] },
+  });
+
+
+  const getOptions = () => {
+    ForgotSwipeSevices
+      .getLeaveOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  useEffect(() => {
+    getOptions();
+  }, []);
+
+  const handleFormValues = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    })
   }
 
   const data = managerForgotswipe.map(forgotswipe => {
@@ -109,6 +134,7 @@ export default function MforgotSwipehistory() {
     });
   };
 
+
   const postManageForgotSwipecommentApprove = id => {
     const data = {
       manager_comment: manager_comments
@@ -120,6 +146,7 @@ export default function MforgotSwipehistory() {
       "approve_missed_swipe"
     ).then(_ => {
       toast.showSuccess("Approved Succssfull");
+      getList();
     });
   };
 
@@ -134,6 +161,7 @@ export default function MforgotSwipehistory() {
       "reject_missed_swipe"
     ).then(_ => {
       toast.showSuccess("Approved Succssfull");
+      getList();
     });
   };
   const columns = [
@@ -142,7 +170,8 @@ export default function MforgotSwipehistory() {
       headerName: "ID",
       width: 100,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -150,14 +179,16 @@ export default function MforgotSwipehistory() {
       headerName: "Employee name",
       width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "swipe_type",
       headerName: "Swipe Type",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -165,42 +196,48 @@ export default function MforgotSwipehistory() {
       headerName: "In Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "intime",
       headerName: "In Time",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "outdate",
       headerName: "Out Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "outime",
       headerName: "Out Time",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "user_comment",
       headerName: "User Comment",
       width: 180,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "status",
       headerName: "Status",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "manager_comment",
@@ -208,6 +245,7 @@ export default function MforgotSwipehistory() {
       width: 200,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const status = cellvalues.row.status;
 
@@ -231,6 +269,7 @@ export default function MforgotSwipehistory() {
       width: 140,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.status;
         const id = cellvalues.row.id;
@@ -267,6 +306,15 @@ export default function MforgotSwipehistory() {
             />
           );
         }
+        if (value === "Approved") {
+          return (
+            <Chip
+              label="Approved "
+              variant="outlined"
+              sx={{ border: "1px solid green", color: "green" }}
+            />
+          );
+        }
         if (value === "Canceled") {
           return (
             <Chip
@@ -280,36 +328,101 @@ export default function MforgotSwipehistory() {
     }
   ];
 
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-        <GridToolbarQuickFilter
-          placeholder="Search"
-          style={{ position: "relative", bottom: "60px",left:"20px" }}
-        />
 
-        <GridToolbar style={{ position: "relative", right: "220px" }} />
-      </GridToolbarContainer>
-    );
-  }
   return (
     <div>
+      <div className={styles.boxShadow}>
+        {/* <TextField
+          value={searchField}
+          onChange={(e) => setSearchField(e.target.value)}
+          placeholder="Enter employee Id/Name" /> */}
+        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+          <InputLabel>Select Employee</InputLabel>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+            {profileDetails.map((name) => (
+              <MenuItem key={name.id} value={name.username}>
+                {name.username}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{ minWidth: 170, }}  >
+          <InputLabel>Status</InputLabel>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
+            {options.swipe_type.choices.map((name) => (
+              <MenuItem key={name.value} value={name.display_name}>
+                {name.display_name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{ mt: 1, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="From Date"
+              value={formValues.fromDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "fromDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
+            />
+
+          </LocalizationProvider>
+        </FormControl>
+
+        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="To Date"
+              value={formValues.toDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "toDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
+            />
+
+          </LocalizationProvider>
+        </FormControl>
+
+
+      </div>
       <Box
-        sx={{ height: 400, width: "98%", position: "relative", top: "180px",left:"20px" }}
+        sx={{
+          height: 400, width: "98%", position: "relative", top: "120px",
+          left: "20px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
+        }}
       >
-        <StripedDataGrid
+        <DataGrid
           components={{
-            Toolbar: CustomToolbar
+            Toolbar: GridToolbar
           }}
           rows={data}
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
-          getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
-          }
+
         />
       </Box>
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(MforgotSwipehistory);

@@ -57,7 +57,7 @@
 .tablecell{
     border-left: 1px solid black;
 }
-.tablehead{
+.data{
     font-weight: 600;
     color: black;
     font-size: '15px';

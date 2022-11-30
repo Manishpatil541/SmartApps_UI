@@ -30,26 +30,50 @@ const HeaderMT = () => {
       ],
     },
     {
-      label: "Add  Holidays",
+      label: "Holidays",
       command: () => navigate("/mt/addholiday"),
     },
+     
     {
       label: "Leave Balance Details ",
-      command: () => navigate("/mt/leavebalancereport"),
+      command: () => navigate("/mt/leavebalanceEL"),
     },
     {
-      label: "Payslip",
+    
+      label: "Confirm Trainee ",
+      command: () => navigate("/mt/confirmTrainee"),
+    },
+    {
+      label: "TimeSheet Settings ",
+      command: () => navigate("/mt/timesheetsettings"),
+    },
+    {
+      label: "Pay Slip",
       command: () => navigate("/mt/payslip"),
     },
-
     {
-      label: "Confirm Trainee",
-      command: () => navigate("/mt/confirmtrainee"),
+      label: "PaySlip UploadTemplate",
+      command: () => navigate("/mt/import"),
     },
-
+    
     {
       label: "Policy",
       command: () => navigate("/mt/policy"),
+    },
+
+    {
+      label:"Leaves Details",
+      items:[
+
+        {
+          label: "Leave Balance Details ",
+          command: () => navigate("/mt/leavebalancereport"),
+        },
+        {
+          label: "Assign leave ",
+          command: () => navigate("/mt/assignleave"),
+        },
+      ],
     },
 
     {

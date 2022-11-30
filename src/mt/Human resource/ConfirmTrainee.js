@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Card } from '@mui/material';
 import Box from '@mui/material/Box';
 import InputLabel from '@mui/material/InputLabel';
@@ -15,12 +15,13 @@ const initialValues =
 {
     location: '',
     employeeName: '',
-    designation: '',
+    desig: '',
     date: null
 };
 function ConfirmTrainee() {
 
     const [formValues, setFormValues] = useState(initialValues);
+    const [confirmTrainee, setConfirmTrainee] = useState([]);
     const [options, setOptions] = useState({
         work_zone: { choices: [] },
         designation: { choices: [] },
@@ -28,6 +29,21 @@ function ConfirmTrainee() {
     });
 
 
+    useEffect(() => {
+        hrservice
+            .getConfrimTrainee()
+            .then(res => setConfirmTrainee(res))
+            .catch(err => console.log(err))
+    }, [])
+
+    console.log("ConfirmTrainee", confirmTrainee)
+
+    const result = confirmTrainee.filter((d) => d.username.includes(formValues.employeeName))
+    console.log("result", result)
+    const id = result.map((d) => {
+        return d.id
+    })
+    console.log("id", id)
     const getOptions = () => {
         hrservice
             .getLeaveOptions()
@@ -48,31 +64,43 @@ function ConfirmTrainee() {
         })
     }
 
+
+
+    const handleSubmit = () => {
+        const data = {
+            work_zone: formValues.location,
+            username: formValues.employeeName,
+            designation_name: formValues.desig,
+            date_of_confirmation: formValues.date
+        }
+        console.log(data)
+        hrservice
+            .postConfrimTrainee(data, id)
+            .then(_ => {
+                setFormValues(initialValues)
+            })
+            .catch(err => {
+                console.error(err);
+            });
+    }
+
     return (
-        <div className="top_menu" >
+        <div className="top_menu">
             <label style={{ top: '15px', position: 'relative', left: '10px' }}><b>Select Location:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, position: 'relative', left: '7px' }} size="small">
-
                 <Select name="location" value={formValues.location} onChange={handleFormValues}>
-
                     {options.work_zone.choices.map((name) => (
-                        <MenuItem key={name.value} value={name.value}>
+                        <MenuItem key={name.value} value={name.display_name}>
                             {name.display_name}
                         </MenuItem>
                     ))}
                 </Select>
             </FormControl><br />
-
-            <label style={{ top: '10px', position: 'relative', right: '5px' }}><b>New Employee Id:</b></label>
-            <TextField size='small' sx={{ width: "170px", left: '2px' }} /><br />
-
             <label style={{ top: '15px', position: 'relative' }}><b>Employee Name:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, }} size="small">
-
-                <Select name="employeeName" value={formValues.name} onChange={handleFormValues}>
-
-                {options.username.choices.map((name) => (
-                        <MenuItem key={name.value} value={name.value}>
+                <Select name="employeeName" value={formValues.employeeName} onChange={handleFormValues}>
+                    {options.username.choices.map((name) => (
+                        <MenuItem key={name.value} value={name.display_name}>
                             {name.display_name}
                         </MenuItem>
                     ))}
@@ -80,17 +108,14 @@ function ConfirmTrainee() {
             </FormControl><br />
             <label style={{ top: '15px', position: 'relative', left: '30px' }}><b>Designation:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, position: 'relative', left: '30px' }} size="small">
-
-                <Select name="designation" value={formValues.designation} onChange={handleFormValues}>
-
+                <Select name="desig" value={formValues.desig} onChange={handleFormValues}>
                     {options.designation.choices.map((name) => (
-                        <MenuItem key={name.value} value={name.value}>
+                        <MenuItem key={name.value} value={name.display_name}>
                             {name.display_name}
                         </MenuItem>
                     ))}
                 </Select>
             </FormControl><br />
-
             <label style={{ top: '5px', position: 'relative', left: '38px' }}><b>From Date:</b></label>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
@@ -101,10 +126,8 @@ function ConfirmTrainee() {
                     )}
                 />
             </LocalizationProvider>
-
-            <Button variant="contained" style={{ position: "relative", top: "20px", left: "110px" }}>Convert</Button>
+            <Button onClick={handleSubmit} variant="contained" style={{ position: "relative", top: "20px", left: "110px" }}>Confirm Trainee</Button>
         </div>
     );
 }
-
 export default ConfirmTrainee;

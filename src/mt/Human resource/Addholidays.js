@@ -272,12 +272,12 @@ function Addholiday({ user }) {
                 >
                   Location
                 </TableCell>
-                <TableCell
+                {/* <TableCell
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                 >
                   Select
-                </TableCell>
+                </TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -288,7 +288,7 @@ function Addholiday({ user }) {
                     <TableCell align="center">{Leavedetail.holiday}</TableCell>
                     <TableCell align="center">{Leavedetail.date}</TableCell>
                     <TableCell align="center">{Leavedetail.location}</TableCell>
-                    <TableCell align="center">
+                    {/* <TableCell align="center">
                       <Button
                         variant="outlined"
                         color="error"
@@ -296,7 +296,7 @@ function Addholiday({ user }) {
                       >
                         Delete
                       </Button>
-                    </TableCell>
+                    </TableCell> */}
                   </TableRow>
                 );
               })}

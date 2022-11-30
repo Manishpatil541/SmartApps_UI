@@ -8,76 +8,100 @@ import {
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
 import CompoffService from "../CompoffService";
-import { TextField, Box, Button, Chip } from "@mui/material";
+import { TextField, Box, Button, Chip, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import { ToastContext } from "../../../providers/ToastProvider";
+import { connect } from "react-redux";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+const initialValues =
+{
+  leaveType: '',
+  fromDate: null,
+  toDate: null,
+  searchField: "",
+  employee: ""
 
+};
 const compoffservice = new CompoffService();
-const ODD_OPACITY = 0.2;
 
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-            theme.palette.action.selectedOpacity +
-            theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
 let date, date1, fromDateConvertred, toDateConvertred;
-function Mangercompofftable() {
+function Mangercompofftable({ user }) {
   const [compoffDetails, setCompoffDetails] = useState([]);
   const [manager_comments, setcomment] = useState();
+  const [formValues, setFormValues] = useState(initialValues);
+  const [profileDetails, setProfileDetails] = useState([]);
   const toast = useContext(ToastContext);
+
+  useEffect(() => {
+    user && compoffservice
+      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+      .then((res) => setProfileDetails(res))
+      .catch((err) => console.error(err));
+
+  }, [])
+
+  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
+  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+
+  if (formValues.fromDate === null) {
+    fromDateConvert = ""
+  }
+  if (formValues.toDate === null) {
+    toDateConvert = ""
+  }
   useEffect(() => {
     getList();
-  }, []);
+  }, [formValues]);
 
   function getList() {
-    compoffservice
-      .getCompoffDetails()
+    user && compoffservice
+      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
+
+
+
+  const [options, setOptions] = useState({
+    level1_compoffc_status: { choices: [] },
+  });
+
+  const getOptions = () => {
+    compoffservice
+      .getLeaveOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  useEffect(() => {
+    getOptions();
+  }, []);
+
+
 
   const data = compoffDetails.map(compoffDetail => {
     date = new Date(compoffDetail.from_date);
     date1 = new Date(compoffDetail.to_date);
     const totalseconds = Math.abs(date1 - date) / 1000;
     const total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-
     return {
       ...compoffDetail,
       Total_Leavs: total_leaves
     };
   });
 
-  
+  const handleFormValues = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    })
+  }
+
   const postManagercompoffcommentApprove = id => {
     const data = {
       manager_comment: manager_comments
@@ -85,8 +109,9 @@ function Mangercompofftable() {
     compoffservice
       .patchManagercompoffcomment(id, data, "approve_compoff")
       .then(_ => {
-        toast.showSuccess("Approved Succssfull");
+        setcomment("");
         getList();
+        toast.showSuccess("Approved Succssfull");
       });
   };
 
@@ -99,24 +124,26 @@ function Mangercompofftable() {
       .patchManagercompoffcomment(id, data, "reject_compoff")
       .then(_ => {
         setcomment("");
+        getList();
+        toast.showError("Rejeted Succssfull");
       });
-    toast.showError("Rejeted Succssfull");
-    getList();
   };
   const columns = [
     {
-      field: "id",
+      field: "employee_name",
       headerName: "Employee Id",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
       field: "from_date",
       headerName: "From Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
 
     {
@@ -124,35 +151,40 @@ function Mangercompofftable() {
       headerName: " To Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
-      field: "employee_name_compoff",
+      field: "applied_employee_name",
       headerName: "Compoff Requested By",
       width: 220,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
       field: "level1_compoffc_status",
       headerName: "CompOff Status",
       width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
       field: "Total_Leavs",
       headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
     {
       field: "comment",
       headerName: "User Comment",
       width: 180,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header"
     },
 
     {
@@ -161,6 +193,7 @@ function Mangercompofftable() {
       width: 200,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
 
@@ -181,9 +214,10 @@ function Mangercompofftable() {
     {
       field: "Action",
       headerName: " Action",
-      width: 140,
+      width: 150,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;
@@ -245,39 +279,98 @@ function Mangercompofftable() {
     }
   ];
 
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-        <GridToolbarQuickFilter
-          placeholder="Search"
-          className={styles.border}
-        />
-        <GridToolbar style={{ position: "relative", right: "220px" }} />
-      </GridToolbarContainer>
-    );
-  }
 
   return (
     <div>
+      <div className={styles.boxShadow}>
+        {/* <TextField
+          sx={{ m: 2 }}
+          value={searchField}
+          onChange={(e) => setSearchField(e.target.value)}
+          placeholder="Enter employee Id/Name" /> */}
+        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+          <InputLabel>Select Employee</InputLabel>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+            {profileDetails.map((name) => (
+              <MenuItem key={name.id} value={name.username}>
+                {name.username}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{ minWidth: 170, }}   >
+          <InputLabel>Status</InputLabel>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
+            {options.level1_compoffc_status.choices.map((name) => (
+              <MenuItem key={name.value} value={name.display_name}>
+                {name.display_name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="From Date"
+              value={formValues.fromDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "fromDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
+            />
+
+          </LocalizationProvider>
+        </FormControl>
+
+        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="To Date"
+              value={formValues.toDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "toDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
+            />
+
+          </LocalizationProvider>
+        </FormControl>
+      </div>
       <Box
-        sx={{ height: 400, width: "100%", position: "relative", top: "78px",left:"40px" }}
+        sx={{
+          height: 400, width: "100%", position: "relative", top: "78px", left: "40px", "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
+        }}
       >
-        <StripedDataGrid
+        <DataGrid
           components={{
-            Toolbar: CustomToolbar
+            Toolbar: GridToolbar
           }}
-          
           rows={data}
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
-          getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
-          }
+
         />
       </Box>
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
 
-export default Mangercompofftable;
+export default connect(mapStateToProps)(Mangercompofftable);

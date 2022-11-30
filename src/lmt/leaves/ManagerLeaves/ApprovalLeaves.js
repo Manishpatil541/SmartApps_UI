@@ -1,0 +1,429 @@
+import React, { useState, useEffect, useContext } from "react";
+import { TextField, Box, Button, InputLabel, Typography } from "@mui/material";
+import LeaveService from "../leaveservice";
+import { ToastContext } from "../../../providers/ToastProvider";
+import { DataGrid, GridToolbar, } from "@mui/x-data-grid";
+import classes from '../../home/Home.module.css'
+import FormControl from '@mui/material/FormControl';
+import MenuItem from '@mui/material/MenuItem';
+import { Select } from "@mui/material";
+import { connect } from "react-redux";
+import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import moment from "moment";
+import styles from "../../Compoff/ManagerCompoff.module.css";
+const initialValues =
+{
+  leaveType: "",
+  fromDate: null,
+  toDate: null,
+  searchField: "",
+  employee: ""
+
+};
+const leaveService = new LeaveService();
+function Approvalleave({ user }) {
+  const [mleavedetails, setMLeavedetails] = useState([]);
+  const [Approved, setApproved] = useState("Approved");
+  const [Rejeted, setRejected] = useState("Rejected");
+  const toast = useContext(ToastContext);
+  const [manager_comment, setcomment] = useState("");
+  const [Leavedetails, setLeaveDetails] = useState([]);
+  const [profileDetails, setProfileDetails] = useState([]);
+  const [formValues, setFormValues] = useState(initialValues);
+  let leavess;
+
+  const [options, setOptions] = useState({
+    leave_status: { choices: [] },
+
+  });
+
+  const getOptions = () => {
+    leaveService
+      .getLeaveOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
+
+  useEffect(() => {
+    getOptions();
+  }, []);
+
+  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
+  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+
+  if (formValues.fromDate === null) {
+    fromDateConvert = ""
+  }
+  if (formValues.toDate === null) {
+    toDateConvert = ""
+  }
+  function getList() {
+    user && leaveService
+      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+      .then((res) => setMLeavedetails(res))
+      .catch((err) => console.error(err));
+  }
+
+  useEffect(() => {
+    user && leaveService
+      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+      .then((res) => setProfileDetails(res))
+      .catch((err) => console.error(err));
+
+  }, [])
+
+  const a = profileDetails.filter((d) => d.username === formValues.employee || d.username === formValues.searchField)
+  const id = a.map((d) => {
+    return d.id
+  })
+
+  useEffect(() => {
+    getList();
+  }, [formValues]);
+
+  useEffect(() => {
+    user && leaveService
+      .getLeaveDetails(`api/leave_application/leave-availability/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+  }, [formValues]);
+
+  const leaveDetailsData = mleavedetails.map((d) => {
+    return {
+      ...d,
+      leavess: leavess,
+
+    };
+  });
+
+  const handleFormValues = (e) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value
+    })
+  }
+  const postManagercompoffcommentApprove = (id) => {
+    const data = {
+      manager_comment: manager_comment,
+    };
+
+    leaveService
+      .patchManagerLeavecomment(id, data, "approve_leave")
+      .then((_) => {
+        setcomment("");
+        getList();
+        toast.showSuccess("Approved Succssfull");
+      });
+
+  };
+
+  const postManagercompoffcommentReject = (id) => {
+    const data = {
+      manager_comment: manager_comment,
+    };
+
+    leaveService
+      .patchManagerLeavecomment(id, data, "reject_leave")
+      .then((_) => {
+        setcomment("");
+        getList();
+        toast.showError("Rejeted Succssfull");
+      });
+
+  };
+
+
+  const columns = [
+
+    {
+      field: "employee_name",
+      headerName: "Employee Name",
+      width: 210,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Employee Name"}</strong>
+      ),
+    },
+    {
+      field: "from_date",
+      width: 280,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"From Date"}</strong>
+      ),
+    },
+    {
+      field: "to_date",
+      headerName: "To Date",
+      width: 220,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"To Date"}</strong>
+      ),
+    },
+
+
+    {
+      field: "leave_type_name",
+      headerName: " Leave Type",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave Type"}</strong>
+      ),
+    },
+
+    {
+      field: "leave_status",
+      headerName: " Leave Status",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave Status"}</strong>
+      ),
+    },
+    {
+      field: "total_leaves",
+      headerName: "Total Leaves",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Total"}</strong>
+      ),
+    },
+    {
+      field: "comment",
+      headerName: "user Comment",
+      width: 190,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"User Comment"}</strong>
+      ),
+    },
+    {
+      field: "available_leaves",
+      headerName: " Leave Avail",
+      width: 220,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Leave Avail"}</strong>
+      ),
+
+      renderCell: (params) => {
+
+        const leave = params.row.leave_type;
+
+
+
+        if (leave === "Earned leave") {
+          Leavedetails.filter((leaves) => {
+            if (leaves.leave_type_leave === leave) {
+              leavess = leaves.available_leaves;
+            }
+          })
+          return leavess;
+        }
+        if (leave === "Casual leave") {
+          Leavedetails.filter((leaves) => {
+            if (leaves.leave_type_leave === leave) {
+              leavess = leaves.available_leaves;
+            }
+          })
+          return leavess;
+        }
+        if (leave === "optional leave") {
+          Leavedetails.filter((leaves) => {
+            if (leaves.leave_type_leave === leave) {
+              leavess = leaves.available_leaves;
+            }
+          })
+          return leavess;
+        }
+      }
+    },
+    {
+      field: "manager_comment",
+      headerName: "Manager Comment",
+      width: 220,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Manager Comment"}</strong>
+      ),
+      renderCell: (cellvalues) => {
+        const status = cellvalues.row.leave_status;
+        if (status) {
+          return <TextField sx={{
+            '& legend': { display: 'none' },
+            '& fieldset': { top: 0 },
+          }} size="small" onChange={(e) => setcomment(e.target.value)} />;
+        }
+      },
+    },
+    {
+      field: "Action",
+      headerName: " Action",
+      width: 210,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Action"}</strong>
+      ),
+      renderCell: (cellvalues) => {
+        const value = cellvalues.row.leave_status;
+        const id = cellvalues.row.id;
+
+        if (value === "Requested") {
+          return (
+            <>
+              <Button
+                onClick={() => postManagercompoffcommentApprove(id)}
+                sx={{ position: "relative", right: "5px", }}
+                value={Approved}
+                variant="contained"
+                color="success"
+                size="small"
+              >
+                Approve
+              </Button>
+              <Button
+                onClick={() => postManagercompoffcommentReject(id)}
+                value={Rejeted}
+                variant="contained"
+                color="error"
+                size="small">
+                Reject
+              </Button>
+            </>
+          );
+        }
+        if (value === "Approved") {
+          return <p>Approved</p>
+        }
+        if (value === "Rejected") {
+          return <p>Rejected</p>
+        }
+      },
+    },
+  ];
+
+  return (
+    <div>
+      <div className={styles.boxShadow}>
+        {/* <TextField
+          name="searchField"
+          value={formValues.searchField}
+          onChange={handleFormValues}
+          placeholder="Enter employee Id/Name" /> */}
+
+        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+          <InputLabel>Select Employee</InputLabel>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+            {profileDetails.map((name) => (
+              <MenuItem key={name.id} value={name.username}>
+                {name.username}
+              </MenuItem>
+            ))}
+          </Select>
+          {mleavedetails.length === 0 && <span>No Data Available!!!</span>}
+        </FormControl>
+
+        <FormControl sx={{ minWidth: 170, }}   >
+          <InputLabel>Status</InputLabel>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
+            {options.leave_status.choices.map((name) => (
+              <MenuItem key={name.value} value={name.display_name}>
+                {name.display_name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl sx={{ mt: 1, minWidth: 170, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns} >
+            <DesktopDatePicker
+              sx={{ fullWidth: true, }}
+              variant="outlined"
+              size="small"
+              label="From Date"
+              value={formValues.fromDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "fromDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}   {...params} />}
+            />
+          </LocalizationProvider>
+        </FormControl>
+
+        <FormControl sx={{ mt: 1, ml: 1, minWidth: 150, }}   >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DesktopDatePicker
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label="To Date"
+              value={formValues.toDate}
+              onChange={value =>
+                handleFormValues({
+                  target: { name: "toDate", value: value }
+                })
+              }
+              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
+            />
+          </LocalizationProvider>
+        </FormControl>
+      </div>
+      <Box
+        sx={{
+          height: 500,
+          width: "100%",
+          position: "relative",
+          top: "90px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
+        }}
+      >
+        <DataGrid
+          rows={leaveDetailsData}
+          columns={columns}
+          pageSize={10}
+          rowsPerPageOptions={[5]}
+          components={{ Toolbar: GridToolbar }}
+        // checkboxSelection
+        />
+      </Box>
+    </div>
+  );
+}
+
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Approvalleave);
