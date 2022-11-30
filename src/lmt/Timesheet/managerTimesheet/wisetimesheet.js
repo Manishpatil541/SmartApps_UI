@@ -35,7 +35,6 @@ function Wisetimesheet({ user }) {
   const [selectedData, setData] = useState([]);
   const [status, setStatus] = useState(" ");
   const [Leavedetails, setLeaveDetails] = React.useState([]);
-  const [Leavedetails1, setLeaveDetails1] = React.useState([]);
   const [compoffdetails, setCompoffDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [managerComment, setManagerComment] = useState([]);
@@ -56,28 +55,20 @@ function Wisetimesheet({ user }) {
   }, []);
 
   const a = profileDetails.filter((d) => d.username === formValues.employee);
+
   const id = a.map((d) => {
     return d.id;
   });
 
   useEffect(() => {
-    user &&
-      leaveService
-        .getDetails(`api/timesheet/Apply_Timesheet/?employee_name=${id}`)
-        .then((res) => setLeaveDetails1(res))
-        .catch((err) => console.error(err));
-  }, [formValues]);
-
-  let ids = Leavedetails1.map((value) => {
-    return value.employee_id;
-  });
-  ids = [...new Set(ids)];
-
-  useEffect(() => {
     getTimesheet();
   }, []);
   const getTimesheet = () => {
-    leaveService.getTimesheet().then((data) => setApplyTimeSheet(data));
+    leaveService
+      .getTimesheet(
+        `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
+      )
+      .then((data) => setApplyTimeSheet(data));
   };
   let monday,
     monday1,
@@ -158,6 +149,8 @@ function Wisetimesheet({ user }) {
 
   const getName = (data) => {
     let found = applyTimeSheet.find((d) => d.employee_id === data);
+
+    console.log("found", found);
     if (found) {
       applyTimeSheet.map((hours) => {
         getHours = hours.timesheet_data.map((value) => {
@@ -556,9 +549,6 @@ function Wisetimesheet({ user }) {
       </FormControl>
       <>
         <TableContainer component={Paper} style={{ marginTop: "80px" }}>
-          {Leavedetails1.length === 0 && (
-            <span style={{ color: "red" }}>No Data Available!!!</span>
-          )}
           <Table>
             <TableHead>
               <TableRow style={{ backgroundColor: "#4db6ac" }}>
@@ -601,7 +591,7 @@ function Wisetimesheet({ user }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {ids.map((values) => {
+              {id.map((values) => {
                 return (
                   <>
                     <TableRow>
