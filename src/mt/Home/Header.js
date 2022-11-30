@@ -34,10 +34,7 @@ const HeaderMT = () => {
       command: () => navigate("/mt/addholiday"),
     },
      
-    {
-      label: "Leave Balance Details ",
-      command: () => navigate("/mt/leavebalanceEL"),
-    },
+    
     {
     
       label: "Confirm Trainee ",

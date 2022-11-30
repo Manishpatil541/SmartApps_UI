@@ -19,7 +19,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import styles from "../Consolidated.module.css";
+import styles from "../consolidated.module.css";
 import data from "./data";
 import { ValueService } from "ag-grid-community";
 import json from "./jsondata.json";
