@@ -456,7 +456,7 @@ function Wisetimesheet({ user }) {
 
             <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
                 <InputLabel>Select Employee</InputLabel>
-                <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+                <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee"sx={{ height: "56px", bottom: "4px" }}>
                     {profileDetails.map((name) => (
                         <MenuItem key={name.id} value={name.username}>
                             {name.username}
