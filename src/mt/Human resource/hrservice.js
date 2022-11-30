@@ -80,7 +80,7 @@ getEntryHours = (dates) => {
 };
 
 getLeaveReport = data => {
-  return axios.get("/api/leave_application/leave-report/", data).then(res => {
+  return axios.get("/api/leave_application/leave-report/EL//", data).then(res => {
     return res.data;
   });
 };
@@ -110,30 +110,11 @@ getConfrimTrainee = (data) => {
     return res.data;
   });
 };
- 
 
-  getHolidayData = () => {
-    return axios.get(`api/holiday/`).then((res) => res.data);
-  };
 
-  patchHoliday = (id, data) => {
-    return axios
-      .patch(`/api/holiday/${id}/`, data)
-      .then((res) => {
-        return res.data;
-      });
-  };
-
-  deleteHolidays = (id) => {
-    return axios.delete(`/api/holiday/${id}`)
+  getProfileDetails = (user) => {
+    return axios.get(`api/profile/${user.id}`).then((res) => res.data);
   }
-
-  getEntryHours = (dates) => {
-    return axios
-      .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}`)
-      .then((res) => res.data);
-  };
-
   getAssignLeaveOptions = () => {
     return axios
       .options("api/leave_application/assign-leave/")

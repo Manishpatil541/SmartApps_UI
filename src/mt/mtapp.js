@@ -9,16 +9,17 @@ import {
 import CreateLeaves from '../lmt/leaves/EmployeeLeaves/LeaveApplication'
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
 import Consolidated from "./Human resource/Consolidated";
-import Dynamic from './Human resource/dynamic'
 import Payslip from './payslip_generate/Payslip'
 import Addholiday from './Human resource/Addholidays'
 import HeaderMT from "./Home/Header";
-import LeaveBalanceReport from "./Human resource/leavebalancereport";
 import ConfirmTrainee from "./Human resource/ConfirmTrainee";
 import TimeSheetSettings from "./timesheetSettings/TimeSheetSettings";
 import Policy from "./policy/Policy"
+import LeaveBalanceReport from "./Human resource/leavebalancereport";
+import Dynamic from "./Human resource/dynamic";
 import UploadTemplate from "./upload_payslip/upload_template"
 import AssignLeave from "./Human resource/AssignLeave";
+import LeaveBalanceEL from "./Human resource/leavebalanceEL";
 
 function Mtapp() {
   return (
@@ -41,8 +42,9 @@ function Mtapp() {
           <Route path="timesheetsettings" element={<TimeSheetSettings />} />
           <Route path="payslip" element={<Payslip />} />
           <Route path="import" element={<UploadTemplate />} />
-          <Route path="policy" element={<Policy />} />
+          {/* <Route exact path="add-policy" element={<AddPolicy />} /> */}
           <Route path="assignleave" element={<AssignLeave />} />
+          <Route path="leavebalanceEL" element={<LeaveBalanceEL />} />
 
         </Route>
       </Routes>
