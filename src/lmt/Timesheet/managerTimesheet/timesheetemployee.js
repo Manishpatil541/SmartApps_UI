@@ -48,8 +48,6 @@ import { connect } from "react-redux";
   }, []);
 
 
-
-
   let monday, monday1, monday2, monday3, monday4, monday5, monday6, monday7, monday8, monday9;
 
   const today = new Date();

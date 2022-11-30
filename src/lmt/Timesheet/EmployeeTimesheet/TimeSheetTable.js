@@ -86,13 +86,13 @@ function TimeSheetTable({ user }) {
     return previous;
   }
 
-  let listOfWeeks = [0, 7, 14, 21, 28, 35, 42].map((t) =>
+  let listOfWeeks = [0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70].map((t) =>
     getPreviousDay(currMonday, t).toString().slice(3, 16)
   );
   let CurrWeek = OpenTimeSheetData[0]?.modified_week;
 
   let filterDate = listOfWeeks.filter(
-    (dt) => new Date(dt) >= new Date(CurrWeek)
+    (dt) => new Date(dt) > new Date(CurrWeek)
   );
 
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
@@ -715,7 +715,7 @@ function TimeSheetTable({ user }) {
   return (
     <Box style={{ width: "100%" }}>
       <div>
-        {listOfWeeks.map((week) => (
+        {filterDate.map((week) => (
           <Button
             sx={{ backgroundColor: "#b2dfdb", margin: "2px" }}
             color="secondary"
