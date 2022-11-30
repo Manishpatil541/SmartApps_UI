@@ -119,7 +119,7 @@ function Mangercompofftable({ user }) {
     const data = {
       manager_comment: manager_comments
     };
-    console.log(data);
+   
     compoffservice
       .patchManagercompoffcomment(id, data, "reject_compoff")
       .then(_ => {

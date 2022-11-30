@@ -60,7 +60,7 @@ function MforgotSwipehistory({ user }) {
       .catch(err => console.error(err));
   }
 
-  console.log(managerForgotswipe)
+ 
   const [options, setOptions] = useState({
     swipe_type: { choices: [] },
   });
@@ -128,7 +128,7 @@ function MforgotSwipehistory({ user }) {
       status: "Canceled"
     };
 
-    console.log(data);
+   
     ForgotSwipeSevices.patchCancelForgotSwipe(id, data).then(_ => {
       return alert("Canceled");
     });
@@ -139,7 +139,7 @@ function MforgotSwipehistory({ user }) {
     const data = {
       manager_comment: manager_comments
     };
-    console.log(data);
+ 
     ForgotSwipeSevices.patchManagerForgotSwipeApprove(
       id,
       data,
@@ -154,7 +154,7 @@ function MforgotSwipehistory({ user }) {
     const data = {
       manager_comment: manager_comments
     };
-    console.log(data);
+ 
     ForgotSwipeSevices.patchManagerForgotSwipeApprove(
       id,
       data,

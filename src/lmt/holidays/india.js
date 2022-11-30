@@ -5,7 +5,7 @@ import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Holiday from './holiday';
-import Addholiday from './addholiday'
+ 
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;

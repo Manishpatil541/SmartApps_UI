@@ -39,7 +39,7 @@ function EmpolyeeSearch() {
         sx={{ width: 300, position: "relative", top: "20px" }}
         renderInput={(params) => <TextField   {...params} label="Search Employee" />}
       />
-      {searchField === "" ? "" : <div className={classes.card}>
+      {searchField === "" ? "" : <div className={classes.cards}>
         {result.map((re) => {
           return (<>
             {searchField === "" ? "" : <>

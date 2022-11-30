@@ -7,6 +7,7 @@ import Layout from "./hocs/Layout";
 import FrontPageHeader from "./frontPageHeader";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
+import Birthday from "../lmt/EmployeeSearch/Birthday";
 
 const FrontPage = () => {
   const navigate = useNavigate();
@@ -50,6 +51,7 @@ const FrontPage = () => {
           <Typography variant="h5">Miscellaneous Tools</Typography>
         </Paper>
       </Box>
+      
     </div>
   );
 };

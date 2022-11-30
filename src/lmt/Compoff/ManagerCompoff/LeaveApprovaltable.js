@@ -99,7 +99,7 @@ function ManagerLeaveApproval({ user }) {
     const data = {
       manager_comment: manager_comments
     };
-    console.log(data);
+    
     compoffservice
       .patchManagercompoffcommentAvali(id, data, "approve_availed_compoff")
       .then(_ => {
@@ -113,7 +113,7 @@ function ManagerLeaveApproval({ user }) {
     const data = {
       manager_comment: manager_comments
     };
-    console.log(data);
+    
     compoffservice
       .patchManagercompoffcommentAvali(id, data, "reject_availed_compoff")
       .then(_ => {

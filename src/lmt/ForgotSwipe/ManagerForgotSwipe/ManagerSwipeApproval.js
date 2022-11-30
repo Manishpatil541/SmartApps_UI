@@ -73,7 +73,7 @@ function MForgotSwipe() {
       status: Approved
     };
 
-    console.log(data);
+  
     forgotSwipeSevice.patchManagercomment(id, data).then(_ => {
       setcomment("");
     });
@@ -84,8 +84,7 @@ function MForgotSwipe() {
       manager_comment: manager_comment,
       status: Rejeted
     };
-
-    console.log(data);
+ 
     forgotSwipeSevice.patchManagercomment(id, data).then(_ => {
       setcomment("");
     });

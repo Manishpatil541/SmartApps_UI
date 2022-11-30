@@ -74,7 +74,7 @@ function Leavereports({ user }) {
 
   }, [])
   const a = profileDetails.filter((d) => d.username === formValues.employee || d.username === formValues.searchField)
-  console.log(a)
+ 
   const id = a.map((d) => {
     return d.id
   })

@@ -106,7 +106,7 @@ const HeaderLMT = ({ logout }) => {
           {
             label: "Log Out",
             icon: "pi pi-power-off",
-            command: () => logout(),
+            command: () => logout("/login"),
           },
 
         ],
