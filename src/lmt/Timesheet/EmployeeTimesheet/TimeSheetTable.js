@@ -111,11 +111,9 @@ function TimeSheetTable({ user }) {
   let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
   let mondayDte1 = moment(mondayDt).format("YYYY-MM-DD");
   let sundayDt1 = moment(sundayDt).format("YYYY-MM-DD");
-
-  let str1 = mondayDte1.toString();
+   
   console.log(mondayDte1);
-  console.log(str1);
-
+   
   const INITIALDATA = [
     {
       project_id: " ",
@@ -133,6 +131,7 @@ function TimeSheetTable({ user }) {
   ];
 
   const [formValues, setFormValues] = useState(INITIALDATA);
+  console.log(formValues);
 
   const [options, setOptions] = useState({
     project_id: { choices: [] },
@@ -213,9 +212,9 @@ function TimeSheetTable({ user }) {
   }, [mondayDte]);
 
   const handleChange = (name) => {
-    // setWeeks(e.target.value);
     setWeeks(name);
   };
+
 
   let handleTimesheetWeekChange = (i, e) => {
     let newFormValues = [...formValues];
