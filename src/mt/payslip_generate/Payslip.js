@@ -5,6 +5,8 @@ import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import PayslipGenerate from './Payslip_Generation';
+import MyDocument from '../payslip_generate/utils/pdfHeader'
+import { PDFViewer, PDFDownloadLink, Page, Document, StyleSheet, View, Text } from '@react-pdf/renderer';
 
 export default function PaySlip() {
   const [value, setValue] = React.useState('1');
@@ -24,7 +26,10 @@ export default function PaySlip() {
           </TabList>
         </Box>
         <TabPanel value="1">
-          <PayslipGenerate />
+          {/* <PayslipGenerate /> */}
+          <PDFViewer width={1200} height={600}>
+            <MyDocument/>
+          </PDFViewer>
         </TabPanel>
         <TabPanel value="2">
 
