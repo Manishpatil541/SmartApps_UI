@@ -1,4 +1,4 @@
-import { Alert, TextField } from '@mui/material';
+import { Alert, TextField, Button } from '@mui/material';
 import moment from 'moment';
 import React, { useEffect, useState } from 'react';
 import Comment from './Comment';
@@ -32,37 +32,27 @@ function Birthday() {
     const is = a.some((d) => d === dateConvert)
 
     return (
-        <>
 
-            <Paper
-                sx={{
-                    p: 2,
-                    margin: 'auto',
-                    maxWidth: 500,
-                    flexGrow: 1,
-                    backgroundColor: (theme) =>
-                        theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-                }}
-            >
-                <Grid container spacing={2}>
-                    <Grid item xs={12} sm container>
-                        <Grid item xs container direction="column" spacing={2}>
-                            <Grid item xs>
-                                <Typography gutterBottom variant="subtitle1" component="div">
-                                    {is && <Alert severity="success">{`today is ${name} ${dateConvert} birthday`}</Alert>}
-                                </Typography>
+        <div style={{ backgroundColor: "blue" }}>
+            {/* <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div> */}
 
-                                <Grid item xs>
-                                    <TextField placeholder='send msg' />
-                                </Grid>
 
-                            </Grid>
-                        </Grid>
-                    </Grid>
-                </Grid>
-            </Paper>
+            {is && <Alert severity="success">{`today is ${name} ${dateConvert} birthday`}</Alert>}
+
+
+
+
+
             {/* <Comment /> */}
-        </>
+        </div>
     );
 }
 

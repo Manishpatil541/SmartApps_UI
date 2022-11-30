@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Box, Card, Typography, TextField, Button, Grid } from "@mui/material";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -11,8 +11,24 @@ import { bottom } from "@popperjs/core";
 import moment from "moment";
 import { data } from './sandbox'
 import styled from "styled-components";
+import styles from "../consolidated.module.css";
 
 const hrservice = new HRService();
+
+const getDaysArray = (start, end) => {
+  let arr = []
+  for (
+    let dt = new Date(start);
+    dt <= new Date(end);
+    dt.setDate(dt.getDate() + 1)
+  ) {
+    arr.push(new Date(dt));
+  }
+
+  return arr;
+};
+
+
 
 const initial_values = {
   fromdate: null,
@@ -26,6 +42,7 @@ function Consolidated() {
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
+
   const handleFormValues = (e) => {
     setFormvalues({
       ...formValues,
@@ -37,79 +54,26 @@ function Consolidated() {
     setJson(data);
   }, []);
 
-
-  json.map((leave) => {
-    console.log('leave', leave)
-  })
-
-  let sum;
-  let sum1;
-
-
-  const p = <p style={{ color: "blue" }}>dd</p>
-  let uniqueEmployeeId = [...new Set(json.map((d) => d.employee_id))];
-  console.log('uniqueEmployeeId', uniqueEmployeeId)
-
-  uniqueEmployeeId = uniqueEmployeeId.sort((a, b) => a - b)
-  const rows = uniqueEmployeeId.map((id) => {
-    const employee_data = json.find((d) => d.employee_id === id);
-
-    // console.log('employee_data',employee_data)
-    const datewise_data_list = json.filter((d) => d.employee_id === id);
-
-    const datewise_data = Object.assign(
-      {},
-      ...datewise_data_list.map((d) => {
-
-        // sum1 = datewise_data_list.reduce((previous_value, current_value, i) => {
-        //   if (isNaN(previous_value)) { }
-        // }, 0)
-        // console.log('sum1', sum1)
-
-
-        console.log(sum);
-        sum = datewise_data_list
-          .filter((b) => b.entry_date === d.entry_date)
-          .reduce((accumulator, object) => {
-            return accumulator + object.entry_hour || object.leave_type;
-          }, 0);
-
-        return {
-          [d.entry_date]: sum,
-        };
-
-      })
-    );
-
-    return {
-      id: id,
-
-      employee_id: id,
-
-      employee_name: employee_data.employee_name,
-
-      employee_branch: employee_data.employee_branch,
-
-      ...datewise_data,
-    };
-  });
-
-  var getDaysArray = function (start, end) {
-    for (
-      var arr = [], dt = new Date(start);
-      dt <= new Date(end);
-      dt.setDate(dt.getDate() + 1)
-    ) {
-      arr.push(new Date(dt));
-    }
-    return arr;
-  };
-  var daylist = getDaysArray(new Date(date), new Date(date1));
-  const dates = daylist.map((v) => {
+  const dateList = getDaysArray(date, date1);
+  const dateStrArr = dateList.map((v) => {
     return moment(v).format("YYYY-MM-DD");
   });
 
-  const CUSTOM_COLUMNS = dates.map((item) => {
+
+
+  const CUSTOM_COLUMNS = dateStrArr.map((item) => {
+    const days = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ];
+    const from_Day = new Date(item);
+    const fromdateDay = days[from_Day.getDay()];
+    console.log(fromdateDay)
     return {
       width: 100,
       field: item,
@@ -126,33 +90,19 @@ function Consolidated() {
       renderCell: ({ field, row }) => {
         const value = row[field]
 
-        let nums = [];                                  // <---- empty array to store the numbers from the input
-        let strings = [];
-
-        if(isNaN(value))
-        {
-          strings.push(value)
-        }
-        else{
-          nums.push(value)
-        }
-
-        console.log(nums)
-   
-        // console.log(result)
         if (value === "EL") {
-
-          return <div style={{ backgroundColor: "#338DFF ", color: "black", width: "100%", height: "100%", textAlign: "center", padding: "15px" }}>{value}</div>
+          return <div className={styles.EL} >{value}</div>
         }
         if (value === "CL") {
-
-          return <div style={{ backgroundColor: "#FCFF33 ", color: "black", width: "100%", height: "100%", textAlign: "center", padding: "15px" }}>{value}</div>
+          return <div className={styles.CL}>{value}</div>
         }
         if (value === "LOP") {
-
-          return <div style={{ backgroundColor: "#FF3333 ", color: "black", width: "100%", height: "100%", textAlign: "center", padding: "15px" }}>{value}</div>
+          return <div className={styles.LOP}>{value}</div>
         }
-
+        if (value === "0") {
+          return <div className={styles.weekends}>{value}</div>
+        }
+        return value
       }
     }
   })
@@ -193,7 +143,59 @@ function Consolidated() {
     ...CUSTOM_COLUMNS,
 
     {
-      field: "",
+      field: "total_days_of_present",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Total of days present"}</strong>
+      ),
+    },
+
+    {
+      field: "no_of_el",
+      width: 150,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Earned Leave"}</strong>
+      ),
+    },
+    {
+      field: "no_of_cl",
+      width: 150,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Casual Leave"}</strong>
+      ),
+    },
+    {
+      field: "no_of_lop",
+      width: 120,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"LOP"}</strong>
+      ),
+    },
+    {
+      field: "total_no_of_leaves",
+      width: 160,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Total no of leaves"}</strong>
+      ),
+    },
+
+    {
+      field: "total_hour",
       width: 200,
       headerAlign: "center",
       align: "center",
@@ -201,17 +203,72 @@ function Consolidated() {
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Total hours"}</strong>
       ),
-
     },
 
-
-
   ];
+
+
+  const rows = useMemo(() => {
+    return data.map(d => {
+
+      let total_hour = 0
+      let no_of_cl = 0
+      let no_of_el = 0
+      let no_of_lop = 0
+      let total_no_of_leaves = 0
+      let total_days_of_present = 0
+      let day_data = {}
+      let total = 0
+
+      d.datewise_data.forEach(date_data => {
+        if (date_data.leave_type === "EL") {
+          no_of_el += 1
+          day_data[date_data.entry_date] = 'EL'
+        } else if (date_data.leave_type === "CL") {
+          no_of_cl += 1
+          day_data[date_data.entry_date] = 'CL'
+        } else if (date_data.leave_type === "LOP") {
+          no_of_lop += 1
+          day_data[date_data.entry_date] = 'LOP'
+        }
+
+
+        else if (day_data[date_data.entry_date] = date_data.entry_hour) {
+          total_hour += parseInt(date_data.entry_hour)
+
+          if (day_data[date_data.entry_date] = date_data.entry_hour) {
+            total += 1;
+            // total = total + total_no_of_leaves
+            // console.log('total',total)
+          }
+        }
+
+      })
+
+      total_no_of_leaves = no_of_cl + no_of_el + no_of_lop;
+      total_days_of_present = total_no_of_leaves + total;
+
+
+      // console.log(total_hour)
+
+      return {
+        id: d.employee_id,
+        ...d,
+        ...day_data,
+        total_hour,
+        no_of_cl,
+        no_of_el,
+        no_of_lop,
+        total_no_of_leaves,
+        total_days_of_present
+      }
+    })
+  }, [data])
 
   return (
     <>
       <Box
-        component="form" //#f3e5f5
+        component="form" 
         sx={{
           "& > :not(style)": {
             m: 0,
@@ -267,7 +324,7 @@ function Consolidated() {
         minHeight={500}
         components={{ Toolbar: GridToolbar }}
       />
-      {p}
+
     </>
   );
 }

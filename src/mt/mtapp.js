@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter as Router,
   Outlet,
@@ -20,6 +21,7 @@ import UploadTemplate from "./upload_payslip/upload_template";
 import User from "./users/user";
 import AddUser from "./users/adduser"
 import AssignLeave from "./Human resource/AssignLeave";
+import LeaveBalanceEL from "./Human resource/leavebalanceEL";
 
 function Mtapp() {
   return (
@@ -45,6 +47,9 @@ function Mtapp() {
           <Route path="policy" element={<Policy />} />
           <Route path="users" element={<User />} />
           <Route path="adduser" element={<AddUser />} />
+          {/* <Route exact path="add-policy" element={<AddPolicy />} /> */}
+          <Route path="assignleave" element={<AssignLeave />} />
+          <Route path="leavebalanceEL" element={<LeaveBalanceEL />} />
 
         </Route>
       </Routes>

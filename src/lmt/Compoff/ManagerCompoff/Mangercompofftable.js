@@ -285,7 +285,7 @@ function Mangercompofftable({ user }) {
       <div className={styles.boxShadow}>
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues}label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
             {profileDetails.map((name) => (
               <MenuItem key={name.id} value={name.username}>
                 {name.username}
@@ -295,7 +295,7 @@ function Mangercompofftable({ user }) {
         </FormControl>
         <FormControl sx={{ minWidth: 170, }}   >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues}label="Status" sx={{ height: "56px", }}>
             {options.level1_compoffc_status.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}

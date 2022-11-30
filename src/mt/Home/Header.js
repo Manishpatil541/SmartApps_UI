@@ -34,7 +34,9 @@ const HeaderMT = () => {
       command: () => navigate("/mt/addholiday"),
     },
      
+    
     {
+    
       label: "Confirm Trainee ",
       command: () => navigate("/mt/confirmTrainee"),
     },

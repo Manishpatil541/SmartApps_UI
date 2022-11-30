@@ -91,7 +91,7 @@ function Appliedcompoffhistory({ user }) {
       ),
     },
     {
-      field: "leave_type",
+      field: "leave_type_name",
       width: 200,
       headerAlign: "center",
       align: "center",
