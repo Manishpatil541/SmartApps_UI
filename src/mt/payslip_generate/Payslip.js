@@ -26,10 +26,7 @@ export default function PaySlip() {
           </TabList>
         </Box>
         <TabPanel value="1">
-          {/* <PayslipGenerate /> */}
-          <PDFViewer width={1200} height={600}>
-            <MyDocument/>
-          </PDFViewer>
+          <PayslipGenerate />
         </TabPanel>
         <TabPanel value="2">
 
