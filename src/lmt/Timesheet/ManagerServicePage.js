@@ -2,8 +2,8 @@ import axios from "../../axiosInstance"
 
 export default class LeaveService {
 
-    getTimesheet = (data) => {
-      return axios.get("api/timesheet/Apply_Timesheet/", data).then((res) => {
+    getTimesheet = (params) => {
+      return axios.get(`${params}`).then((res) => {
         return res.data;
       });
     };
@@ -38,6 +38,13 @@ export default class LeaveService {
           default: response.data.default,
         };
       });
+    };
+    getProfileDetails = (params) => {
+      return axios.get(`${params}`).then((res) => res.data);
+    };
+
+    getDetails = (params) => {
+      return axios.get(`${params}`).then((res) => res.data);
     };
   
   }

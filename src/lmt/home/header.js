@@ -180,6 +180,11 @@ const HeaderLMT = ({ logout }) => {
             icon: "pi pi-power-off",
             command: () => logout(),
           },
+          {
+            label: "Date",
+            icon: "pi pi-power-off",
+            command: () => navigate("/lmt/date"),
+          },
         ],
       },
     ]

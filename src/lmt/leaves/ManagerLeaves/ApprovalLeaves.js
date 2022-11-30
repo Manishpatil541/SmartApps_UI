@@ -2,24 +2,22 @@ import React, { useState, useEffect, useContext } from "react";
 import { TextField, Box, Button, InputLabel, Typography } from "@mui/material";
 import LeaveService from "../leaveservice";
 import { ToastContext } from "../../../providers/ToastProvider";
-import { DataGrid, GridToolbar, } from "@mui/x-data-grid";
-import classes from '../../home/Home.module.css'
-import FormControl from '@mui/material/FormControl';
-import MenuItem from '@mui/material/MenuItem';
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import classes from "../../home/Home.module.css";
+import FormControl from "@mui/material/FormControl";
+import MenuItem from "@mui/material/MenuItem";
 import { Select } from "@mui/material";
 import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import moment from "moment";
 import styles from "../../Compoff/ManagerCompoff.module.css";
-const initialValues =
-{
+const initialValues = {
   leaveType: "",
   fromDate: null,
   toDate: null,
   searchField: "",
-  employee: ""
-
+  employee: "",
 };
 const leaveService = new LeaveService();
 function Approvalleave({ user }) {
@@ -35,7 +33,6 @@ function Approvalleave({ user }) {
 
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
-
   });
 
   const getOptions = () => {
@@ -51,60 +48,69 @@ function Approvalleave({ user }) {
     getOptions();
   }, []);
 
-  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
-  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+  let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD");
+  let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD");
 
   if (formValues.fromDate === null) {
-    fromDateConvert = ""
+    fromDateConvert = "";
   }
   if (formValues.toDate === null) {
-    toDateConvert = ""
+    toDateConvert = "";
   }
   function getList() {
-    user && leaveService
-      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
-      .then((res) => setMLeavedetails(res))
-      .catch((err) => console.error(err));
+    user &&
+      leaveService
+        .getmanagerleaves(
+          `api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`
+        )
+        .then((res) => setMLeavedetails(res))
+        .catch((err) => console.error(err));
   }
 
   useEffect(() => {
-    user && leaveService
-      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
-      .then((res) => setProfileDetails(res))
-      .catch((err) => console.error(err));
+    user &&
+      leaveService
+        .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+  }, []);
 
-  }, [])
-
-  const a = profileDetails.filter((d) => d.username === formValues.employee || d.username === formValues.searchField)
+  const a = profileDetails.filter(
+    (d) =>
+      d.username === formValues.employee ||
+      d.username === formValues.searchField
+  );
   const id = a.map((d) => {
-    return d.id
-  })
+    return d.id;
+  });
 
   useEffect(() => {
     getList();
   }, [formValues]);
 
   useEffect(() => {
-    user && leaveService
-      .getLeaveDetails(`api/leave_application/leave-availability/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
+    user &&
+      leaveService
+        .getLeaveDetails(
+          `api/leave_application/leave-availability/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`
+        )
+        .then((res) => setLeaveDetails(res))
+        .catch((err) => console.error(err));
   }, [formValues]);
 
   const leaveDetailsData = mleavedetails.map((d) => {
     return {
       ...d,
       leavess: leavess,
-
     };
   });
 
   const handleFormValues = (e) => {
     setFormValues({
       ...formValues,
-      [e.target.name]: e.target.value
-    })
-  }
+      [e.target.name]: e.target.value,
+    });
+  };
   const postManagercompoffcommentApprove = (id) => {
     const data = {
       manager_comment: manager_comment,
@@ -117,7 +123,6 @@ function Approvalleave({ user }) {
         getList();
         toast.showSuccess("Approved Succssfull");
       });
-     
   };
 
   const postManagercompoffcommentReject = (id) => {
@@ -132,12 +137,9 @@ function Approvalleave({ user }) {
         getList();
         toast.showError("Rejeted Succssfull");
       });
-    
   };
 
-
   const columns = [
-
     {
       field: "employee_name",
       headerName: "Employee Name",
@@ -171,9 +173,8 @@ function Approvalleave({ user }) {
       ),
     },
 
-
     {
-      field: "leave_type",
+      field: "leave_type_name",
       headerName: " Leave Type",
       width: 190,
       headerAlign: "center",
@@ -229,17 +230,13 @@ function Approvalleave({ user }) {
       ),
 
       renderCell: (params) => {
-
-        const leave = params.row.leave_type;
-
-
-
+        const leave = params.row.leave_type_name;
         if (leave === "Earned leave") {
           Leavedetails.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;
             }
-          })
+          });
           return leavess;
         }
         if (leave === "Casual leave") {
@@ -247,7 +244,7 @@ function Approvalleave({ user }) {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;
             }
-          })
+          });
           return leavess;
         }
         if (leave === "optional leave") {
@@ -255,10 +252,10 @@ function Approvalleave({ user }) {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;
             }
-          })
+          });
           return leavess;
         }
-      }
+      },
     },
     {
       field: "manager_comment",
@@ -273,10 +270,16 @@ function Approvalleave({ user }) {
       renderCell: (cellvalues) => {
         const status = cellvalues.row.leave_status;
         if (status) {
-          return <TextField sx={{
-            '& legend': { display: 'none' },
-            '& fieldset': { top: 0 },
-          }} size="small" onChange={(e) => setcomment(e.target.value)} />;
+          return (
+            <TextField
+              sx={{
+                "& legend": { display: "none" },
+                "& fieldset": { top: 0 },
+              }}
+              size="small"
+              onChange={(e) => setcomment(e.target.value)}
+            />
+          );
         }
       },
     },
@@ -299,7 +302,7 @@ function Approvalleave({ user }) {
             <>
               <Button
                 onClick={() => postManagercompoffcommentApprove(id)}
-                sx={{ position: "relative", right: "5px", }}
+                sx={{ position: "relative", right: "5px" }}
                 value={Approved}
                 variant="contained"
                 color="success"
@@ -312,17 +315,18 @@ function Approvalleave({ user }) {
                 value={Rejeted}
                 variant="contained"
                 color="error"
-                size="small">
+                size="small"
+              >
                 Reject
               </Button>
             </>
           );
         }
         if (value === "Approved") {
-          return <p>Approved</p>
+          return <p>Approved</p>;
         }
         if (value === "Rejected") {
-          return <p>Rejected</p>
+          return <p>Rejected</p>;
         }
       },
     },
@@ -331,25 +335,21 @@ function Approvalleave({ user }) {
   return (
     <div>
       <div className={styles.boxShadow}>
-        {/* <TextField
-          name="searchField"
-          value={formValues.searchField}
-          onChange={handleFormValues}
-          placeholder="Enter employee Id/Name" /> */}
-
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee"  sx={{ height: "56px", bottom: "4px" }}>
             {profileDetails.map((name) => (
               <MenuItem key={name.id} value={name.username}>
                 {name.username}
               </MenuItem>
             ))}
           </Select>
+          {mleavedetails.length === 0 && <span>No Data Available!!!</span>}
         </FormControl>
+
         <FormControl sx={{ minWidth: 170, }}   >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues}label="Status"  sx={{ height: "56px", }}>
             {options.leave_status.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
@@ -357,25 +357,30 @@ function Approvalleave({ user }) {
             ))}
           </Select>
         </FormControl>
-        <FormControl sx={{ mt: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns} >
+        <FormControl sx={{ mt: 1, minWidth: 170 }}>
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
-              sx={{ fullWidth: true, }}
+              sx={{ fullWidth: true }}
               variant="outlined"
               size="small"
               label="From Date"
               value={formValues.fromDate}
-              onChange={value =>
+              onChange={(value) =>
                 handleFormValues({
-                  target: { name: "fromDate", value: value }
+                  target: { name: "fromDate", value: value },
                 })
               }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}   {...params} />}
+              renderInput={(params) => (
+                <TextField
+                  style={{ position: "relative", bottom: "8px", left: "6px" }}
+                  {...params}
+                />
+              )}
             />
           </LocalizationProvider>
         </FormControl>
 
-        <FormControl sx={{ mt: 1, ml: 1, minWidth: 150, }}   >
+        <FormControl sx={{ mt: 1, ml: 1, minWidth: 150 }}>
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
               sx={{ fullWidth: true }}
@@ -383,12 +388,17 @@ function Approvalleave({ user }) {
               size="small"
               label="To Date"
               value={formValues.toDate}
-              onChange={value =>
+              onChange={(value) =>
                 handleFormValues({
-                  target: { name: "toDate", value: value }
+                  target: { name: "toDate", value: value },
                 })
               }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
+              renderInput={(params) => (
+                <TextField
+                  style={{ position: "relative", bottom: "8px", left: "6px" }}
+                  {...params}
+                />
+              )}
             />
           </LocalizationProvider>
         </FormControl>
@@ -410,14 +420,12 @@ function Approvalleave({ user }) {
           pageSize={10}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
-        // checkboxSelection
+          // checkboxSelection
         />
       </Box>
     </div>
   );
 }
-
-
 const mapStateToProps = (state) => {
   return {
     user: state.user,

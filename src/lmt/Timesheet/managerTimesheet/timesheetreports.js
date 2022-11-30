@@ -4,15 +4,21 @@ import Box from "@mui/material/Box";
 import LeaveService from "../ManagerServicePage";
 import { DataGrid, GridToolbar, gridClasses } from "@mui/x-data-grid";
 import { CustomFooterTotalComponent } from "./customFooter.js";
+import { connect } from "react-redux";
+
 
 const leaveService = new LeaveService();
 
-export default function DataGridDemo() {
+  function DataGridDemo({ user }) {
   const [timeSheetData, setTimeSheetData] = React.useState([]);
   const [total, setTotal] = React.useState(0);
-  const [entryHr, setEntryHr] = React.useState([]);
+
   const getTimesheet = () => {
-    leaveService.getTimesheet().then((data) => setTimeSheetData(data));
+    leaveService
+    .getTimesheet(
+      `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
+    )
+    .then((data) => setTimeSheetData(data));
   };
 
   const ODD_OPACITY = 0.2;
@@ -228,3 +234,10 @@ export default function DataGridDemo() {
     </Box>
   );
 }
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(DataGridDemo);

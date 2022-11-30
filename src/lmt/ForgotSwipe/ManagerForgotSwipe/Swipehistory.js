@@ -55,7 +55,7 @@ function MforgotSwipehistory({ user }) {
     getList();
   }, [formValues]);
   function getList() {
-   user &&  ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
+    user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
       .then(res => setMangerforgotswipe(res))
       .catch(err => console.error(err));
   }
@@ -332,13 +332,9 @@ function MforgotSwipehistory({ user }) {
   return (
     <div>
       <div className={styles.boxShadow}>
-        {/* <TextField
-          value={searchField}
-          onChange={(e) => setSearchField(e.target.value)}
-          placeholder="Enter employee Id/Name" /> */}
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} sx={{ height: "56px", bottom: "4px" }}>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues}label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
             {profileDetails.map((name) => (
               <MenuItem key={name.id} value={name.username}>
                 {name.username}
@@ -348,7 +344,7 @@ function MforgotSwipehistory({ user }) {
         </FormControl>
         <FormControl sx={{ minWidth: 170, }}  >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} sx={{ height: "56px", }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues}label="Status" sx={{ height: "56px", }}>
             {options.swipe_type.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
