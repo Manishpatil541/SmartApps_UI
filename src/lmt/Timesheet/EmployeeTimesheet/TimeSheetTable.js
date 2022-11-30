@@ -1033,8 +1033,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.startdate
                               ? new Date(element.startdate)
-                                  .toISOString()
-                                  .split(".")[0]
+                                .toISOString()
+                                .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1059,8 +1059,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.enddate
                               ? new Date(element.enddate)
-                                  .toISOString()
-                                  .split(".")[0]
+                                .toISOString()
+                                .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1336,7 +1336,7 @@ function TimeSheetTable({ user }) {
                       <TextField
                         multiline
                         maxRows={2}
-                        disabled={fridayColor ? "#7e57c2" : "" || fridayDt > currDate }
+                        disabled={fridayColor ? "#7e57c2" : "" || fridayDt > currDate}
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1364,7 +1364,7 @@ function TimeSheetTable({ user }) {
                       <TextField
                         size="small"
                         label="hrs"
-                        disabled={ saturdayDt > currDate }
+                        disabled={saturdayDt > currDate}
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1388,7 +1388,7 @@ function TimeSheetTable({ user }) {
                       <TextField
                         multiline
                         maxRows={2}
-                        disabled={ saturdayDt > currDate }
+                        disabled={saturdayDt > currDate}
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1416,7 +1416,7 @@ function TimeSheetTable({ user }) {
                       <TextField
                         size="small"
                         label="hrs"
-                        disabled={ sundayDt > currDate }
+                        disabled={sundayDt > currDate}
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1440,7 +1440,7 @@ function TimeSheetTable({ user }) {
                       <TextField
                         multiline
                         maxRows={2}
-                        disabled={ sundayDt > currDate }
+                        disabled={sundayDt > currDate}
                         value={
                           getDataOrNull(
                             element.timesheet_data,
