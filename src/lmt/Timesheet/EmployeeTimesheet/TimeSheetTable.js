@@ -112,8 +112,6 @@ function TimeSheetTable({ user }) {
   let mondayDte1 = moment(mondayDt).format("YYYY-MM-DD");
   let sundayDt1 = moment(sundayDt).format("YYYY-MM-DD");
    
-  console.log(mondayDte1);
-   
   const INITIALDATA = [
     {
       project_id: " ",
@@ -124,14 +122,20 @@ function TimeSheetTable({ user }) {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date: mondayDte1,
-      week_end_date: sundayDt1,
+      // week_startd_date: mondayDte1,
+      // week_end_date: sundayDt1,
       timesheet_data: [],
     },
   ];
 
   const [formValues, setFormValues] = useState(INITIALDATA);
-  console.log(formValues);
+
+  const handleChange = (name) => {
+    // setFormValues(INITIALDATA)
+    setWeeks(name);
+  };
+  
+ console.log(formValues)
 
   const [options, setOptions] = useState({
     project_id: { choices: [] },
@@ -211,10 +215,6 @@ function TimeSheetTable({ user }) {
     getTimesheet();
   }, [mondayDte]);
 
-  const handleChange = (name) => {
-    setWeeks(name);
-  };
-
 
   let handleTimesheetWeekChange = (i, e) => {
     let newFormValues = [...formValues];
@@ -222,42 +222,6 @@ function TimeSheetTable({ user }) {
     setFormValues(newFormValues);
   };
 
-  let date = new Date();
-  let month = date.getMonth();
-  let year = new Date().getFullYear();
-
-  function getWeeksInMonth(year, month) {
-    let monthStart = moment().year(year).month(month).date(1);
-    let monthEnd = moment().year(year).month(month).endOf("month");
-    let numDaysInMonth = moment().year(year).month(month).endOf("month").date();
-    //calculate weeks in given month
-    let weeks = Math.ceil((numDaysInMonth + monthStart.day()) / 7);
-    let weekRange = [];
-    let weekStart = moment().year(year).month(month).date(1);
-    let i = 0;
-
-    while (i < weeks) {
-      let weekEnd = moment(weekStart);
-
-      if (
-        weekEnd.endOf("week").date() <= numDaysInMonth &&
-        weekEnd.month() == month
-      ) {
-        weekEnd = weekEnd.endOf("week").format("LL");
-      } else {
-        weekEnd = moment(monthEnd);
-        weekEnd = weekEnd.format("LL");
-      }
-
-      weekRange.push({
-        weekStart: weekStart.format("LL"),
-      });
-
-      weekStart = weekStart.weekday(7);
-      i++;
-    }
-    return weekRange;
-  }
 
   let addFormFields = () => {
     setFormValues([
@@ -649,11 +613,15 @@ function TimeSheetTable({ user }) {
       // if (isSendForApproval) {
       //   data = { ...data, approval_status: "Requested" };
       // }
+       data = { ...data,  week_startd_date: mondayDt,
+        week_end_date: sundayDt, }
+
       if (data.id) {
         leaveService
           .putTimesheet(data.id, data)
           .then((res) => {
             getTimesheet();
+            toast.showSuccess("TimeSheet Applied   Succssfully !!!!");
           })
           .catch((err) => {
             console.error(err);
@@ -1005,6 +973,7 @@ function TimeSheetTable({ user }) {
                       >
                         <TextField
                           size="small"
+                          name="estimated_hour"
                           value={element.estimated_hour}
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
                           sx={{
