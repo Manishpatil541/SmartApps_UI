@@ -1,11 +1,14 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
+import {logout} from "../../login/actions/auth"
+import { connect } from "react-redux";
 
-const HeaderMT = () => {
+const HeaderMT = ({logout}) => {
   const navigate = useNavigate();
+
 
   const items = [
     // {
@@ -94,7 +97,7 @@ const HeaderMT = () => {
         {
           label: "Log Out",
           icon: "pi pi-power-off",
-          //   command: () => logout(),
+            command: () => logout(),
         },
       ],
     },
@@ -117,4 +120,11 @@ const HeaderMT = () => {
   );
 };
 
-export default HeaderMT;
+// export default HeaderMT;
+
+const mapStateToProps = (state) => ({
+  isAuthenticated: state.isAuthenticated,
+  user: state.user,
+});
+
+export default connect(mapStateToProps, { logout })(HeaderMT);
