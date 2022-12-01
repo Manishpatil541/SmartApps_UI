@@ -14,43 +14,11 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
+import { connect } from "react-redux";
 
 const ForgotSwipeSevices = new ForgotSwipeSevice();
-const ODD_OPACITY = 0.2;
-const StripedDataGrid = styled(DataGrid)(({ theme }) => ({
-  [`& .${gridClasses.row}.even`]: {
-    backgroundColor: theme.palette.grey[200],
-    "&:hover, &.Mui-hovered": {
-      backgroundColor: alpha(theme.palette.primary.main, ODD_OPACITY),
-      "@media (hover: none)": {
-        backgroundColor: "transparent"
-      }
-    },
-    "&.Mui-selected": {
-      backgroundColor: alpha(
-        theme.palette.primary.main,
-        ODD_OPACITY + theme.palette.action.selectedOpacity
-      ),
-      "&:hover, &.Mui-hovered": {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          ODD_OPACITY +
-          theme.palette.action.selectedOpacity +
-          theme.palette.action.hoverOpacity
-        ),
-        // Reset on touch devices, it doesn't add specificity
-        "@media (hover: none)": {
-          backgroundColor: alpha(
-            theme.palette.primary.main,
-            ODD_OPACITY + theme.palette.action.selectedOpacity
-          )
-        }
-      }
-    }
-  }
-}));
 
-export default function Swipe() {
+function Swipe({ user }) {
   const [value, setValue] = useState(0);
   const [forgotSwipe, setForgotswipe] = useState([]);
   const toast = useContext(ToastContext);
@@ -63,7 +31,7 @@ export default function Swipe() {
     getList();
   }, []);
   function getList() {
-    ForgotSwipeSevices.getfotgotswipe()
+  user &&   ForgotSwipeSevices.getfotgotswipe(`api/forget_swipe/Forget_swipe/?employee_name=${user.id}`)
       .then(res => setForgotswipe(res))
       .catch(err => console.error(err));
   }
@@ -115,19 +83,14 @@ export default function Swipe() {
   };
 
   const columns = [
-    {
-      field: "id",
-      headerName: "ID",
-      width: 100,
-      headerAlign: "center",
-      align: "center"
-    },
+     
     {
       field: "swipe_type",
       headerName: "Swipe Type",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
 
     {
@@ -135,56 +98,64 @@ export default function Swipe() {
       headerName: "In Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "intime",
       headerName: "In Time",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "outdate",
       headerName: "Out Date",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "outime",
       headerName: "Out Time",
       width: 140,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "user_comment",
       headerName: "User Comment",
-      width: 140,
+      width: 160,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "status",
       headerName: "Status",
-      width: 140,
+      width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "manager_comment",
       headerName: " Manager Comment",
-      width: 140,
+      width: 200,
       headerAlign: "center",
-      align: "center"
+      align: "center",
+      headerClassName: "super-app-theme--header",
     },
     {
       field: "Action",
       headerName: " Action",
-      width: 140,
+      width: 178,
       headerAlign: "center",
       align: "center",
+      headerClassName: "super-app-theme--header",
 
       renderCell: cellvalues => {
         const status = cellvalues.row.status;
@@ -237,7 +208,7 @@ export default function Swipe() {
       <Grid
         container
         spacing={{ xs: 2, }}
-        style={{position:"relative",top:"20px",left:"400px"}}
+        style={{ position: "relative", top: "20px", left: "400px" }}
       >
         <Grid className="forgotswipe" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <Intime refresh={getList} />
@@ -259,19 +230,20 @@ export default function Swipe() {
           width: "90%",
           position: "relative",
           top: "90px",
-          left: "80px"
+          left: "80px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
 
         }}
       >
-        <StripedDataGrid
+        <DataGrid
           rows={data}
           columns={columns}
           pageSize={6}
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
-          getRowClassName={params =>
-            params.indexRelativeToCurrentPage % 2 != 0 ? "even" : "odd"
-          }
+
         />
       </Box>
 
@@ -279,3 +251,11 @@ export default function Swipe() {
     </div>
   );
 }
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Swipe);

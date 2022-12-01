@@ -134,8 +134,7 @@
     "webpack-manifest-plugin": "^4.0.2",
     "workbox-webpack-plugin": "^6.4.1",
     "xlsx": "^0.18.5",
-    "yup": "^0.32.11",
-    "zustand": "^4.1.4"
+    "yup": "^0.32.11"
   },
   "scripts": {
     "start": "node scripts/start.js",
@@ -225,4 +224,5 @@
       "react-app"
     ]
   }
+  
 }

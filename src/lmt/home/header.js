@@ -5,9 +5,12 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import { UserContext } from "../../providers/UserProvider";
 import Header from "../../login/frontPageHeader"
-import logout from "../../login/actions/auth"
+import {logout} from "../../login/actions/auth"
+import { connect } from "react-redux";
+// import { logout } from "../../actions/auth";
 
-const HeaderLMT = ({ logout }) => {
+
+const HeaderLMT = ({ logout, isAuthenticated }) => {
 
   const navigate = useNavigate();
   const user = useContext(UserContext);
@@ -96,7 +99,7 @@ const HeaderLMT = ({ logout }) => {
           {
             label: "Profile",
             icon: "pi pi-user",
-            command: () => navigate("/crm/profile"),
+            command: () => navigate("/user-profile/*"),
           },
           {
             label: "Change Password",
@@ -168,7 +171,7 @@ const HeaderLMT = ({ logout }) => {
           {
             label: "Profile",
             icon: "pi pi-user",
-            command: () => navigate("/crm/profile"),
+            command: () => navigate("/user-profile"),
           },
           {
             label: "Change Password",
@@ -179,7 +182,8 @@ const HeaderLMT = ({ logout }) => {
             label: "Log Out",
             icon: "pi pi-power-off",
             command: () => logout(),
-          },
+          }
+         
         ],
       },
     ]
@@ -195,12 +199,17 @@ const HeaderLMT = ({ logout }) => {
   return (
     <div>
       <div style={{ width: "100%" }} className="card" >
-        <Menubar  
+        <Menubar
           model={items} start={start} />
       </div>
     </div>
   );
 };
 
-export default HeaderLMT;
 
+const mapStateToProps = (state) => ({
+  isAuthenticated: state.isAuthenticated,
+  user: state.user,
+});
+
+export default connect(mapStateToProps, { logout })(HeaderLMT);

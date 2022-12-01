@@ -1,26 +1,45 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
+import {logout} from "../../login/actions/auth"
+import { connect } from "react-redux";
 
-const HeaderMT = () => {
+const HeaderMT = ({logout}) => {
   const navigate = useNavigate();
 
+
   const items = [
+    // {
+    //   label: " Consolidated Timesheet",
+    //   command: () => navigate("/mt/consolidated"),
+    // },
     {
-      label: " Consolidated Timesheet",
-      command: () => navigate("/mt/consolidated"),
+      label: "Consolidated",
+      items: [
+        {
+          label: " Consolidated Timesheet",
+
+          command: () => navigate("/mt/consolidated"),
+        },
+        {
+          label: "Consolidated Timesheet 1",
+
+          command: () => navigate("/mt/dynamic"),
+        },
+
+
+      ],
     },
     {
-      label: "Add  Holidays",
+      label: "Holidays",
       command: () => navigate("/mt/addholiday"),
     },
+
+
     {
-      label: "Leave Balance Details ",
-      command: () => navigate("/mt/leavebalancereport"),
-    },
-    {
+
       label: "Confirm Trainee ",
       command: () => navigate("/mt/confirmTrainee"),
     },
@@ -36,14 +55,30 @@ const HeaderMT = () => {
       label: "PaySlip UploadTemplate",
       command: () => navigate("/mt/import"),
     },
-    {
-      label: "Confirm Trainee",
-      command: () => navigate("/mt/confirmtrainee"),
-    },
 
     {
       label: "Policy",
       command: () => navigate("/mt/policy"),
+    },
+
+    {
+      label: "Add User",
+      command: () => navigate("/mt/users"),
+    },
+
+    {
+      label: "Leaves Details",
+      items: [
+
+        {
+          label: "Leave Balance Details ",
+          command: () => navigate("/mt/leavebalancereport"),
+        },
+        {
+          label: "Assign leave ",
+          command: () => navigate("/mt/assignleave"),
+        },
+      ],
     },
 
     {
@@ -52,7 +87,7 @@ const HeaderMT = () => {
         {
           label: "Profile",
           icon: "pi pi-user",
-          command: () => navigate("/crm/profile"),
+          command: () => navigate("/user-profile/*"),
         },
         {
           label: "Change Password",
@@ -62,7 +97,7 @@ const HeaderMT = () => {
         {
           label: "Log Out",
           icon: "pi pi-power-off",
-          //   command: () => logout(),
+            command: () => logout(),
         },
       ],
     },
@@ -85,4 +120,11 @@ const HeaderMT = () => {
   );
 };
 
-export default HeaderMT;
+// export default HeaderMT;
+
+const mapStateToProps = (state) => ({
+  isAuthenticated: state.isAuthenticated,
+  user: state.user,
+});
+
+export default connect(mapStateToProps, { logout })(HeaderMT);

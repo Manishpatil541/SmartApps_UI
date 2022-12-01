@@ -9,7 +9,7 @@ import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { bottom } from "@popperjs/core";
 import moment from "moment";
-import dayjs from "dayjs";
+import {data} from './sandbox'
 
 const hrservice = new HRService();
 
@@ -20,6 +20,7 @@ const initial_values = {
 function Consolidated() {
   const [formValues, setFormvalues] = useState(initial_values);
   const [sheet, setSheet] = useState([]);
+  const [json, setJson] = useState(data);
 
   let totalleaves;
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
@@ -43,7 +44,6 @@ function Consolidated() {
     getList();
   }, []);
 
-  // console.log('sheet',sheet)
 
   let sum;
 

@@ -177,7 +177,7 @@ export default function Availcompoff({ refreshTableData }) {
   const displayErrorDayname = () => {
     toast.current.show({
       severity: "error",
-      summary: "Select Difffernt Date to apply!!!!"
+      summary: "Select Difffernt Date to apply Because selecting Saturday or Sunday!!!!"
     });
   };
 

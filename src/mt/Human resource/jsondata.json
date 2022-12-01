@@ -1,73 +1,61 @@
 {
-    
     "EL": [
         {
             "S_No": 1,
+            "employee_name": 20,
             "employee_id": "INT6003",
             "username": "jnanesh01",
             "Gender": "Male",
-            "DOJ": "01-06-2012",
-            "EL CF 1 April": 0,
-            "months_data": [
-                {
-                    "April-2022": 0,
-                    "May-2022": 0,
-                    "June-2022": 0,
-                    "July-2022": 0,
-                    "August-2022": 0,
-                    "September-2022": 0,
-                    "October-2022": 0,
-                    "November-2022": 0,
-                    "December-2022": 0,
-                    "January-2023": 0,
-                    "February-2023": 0,
-                    "March-2023": 0
-                }
-            ],
-            "EL Total": 0,
-            "Qtr 1": "1",
-            "Qtr 2": "1",
-            "Qtr 3": "1",
-            "Qtr 4": "1",
-            "EL +EL CF": 0,
-            "EL Bal as on Mar 31": 0
+            "DOJ": "2012-06-01",
+            "CF": 0,
+            "April": 0,
+            "May": 0,
+            "June": 0,
+            "July": 0,
+            "August": 0,
+            "September": 0,
+            "October": 0,
+            "November": 0,
+            "December": 0,
+            "January": 0,
+            "February": 0,
+            "March": 0,
+            "EL_Total": 0,
+            "Qtr_1": "1",
+            "Qtr_2": "1",
+            "Qtr_3": "1",
+            "Qtr_4": "1",
+            "EL_EL_CF": 0,
+            "EL_Bal_as_on_Mar_31": 0
         },
         {
             "S.No": 2,
+            "employee_name": 25,
             "employee_id": "INT6004",
             "username": "vivek01",
             "Gender": "Male",
-            "DOJ": "05-04-2012",
+            "DOJ": "2012-04-05",
             "Designation": "Director",
-            " EL CF 1 April": 90,
-            "months_data": [
-                {
-                    "April-2022": 0,
-                    "May-2022": 0,
-                    "June-2022": 0,
-                    "July-2022": 0,
-                    "August-2022": 0,
-                    "September-2022": 0,
-                    "October-2022": 0,
-                    "November-2022": 0,
-                    "December-2022": 0,
-                    "January-2023": 0,
-                    "February-2023": 0,
-                    "March-2023": 0
-                }
-            ],
-            "EL Total": 16,
-            "Qtr 1": "1",
-            "Qtr 2": "1",
-            "Qtr 3": "1",
-            "Qtr 4": "1",
-            "EL +EL CF": 106,
-            "EL Bal as on Mar 31": 94
+            "CF": 90,
+            "April": 0,
+            "May": 0,
+            "June": 0,
+            "July": 0,
+            "August": 0,
+            "September": 0,
+            "October": 0,
+            "November": 0,
+            "December": 0,
+            "January": 0,
+            "February": 0,
+            "March": 0,
+            "EL_Total": 16,
+            "Qtr_1": "1",
+            "Qtr_2": "1",
+            "Qtr_3": "1",
+            "Qtr_4": "1",
+            "EL_EL_CF": 106,
+            "EL_Bal_as_on_Mar_31": 94
         }
     ]
 }
-
-
-
-
-    

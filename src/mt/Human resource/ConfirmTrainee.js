@@ -15,7 +15,7 @@ const initialValues =
 {
     location: '',
     employeeName: '',
-    designation: '',
+    desig: '',
     date: null
 };
 function ConfirmTrainee() {
@@ -85,7 +85,7 @@ function ConfirmTrainee() {
     }
 
     return (
-        <div className="top_menu" >
+        <div className="top_menu">
             <label style={{ top: '15px', position: 'relative', left: '10px' }}><b>Select Location:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, position: 'relative', left: '7px' }} size="small">
                 <Select name="location" value={formValues.location} onChange={handleFormValues}>
@@ -98,11 +98,9 @@ function ConfirmTrainee() {
             </FormControl><br />
             <label style={{ top: '15px', position: 'relative' }}><b>Employee Name:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, }} size="small">
-
-                <Select name="employeeName" value={formValues.name} onChange={handleFormValues}>
-
-                {options.username.choices.map((name) => (
-                        <MenuItem key={name.value} value={name.value}>
+                <Select name="employeeName" value={formValues.employeeName} onChange={handleFormValues}>
+                    {options.username.choices.map((name) => (
+                        <MenuItem key={name.value} value={name.display_name}>
                             {name.display_name}
                         </MenuItem>
                     ))}
@@ -128,8 +126,7 @@ function ConfirmTrainee() {
                     )}
                 />
             </LocalizationProvider>
-
-            <Button variant="contained" style={{ position: "relative", top: "20px", left: "110px" }}>Convert</Button>
+            <Button onClick={handleSubmit} variant="contained" style={{ position: "relative", top: "20px", left: "110px" }}>Confirm Trainee</Button>
         </div>
     );
 }

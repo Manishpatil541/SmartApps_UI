@@ -267,40 +267,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
         "Please choose different day ,because you have selected working day(s)"
     });
   };
-
-  var a = 0;
-  function onMouseOver() {
-    if ((formValues.fromDate === null && a == 0)) {
-      buttonMoveLeft();
-
-      a = 1;
-      return false;
-    }
-    if ((formValues.fromDate === null && a == 1)) {
-      buttonMoveRight();
-      a = 2;
-      return false;
-    }
-    if ((formValues.fromDate === null && a == 2)) {
-      buttonMoveLeft();
-      a = 1;
-      return false;
-    }
-    else {
-      document.getElementById('submit-btn').style.cursor = 'pointer';
-      return false;
-    };
-  }
-  function buttonMoveLeft() {
-    const button = document.getElementById('submit-btn');
-    button.style.transform = 'translateX(-160%)';
-    displayErrorDayname()
-  };
-
-  function buttonMoveRight() {
-    const button = document.getElementById('submit-btn');
-    button.style.transform = 'translateX(0%)';
-  };
+   
   return (
     <div>
       <Button
@@ -405,8 +372,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
             <Button
               style={{ backgroundColor: "#20ad96", color: "white" }}
               onClick={onSubmitHandle}
-              onMouseOver={onMouseOver}
-              id="submit-btn"
+              
             >
               Apply
             </Button>

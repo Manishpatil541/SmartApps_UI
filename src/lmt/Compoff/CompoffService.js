@@ -1,17 +1,15 @@
 import axios from "../../axiosInstance";
 export default class CompoffService {
-  getCompoffDetails = data => {
-    return axios
-      .get("api/comp_off/applied_compoff_history/", data)
-      .then(res => {
-        return res.data;
-      });
+  
+  getCompoffDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
   };
-
-  getCompoffDetailsAvalied = data => {
-    return axios.get("api/comp_off/availed_compff_history/", data).then(res => {
-      return res.data;
-    });
+  
+  getCompoffDetailsManager = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+  getCompoffDetailsAvalied = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
   };
 
   postCompoff = data => {
@@ -32,15 +30,12 @@ export default class CompoffService {
     });
   };
 
-  getCompoffavailabelDetails = data => {
-    return axios.get("api/comp_off/compoff_availability/", data).then(res => {
-      return res.data;
-    });
+   getCompoffavailabelDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
   };
-  getCompoffavaliedlDetails = data => {
-    return axios.get("api/comp_off/availed_compff_history/", data).then(res => {
-      return res.data;
-    });
+
+  getCompoffavaliedlDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
   };
 
   getCompoffOptions = () => {
@@ -94,5 +89,20 @@ export default class CompoffService {
       .then(res => {
         return res.data;
       });
+  };
+
+  getLeaveOptions = () => {
+    return axios
+      .options("api/comp_off/apply_compoff/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  };
+
+  getProfileDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
   };
 }

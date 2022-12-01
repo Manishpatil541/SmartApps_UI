@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { Provider } from "react-redux";
+import React, { useState, useEffect, useCallback } from "react";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
@@ -38,40 +39,78 @@ import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
 import LmtApp from "./lmt/lmtapp";
 import Mtapp from "./mt/mtapp";
+import Birthday from "./lmt/EmployeeSearch/Birthday";
+import Profile from "./profile/ProfileView";
+import { connect } from "react-redux";
+import PolicyService from "./mt/policy/policyservice";
 
-function App() {
+const payslipservice = new PolicyService();
+
+function App({ user }) {
+  const [profileDetail, setProfileDetail] = useState({});
+
+  const getProfile = React.useCallback(() => {
+    if (user) {
+      payslipservice
+        .getProfileDetails(user)
+        .then((response) => setProfileDetail(response))
+        .catch((err) => console.error(err));
+    }
+  }, [user]);
+
+  useEffect(() => {
+    getProfile();
+  }, [getProfile]);
+
+  let userRole = profileDetail.role;
+
   return (
     <>
-      <Provider store={store}>
-        <ToastProvider>
-          <UserProvider>
-            <Routes>
-              <Route exact path="/login" element={<Login />} />
-              <Route exact path="/signup" element={<Signup />} />
-              <Route exact path="/reset-password" element={<ResetPassword />} />
-              <Route
-                exact
-                path="/password/reset/confirm/:uid/:token"
-                element={<ResetPasswordConfirm />}
-              />
-              <Route
-                exact
-                path="/activate/:uid/:token"
-                element={<Activate />}
-              />
-              <Route path="/" element={<Layout />}>
-                <Route index element={<FrontPage />} />
+      {/* <Provider store={store}> */}
+      <ToastProvider>
+        <UserProvider>
+          <Routes>
+            <Route exact path="/login" element={<Login />} />
+            <Route exact path="/signup" element={<Signup />} />
+            <Route exact path="/reset-password" element={<ResetPassword />} />
+            <Route
+              exact
+              path="/password/reset/confirm/:uid/:token"
+              element={<ResetPasswordConfirm />}
+            />
+            <Route exact path="/activate/:uid/:token" element={<Activate />} />
+            <Route path="/" element={<Layout />}>
+              <Route index element={<FrontPage />} />
+              {userRole === "CEO" ||
+              userRole === "BDE" ||
+              userRole === "Admin" ||
+              userRole === "MANAGER" ? (
                 <Route exact path="/crm/*" element={<CrmApp />} />
+              ) : null}
+              {userRole === "CEO" ||
+              userRole === "MANAGER" ||
+              userRole === "Admin" ? (
                 <Route exact path="/pmt/*" element={<PmtApp />} />
-                <Route exact path="/lmt/*" element={<LmtApp />} />
-                <Route exact path="/mt/*" element={<Mtapp />} />
-              </Route>
-            </Routes>
-          </UserProvider>
-        </ToastProvider>
-      </Provider>
+              ) : null}
+              <Route exact path="/lmt/*" element={<LmtApp />} />
+              <Route exact path="/mt/*" element={<Mtapp />} />
+              <Route exact path="/user-profile/*" element={<Profile />} />
+            </Route>
+          </Routes>
+        </UserProvider>
+      </ToastProvider>
+      {/* </Provider> */}
+
+      {/* <Birthday /> */}
     </>
   );
 }
 
-export default App;
+// export default App;
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(App);
