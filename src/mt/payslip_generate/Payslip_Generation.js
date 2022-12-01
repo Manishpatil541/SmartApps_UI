@@ -27,7 +27,20 @@ export default function Payslip_Generation() {
       .catch((err) => console.error(err));
   }, []);
 
-  let finalDate = new Date().toLocaleString('en-in', { month: 'long', year: 'numeric' })
+  let currentYear = new Date().getFullYear();
+  let previousYear = currentYear - 1;
+  let nextYear = currentYear + 1;
+
+  const result = data.filter((month) => {
+    let dates = month.pay_month_year.substr(0, 4);
+    if (dates == previousYear) {
+      return {
+        ...data,
+      }
+    }
+
+  })
+  console.log(result)
 
   return (
     <>
@@ -36,31 +49,32 @@ export default function Payslip_Generation() {
         direction="column"
         justifyContent="center"
         alignItems="center"
-        paddingLeft={50}
-        paddingRight={50}
+        paddingLeft={30}
+        paddingRight={30}
       >
         <TableContainer>
           <Table aria-label="simple table">
             <TableHead>
-              <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                <TableCell> SL.NO</TableCell>
-                <TableCell>Payslips</TableCell>
-                <TableCell>View</TableCell>
+              <TableRow sx={{ backgroundColor: "#eceff1", }}>
+                <TableCell align='center'> SL.NO</TableCell>
+                <TableCell align='center'>Payslips</TableCell>
+                <TableCell align='center'>Download</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {
-                data && data.map((d,index) => {
+
+                data && data.map((d, index) => {
                   let monthyDate = moment(d.pay_month_year).format("MMMM - YYYY")
                   return <>
                     <TableRow>
-                      <TableCell>{index+1}</TableCell>
-                      <TableCell key={d.id}>
+                      <TableCell align='center'>{index + 1}</TableCell>
+                      <TableCell key={d.id} align='center'>
                         Salary Slip for the Month - {monthyDate}
                       </TableCell>
-                      <TableCell>
+                      <TableCell align='center'>
                         <PDFDownloadLink document={<MyDocument data={d} />} fileName={`${d.employee_name}_smart_payslip_${monthyDate}`}>
-                          <Button variant='contained' style={{borderRadius:28}} startIcon={<DownloadForOfflineOutlinedIcon />}>Download </Button>
+                          <Button variant='contained' style={{ borderRadius: 28 }} startIcon={<DownloadForOfflineOutlinedIcon />}>Download </Button>
                         </PDFDownloadLink>
                       </TableCell>
                     </TableRow>
@@ -74,3 +88,5 @@ export default function Payslip_Generation() {
     </>
   );
 }
+
+// react-pdf view pdf document on button click?

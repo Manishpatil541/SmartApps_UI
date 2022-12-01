@@ -5,15 +5,17 @@ import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import PayslipGenerate from './Payslip_Generation';
-import MyDocument from '../payslip_generate/utils/pdfHeader'
+import MyDocument from '../payslip_generate/utils/pdfHeader';
+import moment from 'moment';
 import { PDFViewer, PDFDownloadLink, Page, Document, StyleSheet, View, Text } from '@react-pdf/renderer';
 
-export default function PaySlip() {
+export default function PaySlip({data}) {
   const [value, setValue] = React.useState('1');
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
 
   return (
     <Box sx={{ width: '100%', typography: 'body1' }}>
