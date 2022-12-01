@@ -8,27 +8,27 @@ const HeaderMT = () => {
   const navigate = useNavigate();
 
   const items = [
-    // {
-    //   label: " Consolidated Timesheet",
-    //   command: () => navigate("/mt/consolidated"),
-    // },
     {
-      label: "Consolidated",
-      items: [
-        {
-          label: " Consolidated Timesheet",
-
-          command: () => navigate("/mt/consolidated"),
-        },
-        {
-          label: "Consolidated Timesheet 1",
-
-          command: () => navigate("/mt/dynamic"),
-        },
-
-
-      ],
+      label: " Consolidated Timesheet",
+      command: () => navigate("/mt/consolidated"),
     },
+    // {
+    //   label: "Consolidated",
+    //   items: [
+    //     {
+    //       label: " Consolidated Timesheet",
+
+    //       command: () => navigate("/mt/consolidated"),
+    //     },
+    //     {
+    //       label: "Consolidated Timesheet 1",
+
+    //       command: () => navigate("/mt/dynamic"),
+    //     },
+
+
+    //   ],
+    // },
     {
       label: "Holidays",
       command: () => navigate("/mt/addholiday"),
@@ -36,7 +36,7 @@ const HeaderMT = () => {
      
     {
       label: "Leave Balance Details ",
-      command: () => navigate("/mt/leavebalanceEL"),
+      command: () => navigate("/mt/leavebalancereport"),
     },
     {
     

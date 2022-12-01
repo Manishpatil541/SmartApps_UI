@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useContext } from 'react';
 import EmployeeSearchService from '../../lmt/EmployeeSearch/EmployeeSearchService';
-import HRService from './hrservice';
+import HRService from './consolidatedservice';
 import moment from "moment"
 import { ToastContext } from "../../providers/ToastProvider";
 import { Toast } from 'primereact/toast';
