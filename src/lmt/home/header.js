@@ -96,7 +96,7 @@ const HeaderLMT = ({ logout }) => {
           {
             label: "Profile",
             icon: "pi pi-user",
-            command: () => navigate("/crm/profile"),
+            command: () => navigate("/user-profile/*"),
           },
           {
             label: "Change Password",
@@ -200,7 +200,7 @@ const HeaderLMT = ({ logout }) => {
   return (
     <div>
       <div style={{ width: "100%" }} className="card" >
-        <Menubar  
+        <Menubar
           model={items} start={start} />
       </div>
     </div>

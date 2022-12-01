@@ -39,10 +39,11 @@ import PmtApp from "./pmt/pmtapp";
 import LmtApp from "./lmt/lmtapp";
 import Mtapp from "./mt/mtapp";
 import Birthday from "./lmt/EmployeeSearch/Birthday";
+import Profile from "./profile/ProfileView";
 
 function App() {
   return (
-    <> 
+    <>
       <Provider store={store}>
         <ToastProvider>
           <UserProvider>
@@ -66,14 +67,15 @@ function App() {
                 <Route exact path="/pmt/*" element={<PmtApp />} />
                 <Route exact path="/lmt/*" element={<LmtApp />} />
                 <Route exact path="/mt/*" element={<Mtapp />} />
+                <Route exact path="/user-profile/*" element={<Profile />} />
 
-             
+
               </Route>
             </Routes>
           </UserProvider>
         </ToastProvider>
       </Provider>
-      
+
       {/* <Birthday /> */}
     </>
   );

@@ -20,6 +20,7 @@ import Policy from "./policy/Policy";
 import UploadTemplate from "./upload_payslip/upload_template";
 import User from "./users/user";
 import AddUser from "./users/adduser"
+import editUser from "./users/edituser";
 import AssignLeave from "./Human resource/AssignLeave";
 import LeaveBalanceEL from "./Human resource/leavebalanceEL";
 
@@ -47,7 +48,7 @@ function Mtapp() {
           <Route path="policy" element={<Policy />} />
           <Route path="users" element={<User />} />
           <Route path="adduser" element={<AddUser />} />
-          {/* <Route exact path="add-policy" element={<AddPolicy />} /> */}
+          <Route exact path="edit-user" element={<editUser />} />
           <Route path="assignleave" element={<AssignLeave />} />
           <Route path="leavebalanceEL" element={<LeaveBalanceEL />} />
 

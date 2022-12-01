@@ -68,7 +68,7 @@ import NotificationPage from "../crm/home/Notification/NotificationPage";
 import ToastProvider from "../providers/ToastProvider";
 import UserProvider from "../providers/UserProvider";
 import store from "../store";
-import Profile from "../crm/profile/ProfileView";
+// import Profile from "../crm/profile/ProfileView";
 import ChangePassword from "../login/containers/ChangePassword";
 import Search from "../crm/search_header/Search";
 import { TimelineList } from "../crm/timeline/TimelinePage";
@@ -81,7 +81,7 @@ function CrmApp() {
       <ToastProvider>
         <UserProvider>
           <Routes>
-            <Route path="/" element={ <> <Header /> <Outlet /> </> }>
+            <Route path="/" element={<> <Header /> <Outlet /> </>}>
               <Route path="" element={<Home />} />
               <Route path="customer" element={<Customer />}>
                 <Route path="contacts" element={<AdditionalContactPage />} />
@@ -139,7 +139,7 @@ function CrmApp() {
               </Route>
               <Route path="planning" element={<Planning />}></Route>
               <Route path="notification" element={<NotificationPage />} />
-              <Route path="profile" element={<Profile />} />
+              {/* <Route path="profile" element={<Profile />} /> */}
               <Route path="change_password" element={<ChangePassword />} />
               <Route path="search" element={<Search />} />
               <Route path="timeline" element={<TimelineList />} />
