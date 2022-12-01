@@ -134,4 +134,16 @@ getConfrimTrainee = (data) => {
       return res.data;
     });
   };
+
+
+  getConvertEmployeeOptions = () => {
+    return axios
+      .options("api/convert_employee/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  }
 }

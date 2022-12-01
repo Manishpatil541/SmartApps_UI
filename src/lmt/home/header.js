@@ -5,15 +5,16 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import { UserContext } from "../../providers/UserProvider";
 import Header from "../../login/frontPageHeader"
-import logout from "../../login/actions/auth"
+import { logout } from "../../login/actions/auth";
+import { connect } from "react-redux";
 
-const HeaderLMT = ({ logout }) => {
+const HeaderLMT = ({ logout, isAuthenticated,user }) => {
 
   const navigate = useNavigate();
-  const user = useContext(UserContext);
+  const users = useContext(UserContext);
 
   let items;
-  if (user.hasPermission(["Manager", "Admin"])) {
+  if (users.hasPermission(["Manager", "Admin"])&& isAuthenticated) {
     items = [
       {
         icon: "pi pi-th-large",
@@ -206,6 +207,11 @@ const HeaderLMT = ({ logout }) => {
     </div>
   );
 };
+ 
 
-export default HeaderLMT;
+const mapStateToProps = (state) => ({
+  isAuthenticated: state.isAuthenticated,
+  user: state.user,
+});
 
+export default connect(mapStateToProps, { logout })(HeaderLMT);

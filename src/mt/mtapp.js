@@ -22,6 +22,7 @@ import User from "./users/user";
 import AddUser from "./users/adduser"
 import AssignLeave from "./Human resource/AssignLeave";
 import LeaveBalanceEL from "./Human resource/leavebalanceEL";
+import ConvetEmployee from "./Human resource/ConvetEmployee";
 
 function Mtapp() {
   return (
@@ -50,10 +51,10 @@ function Mtapp() {
           {/* <Route exact path="add-policy" element={<AddPolicy />} /> */}
           <Route path="assignleave" element={<AssignLeave />} />
           <Route path="leavebalanceEL" element={<LeaveBalanceEL />} />
-
+          <Route path="convetEmployee" element={<ConvetEmployee />} />
         </Route>
       </Routes>
-    </ScopedCssBaseline> 
+    </ScopedCssBaseline>
 
   )
 }

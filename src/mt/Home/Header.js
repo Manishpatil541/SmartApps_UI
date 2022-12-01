@@ -3,15 +3,14 @@ import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
-
-const HeaderMT = () => {
+import { connect } from "react-redux";
+import { logout } from "../../login/actions/auth";
+const HeaderMT = ({logout, isAuthenticated,user }) => {
   const navigate = useNavigate();
 
+  
   const items = [
-    // {
-    //   label: " Consolidated Timesheet",
-    //   command: () => navigate("/mt/consolidated"),
-    // },
+   
     {
       label: "Consolidated",
       items: [
@@ -59,6 +58,11 @@ const HeaderMT = () => {
     },
 
     {
+      label: "Convert Employee",
+      command: () => navigate("/mt/convetEmployee"),
+    },
+
+    {
       label:"Leaves Details",
       items:[
 
@@ -89,7 +93,7 @@ const HeaderMT = () => {
         {
           label: "Log Out",
           icon: "pi pi-power-off",
-          //   command: () => logout(),
+            command: () => logout(),
         },
       ],
     },
@@ -111,5 +115,11 @@ const HeaderMT = () => {
     </div>
   );
 };
+ 
 
-export default HeaderMT;
+const mapStateToProps = (state) => ({
+  isAuthenticated: state.isAuthenticated,
+  user: state.user,
+});
+
+export default connect(mapStateToProps, { logout })(HeaderMT);
