@@ -33,7 +33,7 @@ import Layout from "./login/hocs/Layout";
 import ToastProvider from "./providers/ToastProvider";
 import UserProvider from "./providers/UserProvider";
 import store from "./store";
-
+import ChangePassword from "./login/containers/ChangePassword";
 import FrontPage from "./login/frontpage";
 import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
@@ -82,19 +82,20 @@ function App({ user }) {
             <Route path="/" element={<Layout />}>
               <Route index element={<FrontPage />} />
               {userRole === "CEO" ||
-              userRole === "BDE" ||
-              userRole === "Admin" ||
-              userRole === "MANAGER" ? (
+                userRole === "BDE" ||
+                userRole === "Admin" ||
+                userRole === "MANAGER" ? (
                 <Route exact path="/crm/*" element={<CrmApp />} />
               ) : null}
               {userRole === "CEO" ||
-              userRole === "MANAGER" ||
-              userRole === "Admin" ? (
+                userRole === "MANAGER" ||
+                userRole === "Admin" ? (
                 <Route exact path="/pmt/*" element={<PmtApp />} />
               ) : null}
               <Route exact path="/lmt/*" element={<LmtApp />} />
               <Route exact path="/mt/*" element={<Mtapp />} />
               <Route exact path="/user-profile/*" element={<Profile />} />
+              <Route path="change_password" element={<ChangePassword />} />
             </Route>
           </Routes>
         </UserProvider>

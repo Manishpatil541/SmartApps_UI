@@ -3,10 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
-import {logout} from "../../login/actions/auth"
+import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
 
-const HeaderMT = ({logout}) => {
+const HeaderMT = ({ logout }) => {
   const navigate = useNavigate();
 
 
@@ -92,12 +92,12 @@ const HeaderMT = ({logout}) => {
         {
           label: "Change Password",
           icon: "pi pi-key",
-          command: () => navigate("/crm/change_password"),
+          command: () => navigate("/change_password"),
         },
         {
           label: "Log Out",
           icon: "pi pi-power-off",
-            command: () => logout(),
+          command: () => logout(),
         },
       ],
     },

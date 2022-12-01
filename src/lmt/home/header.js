@@ -5,7 +5,7 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import { UserContext } from "../../providers/UserProvider";
 import Header from "../../login/frontPageHeader"
-import {logout} from "../../login/actions/auth"
+import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
 // import { logout } from "../../actions/auth";
 
@@ -104,7 +104,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
           {
             label: "Change Password",
             icon: "pi pi-key",
-            command: () => navigate("/crm/change_password"),
+            command: () => navigate("/change_password"),
           },
           {
             label: "Log Out",
@@ -176,14 +176,14 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
           {
             label: "Change Password",
             icon: "pi pi-key",
-            command: () => navigate("/crm/change_password"),
+            command: () => navigate("/change_password"),
           },
           {
             label: "Log Out",
             icon: "pi pi-power-off",
             command: () => logout(),
           }
-         
+
         ],
       },
     ]

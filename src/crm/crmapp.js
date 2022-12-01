@@ -69,7 +69,7 @@ import ToastProvider from "../providers/ToastProvider";
 import UserProvider from "../providers/UserProvider";
 import store from "../store";
 // import Profile from "../crm/profile/ProfileView";
-import ChangePassword from "../login/containers/ChangePassword";
+// import ChangePassword from "../login/containers/ChangePassword";
 import Search from "../crm/search_header/Search";
 import { TimelineList } from "../crm/timeline/TimelinePage";
 import Planning from "../crm/planning/Planning";
@@ -140,7 +140,7 @@ function CrmApp() {
               <Route path="planning" element={<Planning />}></Route>
               <Route path="notification" element={<NotificationPage />} />
               {/* <Route path="profile" element={<Profile />} /> */}
-              <Route path="change_password" element={<ChangePassword />} />
+              {/* <Route path="change_password" element={<ChangePassword />} /> */}
               <Route path="search" element={<Search />} />
               <Route path="timeline" element={<TimelineList />} />
               <Route path="*" element={() => <div>404 Not found </div>} />
