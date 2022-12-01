@@ -60,7 +60,7 @@ const HeaderMT = () => {
 
     {
       label: "Add User",
-      command: () => navigate("/mt/adduser"),
+      command: () => navigate("/mt/users"),
     },
 
     {
@@ -84,7 +84,7 @@ const HeaderMT = () => {
         {
           label: "Profile",
           icon: "pi pi-user",
-          command: () => navigate("/crm/profile"),
+          command: () => navigate("/user-profile/*"),
         },
         {
           label: "Change Password",
