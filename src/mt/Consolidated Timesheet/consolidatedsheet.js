@@ -28,8 +28,6 @@ const getDaysArray = (start, end) => {
   return arr;
 };
 
-
-
 const initial_values = {
   fromdate: null,
   todate: null,
@@ -63,14 +61,11 @@ function Consolidated() {
   }, [formValues.todate]);
 
 
-
-
   console.log(sheet)
   const dateList = getDaysArray(date, date1);
   const dateStrArr = dateList.map((v) => {
     return moment(v).format("YYYY-MM-DD");
   });
-
 
 
   const CUSTOM_COLUMNS = dateStrArr.map((item) => {
@@ -107,7 +102,6 @@ function Consolidated() {
       }
     }
   })
-
 
 
   const columns = [
@@ -214,10 +208,6 @@ function Consolidated() {
   const rows = useMemo(() => {
     return sheet.map(d => {
 
-
-      // if( sg){
-
-      // }
 
       let total_hour = 0
       let no_of_cl = 0
