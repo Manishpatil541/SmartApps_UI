@@ -3,21 +3,20 @@ import { Box, Card, Typography, TextField, Button, Grid } from "@mui/material";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import HRService from "./hrservice";
-import { CSVLink } from "react-csv";
+import Consolidatedservice from "./consolidatedservice";
 import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { bottom } from "@popperjs/core";
 import moment from "moment";
 import {data} from './sandbox'
 
-const hrservice = new HRService();
+const consolidatedservice = new Consolidatedservice();
 
 const initial_values = {
   fromdate: null,
   todate: null,
 };
-function Consolidated() {
+function Consolidated1() {
   const [formValues, setFormvalues] = useState(initial_values);
   const [sheet, setSheet] = useState([]);
   const [json, setJson] = useState(data);
@@ -34,7 +33,7 @@ function Consolidated() {
   };
 
   function getList() {
-    hrservice
+    consolidatedservice
       .getHrDetails()
       .then((res) => setSheet(res))
       .catch((err) => console.error(err));
@@ -115,6 +114,7 @@ function Consolidated() {
     };
   });
 
+ 
   const columns = [
     {
       field: "employee_id",
@@ -160,7 +160,10 @@ function Consolidated() {
     //   ),
     // },
   ];
+ 
 
+   
+  
   return (
     <>
       <Box
@@ -207,25 +210,8 @@ function Consolidated() {
             />
           </LocalizationProvider>
         </Grid>
-
-        {/* <CSVLink {...csvreport}> */}
-        {/* <Button
-          variant="outlined"
-          // onClick={addColumn}
-          sx={{
-            color: "white",
-            backgroundColor: "#20ad96",
-            maxWidth: "10%",
-            position: "relative",
-            left: "600px",
-            bottom: "120px",
-          }}
-        >
-          Download
-        </Button>
-        {/* </CSVLink> */}
       </Box>
-
+       
       <DataGrid
         sx={{ height: 450 ,width:'95%',marginLeft:'40px'}}
         rows={rows}
@@ -240,4 +226,4 @@ function Consolidated() {
   );
 }
 
-export default Consolidated;
+export default Consolidated1;

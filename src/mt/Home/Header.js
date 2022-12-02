@@ -11,30 +11,30 @@ const HeaderMT = ({ logout }) => {
 
 
   const items = [
-   
     {
-      label: "Consolidated",
-      items: [
-        {
-          label: " Consolidated Timesheet",
-
-          command: () => navigate("/mt/consolidated"),
-        },
-        {
-          label: "Consolidated Timesheet 1",
-
-          command: () => navigate("/mt/dynamic"),
-        },
-
-
-      ],
+      label: " Consolidated Timesheet",
+      command: () => navigate("/mt/consolidated"),
     },
+
     {
       label: "Holidays",
       command: () => navigate("/mt/addholiday"),
     },
 
+    {
+      label: "Leaves Details",
+      items: [
 
+        {
+          label: "Leave Balance Details ",
+          command: () => navigate("/mt/leavebalancereport"),
+        },
+        {
+          label: "Assign leave ",
+          command: () => navigate("/mt/assignleave"),
+        },
+      ],
+    },
     {
 
       label: "Confirm Trainee ",
@@ -62,22 +62,6 @@ const HeaderMT = ({ logout }) => {
       label: "Add User",
       command: () => navigate("/mt/users"),
     },
-
-    {
-      label: "Leaves Details",
-      items: [
-
-        {
-          label: "Leave Balance Details ",
-          command: () => navigate("/mt/leavebalancereport"),
-        },
-        {
-          label: "Assign leave ",
-          command: () => navigate("/mt/assignleave"),
-        },
-      ],
-    },
-
     {
       label: "Profile",
       items: [
@@ -94,11 +78,13 @@ const HeaderMT = ({ logout }) => {
         {
           label: "Log Out",
           icon: "pi pi-power-off",
-          command: () => logout(),
+          command: () => logout("/login"),
         },
+
       ],
     },
-  ];
+  ]
+
 
   const start = (
     <div>
@@ -116,8 +102,6 @@ const HeaderMT = ({ logout }) => {
     </div>
   );
 };
- 
-
 
 // export default HeaderMT;
 
@@ -127,3 +111,4 @@ const mapStateToProps = (state) => ({
 });
 
 export default connect(mapStateToProps, { logout })(HeaderMT);
+

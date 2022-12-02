@@ -1,16 +1,7 @@
-
-
 import React, { useState, useEffect } from "react";
-import { Card } from "@mui/material";
-import Box from "@mui/material/Box";
-import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
-import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import HRService from "./hrservice";
+import LeaveBalanceCompoffService from "./consolidatedservice";
 import Button from "@mui/material/Button";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -19,92 +10,92 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import styles from "../consolidated.module.css";
-import data from "./data";
-import { ValueService } from "ag-grid-community";
-import json from "./jsondata.json";
-import { getMonth } from "date-fns";
-import Tab from '@mui/material/Tab';
-import TabContext from '@mui/lab/TabContext';
-import TabList from '@mui/lab/TabList';
-import TabPanel from '@mui/lab/TabPanel';
+import styles from "../Consolidated.module.css";
+import { Select } from "@mui/material";
 import { CSVLink } from "react-csv";
+import Box from "@mui/material/Box";
 
-const hrservice = new HRService();
+const leavebalancecompoffservice = new LeaveBalanceCompoffService();
 const initialValues = {
   location: "",
-  employeeName: "",
+  employeetype: "",
   designation: "",
   date: null,
 };
 
-export default function LeaveBalanceReport() {
-  const [location, setLocation] = React.useState("");
-  const [employeetype, setEmployeeType] = React.useState("");
-  const [leaveBalance, setLeaveBalane] = React.useState([]);
-  const [leavedates, setLeaveDates] = React.useState([]);
-  const [options, setOptions] = useState({
-    work_zone: { choices: [] },
-    employee_type: { choices: [] },
-  });
-  
-  const getOptions = () => {
-    hrservice
-      .getLeavebalanceOptions()
-      .then((data) => {
-        setOptions(data.options);
-      })
-      .catch((_) => "There was an error fetching data");
-  };
+function LeavebalanceCompoff() {
+    const [formvalues,setFormValues]=useState(initialValues);
+    const [leavedates, setLeaveDates] = React.useState([]);
+    const [options, setOptions] = useState({
+      work_zone: { choices: [] },
+      employee_type: { choices: [] },
+    });
 
-  useEffect(() => {
-    getOptions();
-  }, []);
+    const handleFormValueChange = (e) => {
+        setFormValues({
+          ...formvalues,
+          [e.target.name]: e.target.value,
+        });
+      };
 
-  useEffect(() => {
-    // hrservice
-      // .getLeaveBalance()
-      // .then((res) => setLeaveBalane(res))
-      // .catch((err) => console.log(err));
+      const getOptions = () => {
+        leavebalancecompoffservice
+          .getLeavebalanceOptions()
+          .then((data) => {
+            setOptions(data.options);
+          })
+          .catch((_) => "There was an error fetching data");
+      };
+    
+      useEffect(() => {
+        getOptions();
+      }, []);
 
-      hrservice
-      .getLeaveReport()
-      .then((res) => setLeaveDates(res))
-      .catch((err) => console.log(err));
-  }, []);
+      useEffect(() => {
+        leavebalancecompoffservice
+          .getLeaveReport(`api/leave_application/leave-report/EL//?work_zone=${formvalues.location}&employee_type=${formvalues.employeetype}`)
+          .then((res) => setLeaveDates(res))
+          .catch((err) => console.log(err));
+      }, [formvalues.location,formvalues.employeetype]);
 
-  // const leaveBalanced = leaveBalance.filter(
-  //   (data) => data.work_zone === location && data.employee_type === employeetype
-  // );
+      const headers = [
+        { label: "Employee Id", key: "username" },
+        { label: "Employee Name", key: "id" },
+        { label: " Location", key: "work_zone" },
+        { label: "Employee Type", key: "employee_type" },
+        { label: "Gender", key: "gender" },
+        { label: "DOJ", key: "doj" },
+        { label: "CF", key: "carry_forword_leave" },
+        { label: "April-2022", key: "April" },
+        { label: "May-2022", key: "May" },
+        { label: "June-2022", key: "June" },
+        { label: "July-2022", key: "July" },
+        { label: "Aug-2022", key: "August" },
+        { label: "Sep-2022", key: "September" },
+        { label: " Oct-2022", key: "October" },
+        { label: "Nov-2022", key: "November" },
+        { label: "Dec-2022", key: "December" },
+        { label: "Jan-2023", key: "January" },
+        { label: "Feb-2023", key: "February" },
+        { label: "Mar-2023", key: "March" },
+        { label: " EL Total", key: "EL_total" },
+        { label: "Qtr 1", key: "Qtr_1" },
+        { label: " Qtr 2", key: "Qtr_2" },
+        { label: "Qtr 3", key: "Qtr_3" },
+        { label: " Qtr 4", key: "Qtr_4" },
+        { label: "EL+EL CF", key: "El_EL_CF" },
+        { label: " EL bal", key: "available_leave" },
+      ];
+      
+      const csvReport = {
+        data: leavedates,
+        headers: headers,
+        filename: 'LeaveBalanceCompoff.csv'
+      };
 
-  
-//  const leavesReport = leaveBalanced.map(t1 => ({...t1, ...leavedates.find(t2 => t2.id === t1.id)}))
-
-//  console.log('leavesReport',leaveBalance)
-const headers = [
-  { label: "First Name", key: "username" },
-  { label: "Project ID", key: "id" },
-  { label: "Project Code", key: "age" },
-  { label: "Part No", key: "age" },
-  { label: "Employee", key: "user" },
-  { label: "Entry Description", key: "project_desc" },
-  { label: "Start Date", key: "start_date" }
-];
-
-const csvReport = {
-  data: leavedates,
-  headers: headers,
-  filename: 'Clue_Mediator_Report.csv'
-};
- 
   return (
     <div>
-      <CSVLink {...csvReport}><Button
-        sx={{marginTop:"15px"}}
-        align="left"
-        variant="contained"
-        color="primary">Generate Report</Button></CSVLink>
-      {/* <label className={styles.label}>
+      <label className={styles.label}>
         <b>Select Location:</b>
       </label>
       <FormControl
@@ -113,9 +104,10 @@ const csvReport = {
         size="small"
       >
         <Select
-          value={location}
+          value={formvalues.location}
+          name="location"
           label="Age"
-          onChange={(e) => setLocation(e.target.value)}
+          onChange={handleFormValueChange}
         >
           {options.work_zone.choices.map((name) => (
             <MenuItem key={name.value} value={name.value}>
@@ -135,9 +127,10 @@ const csvReport = {
         size="small"
       >
         <Select
-          value={employeetype}
-          label="Age"
-          onChange={(e) => setEmployeeType(e.target.value)}
+          value={formvalues.employeetype}
+          name="employeetype"
+        //   label="Age"
+          onChange={handleFormValueChange}
         >
           {options.employee_type.choices.map((name) => (
             <MenuItem key={name.value} value={name.value}>
@@ -145,20 +138,15 @@ const csvReport = {
             </MenuItem>
           ))}
         </Select>
-      </FormControl> */}
+      </FormControl>
 
-      {/* <Button
+      <CSVLink {...csvReport}><Button
+        sx={{position:'relative',top:'17px',right:'110px'}}
         variant="contained"
-        style={{
-          position: "relative",
-          left: "555px",
-          width: "100px",
-          top: "60px",
-        }}
-      >
-        Download
-      </Button> */}
-      <Box
+        color="primary">Export</Button>
+        </CSVLink>
+
+        <Box
         sx={{
           width: "90%",
           maxWidth: 1400,
@@ -172,12 +160,12 @@ const csvReport = {
           <Table sx={{ minWidth: 750 }} aria-label="simple table">
             <TableHead >
               <TableRow sx={{ backgroundColor: "orange" }}>
-                {/* <TableCell
+                <TableCell
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0, borderLeft:'1px solid black'}}
                 >
                   S.NO
-                </TableCell> */}
+                </TableCell>
                 <TableCell
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
@@ -338,10 +326,10 @@ const csvReport = {
               </TableRow>
             </TableHead>
             <TableBody>
-              {leavedates.map((balancereport)=>{
+              {leavedates.map((balancereport,index)=>{
                 return (
                   <TableRow >
-                    {/* <TableCell align="center" className={styles.tablecell}>{balancereport.id}</TableCell> */}
+                    <TableCell align="center" className={styles.tablecell}>{index+1}</TableCell>
                     <TableCell align="center" className={styles.tablecell} >
                       {balancereport.id}
                     </TableCell>
@@ -358,10 +346,10 @@ const csvReport = {
                     <TableCell align="center" className={styles.tablecell}>
                       {balancereport.doj}
                     </TableCell>
-                    <TableCell align="center" className={styles.tablecell}>
+                    {/* <TableCell align="center" className={styles.tablecell}>
                       {balancereport.carry_forword_leave}
-                    </TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.April}</TableCell>
+                    </TableCell> */}
+                    {/* <TableCell align="center" className={styles.tablecell}>{balancereport.April}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.May}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.June}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.July}</TableCell>
@@ -379,7 +367,7 @@ const csvReport = {
                     <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_3}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_4}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.El_EL_CF}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.available_leave}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.available_leave}</TableCell> */}
                   </TableRow>
                 );
                   })}
@@ -388,7 +376,8 @@ const csvReport = {
           </Table>
         </TableContainer>
       </Box>
-    </div>
-  );
+      </div>
+  )
 }
 
+export default LeavebalanceCompoff

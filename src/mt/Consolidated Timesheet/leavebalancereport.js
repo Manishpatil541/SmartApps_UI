@@ -4,7 +4,9 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import LeaveBalanceReport from './leavebalancereport';
+import LeaveBalanceEL from './leavebalanceEL';
+import LeavebalanceCL from './leavebalanceCL';
+import LeavebalanceCompoff from './leavebalancecompoff';
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -39,7 +41,7 @@ function a11yProps(index) {
   };
 }
 
-export default function LeaveBalanceEL() {
+export default function LeaveBalanceReport() {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -55,19 +57,19 @@ export default function LeaveBalanceEL() {
         justifyContent: "center"
     }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label="Earned Leave" {...a11yProps(0)} sx={{ marginRight: "10px", borderRadius: "15px" }} />
-          <Tab label="Casual Leave" {...a11yProps(1)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
-          <Tab label="Compoff" {...a11yProps(2)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
+          <Tab label="Earned Leave 🤩" {...a11yProps(0)} sx={{ marginRight: "10px", borderRadius: "15px" }} />
+          <Tab label="Casual Leave 🤩" {...a11yProps(1)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
+          <Tab label="Compoff 🤩" {...a11yProps(2)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
-        <LeaveBalanceReport/>
+        <LeaveBalanceEL/>
       </TabPanel>
       <TabPanel value={value} index={1}>
-        Item Two
+        <LeavebalanceCL/>
       </TabPanel>
       <TabPanel value={value} index={2}>
-        Item Three
+        <LeavebalanceCompoff/>
       </TabPanel>
     </Box>
   );

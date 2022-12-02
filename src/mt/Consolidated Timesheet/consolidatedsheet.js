@@ -3,7 +3,7 @@ import { Box, Card, Typography, TextField, Button, Grid } from "@mui/material";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import HRService from "./hrservice";
+import HRService from "./consolidatedservice";
 import { CSVLink } from "react-csv";
 import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
@@ -11,7 +11,7 @@ import { bottom } from "@popperjs/core";
 import moment from "moment";
 import { data } from './sandbox'
 import styled from "styled-components";
-import styles from "../consolidated.module.css";
+import styles from "../Consolidated.module.css";
 
 const hrservice = new HRService();
 
@@ -36,9 +36,8 @@ const initial_values = {
 };
 function Consolidated() {
   const [formValues, setFormvalues] = useState(initial_values);
-  const [json, setJson] = useState([]);
+  const [sheet, setSheet] = useState([]);
 
-  let totalleaves;
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
@@ -50,10 +49,23 @@ function Consolidated() {
     });
   };
 
-  useEffect(() => {
-    setJson(data);
-  }, []);
 
+  useEffect(() => {
+    if (formValues.fromdate === null && formValues.todate === null) {
+      setSheet([])
+    }
+    else {
+      hrservice
+        .getHrDetails()
+        .then((res) => setSheet(res))
+        .catch((err) => console.error(err));
+    }
+  }, [formValues.todate]);
+
+
+
+
+  console.log(sheet)
   const dateList = getDaysArray(date, date1);
   const dateStrArr = dateList.map((v) => {
     return moment(v).format("YYYY-MM-DD");
@@ -62,18 +74,7 @@ function Consolidated() {
 
 
   const CUSTOM_COLUMNS = dateStrArr.map((item) => {
-    const days = [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ];
-    const from_Day = new Date(item);
-    const fromdateDay = days[from_Day.getDay()];
-    console.log(fromdateDay)
+
     return {
       width: 100,
       field: item,
@@ -90,11 +91,11 @@ function Consolidated() {
       renderCell: ({ field, row }) => {
         const value = row[field]
 
-        if (value === "EL") {
-          return <div className={styles.EL} >{value}</div>
+        if (value === "Earned leave") {
+          return <div className={styles.EL} >{"EL"}</div>
         }
-        if (value === "CL") {
-          return <div className={styles.CL}>{value}</div>
+        if (value === "Casual leave") {
+          return <div className={styles.CL}>{"CL"}</div>
         }
         if (value === "LOP") {
           return <div className={styles.LOP}>{value}</div>
@@ -106,6 +107,8 @@ function Consolidated() {
       }
     }
   })
+
+
 
   const columns = [
     {
@@ -120,7 +123,7 @@ function Consolidated() {
     },
 
     {
-      field: "employee_name",
+      field: "username",
       width: 180,
       headerAlign: "center",
       align: "center",
@@ -131,7 +134,7 @@ function Consolidated() {
 
     },
     {
-      field: "employee_branch",
+      field: "work_zone",
       width: 200,
       headerAlign: "center",
       align: "center",
@@ -209,7 +212,12 @@ function Consolidated() {
 
 
   const rows = useMemo(() => {
-    return data.map(d => {
+    return sheet.map(d => {
+
+
+      // if( sg){
+
+      // }
 
       let total_hour = 0
       let no_of_cl = 0
@@ -221,22 +229,39 @@ function Consolidated() {
       let total = 0
 
       d.datewise_data.forEach(date_data => {
-        if (date_data.leave_type === "EL") {
+        const days = [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ];
+        const from_Day = new Date(date_data.entry_date);
+        const fromdateDay = days[from_Day.getDay()];
+        console.log('fromdateDay', fromdateDay)
+
+        // if (fromdateDay === "Sunday" || fromdateDay === "Saturday") {
+
+        //   date_data.entry_hours=0;
+        // }
+        if (date_data.leave_type_string === "Earned leave") {
           no_of_el += 1
-          day_data[date_data.entry_date] = 'EL'
-        } else if (date_data.leave_type === "CL") {
+          day_data[date_data.entry_date] = 'Earned leave'
+        } else if (date_data.leave_type_string === "Casual leave") {
           no_of_cl += 1
-          day_data[date_data.entry_date] = 'CL'
-        } else if (date_data.leave_type === "LOP") {
+          day_data[date_data.entry_date] = 'Casual leave'
+        } else if (date_data.leave_type_string === "LOP") {
           no_of_lop += 1
           day_data[date_data.entry_date] = 'LOP'
         }
 
 
-        else if (day_data[date_data.entry_date] = date_data.entry_hour) {
-          total_hour += parseInt(date_data.entry_hour)
+        else if (day_data[date_data.entry_date] = date_data.entry_hours) {
+          total_hour += parseInt(date_data.entry_hours)
 
-          if (day_data[date_data.entry_date] = date_data.entry_hour) {
+          if (day_data[date_data.entry_date] = date_data.entry_hours) {
             total += 1;
             // total = total + total_no_of_leaves
             // console.log('total',total)
@@ -263,12 +288,12 @@ function Consolidated() {
         total_days_of_present
       }
     })
-  }, [data])
+  }, [sheet])
 
   return (
     <>
       <Box
-        component="form" 
+        component="form"
         sx={{
           "& > :not(style)": {
             m: 0,
@@ -315,11 +340,11 @@ function Consolidated() {
       </Box>
 
       <DataGrid
-        sx={{ height: 450, width: '95%', marginLeft: '40px' }}
+        sx={{ height: 550, width: '95%', marginLeft: '40px' }}
         rows={rows}
         columns={columns}
         headerHeight={90}
-        pageSize={10}
+        pageSize={100}
         rowsPerPageOptions={[10]}
         minHeight={500}
         components={{ Toolbar: GridToolbar }}
