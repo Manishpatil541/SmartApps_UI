@@ -20,9 +20,11 @@ import Policy from "./policy/Policy";
 import UploadTemplate from "./upload_payslip/upload_template";
 import User from "./users/user";
 import AddUser from "./users/adduser"
+import EditUser from "./users/edituser";
 import AssignLeave from "./Human resource/AssignLeave";
 import LeaveBalanceEL from "./Human resource/leavebalanceEL";
 import ConvetEmployee from "./Human resource/ConvetEmployee";
+import { UserDetailPage } from "./users";
 
 function Mtapp() {
   return (
@@ -46,9 +48,10 @@ function Mtapp() {
           <Route path="payslip" element={<Payslip />} />
           <Route path="import" element={<UploadTemplate />} />
           <Route path="policy" element={<Policy />} />
-          <Route path="users" element={<User />} />
-          <Route path="adduser" element={<AddUser />} />
-          {/* <Route exact path="add-policy" element={<AddPolicy />} /> */}
+          <Route path="users" element={<User />}>
+            <Route path="adduser" element={<AddUser />} />
+            <Route path=":profileId" element={<UserDetailPage />} />
+          </Route>
           <Route path="assignleave" element={<AssignLeave />} />
           <Route path="leavebalanceEL" element={<LeaveBalanceEL />} />
           <Route path="convetEmployee" element={<ConvetEmployee />} />

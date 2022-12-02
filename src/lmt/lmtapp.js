@@ -2,10 +2,10 @@ import {
   BrowserRouter as Router,
   Outlet,
   Route,
-  Routes
+  Routes,
   // useRouteMatch
 } from "react-router-dom";
-
+import React, { useState, useEffect, useCallback } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../App.css";
 import "react-grid-layout/css/styles.css";
@@ -31,7 +31,7 @@ import ConfirmrProject from "../pmt/options/confirmProject";
 import ClosedProjects from "../pmt/createproject/closedProjects";
 import CreateLeaves from "./leaves/EmployeeLeaves/LeaveApplication";
 import India from "./holidays/india";
- 
+
 import Fullday from "./leaves/EmployeeLeaves/Fullday";
 import Halfday from "./leaves/EmployeeLeaves/Halfday";
 import LeaveAvailability from "./leaves/EmployeeLeaves/LeaveAvailability";
@@ -43,13 +43,35 @@ import Employeetimesheet from "./Timesheet/managerTimesheet/employeetimesheet";
 import LeaveHistory from "./leaves/EmployeeLeaves/LeaveHistory";
 import { Box } from "@mui/material";
 import ManiCompoff from "./Compoff/./EmployeeCompoff/MainCompoff";
-import Manangercompoff from "./Compoff/ManagerCompoff/ManagerLeaveApproval"
+import Manangercompoff from "./Compoff/ManagerCompoff/ManagerLeaveApproval";
 import HeaderLMT from "../lmt/home/header";
 import Swipe from "./ForgotSwipe/EmployeeForgotSwipe/Forgotswipe";
 import MForgotSwipe from "./ForgotSwipe/ManagerForgotSwipe/ManagerSwipeApproval";
- import Leaveapproval from "./leaves/ManagerLeaves/LeavesTabPage"
+import Leaveapproval from "./leaves/ManagerLeaves/LeavesTabPage";
 import Birthday from "./EmployeeSearch/Birthday";
-function LmtApp() {
+import PolicyService from "../mt/policy/policyservice.js";
+import { connect } from "react-redux";
+
+const payslipservice = new PolicyService();
+
+function LmtApp({ user }) {
+  const [profileDetail, setProfileDetail] = useState({});
+
+  const getProfile = React.useCallback(() => {
+    if (user) {
+      payslipservice
+        .getProfileDetails(user)
+        .then((response) => setProfileDetail(response))
+        .catch((err) => console.error(err));
+    }
+  }, [user]);
+
+  useEffect(() => {
+    getProfile();
+  }, [getProfile]);
+
+  let userRole = profileDetail.role;
+
   return (
     <ScopedCssBaseline>
       <Routes>
@@ -58,7 +80,7 @@ function LmtApp() {
           element={
             <>
               {/* <ButtonAppBar /> */}
-              <HeaderLMT/>
+              <HeaderLMT />
               <Outlet />
             </>
           }
@@ -69,11 +91,28 @@ function LmtApp() {
           <Route path="timesheet" element={<TimeSheetPage />} />
           <Route path="Swipe" element={<Swipe />} />
           <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
-          <Route path="leaveapproval" element={<Leaveapproval />} />
-          <Route path="employeetimesheet" element={<Employeetimesheet />} />
-          <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
+          {userRole === "CEO" ||
+          userRole === "Support Manager" ||
+          userRole === "Admin" ? (
+            <Route path="managerCompoff" element={<Manangercompoff />} />
+          ) : null}
+
+          {userRole === "CEO" ||
+          userRole === "Support Manager" ||
+          userRole === "Admin" ? (
+            <Route path="leaveapproval" element={<Leaveapproval />} />
+          ) : null}
+          {userRole === "CEO" ||
+          userRole === "Support Manager" ||
+          userRole === "Admin" ? (
+            <Route path="employeetimesheet" element={<Employeetimesheet />} />
+          ) : null}
+          {userRole === "CEO" ||
+          userRole === "Support Manager" ||
+          userRole === "Admin" ? (
+            <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
+          ) : null}
           <Route path="leaveHistory" element={<LeaveHistory />} />
-          <Route path="managerCompoff" element={<Manangercompoff />} />
           <Route path="date" element={<Birthday />} />
         </Route>
       </Routes>
@@ -81,4 +120,9 @@ function LmtApp() {
   );
 }
 
-export default LmtApp;
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(LmtApp);

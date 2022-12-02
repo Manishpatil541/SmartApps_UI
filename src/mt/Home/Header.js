@@ -1,14 +1,15 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
+import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
-import { logout } from "../../login/actions/auth";
-const HeaderMT = ({logout, isAuthenticated,user }) => {
+
+const HeaderMT = ({ logout }) => {
   const navigate = useNavigate();
 
-  
+
   const items = [
    
     {
@@ -32,10 +33,10 @@ const HeaderMT = ({logout, isAuthenticated,user }) => {
       label: "Holidays",
       command: () => navigate("/mt/addholiday"),
     },
-     
-    
+
+
     {
-    
+
       label: "Confirm Trainee ",
       command: () => navigate("/mt/confirmTrainee"),
     },
@@ -58,13 +59,13 @@ const HeaderMT = ({logout, isAuthenticated,user }) => {
     },
 
     {
-      label: "Convert Employee",
-      command: () => navigate("/mt/convetEmployee"),
+      label: "Add User",
+      command: () => navigate("/mt/users"),
     },
 
     {
-      label:"Leaves Details",
-      items:[
+      label: "Leaves Details",
+      items: [
 
         {
           label: "Leave Balance Details ",
@@ -83,17 +84,17 @@ const HeaderMT = ({logout, isAuthenticated,user }) => {
         {
           label: "Profile",
           icon: "pi pi-user",
-          command: () => navigate("/crm/profile"),
+          command: () => navigate("/user-profile/*"),
         },
         {
           label: "Change Password",
           icon: "pi pi-key",
-          command: () => navigate("/crm/change_password"),
+          command: () => navigate("/change_password"),
         },
         {
           label: "Log Out",
           icon: "pi pi-power-off",
-            command: () => logout(),
+          command: () => logout(),
         },
       ],
     },
@@ -116,6 +117,9 @@ const HeaderMT = ({logout, isAuthenticated,user }) => {
   );
 };
  
+
+
+// export default HeaderMT;
 
 const mapStateToProps = (state) => ({
   isAuthenticated: state.isAuthenticated,

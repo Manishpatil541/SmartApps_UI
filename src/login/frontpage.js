@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Button } from "primereact/button";
 import { Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
@@ -8,9 +8,30 @@ import FrontPageHeader from "./frontPageHeader";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Birthday from "../lmt/EmployeeSearch/Birthday";
+import PolicyService from "../mt/policy/policyservice.js";
+import { connect } from "react-redux";
 
-const FrontPage = () => {
+const policyservice = new PolicyService();
+
+const FrontPage = ({ user }) => {
+  const [profileDetail, setProfileDetail] = useState({});
   const navigate = useNavigate();
+
+  const getProfile = useCallback(() => {
+    if (user) {
+      policyservice
+        .getProfileDetails(user)
+        .then((response) => setProfileDetail(response))
+        .catch((err) => console.error(err));
+    }
+  }, [user]);
+
+  useEffect(() => {
+    getProfile();
+  }, [getProfile]);
+
+  let userRole = profileDetail.role;
+  
   return (
     <div>
       <FrontPageHeader />
@@ -19,7 +40,7 @@ const FrontPage = () => {
           display: "flex",
           flexWrap: "wrap",
           textAlign: "center",
-          placeContent:"space-around",
+          placeContent: "space-around",
 
           "& > :not(style)": {
             m: 1,
@@ -32,21 +53,65 @@ const FrontPage = () => {
           },
         }}
       >
-        <Paper elevation={6} onClick={(_) => navigate("/crm")} sx={{ bgcolor: "primary.dark",color:"white", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
-          <Typography variant="h5">
-            Customer Relationship Managment System
-          </Typography>
-        </Paper>
-        <Paper elevation={6} onClick={() => navigate("/pmt/projecreate")} sx={{ bgcolor: "primary.dark",color:"white", borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', }}>
-          <Typography variant="h5">Project Managment System</Typography>
-        </Paper>
-        <Paper elevation={6} onClick={() => navigate("/lmt/createLeaves")} sx={{ bgcolor: "primary.dark" ,color:"white", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}>
+        {userRole === "CEO" || userRole === "BDE" || userRole === "Admin" || userRole === "MANAGER" ? (
+          <Paper
+            elevation={6}
+            onClick={(_) => navigate("/crm")}
+            sx={{
+              bgcolor: "primary.dark",
+              color: "white",
+              borderRadius: 5,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Typography variant="h5">
+              Customer Relationship Managment System
+            </Typography>
+          </Paper>
+        ) : null}
+        {userRole === "CEO" || userRole === "MANAGER" || userRole === "Admin" ? (
+          <Paper
+            elevation={6}
+            onClick={() => navigate("/pmt/projecreate")}
+            sx={{
+              bgcolor: "primary.dark",
+              color: "white",
+              borderRadius: 5,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Typography variant="h5">Project Managment System</Typography>
+          </Paper>
+        ) : null}
+        <Paper
+          elevation={6}
+          onClick={() => navigate("/lmt/createLeaves")}
+          sx={{
+            bgcolor: "primary.dark",
+            color: "white",
+            display: "flex",
+            borderRadius: 5,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           <Typography variant="h5">Leave Managment System</Typography>
         </Paper>
         <Paper
           elevation={9}
           onClick={() => navigate("/mt/consolidated")}
-          sx={{ bgcolor: "primary.dark" ,color:"white", display: 'flex', borderRadius: 5, alignItems: 'center', justifyContent: 'center', }}
+          sx={{
+            bgcolor: "primary.dark",
+            color: "white",
+            display: "flex",
+            borderRadius: 5,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
           <Typography variant="h5">Miscellaneous Tools</Typography>
         </Paper>
@@ -55,4 +120,10 @@ const FrontPage = () => {
     </div>
   );
 };
-export default FrontPage;
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(FrontPage);

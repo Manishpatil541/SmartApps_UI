@@ -82,6 +82,7 @@
     "mui-datatables": "^4.2.2",
     "mui-toast": "^0.0.9",
     "npm-check-updates": "^12.5.3",
+    "papaparse": "^5.3.2",
     "popper.js": "^1.16.1",
     "postcss": "^8.4.4",
     "postcss-flexbugs-fixes": "^5.0.2",

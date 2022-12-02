@@ -38,9 +38,8 @@ function User() {
         material_status: { choices: [] },
 
     })
-    const [open, setOpen] = useState(false);
-    const handleOpen = () => setOpen(true);
-    const handleClose = () => setOpen(false);
+
+    const [selectedUser, setSelectedUser] = useState("")
 
     const navigate = useNavigate();
 
@@ -70,6 +69,19 @@ function User() {
         getOptions();
     }, []) //eslint-disable-line react-hooks/exhaustive-deps
 
+
+    const handleEditUser = (id) => {
+        // setSelectedUser(id);
+        navigate(`/mt/edit-user/` + id)
+    }
+
+    console.log(selectedUser)
+
+    // const userId = [
+    //     { id: selectedUser },
+    // ];
+
+
     const style = {
         position: 'relative',
         left: '1%',
@@ -93,7 +105,7 @@ function User() {
                 <Button
                     variant="contained"
                     onClick={(_) => {
-                        navigate(`/mt/adduser/`);
+                        navigate(`/mt/adduser`);
                     }}
                 >
                     Add User</Button>
@@ -172,7 +184,8 @@ function User() {
                                         <TableCell align="center">{users.reports_to_name}</TableCell>
                                         <TableCell align="center">
                                             <Button
-                                                // onClick={() => handleViewDoc(PolicyDetail.filepath)}
+                                                // onClick={() => handleViewDoc(users.id)}
+                                                onClick={() => handleEditUser(users.id)}
                                                 sx={style}
                                                 variant="contained"
                                                 color="success"
