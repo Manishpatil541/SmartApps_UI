@@ -4,7 +4,7 @@ import HRService from './consolidatedservice';
 import moment from "moment"
 import { ToastContext } from "../../providers/ToastProvider";
 import { Toast } from 'primereact/toast';
-import { Autocomplete, Button, FormControl, Grid, InputLabel, MenuItem, Select, TextareaAutosize, TextField } from '@mui/material';
+import { Autocomplete, Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, TextareaAutosize, TextField } from '@mui/material';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -64,7 +64,7 @@ function AssignLeave() {
     const names = empolyeNames.map((d) => {
         return { label: d.username, id: d.id }
     })
-
+    console.log(names)
     const handleFormValues = (e) => {
         setFormvalues({
             ...formValues,
@@ -74,9 +74,8 @@ function AssignLeave() {
 
     const fromdateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
     const todateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
+    const leaveTypeCheck = leaveAvailable.filter((user) => user.employee_name === selectedEmployee)
 
-
-    //const leaveTye = leaveAvailable.filter((user) => user.employee_name === selectedEmployee)
 
     const formSubmit = () => {
         const data = {
@@ -102,13 +101,12 @@ function AssignLeave() {
     }
     return (
         <div>
+
             <Grid
                 container
                 direction="column"
-                justifyContent="space-between"
-                alignItems="flex-start"
-                sx={{ ml: 6, }}
-
+                justifyContent="center"
+                alignItems="center"
             >
                 <Grid item>
                     <Autocomplete
@@ -135,7 +133,7 @@ function AssignLeave() {
                     <FormControl fullWidth>
                         <InputLabel>Select  Leave Type</InputLabel>
                         <Select value={formValues.leaveType} onChange={handleFormValues} name="leaveType" label="Select  Leave Type"  >
-                            {options.leave_type.choices.map((name) => (
+                            {leaveTypeCheck.length === 0 ? <MenuItem value={4}>LOP</MenuItem> : options.leave_type.choices.map((name) => (
                                 <MenuItem key={name.value} value={name.value}>
                                     {name.display_name}
                                 </MenuItem>
@@ -143,34 +141,35 @@ function AssignLeave() {
                         </Select>
                     </FormControl>
                 </Grid>
-                <Grid item sx={{ mt: 2, minWidth: 300 }} >
+                <Grid item sx={{ mt: 2 }} >
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DesktopDatePicker
                             value={formValues.fromDate}
                             onChange={(value) => handleFormValues({ target: { name: "fromDate", value: value } })}
                             renderInput={(params) => (
-                                <TextField size="small"    {...params} />
+                                <TextField size="small" sx={{ minWidth: 300 }}    {...params} />
                             )}
                         />
                     </LocalizationProvider>
                 </Grid>
-                <Grid item sx={{ mt: 2, minWidth: 300 }} >
+                <Grid item sx={{ mt: 2 }} >
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DesktopDatePicker
                             value={formValues.toDate}
                             onChange={(value) => handleFormValues({ target: { name: "toDate", value: value } })}
                             renderInput={(params) => (
-                                <TextField size="small"    {...params} />
+                                <TextField size="small" sx={{ minWidth: 300 }}   {...params} />
                             )}
                         />
                     </LocalizationProvider>
                 </Grid>
-                <Grid item sx={{ mt: 2, minWidth: 300 }} >
+                <Grid item sx={{ mt: 2 }} >
                     <TextareaAutosize name="comment" value={formValues.comment} onChange={handleFormValues} />
                 </Grid>
-                <Grid item sx={{ mt: 2, minWidth: 300 }} >
-                <Toast ref={toast} />
+                <Grid item sx={{ mt: 2 }} >
+                    <Toast ref={toast} />
                     <Button onClick={formSubmit} variant='contained'>Assign Leave</Button>
+
                 </Grid>
             </Grid>
 

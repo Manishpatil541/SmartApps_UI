@@ -24,7 +24,6 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { connect } from "react-redux";
-import Dynamic from "./consolidated";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
@@ -297,6 +296,7 @@ function Addholiday({ user }) {
                         Delete
                       </Button>
                     </TableCell> */}
+                    
                   </TableRow>
                 );
               })}

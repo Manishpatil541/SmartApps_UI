@@ -3,10 +3,12 @@ import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
-
-const HeaderMT = () => {
+import { connect } from "react-redux";
+import { logout } from "../../login/actions/auth";
+const HeaderMT = ({logout, isAuthenticated,user }) => {
   const navigate = useNavigate();
 
+  
   const items = [
     {
       label: " Consolidated Timesheet",
@@ -35,8 +37,18 @@ const HeaderMT = () => {
     },
      
     {
-      label: "Leave Balance Details ",
-      command: () => navigate("/mt/leavebalancereport"),
+      label:"Leaves Details",
+      items:[
+
+        {
+          label: "Leave Balance Details ",
+          command: () => navigate("/mt/leavebalancereport"),
+        },
+        {
+          label: "Assign leave ",
+          command: () => navigate("/mt/assignleave"),
+        },
+      ],
     },
     {
     
@@ -55,26 +67,18 @@ const HeaderMT = () => {
       label: "PaySlip UploadTemplate",
       command: () => navigate("/mt/import"),
     },
-    
+
     {
       label: "Policy",
       command: () => navigate("/mt/policy"),
     },
 
     {
-      label:"Leaves Details",
-      items:[
-
-        {
-          label: "Leave Balance Details ",
-          command: () => navigate("/mt/leavebalancereport"),
-        },
-        {
-          label: "Assign leave ",
-          command: () => navigate("/mt/assignleave"),
-        },
-      ],
+      label: "Convert Employee",
+      command: () => navigate("/mt/convetEmployee"),
     },
+
+    
 
     {
       label: "Profile",
@@ -92,7 +96,7 @@ const HeaderMT = () => {
         {
           label: "Log Out",
           icon: "pi pi-power-off",
-          //   command: () => logout(),
+            command: () => logout(),
         },
       ],
     },
@@ -114,5 +118,11 @@ const HeaderMT = () => {
     </div>
   );
 };
+ 
 
-export default HeaderMT;
+const mapStateToProps = (state) => ({
+  isAuthenticated: state.isAuthenticated,
+  user: state.user,
+});
+
+export default connect(mapStateToProps, { logout })(HeaderMT);

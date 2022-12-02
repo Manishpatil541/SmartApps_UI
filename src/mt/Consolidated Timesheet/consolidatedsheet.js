@@ -38,7 +38,6 @@ function Consolidated() {
   const [formValues, setFormvalues] = useState(initial_values);
   const [sheet, setSheet] = useState([]);
 
-  let totalleaves;
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
@@ -50,19 +49,23 @@ function Consolidated() {
     });
   };
 
-  function getList() {
-    hrservice
-      .getHrDetails()
-      .then((res) => setSheet(res))
-      .catch((err) => console.error(err));
-  }
 
   useEffect(() => {
-    getList();
-  }, []);
+    if (formValues.fromdate === null && formValues.todate === null) {
+      setSheet([])
+    }
+    else {
+      hrservice
+        .getHrDetails()
+        .then((res) => setSheet(res))
+        .catch((err) => console.error(err));
+    }
+  }, [formValues.todate]);
 
- 
 
+
+
+  console.log(sheet)
   const dateList = getDaysArray(date, date1);
   const dateStrArr = dateList.map((v) => {
     return moment(v).format("YYYY-MM-DD");
@@ -71,19 +74,7 @@ function Consolidated() {
 
 
   const CUSTOM_COLUMNS = dateStrArr.map((item) => {
-    const days = [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ];
-    const from_Day = new Date(item);
-    const fromdateDay = days[from_Day.getDay()];
 
-    
     return {
       width: 100,
       field: item,
@@ -101,10 +92,10 @@ function Consolidated() {
         const value = row[field]
 
         if (value === "Earned leave") {
-          return <div className={styles.EL} >{value}</div>
+          return <div className={styles.EL} >{"EL"}</div>
         }
         if (value === "Casual leave") {
-          return <div className={styles.CL}>{value}</div>
+          return <div className={styles.CL}>{"CL"}</div>
         }
         if (value === "LOP") {
           return <div className={styles.LOP}>{value}</div>
@@ -223,6 +214,11 @@ function Consolidated() {
   const rows = useMemo(() => {
     return sheet.map(d => {
 
+
+      // if( sg){
+
+      // }
+
       let total_hour = 0
       let no_of_cl = 0
       let no_of_el = 0
@@ -233,6 +229,23 @@ function Consolidated() {
       let total = 0
 
       d.datewise_data.forEach(date_data => {
+        const days = [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ];
+        const from_Day = new Date(date_data.entry_date);
+        const fromdateDay = days[from_Day.getDay()];
+        console.log('fromdateDay', fromdateDay)
+
+        // if (fromdateDay === "Sunday" || fromdateDay === "Saturday") {
+
+        //   date_data.entry_hours=0;
+        // }
         if (date_data.leave_type_string === "Earned leave") {
           no_of_el += 1
           day_data[date_data.entry_date] = 'Earned leave'
@@ -280,7 +293,7 @@ function Consolidated() {
   return (
     <>
       <Box
-        component="form" 
+        component="form"
         sx={{
           "& > :not(style)": {
             m: 0,
@@ -327,7 +340,7 @@ function Consolidated() {
       </Box>
 
       <DataGrid
-        sx={{ height: 450, width: '95%', marginLeft: '40px' }}
+        sx={{ height: 550, width: '95%', marginLeft: '40px' }}
         rows={rows}
         columns={columns}
         headerHeight={90}

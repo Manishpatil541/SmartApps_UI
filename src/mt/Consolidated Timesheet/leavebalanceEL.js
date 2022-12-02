@@ -20,7 +20,6 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import styles from "../Consolidated.module.css";
-import data from "./data";
 import { ValueService } from "ag-grid-community";
 import json from "./jsondata.json";
 import { getMonth } from "date-fns";
@@ -389,23 +388,23 @@ const csvReport = {
                     <TableCell align="center" className={styles.tablecell}>
                       {balancereport.carry_forword_leave}
                     </TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.April}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.May}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.June}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.July}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.August}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.September}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.October}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.November}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.December}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.January}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.February}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.March}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.April?balancereport.April:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.May?balancereport.May:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.June?balancereport.June:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.July?balancereport.July:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.August?balancereport.August:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.September?balancereport.September:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.October?balancereport.October:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.November?balancereport.November:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.December?balancereport.December:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.January?balancereport.January:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.February?balancereport.February:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.March?balancereport.March:0}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.EL_total}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_1}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_2}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_3}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_4}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.Quarter_1}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.Quarter_2}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.Quarter_3}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.Quarter_4}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.El_EL_CF}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.available_leave}</TableCell>
                   </TableRow>

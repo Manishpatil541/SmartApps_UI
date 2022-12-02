@@ -18,10 +18,11 @@ import LeaveService from "../ManagerServicePage";
 import Button from "@mui/material/Button";
 import moment from "moment";
 import { ToastContext } from "../../../providers/ToastProvider";
+import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
 
-export default function Requestedtimesheet() {
+  function Requestedtimesheet({ user }) {
   const [selectedData, setData] = React.useState([]);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [compoffdetails, setCompoffDetails] = React.useState([]);
@@ -32,15 +33,13 @@ export default function Requestedtimesheet() {
   const [_, setIsTrue] = React.useState(false);
   const toast = useContext(ToastContext);
   const [filteredDt, setFilteredDt] = useState([]);
-  const [filtered, setFiltered] = useState([]);
 
-  console.log(filteredDt);
   useEffect(() => {
     let filteredData = timeSheetData.filter(
       (data) => data.approval_status === status
     );
     setFilteredDt(filteredData);
-  }, [status]);
+  }, [status,timeSheetData]);
 
   // let filteredData = timeSheetData.filter(
   //   (data) => data.approval_status === status
@@ -100,22 +99,17 @@ export default function Requestedtimesheet() {
   };
 
   const getTimesheet = () => {
-    leaveService.getTimesheet().then((data) => setTimeSheetData(data));
+    user && leaveService
+        .getTimesheet(
+          `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
+        )
+        .then((data) => setTimeSheetData(data));
   };
 
-  // function handleAddData(item) {
-  //   var index = selectedData.findIndex((x) => x.id == item.id);
-  //   if (index == -1) {
-  //     selectedData.push(item);
-  //   } else {
-  //     selectedData.splice(index, 1);
-  //   }
-  //   console.log(selectedData);
-  // }
 
   React.useEffect(() => {
     getTimesheet();
-  }, []);
+  }, [  ]);
 
   const handleChangeManagerComment = (value, index) => {
     managerComment[index] = value;
@@ -135,12 +129,13 @@ export default function Requestedtimesheet() {
       leaveService
         .putTimesheetData(data.id, data)
         .then((res) => {
-          getTimesheet();
           toast.showSuccess("TimeSheet Approved  Succssfully !!!!");
+          getTimesheet();
         })
         .catch((err) => {
           console.log(err);
-        });
+        })
+        .final(getTimesheet())
     });
   };
 
@@ -355,7 +350,6 @@ export default function Requestedtimesheet() {
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
                     <TableCell component="th" scope="row">
-                    
                       <input
                         type="checkbox"
                         className="form-check-input"
@@ -363,6 +357,7 @@ export default function Requestedtimesheet() {
                         value={data?.isChecked}
                         checked={data?.isChecked || false}
                         onChange={handleChangeCheck}
+                        disabled={status == "Not_Requested"}
                       />
                     </TableCell>
                     <TableCell align="left">
@@ -750,6 +745,7 @@ export default function Requestedtimesheet() {
               </TableBody>
             </Table>
           </TableContainer>
+           
           <div
             style={{
               display: "flex",
@@ -758,12 +754,12 @@ export default function Requestedtimesheet() {
               alignItems: "center ",
             }}
           >
-           
             <Button
               sx={{ marginTop: "3%", marginLeft: "5%" }}
               variant="contained"
               name="allSelect"
               onClick={handleChangeCheck}
+              disabled={status == "Not_Requested"}
             >
               Select All
             </Button>
@@ -772,6 +768,7 @@ export default function Requestedtimesheet() {
               sx={{ marginTop: "3%", marginLeft: "5%" }}
               variant="contained"
               color="success"
+              disabled={status == "Not_Requested"}
             >
               Approve Selected
             </Button>
@@ -780,12 +777,22 @@ export default function Requestedtimesheet() {
               sx={{ marginTop: "3%", marginLeft: "5%" }}
               variant="contained"
               color="error"
+              disabled={status == "Not_Requested"}
             >
               Reject Selected
             </Button>
           </div>
+      
         </div>
       )}
     </div>
   );
 }
+
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(Requestedtimesheet);

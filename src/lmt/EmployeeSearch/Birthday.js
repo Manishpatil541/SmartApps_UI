@@ -1,4 +1,4 @@
-import { Alert, TextField } from '@mui/material';
+import { Alert, TextField, Button } from '@mui/material';
 import moment from 'moment';
 import React, { useEffect, useState } from 'react';
 import Comment from './Comment';
@@ -8,7 +8,7 @@ import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import ButtonBase from '@mui/material/ButtonBase';
-
+import styles from "./Employee.module.css"
 
 const service = new EmployeeSearchService()
 function Birthday() {
@@ -32,36 +32,23 @@ function Birthday() {
     const is = a.some((d) => d === dateConvert)
 
     return (
+
         <>
-
-            <Paper
-                sx={{
-                    p: 2,
-                    margin: 'auto',
-                    maxWidth: 500,
-                    flexGrow: 1,
-                    backgroundColor: (theme) =>
-                        theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-                }}
-            >
-                <Grid container spacing={2}>
-                    <Grid item xs={12} sm container>
-                        <Grid item xs container direction="column" spacing={2}>
-                            <Grid item xs>
-                                <Typography gutterBottom variant="subtitle1" component="div">
-                                    {is && <Alert severity="success">{`today is ${name} ${dateConvert} birthday`}</Alert>}
-                                </Typography>
-
-                                <Grid item xs>
-                                    <TextField placeholder='send msg' />
-                                </Grid>
-
-                            </Grid>
-                        </Grid>
-                    </Grid>
-                </Grid>
-            </Paper>
-            {/* <Comment /> */}
+            {is && <>
+                <div className={styles.card}>
+                    <div className={styles.back} ></div>
+                    <div className={styles.front} >
+                        <div className={styles.imgset} >
+                            <img width="100%" src="https://1.bp.blogspot.com/-Mgj9-rbs65E/XfMoPSD5gtI/AAAAAAAAURk/NBokE2gSS2cTSJ2em5lZ5hJDuTtRN7UVwCLcBGAsYHQ/s1600/2713997.png"></img>
+                        </div>
+                    </div>
+                    <div className={styles.textcontainer}>
+                        <p className={styles.head}>Happy Birthday!</p>
+                        <p style={{ color: "green" }}>{`Today is ${name} birthday`}</p>
+                        <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
+                        <p>Hope your day goes great!</p>
+                    </div>
+                </div></>}
         </>
     );
 }

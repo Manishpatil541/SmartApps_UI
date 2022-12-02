@@ -21,10 +21,11 @@ import LeaveService from "../TimesheetService";
 import { OutlinedInput } from "@mui/material";
 import { ToastContext } from "../../../providers/ToastProvider";
 import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
+import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
 
-export default function TimeSheetTable() {
+function TimeSheetTable({ user }) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [holidaysData, setHolidaysData] = React.useState([]);
   const [profileDetail, setProfileDetail] = React.useState([]);
@@ -35,6 +36,26 @@ export default function TimeSheetTable() {
   const [dt, setDt] = useState([]);
   const toast = useContext(ToastContext);
   const [OpenTimeSheetData, setOpenTimeSheetData] = React.useState([]);
+  const [status, setStatus] = React.useState(" ");
+
+  const getDay = () => {
+    let d = new Date();
+    let dayName = d.toString().split(" ")[0];
+    return dayName;
+  };
+
+  let currDay = getDay();
+
+  const getBlockTimesheetData = () => {
+    leaveService
+      .getBlockTimesheet()
+      .then((data) => setStatus(data[0]?.block_enblock));
+  };
+  // console.log(status[0]?.block_enblock);
+
+  React.useEffect(() => {
+    getBlockTimesheetData();
+  }, []);
 
   const getOpenTimesheetData = () => {
     leaveService.getOpenTimesheet().then((data) => setOpenTimeSheetData(data));
@@ -45,6 +66,9 @@ export default function TimeSheetTable() {
   }, []);
 
   let mon = new Date(weeks);
+  let CurrentDate = new Date();
+  let currDate = moment(CurrentDate).format("YYYY-MM-DD");
+
 
   function getMondayOfCurrentWeek() {
     const today = new Date();
@@ -68,7 +92,7 @@ export default function TimeSheetTable() {
   let CurrWeek = OpenTimeSheetData[0]?.modified_week;
 
   let filterDate = listOfWeeks.filter(
-    (dt) => new Date(dt) >= new Date(CurrWeek)
+    (dt) => new Date(dt) > new Date(CurrWeek)
   );
 
   let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
@@ -85,6 +109,12 @@ export default function TimeSheetTable() {
 
   let mondayDte = moment(mondayDt).format("YYYY-MM-DDT00:00:00.000Z");
   let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
+  let mondayDte1 = moment(mondayDt).format("YYYY-MM-DD");
+  let sundayDt1 = moment(sundayDt).format("YYYY-MM-DD");
+
+  let str1 = mondayDte1.toString();
+  console.log(mondayDte1);
+  console.log(str1);
 
   const INITIALDATA = [
     {
@@ -96,11 +126,12 @@ export default function TimeSheetTable() {
       estimated_hour: null,
       startdate: null,
       enddate: null,
-      week_startd_date: mondayDt,
-      week_end_date: sundayDt,
+      week_startd_date: mondayDte1,
+      week_end_date: sundayDt1,
       timesheet_data: [],
     },
   ];
+
   const [formValues, setFormValues] = useState(INITIALDATA);
 
   const [options, setOptions] = useState({
@@ -125,10 +156,13 @@ export default function TimeSheetTable() {
   }, []);
 
   React.useEffect(() => {
-    leaveService
-      .getLeaveDetails("api/leave_application/leave-history/")
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
+    user &&
+      leaveService
+        .getLeaveDetails(
+          `api/leave_application/leave-history/?employee_name=${user.id}`
+        )
+        .then((res) => setLeaveDetails(res))
+        .catch((err) => console.error(err));
   }, []);
 
   React.useEffect(() => {
@@ -139,10 +173,13 @@ export default function TimeSheetTable() {
   }, []);
 
   React.useEffect(() => {
-    leaveService
-      .getCompoffavaliedlDetails()
-      .then((res) => setCompoffDetails(res))
-      .catch((err) => console.error(err));
+    user &&
+      leaveService
+        .getCompoffavaliedlDetails(
+          `api/comp_off/availed_compff_history/?employee_name=${user.id}`
+        )
+        .then((res) => setCompoffDetails(res))
+        .catch((err) => console.error(err));
   }, []);
 
   const handleFilterDate = (rowData) => {
@@ -162,21 +199,22 @@ export default function TimeSheetTable() {
   };
 
   const getTimesheet = () => {
-    leaveService
-      .getTimesheet()
-      .then(
-        (data) =>
-          data && data.length > 0 && setFormValues(handleFilterDate(data))
-      );
+    user &&
+      leaveService
+        .getTimesheet(`api/timesheet/Apply_Timesheet/?employee_name=${user.id}`)
+        .then(
+          (data) =>
+            data && data.length > 0 && setFormValues(handleFilterDate(data))
+        );
   };
 
   React.useEffect(() => {
     getTimesheet();
   }, [mondayDte]);
 
-  
-  const handleChange = (e) => {
-    setWeeks(e.target.value);
+  const handleChange = (name) => {
+    // setWeeks(e.target.value);
+    setWeeks(name);
   };
 
   let handleTimesheetWeekChange = (i, e) => {
@@ -582,25 +620,25 @@ export default function TimeSheetTable() {
   let num = mondayColor ? 1 : 0;
   let list = [num, num1, num2, num3, num4];
 
-  let len = formValues.map((dt) => dt.timesheet_data.length)
-  let listlen = list.reduce((a, b) => a + b, 0)
-  let sum = listlen + len[0]
+  let len = formValues.map((dt) => dt.timesheet_data.length);
+  let listlen = list.reduce((a, b) => a + b, 0);
+  let sum = listlen + len[0];
   // console.log(sum, "kk")
 
   const handleSendForApproval = () => {
     formValues.map((data) => {
       data = { ...data, approval_status: "Requested" };
-      
+
       if (data.id && sum >= 5) {
         leaveService
-        .putTimesheet(data.id, data)
-        .then((res) => {
-          toast.showSuccess("TimeSheet Sent for Approval !!!!");
-          getTimesheet();
-        })
-        .catch((err) => {
-          console.error(err);
-        });
+          .putTimesheet(data.id, data)
+          .then((res) => {
+            toast.showSuccess("TimeSheet Sent for Approval !!!!");
+            getTimesheet();
+          })
+          .catch((err) => {
+            console.error(err);
+          });
       } else {
         toast.showError("Error.... Fill All the fields ");
       }
@@ -676,7 +714,18 @@ export default function TimeSheetTable() {
 
   return (
     <Box style={{ width: "100%" }}>
-      <FormControl size="small" sx={{ width: "200px" }}>
+      <div>
+        {filterDate.map((week) => (
+          <Button
+            sx={{ backgroundColor: "#b2dfdb", margin: "2px" }}
+            color="secondary"
+            onClick={() => handleChange(week)}
+          >
+            {week}
+          </Button>
+        ))}
+      </div>
+      {/* <FormControl size="small" sx={{ width: "200px" }}>
         <InputLabel id="demo-simple-select-label">Select Week</InputLabel>
         <Select
           labelId="demo-simple-select-label"
@@ -687,132 +736,132 @@ export default function TimeSheetTable() {
           // onChange={(e) => setWeeks(e.target.value)}
           onChange={(e) => handleChange(e)}
         >
-          {filterDate.map((name, id) => (
+          {listOfWeeks.map((name, id) => (
             <MenuItem value={name}>{name}</MenuItem>
           ))}
         </Select>
-      </FormControl>
-      <TableContainer component={Paper}>
-        <Table sx={{}} aria-label="simple table">
+      </FormControl>  */}
+      <TableContainer sx={{ display: false }} component={Paper}>
+        <Table sx={{ disabled: "true" }} aria-label="simple table">
           <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
             <TableRow style={{ backgroundColor: "#4db6ac" }}>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Project
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Project Code
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Part Number
               </TableCell>
 
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Activities
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Est.Hours
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 StartDate
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 EndDate
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Status
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
-                {mondayDt}. Mon
+                Monday {mondayDt}
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
-                {tuesdayDt}. Tue
+                Tuesday {tuesdayDt}
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
-                {wednesdayDt}. Wed
+                Wednesday {wednesdayDt}
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
-                {thursdayDt}. Thu
+                Thursday {thursdayDt}
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                   fontWeight: "600",
                   color: "black",
-                  fontSize: "16px",
+                  fontSize: "15px",
                 }}
               >
-                {fridayDt}. Fri
+                Friday {fridayDt}
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                   fontWeight: "600",
                   color: "black",
-                  fontSize: "16px",
+                  fontSize: "15px",
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                 }}
               >
-                {saturdayDt}. Sat
+                Saturday {saturdayDt}
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                   fontWeight: "600",
                   color: "black",
-                  fontSize: "16px",
+                  fontSize: "15px",
                 }}
               >
-                {sundayDt}. Sun
+                Sunday {sundayDt}
               </TableCell>
               <TableCell
-                align="left"
+                align="center"
                 sx={{
                   fontWeight: "600",
                   color: "black",
-                  fontSize: "16px",
+                  fontSize: "15px",
                   whiteSpace: "normal",
                   wordWrap: "break-word",
                 }}
@@ -820,608 +869,626 @@ export default function TimeSheetTable() {
                 Total
               </TableCell>
               <TableCell
-                align="left"
-                sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                align="center"
+                sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
               >
                 Action
               </TableCell>
             </TableRow>
           </TableHead>
-          <TableBody>
-            {formValues.map((element, index) => {
-              return (
-                <TableRow
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row">
-                    <Box sx={{ minWidth: 120 }}>
-                      <FormControl size="small" fullWidth>
-                        <InputLabel id="demo-simple-select-label">
-                          Project
-                        </InputLabel>
-                        <Select
-                          labelId="demo-simple-select-label"
-                          id="demo-simple-select"
-                          label=" Project"
-                          name="project_id"
-                          sx={{ width: "140px" }}
-                          value={element.project_id}
-                          onChange={(e) => handleTimesheetWeekChange(index, e)}
-                          // input={<OutlinedInput label=" Project" />}
-                          MenuProps={MenuProps}
-                        >
-                          {options.project_id.choices.map((name) => (
-                            <MenuItem key={name.value} value={name.value}>
-                              {name.display_name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      </FormControl>
-                    </Box>
-                  </TableCell>
-                  <TableCell align="left">
-                    <Box sx={{ minWidth: 80 }}>
-                      <FormControl size="small" fullWidth>
-                        <InputLabel id="demo-simple-select-label">
-                          Code
-                        </InputLabel>
-                        <Select
-                          labelId="demo-simple-select-label"
-                          id="demo-simple-select"
-                          label="Code"
-                          name=" Project Code"
-                          value={element.project_code_assign_id}
-                          onChange={(e) => handleTimesheetWeekChange(index, e)}
-                          input={<OutlinedInput label=" Code" />}
-                          MenuProps={MenuProps}
-                        >
-                          {options.project_code_assign_id.choices.map(
-                            (name) => (
+          {status === true ? (
+            ""
+          ) : (
+            <TableBody>
+              {formValues.map((element, index) => {
+                return (
+                  <TableRow
+                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  >
+                    <TableCell component="th" scope="row">
+                      <Box sx={{ minWidth: 120 }}>
+                        <FormControl size="small" fullWidth>
+                          <InputLabel id="demo-simple-select-label">
+                            Project
+                          </InputLabel>
+                          <Select
+                            labelId="demo-simple-select-label"
+                            id="demo-simple-select"
+                            label=" Project"
+                            name="project_id"
+                            sx={{ width: "140px" }}
+                            value={element.project_id}
+                            onChange={(e) =>
+                              handleTimesheetWeekChange(index, e)
+                            }
+                            // input={<OutlinedInput label=" Project" />}
+                            MenuProps={MenuProps}
+                          >
+                            {options.project_id.choices.map((name) => (
                               <MenuItem key={name.value} value={name.value}>
                                 {name.display_name}
                               </MenuItem>
-                            )
-                          )}
-                        </Select>
-                      </FormControl>
-                    </Box>
-                  </TableCell>
-                  <TableCell align="left">
-                    <Box sx={{ minWidth: 80 }}>
-                      <FormControl size="small" fullWidth>
-                        <InputLabel id="demo-simple-select-label">
-                          Part No
-                        </InputLabel>
-                        <Select
-                          labelId="demo-simple-select-label"
-                          id="demo-simple-select"
-                          label="Part No"
-                          name="project_part_id"
-                          value={element.project_part_id}
+                            ))}
+                          </Select>
+                        </FormControl>
+                      </Box>
+                    </TableCell>
+                    <TableCell align="left">
+                      <Box sx={{ minWidth: 80 }}>
+                        <FormControl size="small" fullWidth>
+                          <InputLabel id="demo-simple-select-label">
+                            Code
+                          </InputLabel>
+                          <Select
+                            labelId="demo-simple-select-label"
+                            id="demo-simple-select"
+                            label="Code"
+                            name="project_code_assign_id"
+                            value={element.project_code_assign_id}
+                            onChange={(e) =>
+                              handleTimesheetWeekChange(index, e)
+                            }
+                            // input={<OutlinedInput label=" Code" />}
+                            MenuProps={MenuProps}
+                          >
+                            {options.project_code_assign_id.choices.map(
+                              (name) => (
+                                <MenuItem key={name.value} value={name.value}>
+                                  {name.display_name}
+                                </MenuItem>
+                              )
+                            )}
+                          </Select>
+                        </FormControl>
+                      </Box>
+                    </TableCell>
+                    <TableCell align="left">
+                      <Box sx={{ minWidth: 80 }}>
+                        <FormControl size="small" fullWidth>
+                          <InputLabel id="demo-simple-select-label">
+                            Part No
+                          </InputLabel>
+                          <Select
+                            labelId="demo-simple-select-label"
+                            id="demo-simple-select"
+                            label="Part No"
+                            name="project_part_id"
+                            value={element.project_part_id}
+                            onChange={(e) =>
+                              handleTimesheetWeekChange(index, e)
+                            }
+                            input={<OutlinedInput label="Part No" />}
+                            MenuProps={MenuProps}
+                          >
+                            {options.project_part_id.choices.map((name) => (
+                              <MenuItem key={name.value} value={name.value}>
+                                {name.display_name}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        </FormControl>
+                      </Box>
+                    </TableCell>
+                    <TableCell align="left">
+                      <Box sx={{ minWidth: 80 }}>
+                        <FormControl size="small" fullWidth>
+                          <InputLabel id="demo-simple-select-label">
+                            {" "}
+                            Activity
+                          </InputLabel>
+                          <Select
+                            labelId="demo-simple-select-label"
+                            id="demo-simple-select"
+                            label="Activity"
+                            name="activity"
+                            value={element.activity}
+                            onChange={(e) =>
+                              handleTimesheetWeekChange(index, e)
+                            }
+                            input={<OutlinedInput label="Activity" />}
+                            MenuProps={MenuProps}
+                          >
+                            {options.activity.choices.map((name) => (
+                              <MenuItem key={name.value} value={name.value}>
+                                {name.display_name}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        </FormControl>
+                      </Box>
+                    </TableCell>
+                    <TableCell align="left">
+                      <Box
+                        sx={{
+                          width: 70,
+                          maxWidth: "100%",
+                        }}
+                      >
+                        <TextField
+                          size="small"
+                          value={element.estimated_hour}
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
-                          input={<OutlinedInput label="Part No" />}
-                          MenuProps={MenuProps}
-                        >
-                          {options.project_part_id.choices.map((name) => (
-                            <MenuItem key={name.value} value={name.value}>
-                              {name.display_name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      </FormControl>
-                    </Box>
-                  </TableCell>
-                  <TableCell align="left">
-                    <Box sx={{ minWidth: 80 }}>
-                      <FormControl size="small" fullWidth>
-                        <InputLabel id="demo-simple-select-label">
-                          {" "}
-                          Activity
-                        </InputLabel>
-                        <Select
-                          labelId="demo-simple-select-label"
-                          id="demo-simple-select"
-                          label="Activity"
-                          name="activity"
-                          value={element.activity}
+                          sx={{
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                          }}
+                        />
+                      </Box>
+                    </TableCell>
+                    <TableCell align="left">
+                      <Box
+                        sx={{
+                          width: 70,
+                          maxWidth: "100%",
+                        }}
+                      >
+                        <TextField
+                          sx={{ width: "80px" }}
+                          id="outlined-basic"
+                          variant="outlined"
+                          size="small"
+                          name="startdate"
+                          type="datetime-local"
+                          label=" "
+                          value={
+                            element.startdate
+                              ? new Date(element.startdate)
+                                  .toISOString()
+                                  .split(".")[0]
+                              : null
+                          }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
-                          input={<OutlinedInput label="Activity" />}
-                          MenuProps={MenuProps}
-                        >
-                          {options.activity.choices.map((name) => (
-                            <MenuItem key={name.value} value={name.value}>
-                              {name.display_name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      </FormControl>
-                    </Box>
-                  </TableCell>
-                  <TableCell align="left">
-                    <Box
-                      sx={{
-                        width: 70,
-                        maxWidth: "100%",
-                      }}
-                    >
+                        />
+                      </Box>
+                    </TableCell>
+                    <TableCell align="left">
+                      <Box
+                        sx={{
+                          width: 70,
+                          maxWidth: "100%",
+                        }}
+                      >
+                        <TextField
+                          sx={{ width: "80px" }}
+                          id="outlined-basic"
+                          size="small"
+                          variant="outlined"
+                          name="enddate"
+                          type="datetime-local"
+                          label=" "
+                          value={
+                            element.enddate
+                              ? new Date(element.enddate)
+                                  .toISOString()
+                                  .split(".")[0]
+                              : null
+                          }
+                          onChange={(e) => handleTimesheetWeekChange(index, e)}
+                        />
+                      </Box>
+                    </TableCell>
+                    <TableCell component="th" scope="row">
+                      <Box sx={{ minWidth: 90 }}>
+                        <FormControl size="small" fullWidth>
+                          <InputLabel id="demo-simple-select-label">
+                            Status
+                          </InputLabel>
+                          <Select
+                            labelId="demo-simple-select-label"
+                            id="demo-simple-select"
+                            label=" Status"
+                            name="status"
+                            value={element.status}
+                            onChange={(e) =>
+                              handleTimesheetWeekChange(index, e)
+                            }
+                            input={<OutlinedInput label=" Status" />}
+                            MenuProps={MenuProps}
+                          >
+                            {options.status.choices.map((name) => (
+                              <MenuItem key={name.value} value={name.value}>
+                                {name.display_name}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        </FormControl>
+                      </Box>
+                    </TableCell>
+                    <TableCell component="th" scope="row" align="center">
+                      <TextField
+                        label=" Hrs "
+                        size="small"
+                        disabled={mondayColor ? "#7e57c2" : "" || mondayDt > currDate}
+                        sx={{
+                          width: "50px",
+                          backgroundColor: mondayColor,
+                        }}
+                        name="entry_hour"
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            mondayDt,
+                            "entry_hour"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_hour",
+                            index,
+                            mondayDt
+                          )
+                        }
+                      />
+                      <TextField
+                        disabled={mondayColor ? "#7e57c2" : "" || mondayDt > currDate}
+                        multiline
+                        maxRows={2}
+                        sx={{
+                          width: "95px",
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            mondayDt,
+                            "entry_description"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_description",
+                            index,
+                            mondayDt
+                          )
+                        }
+                      />
+                    </TableCell>
+                    <TableCell component="th" scope="row" align="center">
                       <TextField
                         size="small"
-                        value={element.estimated_hour}
-                        onChange={(e) => handleTimesheetWeekChange(index, e)}
+                        disabled={tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate}
+                        label="hrs"
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            tuesdayDt,
+                            "entry_hour"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_hour",
+                            index,
+                            tuesdayDt
+                          )
+                        }
                         sx={{
+                          backgroundColor: tuesdayColor,
+                          width: "50px",
+                        }}
+                      />
+                      <TextField
+                        disabled={tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate}
+                        multiline
+                        maxRows={2}
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            tuesdayDt,
+                            "entry_description"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_description",
+                            index,
+                            tuesdayDt
+                          )
+                        }
+                        sx={{
+                          width: "95px",
                           "& legend": { display: "none" },
                           "& fieldset": { top: 0 },
                         }}
                       />
-                    </Box>
-                  </TableCell>
-                  <TableCell align="left">
-                    <Box
-                      sx={{
-                        width: 70,
-                        maxWidth: "100%",
-                      }}
-                    >
+                    </TableCell>
+                    <TableCell component="th" scope="row" align="center">
                       <TextField
-                        sx={{ width: "80px" }}
-                        id="outlined-basic"
-                        variant="outlined"
                         size="small"
-                        name="startdate"
-                        type="datetime-local"
-                        label=" "
+                        label="hrs"
+                        disabled={wednesdayColor ? "#7e57c2" : "" || wednesdayDt > currDate}
                         value={
-                          element.startdate
-                            ? new Date(element.startdate)
-                                .toISOString()
-                                .split(".")[0]
-                            : null
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            wednesdayDt,
+                            "entry_hour"
+                          ) || ""
                         }
-                        onChange={(e) => handleTimesheetWeekChange(index, e)}
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_hour",
+                            index,
+                            wednesdayDt
+                          )
+                        }
+                        sx={{
+                          width: "50px",
+                          backgroundColor: wednesdayColor,
+                        }}
                       />
-                    </Box>
-                  </TableCell>
-                  <TableCell align="left">
-                    <Box
-                      sx={{
-                        width: 70,
-                        maxWidth: "100%",
-                      }}
-                    >
                       <TextField
-                        sx={{ width: "80px" }}
-                        id="outlined-basic"
-                        size="small"
-                        variant="outlined"
-                        name="enddate"
-                        type="datetime-local"
-                        label=" "
+                        multiline
+                        maxRows={2}
+                        disabled={wednesdayColor ? "#7e57c2" : "" || wednesdayDt > currDate}
                         value={
-                          element.enddate
-                            ? new Date(element.enddate)
-                                .toISOString()
-                                .split(".")[0]
-                            : null
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            wednesdayDt,
+                            "entry_description"
+                          ) || ""
                         }
-                        onChange={(e) => handleTimesheetWeekChange(index, e)}
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_description",
+                            index,
+                            wednesdayDt
+                          )
+                        }
+                        sx={{
+                          width: "95px",
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
                       />
-                    </Box>
-                  </TableCell>
-                  <TableCell component="th" scope="row">
-                    <Box sx={{ minWidth: 90 }}>
-                      <FormControl size="small" fullWidth>
-                        <InputLabel id="demo-simple-select-label">
-                          Status
-                        </InputLabel>
-                        <Select
-                          labelId="demo-simple-select-label"
-                          id="demo-simple-select"
-                          label=" Status"
-                          name="status"
-                          value={element.status}
-                          onChange={(e) => handleTimesheetWeekChange(index, e)}
-                          input={<OutlinedInput label=" Status" />}
-                          MenuProps={MenuProps}
-                        >
-                          {options.status.choices.map((name) => (
-                            <MenuItem key={name.value} value={name.value}>
-                              {name.display_name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      </FormControl>
-                    </Box>
-                  </TableCell>
-                  <TableCell component="th" scope="row" align="center">
-                    <TextField
-                      label=" Hrs "
-                      size="small"
-                      disabled={mondayColor ? "#7e57c2" : ""}
-                      sx={{
-                        width: "50px",
-                        backgroundColor: mondayColor,
-                      }}
-                      name="entry_hour"
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          mondayDt,
-                          "entry_hour"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_hour",
-                          index,
-                          mondayDt
-                        )
-                      }
-                    />
-                    <TextField
-                      disabled={mondayColor ? "#7e57c2" : ""}
-                      multiline
-                      maxRows={2}
-                      sx={{
-                        width: "95px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          mondayDt,
-                          "entry_description"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_description",
-                          index,
-                          mondayDt
-                        )
-                      }
-                    />
-                  </TableCell>
-                  <TableCell component="th" scope="row" align="center">
-                    <TextField
-                      size="small"
-                      disabled={tuesdayColor ? "#7e57c2" : ""}
-                      label="hrs"
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          tuesdayDt,
-                          "entry_hour"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_hour",
-                          index,
-                          tuesdayDt
-                        )
-                      }
-                      sx={{
-                        backgroundColor: tuesdayColor,
-                        width: "50px",
-                      }}
-                    />
-                    <TextField
-                      disabled={tuesdayColor ? "#7e57c2" : ""}
-                      multiline
-                      maxRows={2}
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          tuesdayDt,
-                          "entry_description"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_description",
-                          index,
-                          tuesdayDt
-                        )
-                      }
-                      sx={{
-                        width: "95px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell component="th" scope="row" align="center">
-                    <TextField
-                      size="small"
-                      label="hrs"
-                      disabled={wednesdayColor ? "#7e57c2" : ""}
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          wednesdayDt,
-                          "entry_hour"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_hour",
-                          index,
-                          wednesdayDt
-                        )
-                      }
-                      sx={{
-                        width: "50px",
-                        backgroundColor: wednesdayColor,
-                      }}
-                    />
-                    <TextField
-                      multiline
-                      maxRows={2}
-                      disabled={wednesdayColor ? "#7e57c2" : ""}
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          wednesdayDt,
-                          "entry_description"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_description",
-                          index,
-                          wednesdayDt
-                        )
-                      }
-                      sx={{
-                        width: "95px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell component="th" scope="row" align="center">
-                    <TextField
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          thursdayDt,
-                          "entry_hour"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_hour",
-                          index,
-                          thursdayDt
-                        )
-                      }
-                      size="small"
-                      disabled={thursdayColor ? "#7e57c2" : ""}
-                      label="hrs"
-                      sx={{
-                        width: "50px",
-                        backgroundColor: thursdayColor,
-                      }}
-                    />
-                    <TextField
-                      multiline
-                      maxRows={2}
-                      disabled={thursdayColor ? "#7e57c2" : ""}
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          thursdayDt,
-                          "entry_description"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_description",
-                          index,
-                          thursdayDt
-                        )
-                      }
-                      sx={{
-                        width: "95px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell component="th" scope="row" align="center">
-                    <TextField
-                      size="small"
-                      disabled={fridayColor ? "#7e57c2" : ""}
-                      label="hrs"
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          fridayDt,
-                          "entry_hour"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_hour",
-                          index,
-                          fridayDt
-                        )
-                      }
-                      sx={{
-                        width: "50px",
-                        backgroundColor: fridayColor,
-                      }}
-                    />
-                    <TextField
-                      multiline
-                      maxRows={2}
-                      disabled={fridayColor ? "#7e57c2" : ""}
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          fridayDt,
-                          "entry_description"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_description",
-                          index,
-                          fridayDt
-                        )
-                      }
-                      sx={{
-                        width: "95px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell component="th" scope="row" align="center">
-                    <TextField
-                      size="small"
-                      label="hrs"
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          saturdayDt,
-                          "entry_hour"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_hour",
-                          index,
-                          saturdayDt
-                        )
-                      }
-                      sx={{
-                        width: "50px",
-                      }}
-                    />
-                    <TextField
-                      multiline
-                      maxRows={2}
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          saturdayDt,
-                          "entry_description"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_description",
-                          index,
-                          saturdayDt
-                        )
-                      }
-                      sx={{
-                        width: "95px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell component="th" scope="row" align="center">
-                    <TextField
-                      size="small"
-                      label="hrs"
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          sundayDt,
-                          "entry_hour"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_hour",
-                          index,
-                          sundayDt
-                        )
-                      }
-                      sx={{
-                        width: "50px",
-                      }}
-                    />
-                    <TextField
-                      multiline
-                      maxRows={2}
-                      value={
-                        getDataOrNull(
-                          element.timesheet_data,
-                          "entry_date",
-                          sundayDt,
-                          "entry_description"
-                        ) || ""
-                      }
-                      onChange={(e) =>
-                        handleDayDataChange(
-                          e.target.value,
-                          "entry_description",
-                          index,
-                          sundayDt
-                        )
-                      }
-                      sx={{
-                        width: "95px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell component="th" scope="row" align="center">
-                    <TextField
-                      size="small"
-                      value={getTotalHours(element.timesheet_data)}
-                      sx={{
-                        width: "45px",
-                        "& legend": { display: "none" },
-                        "& fieldset": { top: 0 },
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell component="th" scope="row" align="center">
-                    <Button
-                      onClick={() => removeFormFields(index)}
-                      href="#text-buttons"
-                      color="error"
-                    >
-                      <HighlightOffRoundedIcon />
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
+                    </TableCell>
+                    <TableCell component="th" scope="row" align="center">
+                      <TextField
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            thursdayDt,
+                            "entry_hour"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_hour",
+                            index,
+                            thursdayDt
+                          )
+                        }
+                        size="small"
+                        disabled={thursdayColor ? "#7e57c2" : "" || thursdayDt > currDate}
+                        label="hrs"
+                        sx={{
+                          width: "50px",
+                          backgroundColor: thursdayColor,
+                        }}
+                      />
+                      <TextField
+                        multiline
+                        maxRows={2}
+                        disabled={thursdayColor ? "#7e57c2" : "" || thursdayDt > currDate}
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            thursdayDt,
+                            "entry_description"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_description",
+                            index,
+                            thursdayDt
+                          )
+                        }
+                        sx={{
+                          width: "95px",
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
+                      />
+                    </TableCell>
+                    <TableCell component="th" scope="row" align="center">
+                      <TextField
+                        size="small"
+                        disabled={fridayColor ? "#7e57c2" : "" || fridayDt > currDate}
+                        label="hrs"
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            fridayDt,
+                            "entry_hour"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_hour",
+                            index,
+                            fridayDt
+                          )
+                        }
+                        sx={{
+                          width: "50px",
+                          backgroundColor: fridayColor,
+                        }}
+                      />
+                      <TextField
+                        multiline
+                        maxRows={2}
+                        disabled={fridayColor ? "#7e57c2" : "" || fridayDt > currDate }
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            fridayDt,
+                            "entry_description"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_description",
+                            index,
+                            fridayDt
+                          )
+                        }
+                        sx={{
+                          width: "95px",
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
+                      />
+                    </TableCell>
+                    <TableCell component="th" scope="row" align="center">
+                      <TextField
+                        size="small"
+                        label="hrs"
+                        disabled={ saturdayDt > currDate }
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            saturdayDt,
+                            "entry_hour"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_hour",
+                            index,
+                            saturdayDt
+                          )
+                        }
+                        sx={{
+                          width: "50px",
+                        }}
+                      />
+                      <TextField
+                        multiline
+                        maxRows={2}
+                        disabled={ saturdayDt > currDate }
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            saturdayDt,
+                            "entry_description"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_description",
+                            index,
+                            saturdayDt
+                          )
+                        }
+                        sx={{
+                          width: "95px",
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
+                      />
+                    </TableCell>
+                    <TableCell component="th" scope="row" align="center">
+                      <TextField
+                        size="small"
+                        label="hrs"
+                        disabled={ sundayDt > currDate }
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            sundayDt,
+                            "entry_hour"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_hour",
+                            index,
+                            sundayDt
+                          )
+                        }
+                        sx={{
+                          width: "50px",
+                        }}
+                      />
+                      <TextField
+                        multiline
+                        maxRows={2}
+                        disabled={ sundayDt > currDate }
+                        value={
+                          getDataOrNull(
+                            element.timesheet_data,
+                            "entry_date",
+                            sundayDt,
+                            "entry_description"
+                          ) || ""
+                        }
+                        onChange={(e) =>
+                          handleDayDataChange(
+                            e.target.value,
+                            "entry_description",
+                            index,
+                            sundayDt
+                          )
+                        }
+                        sx={{
+                          width: "95px",
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
+                      />
+                    </TableCell>
+                    <TableCell component="th" scope="row" align="center">
+                      <TextField
+                        size="small"
+                        value={getTotalHours(element.timesheet_data)}
+                        sx={{
+                          width: "45px",
+                          "& legend": { display: "none" },
+                          "& fieldset": { top: 0 },
+                        }}
+                      />
+                    </TableCell>
+                    <TableCell component="th" scope="row" align="center">
+                      <Button
+                        onClick={() => removeFormFields(index)}
+                        href="#text-buttons"
+                        color="error"
+                      >
+                        <HighlightOffRoundedIcon />
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          )}
           <TableHead>
             <TableRow sx={{ backgroundColor: "#b2dfdb" }}>
               <TableCell
@@ -1564,8 +1631,15 @@ export default function TimeSheetTable() {
         </Button>
         <Button
           // onClick={() => handleSubmit(true)}
-          onClick={() => handleSendForApproval( )}
-          disabled={disableSendForApproval}
+          onClick={() => handleSendForApproval()}
+          disabled={
+            disableSendForApproval ||
+            currDay == "Tue" ||
+            currDay == "Wed" ||
+            currDay == "Thu" ||
+            currDay == "Sat" ||
+            currDay == "Sun"
+          }
           sx={{ marginTop: "3%", marginLeft: "5%" }}
           variant="contained"
         >
@@ -1575,3 +1649,11 @@ export default function TimeSheetTable() {
     </Box>
   );
 }
+
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(TimeSheetTable);

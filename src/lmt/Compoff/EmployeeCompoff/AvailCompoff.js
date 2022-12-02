@@ -135,7 +135,7 @@ export default function Availcompoff({ refreshTableData }) {
 
   function getList() {
     compoffservice
-      .getCompoffavailabelDetails()
+      .getCompoffavailabelDetails("api/comp_off/compoff_availability/")
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
 
@@ -145,6 +145,7 @@ export default function Availcompoff({ refreshTableData }) {
     });
   }
 
+ 
   function getListAvaliedCompof() {
     compoffservice
       .getCompoffavaliedlDetails()
@@ -273,7 +274,7 @@ export default function Availcompoff({ refreshTableData }) {
   useEffect(() => {
     console.log(formErrors);
     if (Object.keys(formErrors).length === 0 && isSubmit) {
-      console.log(formValues);
+    
     }
   }, [formErrors]);
 

@@ -65,7 +65,7 @@ export default function Mcompoffleaveapprovals() {
       level1_compoffc_status: Approved
     };
 
-    console.log(data);
+     
     compoffservice.patchManagerLeaveApproval(id, data).then(_ => {
       setcomment("");
     });
@@ -78,7 +78,7 @@ export default function Mcompoffleaveapprovals() {
       level1_compoffc_status: Rejeted
     };
 
-    console.log(data);
+    
     compoffservice.patchManagerLeaveApproval(id, data).then(_ => {
       setcomment("");
     });

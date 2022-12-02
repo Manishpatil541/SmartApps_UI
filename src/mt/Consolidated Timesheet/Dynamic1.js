@@ -16,7 +16,7 @@ const initial_values = {
   fromdate: null,
   todate: null,
 };
-function Consolidated() {
+function Consolidated1() {
   const [formValues, setFormvalues] = useState(initial_values);
   const [sheet, setSheet] = useState([]);
   const [json, setJson] = useState(data);
@@ -226,4 +226,4 @@ function Consolidated() {
   );
 }
 
-export default Consolidated;
+export default Consolidated1;

@@ -57,9 +57,9 @@ export default function LeaveBalanceReport() {
         justifyContent: "center"
     }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label="Earned Leave" {...a11yProps(0)} sx={{ marginRight: "10px", borderRadius: "15px" }} />
-          <Tab label="Casual Leave" {...a11yProps(1)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
-          <Tab label="Compoff" {...a11yProps(2)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
+          <Tab label="Earned Leave 🤩" {...a11yProps(0)} sx={{ marginRight: "10px", borderRadius: "15px" }} />
+          <Tab label="Casual Leave 🤩" {...a11yProps(1)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
+          <Tab label="Compoff 🤩" {...a11yProps(2)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>

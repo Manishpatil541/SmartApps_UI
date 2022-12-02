@@ -1,13 +1,18 @@
-import axios from "../../axiosInstance"
+import axios from "../../axiosInstance";
 
 export default class LeaveService {
-
   getLeaveDetails = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
 
-  getTimesheet = (data) => {
-    return axios.get("api/timesheet/Apply_Timesheet/", data).then((res) => {
+  // getTimesheet = (data) => {
+  //   return axios.get("api/timesheet/Apply_Timesheet/", data).then((res) => {
+  //     return res.data;
+  //   });
+  // };
+
+  getTimesheet = (params) => {
+    return axios.get(`${params}`).then((res) => {
       return res.data;
     });
   };
@@ -22,9 +27,18 @@ export default class LeaveService {
     return axios.get(`api/holiday/`).then((res) => res.data);
   };
 
-  getCompoffavaliedlDetails = (data) => {
+  // getCompoffavaliedlDetails = (data) => {
+  //   return axios
+  //     .get("api/comp_off/availed_compff_history/", data)
+  //     .then((res) => {
+  //       return res.data;
+  //     });
+  // };
+
+  getCompoffavaliedlDetails = (params) => {
     return axios
-      .get("api/comp_off/availed_compff_history/", data).then((res) => {
+    .get(`${params}`)
+      .then((res) => {
         return res.data;
       });
   };
@@ -52,4 +66,9 @@ export default class LeaveService {
     });
   };
 
+  getBlockTimesheet = (data) => {
+    return axios.get("api/timesheet/block_timesheet/", data).then((res) => {
+      return res.data;
+    });
+  };
 }

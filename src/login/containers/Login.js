@@ -6,6 +6,7 @@ import Header from "../../crm/home/Header/Header";
 import { ToastContext } from "../../providers/ToastProvider";
 import FrontPageHeader from "../frontPageHeader";
 import EmpolyeeSearch from "../../lmt/EmployeeSearch/EmployeeSearch";
+import Birthday from "../../lmt/EmployeeSearch/Birthday";
  
 export const UserContext = React.createContext();
 const Login = ({ login, isAuthenticated }) => {
@@ -47,6 +48,7 @@ const Login = ({ login, isAuthenticated }) => {
    
    <> 
       <FrontPageHeader />
+     
       <div className="container text_center mt-5">
         <h1 className="mb-5">Log In</h1>
         <form
@@ -86,6 +88,7 @@ const Login = ({ login, isAuthenticated }) => {
 
         <p className="mt-3"></p>
       </div>
+      
     </>
   );
 };

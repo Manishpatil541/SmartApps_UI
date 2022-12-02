@@ -8,18 +8,20 @@ import {
 } from "react-router-dom";
 import CreateLeaves from '../lmt/leaves/EmployeeLeaves/LeaveApplication'
 import ScopedCssBaseline from "@mui/material/ScopedCssBaseline";
-// import Consolidated from "./Human resource/Consolidated";
 import Payslip from './payslip_generate/Payslip'
-import Addholiday from './Human resource/Addholidays'
+import Addholiday from './Consolidated Timesheet/Addholidays'
 import HeaderMT from "./Home/Header";
-import ConfirmTrainee from "./Human resource/ConfirmTrainee";
+import ConfirmTrainee from "./Consolidated Timesheet/ConfirmTrainee";
 import TimeSheetSettings from "./timesheetSettings/TimeSheetSettings";
 import Policy from "./policy/Policy"
-import Consolidated from "./Human resource/consolidated";
-import UploadTemplate from "./upload_payslip/upload_template"
-import AssignLeave from "./Human resource/AssignLeave";
-import LeaveBalanceReport from "./Human resource/leavebalancereport";
-import LeaveBalanceEL from "./Human resource/leavebalanceEL";
+import Consolidated from "./Consolidated Timesheet/consolidatedsheet";
+import UploadTemplate from "./upload_payslip/upload_template";
+import User from "./users/user";
+import AddUser from "./users/adduser"
+import AssignLeave from "./Consolidated Timesheet/AssignLeave";
+import LeaveBalanceReport from "./Consolidated Timesheet/leavebalancereport";
+import LeaveBalanceEL from "./Consolidated Timesheet/leavebalanceEL";
+import ConvetEmployee from "./Consolidated Timesheet/ConvetEmployee";
 
 function Mtapp() {
   return (
@@ -35,20 +37,22 @@ function Mtapp() {
           }
         >
           <Route path="addholiday" element={<Addholiday />} />
-          {/* <Route path="consolidated" element={<Consolidated />} /> */}
           <Route path="consolidated" element={<Consolidated />} />
           <Route path="leavebalancereport" element={<LeaveBalanceReport />} />
           <Route path="confirmTrainee" element={<ConfirmTrainee />} />
           <Route path="timesheetsettings" element={<TimeSheetSettings />} />
           <Route path="payslip" element={<Payslip />} />
           <Route path="import" element={<UploadTemplate />} />
+          <Route path="policy" element={<Policy />} />
+          <Route path="users" element={<User />} />
+          <Route path="adduser" element={<AddUser />} />
           {/* <Route exact path="add-policy" element={<AddPolicy />} /> */}
           <Route path="assignleave" element={<AssignLeave />} />
           <Route path="leavebalanceEL" element={<LeaveBalanceEL />} />
-
+          <Route path="convetEmployee" element={<ConvetEmployee />} />
         </Route>
       </Routes>
-    </ScopedCssBaseline> 
+    </ScopedCssBaseline>
 
   )
 }
