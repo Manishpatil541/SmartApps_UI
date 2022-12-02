@@ -54,8 +54,17 @@ function MforgotSwipehistory({ user }) {
   useEffect(() => {
     getList();
   }, [formValues]);
+
+  const a = profileDetails.filter(
+    (d) =>
+      d.username === formValues.employee ||
+      d.username === formValues.searchField
+  );
+  const id = a.map((d) => {
+    return d.id;
+  });
   function getList() {
-    user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
+    user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then(res => setMangerforgotswipe(res))
       .catch(err => console.error(err));
   }

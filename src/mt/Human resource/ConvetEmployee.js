@@ -5,7 +5,7 @@ import EmployeeSearchService from '../../lmt/EmployeeSearch/EmployeeSearchServic
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
-
+import moment from "moment"
 const service = new HRService();
 const EmployeeSearchservice = new EmployeeSearchService();
 function ConvetEmployee() {
@@ -54,6 +54,28 @@ function ConvetEmployee() {
     const names = namesFilter.map((d) => {
         return { label: d.username, id: d.id }
     })
+    const relieve_dateConvert = moment(formValues.relieve_date).format("YYYY-MM-DD")
+    const date_of_joining_other_locationConvert = moment(formValues.date_of_joining_other_location).format("YYYY-MM-DD")
+
+    const formSubmit = () => {
+        const data = {
+            work_zone: formValues.location,
+            relieve_date: relieve_dateConvert,
+            date_of_joining_other_location: date_of_joining_other_locationConvert,
+            username: selectedEmployee
+        }
+        console.log(data)
+        service
+            .postConvertEmployee(data)
+            .then((_) => {
+                setFormvalues(initialValues)
+                setSeletedEmployee(null)
+
+            })
+            .catch((err) => {
+                console.log(err)
+            })
+    }
     return (
         <div>
 
@@ -109,7 +131,7 @@ function ConvetEmployee() {
                     </LocalizationProvider>
                 </Grid>
                 <Grid item sx={{ mt: 4 }} >
-                    <Button variant='contained'>Convert</Button>
+                    <Button variant='contained' onClick={formSubmit}>Convert</Button>
                 </Grid>
             </Grid>
 

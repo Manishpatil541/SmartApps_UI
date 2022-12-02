@@ -9,6 +9,7 @@ import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import ButtonBase from '@mui/material/ButtonBase';
 import styles from "./Employee.module.css"
+import Yearcompleted from './anniversary';
 
 const service = new EmployeeSearchService()
 function Birthday() {
@@ -49,6 +50,8 @@ function Birthday() {
                         <p>Hope your day goes great!</p>
                     </div>
                 </div></>}
+
+                <Yearcompleted/>
         </>
     );
 }
