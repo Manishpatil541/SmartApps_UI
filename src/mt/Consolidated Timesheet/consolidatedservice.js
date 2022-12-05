@@ -63,11 +63,11 @@ getHolidayOptions = () => {
       .then((res) => res.data);
   };
 
-  getLeaveReport = data => {
-    return axios.get("/api/leave_application/leave-report/", data).then(res => {
-      return res.data;
-    });
-};
+//   getLeaveReport = data => {
+//     return axios.get("/api/leave_application/leave-report/", data).then(res => {
+//       return res.data;
+//     });
+// };
 
 deleteHolidays = (id) => {
   return axios.delete(`/api/holiday/${id}`)

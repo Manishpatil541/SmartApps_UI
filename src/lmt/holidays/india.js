@@ -62,10 +62,13 @@ export default function India() {
         {/* <Addholiday/> */}
       </TabPanel>
       <TabPanel value={value} index={1}>
-        Item Two
+        Europe
       </TabPanel>
       <TabPanel value={value} index={2}>
-        Item Three
+        US
+      </TabPanel>
+      <TabPanel value={value} index={3}>
+        UK
       </TabPanel>
     </Box>
   );

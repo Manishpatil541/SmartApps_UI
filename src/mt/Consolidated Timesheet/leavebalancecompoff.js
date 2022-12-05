@@ -14,6 +14,7 @@ import styles from "../Consolidated.module.css";
 import { Select } from "@mui/material";
 import { CSVLink } from "react-csv";
 import Box from "@mui/material/Box";
+import json from './jsondata.json';
 
 const leavebalancecompoffservice = new LeaveBalanceCompoffService();
 const initialValues = {
@@ -25,6 +26,7 @@ const initialValues = {
 
 function LeavebalanceCompoff() {
     const [formvalues,setFormValues]=useState(initialValues);
+    // const [leavedates, setLeaveDates] = React.useState([]);
     const [leavedates, setLeaveDates] = React.useState([]);
     const [options, setOptions] = useState({
       work_zone: { choices: [] },
@@ -38,25 +40,29 @@ function LeavebalanceCompoff() {
         });
       };
 
-      const getOptions = () => {
-        leavebalancecompoffservice
-          .getLeavebalanceOptions()
-          .then((data) => {
-            setOptions(data.options);
-          })
-          .catch((_) => "There was an error fetching data");
-      };
+      // const getOptions = () => {
+      //   leavebalancecompoffservice
+      //     .getLeavebalanceOptions()
+      //     .then((data) => {
+      //       setOptions(data.options);
+      //     })
+      //     .catch((_) => "There was an error fetching data");
+      // };
     
-      useEffect(() => {
-        getOptions();
-      }, []);
+      // useEffect(() => {
+      //   getOptions();
+      // }, []);
 
       useEffect(() => {
-        leavebalancecompoffservice
-          .getLeaveReport(`api/leave_application/leave-report/EL//?work_zone=${formvalues.location}&employee_type=${formvalues.employeetype}`)
-          .then((res) => setLeaveDates(res))
-          .catch((err) => console.log(err));
-      }, [formvalues.location,formvalues.employeetype]);
+        setLeaveDates(json.Compoff);
+      }, []);
+
+      // useEffect(() => {
+      //   leavebalancecompoffservice
+      //     .getLeaveReport(`api/leave_application/leave-report/EL//?work_zone=${formvalues.location}&employee_type=${formvalues.employeetype}`)
+      //     .then((res) => setLeaveDates(res))
+      //     .catch((err) => console.log(err));
+      // }, [formvalues.location,formvalues.employeetype]);
 
       const headers = [
         { label: "Employee Id", key: "username" },
@@ -202,12 +208,6 @@ function LeavebalanceCompoff() {
                 >
                   DOJ
                 </TableCell>
-                <TableCell
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
-                >
-                  CF
-                </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
@@ -280,47 +280,11 @@ function LeavebalanceCompoff() {
                 >
                   Mar-2023
                 </TableCell>
-                <TableCell className={styles.vertical}
+                <TableCell
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  EL Total
-                </TableCell>
-                <TableCell className={styles.vertical}
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black'}}
-                >
-                  Qtr 1
-                </TableCell>
-                <TableCell className={styles.vertical}
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" ,padding:0,borderLeft:'1px solid black'}}
-                >
-                  Qtr 2
-                </TableCell>
-                <TableCell className={styles.vertical}
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" ,padding:0,borderLeft:'1px solid black'}}
-                >
-                  Qtr 3
-                </TableCell>
-                <TableCell className={styles.vertical}
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
-                >
-                  Qtr 4
-                </TableCell>
-                <TableCell className={styles.vertical}
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" ,padding:0,borderLeft:'1px solid black'}}
-                >
-                  EL+EL CF
-                </TableCell>
-                <TableCell 
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
-                >
-                  EL bal
+                  Compoff Bal
                 </TableCell>
 
               </TableRow>
@@ -346,28 +310,19 @@ function LeavebalanceCompoff() {
                     <TableCell align="center" className={styles.tablecell}>
                       {balancereport.doj}
                     </TableCell>
-                    {/* <TableCell align="center" className={styles.tablecell}>
-                      {balancereport.carry_forword_leave}
-                    </TableCell> */}
-                    {/* <TableCell align="center" className={styles.tablecell}>{balancereport.April}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.May}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.June}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.July}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.August}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.September}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.October}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.November}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.December}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.January}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.February}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.March}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.EL_total}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_1}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_2}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_3}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.Qtr_4}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.El_EL_CF}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.available_leave}</TableCell> */}
+                     <TableCell align="center" className={styles.tablecell}>{balancereport.April?balancereport.April:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.May?balancereport.May:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.June?balancereport.June:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.July?balancereport.July:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.August?balancereport.August:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.September?balancereport.September:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.October?balancereport.October:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.November?balancereport.November:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.December?balancereport.December:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.January?balancereport.January:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.February?balancereport.February:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.March?balancereport.March:0}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.Compoff_bal}</TableCell>
                   </TableRow>
                 );
                   })}

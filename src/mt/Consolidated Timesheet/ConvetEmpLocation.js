@@ -68,7 +68,7 @@ function ConvetEmployeeLocation() {
 
 
     const formSubmit = () => {
-        onChangeBlur()
+       
 
         const data = {
             work_zone: formValues.location,
@@ -122,8 +122,8 @@ function ConvetEmployeeLocation() {
                             ))}
                         </Select>
                     </FormControl>
-                    {isValid && <p style={{ color: "red", textAlign: "center" }}>Please select the location</p>}
-                </Grid>
+                   
+                </Grid> 
                 <Grid item sx={{ mt: 2, minWidth: 300 }} >
                     <FormControl fullWidth >
                         <InputLabel>Employee Type</InputLabel>

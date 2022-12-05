@@ -53,12 +53,6 @@ export default function Holiday() {
 
   const [value, setValue] = React.useState(0);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
-  const [holidaydate, setHolidayDate] = React.useState("");
-  const [age, setAge] = React.useState('');
-  const [filteredData, setFilteredData] = React.useState([]);
-
- 
- 
 
   React.useEffect(() => {
     leaveService
@@ -97,33 +91,17 @@ export default function Holiday() {
       }
       
   })
- 
- 
+
   return (
     <Box
       sx={{
         width: "90%",
         maxWidth: 600,
         position: "relative",
-        left: "390px",
+        left: "590px",
         boxShadow: "5px 10px 18px #888888",
       }}
     >
-      {/* <FormControl sx={{width:"140px",marginLeft:"230px",top:"10px"}} size="small" fullWidth>
-        <InputLabel id="demo-simple-select-label">Select Year</InputLabel>
-        <Select
-          labelId="demo-simple-select-label"
-          id="demo-simple-select"
-          value={age}
-          label="Select Year"
-          onChange={(e)=>setAge(e.target.value)}
-        >
-          <MenuItem value={ previousyear}> {previousyear}</MenuItem>
-          <MenuItem value={currentyear}>{currentyear} </MenuItem>
-          <MenuItem value={comingyear}>{comingyear} </MenuItem>
-          
-        </Select>
-      </FormControl> */}
       
 
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -176,7 +154,7 @@ export default function Holiday() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {result.map((Leavedetail) => {
+              {result.map((Leavedetail,index) => {
                  
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
@@ -195,7 +173,7 @@ export default function Holiday() {
 
                   return (
                     <TableRow>
-                      <TableCell align="center">{Leavedetail.id}</TableCell>
+                      <TableCell align="center">{index+1}</TableCell>
                       <TableCell align="center">
                         {Leavedetail.holiday}
                       </TableCell>
@@ -249,7 +227,7 @@ export default function Holiday() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {result1.map((Leavedetail) => {
+              {result1.map((Leavedetail,index) => {
                  
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
@@ -268,7 +246,7 @@ export default function Holiday() {
 
                   return (
                     <TableRow>
-                      <TableCell align="center">{Leavedetail.id}</TableCell>
+                      <TableCell align="center">{index+1}</TableCell>
                       <TableCell align="center">
                         {Leavedetail.holiday}
                       </TableCell>

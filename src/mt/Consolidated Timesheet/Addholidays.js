@@ -81,7 +81,7 @@ function Addholiday({ user }) {
 
 
  
-  let newDate = moment(formik.values.fromdate).format("YYYY-MM-DD");
+  let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
     location: { choices: [] },
@@ -293,8 +293,7 @@ console.log(formik.values.location)
                     <TableCell align="center">{Leavedetail.holiday}</TableCell>
                     <TableCell align="center">{Leavedetail.date}</TableCell>
                     <TableCell align="center">{Leavedetail.location}</TableCell>
-                    {
-        userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+                    {userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
                     <TableCell align="center">
                       <Button
                         variant="outlined"
