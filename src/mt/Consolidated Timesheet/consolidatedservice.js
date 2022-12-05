@@ -156,8 +156,8 @@ getConfrimTrainee = (data) => {
       return res.data;
     });
   };
-  postConvertEmployee = (data) => {
-    return axios.post(`api/convert_employee/`, data).then((res) => {
+  postConvertEmployee = (data,id) => {
+    return axios.patch(`api/convert_employee/${id}/`, data).then((res) => {
       return res.data;
     });
   };

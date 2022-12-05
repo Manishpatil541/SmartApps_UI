@@ -62,6 +62,11 @@ const HeaderMT = ({ logout }) => {
       label: "Add User",
       command: () => navigate("/mt/users"),
     },
+    
+    {
+      label: "Convert Employee",
+      command: () => navigate("/mt/convetEmployee"),
+    },
     {
       label: "Profile",
       items: [
