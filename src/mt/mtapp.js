@@ -21,7 +21,7 @@ import AddUser from "./users/adduser"
 import AssignLeave from "./Consolidated Timesheet/AssignLeave";
 import LeaveBalanceReport from "./Consolidated Timesheet/leavebalancereport";
 import LeaveBalanceEL from "./Consolidated Timesheet/leavebalanceEL";
-import ConvetEmployee from "./Consolidated Timesheet/ConvetEmployee";
+import ConvertEmployee from "./Consolidated Timesheet/convertemployee";
 
 function Mtapp() {
   return (
@@ -49,7 +49,7 @@ function Mtapp() {
           {/* <Route exact path="add-policy" element={<AddPolicy />} /> */}
           <Route path="assignleave" element={<AssignLeave />} />
           <Route path="leavebalanceEL" element={<LeaveBalanceEL />} />
-          <Route path="convetEmployee" element={<ConvetEmployee />} />
+          <Route path="convetEmployee" element={<ConvertEmployee />} />
         </Route>
       </Routes>
     </ScopedCssBaseline>

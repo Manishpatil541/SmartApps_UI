@@ -114,6 +114,29 @@ getConfrimTrainee = (data) => {
   getProfileDetails = (user) => {
     return axios.get(`api/profile/${user.id}`).then((res) => res.data);
   }
+
+  // getConfirmEmployee = data => {
+  //   return axios.get("api/profile/", data).then(res => {
+  //     return res.data;
+  //   });
+  // };
+
+
+  // getConfirmEmployee = (data) => {
+  //   return axios.get("api/convert_employee/", data).then((res) => {
+  //     return res.data;
+  //   });
+  // };
+
+  postConfirmEmployee = (data) => {
+    return axios
+      .patch("api/convert_employee/4/", data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+
   getAssignLeaveOptions = () => {
     return axios
       .options("api/leave_application/assign-leave/")

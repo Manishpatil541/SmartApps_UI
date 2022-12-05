@@ -69,6 +69,7 @@ function Consolidated() {
 
 
   const CUSTOM_COLUMNS = dateStrArr.map((item) => {
+    console.log('item',item)
 
     return {
       width: 100,
@@ -93,7 +94,7 @@ function Consolidated() {
           return <div className={styles.CL}>{"CL"}</div>
         }
         if (value === "LOP") {
-          return <div className={styles.LOP}>{value}</div>
+          return <div className={styles.LOP}>{value}</div>  
         }
         if (value === "0") {
           return <div className={styles.weekends}>{value}</div>
