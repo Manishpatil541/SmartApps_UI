@@ -5,7 +5,7 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import { UserContext } from "../../providers/UserProvider";
 import Header from "../../login/frontPageHeader"
-import {logout} from "../../login/actions/auth"
+import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
 // import { logout } from "../../actions/auth";
 
@@ -13,10 +13,10 @@ import { connect } from "react-redux";
 const HeaderLMT = ({ logout, isAuthenticated }) => {
 
   const navigate = useNavigate();
-  const user = useContext(UserContext);
+  const users = useContext(UserContext);
 
   let items;
-  if (user.hasPermission(["Manager", "Admin"])) {
+  if (users.hasPermission(["Manager", "Admin"])&& isAuthenticated) {
     items = [
       {
         icon: "pi pi-th-large",
@@ -109,7 +109,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
           {
             label: "Log Out",
             icon: "pi pi-power-off",
-            command: () => logout(),
+            command: () => logout("/login"),
           },
 
         ],
@@ -183,7 +183,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
             icon: "pi pi-power-off",
             command: () => logout(),
           }
-         
+
         ],
       },
     ]
@@ -205,7 +205,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
     </div>
   );
 };
-
+ 
 
 const mapStateToProps = (state) => ({
   isAuthenticated: state.isAuthenticated,

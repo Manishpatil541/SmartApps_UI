@@ -14,7 +14,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { useState } from "react";
 import Button from "@mui/material/Button";
-import HRService from "./hrservice";
+import HRService from "./consolidatedservice";
 import moment from "moment";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -24,11 +24,10 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { connect } from "react-redux";
-import Dynamic from "./dynamic";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
-const leaveService = new HRService();
+const addholidayservice = new HRService();
 function Addholiday({ user }) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [profileDetail, setProfileDetail] = useState({});
@@ -36,7 +35,7 @@ function Addholiday({ user }) {
 
   const getProfile = useCallback(() => {
     if (user) {
-      leaveService
+      addholidayservice
         .getProfileDetails(user)
         .then((response) => setProfileDetail(response))
         .catch((err) => console.error(err));
@@ -52,7 +51,7 @@ function Addholiday({ user }) {
 
 
   const getList = () => {
-    leaveService
+    addholidayservice
       .getHolidayDetails("api/holiday/")
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
@@ -96,7 +95,7 @@ function Addholiday({ user }) {
       location: formik.values.location,
       // comment: comment,
     };
-    leaveService
+    addholidayservice
       .postHolidayDetails(data)
       .then((_) => {
         getList();
@@ -109,7 +108,7 @@ function Addholiday({ user }) {
   };
 
   const getOptions = () => {
-    leaveService
+    addholidayservice
       .getHolidayOptions()
       .then((data) => {
         setOptions(data.options);
@@ -122,7 +121,7 @@ function Addholiday({ user }) {
   }, []);
 
   const deleteRow = (id) => {
-    leaveService.deleteHolidays(id);
+    addholidayservice.deleteHolidays(id);
     getList();
   };
   return (
@@ -281,10 +280,10 @@ function Addholiday({ user }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {Leavedetails.map((Leavedetail) => {
+              {Leavedetails.map((Leavedetail,index) => {
                 return (
                   <TableRow>
-                    <TableCell align="center">{Leavedetail.id}</TableCell>
+                    <TableCell align="center">{index+1}</TableCell>
                     <TableCell align="center">{Leavedetail.holiday}</TableCell>
                     <TableCell align="center">{Leavedetail.date}</TableCell>
                     <TableCell align="center">{Leavedetail.location}</TableCell>
@@ -297,6 +296,7 @@ function Addholiday({ user }) {
                         Delete
                       </Button>
                     </TableCell> */}
+                    
                   </TableRow>
                 );
               })}

@@ -8,7 +8,8 @@ import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import ButtonBase from '@mui/material/ButtonBase';
-
+import styles from "./Employee.module.css"
+import Yearcompleted from './anniversary';
 
 const service = new EmployeeSearchService()
 function Birthday() {
@@ -33,26 +34,25 @@ function Birthday() {
 
     return (
 
-        <div style={{ backgroundColor: "blue" }}>
-            {/* <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div>
-            <div class="balloon"></div> */}
+        <>
+            {is && <>
+                <div className={styles.card}>
+                    <div className={styles.back} ></div>
+                    <div className={styles.front} >
+                        <div className={styles.imgset} >
+                            <img width="100%" src="https://1.bp.blogspot.com/-Mgj9-rbs65E/XfMoPSD5gtI/AAAAAAAAURk/NBokE2gSS2cTSJ2em5lZ5hJDuTtRN7UVwCLcBGAsYHQ/s1600/2713997.png"></img>
+                        </div>
+                    </div>
+                    <div className={styles.textcontainer}>
+                        <p className={styles.head}>Happy Birthday!</p>
+                        <p style={{ color: "green" }}>{`Today is ${name} birthday`}</p>
+                        <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
+                        <p>Hope your day goes great!</p>
+                    </div>
+                </div></>}
 
-
-            {is && <Alert severity="success">{`today is ${name} ${dateConvert} birthday`}</Alert>}
-
-
-
-
-
-            {/* <Comment /> */}
-        </div>
+                <Yearcompleted/>
+        </>
     );
 }
 

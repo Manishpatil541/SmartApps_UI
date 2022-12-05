@@ -3,7 +3,7 @@ import axios from "../../axiosInstance";
 export default class HRService {
 
   getHrDetails = data => {
-    return axios.get("/api/timesheet/excel/", data).then(res => {
+    return axios.get("/api/timesheet/consolidated-timesheet/", data).then(res => {
       return res.data;
     });
   };
@@ -79,10 +79,9 @@ getEntryHours = (dates) => {
     .then((res) => res.data);
 };
 
-getLeaveReport = data => {
-  return axios.get("/api/leave_application/leave-report/EL//", data).then(res => {
-    return res.data;
-  });
+ 
+getLeaveReport = (params) => {
+  return axios.get(`${params}`).then((res) => res.data);
 };
 
 getLeaveBalance = data => {
@@ -134,4 +133,20 @@ getConfrimTrainee = (data) => {
       return res.data;
     });
   };
+  postConvertEmployee = (data) => {
+    return axios.post(`api/convert_employee/`, data).then((res) => {
+      return res.data;
+    });
+  };
+
+  getConvertEmployeeOptions = () => {
+    return axios
+      .options("api/convert_employee/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
+  }
 }

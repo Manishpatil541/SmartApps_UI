@@ -7,6 +7,7 @@ import Layout from "./hocs/Layout";
 import FrontPageHeader from "./frontPageHeader";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
+import Birthday from "../lmt/EmployeeSearch/Birthday";
 import PolicyService from "../mt/policy/policyservice.js";
 import { connect } from "react-redux";
 
@@ -30,7 +31,8 @@ const FrontPage = ({ user }) => {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
-  
+  let userGroup = profileDetail.group
+
   return (
     <div>
       <FrontPageHeader />
@@ -52,7 +54,7 @@ const FrontPage = ({ user }) => {
           },
         }}
       >
-        {userRole === "CEO" || userRole === "BDE" || userRole === "Admin" || userRole === "MANAGER" ? (
+        {userGroup === "CEO" || userGroup === "BDE" || userGroup === "Admin" || userGroup === "DeliveryManager" ? (
           <Paper
             elevation={6}
             onClick={(_) => navigate("/crm")}
@@ -70,7 +72,7 @@ const FrontPage = ({ user }) => {
             </Typography>
           </Paper>
         ) : null}
-        {userRole === "CEO" || userRole === "MANAGER" || userRole === "Admin" ? (
+        {userGroup === "CEO" || userGroup === "Manager" || userGroup === "Admin" || userGroup === "DeliveryManager" ? (
           <Paper
             elevation={6}
             onClick={() => navigate("/pmt/projecreate")}
@@ -115,6 +117,7 @@ const FrontPage = ({ user }) => {
           <Typography variant="h5">Miscellaneous Tools</Typography>
         </Paper>
       </Box>
+
     </div>
   );
 };

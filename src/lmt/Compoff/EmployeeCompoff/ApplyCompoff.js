@@ -243,7 +243,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
           from_date: fromdate_fromat,
           comment: formValues.comment
         };
-        console.log(data);
+        
         compoffservice
           .postCompoff(data)
           .then(_ => {

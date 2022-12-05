@@ -70,14 +70,16 @@ function User() {
     }, []) //eslint-disable-line react-hooks/exhaustive-deps
 
 
-    const handleViewDoc = () => {
+    const handleEditUser = (id) => {
         // setSelectedUser(id);
-        navigate(`/mt/edit-user/`)
+        navigate(`/mt/edit-user/` + id)
     }
 
-    const userId = [
-        { id: selectedUser },
-    ];
+    console.log(selectedUser)
+
+    // const userId = [
+    //     { id: selectedUser },
+    // ];
 
 
     const style = {
@@ -183,7 +185,7 @@ function User() {
                                         <TableCell align="center">
                                             <Button
                                                 // onClick={() => handleViewDoc(users.id)}
-                                                onClick={handleViewDoc}
+                                                onClick={() => handleEditUser(users.id)}
                                                 sx={style}
                                                 variant="contained"
                                                 color="success"

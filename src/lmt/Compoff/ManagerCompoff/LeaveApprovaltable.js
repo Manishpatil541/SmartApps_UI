@@ -51,10 +51,19 @@ function ManagerLeaveApproval({ user }) {
 
   function getList() {
     user && compoffservice
-      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
+      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
+
+  const a = profileDetails.filter(
+    (d) =>
+      d.username === formValues.employee ||
+      d.username === formValues.searchField
+  );
+  const id = a.map((d) => {
+    return d.id;
+  });
   useEffect(() => {
     getList()
   }, [formValues]);
@@ -99,7 +108,7 @@ function ManagerLeaveApproval({ user }) {
     const data = {
       manager_comment: manager_comments
     };
-    console.log(data);
+
     compoffservice
       .patchManagercompoffcommentAvali(id, data, "approve_availed_compoff")
       .then(_ => {
@@ -113,7 +122,7 @@ function ManagerLeaveApproval({ user }) {
     const data = {
       manager_comment: manager_comments
     };
-    console.log(data);
+
     compoffservice
       .patchManagercompoffcommentAvali(id, data, "reject_availed_compoff")
       .then(_ => {
@@ -281,7 +290,7 @@ function ManagerLeaveApproval({ user }) {
       <div className={styles.boxShadow}>
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues}label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
             {profileDetails.map((name) => (
               <MenuItem key={name.id} value={name.username}>
                 {name.username}
@@ -291,7 +300,7 @@ function ManagerLeaveApproval({ user }) {
         </FormControl>
         <FormControl sx={{ minWidth: 170, }}   >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues}label="Status" sx={{ height: "56px" }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px" }}>
             {options.level1_compoffc_status.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}

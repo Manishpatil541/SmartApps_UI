@@ -8,7 +8,7 @@ import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import HRService from "./hrservice";
+import HRService from "./consolidatedservice";
 import Button from "@mui/material/Button"
 const hrservice = new HRService();
 const initialValues =
@@ -36,14 +36,18 @@ function ConfirmTrainee() {
             .catch(err => console.log(err))
     }, [])
 
-    console.log("ConfirmTrainee", confirmTrainee)
 
-    const result = confirmTrainee.filter((d) => d.username.includes(formValues.employeeName))
+
+    const result = confirmTrainee.filter((d) => d.employee_id.includes("T"))
+
     console.log("result", result)
-    const id = result.map((d) => {
-        return d.id
+    const filterData = result.filter((data) => data.username === formValues.employeeName)
+    let idss;
+    const id = filterData.map((d) => {
+        idss = d.id;
     })
-    console.log("id", id)
+    console.log(idss)
+
     const getOptions = () => {
         hrservice
             .getLeaveOptions()
@@ -75,7 +79,7 @@ function ConfirmTrainee() {
         }
         console.log(data)
         hrservice
-            .postConfrimTrainee(data, id)
+            .postConfrimTrainee(data, idss)
             .then(_ => {
                 setFormValues(initialValues)
             })
@@ -99,9 +103,9 @@ function ConfirmTrainee() {
             <label style={{ top: '15px', position: 'relative' }}><b>Employee Name:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, }} size="small">
                 <Select name="employeeName" value={formValues.employeeName} onChange={handleFormValues}>
-                    {options.username.choices.map((name) => (
-                        <MenuItem key={name.value} value={name.display_name}>
-                            {name.display_name}
+                    {result.map((name) => (
+                        <MenuItem key={name.value} value={name.username}>
+                            {name.username}
                         </MenuItem>
                     ))}
                 </Select>

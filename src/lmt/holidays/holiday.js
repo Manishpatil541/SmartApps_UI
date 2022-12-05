@@ -12,11 +12,6 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import LeaveService from "./holidayservice";
-import Select from '@mui/material/Select';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Button from '@mui/material/Button';
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -62,13 +57,8 @@ export default function Holiday() {
   const [age, setAge] = React.useState('');
   const [filteredData, setFilteredData] = React.useState([]);
 
-  // const handleChange1 = (event) => {
-  //   setAge(event.target.value);
-  // };
-  // const [count,setCount]=React.useState(0);
-  
-// let holidayData = Leavedetails.filter((dt) => (dt.date).slice(0,4) == value )
-console.log('Leavedetails',Leavedetails)
+ 
+ 
 
   React.useEffect(() => {
     leaveService
@@ -85,7 +75,7 @@ console.log('Leavedetails',Leavedetails)
   let currentyear = d.getFullYear();
   let previousyear = currentyear - 1;
   let comingyear = currentyear + 1;
-  console.log('currentyear',currentyear)
+ 
 
   const result = Leavedetails.filter((data)=>{
     let dates = data.date.substr(0,4);
@@ -107,7 +97,7 @@ console.log('Leavedetails',Leavedetails)
       }
       
   })
-  console.log('result',result)
+ 
  
   return (
     <Box
@@ -187,7 +177,7 @@ console.log('Leavedetails',Leavedetails)
             </TableHead>
             <TableBody>
               {result.map((Leavedetail) => {
-                // console.log(Leavedetail.id);
+                 
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
                   var day = Leavedetail.date.substr(0, 4);
@@ -260,7 +250,7 @@ console.log('Leavedetails',Leavedetails)
             </TableHead>
             <TableBody>
               {result1.map((Leavedetail) => {
-                // console.log(Leavedetail.id);
+                 
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
                   var day = Leavedetail.date.substr(0, 4);

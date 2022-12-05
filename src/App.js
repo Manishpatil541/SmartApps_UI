@@ -26,6 +26,7 @@ import "flag-icon-css/css/flag-icon.min.css";
 import Login from "./login/containers/Login";
 import Activate from "./login/containers/Activate";
 import ResetPassword from "./login/containers/ResetPassword";
+import ChangePassword from "./login/containers/ChangePassword"
 import ResetPasswordConfirm from "./login/containers/ResetPasswordConfirm";
 import Signup from "./login/containers/Signup";
 import Layout from "./login/hocs/Layout";
@@ -33,7 +34,7 @@ import Layout from "./login/hocs/Layout";
 import ToastProvider from "./providers/ToastProvider";
 import UserProvider from "./providers/UserProvider";
 import store from "./store";
-import ChangePassword from "./login/containers/ChangePassword";
+
 import FrontPage from "./login/frontpage";
 import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
@@ -63,6 +64,7 @@ function App({ user }) {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
+  let userGroup = profileDetail.group
 
   return (
     <>
@@ -82,21 +84,22 @@ function App({ user }) {
             <Route path="change_password" element={<ChangePassword />} />
             <Route path="/" element={<Layout />}>
               <Route index element={<FrontPage />} />
-              {userRole === "CEO" ||
-              userRole === "BDE" ||
-              userRole === "Admin" ||
-              userRole === "MANAGER" ? (
+              {userGroup === "CEO" ||
+                userGroup === "BDE" ||
+                userGroup === "Admin" ||
+                userGroup === "DeliveryManager" ? (
                 <Route exact path="/crm/*" element={<CrmApp />} />
               ) : null}
-              {userRole === "CEO" ||
-              userRole === "MANAGER" ||
-              userRole === "Admin" ||
-              userRole === "Support_Manager" ? (
+              {userGroup === "CEO" ||
+                userGroup === "Manager" ||
+                userGroup === "DeliveryManager" ||
+                userGroup === "Admin" ? (
                 <Route exact path="/pmt/*" element={<PmtApp />} />
               ) : null}
               <Route exact path="/lmt/*" element={<LmtApp />} />
               <Route exact path="/mt/*" element={<Mtapp />} />
               <Route exact path="/user-profile/*" element={<Profile />} />
+              <Route path="change_password" element={<ChangePassword />} />
             </Route>
           </Routes>
         </UserProvider>

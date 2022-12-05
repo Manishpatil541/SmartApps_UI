@@ -3,41 +3,38 @@ import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
-import {logout} from "../../login/actions/auth"
+import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
 
-const HeaderMT = ({logout}) => {
+const HeaderMT = ({ logout }) => {
   const navigate = useNavigate();
 
 
   const items = [
-    // {
-    //   label: " Consolidated Timesheet",
-    //   command: () => navigate("/mt/consolidated"),
-    // },
     {
-      label: "Consolidated",
-      items: [
-        {
-          label: " Consolidated Timesheet",
-
-          command: () => navigate("/mt/consolidated"),
-        },
-        {
-          label: "Consolidated Timesheet 1",
-
-          command: () => navigate("/mt/dynamic"),
-        },
-
-
-      ],
+      label: " Consolidated Timesheet",
+      command: () => navigate("/mt/consolidated"),
     },
+
     {
       label: "Holidays",
       command: () => navigate("/mt/addholiday"),
     },
 
+    {
+      label: "Leaves Details",
+      items: [
 
+        {
+          label: "Leave Balance Details ",
+          command: () => navigate("/mt/leavebalancereport"),
+        },
+        {
+          label: "Assign leave ",
+          command: () => navigate("/mt/assignleave"),
+        },
+      ],
+    },
     {
 
       label: "Confirm Trainee ",
@@ -65,22 +62,6 @@ const HeaderMT = ({logout}) => {
       label: "Add User",
       command: () => navigate("/mt/users"),
     },
-
-    {
-      label: "Leaves Details",
-      items: [
-
-        {
-          label: "Leave Balance Details ",
-          command: () => navigate("/mt/leavebalancereport"),
-        },
-        {
-          label: "Assign leave ",
-          command: () => navigate("/mt/assignleave"),
-        },
-      ],
-    },
-
     {
       label: "Profile",
       items: [
@@ -97,11 +78,13 @@ const HeaderMT = ({logout}) => {
         {
           label: "Log Out",
           icon: "pi pi-power-off",
-            command: () => logout(),
+          command: () => logout("/login"),
         },
+
       ],
     },
-  ];
+  ]
+
 
   const start = (
     <div>
@@ -128,3 +111,4 @@ const mapStateToProps = (state) => ({
 });
 
 export default connect(mapStateToProps, { logout })(HeaderMT);
+
