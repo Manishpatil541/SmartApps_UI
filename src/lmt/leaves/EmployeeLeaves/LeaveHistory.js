@@ -42,22 +42,23 @@ function Appliedcompoffhistory({ user }) {
       getList();
     });
   };
-  const data = leaveHistory.map((values) => {
+  const data = leaveHistory.map((values,index) => {
 
     return {
       ...values,
+      SL_NO:index+1,
     }
   })
 
   const columns = [
     {
-      field: "id",
+      field: "SL_NO",
       width: 170,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"ID"}</strong>
+        <strong className={classes.tablehead}>{"SL.NO"}</strong>
       ),
     },
     {
@@ -97,7 +98,7 @@ function Appliedcompoffhistory({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Leave type"}</strong>
+        <strong className={classes.tablehead}>{"Leave Type"}</strong>
       ),
     },
     {
@@ -107,7 +108,7 @@ function Appliedcompoffhistory({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Total leaves"}</strong>
+        <strong className={classes.tablehead}>{"Total Leaves"}</strong>
       ),
     },
 
@@ -118,7 +119,7 @@ function Appliedcompoffhistory({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Leave status"}</strong>
+        <strong className={classes.tablehead}>{"Leave Status"}</strong>
       ),
     },
 

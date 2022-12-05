@@ -33,23 +33,23 @@ function Header({ logout, isAuthenticated, user }) {
         label: profileImage ? (
           <Avatar image={profileImage} shape="circle" />
         ) : (
-            <Avatar
-              icon="pi pi-user"
-              style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
-              shape="circle"
-            />
-          ),
+          <Avatar
+            icon="pi pi-user"
+            style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
+            shape="circle"
+          />
+        ),
         items: [
 
           {
             label: "Profile",
             icon: "pi pi-user",
-            command: () => navigate("/crm/profile"),
+            command: () => navigate("/user-profile/*"),
           },
           {
             label: "Change Password",
             icon: "pi pi-key",
-            command: () => navigate("/crm/change_password"),
+            command: () => navigate("/change_password"),
           },
           {
             label: "Log Out",
@@ -83,7 +83,7 @@ function Header({ logout, isAuthenticated, user }) {
         <Link
           className="nav-bar-link" to="/">
           Smart Enovations
-      </Link>
+        </Link>
       </div>
     </>
   );

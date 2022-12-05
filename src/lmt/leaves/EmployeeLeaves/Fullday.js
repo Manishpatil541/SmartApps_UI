@@ -152,10 +152,6 @@ export default function Fullday({refresh}) {
       .catch((err) => console.error(err));
   }, []);
 
-
-
-
-
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-availability/")

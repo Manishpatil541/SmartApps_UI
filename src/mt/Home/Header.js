@@ -1,44 +1,29 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
+import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
-import { logout } from "../../login/actions/auth";
-const HeaderMT = ({logout, isAuthenticated,user }) => {
+
+const HeaderMT = ({ logout }) => {
   const navigate = useNavigate();
 
-  
+
   const items = [
     {
       label: " Consolidated Timesheet",
       command: () => navigate("/mt/consolidated"),
     },
-    // {
-    //   label: "Consolidated",
-    //   items: [
-    //     {
-    //       label: " Consolidated Timesheet",
 
-    //       command: () => navigate("/mt/consolidated"),
-    //     },
-    //     {
-    //       label: "Consolidated Timesheet 1",
-
-    //       command: () => navigate("/mt/dynamic"),
-    //     },
-
-
-    //   ],
-    // },
     {
       label: "Holidays",
       command: () => navigate("/mt/addholiday"),
     },
-     
+
     {
-      label:"Leaves Details",
-      items:[
+      label: "Leaves Details",
+      items: [
 
         {
           label: "Leave Balance Details ",
@@ -51,7 +36,7 @@ const HeaderMT = ({logout, isAuthenticated,user }) => {
       ],
     },
     {
-    
+
       label: "Confirm Trainee ",
       command: () => navigate("/mt/confirmTrainee"),
     },
@@ -74,33 +59,37 @@ const HeaderMT = ({logout, isAuthenticated,user }) => {
     },
 
     {
+      label: "Add User",
+      command: () => navigate("/mt/users"),
+    },
+    
+    {
       label: "Convert Employee",
       command: () => navigate("/mt/convetEmployee"),
     },
-
-    
-
     {
       label: "Profile",
       items: [
         {
           label: "Profile",
           icon: "pi pi-user",
-          command: () => navigate("/crm/profile"),
+          command: () => navigate("/user-profile/*"),
         },
         {
           label: "Change Password",
           icon: "pi pi-key",
-          command: () => navigate("/crm/change_password"),
+          command: () => navigate("/change_password"),
         },
         {
           label: "Log Out",
           icon: "pi pi-power-off",
-            command: () => logout(),
+          command: () => logout("/login"),
         },
+
       ],
     },
-  ];
+  ]
+
 
   const start = (
     <div>
@@ -118,7 +107,8 @@ const HeaderMT = ({logout, isAuthenticated,user }) => {
     </div>
   );
 };
- 
+
+// export default HeaderMT;
 
 const mapStateToProps = (state) => ({
   isAuthenticated: state.isAuthenticated,
@@ -126,3 +116,4 @@ const mapStateToProps = (state) => ({
 });
 
 export default connect(mapStateToProps, { logout })(HeaderMT);
+

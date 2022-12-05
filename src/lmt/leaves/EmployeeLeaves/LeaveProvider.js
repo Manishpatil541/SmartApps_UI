@@ -46,7 +46,6 @@ export default ({ children }) => {
     });
   }, [leaveDetails]);
 
- 
 
 
   const approvedLeaves = React.useMemo(() => {
@@ -56,13 +55,11 @@ export default ({ children }) => {
       if (leaveDetailsData[i].leave_status === "Approved" &&
         leaveDetailsData[i].leave_type === "Earned leave") {
         approvedSum += leaveDetailsData[i].total;
-     
       }
     }
     return approvedSum;
   }, [leaveDetailsData]);
 
- 
 
   const requestedLeaves = React.useMemo(() => {
     let requestSum = 0;
@@ -78,7 +75,6 @@ export default ({ children }) => {
     return requestSum;
 
   }, [leaveDetailsData]);
- 
 
   const optionalApprovedLeaves = React.useMemo(() => {
     let approvedSum = 0;
@@ -102,7 +98,6 @@ export default ({ children }) => {
         leaveDetailsData[i].leave_type === "Optional leave"
       ) {
         requestedSum += leaveDetailsData[i].total;
-       
       }
     }
     return requestedSum;
@@ -116,7 +111,6 @@ export default ({ children }) => {
         leaveDetailsData[i].leave_type === "Casual leave"
       ) {
         requestedSum += leaveDetailsData[i].total;
-        
       }
     }
     return requestedSum;
@@ -131,7 +125,6 @@ export default ({ children }) => {
         leaveDetailsData[i].leave_type === "Casual leave"
       ) {
         approvedSum += leaveDetailsData[i].total;
-        
       }
     }
     return approvedSum;

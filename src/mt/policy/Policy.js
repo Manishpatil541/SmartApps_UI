@@ -346,14 +346,14 @@ function Policy({ user }) {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {policyDetails.map((PolicyDetail) => {
+                            {policyDetails.map((PolicyDetail, index) => {
                                 const moment = require('moment');
                                 let date = PolicyDetail.created_time
                                 let formateDate = moment(date).format('DD-MM-YYYY');
 
                                 return (
                                     <TableRow>
-                                        <TableCell align="center">{PolicyDetail.id}</TableCell>
+                                        <TableCell align="center">{index + 1}</TableCell>
                                         <TableCell align="center">{PolicyDetail.policy_name}</TableCell>
                                         <TableCell align="center">{formateDate}</TableCell>
                                         <TableCell align="center">

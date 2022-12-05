@@ -43,6 +43,16 @@ function Mangercompofftable({ user }) {
 
   }, [])
 
+
+  const a = profileDetails.filter(
+    (d) =>
+      d.username === formValues.employee ||
+      d.username === formValues.searchField
+  );
+  const id = a.map((d) => {
+    return d.id;
+  });
+
   let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
   let toDateConvert = moment(formValues.toDate).format("YYYY-MM-DD")
 
@@ -58,7 +68,7 @@ function Mangercompofftable({ user }) {
 
   function getList() {
     user && compoffservice
-      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
+      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
