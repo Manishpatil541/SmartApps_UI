@@ -104,7 +104,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
           {
             label: "Change Password",
             icon: "pi pi-key",
-            command: () => navigate("/crm/change_password"),
+            command: () => navigate("/change_password"),
           },
           {
             label: "Log Out",
@@ -176,7 +176,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
           {
             label: "Change Password",
             icon: "pi pi-key",
-            command: () => navigate("/crm/change_password"),
+            command: () => navigate("/change_password"),
           },
           {
             label: "Log Out",

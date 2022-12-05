@@ -33,7 +33,7 @@ import Layout from "./login/hocs/Layout";
 import ToastProvider from "./providers/ToastProvider";
 import UserProvider from "./providers/UserProvider";
 import store from "./store";
-
+import ChangePassword from "./login/containers/ChangePassword";
 import FrontPage from "./login/frontpage";
 import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
@@ -79,6 +79,7 @@ function App({ user }) {
               element={<ResetPasswordConfirm />}
             />
             <Route exact path="/activate/:uid/:token" element={<Activate />} />
+            <Route path="change_password" element={<ChangePassword />} />
             <Route path="/" element={<Layout />}>
               <Route index element={<FrontPage />} />
               {userRole === "CEO" ||
@@ -89,7 +90,8 @@ function App({ user }) {
               ) : null}
               {userRole === "CEO" ||
               userRole === "MANAGER" ||
-              userRole === "Admin" ? (
+              userRole === "Admin" ||
+              userRole === "Support_Manager" ? (
                 <Route exact path="/pmt/*" element={<PmtApp />} />
               ) : null}
               <Route exact path="/lmt/*" element={<LmtApp />} />
