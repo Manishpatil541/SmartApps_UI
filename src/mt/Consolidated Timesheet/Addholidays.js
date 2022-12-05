@@ -42,7 +42,7 @@ function Addholiday({ user }) {
     }
   }, [user]);
 
-  console.log('profileDetail',profileDetail)
+ 
   let userRole = profileDetail.role
 
   useEffect(() => {
@@ -87,14 +87,17 @@ function Addholiday({ user }) {
     location: { choices: [] },
   });
 
+ 
   const onSubmitHandle = () => {
     formik.handleSubmit();
+    console.log(formik.touched)
     const data = {
       date: newDate,
       holiday:formik.values.holiday,
-      location: formik.values.location,
+      location: formik.values.location?formik.values.location:0
       // comment: comment,
     };
+  
     addholidayservice
       .postHolidayDetails(data)
       .then((_) => {
@@ -106,7 +109,7 @@ function Addholiday({ user }) {
       });
     // navigate("/lmt/createleaves");
   };
-
+console.log(formik.values.location)
   const getOptions = () => {
     addholidayservice
       .getHolidayOptions()
@@ -177,11 +180,12 @@ function Addholiday({ user }) {
                   target: { name: "fromDate", value: value },
                 })
               }
+              onBlur={formik.handleBlur}
               renderInput={(params) => <TextField size="small" {...params} />}
               required
             />
           </LocalizationProvider>
-          {formik.errors.fromDate ? <p style={{ color: "red" }}>
+          {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
                 {formik.errors.fromDate}</p> : null}
 
           {/* <Typography>Select Type</Typography> */}
@@ -190,8 +194,9 @@ function Addholiday({ user }) {
             name="holiday"
             value={formik.values.holiday}
             onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
           />
-          {formik.errors.holiday ? <p style={{ color: "red" }}>
+          {formik.touched.holiday &&formik.errors.holiday ? <p style={{ color: "red" }}>
                 {formik.errors.holiday}</p> : null}
 
           <Typography>Location</Typography>
@@ -211,7 +216,7 @@ function Addholiday({ user }) {
               </MenuItem>
             ))}
           </Select>
-          {formik.errors.location ? <p style={{ color: "red" }}>
+          {formik.touched.location &&formik.errors.location ? <p style={{ color: "red" }}>
                 {formik.errors.location}</p> : null}
 
         
@@ -271,12 +276,13 @@ function Addholiday({ user }) {
                 >
                   Location
                 </TableCell>
-                {/* <TableCell
+                {userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+                <TableCell
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                 >
                   Select
-                </TableCell> */}
+                </TableCell>:''}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -287,7 +293,9 @@ function Addholiday({ user }) {
                     <TableCell align="center">{Leavedetail.holiday}</TableCell>
                     <TableCell align="center">{Leavedetail.date}</TableCell>
                     <TableCell align="center">{Leavedetail.location}</TableCell>
-                    {/* <TableCell align="center">
+                    {
+        userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+                    <TableCell align="center">
                       <Button
                         variant="outlined"
                         color="error"
@@ -295,7 +303,7 @@ function Addholiday({ user }) {
                       >
                         Delete
                       </Button>
-                    </TableCell> */}
+                    </TableCell>:''}
                     
                   </TableRow>
                 );
