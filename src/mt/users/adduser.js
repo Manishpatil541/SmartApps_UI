@@ -84,7 +84,7 @@ function AddUser() {
     console.log(userDetails.date_of_joining)
     console.log(userDetails.date_of_birth)
 
-    const moment = require('moment');
+    // const moment = require('moment');
 
     return (
         <>
@@ -271,7 +271,7 @@ function AddUser() {
                 </Grid>
                 <Grid container columns={{ xs: 4, sm: 8, md: 12 }}>
                     <Grid item xs={4}>
-                        <FormControl fullWidth>
+                        {/* <FormControl fullWidth>
                             <InputLabel>Reports To</InputLabel>
                             <Select
                                 style={{ margin: "15px", width: "97.5%" }}
@@ -285,7 +285,7 @@ function AddUser() {
                                     </MenuItem>
                                 ))}
                             </Select>
-                        </FormControl>
+                        </FormControl> */}
                     </Grid>
                     <Grid item xs={4}>
                         <FormControl fullWidth>

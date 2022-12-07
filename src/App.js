@@ -63,6 +63,7 @@ function App({ user }) {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
+  let userGroup = profileDetail.group
 
   return (
     <>
@@ -81,15 +82,16 @@ function App({ user }) {
             <Route exact path="/activate/:uid/:token" element={<Activate />} />
             <Route path="/" element={<Layout />}>
               <Route index element={<FrontPage />} />
-              {userRole === "CEO" ||
-                userRole === "BDE" ||
-                userRole === "Admin" ||
-                userRole === "MANAGER" ? (
+              {userGroup === "CEO" ||
+                userGroup === "BDE" ||
+                userGroup === "Admin" ||
+                userGroup === "DeliveryManager" ? (
                 <Route exact path="/crm/*" element={<CrmApp />} />
               ) : null}
-              {userRole === "CEO" ||
-                userRole === "MANAGER" ||
-                userRole === "Admin" ? (
+              {userGroup === "CEO" ||
+                userGroup === "Manager" ||
+                userGroup === "Admin" ||
+                userGroup === "DeliveryManager" ? (
                 <Route exact path="/pmt/*" element={<PmtApp />} />
               ) : null}
               <Route exact path="/lmt/*" element={<LmtApp />} />

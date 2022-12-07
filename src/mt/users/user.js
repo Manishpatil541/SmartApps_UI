@@ -10,17 +10,9 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
 import Grid from '@mui/material/Grid';
-import Modal from '@mui/material/Modal';
-import {
-    Card,
-    Select,
-    TextField,
-    Typography,
-} from "@mui/material";
-
 
 import UserService from "./userservice";
-import { width } from "@mui/system";
+
 
 const userservice = new UserService();
 
@@ -38,8 +30,6 @@ function User() {
         material_status: { choices: [] },
 
     })
-
-    const [selectedUser, setSelectedUser] = useState("")
 
     const navigate = useNavigate();
 
@@ -72,15 +62,8 @@ function User() {
 
     const handleEditUser = (id) => {
         // setSelectedUser(id);
-        navigate(`/mt/edit-user/` + id)
+        navigate(`/mt/edit/` + id)
     }
-
-    console.log(selectedUser)
-
-    // const userId = [
-    //     { id: selectedUser },
-    // ];
-
 
     const style = {
         position: 'relative',
@@ -131,12 +114,6 @@ function User() {
                                     align="center"
                                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                                 >
-                                    User Name
-                                </TableCell>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
                                     First Name
                                 </TableCell>
                                 <TableCell
@@ -161,12 +138,6 @@ function User() {
                                     align="center"
                                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                                 >
-                                    Reports To
-                                </TableCell>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
                                     View
                                 </TableCell>
                             </TableRow>
@@ -176,12 +147,10 @@ function User() {
                                 return (
                                     <TableRow>
                                         <TableCell align="center">{users.employee_id}</TableCell>
-                                        <TableCell align="center">{users.username}</TableCell>
                                         <TableCell align="center">{users.first_name}</TableCell>
                                         <TableCell align="center">{users.last_name}</TableCell>
                                         <TableCell align="center">{users.email}</TableCell>
                                         <TableCell align="center">{users.department}</TableCell>
-                                        <TableCell align="center">{users.reports_to_name}</TableCell>
                                         <TableCell align="center">
                                             <Button
                                                 // onClick={() => handleViewDoc(users.id)}
