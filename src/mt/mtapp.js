@@ -55,6 +55,7 @@ function Mtapp() {
           <Route path="convetEmployee" element={<ConvetEmployee />} />
           {/* <Route path="adduser" element={<AddUser />} /> */}
           {/* <Route path=":profileId" element={<UserDetailPage />} /> */}
+          <Route path="edit/:pk" element={<EditUser />} />
 
         </Route>
       </Routes>
