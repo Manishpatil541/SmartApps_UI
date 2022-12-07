@@ -7,7 +7,7 @@ import { UserContext } from "../../providers/UserProvider";
 import Header from "../../login/frontPageHeader"
 import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
-// import { logout } from "../../actions/auth";
+
 
 
 const HeaderLMT = ({ logout, isAuthenticated }) => {
@@ -16,7 +16,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
   const users = useContext(UserContext);
 
   let items;
-  if (users.hasPermission(["Manager", "Admin"])&& isAuthenticated) {
+  if (users.hasPermission(["Manager", "Admin"]) && isAuthenticated) {
     items = [
       {
         icon: "pi pi-th-large",
@@ -94,16 +94,17 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
       },
 
       {
-        label: "Profile",
+        label: "Account Settings",
+    
         items: [
           {
-            label: "Profile",
+            label: "Account",
             icon: "pi pi-user",
             command: () => navigate("/user-profile/*"),
           },
           {
-            label: "Change Password",
-            icon: "pi pi-key",
+            label: "Security",
+            icon: "pi pi-unlock",
             command: () => navigate("/change_password"),
           },
           {
@@ -167,6 +168,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
       },
       {
         label: "Profile",
+
         items: [
           {
             label: "Profile",
@@ -205,7 +207,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
     </div>
   );
 };
- 
+
 
 const mapStateToProps = (state) => ({
   isAuthenticated: state.isAuthenticated,

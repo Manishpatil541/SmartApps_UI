@@ -64,7 +64,7 @@ function AssignLeave() {
     const names = empolyeNames.map((d) => {
         return { label: d.username, id: d.id }
     })
-    console.log(names)
+
     const handleFormValues = (e) => {
         setFormvalues({
             ...formValues,

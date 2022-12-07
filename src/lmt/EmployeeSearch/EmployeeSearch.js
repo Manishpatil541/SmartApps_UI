@@ -9,7 +9,7 @@ const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
   const [searchField, setSearchField] = useState("");
   const [empolyeeSearch, setEmpolyeeSearch] = useState([]);
-
+  const [colors, setColors] = useState(false);
   useEffect(() => {
     getList();
 
@@ -25,19 +25,28 @@ function EmpolyeeSearch() {
   })
   const result = empolyeeSearch.filter((user) => user.username === searchField)
 
+  const color = () => {
+    setColors("blue")
+  }
+  const colorLight = () => {
+    setColors("")
+  }
   return (
+    <> 
     <Grid
       container
       direction="column"
       justifyContent="center"
       alignItems="center"
+      style={{backgroundColor:`${colors}`}}
     >
       <Autocomplete
         disablePortal
         options={names}
         onChange={(event, value) => setSearchField(value)}
         sx={{ width: 300, position: "relative", top: "20px" }}
-        renderInput={(params) => <TextField   {...params} label="Search Employee" />}
+        renderInput={(params) => <TextField   {...params} label="Search " />}
+
       />
       {searchField === "" ? "" : <div className={classes.cards}>
         {result.map((re) => {
@@ -54,6 +63,9 @@ function EmpolyeeSearch() {
         })}
       </div>}
     </Grid>
+    <button onClick={color}>Dark</button>
+    <button onClick={colorLight}>Light</button>
+    </>
   );
 }
 export default EmpolyeeSearch;

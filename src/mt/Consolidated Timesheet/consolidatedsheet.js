@@ -60,17 +60,12 @@ function Consolidated() {
     }
   }, [formValues.todate]);
 
-
-  console.log(sheet)
   const dateList = getDaysArray(date, date1);
   const dateStrArr = dateList.map((v) => {
     return moment(v).format("YYYY-MM-DD");
   });
 
-
   const CUSTOM_COLUMNS = dateStrArr.map((item) => {
-    console.log('item',item)
-
     return {
       width: 100,
       field: item,
@@ -94,7 +89,7 @@ function Consolidated() {
           return <div className={styles.CL}>{"CL"}</div>
         }
         if (value === "LOP") {
-          return <div className={styles.LOP}>{value}</div>  
+          return <div className={styles.LOP}>{value}</div>
         }
         if (value === "0") {
           return <div className={styles.weekends}>{value}</div>
@@ -231,12 +226,7 @@ function Consolidated() {
         ];
         const from_Day = new Date(date_data.entry_date);
         const fromdateDay = days[from_Day.getDay()];
-        console.log('fromdateDay', fromdateDay)
 
-        // if (fromdateDay === "Sunday" || fromdateDay === "Saturday") {
-
-        //   date_data.entry_hours=0;
-        // }
         if (date_data.leave_type_string === "Earned leave") {
           no_of_el += 1
           day_data[date_data.entry_date] = 'Earned leave'
@@ -254,8 +244,7 @@ function Consolidated() {
 
           if (day_data[date_data.entry_date] = date_data.entry_hours) {
             total += 1;
-            // total = total + total_no_of_leaves
-            // console.log('total',total)
+
           }
         }
 
@@ -263,9 +252,6 @@ function Consolidated() {
 
       total_no_of_leaves = no_of_cl + no_of_el + no_of_lop;
       total_days_of_present = total_no_of_leaves + total;
-
-
-      // console.log(total_hour)
 
       return {
         id: d.employee_id,

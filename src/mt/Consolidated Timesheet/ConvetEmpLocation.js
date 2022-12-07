@@ -121,10 +121,10 @@ function ConvetEmployeeLocation() {
                 <Grid item sx={{ mt: 4, minWidth: 300 }} >
                     <FormControl fullWidth >
                         <InputLabel>Select Location</InputLabel>
-                        <Select value={formik.values.location}
+                        <Select value={formik.values.location} onBlur={formik.handleBlur}
                             onChange={formik.handleChange} name="location" label="Select Location">
                             {filterdLocation.map((name) => (
-                                <MenuItem key={name.value} value={name.value} onBlur={formik.handleBlur}   >
+                                <MenuItem key={name.value} value={name.value}     >
                                     {name.display_name}
                                 </MenuItem>
                             ))}
@@ -137,9 +137,9 @@ function ConvetEmployeeLocation() {
                 <Grid item sx={{ mt: 2, minWidth: 300 }} >
                     <FormControl fullWidth >
                         <InputLabel>Employee Type</InputLabel>
-                        <Select value={formik.values.employeeType} onChange={formik.handleChange} name="employeeType" label="employeeType">
+                        <Select onBlur={formik.handleBlur} value={formik.values.employeeType} onChange={formik.handleChange} name="employeeType" label="employeeType">
                             {options.employee_type.choices.map((name) => (
-                                <MenuItem key={name.value} value={name.value} onBlur={formik.handleBlur} >
+                                <MenuItem key={name.value} value={name.value}   >
                                     {name.display_name}
                                 </MenuItem>
                             ))}
@@ -148,16 +148,15 @@ function ConvetEmployeeLocation() {
                     {formik.touched.employeeType && formik.errors.employeeType ? <p style={{ color: "red" }}>
                         {formik.errors.employeeType}</p> : null}
                 </Grid>
-                <Grid item sx={{ mt: 2 }} >
+                <Grid item sx={{ mt: 2 }}>
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DesktopDatePicker label="Relieve Date" disableFuture
-                            value={formik.values.relieve_date} onBlur={formik.handleBlur}
+                            value={formik.values.relieve_date}
                             onChange={(value) => formik.handleChange({ target: { name: "relieve_date", value: value } })}
                             renderInput={(params) => (
-                                <TextField size="small" sx={{ minWidth: 300 }}   {...params} />
+                                <TextField size="small" onBlur={formik.handleBlur} sx={{ minWidth: 300 }}   {...params} />
                             )} />
                     </LocalizationProvider>
-
                     {formik.touched.relieve_date && formik.errors.relieve_date ? <p style={{ color: "red" }}>
                         {formik.errors.relieve_date}</p> : null}
                 </Grid>
@@ -165,7 +164,6 @@ function ConvetEmployeeLocation() {
                     <LocalizationProvider dateAdapter={AdapterDateFns}  >
                         <DesktopDatePicker label="Joining Date"
                             disableFuture
-                            onAccept={formik.handleBlur}
                             value={formik.values.date_of_joining_other_location}
                             onChange={(value) => formik.handleChange({ target: { name: "date_of_joining_other_location", value: value } })}
                             renderInput={(params) => (

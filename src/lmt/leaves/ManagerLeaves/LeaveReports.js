@@ -145,7 +145,7 @@ function Leavereports({ user }) {
       ),
     },
     {
-      field: "leave_type",
+      field: "leave_type_name",
       headerName: " Leave Type",
       width: 190,
       headerAlign: "center",
@@ -202,9 +202,8 @@ function Leavereports({ user }) {
 
       renderCell: (params) => {
 
-        const leave = params.row.leave_type;
-
-        if (leave === "Earned leave") {
+        const leave = params.row.leave_type_name;
+         if (leave === "Earned leave") {
           leavesAvailable.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;

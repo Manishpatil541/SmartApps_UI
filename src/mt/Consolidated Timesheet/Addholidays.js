@@ -41,8 +41,7 @@ function Addholiday({ user }) {
         .catch((err) => console.error(err));
     }
   }, [user]);
-
-  console.log('profileDetail',profileDetail)
+ 
   let userRole = profileDetail.role
 
   useEffect(() => {

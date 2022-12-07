@@ -2,12 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
-import {
-  DialogContent,
-  DialogTitle,
-  DialogActions,
-  Dialog
-} from "@mui/material";
+import {DialogTitle,Dialog} from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import {
@@ -22,8 +17,11 @@ import {
 } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import moment from "moment";
+ 
 import styles from "../ManagerForgotswipe.module.css"
+import { useFormik } from "formik";
+import * as Yup from "yup";
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -33,14 +31,7 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   }
 }));
 
-const styleButton = {
-  height: '40px',
- 	width: '180px',
-	fontSize: '20px',
-	whiteSpace: 'nowrap',
-	color: 'white',
-  backgroundColor: '#57C4BE',
-}
+ 
 
 const BootstrapDialogTitle = props => {
   const { children, onClose, ...other } = props;
@@ -70,23 +61,29 @@ BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
   onClose: PropTypes.func.isRequired
 };
-const DEFAULT_FORM_VALUES = {
-  intime: null,
-  comment: ""
-};
-const DEFAULT_ERROR_VALUES = {
-  intime: null,
-  comment: ""
-};
+
 const forgotSwipeSevice = new ForgotSwipeSevice();
 export default function InTime({ refresh }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("In Time");
   const toast = useContext(ToastContext);
-  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
-  const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [forgotSwipe, setForgotswipe] = useState([]);
 
+  const formik = useFormik({
+    initialValues: {
+      intime: null,
+      comment: ""
+    },
+    onSubmit: (values) => {
+      console.log(values)
+    },
+    validationSchema: Yup.object({
+      intime: Yup.string().required("InTime   is required").nullable(true),
+      comment: Yup.string()
+        .max(16, "must be `6 characters")
+        .required("Comment is required"),
+    }),
+  });
   useEffect(() => {
     getList();
   }, []);
@@ -103,59 +100,25 @@ export default function InTime({ refresh }) {
   const handleClose = () => {
     setOpen(false);
   };
-
-  const handleFormValueChange = e => {
-    setFormValues({
-      ...formValues,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const FieldError = ({ errorText = "" }) => {
-    if (errorText) {
-      return <p style={{ color: "red" }}>{errorText}</p>;
-    }
-    return null;
-  };
-  const validatForm = () => {
-    let isValid = true;
-    let errors = {};
-
-
-    if (!formValues.intime) {
-      errors.intime = "IN-TIME IS REQUIRED!!!!";
-      isValid = false;
-    }
-    if (!formValues.comment) {
-      errors.comment = "COMMENT  IS REQUIRED!!!!";
-      isValid = false;
-    }
-
-    setErrorValues(errors);
-    return isValid;
-  };
-
-
   const onSubmitHandle = () => {
-    if (validatForm()) {
+    formik.handleSubmit()
+    const data = {
+      intime: formik.values.intime,
+      swipe_type: swipe_type,
+      user_comment: formik.values.comment
+    };
+    forgotSwipeSevice
+      .postIntime(data)
+      .then(_ => {
+        setOpen("");
+        refresh();
+        formik.resetForm();
+        toast.showSuccess("In Time Applied Succssfully");
+      })
+      .catch(err => {
+        console.error(err);
+      });
 
-      const data = {
-        intime: formValues.intime,
-        swipe_type: swipe_type,
-        user_comment: formValues.comment
-      };
-      forgotSwipeSevice
-        .postIntime(data)
-        .then(_ => {
-          setOpen("");
-          refresh();
-          setFormValues(DEFAULT_FORM_VALUES);
-          toast.showSuccess("In Time Applied Succssfully");
-        })
-        .catch(err => {
-          console.error(err);
-        });
-    }
   };
   const handleClickClose = () => {
     setOpen(false);
@@ -183,17 +146,7 @@ export default function InTime({ refresh }) {
               }
             }}
           >
-            <Chip
-              label="IN-TIME"
-              className="chip"
-              style={{
-                width: "160px",
-                marginLeft: " 120px",
-                fontSize: "20px",
-                position: "relative",
-                right: "44px"
-              }}
-            />
+            <Chip label="IN-TIME" className="chip" sx={{fontSize:"20px"}}  />
 
             <Typography>IN-TIME</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -202,15 +155,17 @@ export default function InTime({ refresh }) {
                 variant="outlined"
                 size="small"
                 label="IN-TIME"
-                value={formValues.intime}
-                onChange={value =>
-                  handleFormValueChange({
-                    target: { name: "intime", value: value }
+                value={formik.values.intime}
+                onBlur={formik.handleBlur}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "intime", value: value },
                   })
                 }
                 renderInput={params => <TextField size="small" {...params} />}
               />
-              <FieldError errorText={errorValues.intime} />
+              {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
+                {formik.errors.intime}</p> : null}
             </LocalizationProvider>
 
             <Typography>COMMENT</Typography>
@@ -219,11 +174,12 @@ export default function InTime({ refresh }) {
               style={{ width: "96%" }}
               variant="outlined"
               name="comment"
-              value={formValues.comment}
-              onChange={handleFormValueChange}
+              value={formik.values.comment}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
-            <FieldError key="comment" errorText={errorValues.comment} />
-            <FieldError key="formError" errorText={errorValues.formError} />
+            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+              {formik.errors.comment}</p> : null}
             <Button
               style={{
                 color: "white",
