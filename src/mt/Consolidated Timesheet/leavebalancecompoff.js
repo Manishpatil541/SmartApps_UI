@@ -300,7 +300,7 @@ function LeavebalanceCompoff() {
                     <TableCell align="center" className={styles.tablecell}>
                       {balancereport.username}
                     </TableCell>
-                    <TableCell align="center" className={styles.tablecell} >
+                    <TableCell align="center" className={styles.tablecell}>
                       {balancereport.work_zone}
                     </TableCell>
                     <TableCell align="center" className={styles.tablecell}>

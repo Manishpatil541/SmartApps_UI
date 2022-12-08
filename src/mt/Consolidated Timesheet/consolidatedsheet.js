@@ -4,13 +4,9 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import HRService from "./consolidatedservice";
-import { CSVLink } from "react-csv";
 import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { bottom } from "@popperjs/core";
 import moment from "moment";
-import { data } from './sandbox'
-import styled from "styled-components";
 import styles from "../Consolidated.module.css";
 
 const hrservice = new HRService();
@@ -24,7 +20,6 @@ const getDaysArray = (start, end) => {
   ) {
     arr.push(new Date(dt));
   }
-
   return arr;
 };
 
@@ -69,7 +64,18 @@ function Consolidated() {
 
 
   const CUSTOM_COLUMNS = dateStrArr.map((item) => {
-    console.log('item',item)
+     const days = [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ];
+        const from_Day = new Date(item);
+        const fromdateDay = days[from_Day.getDay()];
+        console.log('fromdateDay', fromdateDay)
 
     return {
       width: 100,
@@ -99,11 +105,16 @@ function Consolidated() {
         if (value === "0") {
           return <div className={styles.weekends}>{value}</div>
         }
+        if (!value && fromdateDay==="Saturday" || fromdateDay==="Sunday" ) {
+          return <div className={styles.weekends}>{0}</div>
+        }
+        if (!value ) {
+          return <div>{0}</div>
+        }
         return value
       }
     }
   })
-
 
   const columns = [
     {
@@ -201,6 +212,9 @@ function Consolidated() {
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Total hours"}</strong>
       ),
+      renderCell:(d)=>{
+        console.log('value',d.row)
+      }
     },
 
   ];
@@ -220,23 +234,7 @@ function Consolidated() {
       let total = 0
 
       d.datewise_data.forEach(date_data => {
-        const days = [
-          "Sunday",
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday"
-        ];
-        const from_Day = new Date(date_data.entry_date);
-        const fromdateDay = days[from_Day.getDay()];
-        console.log('fromdateDay', fromdateDay)
-
-        // if (fromdateDay === "Sunday" || fromdateDay === "Saturday") {
-
-        //   date_data.entry_hours=0;
-        // }
+      
         if (date_data.leave_type_string === "Earned leave") {
           no_of_el += 1
           day_data[date_data.entry_date] = 'Earned leave'
@@ -258,14 +256,10 @@ function Consolidated() {
             // console.log('total',total)
           }
         }
-
       })
 
       total_no_of_leaves = no_of_cl + no_of_el + no_of_lop;
       total_days_of_present = total_no_of_leaves + total;
-
-
-      // console.log(total_hour)
 
       return {
         id: d.employee_id,
@@ -295,7 +289,6 @@ function Consolidated() {
         }}
       >
         <Grid sx={{ position: "relative", left: "36px", }}>
-          {/* <Typography>*From Date</Typography> */}
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
               sx={{ fullWidth: true }}
@@ -312,7 +305,6 @@ function Consolidated() {
         </Grid>
 
         <Grid sx={{ position: "relative", left: "320px", bottom: "66px" }}>
-          {/* <Typography>*To Date</Typography> */}
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
               sx={{ fullWidth: true }}
@@ -327,11 +319,10 @@ function Consolidated() {
             />
           </LocalizationProvider>
         </Grid>
-
       </Box>
 
       <DataGrid
-        sx={{ height: 550, width: '95%', marginLeft: '40px' }}
+        sx={{ height: 650, width: '95%', marginLeft: '40px' }}
         rows={rows}
         columns={columns}
         headerHeight={90}
@@ -344,5 +335,4 @@ function Consolidated() {
     </>
   );
 }
-
 export default Consolidated;

@@ -70,7 +70,7 @@ getHolidayOptions = () => {
 // };
 
 deleteHolidays = (id) => {
-  return axios.delete(`/api/holiday/${id}`)
+  return axios.delete(`/api/holiday/${id}/`)
 }
 
 getEntryHours = (dates) => {

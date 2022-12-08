@@ -83,7 +83,7 @@ function Appliedcompoffhistory({ user }) {
     },
     {
       field: "to_date",
-      width: 200,
+      width: 230,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -93,7 +93,7 @@ function Appliedcompoffhistory({ user }) {
     },
     {
       field: "leave_type_name",
-      width: 200,
+      width: 230,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -125,7 +125,7 @@ function Appliedcompoffhistory({ user }) {
 
     {
       field: "comment",
-      width: 170,
+      width: 210,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
