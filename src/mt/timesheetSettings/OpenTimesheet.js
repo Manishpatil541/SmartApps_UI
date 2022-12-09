@@ -16,8 +16,11 @@ import TextField from "@mui/material/TextField";
 import ServicePage from "./TS-SettingServicePage";
 import moment from "moment";
 // import { ToastContext } from "../../../../../providers/ToastProvider";
-import ToastContext from "../../providers/ToastProvider";
 
+
+import { Toast } from "primereact/toast";
+import Alert from '@mui/material/Alert';
+import { ToastContext } from "../../providers/ToastProvider";
 
 const timesheetService = new ServicePage();
 
@@ -88,6 +91,7 @@ export default function OpenTimesheet() {
       .postOpenTimesheet(data)
       .then((res) => {
         toast.showSuccess(" Modified  Succssfully !!!!");
+        getOpenTimesheetData();
       })
       .catch((err) => {
         console.error(err);
@@ -187,6 +191,7 @@ export default function OpenTimesheet() {
           </Table>
         </TableContainer>
       </div>
+      <Toast ref={toast} />
     </div>
   );
 }

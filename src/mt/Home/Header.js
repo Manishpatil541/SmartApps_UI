@@ -118,7 +118,7 @@ const HeaderMT = ({ logout }) => {
   const start = (
     <div>
       <Link className="nav-bar-link" to="/">
-        SMART PMT
+        SMART MT
       </Link>
     </div>
   );
