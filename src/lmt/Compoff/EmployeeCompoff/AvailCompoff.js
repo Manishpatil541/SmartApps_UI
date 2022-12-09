@@ -85,7 +85,7 @@ export default function Availcompoff({ refreshTableData }) {
   const [compoffAvalied, setCompoffAvalied] = useState([]);
   const [holidays, setHolidays] = useState([]);
 
- const formik = useFormik({
+  const formik = useFormik({
     initialValues: {
       from_date: null,
       to_date: null,
@@ -100,7 +100,6 @@ export default function Availcompoff({ refreshTableData }) {
       from_date: Yup.string().required("From Date is required").nullable(true),
       to_date: Yup.string().required("To Date is required").nullable(true),
       comments: Yup.string()
-        .max(15, "must be 15 characters")
         .required("Comment is required"),
     }),
   });
