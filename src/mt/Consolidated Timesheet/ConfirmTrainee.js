@@ -92,7 +92,7 @@ function ConfirmTrainee() {
     }
 
     return (
-        <div className="top_menu">
+        <div style={{margin:"20px" } } className="top_menu">
             <label style={{ top: '15px', position: 'relative', left: '10px' }}><b>Select Location:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, position: 'relative', left: '7px' }} size="small">
                 <Select name="location" value={formValues.location} onChange={handleFormValues}>
