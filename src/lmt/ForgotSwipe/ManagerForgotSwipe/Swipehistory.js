@@ -95,7 +95,7 @@ function MforgotSwipehistory({ user }) {
     })
   }
 
-  const data = managerForgotswipe.map(forgotswipe => {
+  const data = managerForgotswipe.map((forgotswipe ,index) => {
     if (forgotswipe.intime === null) {
       intime = forgotswipe.intime;
     } else {
@@ -128,7 +128,8 @@ function MforgotSwipehistory({ user }) {
       intime: intime,
       indate: indate,
       outime: outime,
-      outdate: outdate
+      outdate: outdate,
+      SN_NO:index+1
     };
   });
 
@@ -175,8 +176,8 @@ function MforgotSwipehistory({ user }) {
   };
   const columns = [
     {
-      field: "id",
-      headerName: "ID",
+      field: "SN_NO",
+      headerName: "SN_NO",
       width: 100,
       headerAlign: "center",
       align: "center",

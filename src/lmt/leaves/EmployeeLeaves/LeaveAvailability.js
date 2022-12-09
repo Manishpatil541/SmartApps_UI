@@ -10,7 +10,7 @@ const leaveService = new LeaveService();
 
 function LeaveAvailability({ user }) {
   const [Leavedetails, setLeaveDetails] = useState([]);
-  
+
   useEffect(() => {
     user && leaveService
       .getLeaveDetails(`api/leave_application/leave-availability/?employee_name=${user.id}`)
@@ -20,22 +20,10 @@ function LeaveAvailability({ user }) {
 
 
   const columns = [
-    {
-      field: "id",
-      width: 120,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>
-          {'ID '}
-        </strong>
-      ),
-    },
+
     {
       field: "leave_type_leave",
-      // headerName: "Leave Type",
-      width: 240,
+      width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -109,7 +97,7 @@ function LeaveAvailability({ user }) {
 
     {
       field: "requested_leaves",
-      width: 240,
+      width: 360,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -128,7 +116,6 @@ function LeaveAvailability({ user }) {
 
   return (
     <>
-
       <Box
         sx={{
           height: 400,

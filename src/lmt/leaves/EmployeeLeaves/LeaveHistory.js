@@ -2,25 +2,19 @@ import React, { useEffect, useState, useContext } from "react";
 import LeaveService from "../leaveservice";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
-import ClearIcon from "@mui/icons-material/Clear";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import { DataGrid, GridToolbar, GridToolbarContainer } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar, } from "@mui/x-data-grid";
 import Fullday from "./Fullday";
 import HalfDay from "./Halfday";
 import { LeaveContext } from "./LeaveProvider";
 import { ToastContext } from "../../../providers/ToastProvider";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { Chip } from "@mui/material";
-import { alpha, styled } from "@mui/material/styles";
-import { gridClasses } from "@mui/x-data-grid";
 import classes from "../../home/Home.module.css"
 import { connect } from "react-redux";
 
-
-
 const leaveService = new LeaveService();
-function Appliedcompoffhistory({ user }) {
+function LeaveHistory({ user }) {
   const toast = useContext(ToastContext);
   // const { leaveDetailsData } = React.useContext(LeaveContext);
   const [leaveHistory, setLeaveHistory] = useState([])
@@ -42,11 +36,10 @@ function Appliedcompoffhistory({ user }) {
       getList();
     });
   };
-  const data = leaveHistory.map((values,index) => {
-
+  const data = leaveHistory.map((values, index) => {
     return {
       ...values,
-      SL_NO:index+1,
+      SL_NO: index + 1,
     }
   })
 
@@ -197,7 +190,7 @@ function Appliedcompoffhistory({ user }) {
   return (
     <>
       <Fullday refresh={getList} />
-      <div style={{ position: "relative", left: "180px", bottom: "37px" }}>
+      <div style={{ position: "relative", left: "190px", bottom: "37px ",display:"inline-block" }}>
         <HalfDay refresh={getList} />
       </div>
       <Box
@@ -231,4 +224,4 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default connect(mapStateToProps)(Appliedcompoffhistory);
+export default connect(mapStateToProps)(LeaveHistory);

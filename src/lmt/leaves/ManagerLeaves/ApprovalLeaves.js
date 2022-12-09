@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import { TextField, Box, Button, InputLabel, Typography } from "@mui/material";
+import { TextField, Box, Button, InputLabel, Typography, Chip } from "@mui/material";
 import LeaveService from "../leaveservice";
 import { ToastContext } from "../../../providers/ToastProvider";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
@@ -323,10 +323,32 @@ function Approvalleave({ user }) {
           );
         }
         if (value === "Approved") {
-          return <p>Approved</p>;
+          return (
+            <Chip
+              label="Approved "
+              variant="outlined"
+              sx={{ border: "1px solid green", color: "green" }}
+            />
+          
+          );
         }
         if (value === "Rejected") {
-          return <p>Rejected</p>;
+          return (
+            <Chip
+              label="Rejected"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
+        }
+        if (value === "Canceled") {
+          return (
+            <Chip
+              label="Cancelled"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         }
       },
     },
@@ -344,7 +366,7 @@ function Approvalleave({ user }) {
               </MenuItem>
             ))}
           </Select>
-          {mleavedetails.length === 0 && <span>No Data Available!!!</span>}
+        
         </FormControl>
 
         <FormControl sx={{ minWidth: 170, }}   >

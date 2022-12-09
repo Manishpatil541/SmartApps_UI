@@ -55,13 +55,10 @@ function Consolidated() {
     }
   }, [formValues.todate]);
 
-
-  console.log(sheet)
   const dateList = getDaysArray(date, date1);
   const dateStrArr = dateList.map((v) => {
     return moment(v).format("YYYY-MM-DD");
   });
-
 
   const CUSTOM_COLUMNS = dateStrArr.map((item) => {
      const days = [
@@ -100,7 +97,7 @@ function Consolidated() {
           return <div className={styles.CL}>{"CL"}</div>
         }
         if (value === "LOP") {
-          return <div className={styles.LOP}>{value}</div>  
+          return <div className={styles.LOP}>{value}</div>
         }
         if (value === "0") {
           return <div className={styles.weekends}>{value}</div>
@@ -252,8 +249,7 @@ function Consolidated() {
 
           if (day_data[date_data.entry_date] = date_data.entry_hours) {
             total += 1;
-            // total = total + total_no_of_leaves
-            // console.log('total',total)
+
           }
         }
       })

@@ -1,5 +1,9 @@
-import * as React from "react";
-import { useState } from "react";
+import React, { useState, useEffect, useContext } from "react";
+import { ToastContext } from "../../../providers/ToastProvider";
+import { LeaveContext } from "./LeaveProvider";
+import { Toast } from "primereact/toast";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
@@ -19,13 +23,7 @@ import LeaveService from "../leaveservice";
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
-import { ToastContext } from "../../../providers/ToastProvider";
-import { useContext } from "react";
-import { LeaveContext } from "./LeaveProvider";
-import { Toast } from "primereact/toast";
-import { useFormik } from "formik";
-import * as Yup from "yup";
-
+ 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -86,53 +84,34 @@ const isNotValidDate = (
   );
 };
 
-const FieldError = ({ errorText = "" }) => {
-  if (errorText) {
-    return <p style={{ color: "red" }}>{errorText}</p>;
-  }
 
-  return null;
-};
 
-const DEFAULT_FORM_VALUES = {
-  fromDate: "",
-  toDate: null,
-  type: "",
-  comment: "",
-};
-
-const DEFAULT_ERROR_VALUES = {
-  fromDate: "",
-  toDate: "",
-  type: "",
-  comment: "",
-  formError: "",
-};
 const leaveService = new LeaveService();
-export default function HalfDay({refresh}) {
+export default function HalfDay({ refresh }) {
   const [open, setOpen] = React.useState(false);
   const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
   const toast = useContext(ToastContext);
-  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
-  const [errorValues, setErrorValues] = React.useState(DEFAULT_ERROR_VALUES);
   const [leaveHistory, setLeaveHistory] = React.useState([]);
   const [holiday, setHoliday] = React.useState([]);
+  const [options, setOptions] = useState({
+    leave_type: { choices: [] },
+  });
+  const { getLeaveDetails: refreshLeaveDetails } =
+    useContext(LeaveContext);
 
- 
 
   const formik = useFormik({
     initialValues: {
-     
-      fromDate:null,
+      fromDate: null,
       type: "",
       comment: "",
     },
-    onSubmit:(values)=>{
+    onSubmit: (values) => {
       console.log(values)
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
-      fromDate:  Yup.string().required("From Date is required").nullable(true),
+      fromDate: Yup.string().required("From Date is required").nullable(true),
       comment: Yup.string()
         .max(15, "must be 15 characters")
         .required("Comment is required"),
@@ -140,32 +119,23 @@ export default function HalfDay({refresh}) {
   });
 
   let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
-  let newDate1 = moment(formik.values.toDate).format("YYYY-MM-DD");
  
-
-  const { getLeaveDetails: refreshLeaveDetails } =
-    React.useContext(LeaveContext);
-
   function getList() {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
       .then((res) => setLeaveHistory(res))
       .catch((err) => console.error(err));
   }
-  React.useEffect(() => {
+  useEffect(() => {
     getList();
   }, []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     leaveService
       .getHolidayDetails("api/holiday/")
       .then((res) => setHoliday(res))
       .catch((err) => console.error(err));
   }, []);
-
-  const [options, setOptions] = useState({
-    leave_type: { choices: [] },
-  });
 
   const getOptions = () => {
     leaveService
@@ -176,20 +146,11 @@ export default function HalfDay({refresh}) {
       .catch((_) => "There was an error fetching data");
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     getOptions();
   }, []);
 
-  const handleChange = (e) => {
-    setFormValues({
-      ...formValues,
-      [e.target.name]: e.target.value,
-    });
-  };
-
   const validateForm = () => {
-    // return true if valid else false
-
     let isValid = true;
     let errors = {};
 
@@ -213,9 +174,6 @@ export default function HalfDay({refresh}) {
         errors.formError = "Already applied leave on these dates";
       }
     }
-
-    setErrorValues(errors);
-
     return isValid;
   };
 
@@ -234,21 +192,19 @@ export default function HalfDay({refresh}) {
 
 
   const from_Day =
-  formik.values.fromDate === null ? null : new Date(formik.values.fromDate);
+    formik.values.fromDate === null ? null : new Date(formik.values.fromDate);
   const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
-
   const fromdate1 = new Date(formik.values.fromDate);
-const todate1 = new Date(formik.values.toDate);
-const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
-const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-  // const to_Day = formValues.toDate === null ? null : new Date(formValues.toDate)
-  // const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
+  const todate1 = new Date(formik.values.toDate);
+  const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
+  const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
+
 
   const handleSubmit = () => {
     formik.handleSubmit();
 
     const isOnHoliday = holidayDate.some(date => date === newDate);
-    
+
     let isvalid = true;
     if (validateForm()) {
       if (fromdateDay === "Saturday" || fromdateDay === "Sunday") {
@@ -256,14 +212,13 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
         isvalid = false;
       }
 
-      if(isOnHoliday)
-      {
+      if (isOnHoliday) {
         toast.showError("select other day because you are choosing holiday date")
       }
       // if (todateDay === 'Saturday' || todateDay === 'Sunday' ) {
       //   displayErrorDayname();
       // }
-      else if (isvalid){
+      else if (isvalid) {
         const data = {
           leave_type: formik.values.type,
           from_date: newDate,
@@ -277,7 +232,6 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
             setOpen("");
             refresh();
             formik.resetForm();
-            setFormValues(DEFAULT_FORM_VALUES);
             toast.showSuccess("Halfday Leave Applied Succssfully");
           })
           .catch((err) => {
@@ -293,11 +247,7 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
         "Please choose different day for fromdate,because saturday and sunday are holidays",
     });
   };
-  //   else {
-  //     toast.showError("Sorry , you don't have any Leave to apply  !!!!");
-  //   }
-  //   })}
-  // };
+
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -306,135 +256,133 @@ const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
   };
 
   return (
-    <form onSubmit={formik.handleSubmit}>
-      <div style={{}}>
-        <Button
-          variant="outlined"
-          onClick={handleClickOpen}
-          startIcon={<AddBoxIcon />}
-          style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
-        >
-          Half day
-        </Button>
-        <BootstrapDialog
-          onClose={handleClickClose}
-          maxWidth="sm"
-          fullWidth
-          aria-labelledby="customized-dialog-title"
-          open={open}
-        >
-          <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
-            <Box
-              component="form"
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
+    <div>
+      <Button
+        variant="outlined"
+        onClick={handleClickOpen}
+        startIcon={<AddBoxIcon />}
+        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
+      >
+        Half day
+      </Button>
+      <BootstrapDialog
+        onClose={handleClickClose}
+        maxWidth="sm"
+        fullWidth
+        aria-labelledby="customized-dialog-title"
+        open={open}
+      >
+        <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": {
+                m: 0,
+                width: "96%",
+                marginLeft: "1ch",
+                marginTop: "1ch",
+              },
+            }}
+          >
+            <Chip
+              label="Half Day Leave Application"
+              variant="outlined"
+              style={{
+                marginLeft: "20%",
+                width: "340px",
+                marginBottom: "10px",
+                fontSize: "20px",
+                fontWeight: "600",
               }}
-            >
-              <Chip
-                label="Half Day Leave Application"
-                variant="outlined"
-                style={{
-                  marginLeft: "20%",
-                  width: "340px",
-                  marginBottom: "10px",
-                  fontSize: "20px",
-                  fontWeight: "600",
-                }}
-              />
+            />
 
-              <Typography>*Select Type</Typography>
-              <Select
+            <Typography>Select Type</Typography>
+            <Select
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              name="type"
+              label="Select Type"
+              value={formik.values.type}
+              onChange={formik.handleChange}
+              required
+            >
+              {options.leave_type.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+            {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
+              {formik.errors.type}</p> : null}
+
+            <Typography>From Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="type"
-                label="Select Type"
-                value={formik.values.type}
-                onChange={formik.handleChange}
+                label="From Date"
+                name="fromDate"
+                value={formik.values.fromDate}
+                onBlur={formik.handleBlur}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "fromDate", value: value },
+                  })
+                }
+
+                renderInput={(params) => (
+                  <TextField size="small" {...params} />
+                )}
                 required
-              >
-                {options.leave_type.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
-              {formik.errors.type?<p style={{color:"red"}}>
-                {formik.errors.type}</p>:null}
-
-              <Typography>From Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  label="From Date"
-                  name="fromDate"
-                  value={formik.values.fromDate}
-                  onChange={(value) =>
-                    formik.handleChange({
-                      target: { name: "fromDate", value: value },
-                    })
-                  }
-               
-                  renderInput={(params) => (
-                    <TextField size="small" {...params} />
-                  )}
-                  required
-                />
-              </LocalizationProvider>
-              {formik.errors.fromDate?<p style={{color:"red"}}>
-                {formik.errors.fromDate}</p>:null}
-             
-
-              <Typography>*Comment</Typography>
-              <TextareaAutosize
-                label="Hardware Requirement"
-                aria-label="minimum height"
-                minRows={3}
-                name="comment"
-                value={formik.values.comment}
-                onChange={formik.handleChange}
               />
-               {formik.errors.comment?<p style={{color:"red"}}>
-                 {formik.errors.comment}</p>:null}
+            </LocalizationProvider>
+            {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
+              {formik.errors.fromDate}</p> : null}
 
-              <FieldError key="formError" errorText={errorValues.formError} />
-            </Box>
+            <Typography>Comment</Typography>
+            <TextareaAutosize
+              label="Hardware Requirement"
+              aria-label="minimum height"
+              minRows={3}
+              name="comment"
+              value={formik.values.comment}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
+            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+              {formik.errors.comment}</p> : null}
+          </Box>
 
-            <Button
-              autoFocus
-              onClick={handleSubmit}
-              style={{
-                backgroundColor: "#20ad96",
-                color: "white",
-                marginLeft: "380px",
-                width: "100px",
-              }}
-            >
-              Apply
-            </Button>
+          <Button
+            autoFocus
+            onClick={handleSubmit}
+            style={{
+              backgroundColor: "#20ad96",
+              color: "white",
+              marginLeft: "380px",
+              width: "100px",
+            }}
+          >
+            Apply
+          </Button>
 
-            <Button
-              autoFocus
-              onClick={handleClickClose}
-              style={{
-                backgroundColor: "#20ad96",
-                color: "white",
-                left: "14px",
-              }}
-            >
-              Cancel
-            </Button>
-            <Toast ref={toast} />
-          </Card>
-        </BootstrapDialog>
-      </div>
-    </form>
+          <Button
+            autoFocus
+            onClick={handleClickClose}
+            style={{
+              backgroundColor: "#20ad96",
+              color: "white",
+              left: "14px",
+            }}
+          >
+            Cancel
+          </Button>
+          <Toast ref={toast} />
+        </Card>
+      </BootstrapDialog>
+    </div>
+
   );
 }

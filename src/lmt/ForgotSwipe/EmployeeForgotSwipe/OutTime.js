@@ -1,14 +1,17 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useContext } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
-import { DialogContent, DialogTitle, DialogActions, Dialog } from "@mui/material";
+import {   DialogTitle, Dialog } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import styles from "../ManagerForgotswipe.module.css"
+import { useFormik } from "formik";
+import * as Yup from "yup";
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -47,21 +50,28 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired
 };
 
-const DEFAULT_FORM_VALUES = {
-  outtime: null,
-  comment: ""
-};
-const DEFAULT_ERROR_VALUES = {
-  outtime: null,
-  comment: ""
-};
+
 const forgotSwipeSevice = new ForgotSwipeSevice();
 export default function Outtime({ refresh }) {
   const [open, setOpen] = useState(false);
-  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
-  const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [swipe_type, setswipe_type] = useState("Out time");
   const toast = useContext(ToastContext);
+
+  const formik = useFormik({
+    initialValues: {
+      outtime: null,
+      comment: ""
+    },
+    onSubmit: (values) => {
+      console.log(values)
+    },
+    validationSchema: Yup.object({
+      outtime: Yup.string().required("Out Time   is required").nullable(true),
+      comment: Yup.string()
+        .max(16, "must be 16 characters")
+        .required("Comment is required"),
+    }),
+  });
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -69,52 +79,25 @@ export default function Outtime({ refresh }) {
     setOpen(false);
   };
 
-  const handleFormValueChange = e => {
-    setFormValues({
-      ...formValues,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const FieldError = ({ errorText = "" }) => {
-    if (errorText) {
-      return <p style={{ color: "red" }}>{errorText}</p>;
-    }
-    return null;
-  };
-  const validateFrom = () => {
-    let isvalid = true;
-    let errors = {};
-    if (!formValues.outtime) {
-      errors.outtime = "OUT-TIME IS REQUIRED!!!!";
-      isvalid = false;
-    }
-    if (!formValues.comment) {
-      errors.comment = "COMMENT IS REQUIRED!!!!";
-      isvalid = false;
-    }
-    setErrorValues(errors);
-    return isvalid;
-  };
   const onSubmitHandle = () => {
-    if (validateFrom()) {
-      const data = {
-        outtime: formValues.outtime,
-        swipe_type: swipe_type,
-        user_comment: formValues.comment
-      };
-      forgotSwipeSevice
-        .postOuttime(data)
-        .then(_ => {
-          setOpen("");
-          refresh();
-          setFormValues(DEFAULT_FORM_VALUES);
-          toast.showSuccess("Out Time Applied Succssfully");
-        })
-        .catch(err => {
-          console.error(err);
-        });
-    }
+    formik.handleSubmit()
+    const data = {
+      outtime: formik.values.outtime,
+      swipe_type: swipe_type,
+      user_comment: formik.values.comment
+    };
+    forgotSwipeSevice
+      .postOuttime(data)
+      .then(_ => {
+        setOpen("");
+        refresh();
+        formik.resetForm()
+        toast.showSuccess("Out Time Applied Succssfully");
+      })
+      .catch(err => {
+        console.error(err);
+      });
+
   };
   const handleClickClose = () => {
     setOpen(false);
@@ -122,7 +105,7 @@ export default function Outtime({ refresh }) {
 
   return (
     <div>
-      <Button  size="large" variant="contained" onClick={handleClickOpen}>OUT-TIME</Button>
+      <Button size="large" variant="contained" onClick={handleClickOpen}>OUT-TIME</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
@@ -140,18 +123,7 @@ export default function Outtime({ refresh }) {
               }
             }}
           >
-            <Chip
-              label="OUT-TIME"
-              className="chip"
-              style={{
-                width: "160px",
-                marginLeft: " 120px",
-                fontSize: "20px",
-                position: "relative",
-                right: "44px"
-              }}
-            />
-
+            <Chip label="OUT-TIME" className="chip" sx={{fontSize:"20px"}}  />
             <Typography>OUT-TIME</Typography>
 
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -160,28 +132,31 @@ export default function Outtime({ refresh }) {
                 variant="outlined"
                 size="small"
                 label="OUT-TIME"
-                value={formValues.outtime}
-                onChange={value =>
-                  handleFormValueChange({
-                    target: { name: "outtime", value: value }
+                onBlur={formik.handleBlur}
+                value={formik.values.outtime}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "outtime", value: value },
                   })
                 }
                 renderInput={params => <TextField size="small" {...params} />}
               />
-              <FieldError errorText={errorValues.outtime} />
-            </LocalizationProvider>
 
+            </LocalizationProvider>
+            {formik.touched.outtime && formik.errors.outtime ? <p style={{ color: "red" }}>
+              {formik.errors.outtime}</p> : null}
             <Typography>COMMENT</Typography>
             <TextareaAutosize
               minRows={3}
               style={{ width: "96%" }}
               variant="outlined"
               name="comment"
-              value={formValues.comment}
-              onChange={handleFormValueChange}
+              value={formik.values.comment}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
-            <FieldError key="comment" errorText={errorValues.comment} />
-            <FieldError key="formError" errorText={errorValues.formError} />
+            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+              {formik.errors.comment}</p> : null}
 
             <Button
               style={{

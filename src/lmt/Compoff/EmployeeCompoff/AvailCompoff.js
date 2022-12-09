@@ -33,6 +33,8 @@ import {
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import moment from "moment";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -79,19 +81,29 @@ export default function Availcompoff({ refreshTableData }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState(0);
   const toast = useContext(ToastContext);
-  const initialValues = {
-    from_date: null,
-    to_date: null,
-    comments: "",
-    type: ""
-  };
-  const [formValues, setFormValues] = useState(initialValues);
-  const [formErrors, setFormErrors] = useState({});
-  const [isSubmit, setIsSubmit] = useState(false);
   const [compOffDetails, setCompoffDetails] = useState([]);
   const [compoffAvalied, setCompoffAvalied] = useState([]);
   const [holidays, setHolidays] = useState([]);
-  const [commentTouched, setCommentTouched] = useState(false);
+
+ const formik = useFormik({
+    initialValues: {
+      from_date: null,
+      to_date: null,
+      comments: "",
+      type: ""
+    },
+    onSubmit: (values) => {
+      console.log(values)
+    },
+    validationSchema: Yup.object({
+      type: Yup.string().required("select type is required"),
+      from_date: Yup.string().required("From Date is required").nullable(true),
+      to_date: Yup.string().required("To Date is required").nullable(true),
+      comments: Yup.string()
+        .max(15, "must be 15 characters")
+        .required("Comment is required"),
+    }),
+  });
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -105,12 +117,12 @@ export default function Availcompoff({ refreshTableData }) {
 
   let fromdate_fromat, todate_format;
   function convertDate() {
-    fromdate_fromat = moment(formValues.from_date).format("YYYY-MM-DD");
-    todate_format = moment(formValues.to_date).format("YYYY-MM-DD");
+    fromdate_fromat = moment(formik.values.from_date).format("YYYY-MM-DD");
+    todate_format = moment(formik.values.to_date).format("YYYY-MM-DD");
   }
 
-  const fromdate = new Date(formValues.from_date);
-  const todate = new Date(formValues.to_date);
+  const fromdate = new Date(formik.values.from_date);
+  const todate = new Date(formik.values.to_date);
   const totalseconds = Math.abs(todate - fromdate) / 1000;
   let total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
   const days = [
@@ -145,7 +157,7 @@ export default function Availcompoff({ refreshTableData }) {
     });
   }
 
- 
+
   function getListAvaliedCompof() {
     compoffservice
       .getCompoffavaliedlDetails()
@@ -166,7 +178,7 @@ export default function Availcompoff({ refreshTableData }) {
     return compoffAvail.from_date;
   });
 
-  const newDate = moment(formValues.from_date).format("YYYY-MM-DD");
+  const newDate = moment(formik.values.from_date).format("YYYY-MM-DD");
   const compoff = avaliedcompoff.some(date => date === newDate);
 
   const holidayDate = holidays.map(holiday => {
@@ -201,6 +213,7 @@ export default function Availcompoff({ refreshTableData }) {
     });
   };
   const onSubmitHandle = () => {
+    formik.handleSubmit()
     convertDate();
     let isValid = true;
 
@@ -223,10 +236,10 @@ export default function Availcompoff({ refreshTableData }) {
 
     if (isValid) {
       const data = {
-        leave_type: formValues.type,
+        leave_type: formik.values.type,
         to_date: todate_format,
         from_date: fromdate_fromat,
-        comment: formValues.comments,
+        comment: formik.values.comments,
         total_leaves: total_leavess
       };
 
@@ -236,7 +249,6 @@ export default function Availcompoff({ refreshTableData }) {
           refreshTableData();
           setOpen("");
           convertDate();
-          setFormValues(initialValues);
           getList();
           toast.showSuccess("CompOff Applied   Succssfully !!!!");
         })
@@ -259,46 +271,6 @@ export default function Availcompoff({ refreshTableData }) {
     getOptions();
   }, []);
 
-  const handleFormvalues = e => {
-    setFormValues({
-      ...formValues,
-      [e.target.name]: e.target.value
-    });
-  };
-  const handleSubmit = e => {
-    e.preventDefault();
-    setFormErrors(validate(formValues));
-    setIsSubmit(true);
-  };
-
-  useEffect(() => {
-    console.log(formErrors);
-    if (Object.keys(formErrors).length === 0 && isSubmit) {
-    
-    }
-  }, [formErrors]);
-
-  const validate = values => {
-    getList();
-    const errors = {};
-    if (!values.comments) {
-      errors.comments = "Comment is required!";
-    }
-    if (!values.from_date) {
-      errors.from_date = "From Date is required!";
-    }
-    if (!values.to_date) {
-      errors.to_date = "To Date is required!";
-    }
-    if (!values.type) {
-      errors.type = "SelectType is required!";
-    }
-
-    onSubmitHandle();
-
-    return errors;
-  };
-
   const displayError = () => {
     toast.current.show({
       severity: "error",
@@ -306,16 +278,11 @@ export default function Availcompoff({ refreshTableData }) {
     });
   };
 
-  const commentBlur  = ()=>{
-    setCommentTouched(true)
-  }
-  const name = formValues.comments.trim()==="";
-    const is =  name && commentTouched
+
   return (
     <>
       <Button
         variant="contained"
-
         sx={{ width: "5%" }}
         onClick={handleClickOpen}
         style={{
@@ -367,19 +334,16 @@ export default function Availcompoff({ refreshTableData }) {
                 size="small"
                 name="type"
                 label="Select Type"
-                value={formValues.type}
-                onChange={handleFormvalues}
+                value={formik.values.type}
+                onChange={formik.handleChange}
                 required
               >
                 {options.leave_type.choices.map(name => (
                   <MenuItem value={name.value}>{name.display_name}</MenuItem>
                 ))}
               </Select>
-              {formValues.type === "" ? (
-                <p style={{ color: "red" }}>{formErrors.type}</p>
-              ) : (
-                ""
-              )}
+              {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
+                {formik.errors.type}</p> : null}
 
               <Typography>From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -388,23 +352,19 @@ export default function Availcompoff({ refreshTableData }) {
                   variant="outlined"
                   size="small"
                   label="From Date"
-                  name="from_date"
-                  value={formValues.from_date}
-                  onChange={value =>
-                    handleFormvalues({
-                      target: { name: "from_date", value: value }
+                  value={formik.values.from_date}
+                  onBlur={formik.handleBlur}
+                  onChange={(value) =>
+                    formik.handleChange({
+                      target: { name: "from_date", value: value },
                     })
                   }
                   renderInput={params => <TextField size="small" {...params} />}
                   required
                 />
               </LocalizationProvider>
-              {formValues.from_date === null ? (
-                <p style={{ color: "red" }}>{formErrors.from_date}</p>
-              ) : (
-                ""
-              )}
-
+              {formik.touched.from_date && formik.errors.from_date ? <p style={{ color: "red" }}>
+                {formik.errors.from_date}</p> : null}
               <Typography>To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
@@ -412,11 +372,11 @@ export default function Availcompoff({ refreshTableData }) {
                   variant="outlined"
                   size="small"
                   label="To Date"
-                  name="to_date"
-                  value={formValues.to_date}
-                  onChange={value =>
-                    handleFormvalues({
-                      target: { name: "to_date", value: value }
+                  onBlur={formik.handleBlur}
+                  value={formik.values.to_date}
+                  onChange={(value) =>
+                    formik.handleChange({
+                      target: { name: "to_date", value: value },
                     })
                   }
                   renderInput={params => <TextField size="small" {...params} />}
@@ -424,11 +384,8 @@ export default function Availcompoff({ refreshTableData }) {
                 />
               </LocalizationProvider>
 
-              {formValues.to_date === null ? (
-                <p style={{ color: "red" }}>{formErrors.to_date}</p>
-              ) : (
-                ""
-              )}
+              {formik.touched.to_date && formik.errors.to_date ? <p style={{ color: "red" }}>
+                {formik.errors.to_date}</p> : null}
 
               <Typography>Comment</Typography>
               <TextareaAutosize
@@ -436,23 +393,17 @@ export default function Availcompoff({ refreshTableData }) {
                 style={{ width: "96%" }}
                 variant="outlined"
                 name="comments"
-                value={formValues.comments}
-                onChange={handleFormvalues}
-                onBlur={commentBlur}
+                value={formik.values.comments}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
               />
-              {formValues.comments === "" ? (
-                <p style={{ color: "red" }}>{formErrors.comments}</p>
-              ) : (
-                ""
-              )}
-              {is&&<p style={{color:"red"}}> Please Enter the comment</p>}
-
-              
+              {formik.touched.comments && formik.errors.comments ? <p style={{ color: "red" }}>
+                {formik.errors.comments}</p> : null}
               <DialogActions>
                 <Toast ref={toast} />
                 <Button
                   autoFocus
-                  onClick={handleSubmit}
+                  onClick={onSubmitHandle}
                   style={{
                     backgroundColor: "#20ad96",
                     color: "white",
