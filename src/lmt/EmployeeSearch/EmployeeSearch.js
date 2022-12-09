@@ -9,8 +9,7 @@ const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
   const [searchField, setSearchField] = useState("");
   const [empolyeeSearch, setEmpolyeeSearch] = useState([]);
-  const [colors, setColors] = useState(false);
-  useEffect(() => {
+   useEffect(() => {
     getList();
 
   }, []);
@@ -24,13 +23,7 @@ function EmpolyeeSearch() {
     return d.username
   })
   const result = empolyeeSearch.filter((user) => user.username === searchField)
-
-  const color = () => {
-    setColors("blue")
-  }
-  const colorLight = () => {
-    setColors("")
-  }
+ 
   return (
     <> 
     <Grid
@@ -38,7 +31,7 @@ function EmpolyeeSearch() {
       direction="column"
       justifyContent="center"
       alignItems="center"
-      style={{backgroundColor:`${colors}`}}
+   
     >
       <Autocomplete
         disablePortal
@@ -63,8 +56,7 @@ function EmpolyeeSearch() {
         })}
       </div>}
     </Grid>
-    <button onClick={color}>Dark</button>
-    <button onClick={colorLight}>Light</button>
+     
     </>
   );
 }
