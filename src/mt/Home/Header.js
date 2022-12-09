@@ -9,8 +9,29 @@ import { connect } from "react-redux";
 const HeaderMT = ({ logout }) => {
   const navigate = useNavigate();
 
+  let  items = [
+      {
+        icon: "pi pi-th-large",
+        items: [
+          {
+            label: "Smart_CRM",
 
-  const items = [
+            command: () => navigate("/crm"),
+          },
+          {
+            label: "Smart_LMT",
+
+            command: () => navigate("/lmt"),
+          },
+
+          {
+            label: "PMT",
+
+            command: () => navigate("/pmt"),
+          },
+        ],
+      },
+    
     {
       label: " Consolidated Timesheet",
       command: () => navigate("/mt/consolidated"),
@@ -89,6 +110,9 @@ const HeaderMT = ({ logout }) => {
       ],
     },
   ]
+
+  
+
 
 
   const start = (

@@ -113,6 +113,11 @@ function Mangercompofftable({ user }) {
   }
 
   const postManagercompoffcommentApprove = id => {
+    if (!manager_comments) {
+      toast.showError("Please Enter the comment")
+    }
+    else
+    {
     const data = {
       manager_comment: manager_comments
     };
@@ -123,9 +128,14 @@ function Mangercompofftable({ user }) {
         getList();
         toast.showSuccess("Approved Succssfull");
       });
+    };
   };
 
   const postManagercompoffcommentReject = id => {
+    if (!manager_comments) {
+      toast.showError("Please Enter the comment")
+    }
+    else{
     const data = {
       manager_comment: manager_comments
     };
@@ -137,6 +147,7 @@ function Mangercompofftable({ user }) {
         getList();
         toast.showError("Rejeted Succssfull");
       });
+    };
   };
   const columns = [
     {

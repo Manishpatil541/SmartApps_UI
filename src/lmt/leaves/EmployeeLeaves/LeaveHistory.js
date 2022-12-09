@@ -76,7 +76,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "to_date",
-      width: 200,
+      width: 230,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -86,7 +86,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "leave_type_name",
-      width: 200,
+      width: 230,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -118,7 +118,7 @@ function LeaveHistory({ user }) {
 
     {
       field: "comment",
-      width: 170,
+      width: 210,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -190,7 +190,7 @@ function LeaveHistory({ user }) {
   return (
     <>
       <Fullday refresh={getList} />
-      <div style={{ position: "absolute", left: "200px", bottom: "614px" }}>
+      <div style={{ position: "relative", left: "190px", bottom: "37px ",display:"inline-block" }}>
         <HalfDay refresh={getList} />
       </div>
       <Box

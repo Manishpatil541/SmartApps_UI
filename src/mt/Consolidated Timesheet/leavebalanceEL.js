@@ -67,14 +67,14 @@ export default function LeaveBalanceEL() {
       // .catch((err) => console.log(err));
 
       leavebalanceELService
-      .getLeaveReport(`api/leave_application/leave-report/EL//?work_zone=${location}&employee_type=${employeetype}`)
+      .getLeaveReport(`api/leave_application/leave-report/EL/?work_zone=${location}&employee_type=${employeetype}`)
       .then((res) => setLeaveDates(res))
       .catch((err) => console.log(err));
   }, [location,employeetype]);
 
   useEffect(()=>{
     leavebalanceELService
-    .getLeaveReport(`api/leave_application/leave-report/EL//`)
+    .getLeaveReport(`api/leave_application/leave-report/EL/`)
     .then((res) => setLeaveBalane(res))
     .catch((err) => console.log(err));
   },[])

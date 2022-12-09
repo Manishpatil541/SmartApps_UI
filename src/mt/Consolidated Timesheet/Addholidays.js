@@ -41,15 +41,16 @@ function Addholiday({ user }) {
         .catch((err) => console.error(err));
     }
   }, [user]);
- 
+
+
   let userRole = profileDetail.role
 
   useEffect(() => {
     getProfile();
-}, [getProfile]);
+  }, [getProfile]);
 
 
-  const getList = () => {
+  function getList ()  {
     addholidayservice
       .getHolidayDetails("api/holiday/")
       .then((res) => setLeaveDetails(res))
@@ -79,21 +80,23 @@ function Addholiday({ user }) {
   });
 
 
- 
-  let newDate = moment(formik.values.fromdate).format("YYYY-MM-DD");
+  let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
     location: { choices: [] },
   });
 
+
   const onSubmitHandle = () => {
     formik.handleSubmit();
+    console.log(formik.touched)
     const data = {
       date: newDate,
-      holiday:formik.values.holiday,
-      location: formik.values.location,
+      holiday: formik.values.holiday,
+      location: formik.values.location ? formik.values.location : 0
       // comment: comment,
     };
+
     addholidayservice
       .postHolidayDetails(data)
       .then((_) => {
@@ -105,7 +108,7 @@ function Addholiday({ user }) {
       });
     // navigate("/lmt/createleaves");
   };
-
+  
   const getOptions = () => {
     addholidayservice
       .getHolidayOptions()
@@ -123,115 +126,116 @@ function Addholiday({ user }) {
     addholidayservice.deleteHolidays(id);
     getList();
   };
+
   return (
     <div>
 
       {
         userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
-          
-      
-      <Card
-        sx={{
-          boxShadow: "5px 10px 18px #888888",
-          width: "40%",
-          position: "relative",
-          left: "580px",
-          top: '50px'
-        }}
-      >
-        <Box
-          component="form" //#f3e5f5
-          sx={{
-            "& > :not(style)": {
-              m: 0,
-              width: "96%",
-              marginLeft: "1ch",
-              marginTop: "1ch",
-            },
-          }}
-        >
-          <Chip
-            label="Add holidays"
-            variant="outlined"
-            style={{
-              marginLeft: "25%",
-              width: "340px",
-              //   marginTop:"60px",
-              fontSize: "20px",
-              fontWeight: "600",
+          <Card
+            sx={{
+              boxShadow: "5px 10px 18px #888888",
+              width: "40%",
+              position: "relative",
+              left: "580px",
+              top: '50px'
             }}
-          />
+          >
+            <Box
+              component="form" //#f3e5f5
+              sx={{
+                "& > :not(style)": {
+                  m: 0,
+                  width: "96%",
+                  marginLeft: "1ch",
+                  marginTop: "1ch",
+                },
+              }}
+            >
+              <Chip
+                label="Add holidays"
+                variant="outlined"
+                style={{
+                  marginLeft: "25%",
+                  width: "340px",
+                  //   marginTop:"60px",
+                  fontSize: "20px",
+                  fontWeight: "600",
+                }}
+              />
 
-          <Typography>From Date</Typography>
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              name="fromDate"
-              label="Form Date"
-              value={formik.values.fromDate}
-              onChange={(value) =>
-                formik.handleChange({
-                  target: { name: "fromDate", value: value },
-                })
-              }
-              renderInput={(params) => <TextField size="small" {...params} />}
-              required
-            />
-          </LocalizationProvider>
-          {formik.errors.fromDate ? <p style={{ color: "red" }}>
+              <Typography>From Date</Typography>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  name="fromDate"
+                  label="Form Date"
+                  value={formik.values.fromDate}
+                  onChange={(value) =>
+                    formik.handleChange({
+                      target: { name: "fromDate", value: value },
+                    })
+                  }
+                  onBlur={formik.handleBlur}
+                  renderInput={(params) => <TextField size="small" {...params} />}
+                  required
+                />
+              </LocalizationProvider>
+              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
                 {formik.errors.fromDate}</p> : null}
 
-          {/* <Typography>Select Type</Typography> */}
-          <TextField
-            label="holiday"
-            name="holiday"
-            value={formik.values.holiday}
-            onChange={formik.handleChange}
-          />
-          {formik.errors.holiday ? <p style={{ color: "red" }}>
+              {/* <Typography>Select Type</Typography> */}
+              <TextField
+                label="holiday"
+                name="holiday"
+                value={formik.values.holiday}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.holiday && formik.errors.holiday ? <p style={{ color: "red" }}>
                 {formik.errors.holiday}</p> : null}
 
-          <Typography>Location</Typography>
-          <Select
-            sx={{ fullWidth: true }}
-            variant="outlined"
-            size="small"
-            name="location"
-            label="Location"
-            value={formik.values.location}
-            onChange={formik.handleChange}
-            required
-          >
-            {options.location.choices.map((name) => (
-              <MenuItem key={name.value} value={name.value}>
-                {name.display_name}
-              </MenuItem>
-            ))}
-          </Select>
-          {formik.errors.location ? <p style={{ color: "red" }}>
+              <Typography>Location</Typography>
+              <Select
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                name="location"
+                label="Location"
+                value={formik.values.location}
+                onChange={formik.handleChange}
+                required
+              >
+                {options.location.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+              {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
                 {formik.errors.location}</p> : null}
 
-        
-         <div>
-          <Button
-            variant="outlined"
-            onClick={onSubmitHandle}
-            style={{
-              backgroundColor: "#20ad96",
-              color: "white",
-              position: "relative",
-              left: "295px",
-              width: "160px",
-              bottom:'4px'
-            }}
-          >
-            Add Holiday
-          </Button>
-          </div>
-        </Box>
-      </Card>:''}
+
+              <div>
+                <Button
+                  variant="outlined"
+                  onClick={onSubmitHandle}
+                  style={{
+                    backgroundColor: "#20ad96",
+                    color: "white",
+                    position: "relative",
+                    left: "295px",
+                    width: "160px",
+                    bottom: '4px'
+                  }}
+                >
+                  Add Holiday
+                </Button>
+              </div>
+            </Box>
+          </Card> : ''}
       <Box
         sx={{
           width: "100%",
@@ -270,32 +274,34 @@ function Addholiday({ user }) {
                 >
                   Location
                 </TableCell>
-                {/* <TableCell
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
-                  Select
-                </TableCell> */}
+                {userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+                  <TableCell
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                  >
+                    Select
+                  </TableCell> : ''}
               </TableRow>
             </TableHead>
             <TableBody>
-              {Leavedetails.map((Leavedetail,index) => {
+              {Leavedetails.map((Leavedetail, index) => {
                 return (
                   <TableRow>
-                    <TableCell align="center">{index+1}</TableCell>
+                    <TableCell align="center">{index + 1}</TableCell>
                     <TableCell align="center">{Leavedetail.holiday}</TableCell>
                     <TableCell align="center">{Leavedetail.date}</TableCell>
                     <TableCell align="center">{Leavedetail.location}</TableCell>
-                    {/* <TableCell align="center">
-                      <Button
-                        variant="outlined"
-                        color="error"
-                        onClick={() => deleteRow(Leavedetail.id)}
-                      >
-                        Delete
-                      </Button>
-                    </TableCell> */}
-                    
+                    {userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+                      <TableCell align="center">
+                        <Button
+                          variant="outlined"
+                          color="error"
+                          onClick={() => deleteRow(Leavedetail.id)}
+                        >
+                          Delete
+                        </Button>
+                      </TableCell> : ''}
+
                   </TableRow>
                 );
               })}

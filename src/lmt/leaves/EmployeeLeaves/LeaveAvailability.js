@@ -36,7 +36,7 @@ function LeaveAvailability({ user }) {
     {
       field: "financial_year_year",
       // headerName: "Leave Duration",
-      width: 280,
+      width: 300,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -60,7 +60,7 @@ function LeaveAvailability({ user }) {
     },
     {
       field: "carry_forwarded_leaves",
-      width: 240,
+      width: 280,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -72,7 +72,7 @@ function LeaveAvailability({ user }) {
     },
     {
       field: "availed_leaves",
-      width: 190,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",

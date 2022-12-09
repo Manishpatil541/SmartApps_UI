@@ -111,32 +111,43 @@ function Approvalleave({ user }) {
       [e.target.name]: e.target.value,
     });
   };
-  const postManagercompoffcommentApprove = (id) => {
-    const data = {
-      manager_comment: manager_comment,
-    };
+  const patchLeaveApprovalApprove = (id) => {
 
-    leaveService
-      .patchManagerLeavecomment(id, data, "approve_leave")
-      .then((_) => {
-        setcomment("");
-        getList();
-        toast.showSuccess("Approved Succssfull");
-      });
+    if (!manager_comment) {
+      toast.showError("Please Enter the comment")
+    }
+    else {
+      const data = {
+        manager_comment: manager_comment,
+      };
+
+      leaveService
+        .patchManagerLeavecomment(id, data, "approve_leave")
+        .then((_) => {
+          setcomment("");
+          getList();
+          toast.showSuccess("Approved Succssfull");
+        });
+    };
   };
 
-  const postManagercompoffcommentReject = (id) => {
-    const data = {
-      manager_comment: manager_comment,
-    };
+  const patchLeaveApprovalRejecet = (id) => {
+    if (!manager_comment) {
+      toast.showError("Please Enter the comment")
+    }
+    else {
+      const data = {
+        manager_comment: manager_comment,
+      };
 
-    leaveService
-      .patchManagerLeavecomment(id, data, "reject_leave")
-      .then((_) => {
-        setcomment("");
-        getList();
-        toast.showError("Rejeted Succssfull");
-      });
+      leaveService
+        .patchManagerLeavecomment(id, data, "reject_leave")
+        .then((_) => {
+          setcomment("");
+          getList();
+          toast.showError("Rejeted Succssfull");
+        });
+    };
   };
 
   const columns = [
@@ -226,7 +237,7 @@ function Approvalleave({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Leave Avail"}</strong>
+        <strong className={classes.tablehead}>{"Leaves Available"}</strong>
       ),
 
       renderCell: (params) => {
@@ -296,13 +307,11 @@ function Approvalleave({ user }) {
       renderCell: (cellvalues) => {
         const value = cellvalues.row.leave_status;
         const id = cellvalues.row.id;
-
-        console.log("id",id)
         if (value === "Requested") {
           return (
             <>
               <Button
-                onClick={() => postManagercompoffcommentApprove(id)}
+                onClick={() => patchLeaveApprovalApprove(id)}
                 sx={{ position: "relative", right: "5px" }}
                 value={Approved}
                 variant="contained"
@@ -312,7 +321,7 @@ function Approvalleave({ user }) {
                 Approve
               </Button>
               <Button
-                onClick={() => postManagercompoffcommentReject(id)}
+                onClick={() => patchLeaveApprovalRejecet(id)}
                 value={Rejeted}
                 variant="contained"
                 color="error"
@@ -330,7 +339,7 @@ function Approvalleave({ user }) {
               variant="outlined"
               sx={{ border: "1px solid green", color: "green" }}
             />
-          
+
           );
         }
         if (value === "Rejected") {
@@ -342,7 +351,7 @@ function Approvalleave({ user }) {
             />
           );
         }
-        if (value === "Canceled") {
+        if (value === "Cancelled") {
           return (
             <Chip
               label="Cancelled"
@@ -360,19 +369,19 @@ function Approvalleave({ user }) {
       <div className={styles.boxShadow}>
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee"  sx={{ height: "56px", bottom: "4px" }}>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
             {profileDetails.map((name) => (
               <MenuItem key={name.id} value={name.username}>
                 {name.username}
               </MenuItem>
             ))}
           </Select>
-        
+
         </FormControl>
 
         <FormControl sx={{ minWidth: 170, }}   >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues}label="Status"  sx={{ height: "56px", }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", }}>
             {options.leave_status.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
@@ -443,7 +452,7 @@ function Approvalleave({ user }) {
           pageSize={10}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
-          // checkboxSelection
+        // checkboxSelection
         />
       </Box>
     </div>
