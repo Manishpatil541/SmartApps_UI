@@ -23,9 +23,7 @@ import { UserDetailPage } from "./users";
 import AssignLeave from "./Consolidated Timesheet/AssignLeave";
 import LeaveBalanceReport from "./Consolidated Timesheet/leavebalancereport";
 import LeaveBalanceEL from "./Consolidated Timesheet/leavebalanceEL";
-import ConvetEmployee from "./Consolidated Timesheet/ConvetEmployee";
-// import EditUser from "./users/edituser";
-// import { UserDetailPage } from "./users";
+import ConvertEmployee from "./Consolidated Timesheet/convertemployee";
 
 function Mtapp() {
   return (
@@ -52,10 +50,7 @@ function Mtapp() {
           <Route path="adduser" element={<AddUser />} />
           <Route path="assignleave" element={<AssignLeave />} />
           <Route path="leavebalanceEL" element={<LeaveBalanceEL />} />
-          <Route path="convetEmployee" element={<ConvetEmployee />} />
-          {/* <Route path="adduser" element={<AddUser />} /> */}
-          {/* <Route path=":profileId" element={<UserDetailPage />} /> */}
-
+          <Route path="convetEmployee" element={<ConvertEmployee />} />
         </Route>
       </Routes>
     </ScopedCssBaseline>

@@ -63,14 +63,14 @@ getHolidayOptions = () => {
       .then((res) => res.data);
   };
 
-  getLeaveReport = data => {
-    return axios.get("/api/leave_application/leave-report/", data).then(res => {
-      return res.data;
-    });
-};
+//   getLeaveReport = data => {
+//     return axios.get("/api/leave_application/leave-report/", data).then(res => {
+//       return res.data;
+//     });
+// };
 
 deleteHolidays = (id) => {
-  return axios.delete(`/api/holiday/${id}`)
+  return axios.delete(`/api/holiday/${id}/`)
 }
 
 getEntryHours = (dates) => {
@@ -98,11 +98,11 @@ getLeavebalanceOptions = () => {
   });
 };
 
-postConfrimTrainee = (data,id) => {
-  return axios.put(`api/Trainee_confirm/${id}/`, data).then((res) => {
-    return res.data;
-  });
-};
+// postConfrimTrainee = (data,id) => {
+//   return axios.put(`api/Trainee_confirm/${id}/`, data).then((res) => {
+//     return res.data;
+//   });
+// };
 
 getConfrimTrainee = (data) => {
   return axios.get("api/Trainee_confirm/", data).then((res) => {
@@ -114,6 +114,22 @@ getConfrimTrainee = (data) => {
   getProfileDetails = (user) => {
     return axios.get(`api/profile/${user.id}`).then((res) => res.data);
   }
+
+  getConfirmEmployee = (data) => {
+    return axios.get("api/convert_employee/", data).then((res) => {
+      return res.data;
+    });
+  };
+
+  patchConfirmEmployee = (data,id) => {
+    return axios
+      .patch(`api/convert_employee/${id}/`, data)
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+
   getAssignLeaveOptions = () => {
     return axios
       .options("api/leave_application/assign-leave/")
@@ -133,8 +149,8 @@ getConfrimTrainee = (data) => {
       return res.data;
     });
   };
-  postConvertEmployee = (data) => {
-    return axios.post(`api/convert_employee/`, data).then((res) => {
+  postConvertEmployee = (data,id) => {
+    return axios.patch(`api/convert_employee/${id}/`, data).then((res) => {
       return res.data;
     });
   };

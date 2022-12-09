@@ -207,10 +207,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
 
   const onSubmitHandle = () => {
     convertDate();
-
-
     const isOnHoliday = holidayDate.some(date => date === newDate);
-
     let isvalid = true;
     if (validateForm()) {
 
