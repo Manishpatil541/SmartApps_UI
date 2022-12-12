@@ -5,6 +5,9 @@ import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Holiday from './holiday';
+import Europe from './Europe';
+import UK from './uk';
+import US from './us';
  
 
 function TabPanel(props) {
@@ -62,13 +65,14 @@ export default function India() {
         {/* <Addholiday/> */}
       </TabPanel>
       <TabPanel value={value} index={1}>
-        Europe
+        <Europe/>
+
       </TabPanel>
       <TabPanel value={value} index={2}>
-        US
+       <US/>
       </TabPanel>
       <TabPanel value={value} index={3}>
-        UK
+        <UK/>
       </TabPanel>
     </Box>
   );

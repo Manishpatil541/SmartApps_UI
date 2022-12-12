@@ -35,7 +35,8 @@ export default function Holiday() {
   let comingyear = currentyear + 1;
 
 
-  const result = Leavedetails.filter((data) => {
+  const location  = Leavedetails.filter((d)=>d.location==="India")
+  const result = location.filter((data) => {
     let dates = data.date.substr(0, 4);
     if (dates == currentyear) {
       return {
@@ -44,7 +45,8 @@ export default function Holiday() {
     }
 
   })
-  const result1 = Leavedetails.filter((data) => {
+ 
+  const result1 = location.filter((data) => {
     let dates = data.date.substr(0, 4);
     if (dates == previousyear) {
       return {
