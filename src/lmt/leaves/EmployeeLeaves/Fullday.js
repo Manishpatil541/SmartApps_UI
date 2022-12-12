@@ -111,7 +111,6 @@ export default function Fullday({ refresh }) {
       fromDate: Yup.string().required("From Date is required").nullable(true),
       toDate: Yup.string().required("To Date is required").nullable(true),
       comment: Yup.string()
-        .max(16, "must be 16 characters")
         .required("Comment is required"),
     }),
   });
@@ -245,7 +244,7 @@ export default function Fullday({ refresh }) {
     toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
 
   }
-   const handleClickOpen = () => {
+  const handleClickOpen = () => {
     setOpen(true);
   };
   const handleClickClose = () => {

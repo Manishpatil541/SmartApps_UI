@@ -2,7 +2,7 @@ import React, { useState, useContext } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
-import {   DialogTitle,   Dialog } from "@mui/material";
+import { DialogTitle, Dialog } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled } from "@mui/material";
@@ -69,7 +69,6 @@ export default function InOuttime({ refresh }) {
       intime: Yup.string().required("InTime   is required").nullable(true),
       outtime: Yup.string().required("OutTime is required").nullable(true),
       comment: Yup.string()
-        .max(16, "must be 16 characters")
         .required("Comment is required"),
     }),
   });
@@ -81,25 +80,25 @@ export default function InOuttime({ refresh }) {
   };
 
   const onSubmitHandle = () => {
-    formik.handleSubmit() 
-      const data = {
-        intime: formik.values.intime,
-        outtime: formik.values.intime,
-        swipe_type: swipe_type,
-        user_comment: formik.values.comment
-      };
-      forgotSwipeSevice
-        .postInOuttime(data)
-        .then(_ => {
-          setOpen("");
-          refresh();
-          formik.resetForm();
-          toast.showSuccess("In and Out Applied Succssfully");
-        })
-        .catch(err => {
-          console.error(err);
-        });
-    
+    formik.handleSubmit()
+    const data = {
+      intime: formik.values.intime,
+      outtime: formik.values.intime,
+      swipe_type: swipe_type,
+      user_comment: formik.values.comment
+    };
+    forgotSwipeSevice
+      .postInOuttime(data)
+      .then(_ => {
+        setOpen("");
+        refresh();
+        formik.resetForm();
+        toast.showSuccess("In and Out Applied Succssfully");
+      })
+      .catch(err => {
+        console.error(err);
+      });
+
   };
   const handleClickClose = () => {
     setOpen(false);
@@ -124,7 +123,7 @@ export default function InOuttime({ refresh }) {
               }
             }}
           >
-            <Chip label="IN-OUT TIME" className="chip" sx={{fontSize:"20px"}} />
+            <Chip label="IN-OUT TIME" className="chip" sx={{ fontSize: "20px" }} />
             <Typography>IN-TIME</Typography>
 
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -141,7 +140,7 @@ export default function InOuttime({ refresh }) {
                   })
                 }
                 renderInput={params => (
-                  <TextField   size="small" {...params} />
+                  <TextField size="small" {...params} />
                 )}
                 required
               />
@@ -165,7 +164,7 @@ export default function InOuttime({ refresh }) {
                   })
                 }
                 renderInput={params => (
-                  <TextField   size="small" {...params} />
+                  <TextField size="small" {...params} />
                 )}
                 required
               />

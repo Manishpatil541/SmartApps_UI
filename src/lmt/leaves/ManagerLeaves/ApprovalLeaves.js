@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { TextField, Box, Button, InputLabel, Typography, Chip } from "@mui/material";
 import LeaveService from "../leaveservice";
 import { ToastContext } from "../../../providers/ToastProvider";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar, GridToolbarColumnsButton, GridToolbarContainer, GridToolbarDensitySelector, GridToolbarExport, GridToolbarFilterButton } from "@mui/x-data-grid";
 import classes from "../../home/Home.module.css";
 import FormControl from "@mui/material/FormControl";
 import MenuItem from "@mui/material/MenuItem";
@@ -75,6 +75,8 @@ function Approvalleave({ user }) {
         .catch((err) => console.error(err));
   }, []);
 
+
+  console.log(profileDetails)
   const a = profileDetails.filter(
     (d) =>
       d.username === formValues.employee ||
@@ -364,6 +366,20 @@ function Approvalleave({ user }) {
     },
   ];
 
+
+  function CustomToolbar() {
+    return (
+      <GridToolbarContainer>
+        <GridToolbarDensitySelector />
+        <GridToolbarColumnsButton />
+        <GridToolbarFilterButton />
+        <GridToolbarExport csvOptions={{
+          fileName: 'ApprovalLeaves',
+          getro:"E:\Leaves_manager"
+        }} />
+      </GridToolbarContainer>
+    );
+  }
   return (
     <div>
       <div className={styles.boxShadow}>
@@ -451,9 +467,12 @@ function Approvalleave({ user }) {
           columns={columns}
           pageSize={10}
           rowsPerPageOptions={[5]}
-          components={{ Toolbar: GridToolbar }}
+          components={{ Toolbar: CustomToolbar }}
+
         // checkboxSelection
         />
+
+
       </Box>
     </div>
   );
