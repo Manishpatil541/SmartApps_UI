@@ -2,9 +2,13 @@ import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom";
 import { InputText } from "primereact/inputtext";
 import { Button } from "primereact/button";
+import { Checkbox } from "primereact/checkbox";
 import { Dropdown } from "primereact/dropdown";
 import Avatar, { Edit } from "../../profile/Avatar";
 import { ToastContext } from "../../providers/ToastProvider"
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Box from '@mui/material/Box';
+import Grid from '@mui/material/Grid';
 import UserService from "./userservice";
 
 const userservice = new UserService();
@@ -619,6 +623,7 @@ function EditUser() {
                             name="date_of_joining"
                             value={profileDetails.date_of_joining || ""}
                             onChange={(e) => handleOnChange(e)}
+                            type="date"
                         // disabled={disabled}
                         />
                     </div>
@@ -633,6 +638,7 @@ function EditUser() {
                             name="date_of_confirmation"
                             value={profileDetails.date_of_confirmation || ""}
                             onChange={(e) => handleOnChange(e)}
+                            type="date"
                         // disabled={disabled}
                         />
                     </div>
@@ -740,6 +746,7 @@ function EditUser() {
                             name="date_of_birth"
                             value={profileDetails.date_of_birth || ""}
                             onChange={(e) => handleOnChange(e)}
+                            type="date"
                         // disabled={disabled}
                         />
                     </div>
@@ -926,6 +933,45 @@ function EditUser() {
                     </div>
                 </div>
             </div>
+            {/* <Box sx={{ flexGrow: 1 }}>
+                <Grid columns={16}>
+                    <Grid item xs={8}>
+                        <FormControlLabel
+                            style={{
+
+                                marginLeft: 100,
+                                marginTop: 10,
+                                paddingRight: 200,
+                            }}
+                            control={<Checkbox
+                                defaultUnChecked
+                                value={profileDetails.is_admin}
+                                onChange={(e) => handleOnChange(e)} />} label="Is Admin" />
+                        <FormControlLabel
+                            style={{
+
+                                marginLeft: 100,
+                                marginTop: 10,
+                                paddingRight: 200,
+                            }}
+                            control={<Checkbox
+                                defaultChecked
+                                value={profileDetails.is_active}
+                                onChange={(e) => handleOnChange(e)} />} label="Is Active" />
+                        <FormControlLabel
+                            style={{
+
+                                marginLeft: 100,
+                                marginTop: 10,
+                                paddingRight: 200,
+                            }}
+                            control={<Checkbox
+                                defaultUnChecked
+                                value={profileDetails.is_staff}
+                                onChange={(e) => handleOnChange(e)} />} label="Is Staff" />
+                    </Grid>
+                </Grid>
+            </Box> */}
             {/* ############################## */}
             <h5 style={{ paddingTop: "40px" }}>Family Information</h5>
             <hr></hr>

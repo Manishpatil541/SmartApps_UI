@@ -186,7 +186,7 @@ const ProfileDetail = ({ user }) => {
                   value={profileDetail.language || ""}
                   onChange={(e) => handleOnChange(e)}
                   type="text"
-                  disabled
+                // disabled
                 />
               </div>
             </div>
@@ -370,7 +370,7 @@ const ProfileDetail = ({ user }) => {
               name="other_email_id"
               value={profileDetail.other_email_id || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -384,7 +384,7 @@ const ProfileDetail = ({ user }) => {
               name="office_phone"
               value={profileDetail.office_phone || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -394,11 +394,11 @@ const ProfileDetail = ({ user }) => {
               <p>Home Phone</p>
             </span>
             <InputText
-              placeholder="Office Phone"
+              placeholder="Home Phone"
               name="office_phone"
               value={profileDetail.home_phone || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -414,7 +414,7 @@ const ProfileDetail = ({ user }) => {
               name="mobile_phone"
               value={profileDetail.mobile_phone || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -424,11 +424,11 @@ const ProfileDetail = ({ user }) => {
               <p>Secondary Phone</p>
             </span>
             <InputText
-              placeholder="Home Phone"
+              placeholder="Secondary Phone"
               name="secondary_phone"
               value={profileDetail.secondary_phone || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -442,7 +442,7 @@ const ProfileDetail = ({ user }) => {
               name="fax"
               value={profileDetail.fax || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -471,94 +471,6 @@ const ProfileDetail = ({ user }) => {
               placeholder="Employee ID"
               name="employee_id"
               value={profileDetail.employee_id || ""}
-              onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
-            />
-          </div>
-        </div>
-        <div className="col-12 md:col-4">
-          <div className="p-inputgroup">
-            <span className="p-inputgroup-addon">
-              <p>Secondary Email</p>
-            </span>
-            <InputText
-              placeholder="Secondary Email"
-              name="secondary_email_id"
-              value={profileDetail.secondary_email_id || ""}
-              onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
-            />
-          </div>
-        </div>
-      </div>
-      <div className="grid p-fluid">
-        <div className="col-12 md:col-4">
-          <div className="p-inputgroup">
-            <span className="p-inputgroup-addon">
-              <p> Other Email </p>
-            </span>
-            <InputText
-              placeholder="Other Email"
-              name="other_email_id"
-              value={profileDetail.other_email_id || ""}
-              onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
-            />
-          </div>
-        </div>
-        <div className="col-12 md:col-4">
-          <div className="p-inputgroup">
-            <span className="p-inputgroup-addon">
-              <p>Home Phone</p>
-            </span>
-            <InputText
-              placeholder="Home Phone"
-              name="home_phone"
-              value={profileDetail.home_phone || ""}
-              onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
-            />
-          </div>
-        </div>
-        <div className="col-12 md:col-4">
-          <div className="p-inputgroup">
-            <span className="p-inputgroup-addon">
-              <p>Office Phone</p>
-            </span>
-            <InputText
-              placeholder="Office Phone"
-              name="office_phone"
-              value={profileDetail.office_phone || ""}
-              onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
-            />
-          </div>
-        </div>
-      </div>
-      <div className="grid p-fluid">
-        <div className="col-12 md:col-4">
-          <div className="p-inputgroup">
-            <span className="p-inputgroup-addon">
-              <p> Mobile Phone </p>
-            </span>
-            <InputText
-              placeholder="Mobile"
-              name="mobile_phone"
-              value={profileDetail.mobile_phone || ""}
-              onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
-            />
-          </div>
-        </div>
-        <div className="col-12 md:col-4">
-          <div className="p-inputgroup">
-            <span className="p-inputgroup-addon">
-              <p>Secondary Phone</p>
-            </span>
-            <InputText
-              placeholder="Secondary Phone"
-              name="secondary_phone"
-              value={profileDetail.secondary_phone || ""}
               onChange={(e) => handleOnChange(e)}
               disabled={disabled}
             />
@@ -662,7 +574,7 @@ const ProfileDetail = ({ user }) => {
               name="employee_personal_email"
               value={profileDetail.employee_personal_email || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -678,7 +590,7 @@ const ProfileDetail = ({ user }) => {
               name="employee_linkedin_id"
               value={profileDetail.employee_linkedin_id || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -722,7 +634,7 @@ const ProfileDetail = ({ user }) => {
               name="passport_number"
               value={profileDetail.passport_number || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -736,7 +648,8 @@ const ProfileDetail = ({ user }) => {
               name="passport_validity"
               value={profileDetail.passport_validity || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+              type="date"
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -750,7 +663,7 @@ const ProfileDetail = ({ user }) => {
               name="valid_VISA"
               value={profileDetail.valid_VISA || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -766,7 +679,7 @@ const ProfileDetail = ({ user }) => {
               name="pan_number"
               value={profileDetail.pan_number || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -780,7 +693,7 @@ const ProfileDetail = ({ user }) => {
               name="uan_number"
               value={profileDetail.uan_number || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -794,7 +707,7 @@ const ProfileDetail = ({ user }) => {
               name="aadhar_number"
               value={profileDetail.aadhar_number || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -824,7 +737,7 @@ const ProfileDetail = ({ user }) => {
               name="bank_account_number"
               value={profileDetail.bank_account_number || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -838,7 +751,7 @@ const ProfileDetail = ({ user }) => {
               name="bank_branch_and_address"
               value={profileDetail.bank_branch_and_address || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -854,7 +767,7 @@ const ProfileDetail = ({ user }) => {
               name="blood_group"
               value={profileDetail.blood_group || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -868,7 +781,7 @@ const ProfileDetail = ({ user }) => {
               name="employee_pf"
               value={profileDetail.employee_pf || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div> <hr></hr>
@@ -882,7 +795,7 @@ const ProfileDetail = ({ user }) => {
               name="employee_esi"
               value={profileDetail.employee_esi || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -901,7 +814,7 @@ const ProfileDetail = ({ user }) => {
               name="fathers_name"
               value={profileDetail.fathers_name || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -915,7 +828,8 @@ const ProfileDetail = ({ user }) => {
               name="fathers_dob"
               value={profileDetail.fathers_dob || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+              type="date"
+            // disabled={disabled}
             />
           </div>
         </div> <hr></hr>
@@ -929,7 +843,7 @@ const ProfileDetail = ({ user }) => {
               name="mothers_name"
               value={profileDetail.mothers_name || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -945,7 +859,8 @@ const ProfileDetail = ({ user }) => {
               name="mothers_dob"
               value={profileDetail.mothers_dob || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+              type="date"
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -959,7 +874,7 @@ const ProfileDetail = ({ user }) => {
               name="name_of_nominee_01"
               value={profileDetail.name_of_nominee_01 || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -973,7 +888,7 @@ const ProfileDetail = ({ user }) => {
               name="nominee_01_dob"
               value={profileDetail.nominee_01_dob || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -989,7 +904,7 @@ const ProfileDetail = ({ user }) => {
               name="relationship_of_nominee_01"
               value={profileDetail.relationship_of_nominee_01 || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1003,7 +918,7 @@ const ProfileDetail = ({ user }) => {
               name="name_of_nominee_02"
               value={profileDetail.name_of_nominee_02 || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1017,7 +932,7 @@ const ProfileDetail = ({ user }) => {
               name="nominee_02_dob"
               value={profileDetail.nominee_02_dob || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1033,7 +948,7 @@ const ProfileDetail = ({ user }) => {
               name="relationship_of_nominee_02"
               value={profileDetail.relationship_of_nominee_02 || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1047,7 +962,7 @@ const ProfileDetail = ({ user }) => {
               name="friends_relative_3_names_company_working_mobno"
               value={profileDetail.friends_relative_3_names_company_working_mobno || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1066,7 +981,7 @@ const ProfileDetail = ({ user }) => {
               name="present_address"
               value={profileDetail.present_address || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1080,7 +995,7 @@ const ProfileDetail = ({ user }) => {
               name="permanent_address"
               value={profileDetail.permanent_address || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div> <hr></hr>
@@ -1094,7 +1009,7 @@ const ProfileDetail = ({ user }) => {
               name="contact_number"
               value={profileDetail.contact_number || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1110,7 +1025,7 @@ const ProfileDetail = ({ user }) => {
               name="street"
               value={profileDetail.street || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1124,7 +1039,7 @@ const ProfileDetail = ({ user }) => {
               name="region"
               value={profileDetail.region || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1138,7 +1053,7 @@ const ProfileDetail = ({ user }) => {
               name="state"
               value={profileDetail.state || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1154,7 +1069,7 @@ const ProfileDetail = ({ user }) => {
               name="country"
               value={profileDetail.country || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1168,7 +1083,7 @@ const ProfileDetail = ({ user }) => {
               name="postal_code"
               value={profileDetail.postal_code || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1187,7 +1102,7 @@ const ProfileDetail = ({ user }) => {
               name="emmergency_contact_number_01"
               value={profileDetail.emmergency_contact_number_01 || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1201,7 +1116,7 @@ const ProfileDetail = ({ user }) => {
               name="emmergency_contact_number_01_name"
               value={profileDetail.emmergency_contact_number_01_name || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div> <hr></hr>
@@ -1215,7 +1130,7 @@ const ProfileDetail = ({ user }) => {
               name="emmergency_contact_number_01_relation"
               value={profileDetail.emmergency_contact_number_01_relation || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1231,7 +1146,7 @@ const ProfileDetail = ({ user }) => {
               name="emmergency_contact_number_02"
               value={profileDetail.emmergency_contact_number_02 || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1245,7 +1160,7 @@ const ProfileDetail = ({ user }) => {
               name="emmergency_contact_number_02_name"
               value={profileDetail.emmergency_contact_number_02_name || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1259,7 +1174,7 @@ const ProfileDetail = ({ user }) => {
               name="emmergency_contact_number_02_relation"
               value={profileDetail.emmergency_contact_number_02_relation || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1278,7 +1193,7 @@ const ProfileDetail = ({ user }) => {
               name="total_year_of_experiance"
               value={profileDetail.total_year_of_experiance || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1292,7 +1207,7 @@ const ProfileDetail = ({ user }) => {
               name="relevant_domine_experiance"
               value={profileDetail.relevant_domine_experiance || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div> <hr></hr>
@@ -1306,7 +1221,7 @@ const ProfileDetail = ({ user }) => {
               name="professional_quelification"
               value={profileDetail.professional_quelification || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
@@ -1322,7 +1237,7 @@ const ProfileDetail = ({ user }) => {
               name="present_work_experiance"
               value={profileDetail.present_work_experiance || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+            // disabled={disabled}
             />
           </div>
         </div>
