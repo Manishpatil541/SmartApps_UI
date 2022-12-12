@@ -5,11 +5,226 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
+import { UserContext } from "../../providers/UserProvider";
 
-const HeaderMT = ({ logout }) => {
+const HeaderMT = ({ logout,isAuthenticated }) => {
   const navigate = useNavigate();
+  const users = useContext(UserContext);
+  let items;
 
-  let  items = [
+  if (users.hasPermission(["Employee"]) && isAuthenticated) {
+    items = [
+      {
+        icon: "pi pi-th-large",
+        items: [
+          {
+            label: "Smart_CRM",
+
+            command: () => navigate("/crm"),
+          },
+          {
+            label: "Smart_LMT",
+
+            command: () => navigate("/lmt"),
+          },
+
+          {
+            label: "PMT",
+
+            command: () => navigate("/pmt"),
+          },
+        ],
+      },
+
+    {
+      label: "Holidays",
+      command: () => navigate("/mt/addholiday"),
+    },
+    {
+      label: "Pay Slip",
+      command: () => navigate("/mt/payslip"),
+    },
+
+    {
+      label: "Policy",
+      command: () => navigate("/mt/policy"),
+    },
+
+    {
+      label: "Profile",
+      items: [
+        {
+          label: "Profile",
+          icon: "pi pi-user",
+          command: () => navigate("/user-profile/*"),
+        },
+        {
+          label: "Change Password",
+          icon: "pi pi-key",
+          command: () => navigate("/change_password"),
+        },
+        {
+          label: "Log Out",
+          icon: "pi pi-power-off",
+          command: () => logout("/login"),
+        },
+
+      ],
+    },
+  ]
+  }
+  else if (users.hasPermission(["Manager"]) && isAuthenticated) {
+    items = [
+      {
+        icon: "pi pi-th-large",
+        items: [
+          {
+            label: "Smart_CRM",
+
+            command: () => navigate("/crm"),
+          },
+          {
+            label: "Smart_LMT",
+
+            command: () => navigate("/lmt"),
+          },
+
+          {
+            label: "PMT",
+
+            command: () => navigate("/pmt"),
+          },
+        ],
+      },
+    
+
+    {
+      label: "Holidays",
+      command: () => navigate("/mt/addholiday"),
+    },
+
+    {
+
+      label: "Confirm Trainee ",
+      command: () => navigate("/mt/confirmTrainee"),
+    },
+    {
+      label: "Pay Slip",
+      command: () => navigate("/mt/payslip"),
+    },
+
+    {
+      label: "Policy",
+      command: () => navigate("/mt/policy"),
+    },
+
+    {
+      label: "Profile",
+      items: [
+        {
+          label: "Profile",
+          icon: "pi pi-user",
+          command: () => navigate("/user-profile/*"),
+        },
+        {
+          label: "Change Password",
+          icon: "pi pi-key",
+          command: () => navigate("/change_password"),
+        },
+        {
+          label: "Log Out",
+          icon: "pi pi-power-off",
+          command: () => logout("/login"),
+        },
+
+      ],
+    },
+  ]
+  }
+
+  else if (users.hasPermission(["HR"]) && isAuthenticated) {
+    items = [
+      {
+        icon: "pi pi-th-large",
+        items: [
+          {
+            label: "Smart_CRM",
+
+            command: () => navigate("/crm"),
+          },
+          {
+            label: "Smart_LMT",
+
+            command: () => navigate("/lmt"),
+          },
+
+          {
+            label: "PMT",
+
+            command: () => navigate("/pmt"),
+          },
+        ],
+      },
+    
+
+    {
+      label: "Holidays",
+      command: () => navigate("/mt/addholiday"),
+    },
+    {
+
+      label: "Confirm Trainee ",
+      command: () => navigate("/mt/confirmTrainee"),
+    },
+    {
+      label: "Pay Slip",
+      command: () => navigate("/mt/payslip"),
+    },
+    {
+      label: "PaySlip UploadTemplate",
+      command: () => navigate("/mt/import"),
+    },
+
+    {
+      label: "Policy",
+      command: () => navigate("/mt/policy"),
+    },
+
+    {
+      label: "Add User",
+      command: () => navigate("/mt/users"),
+    },
+    
+    {
+      label: "Convert Employee",
+      command: () => navigate("/mt/convetEmployee"),
+    },
+    {
+      label: "Profile",
+      items: [
+        {
+          label: "Profile",
+          icon: "pi pi-user",
+          command: () => navigate("/user-profile/*"),
+        },
+        {
+          label: "Change Password",
+          icon: "pi pi-key",
+          command: () => navigate("/change_password"),
+        },
+        {
+          label: "Log Out",
+          icon: "pi pi-power-off",
+          command: () => logout("/login"),
+        },
+
+      ],
+    },
+  ]
+  }
+
+  else{
+   items = [
       {
         icon: "pi pi-th-large",
         items: [
@@ -110,10 +325,7 @@ const HeaderMT = ({ logout }) => {
       ],
     },
   ]
-
-  
-
-
+}
 
   const start = (
     <div>

@@ -136,10 +136,7 @@ export default function Availcompoff({ refreshTableData }) {
   const fromDateDay = days[fromdate.getDay()];
   const toDateDay = days[todate.getDay()];
 
-  if (fromDateDay === "Friday" && toDateDay === "Monday") {
-    total_leavess = total_leavess - 2;
-  }
-
+   
   useEffect(() => {
     getList();
   }, []);
@@ -156,7 +153,9 @@ export default function Availcompoff({ refreshTableData }) {
     });
   }
 
+console.log("leavesavailable",leavesavailable)
 
+console.log("total_leavess",total_leavess)
   function getListAvaliedCompof() {
     compoffservice
       .getCompoffavaliedlDetails()
@@ -228,7 +227,7 @@ export default function Availcompoff({ refreshTableData }) {
     } else if (compoff) {
       displayErrorCompoff();
       isValid = false;
-    } else if (!(leavesavailable >= 1 && total_leavess <= leavesavailable)) {
+    } else if (leavesavailable >= 1 && total_leavess <= leavesavailable){
       displayErrorCompoffAvailable();
       isValid = false;
     }
@@ -247,6 +246,7 @@ export default function Availcompoff({ refreshTableData }) {
         .then(_ => {
           refreshTableData();
           setOpen("");
+          formik.resetForm()
           convertDate();
           getList();
           toast.showSuccess("CompOff Applied   Succssfully !!!!");

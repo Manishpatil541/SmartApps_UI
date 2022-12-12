@@ -9,12 +9,12 @@ import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import { connect } from "react-redux";
 const compoffservice = new CompoffService();
-let toast = "";
+ 
 
 
 function Availedcompoffhistory({ refreshTableData, user }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
-  toast = useContext(ToastContext);
+ const  toast = useContext(ToastContext);
   function getList() {
     user && compoffservice
       .getCompoffavaliedlDetails(`api/comp_off/availed_compff_history/?employee_name=${user.id}`)
@@ -46,7 +46,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     compoffservice
       .patchCancelcompoffAvail(id, "cancel_availed_compoff")
       .then(_ => {
-        toast.ShowError("Cancelled!!!!");
+        toast.showError("Cancelled!!!!");
         getList();
       });
   };

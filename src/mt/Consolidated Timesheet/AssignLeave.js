@@ -133,9 +133,9 @@ function AssignLeave() {
                     <FormControl fullWidth>
                         <InputLabel>Select  Leave Type</InputLabel>
                         <Select value={formValues.leaveType} onChange={handleFormValues} name="leaveType" label="Select  Leave Type"  >
-                            {leaveTypeCheck.length === 0 ? <MenuItem value={4}>LOP</MenuItem> : options.leave_type.choices.map((name) => (
-                                <MenuItem key={name.value} value={name.value}>
-                                    {name.display_name}
+                            {leaveTypeCheck.length === 0 ? <MenuItem value={4}>LOP</MenuItem> : leaveTypeCheck.map((name) => (
+                                <MenuItem key={name.value} value={name.leave_type_leave}>
+                                    {name.leave_type_leave}
                                 </MenuItem>
                             ))}
                         </Select>
