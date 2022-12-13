@@ -9,7 +9,7 @@ const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
   const [searchField, setSearchField] = useState("");
   const [empolyeeSearch, setEmpolyeeSearch] = useState([]);
-   useEffect(() => {
+  useEffect(() => {
     getList();
 
   }, []);
@@ -23,40 +23,40 @@ function EmpolyeeSearch() {
     return d.username
   })
   const result = empolyeeSearch.filter((user) => user.username === searchField)
- 
-  return (
-    <> 
-    <Grid
-      container
-      direction="column"
-      justifyContent="center"
-      alignItems="center"
-   
-    >
-      <Autocomplete
-        disablePortal
-        options={names}
-        onChange={(event, value) => setSearchField(value)}
-        sx={{ width: 300, position: "relative", top: "20px" }}
-        renderInput={(params) => <TextField   {...params} label="Search " />}
 
-      />
-      {searchField === "" ? "" : <div className={classes.cards}>
-        {result.map((re) => {
-          return (<>
-            {searchField === "" ? "" : <>
-              < p style={{ display: "block" }}>Employee ID<span style={{ position: "relative", left: "220px" }}>{re.id}</span> </p>
-              <p style={{ display: "block" }}>Name <span style={{ position: "relative", left: "260px" }}>{re.username}</span> </p>
-              <p style={{ display: "block" }}>Blood Group:<span style={{ position: "relative", left: "220px" }}>{re.blood_group}</span> </p>
-              <p style={{ display: "block" }}> Reporting Manager<span style={{ position: "relative", left: "180px" }}>{re.reports_to}</span>  </p>
-              <p style={{ display: "block" }}>Location<span style={{ position: "relative", left: "240px" }}>{"India"}</span> </p>
-              <p style={{ display: "block" }}>Employee Email<span style={{ position: "relative", left: "180px" }}>{re.email}</span> </p>
-              <p style={{ display: "block" }}>Contact No <span style={{ position: "relative", left: "160px" }}>{re.contact_number}</span> </p>  </>}
-          </>)
-        })}
-      </div>}
-    </Grid>
-     
+  return (
+    <>
+      <Grid
+        container
+        direction="column"
+        justifyContent="center"
+        alignItems="center"
+
+      >
+        <Autocomplete
+          disablePortal
+          options={names}
+          onChange={(event, value) => setSearchField(value)}
+          sx={{ width: 300, position: "relative", top: "20px" }}
+          renderInput={(params) => <TextField  autoFocus={true}  {...params} label="Search " placeholder="Search" />}
+          
+        />
+        {searchField === "" ? "" : <div className={classes.cards}>
+          {result.map((re) => {
+            return (<>
+              {searchField === "" ? "" : <>
+                < p style={{ display: "block" }}>Employee ID<span style={{ position: "relative", left: "220px" }}>{re.id}</span> </p>
+                <p style={{ display: "block" }}>Name <span style={{ position: "relative", left: "260px" }}>{re.username}</span> </p>
+                <p style={{ display: "block" }}>Blood Group:<span style={{ position: "relative", left: "220px" }}>{re.blood_group}</span> </p>
+                <p style={{ display: "block" }}> Reporting Manager<span style={{ position: "relative", left: "180px" }}>{re.reports_to}</span>  </p>
+                <p style={{ display: "block" }}>Location<span style={{ position: "relative", left: "240px" }}>{"India"}</span> </p>
+                <p style={{ display: "block" }}>Employee Email<span style={{ position: "relative", left: "180px" }}>{re.email}</span> </p>
+                <p style={{ display: "block" }}>Contact No <span style={{ position: "relative", left: "160px" }}>{re.contact_number}</span> </p>  </>}
+            </>)
+          })}
+        </div>}
+      </Grid>
+
     </>
   );
 }

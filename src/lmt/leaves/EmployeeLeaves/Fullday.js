@@ -220,7 +220,7 @@ export default function Fullday({ refresh }) {
           leave: fullday,
 
         };
-
+console.log(data)
         leaveService
           .postLeaveDetails(data)
           .then((_) => {

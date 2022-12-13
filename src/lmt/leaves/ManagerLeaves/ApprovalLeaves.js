@@ -35,6 +35,7 @@ function Approvalleave({ user }) {
     leave_status: { choices: [] },
   });
 
+  console.log("user",user)
   const getOptions = () => {
     leaveService
       .getLeaveOptions()

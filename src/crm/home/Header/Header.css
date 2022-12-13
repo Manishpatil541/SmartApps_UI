@@ -54,6 +54,7 @@ a:focus {
     width: 100%;
     display: flex;
     justify-content: flex-end;
+    
   }
 }
 
@@ -128,4 +129,6 @@ a:focus {
     display: flex;
     justify-content: space-between;
   }
+  
 }
+

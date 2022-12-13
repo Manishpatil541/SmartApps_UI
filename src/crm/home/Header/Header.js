@@ -40,15 +40,16 @@ function Header({ logout, isAuthenticated, user }) {
       icon: "pi pi-th-large",
       items: [
         {
-          label: "Smart_PMT",
+          label: "Smart PMT",
           command: () => navigate("/pmt/projecreate"),
         },
         {
-          label: "Smart_LMT",
+          label: "Smart LMT",
           command: () => navigate("/lmt"),
         },
         {
-          label: "Miscellaneous Tools",
+          label: "Smart MT",
+          command: () => navigate("/mt"),
         },
       ],
     },
@@ -126,7 +127,9 @@ function Header({ logout, isAuthenticated, user }) {
             icon: "pi pi-fw pi-file-excel",
             command: () => navigate("/crm/report/generate"),
           },
+          
         ],
+        
       },
       {
         template: (item, options) => {
@@ -158,7 +161,28 @@ function Header({ logout, isAuthenticated, user }) {
           );
         },
       },
-    
+      {
+        label: "Profile",
+
+        items: [
+          {
+            label: "Profile",
+            icon: "pi pi-user",
+            command: () => navigate("/user-profile/*"),
+          },
+          {
+            label: "Change Password",
+            icon: "pi pi-unlock",
+            command: () => navigate("/change_password"),
+          },
+          {
+            label: "Log Out",
+            icon: "pi pi-power-off",
+            command: () => logout("/login"),
+          },
+
+        ],
+      },
     ]
     : 
     [
@@ -177,8 +201,8 @@ function Header({ logout, isAuthenticated, user }) {
         id="header-logo"
         className="mr-2"
       ></img>
-      <Link className="nav-bar-link" to="/crm">
-        SMART CRM
+      <Link className="nav-bar-link" to="/">
+          CRM
       </Link>
     </>
   );
@@ -202,7 +226,7 @@ function Header({ logout, isAuthenticated, user }) {
 
   return (
     <div className="nav-bar">
-      <Menubar model={items} start={start} end={isAuthenticated && end} />
+      <Menubar model={items} start={start} end={isAuthenticated && end}  />
       <NotificationPanel
         show={showNotification}
         onClose={() => setShowNotification(false)}

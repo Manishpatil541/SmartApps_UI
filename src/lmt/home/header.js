@@ -15,9 +15,9 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
   const navigate = useNavigate();
   const users = useContext(UserContext);
 
- 
+
   let items;
-  if (users.hasPermission(["Manager", "Admin"]) && isAuthenticated) {
+  if (users.hasPermission(["Project_Manager", "Admin"]) && isAuthenticated) {
     items = [
       {
         icon: "pi pi-th-large",
@@ -28,9 +28,9 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
             command: () => navigate("/crm"),
           },
           {
-            label: "Smart_LMT",
+            label: "Smart PMT",
 
-            command: () => navigate("/lmt"),
+            command: () => navigate("/pmt"),
           },
 
           {
@@ -40,16 +40,16 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
           },
         ],
       },
-       
+
       {
         label: "Leaves",
         command: () => navigate("/lmt/createLeaves"),
-      
+
       },
       {
         label: "Compoff",
         command: () => navigate("/lmt/compoff"),
-        
+
       },
       {
         label: "Forgot Swipe",
@@ -132,9 +132,9 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
             command: () => navigate("/crm"),
           },
           {
-            label: "Smart_LMT",
+            label: "Smart PMT",
 
-            command: () => navigate("/lmt"),
+            command: () => navigate("/pmt"),
           },
 
           {
@@ -203,11 +203,11 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
     </div>
   );
   return (
-    <div>
-      <div style={{ width: "100%" }} className="card" >
-        <Menubar  
-          model={items} start={start} />
-      </div>
+    <div   >
+
+      <Menubar
+        model={items} start={start} />
+
     </div>
   );
 };
