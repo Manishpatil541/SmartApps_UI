@@ -16,24 +16,24 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
   const users = useContext(UserContext);
 
   let items;
-  if (users.hasPermission(["Manager", "Admin"]) && isAuthenticated) {
+  if (users.hasPermission(["Project_Manager", "Admin"]) && isAuthenticated) {
     items = [
       {
         icon: "pi pi-th-large",
         items: [
           {
-            label: "Smart_CRM",
+            label: "Smart CRM",
 
             command: () => navigate("/crm"),
           },
           {
-            label: "Smart_LMT",
+            label: "Smart PMT",
 
-            command: () => navigate("/lmt"),
+            command: () => navigate("/pmt"),
           },
 
           {
-            label: "Miscellaneous Tools",
+            label: "Smart MT",
 
             command: () => navigate("/mt"),
           },
@@ -58,7 +58,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",
@@ -94,16 +94,16 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
       },
 
       {
-        label: "Account Settings",
+        label: "Profile",
     
         items: [
           {
-            label: "Account",
+            label: "Profile",
             icon: "pi pi-user",
             command: () => navigate("/user-profile/*"),
           },
           {
-            label: "Security",
+            label: "Change Password",
             icon: "pi pi-unlock",
             command: () => navigate("/change_password"),
           },
@@ -123,18 +123,18 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
         icon: "pi pi-th-large",
         items: [
           {
-            label: "Smart_CRM",
+            label: "Smart CRM",
 
             command: () => navigate("/crm"),
           },
           {
-            label: "Smart_LMT",
+            label: "Smart PMT",
 
-            command: () => navigate("/lmt"),
+            command: () => navigate("/pmt"),
           },
 
           {
-            label: "Miscellaneous Tools",
+            label: "Smart MT",
 
             command: () => navigate("/mt"),
           },
@@ -160,7 +160,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",

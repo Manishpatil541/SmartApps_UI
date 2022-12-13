@@ -92,7 +92,7 @@ function ConvertEmpindia() {
         return { label: d.username, id: d.id }
     })
     const type = options.employee_type.choices.filter((j) => j.value === 'Permanent')
-    console.log('type', type)
+    console.log('filterdLocation', filterdLocation)
 
     return (
         <div>
@@ -131,7 +131,7 @@ function ConvertEmpindia() {
                     />
                 </Grid>
 
-                <Grid item sx={{ mt: 4, minWidth: 300 }} >
+                <Grid item sx={{ mt: 4, minWidth: 300 }} >  
                     <FormControl fullWidth >
                         <InputLabel>Employee Type</InputLabel>
                         <Select name="employeeType" label="EmployeeType" value={formik.values.employeeType}

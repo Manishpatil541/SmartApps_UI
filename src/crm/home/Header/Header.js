@@ -48,7 +48,8 @@ function Header({ logout, isAuthenticated, user }) {
           command: () => navigate("/lmt"),
         },
         {
-          label: "Miscellaneous Tools",
+          label: "Smart_MT",
+          command: () => navigate("/mt"),
         },
       ],
     },
@@ -177,7 +178,7 @@ function Header({ logout, isAuthenticated, user }) {
         id="header-logo"
         className="mr-2"
       ></img>
-      <Link className="nav-bar-link" to="/crm">
+      <Link className="nav-bar-link" to="/">
         SMART CRM
       </Link>
     </>

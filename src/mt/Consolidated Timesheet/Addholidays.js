@@ -26,6 +26,7 @@ import Paper from "@mui/material/Paper";
 import { connect } from "react-redux";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import Grid from '@mui/material/Grid';
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -50,7 +51,7 @@ function Addholiday({ user }) {
   }, [getProfile]);
 
 
-  function getList ()  {
+  function getList() {
     addholidayservice
       .getHolidayDetails("api/holiday/")
       .then((res) => setLeaveDetails(res))
@@ -108,7 +109,7 @@ function Addholiday({ user }) {
       });
     // navigate("/lmt/createleaves");
   };
-  
+
   const getOptions = () => {
     addholidayservice
       .getHolidayOptions()
@@ -131,14 +132,13 @@ function Addholiday({ user }) {
     <div>
 
       {
-        userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+        userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
           <Card
             sx={{
               boxShadow: "5px 10px 18px #888888",
               width: "40%",
-              position: "relative",
-              left: "580px",
-              top: '50px'
+              marginLeft: 80,
+              marginTop: 10,
             }}
           >
             <Box
@@ -236,17 +236,16 @@ function Addholiday({ user }) {
               </div>
             </Box>
           </Card> : ''}
-      <Box
+      <Grid
         sx={{
-          width: "100%",
-          maxWidth: 1000,
           position: "relative",
-          left: "485px",
-          top: "100px",
+          left: "484px",
+          top: "147px",
           boxShadow: "5px 10px 18px #888888",
         }}
+        maxWidth={1000}
       >
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
           <Table sx={{ minWidth: 550 }} aria-label="simple table">
             <TableHead>
               <TableRow sx={{ backgroundColor: "#eceff1" }}>
@@ -308,7 +307,7 @@ function Addholiday({ user }) {
             </TableBody>
           </Table>
         </TableContainer>
-      </Box>
+      </Grid>
     </div>
   );
 }

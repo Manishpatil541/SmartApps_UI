@@ -18,21 +18,11 @@ const HeaderMT = ({ logout,isAuthenticated }) => {
         icon: "pi pi-th-large",
         items: [
           {
-            label: "Smart_CRM",
-
-            command: () => navigate("/crm"),
-          },
-          {
-            label: "Smart_LMT",
+            label: "Smart LMT",
 
             command: () => navigate("/lmt"),
           },
 
-          {
-            label: "PMT",
-
-            command: () => navigate("/pmt"),
-          },
         ],
       },
 
@@ -73,16 +63,11 @@ const HeaderMT = ({ logout,isAuthenticated }) => {
     },
   ]
   }
-  else if (users.hasPermission(["Manager"]) && isAuthenticated) {
+  else if (users.hasPermission(["Project_Manager"]) && isAuthenticated) {
     items = [
       {
         icon: "pi pi-th-large",
         items: [
-          {
-            label: "Smart_CRM",
-
-            command: () => navigate("/crm"),
-          },
           {
             label: "Smart_LMT",
 
@@ -148,18 +133,18 @@ const HeaderMT = ({ logout,isAuthenticated }) => {
         icon: "pi pi-th-large",
         items: [
           {
-            label: "Smart_CRM",
+            label: "Smart CRM",
 
             command: () => navigate("/crm"),
           },
           {
-            label: "Smart_LMT",
+            label: "Smart LMT",
 
             command: () => navigate("/lmt"),
           },
 
           {
-            label: "PMT",
+            label: "Smart PMT",
 
             command: () => navigate("/pmt"),
           },
@@ -223,24 +208,96 @@ const HeaderMT = ({ logout,isAuthenticated }) => {
   ]
   }
 
+  else if (users.hasPermission(["Program_Manager"]) && isAuthenticated) {
+    items = [
+      {
+        icon: "pi pi-th-large",
+        items: [
+          {
+            label: "Smart CRM",
+
+            command: () => navigate("/crm"),
+          },
+          {
+            label: "Smart LMT",
+
+            command: () => navigate("/lmt"),
+          },
+
+          {
+            label: "Smart PMT",
+
+            command: () => navigate("/pmt"),
+          },
+        ],
+      },
+    
+
+    {
+      label: "Holidays",
+      command: () => navigate("/mt/addholiday"),
+    },
+    {
+      label: "Pay Slip",
+      command: () => navigate("/mt/payslip"),
+    },
+
+    {
+      label: "Policy",
+      command: () => navigate("/mt/policy"),
+    },
+    {
+
+      label: "Confirm Trainee ",
+      command: () => navigate("/mt/confirmTrainee"),
+    },
+    
+    {
+      label: "Convert Employee",
+      command: () => navigate("/mt/convetEmployee"),
+    },
+    {
+      label: "Profile",
+      items: [
+        {
+          label: "Profile",
+          icon: "pi pi-user",
+          command: () => navigate("/user-profile/*"),
+        },
+        {
+          label: "Change Password",
+          icon: "pi pi-key",
+          command: () => navigate("/change_password"),
+        },
+        {
+          label: "Log Out",
+          icon: "pi pi-power-off",
+          command: () => logout("/login"),
+        },
+
+      ],
+    },
+  ]
+  }
+
   else{
    items = [
       {
         icon: "pi pi-th-large",
         items: [
           {
-            label: "Smart_CRM",
+            label: "Smart CRM",
 
             command: () => navigate("/crm"),
           },
           {
-            label: "Smart_LMT",
+            label: "Smart LMT",
 
             command: () => navigate("/lmt"),
           },
 
           {
-            label: "PMT",
+            label: "Smart PMT",
 
             command: () => navigate("/pmt"),
           },
