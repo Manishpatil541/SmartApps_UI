@@ -20,8 +20,20 @@ const ProfileDetail = ({ user }) => {
     imgPreviewUrl: null,
   });
   const [editedProfile, setEditedProfile] = useState({});
-  const [profileOptions, setProfileOptions] = useState([]);
+  const [profileOptions, setProfileOptions] = useState({
+    work_zone: { choices: [] },
+    employee_type: { choices: [] },
+    role: { choices: [] },
+    primarygroup: { choices: [] },
+    reports_to: { choices: [] },
+    designation: { choices: [] },
+    sex: { choices: [] },
+    material_status: { choices: [] },
+    groups: { choices: [] },
+  });
   const [disabled, setDisabled] = useState(true);
+
+  console.log(profileDetail)
 
   const toast = useContext(ToastContext);
 
@@ -37,11 +49,8 @@ const ProfileDetail = ({ user }) => {
   const getOptions = () => {
     profileService
       .getProfileOptions()
-      .then((res) => {
-        setProfileOptions({
-          role: res.role.choices,
-          primarygroup: res.primarygroup.choices,
-        });
+      .then((data) => {
+        setProfileOptions(data);
       })
       .catch((err) => console.error(err));
   };
@@ -49,7 +58,7 @@ const ProfileDetail = ({ user }) => {
   useEffect(() => {
     getProfile();
     getOptions();
-  }, [getProfile]);
+  }, []);
 
   const handleOnChange = (e) => {
     setEditedProfile({
@@ -166,7 +175,7 @@ const ProfileDetail = ({ user }) => {
                 </span>
                 <Dropdown
                   value={profileDetail.role}
-                  options={profileOptions.role}
+                  options={profileOptions.role.choices}
                   disabled
                   name="role"
                   onChange={(e) => handleOnChange(e)}
@@ -224,8 +233,8 @@ const ProfileDetail = ({ user }) => {
                   <p>Primary Group</p>
                 </span>
                 <Dropdown
-                  value={profileDetail.primarygroup}
-                  options={profileOptions.primarygroup}
+                  value={profileDetail?.primarygroup}
+                  options={profileOptions.primarygroup.choices}
                   name="primarygroup"
                   onChange={(e) => handleOnChange(e)}
                   disabled
@@ -484,7 +493,7 @@ const ProfileDetail = ({ user }) => {
             <InputText
               placeholder="Groups"
               name="group"
-              value={profileDetail.group || ""}
+              value={profileDetail.group}
               onChange={(e) => handleOnChange(e)}
               disabled={disabled}
             />

@@ -58,8 +58,6 @@ function EditUser() {
         getUserProfile();
     }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-    console.log(profileDetails)
-
     console.log(profileDetails?.username)
 
     const handleOnChange = (e) => {
@@ -156,7 +154,7 @@ function EditUser() {
                         <div className="col-12 md:col-6">
                             <div className="p-inputgroup">
                                 <span className="p-inputgroup-addon">
-                                    <p>User Name</p>profileOptions
+                                    <p>User Name</p>
                                 </span>
                                 <InputText
                                     placeholder="User Name"

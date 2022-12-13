@@ -34,25 +34,25 @@ function Header({ logout, isAuthenticated, user }) {
 
   const items = isAuthenticated
     ? [
-     
-    {
-      // label: "Home",
-      icon: "pi pi-th-large",
-      items: [
-        {
-          label: "Smart_PMT",
-          command: () => navigate("/pmt/projecreate"),
-        },
-        {
-          label: "Smart_LMT",
-          command: () => navigate("/lmt"),
-        },
-        {
-          label: "Miscellaneous Tools",
-        },
-      ],
-    },
-    
+
+      {
+        // label: "Home",
+        icon: "pi pi-th-large",
+        items: [
+          {
+            label: "Smart_PMT",
+            command: () => navigate("/pmt/projecreate"),
+          },
+          {
+            label: "Smart_LMT",
+            command: () => navigate("/lmt"),
+          },
+          {
+            label: "Miscellaneous Tools",
+          },
+        ],
+      },
+
       {
         label: "Customer",
         items: [
@@ -158,9 +158,9 @@ function Header({ logout, isAuthenticated, user }) {
           );
         },
       },
-    
+
     ]
-    : 
+    :
     [
       {
         label: "Forgot Password",
@@ -177,7 +177,7 @@ function Header({ logout, isAuthenticated, user }) {
         id="header-logo"
         className="mr-2"
       ></img>
-      <Link className="nav-bar-link" to="/crm">
+      <Link className="nav-bar-link" to="/">
         SMART CRM
       </Link>
     </>
