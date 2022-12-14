@@ -6,7 +6,7 @@ import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
 import TextField from "@mui/material/TextField";
 import ServicePage from "./TS-SettingServicePage";
-import ToastContext from "../../providers/ToastProvider";
+import {ToastContext} from "../../providers/ToastProvider";
 import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
 import Table from "@mui/material/Table";

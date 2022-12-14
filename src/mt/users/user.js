@@ -5,11 +5,13 @@ import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
+import TablePagination from '@mui/material/TablePagination';
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
 import Grid from '@mui/material/Grid';
+import Pagination from '@mui/material/Pagination';
 
 import UserService from "./userservice";
 
@@ -19,6 +21,8 @@ const userservice = new UserService();
 
 function User() {
     const [userDetails, setUserdetails] = useState([]);
+    // const [rowsPerPage, setRowsPerPage] = React.useState(10);
+    // const [page, setPage] = React.useState(2);
     const [options, setOptions] = useState({
         work_zone: { choices: [] },
         employee_type: { choices: [] },
@@ -30,7 +34,14 @@ function User() {
         material_status: { choices: [] },
 
     })
+    // const handleChangePage = (event, newPage) => {
+    //     setPage(newPage);
+    // };
 
+    // const handleChangeRowsPerPage = (event) => {
+    //     setRowsPerPage(parseInt(event.target.value, 10));
+    //     setPage(0);
+    // };
     const navigate = useNavigate();
 
 
@@ -64,6 +75,7 @@ function User() {
         // setSelectedUser(id);
         navigate(`/mt/edit/` + id)
     }
+
 
     const style = {
         position: 'relative',
@@ -144,6 +156,7 @@ function User() {
                         </TableHead>
                         <TableBody>
                             {userDetails.map((users) => {
+                                console.log(users.id)
                                 return (
                                     <TableRow>
                                         <TableCell align="center">{users.employee_id}</TableCell>
@@ -153,7 +166,6 @@ function User() {
                                         <TableCell align="center">{users.department}</TableCell>
                                         <TableCell align="center">
                                             <Button
-                                                // onClick={() => handleViewDoc(users.id)}
                                                 onClick={() => handleEditUser(users.id)}
                                                 sx={style}
                                                 variant="contained"
@@ -167,6 +179,14 @@ function User() {
                         </TableBody>
                     </Table>
                 </TableContainer>
+                {/* <TablePagination
+                    component="div"
+                    count={10}
+                    page={page}
+                    onPageChange={handleChangePage}
+                    rowsPerPage={rowsPerPage}
+                    onRowsPerPageChange={handleChangeRowsPerPage}
+                /> */}
             </Box>
         </>
 

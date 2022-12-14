@@ -54,7 +54,9 @@ const FrontPage = ({ user }) => {
           },
         }}
       >
-        {userGroup === "CEO" || userGroup === "BDE" || userGroup === "Admin" || userGroup === "DeliveryManager" ? (
+        {userRole === "CEO" || userRole === "BDE" || userRole === "Admin" || userRole === "HR Admin"
+          || userRole === "Finance" || userRole === "Program Manager" ? (
+
           <Paper
             elevation={6}
             onClick={(_) => navigate("/crm")}
@@ -72,7 +74,8 @@ const FrontPage = ({ user }) => {
             </Typography>
           </Paper>
         ) : null}
-        {userGroup === "CEO" || userGroup === "Manager" || userGroup === "Admin" || userGroup === "DeliveryManager" ? (
+        {userRole === "CEO" || userRole === "Admin" || userRole === "HR Admin"
+          || userRole === "Technical Manager" || userRole === "Program Manager" ? (
           <Paper
             elevation={6}
             onClick={() => navigate("/pmt/projecreate")}

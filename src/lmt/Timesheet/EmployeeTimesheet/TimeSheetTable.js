@@ -849,7 +849,7 @@ function TimeSheetTable({ user }) {
             <TableBody>
               {formValues.map((element, index) => {
                 return (
-                  <TableRow
+                  <TableRow key={element.id}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
                     <TableCell component="th" scope="row">

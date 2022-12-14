@@ -116,8 +116,18 @@ function LmtApp({ user }) {
           userRole === "Admin" ? (
             <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
           ) : null}
+          {userRole === "CEO" || userRole === "Admin" || userRole === "HR Admin"
+            || userRole === "Program Manager" || userRole === "Technical Manager"
+            ? (
+              <>
+                <Route path="managerCompoff" element={<Manangercompoff />} />
+                <Route path="leaveapproval" element={<Leaveapproval />} />
+                <Route path="employeetimesheet" element={<Employeetimesheet />} />
+                <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
+              </>
+            ) : null}
+
           <Route path="leaveHistory" element={<LeaveHistory />} />
-          <Route path="date" element={<Birthday />} />
         </Route>
       </Routes>
     </ScopedCssBaseline>

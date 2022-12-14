@@ -108,6 +108,8 @@ function Policy({ user }) {
                 setUserType("");
                 setStatus("");
                 setCreatedBy("");
+                // handleClose("");
+                // getPolicyList("");
             })
     }
 
@@ -120,6 +122,8 @@ function Policy({ user }) {
         border: '2px solid #000',
         boxShadow: 24,
     }
+    
+    
 
     const getPolicyList = () => {
         policyservice
@@ -143,6 +147,11 @@ function Policy({ user }) {
         { uri: selectedUri },
     ];
 
+    const deleteRow = (id) => {
+        policyservice.deletePolicy(id);
+        // getPolicyList();
+      };
+
     return (
         <div>
             <Grid
@@ -154,7 +163,7 @@ function Policy({ user }) {
                 paddingBottom={5}
             >
                 {
-                    userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+                    userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
                         <Button
                             variant="contained"
                             onClick={handleOpen}>
@@ -343,6 +352,12 @@ function Policy({ user }) {
                                 >
                                     View
                                 </TableCell>
+                                <TableCell
+                                    align="center"
+                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                                >
+                                    Select
+                                </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -364,6 +379,15 @@ function Policy({ user }) {
                                                 color="success"
                                             >
                                                 View</Button>
+                                        </TableCell>
+                                        <TableCell align="center">
+                                            <Button
+                                                onClick={() => deleteRow(PolicyDetail.id)}
+                                                // sx={{widows:200}}
+                                                variant="contained"
+                                                color="error"
+                                            >
+                                                Delete</Button>
                                         </TableCell>
                                         <Card
                                             sx={{
