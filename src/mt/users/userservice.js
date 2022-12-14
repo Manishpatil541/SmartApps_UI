@@ -21,13 +21,13 @@ export default class UserService {
             });
     };
 
-    getProfileDetails = (user) => {
-        return axios.get(`api/profile/${user.id}`).then((res) => res.data);
+    getProfileDetails = (pk) => {
+        return axios.get(`api/profile/${pk}`).then((res) => res.data);
     };
 
-    updateUser = (id, data) => {
+    updateUser = (pk, data) => {
         return axios
-            .patch(`/api/profile/${id}/`, data)
+            .patch(`/api/profile/${pk}/`, data)
             .then((res) => {
                 return res.data;
             });

@@ -82,16 +82,12 @@ function App({ user }) {
             <Route path="change_password" element={<ChangePassword />} />
             <Route path="/" element={<Layout />}>
               <Route index element={<FrontPage />} />
-              {userRole === "Admin" ||
-                userRole === "HR Admin" ||
-                userRole === "Program Manager" ||
-                userRole === "BDE" ? (
+              {userRole === "CEO" || userRole === "BDE" || userRole === "Admin" || userRole === "HR Admin"
+                || userRole === "Finance" || userRole === "Program Manager" ? (
                 <Route exact path="/crm/*" element={<CrmApp />} />
               ) : null}
-              {userRole === "Admin" ||
-                userRole === "HR Admin" ||
-                userRole === "Program Manager" ||
-                userRole === "Technical Manager" ? (
+              {userRole === "CEO" || userRole === "Admin" || userRole === "HR Admin"
+                || userRole === "Technical Manager" || userRole === "Program Manager" ? (
                 <Route exact path="/pmt/*" element={<PmtApp />} />
               ) : null}
               <Route exact path="/lmt/*" element={<LmtApp />} />

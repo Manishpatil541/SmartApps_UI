@@ -5,28 +5,24 @@ import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
+import TablePagination from '@mui/material/TablePagination';
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
 import Grid from '@mui/material/Grid';
-import Modal from '@mui/material/Modal';
-import {
-    Card,
-    Select,
-    TextField,
-    Typography,
-} from "@mui/material";
-
+import Pagination from '@mui/material/Pagination';
 
 import UserService from "./userservice";
-import { width } from "@mui/system";
+
 
 const userservice = new UserService();
 
 
 function User() {
     const [userDetails, setUserdetails] = useState([]);
+    // const [rowsPerPage, setRowsPerPage] = React.useState(10);
+    // const [page, setPage] = React.useState(2);
     const [options, setOptions] = useState({
         work_zone: { choices: [] },
         employee_type: { choices: [] },
@@ -38,9 +34,14 @@ function User() {
         material_status: { choices: [] },
 
     })
+    // const handleChangePage = (event, newPage) => {
+    //     setPage(newPage);
+    // };
 
-    const [selectedUser, setSelectedUser] = useState("")
-
+    // const handleChangeRowsPerPage = (event) => {
+    //     setRowsPerPage(parseInt(event.target.value, 10));
+    //     setPage(0);
+    // };
     const navigate = useNavigate();
 
 
@@ -72,15 +73,8 @@ function User() {
 
     const handleEditUser = (id) => {
         // setSelectedUser(id);
-        navigate(`/mt/edit-user/` + id)
+        navigate(`/mt/edit/` + id)
     }
-
-    console.log(selectedUser)
-
-    // const userId = [
-    //     { id: selectedUser },
-    // ];
-
 
     const style = {
         position: 'relative',
@@ -131,12 +125,6 @@ function User() {
                                     align="center"
                                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                                 >
-                                    User Name
-                                </TableCell>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
                                     First Name
                                 </TableCell>
                                 <TableCell
@@ -161,12 +149,6 @@ function User() {
                                     align="center"
                                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                                 >
-                                    Reports To
-                                </TableCell>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
                                     View
                                 </TableCell>
                             </TableRow>
@@ -176,15 +158,12 @@ function User() {
                                 return (
                                     <TableRow>
                                         <TableCell align="center">{users.employee_id}</TableCell>
-                                        <TableCell align="center">{users.username}</TableCell>
                                         <TableCell align="center">{users.first_name}</TableCell>
                                         <TableCell align="center">{users.last_name}</TableCell>
                                         <TableCell align="center">{users.email}</TableCell>
                                         <TableCell align="center">{users.department}</TableCell>
-                                        <TableCell align="center">{users.reports_to_name}</TableCell>
                                         <TableCell align="center">
                                             <Button
-                                                // onClick={() => handleViewDoc(users.id)}
                                                 onClick={() => handleEditUser(users.id)}
                                                 sx={style}
                                                 variant="contained"
@@ -198,6 +177,14 @@ function User() {
                         </TableBody>
                     </Table>
                 </TableContainer>
+                {/* <TablePagination
+                    component="div"
+                    count={10}
+                    page={page}
+                    onPageChange={handleChangePage}
+                    rowsPerPage={rowsPerPage}
+                    onRowsPerPageChange={handleChangeRowsPerPage}
+                /> */}
             </Box>
         </>
 

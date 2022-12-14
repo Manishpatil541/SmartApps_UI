@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
@@ -7,34 +7,51 @@ import { UserContext } from "../../providers/UserProvider";
 import Header from "../../login/frontPageHeader"
 import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
-// import { logout } from "../../actions/auth";
+import PolicyService from "../../mt/policy/policyservice";
 
 
-const HeaderLMT = ({ logout, isAuthenticated }) => {
+const payslipservice = new PolicyService();
+
+
+const HeaderLMT = ({ logout, isAuthenticated, user }) => {
 
   const navigate = useNavigate();
   const users = useContext(UserContext);
 
+  const [profileDetail, setProfileDetail] = useState({});
+
+  const getProfile = React.useCallback(() => {
+    if (user) {
+      payslipservice
+        .getProfileDetails(user)
+        .then((response) => setProfileDetail(response))
+        .catch((err) => console.error(err));
+    }
+  }, [user]);
+
+  useEffect(() => {
+    getProfile();
+  }, [getProfile]);
+
+  let userRole = profileDetail.role;
+
   let items;
-  if (users.hasPermission(["Manager", "Admin"])&& isAuthenticated) {
+  if (userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO"
+    || userRole === "Program Manager") {
     items = [
       {
         icon: "pi pi-th-large",
         items: [
           {
-            label: "Smart_CRM",
-
+            label: "Smart CRM",
             command: () => navigate("/crm"),
           },
           {
-            label: "Smart_LMT",
-
-            command: () => navigate("/lmt"),
+            label: "Smart PMT",
+            command: () => navigate("/pmt"),
           },
-
           {
             label: "Miscellaneous Tools",
-
             command: () => navigate("/mt"),
           },
         ],
@@ -64,7 +81,6 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
         label: "Employee  Search",
         command: () => navigate("/lmt/empolyeeSearch"),
       },
-
       {
         label: "Employee Reports",
         items: [
@@ -89,10 +105,8 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
 
             command: () => navigate("/lmt/ManagerForgotSwipe"),
           },
-
         ],
       },
-
       {
         label: "Profile",
         items: [
@@ -116,22 +130,187 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
       },
     ]
   }
-  else {
+  else if (userRole === "Technical Manager") {
     items = [
       {
         icon: "pi pi-th-large",
         items: [
           {
-            label: "Smart_CRM",
+            label: "Smart PMT",
+            command: () => navigate("/pmt"),
+          },
+          {
+            label: "Miscellaneous Tools",
+            command: () => navigate("/mt"),
+          },
+        ],
+      },
+      {
+        label: "Leaves",
+        command: () => navigate("/lmt/createLeaves"),
+      },
+      {
+        label: "Compoff",
+        command: () => navigate("/lmt/compoff"),
+      },
+      {
+        label: "Forgot Swipe",
+        command: () => navigate("/lmt/Swipe"),
+      },
 
+      {
+        label: "TimeSheet",
+        command: () => navigate("/lmt/timesheet"),
+      },
+      {
+        label: "Holidays",
+        command: () => navigate("/lmt/india"),
+      },
+      {
+        label: "Employee  Search",
+        command: () => navigate("/lmt/empolyeeSearch"),
+      },
+      {
+        label: "Employee Reports",
+        items: [
+          {
+            label: "Employee Leaves",
+
+            command: () => navigate("/lmt/leaveapproval"),
+          },
+          {
+            label: "Employee compoff",
+
+            command: () => navigate("/lmt/ManagerCompoff"),
+          },
+
+          {
+            label: "Employee Timesheet",
+
+            command: () => navigate("/lmt/Employeetimesheet"),
+          },
+          {
+            label: "Employee swipe data",
+
+            command: () => navigate("/lmt/ManagerForgotSwipe"),
+          },
+        ],
+      },
+      {
+        label: "Profile",
+        items: [
+          {
+            label: "Profile",
+            icon: "pi pi-user",
+            command: () => navigate("/user-profile/*"),
+          },
+          {
+            label: "Change Password",
+            icon: "pi pi-key",
+            command: () => navigate("/change_password"),
+          },
+          {
+            label: "Log Out",
+            icon: "pi pi-power-off",
+            command: () => logout("/login"),
+          },
+        ],
+      },
+    ]
+  }
+  else if (userRole === "BDE Manager") {
+    items = [
+      {
+        icon: "pi pi-th-large",
+        items: [
+          {
+            label: "Smart CRM",
             command: () => navigate("/crm"),
           },
           {
-            label: "Smart_LMT",
+            label: "Miscellaneous Tools",
+            command: () => navigate("/mt"),
+          },
+        ],
+      },
+      {
+        label: "Leaves",
+        command: () => navigate("/lmt/createLeaves"),
+      },
+      {
+        label: "Compoff",
+        command: () => navigate("/lmt/compoff"),
+      },
+      {
+        label: "Forgot Swipe",
+        command: () => navigate("/lmt/Swipe"),
+      },
 
-            command: () => navigate("/lmt"),
+      {
+        label: "TimeSheet",
+        command: () => navigate("/lmt/timesheet"),
+      },
+      {
+        label: "Holidays",
+        command: () => navigate("/lmt/india"),
+      },
+      {
+        label: "Employee  Search",
+        command: () => navigate("/lmt/empolyeeSearch"),
+      },
+      {
+        label: "Employee Reports",
+        items: [
+          {
+            label: "Employee Leaves",
+
+            command: () => navigate("/lmt/leaveapproval"),
+          },
+          {
+            label: "Employee compoff",
+
+            command: () => navigate("/lmt/ManagerCompoff"),
           },
 
+          {
+            label: "Employee Timesheet",
+
+            command: () => navigate("/lmt/Employeetimesheet"),
+          },
+          {
+            label: "Employee swipe data",
+
+            command: () => navigate("/lmt/ManagerForgotSwipe"),
+          },
+        ],
+      },
+      {
+        label: "Profile",
+        items: [
+          {
+            label: "Profile",
+            icon: "pi pi-user",
+            command: () => navigate("/user-profile/*"),
+          },
+          {
+            label: "Change Password",
+            icon: "pi pi-key",
+            command: () => navigate("/change_password"),
+          },
+          {
+            label: "Log Out",
+            icon: "pi pi-power-off",
+            command: () => logout("/login"),
+          },
+        ],
+      },
+    ]
+  }
+  else if (userRole === "Employee" || userRole === "HR") {
+    items = [
+      {
+        icon: "pi pi-th-large",
+        items: [
           {
             label: "Miscellaneous Tools",
 
@@ -139,7 +318,6 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
           },
         ],
       },
-
       {
         label: "Leaves",
         command: () => navigate("/lmt/createLeaves"),
@@ -171,7 +349,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
           {
             label: "Profile",
             icon: "pi pi-user",
-            command: () => navigate("/user-profile"),
+            command: () => navigate("/user-profile/*"),
           },
           {
             label: "Change Password",
@@ -181,9 +359,71 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
           {
             label: "Log Out",
             icon: "pi pi-power-off",
-            command: () => logout(),
-          }
+            command: () => logout("/login"),
+          },
 
+        ],
+      },
+    ]
+  }
+  else if (userRole === "BDE" || userRole === "Finance") {
+    items = [
+      {
+        icon: "pi pi-th-large",
+        items: [
+          {
+            label: "Smart CRM",
+            command: () => navigate("/crm"),
+          },
+          {
+            label: "Miscellaneous Tools",
+            command: () => navigate("/mt"),
+          },
+        ],
+      },
+      {
+        label: "Leaves",
+        command: () => navigate("/lmt/createLeaves"),
+      },
+      {
+        label: "Compoff",
+        command: () => navigate("/lmt/compoff"),
+      },
+      {
+        label: "Forgot Swipe",
+        command: () => navigate("/lmt/Swipe"),
+      },
+
+      {
+        label: "TimeSheet",
+        command: () => navigate("/lmt/timesheet"),
+      },
+      {
+        label: "Holidays",
+        command: () => navigate("/lmt/india"),
+      },
+      {
+        label: "Employee  Search",
+        command: () => navigate("/lmt/empolyeeSearch"),
+      },
+      {
+        label: "Profile",
+        items: [
+          {
+            label: "Profile",
+            icon: "pi pi-user",
+            command: () => navigate("/user-profile/*"),
+          },
+          {
+            label: "Change Password",
+            icon: "pi pi-key",
+            command: () => navigate("/change_password"),
+          },
+          {
+            label: "Log Out",
+            icon: "pi pi-power-off",
+            command: () => logout("/login"),
+          },
         ],
       },
     ]
@@ -205,7 +445,7 @@ const HeaderLMT = ({ logout, isAuthenticated }) => {
     </div>
   );
 };
- 
+
 
 const mapStateToProps = (state) => ({
   isAuthenticated: state.isAuthenticated,
