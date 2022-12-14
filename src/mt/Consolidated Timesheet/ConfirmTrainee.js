@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { Card } from '@mui/material';
 import Box from '@mui/material/Box';
 import InputLabel from '@mui/material/InputLabel';
@@ -10,6 +10,9 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import HRService from "./consolidatedservice";
 import Button from "@mui/material/Button"
+import moment from 'moment';
+import { ToastContext } from '../../providers/ToastProvider';
+import { Toast } from 'primereact/toast';
 const hrservice = new HRService();
 const initialValues =
 {
@@ -22,6 +25,7 @@ function ConfirmTrainee() {
 
     const [formValues, setFormValues] = useState(initialValues);
     const [confirmTrainee, setConfirmTrainee] = useState([]);
+    const toast = useContext(ToastContext);
     const [options, setOptions] = useState({
         work_zone: { choices: [] },
         designation: { choices: [] },
@@ -38,15 +42,14 @@ function ConfirmTrainee() {
 
 
 
+    const dateConvert = moment(formValues.date).format("YYYY-MM-DD")
     const result = confirmTrainee.filter((d) => d.employee_id.includes("T"))
-
-    console.log("result", result)
     const filterData = result.filter((data) => data.username === formValues.employeeName)
     let idss;
     const id = filterData.map((d) => {
         idss = d.id;
     })
-    console.log(idss)
+ 
 
     const getOptions = () => {
         hrservice
@@ -68,20 +71,20 @@ function ConfirmTrainee() {
         })
     }
 
-
-
-    const handleSubmit = () => {
+     const handleSubmit = () => {
         const data = {
             work_zone: formValues.location,
             username: formValues.employeeName,
             designation_name: formValues.desig,
-            date_of_confirmation: formValues.date
+            date_of_confirmation: dateConvert
         }
         console.log(data)
         hrservice
             .postConfrimTrainee(data, idss)
             .then(_ => {
                 setFormValues(initialValues)
+                toast.showSuccess("Confirmed")
+                
             })
             .catch(err => {
                 console.error(err);
@@ -89,7 +92,7 @@ function ConfirmTrainee() {
     }
 
     return (
-        <div className="top_menu">
+        <div style={{margin:"20px" } } className="top_menu">
             <label style={{ top: '15px', position: 'relative', left: '10px' }}><b>Select Location:</b></label>
             <FormControl sx={{ m: 1, minWidth: 170, position: 'relative', left: '7px' }} size="small">
                 <Select name="location" value={formValues.location} onChange={handleFormValues}>
@@ -130,6 +133,7 @@ function ConfirmTrainee() {
                     )}
                 />
             </LocalizationProvider>
+            <Toast ref={toast} />
             <Button onClick={handleSubmit} variant="contained" style={{ position: "relative", top: "20px", left: "110px" }}>Confirm Trainee</Button>
         </div>
     );

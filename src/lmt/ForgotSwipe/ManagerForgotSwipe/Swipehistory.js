@@ -69,7 +69,7 @@ function MforgotSwipehistory({ user }) {
       .catch(err => console.error(err));
   }
 
- 
+
   const [options, setOptions] = useState({
     swipe_type: { choices: [] },
   });
@@ -95,7 +95,7 @@ function MforgotSwipehistory({ user }) {
     })
   }
 
-  const data = managerForgotswipe.map(forgotswipe => {
+  const data = managerForgotswipe.map((forgotswipe, index) => {
     if (forgotswipe.intime === null) {
       intime = forgotswipe.intime;
     } else {
@@ -128,7 +128,8 @@ function MforgotSwipehistory({ user }) {
       intime: intime,
       indate: indate,
       outime: outime,
-      outdate: outdate
+      outdate: outdate,
+      SN_NO: index + 1
     };
   });
 
@@ -137,7 +138,7 @@ function MforgotSwipehistory({ user }) {
       status: "Canceled"
     };
 
-   
+
     ForgotSwipeSevices.patchCancelForgotSwipe(id, data).then(_ => {
       return alert("Canceled");
     });
@@ -145,38 +146,48 @@ function MforgotSwipehistory({ user }) {
 
 
   const postManageForgotSwipecommentApprove = id => {
-    const data = {
-      manager_comment: manager_comments
+    if (!manager_comments) {
+      toast.showError("Please Enter the comment")
+    }
+    else {
+      const data = {
+        manager_comment: manager_comments
+      };
+
+      ForgotSwipeSevices.patchManagerForgotSwipeApprove(
+        id,
+        data,
+        "approve_missed_swipe"
+      ).then(_ => {
+        toast.showSuccess("Approved Succssfull");
+        getList();
+      });
     };
- 
-    ForgotSwipeSevices.patchManagerForgotSwipeApprove(
-      id,
-      data,
-      "approve_missed_swipe"
-    ).then(_ => {
-      toast.showSuccess("Approved Succssfull");
-      getList();
-    });
   };
 
   const postManageForgotSwipecommentReject = id => {
-    const data = {
-      manager_comment: manager_comments
+    if (!manager_comments) {
+      toast.showError("Please Enter the comment")
+    }
+    else {
+      const data = {
+        manager_comment: manager_comments
+      };
+
+      ForgotSwipeSevices.patchManagerForgotSwipeApprove(
+        id,
+        data,
+        "reject_missed_swipe"
+      ).then(_ => {
+        toast.showError("Rejected Succssfull");
+        getList();
+      });
     };
- 
-    ForgotSwipeSevices.patchManagerForgotSwipeApprove(
-      id,
-      data,
-      "reject_missed_swipe"
-    ).then(_ => {
-      toast.showSuccess("Approved Succssfull");
-      getList();
-    });
   };
   const columns = [
     {
-      field: "id",
-      headerName: "ID",
+      field: "SN_NO",
+      headerName: "SN_NO",
       width: 100,
       headerAlign: "center",
       align: "center",
@@ -343,7 +354,7 @@ function MforgotSwipehistory({ user }) {
       <div className={styles.boxShadow}>
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues}label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
             {profileDetails.map((name) => (
               <MenuItem key={name.id} value={name.username}>
                 {name.username}
@@ -353,7 +364,7 @@ function MforgotSwipehistory({ user }) {
         </FormControl>
         <FormControl sx={{ minWidth: 170, }}  >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues}label="Status" sx={{ height: "56px", }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", }}>
             {options.swipe_type.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}

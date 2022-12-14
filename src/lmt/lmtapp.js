@@ -30,7 +30,7 @@ import ProjectReport from "../pmt/projectreport/ProjectReport";
 import ConfirmrProject from "../pmt/options/confirmProject";
 import ClosedProjects from "../pmt/createproject/closedProjects";
 import CreateLeaves from "./leaves/EmployeeLeaves/LeaveApplication";
-import India from "./holidays/india";
+import Holiday from "./holidays/holiday";
 
 import Fullday from "./leaves/EmployeeLeaves/Fullday";
 import Halfday from "./leaves/EmployeeLeaves/Halfday";
@@ -48,7 +48,6 @@ import HeaderLMT from "../lmt/home/header";
 import Swipe from "./ForgotSwipe/EmployeeForgotSwipe/Forgotswipe";
 import MForgotSwipe from "./ForgotSwipe/ManagerForgotSwipe/ManagerSwipeApproval";
 import Leaveapproval from "./leaves/ManagerLeaves/LeavesTabPage";
-import Birthday from "./EmployeeSearch/Birthday";
 import PolicyService from "../mt/policy/policyservice.js";
 import { connect } from "react-redux";
 
@@ -80,7 +79,6 @@ function LmtApp({ user }) {
           path="/"
           element={
             <>
-              {/* <ButtonAppBar /> */}
               <HeaderLMT />
               <Outlet />
             </>
@@ -88,10 +86,35 @@ function LmtApp({ user }) {
         >
           <Route path="createleaves" element={<CreateLeaves />} />
           <Route path="compoff" element={<ManiCompoff />} />
-          <Route path="india" element={<India />} />
+          <Route path="holiday" element={<Holiday />} />
           <Route path="timesheet" element={<TimeSheetPage />} />
           <Route path="Swipe" element={<Swipe />} />
           <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
+          {userRole === "CEO" ||
+          userRole === "Support Manager" ||
+          userRole === "Techical Manager" ||
+          userRole === "Admin" ? (
+            <Route path="managerCompoff" element={<Manangercompoff />} />
+          ) : null}
+
+          {userRole === "CEO" ||
+          userRole === "Support Manager" ||
+          userRole === "Techical Manager" ||
+          userRole === "Admin" ? (
+            <Route path="leaveapproval" element={<Leaveapproval />} />
+          ) : null}
+          {userRole === "CEO" ||
+          userRole === "Support Manager" ||
+          userRole === "Techical Manager" ||
+          userRole === "Admin" ? (
+            <Route path="employeetimesheet" element={<Employeetimesheet />} />
+          ) : null}
+          {userRole === "CEO" ||
+          userRole === "Support Manager" ||
+          userRole === "Techical Manager" ||
+          userRole === "Admin" ? (
+            <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
+          ) : null}
           {userRole === "CEO" || userRole === "Admin" || userRole === "HR Admin"
             || userRole === "Program Manager" || userRole === "Technical Manager"
             ? (

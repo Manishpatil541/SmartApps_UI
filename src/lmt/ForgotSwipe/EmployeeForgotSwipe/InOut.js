@@ -1,14 +1,17 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useContext } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
-import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
+import { DialogTitle, Dialog } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled} from "@mui/material";
+import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import styles from "../ManagerForgotswipe.module.css"
+import { useFormik } from "formik";
+import * as Yup from "yup";
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -47,85 +50,55 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired
 };
 
-const DEFAULT_FORM_VALUES = {
-  intime: null,
-  outtime: null,
-  comment: ""
-};
-const DEFAULT_ERROR_VALUES = {
-  intime: null,
-  outtime: null,
-  comment: ""
-};
 const forgotSwipeSevice = new ForgotSwipeSevice();
 export default function InOuttime({ refresh }) {
   const [open, setOpen] = useState(false);
-  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
-  const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [swipe_type, setswipe_type] = useState("In and Out");
   const toast = useContext(ToastContext);
-  
+
+  const formik = useFormik({
+    initialValues: {
+      intime: null,
+      outtime: null,
+      comment: ""
+    },
+    onSubmit: (values) => {
+      console.log(values)
+    },
+    validationSchema: Yup.object({
+      intime: Yup.string().required("InTime   is required").nullable(true),
+      outtime: Yup.string().required("OutTime is required").nullable(true),
+      comment: Yup.string()
+        .required("Comment is required"),
+    }),
+  });
   const handleClickOpen = () => {
     setOpen(true);
   };
   const handleClose = () => {
     setOpen(false);
   };
-  
-  const handleFormValueChange = e => {
-    setFormValues({
-      ...formValues,
-      [e.target.name]: e.target.value
-    });
-  };
-  const validateForm = () => {
-    let isvalid = true;
-    let errors = {};
-    if (!formValues.intime) {
-      errors.intime = "IN-TIME IS REQUIRED!!!!";
-      isvalid = false;
-    }
-    if (!formValues.outtime) {
-      errors.outtime = "OUT-TIME IS REQUIRED!!!!";
-      isvalid = false;
-    }
-    if (!formValues.comment) {
-      errors.comment = "Comment IS REQUIRED!!!!";
-      isvalid = false;
-    }
 
-     
-    setErrorValues(errors);
-    return isvalid;
-  };
-
-  const FieldError = ({ errorText = "" }) => {
-    if (errorText) {
-      return <p style={{ color: "red" }}>{errorText}</p>;
-    }
-    return null;
-  };
-
-  
   const onSubmitHandle = () => {
-    if (validateForm()) {
-      const data = {
-        intime: formValues.intime,
-        outtime: formValues.intime,
-        swipe_type: swipe_type,
-        user_comment: formValues.comment
-      };
-      forgotSwipeSevice
-        .postInOuttime(data)
-        .then(_ => {
-          setOpen("");
-          refresh();
-          toast.showSuccess("In and Out Applied Succssfully");
-        })
-        .catch(err => {
-          console.error(err);
-        });
-    }
+    formik.handleSubmit()
+    const data = {
+      intime: formik.values.intime,
+      outtime: formik.values.intime,
+      swipe_type: swipe_type,
+      user_comment: formik.values.comment
+    };
+    forgotSwipeSevice
+      .postInOuttime(data)
+      .then(_ => {
+        setOpen("");
+        refresh();
+        formik.resetForm();
+        toast.showSuccess("In and Out Applied Succssfully");
+      })
+      .catch(err => {
+        console.error(err);
+      });
+
   };
   const handleClickClose = () => {
     setOpen(false);
@@ -150,18 +123,7 @@ export default function InOuttime({ refresh }) {
               }
             }}
           >
-            <Chip
-              label="IN-OUT TIME"
-              className="chip"
-              style={{
-                width: "160px",
-                marginLeft: " 120px",
-                fontSize: "20px",
-                position: "relative",
-                right: "44px"
-              }}
-            />
-
+            <Chip label="IN-OUT TIME" className="chip" sx={{ fontSize: "20px" }} />
             <Typography>IN-TIME</Typography>
 
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -170,20 +132,22 @@ export default function InOuttime({ refresh }) {
                 variant="outlined"
                 size="small"
                 label="IN-TIME"
-                value={formValues.intime}
-                onChange={value =>
-                  handleFormValueChange({
-                    target: { name: "intime", value: value }
+                value={formik.values.intime}
+                onBlur={formik.handleBlur}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "intime", value: value },
                   })
                 }
                 renderInput={params => (
-                  <TextField TextField size="small" {...params} />
+                  <TextField size="small" {...params} />
                 )}
                 required
               />
-              <FieldError errorText={errorValues.intime} />
-            </LocalizationProvider>
 
+            </LocalizationProvider>
+            {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
+              {formik.errors.intime}</p> : null}
             <Typography>OUT-TIME</Typography>
 
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -192,18 +156,20 @@ export default function InOuttime({ refresh }) {
                 variant="outlined"
                 size="small"
                 label="OUT-TIME"
-                value={formValues.outtime}
-                onChange={value =>
-                  handleFormValueChange({
-                    target: { name: "outtime", value: value }
+                onBlur={formik.handleBlur}
+                value={formik.values.outtime}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "outtime", value: value },
                   })
                 }
                 renderInput={params => (
-                  <TextField TextField size="small" {...params} />
+                  <TextField size="small" {...params} />
                 )}
                 required
               />
-              <FieldError errorText={errorValues.outtime} />
+              {formik.touched.outtime && formik.errors.outtime ? <p style={{ color: "red" }}>
+                {formik.errors.outtime}</p> : null}
             </LocalizationProvider>
 
             <Typography>COMMENT</Typography>
@@ -211,13 +177,13 @@ export default function InOuttime({ refresh }) {
               minRows={3}
               style={{ width: "96%" }}
               variant="outlined"
-              value={formValues.comment}
-              onChange={handleFormValueChange}
               name="comment"
+              value={formik.values.comment}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
-            <FieldError key="comment" errorText={errorValues.comment} />
-            <FieldError key="formError" errorText={errorValues.formError} />
-
+            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+              {formik.errors.comment}</p> : null}
             <Button
               style={{
                 color: "white",

@@ -3,7 +3,7 @@ import axios from "axios";
 export const url =
   window.location.host === "localhost:3000"
     ? "http://127.0.0.1:8000/"
-    : "http://122.166.191.134:8000/";
+    : "http://127.0.0.1:8000/";
 
 const defaultOptions = {
   baseURL: url,

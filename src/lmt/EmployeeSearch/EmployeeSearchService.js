@@ -10,4 +10,6 @@ export default class EmployeeSearchService {
       return res.data;
     });
   };
+
+ 
 }

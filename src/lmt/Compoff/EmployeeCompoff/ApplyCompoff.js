@@ -18,6 +18,8 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import LeaveService from "../../holidays/holidayservice";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import moment from "moment";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -56,19 +58,7 @@ BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
   onClose: PropTypes.func.isRequired
 };
-const DEFAULT_FORM_VALUES = {
-  fromDate: null,
-  toDate: null,
-  type: "",
-  comment: ""
-};
-const DEFAULT_ERROR_VALUES = {
-  fromDate: "",
-  toDate: "",
-  type: "",
-  comment: "",
-  formError: ""
-};
+
 
 const compoffservice = new CompoffService();
 const leaveService = new LeaveService();
@@ -76,9 +66,27 @@ const leaveService = new LeaveService();
 export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const [open, setOpen] = useState(false);
   const toast = useContext(ToastContext);
-  const [formValues, setFormValues] = useState(DEFAULT_FORM_VALUES);
-  const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [holidays, setHolidays] = useState([]);
+
+  const colol ={
+    backgroundColor:"blue"
+  }
+  const formik = useFormik({
+    initialValues: {
+      fromDate: null,
+      toDate: null,
+      comment: ""
+    },
+    onSubmit: (values) => {
+      console.log(values)
+    },
+    validationSchema: Yup.object({
+      fromDate: Yup.string().required("From Date is required").nullable(true),
+      toDate: Yup.string().required("To Date is required").nullable(true),
+      comment: Yup.string()
+        .required("Comment is required"),
+    }),
+  });
 
   useEffect(() => {
     leaveService
@@ -97,8 +105,8 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   let fromdate_fromat, todate_format;
 
   function convertDate() {
-    fromdate_fromat = moment(formValues.fromDate).format("YYYY-MM-DD");
-    todate_format = moment(formValues.toDate).format("YYYY-MM-DD");
+    fromdate_fromat = moment(formik.values.fromDate).format("YYYY-MM-DD");
+    todate_format = moment(formik.values.toDate).format("YYYY-MM-DD");
   }
 
   const displayErrorfromdate = () => {
@@ -108,12 +116,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     });
   };
 
-  const handleFormValueChange = e => {
-    setFormValues({
-      ...formValues,
-      [e.target.name]: e.target.value
-    });
-  };
+
   const removeTimezoneOffset = date => {
     var userTimezoneOffset = date.getTimezoneOffset() * 60000;
     return new Date(date.getTime() + userTimezoneOffset);
@@ -134,42 +137,22 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
         formValueToDate > leaveHistoryToDate)
     );
   };
-  const FieldError = ({ errorText = "" }) => {
-    if (errorText) {
-      return <p style={{ color: "red" }}>{errorText}</p>;
-    }
-    return null;
-  };
+
   const validateForm = () => {
     let isValid = true;
     let errors = {};
 
-    if (!formValues.fromDate) {
-      errors.fromDate = "From Date is required";
-      isValid = false;
-    }
-    if (!formValues.toDate) {
-      errors.toDate = "To  Date is required";
-      isValid = false;
-    }
-    if (!formValues.comment) {
-      errors.comment = "comment is required";
-      isValid = false;
-    } else if (formValues.comment.length < 5) {
-      errors.comment = "  Comment Must be greater than 5";
-      isValid = false;
-    }
     if (
-      formValues.fromDate &&
-      formValues.toDate &&
-      formValues.fromDate <= formValues.toDate
+      formik.values.fromDate &&
+      formik.values.toDate &&
+      formik.values.fromDate <= formik.values.toDate
     ) {
       const isNewDateNotValid = compOffDetails.some(leaveData =>
         isNotValidDate(
           new Date(leaveData.from_date),
           new Date(leaveData.to_date),
-          formValues.fromDate,
-          formValues.toDate
+          formik.values.fromDate,
+          formik.values.toDate
         )
       );
 
@@ -179,7 +162,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
       }
     }
 
-    setErrorValues(errors);
+
     return isValid;
   };
 
@@ -187,7 +170,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     return holiday.date;
   });
 
-  const newDate = moment(formValues.fromDate).format("YYYY-MM-DD");
+  const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
   const days = [
     "Sunday",
     "Monday",
@@ -198,19 +181,18 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     "Saturday"
   ];
   const from_Day =
-    formValues.fromDate === null ? null : new Date(formValues.fromDate);
+    formik.values.fromDate === null ? null : new Date(formik.values.fromDate);
   const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
 
   const to_Day =
-    formValues.toDate === null ? null : new Date(formValues.toDate);
+    formik.values.toDate === null ? null : new Date(formik.values.toDate);
   const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
 
   const onSubmitHandle = () => {
+
+    formik.handleSubmit()
     convertDate();
-
-
     const isOnHoliday = holidayDate.some(date => date === newDate);
-
     let isvalid = true;
     if (validateForm()) {
 
@@ -241,14 +223,13 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
         const data = {
           to_date: todate_format,
           from_date: fromdate_fromat,
-          comment: formValues.comment
+          comment: formik.values.comment
         };
-        
+
         compoffservice
           .postCompoff(data)
           .then(_ => {
             setOpen("");
-            setFormValues(DEFAULT_FORM_VALUES);
             toast.showSuccess("CompOff Applied   Succssfully !!!!");
             refreshTableData();
           })
@@ -267,7 +248,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
         "Please choose different day ,because you have selected working day(s)"
     });
   };
-   
+
   return (
     <div>
       <Button
@@ -322,16 +303,19 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
                 variant="outlined"
                 size="small"
                 label="From Date"
-                value={formValues.fromDate}
-                onChange={value =>
-                  handleFormValueChange({
-                    target: { name: "fromDate", value: value }
+                value={formik.values.fromDate}
+                onBlur={formik.handleBlur}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "fromDate", value: value },
                   })
                 }
                 renderInput={params => <TextField size="small" {...params} />}
               />
-              <FieldError errorText={errorValues.fromDate} />
+
             </LocalizationProvider>
+            {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
+              {formik.errors.fromDate}</p> : null}
             <Typography>To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
@@ -339,17 +323,19 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
                 variant="outlined"
                 size="small"
                 label="TO Date"
-                value={formValues.toDate}
-                onChange={value =>
-                  handleFormValueChange({
-                    target: { name: "toDate", value: value }
+                value={formik.values.toDate}
+                onBlur={formik.handleBlur}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "toDate", value: value },
                   })
                 }
                 renderInput={params => <TextField size="small" {...params} />}
               />
-              <FieldError errorText={errorValues.toDate} />
-            </LocalizationProvider>
 
+            </LocalizationProvider>
+            {formik.touched.toDate && formik.errors.toDate ? <p style={{ color: "red" }}>
+              {formik.errors.toDate}</p> : null}
             <Typography>Comment</Typography>
             <TextareaAutosize
               label="Comment"
@@ -358,21 +344,22 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
               name="comment"
               style={{ width: "96%" }}
               variant="outlined"
-              onChange={handleFormValueChange}
-              value={formValues.comment}
+              value={formik.values.comment}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
 
             />
+            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+              {formik.errors.comment}</p> : null}
 
 
-            <FieldError key="comment" errorText={errorValues.comment} />
-            <FieldError key="formError" errorText={errorValues.formError} />
           </Box>
           <DialogActions>
             <Toast ref={toast} />
             <Button
               style={{ backgroundColor: "#20ad96", color: "white" }}
               onClick={onSubmitHandle}
-              
+
             >
               Apply
             </Button>

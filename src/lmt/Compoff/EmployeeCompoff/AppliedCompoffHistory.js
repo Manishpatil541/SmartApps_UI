@@ -1,15 +1,13 @@
 import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../../providers/ToastProvider";
+import Applycompoff from "./ApplyCompoff"
+import CompoffService from "../CompoffService";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import Box from "@mui/material/Box";
-import { DataGrid, GridToolbar, GridToolbarContainer, GridToolbarExport, } from "@mui/x-data-grid";
-import Applycompoff from "./ApplyCompoff"
-import CompoffService from "../CompoffService";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import moment from "moment";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
-import { alpha, styled } from "@mui/material/styles";
-import { gridClasses } from "@mui/x-data-grid";
 import { Chip, Grid } from "@mui/material";
 import { connect } from "react-redux";
 
@@ -212,7 +210,7 @@ function Applycompoffhistory({ user }) {
         }
       }
     },
-    
+
   ];
 
   return (
@@ -242,8 +240,6 @@ function Applycompoffhistory({ user }) {
 
         />
       </Box>
-
-
     </>
   );
 }

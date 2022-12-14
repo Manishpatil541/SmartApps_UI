@@ -536,6 +536,7 @@ function Wisetimesheet({ user }) {
         <InputLabel>Select Employee</InputLabel>
         <Select
           name="employee"
+          label="Select Employee"
           value={formValues.employee}
           onChange={handleFormValues}
           sx={{ height: "56px", bottom: "4px" }}

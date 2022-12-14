@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useContext } from "react";
-import { TextField, Box, Button, InputLabel, Typography } from "@mui/material";
+import { TextField, Box, Button, InputLabel, Typography, Chip } from "@mui/material";
 import LeaveService from "../leaveservice";
 import { ToastContext } from "../../../providers/ToastProvider";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar, GridToolbarColumnsButton, GridToolbarContainer, GridToolbarDensitySelector, GridToolbarExport, GridToolbarFilterButton } from "@mui/x-data-grid";
 import classes from "../../home/Home.module.css";
 import FormControl from "@mui/material/FormControl";
 import MenuItem from "@mui/material/MenuItem";
@@ -34,7 +34,7 @@ function Approvalleave({ user }) {
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
   });
-
+ 
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -75,6 +75,7 @@ function Approvalleave({ user }) {
         .catch((err) => console.error(err));
   }, []);
 
+ 
   const a = profileDetails.filter(
     (d) =>
       d.username === formValues.employee ||
@@ -111,32 +112,43 @@ function Approvalleave({ user }) {
       [e.target.name]: e.target.value,
     });
   };
-  const postManagercompoffcommentApprove = (id) => {
-    const data = {
-      manager_comment: manager_comment,
-    };
+  const patchLeaveApprovalApprove = (id) => {
 
-    leaveService
-      .patchManagerLeavecomment(id, data, "approve_leave")
-      .then((_) => {
-        setcomment("");
-        getList();
-        toast.showSuccess("Approved Succssfull");
-      });
+    if (!manager_comment) {
+      toast.showError("Please Enter the comment")
+    }
+    else {
+      const data = {
+        manager_comment: manager_comment,
+      };
+
+      leaveService
+        .patchManagerLeavecomment(id, data, "approve_leave")
+        .then((_) => {
+          setcomment("");
+          getList();
+          toast.showSuccess("Approved Succssfull");
+        });
+    };
   };
 
-  const postManagercompoffcommentReject = (id) => {
-    const data = {
-      manager_comment: manager_comment,
-    };
+  const patchLeaveApprovalRejecet = (id) => {
+    if (!manager_comment) {
+      toast.showError("Please Enter the comment")
+    }
+    else {
+      const data = {
+        manager_comment: manager_comment,
+      };
 
-    leaveService
-      .patchManagerLeavecomment(id, data, "reject_leave")
-      .then((_) => {
-        setcomment("");
-        getList();
-        toast.showError("Rejeted Succssfull");
-      });
+      leaveService
+        .patchManagerLeavecomment(id, data, "reject_leave")
+        .then((_) => {
+          setcomment("");
+          getList();
+          toast.showError("Rejeted Succssfull");
+        });
+    };
   };
 
   const columns = [
@@ -226,7 +238,7 @@ function Approvalleave({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Leave Avail"}</strong>
+        <strong className={classes.tablehead}>{"Leaves Available"}</strong>
       ),
 
       renderCell: (params) => {
@@ -296,12 +308,11 @@ function Approvalleave({ user }) {
       renderCell: (cellvalues) => {
         const value = cellvalues.row.leave_status;
         const id = cellvalues.row.id;
-
         if (value === "Requested") {
           return (
             <>
               <Button
-                onClick={() => postManagercompoffcommentApprove(id)}
+                onClick={() => patchLeaveApprovalApprove(id)}
                 sx={{ position: "relative", right: "5px" }}
                 value={Approved}
                 variant="contained"
@@ -311,7 +322,7 @@ function Approvalleave({ user }) {
                 Approve
               </Button>
               <Button
-                onClick={() => postManagercompoffcommentReject(id)}
+                onClick={() => patchLeaveApprovalRejecet(id)}
                 value={Rejeted}
                 variant="contained"
                 color="error"
@@ -323,33 +334,57 @@ function Approvalleave({ user }) {
           );
         }
         if (value === "Approved") {
-          return <p>Approved</p>;
+          return (
+            <Chip
+              label="Approved "
+              variant="outlined"
+              sx={{ border: "1px solid green", color: "green" }}
+            />
+
+          );
         }
         if (value === "Rejected") {
-          return <p>Rejected</p>;
+          return (
+            <Chip
+              label="Rejected"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
+        }
+        if (value === "Cancelled") {
+          return (
+            <Chip
+              label="Cancelled"
+              variant="outlined"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
         }
       },
     },
   ];
 
+
+  
   return (
     <div>
       <div className={styles.boxShadow}>
         <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
           <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee"  sx={{ height: "56px", bottom: "4px" }}>
+          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
             {profileDetails.map((name) => (
               <MenuItem key={name.id} value={name.username}>
                 {name.username}
               </MenuItem>
             ))}
           </Select>
-          {mleavedetails.length === 0 && <span>No Data Available!!!</span>}
+
         </FormControl>
 
         <FormControl sx={{ minWidth: 170, }}   >
           <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues}label="Status"  sx={{ height: "56px", }}>
+          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", }}>
             {options.leave_status.choices.map((name) => (
               <MenuItem key={name.value} value={name.display_name}>
                 {name.display_name}
@@ -420,8 +455,11 @@ function Approvalleave({ user }) {
           pageSize={10}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
-          // checkboxSelection
+
+        // checkboxSelection
         />
+
+
       </Box>
     </div>
   );

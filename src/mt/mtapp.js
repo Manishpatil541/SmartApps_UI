@@ -20,7 +20,7 @@ import EditUser from "./users/edituser";
 import AssignLeave from "./Consolidated Timesheet/AssignLeave";
 import LeaveBalanceReport from "./Consolidated Timesheet/leavebalancereport";
 import LeaveBalanceEL from "./Consolidated Timesheet/leavebalanceEL";
-import ConvetEmployee from "./Consolidated Timesheet/ConvetEmployee";
+import ConvetEmployee from "./Consolidated Timesheet/convertemployee";
 import { connect } from "react-redux";
 import PolicyService from "../mt/policy/policyservice.js";
 

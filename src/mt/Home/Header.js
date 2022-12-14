@@ -59,6 +59,10 @@ const HeaderMT = ({ logout, user }) => {
         command: () => navigate("/mt/addholiday"),
       },
       {
+        label: "Convert Employee",
+        command: () => navigate("/mt/convetEmployee"),
+      },
+      {
         label: "Leaves Details",
         items: [
 
@@ -278,7 +282,7 @@ const HeaderMT = ({ logout, user }) => {
             command: () => logout("/login"),
           },
 
-        ],
+        ],    
       },
     ]
   } else if (userRole === "Employee") {
@@ -409,4 +413,3 @@ const mapStateToProps = (state) => ({
 });
 
 export default connect(mapStateToProps, { logout })(HeaderMT);
-

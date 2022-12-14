@@ -1,14 +1,16 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useContext } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
-import { DialogContent, DialogTitle, DialogActions, Dialog} from "@mui/material";
+import { DialogTitle, Dialog } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
-import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled} from "@mui/material";
+import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import styles from "../ManagerForgotswipe.module.css"
+import { useFormik } from "formik";
+import * as Yup from "yup";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -47,23 +49,28 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired
 };
 
-const DEFAULT_FORM_VALUES = {
-  intime: null,
-  outtime: null,
-  comment: ""
-};
-const DEFAULT_ERROR_VALUES = {
-  intime: null,
-  outtime: null,
-  comment: ""
-};
+
 const forgotSwipeSevice = new ForgotSwipeSevice();
 export default function ODD({ refresh }) {
   const [open, setOpen] = useState(false);
-  const [formValues, setFormvalues] = useState(DEFAULT_FORM_VALUES);
-  const [errorValues, setErrorValues] = useState(DEFAULT_ERROR_VALUES);
   const [swipe_type, setswipe_type] = useState("ODD");
   const toast = useContext(ToastContext);
+  const formik = useFormik({
+    initialValues: {
+      intime: null,
+      outtime: null,
+      comment: ""
+    },
+    onSubmit: (values) => {
+      console.log(values)
+    },
+    validationSchema: Yup.object({
+      intime: Yup.string().required("InTime   is required").nullable(true),
+      outtime: Yup.string().required("OutTime is required").nullable(true),
+      comment: Yup.string()
+        .required("Comment is required"),
+    }),
+  });
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -71,66 +78,34 @@ export default function ODD({ refresh }) {
     setOpen(false);
   };
 
-  const handleFormValueChange = e => {
-    setFormvalues({
-      ...formValues,
-      [e.target.name]: e.target.value
-    });
-  };
-  const validateFrom = () => {
-    let isvalid = true;
-    let errors = {};
-    if (!formValues.intime) {
-      errors.intime = "IN-TIME IS REQUIRED!!!!";
-      isvalid = false;
-    }
-    if (!formValues.outtime) {
-      errors.outtime = "OUT-TIME IS REQUIRED!!!!";
-      isvalid = false;
-    }
-    if (!formValues.comment) {
-      errors.comment = "Comment IS REQUIRED!!!!";
-      isvalid = false;
-    }
-    setErrorValues(errors);
-    return isvalid;
-  };
-
-  const FieldError = ({ errorText = "" }) => {
-    if (errorText) {
-      return <p style={{ color: "red" }}>{errorText}</p>;
-    }
-    return null;
-  };
-
   const onSubmitHandle = () => {
-    if (validateFrom()) {
-      const data = {
-        intime: formValues.intime,
-        outtime: formValues.outtime,
-        swipe_type: swipe_type,
-        user_comment: formValues.comment
-      };
-      forgotSwipeSevice
-        .postOdd(data)
-        .then(_ => {
-          setOpen("");
-          setFormvalues(DEFAULT_FORM_VALUES);
-          refresh();
-          toast.showSuccess("ODD Applied Succssfully");
-        })
+    formik.handleSubmit()
+    const data = {
+      intime: formik.values.intime,
+      outtime: formik.values.outtime,
+      swipe_type: swipe_type,
+      user_comment: formik.values.comment
+    };
+    forgotSwipeSevice
+      .postOdd(data)
+      .then(_ => {
+        setOpen("");
+        formik.resetForm()
+        refresh();
+        toast.showSuccess("ODD Applied Succssfully");
+      })
 
-        .catch(err => {
-          console.error(err);
-        });
-    }
+      .catch(err => {
+        console.error(err);
+      });
+
   };
   const handleClickClose = () => {
     setOpen(false);
   };
   return (
     <div>
-      <Button  size="large" variant="contained" onClick={handleClickOpen}>ODD</Button>
+      <Button size="large" variant="contained" onClick={handleClickOpen}>ODD</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
@@ -148,18 +123,7 @@ export default function ODD({ refresh }) {
               }
             }}
           >
-            <Chip
-              label="ODD"
-              className="chip"
-              style={{
-                width: "160px",
-                marginLeft: " 120px",
-                fontSize: "20px",
-                position: "relative",
-                right: "44px"
-              }}
-            />
-
+            <Chip label="ODD" className="chip" sx={{ fontSize: "20px" }} />
             <Typography>IN-TIME</Typography>
 
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -168,10 +132,11 @@ export default function ODD({ refresh }) {
                 variant="outlined"
                 size="small"
                 label="IN-TIME"
-                value={formValues.intime}
-                onChange={value =>
-                  handleFormValueChange({
-                    target: { name: "intime", value: value }
+                value={formik.values.intime}
+                onBlur={formik.handleBlur}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "intime", value: value },
                   })
                 }
                 renderInput={params => (
@@ -179,9 +144,10 @@ export default function ODD({ refresh }) {
                 )}
                 required
               />
-              <FieldError errorText={errorValues.intime} />
-            </LocalizationProvider>
 
+            </LocalizationProvider>
+            {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
+              {formik.errors.intime}</p> : null}
             <Typography>OUT-TIME</Typography>
 
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -190,10 +156,11 @@ export default function ODD({ refresh }) {
                 variant="outlined"
                 size="small"
                 label="OUT-TIME"
-                value={formValues.outtime}
-                onChange={value =>
-                  handleFormValueChange({
-                    target: { name: "outtime", value: value }
+                onBlur={formik.handleBlur}
+                value={formik.values.outtime}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "outtime", value: value },
                   })
                 }
                 renderInput={params => (
@@ -201,21 +168,23 @@ export default function ODD({ refresh }) {
                 )}
                 required
               />
-              <FieldError errorText={errorValues.outtime} />
-            </LocalizationProvider>
 
+            </LocalizationProvider>
+            {formik.touched.outtime && formik.errors.outtime ? <p style={{ color: "red" }}>
+              {formik.errors.outtime}</p> : null}
             <Typography>COMMENT</Typography>
             <TextareaAutosize
               minRows={3}
               style={{ width: "96%" }}
               variant="outlined"
               name="comment"
-              value={formValues.comment}
-              onChange={handleFormValueChange}
+              value={formik.values.comment}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
-            <FieldError key="comment" errorText={errorValues.comment} />
-            <FieldError key="formError" errorText={errorValues.formError} />
 
+            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+              {formik.errors.comment}</p> : null}
             <Button
               style={{
                 color: "white",

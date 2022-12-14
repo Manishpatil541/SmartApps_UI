@@ -26,6 +26,7 @@ import Paper from "@mui/material/Paper";
 import { connect } from "react-redux";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import Grid from '@mui/material/Grid';
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -42,7 +43,6 @@ function Addholiday({ user }) {
     }
   }, [user]);
 
-  console.log('profileDetail', profileDetail)
   let userRole = profileDetail.role
 
   useEffect(() => {
@@ -50,7 +50,7 @@ function Addholiday({ user }) {
   }, [getProfile]);
 
 
-  const getList = () => {
+  function getList() {
     addholidayservice
       .getHolidayDetails("api/holiday/")
       .then((res) => setLeaveDetails(res))
@@ -80,21 +80,23 @@ function Addholiday({ user }) {
   });
 
 
-
   let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
 
   const [options, setOptions] = useState({
     location: { choices: [] },
   });
 
+
   const onSubmitHandle = () => {
     formik.handleSubmit();
+    console.log(formik.touched)
     const data = {
       date: newDate,
       holiday: formik.values.holiday,
-      location: formik.values.location,
+      location: formik.values.location ? formik.values.location : 0
       // comment: comment,
     };
+
     addholidayservice
       .postHolidayDetails(data)
       .then((_) => {
@@ -124,20 +126,18 @@ function Addholiday({ user }) {
     addholidayservice.deleteHolidays(id);
     getList();
   };
+
   return (
     <div>
 
       {
-        userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
-
-
+        userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
           <Card
             sx={{
               boxShadow: "5px 10px 18px #888888",
               width: "40%",
-              position: "relative",
-              left: "580px",
-              top: '50px'
+              marginLeft: 80,
+              marginTop: 10,
             }}
           >
             <Box
@@ -177,11 +177,12 @@ function Addholiday({ user }) {
                       target: { name: "fromDate", value: value },
                     })
                   }
+                  onBlur={formik.handleBlur}
                   renderInput={(params) => <TextField size="small" {...params} />}
                   required
                 />
               </LocalizationProvider>
-              {formik.errors.fromDate ? <p style={{ color: "red" }}>
+              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
                 {formik.errors.fromDate}</p> : null}
 
               {/* <Typography>Select Type</Typography> */}
@@ -190,8 +191,9 @@ function Addholiday({ user }) {
                 name="holiday"
                 value={formik.values.holiday}
                 onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
               />
-              {formik.errors.holiday ? <p style={{ color: "red" }}>
+              {formik.touched.holiday && formik.errors.holiday ? <p style={{ color: "red" }}>
                 {formik.errors.holiday}</p> : null}
 
               <Typography>Location</Typography>
@@ -211,7 +213,7 @@ function Addholiday({ user }) {
                   </MenuItem>
                 ))}
               </Select>
-              {formik.errors.location ? <p style={{ color: "red" }}>
+              {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
                 {formik.errors.location}</p> : null}
 
 
@@ -233,17 +235,16 @@ function Addholiday({ user }) {
               </div>
             </Box>
           </Card> : ''}
-      <Box
+      <Grid
         sx={{
-          width: "100%",
-          maxWidth: 1000,
           position: "relative",
-          left: "485px",
-          top: "100px",
+          left: "520px",
+          top: "90px",
           boxShadow: "5px 10px 18px #888888",
         }}
+        maxWidth={1000}
       >
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
           <Table sx={{ minWidth: 550 }} aria-label="simple table">
             <TableHead>
               <TableRow sx={{ backgroundColor: "#eceff1" }}>
@@ -271,12 +272,13 @@ function Addholiday({ user }) {
                 >
                   Location
                 </TableCell>
-                {/* <TableCell
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
-                  Select
-                </TableCell> */}
+                {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                  <TableCell
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                  >
+                    Select
+                  </TableCell> : ''}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -287,15 +289,16 @@ function Addholiday({ user }) {
                     <TableCell align="center">{Leavedetail.holiday}</TableCell>
                     <TableCell align="center">{Leavedetail.date}</TableCell>
                     <TableCell align="center">{Leavedetail.location}</TableCell>
-                    {/* <TableCell align="center">
-                      <Button
-                        variant="outlined"
-                        color="error"
-                        onClick={() => deleteRow(Leavedetail.id)}
-                      >
-                        Delete
-                      </Button>
-                    </TableCell> */}
+                    {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                      <TableCell align="center">
+                        <Button
+                          variant="outlined"
+                          color="error"
+                          onClick={() => deleteRow(Leavedetail.id)}
+                        >
+                          Delete
+                        </Button>
+                      </TableCell> : ''}
 
                   </TableRow>
                 );
@@ -303,7 +306,7 @@ function Addholiday({ user }) {
             </TableBody>
           </Table>
         </TableContainer>
-      </Box>
+      </Grid>
     </div>
   );
 }

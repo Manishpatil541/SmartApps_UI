@@ -107,7 +107,7 @@ const FrontPage = ({ user }) => {
         </Paper>
         <Paper
           elevation={9}
-          onClick={() => navigate("/mt/")}
+          onClick={() => navigate("/mt")}
           sx={{
             bgcolor: "primary.dark",
             color: "white",
