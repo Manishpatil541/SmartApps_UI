@@ -239,8 +239,8 @@ function Addholiday({ user }) {
       <Grid
         sx={{
           position: "relative",
-          left: "484px",
-          top: "147px",
+          left: "520px",
+          top: "90px",
           boxShadow: "5px 10px 18px #888888",
         }}
         maxWidth={1000}
@@ -273,7 +273,7 @@ function Addholiday({ user }) {
                 >
                   Location
                 </TableCell>
-                {userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+                {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
                   <TableCell
                     align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
@@ -290,7 +290,7 @@ function Addholiday({ user }) {
                     <TableCell align="center">{Leavedetail.holiday}</TableCell>
                     <TableCell align="center">{Leavedetail.date}</TableCell>
                     <TableCell align="center">{Leavedetail.location}</TableCell>
-                    {userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+                    {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
                       <TableCell align="center">
                         <Button
                           variant="outlined"
