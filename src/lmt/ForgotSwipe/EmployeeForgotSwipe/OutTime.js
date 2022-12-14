@@ -2,7 +2,7 @@ import React, { useState, useContext } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
-import {   DialogTitle, Dialog } from "@mui/material";
+import { DialogTitle, Dialog } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { TextareaAutosize, TextField, Card, Box, Chip, Typography, Button, styled } from "@mui/material";
@@ -68,7 +68,6 @@ export default function Outtime({ refresh }) {
     validationSchema: Yup.object({
       outtime: Yup.string().required("Out Time   is required").nullable(true),
       comment: Yup.string()
-        .max(16, "must be 16 characters")
         .required("Comment is required"),
     }),
   });
@@ -123,7 +122,7 @@ export default function Outtime({ refresh }) {
               }
             }}
           >
-            <Chip label="OUT-TIME" className="chip" sx={{fontSize:"20px"}}  />
+            <Chip label="OUT-TIME" className="chip" sx={{ fontSize: "20px" }} />
             <Typography>OUT-TIME</Typography>
 
             <LocalizationProvider dateAdapter={AdapterDateFns}>

@@ -179,7 +179,7 @@ function MforgotSwipehistory({ user }) {
         data,
         "reject_missed_swipe"
       ).then(_ => {
-        toast.showError("Reject Succssfull");
+        toast.showError("Rejected Succssfull");
         getList();
       });
     };

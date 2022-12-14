@@ -48,7 +48,6 @@ import HeaderLMT from "../lmt/home/header";
 import Swipe from "./ForgotSwipe/EmployeeForgotSwipe/Forgotswipe";
 import MForgotSwipe from "./ForgotSwipe/ManagerForgotSwipe/ManagerSwipeApproval";
 import Leaveapproval from "./leaves/ManagerLeaves/LeavesTabPage";
-import Birthday from "./EmployeeSearch/Birthday";
 import PolicyService from "../mt/policy/policyservice.js";
 import { connect } from "react-redux";
 
@@ -79,7 +78,6 @@ function LmtApp({ user }) {
           path="/"
           element={
             <>
-              {/* <ButtonAppBar /> */}
               <HeaderLMT />
               <Outlet />
             </>

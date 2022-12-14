@@ -23,7 +23,7 @@ import LeaveService from "../leaveservice";
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
- 
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -113,13 +113,12 @@ export default function HalfDay({ refresh }) {
       type: Yup.string().required("select type is required"),
       fromDate: Yup.string().required("From Date is required").nullable(true),
       comment: Yup.string()
-        .max(15, "must be 15 characters")
         .required("Comment is required"),
     }),
   });
 
   let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
- 
+
   function getList() {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")

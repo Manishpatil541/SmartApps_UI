@@ -68,6 +68,9 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const toast = useContext(ToastContext);
   const [holidays, setHolidays] = useState([]);
 
+  const colol ={
+    backgroundColor:"blue"
+  }
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -81,7 +84,6 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
       fromDate: Yup.string().required("From Date is required").nullable(true),
       toDate: Yup.string().required("To Date is required").nullable(true),
       comment: Yup.string()
-        .max(15, "must be 15 characters")
         .required("Comment is required"),
     }),
   });
@@ -135,7 +137,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
         formValueToDate > leaveHistoryToDate)
     );
   };
-  
+
   const validateForm = () => {
     let isValid = true;
     let errors = {};

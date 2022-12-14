@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { TextField, Box, Button, InputLabel, Typography, Chip } from "@mui/material";
 import LeaveService from "../leaveservice";
 import { ToastContext } from "../../../providers/ToastProvider";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar, GridToolbarColumnsButton, GridToolbarContainer, GridToolbarDensitySelector, GridToolbarExport, GridToolbarFilterButton } from "@mui/x-data-grid";
 import classes from "../../home/Home.module.css";
 import FormControl from "@mui/material/FormControl";
 import MenuItem from "@mui/material/MenuItem";
@@ -34,7 +34,7 @@ function Approvalleave({ user }) {
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
   });
-
+ 
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -75,6 +75,7 @@ function Approvalleave({ user }) {
         .catch((err) => console.error(err));
   }, []);
 
+ 
   const a = profileDetails.filter(
     (d) =>
       d.username === formValues.employee ||
@@ -364,6 +365,8 @@ function Approvalleave({ user }) {
     },
   ];
 
+
+  
   return (
     <div>
       <div className={styles.boxShadow}>
@@ -452,8 +455,11 @@ function Approvalleave({ user }) {
           pageSize={10}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
+
         // checkboxSelection
         />
+
+
       </Box>
     </div>
   );

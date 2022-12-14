@@ -126,7 +126,9 @@ function Header({ logout, isAuthenticated, user }) {
             icon: "pi pi-fw pi-file-excel",
             command: () => navigate("/crm/report/generate"),
           },
+          
         ],
+        
       },
       {
         template: (item, options) => {
@@ -158,7 +160,28 @@ function Header({ logout, isAuthenticated, user }) {
           );
         },
       },
+      {
+        label: "Profile",
 
+        items: [
+          {
+            label: "Profile",
+            icon: "pi pi-user",
+            command: () => navigate("/user-profile/*"),
+          },
+          {
+            label: "Change Password",
+            icon: "pi pi-unlock",
+            command: () => navigate("/change_password"),
+          },
+          {
+            label: "Log Out",
+            icon: "pi pi-power-off",
+            command: () => logout("/login"),
+          },
+
+        ],
+      },
     ]
     :
     [
@@ -202,7 +225,7 @@ function Header({ logout, isAuthenticated, user }) {
 
   return (
     <div className="nav-bar">
-      <Menubar model={items} start={start} end={isAuthenticated && end} />
+      <Menubar model={items} start={start} end={isAuthenticated && end}  />
       <NotificationPanel
         show={showNotification}
         onClose={() => setShowNotification(false)}

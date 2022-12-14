@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
-import {DialogTitle,Dialog} from "@mui/material";
+import { DialogTitle, Dialog } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import {
@@ -17,7 +17,7 @@ import {
 } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
- 
+
 import styles from "../ManagerForgotswipe.module.css"
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -31,7 +31,7 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   }
 }));
 
- 
+
 
 const BootstrapDialogTitle = props => {
   const { children, onClose, ...other } = props;
@@ -80,7 +80,6 @@ export default function InTime({ refresh }) {
     validationSchema: Yup.object({
       intime: Yup.string().required("InTime   is required").nullable(true),
       comment: Yup.string()
-        .max(16, "must be `6 characters")
         .required("Comment is required"),
     }),
   });
@@ -146,7 +145,7 @@ export default function InTime({ refresh }) {
               }
             }}
           >
-            <Chip label="IN-TIME" className="chip" sx={{fontSize:"20px"}}  />
+            <Chip label="IN-TIME" className="chip" sx={{ fontSize: "20px" }} />
 
             <Typography>IN-TIME</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>

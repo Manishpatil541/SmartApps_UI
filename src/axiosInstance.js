@@ -1,9 +1,9 @@
 import axios from "axios";
 
 export const url =
-  window.location.host === "192.168.1.119:3000"
-    ? "http://192.168.1.119:8000/"
-    : "http://192.168.1.119:8000/";
+  window.location.host === "localhost:3000"
+    ? "http://127.0.0.1:8000/"
+    : "http://127.0.0.1:8000/";
 
 const defaultOptions = {
   baseURL: url,

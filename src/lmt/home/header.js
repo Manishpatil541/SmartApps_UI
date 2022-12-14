@@ -56,13 +56,16 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
           },
         ],
       },
+
       {
         label: "Leaves",
         command: () => navigate("/lmt/createLeaves"),
+
       },
       {
         label: "Compoff",
         command: () => navigate("/lmt/compoff"),
+
       },
       {
         label: "Forgot Swipe",
@@ -109,7 +112,6 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Profile",
-    
         items: [
           {
             label: "Profile",
@@ -165,7 +167,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",
@@ -253,7 +255,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",
@@ -402,7 +404,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",
@@ -439,11 +441,11 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
     </div>
   );
   return (
-    <div>
-      <div style={{ width: "100%" }} className="card" >
-        <Menubar
-          model={items} start={start} />
-      </div>
+    <div   >
+
+      <Menubar
+        model={items} start={start} />
+
     </div>
   );
 };
