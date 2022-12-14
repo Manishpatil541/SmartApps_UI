@@ -2,13 +2,9 @@ import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom";
 import { InputText } from "primereact/inputtext";
 import { Button } from "primereact/button";
-import { Checkbox } from "primereact/checkbox";
 import { Dropdown } from "primereact/dropdown";
 import Avatar, { Edit } from "../../profile/Avatar";
 import { ToastContext } from "../../providers/ToastProvider"
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
 import UserService from "./userservice";
 
 const userservice = new UserService();
@@ -412,22 +408,6 @@ function EditUser() {
                 <div className="col-12 md:col-4">
                     <div className="p-inputgroup">
                         <span className="p-inputgroup-addon">
-                            <p>Home Phone</p>
-                        </span>
-                        <InputText
-                            placeholder="Office Phone"
-                            name="office_phone"
-                            value={profileDetails.home_phone || ""}
-                            onChange={(e) => handleOnChange(e)}
-                        // disabled={disabled}
-                        />
-                    </div>
-                </div>
-            </div>
-            <div className="grid p-fluid">
-                <div className="col-12 md:col-4">
-                    <div className="p-inputgroup">
-                        <span className="p-inputgroup-addon">
                             <p>Mobile Phone</p>
                         </span>
                         <InputText
@@ -439,13 +419,16 @@ function EditUser() {
                         />
                     </div>
                 </div>
+            </div>
+            <div className="grid p-fluid">
+
                 <div className="col-12 md:col-4">
                     <div className="p-inputgroup">
                         <span className="p-inputgroup-addon">
                             <p>Secondary Phone</p>
                         </span>
                         <InputText
-                            placeholder="Home Phone"
+                            placeholder="Secondary Phone"
                             name="secondary_phone"
                             value={profileDetails.secondary_phone || ""}
                             onChange={(e) => handleOnChange(e)}
@@ -467,8 +450,6 @@ function EditUser() {
                         />
                     </div>
                 </div>
-            </div>
-            <div className="grid p-fluid">
                 <div className="col-12 md:col-4">
                     <div className="p-inputgroup">
                         <span className="p-inputgroup-addon">
@@ -488,6 +469,8 @@ function EditUser() {
                         />
                     </div>
                 </div>
+            </div>
+            <div className="grid p-fluid">
                 <div className="col-12 md:col-4">
                     <div className="p-inputgroup">
                         <span className="p-inputgroup-addon">
@@ -502,115 +485,6 @@ function EditUser() {
                         />
                     </div>
                 </div>
-                <div className="col-12 md:col-4">
-                    <div className="p-inputgroup">
-                        <span className="p-inputgroup-addon">
-                            <p>Secondary Email</p>
-                        </span>
-                        <InputText
-                            placeholder="Secondary Email"
-                            name="secondary_email_id"
-                            value={profileDetails.secondary_email_id || ""}
-                            onChange={(e) => handleOnChange(e)}
-                        // disabled={disabled}
-                        />
-                    </div>
-                </div>
-            </div>
-            <div className="grid p-fluid">
-                <div className="col-12 md:col-4">
-                    <div className="p-inputgroup">
-                        <span className="p-inputgroup-addon">
-                            <p> Other Email </p>
-                        </span>
-                        <InputText
-                            placeholder="Other Email"
-                            name="other_email_id"
-                            value={profileDetails.other_email_id || ""}
-                            onChange={(e) => handleOnChange(e)}
-                        // disabled={disabled}
-                        />
-                    </div>
-                </div>
-                <div className="col-12 md:col-4">
-                    <div className="p-inputgroup">
-                        <span className="p-inputgroup-addon">
-                            <p>Home Phone</p>
-                        </span>
-                        <InputText
-                            placeholder="Home Phone"
-                            name="home_phone"
-                            value={profileDetails.home_phone || ""}
-                            onChange={(e) => handleOnChange(e)}
-                        // disabled={disabled}
-                        />
-                    </div>
-                </div>
-                <div className="col-12 md:col-4">
-                    <div className="p-inputgroup">
-                        <span className="p-inputgroup-addon">
-                            <p>Office Phone</p>
-                        </span>
-                        <InputText
-                            placeholder="Office Phone"
-                            name="office_phone"
-                            value={profileDetails.office_phone || ""}
-                            onChange={(e) => handleOnChange(e)}
-                        // disabled={disabled}
-                        />
-                    </div>
-                </div>
-            </div>
-            <div className="grid p-fluid">
-                <div className="col-12 md:col-4">
-                    <div className="p-inputgroup">
-                        <span className="p-inputgroup-addon">
-                            <p> Mobile Phone </p>
-                        </span>
-                        <InputText
-                            placeholder="Mobile"
-                            name="mobile_phone"
-                            value={profileDetails.mobile_phone || ""}
-                            onChange={(e) => handleOnChange(e)}
-                        // disabled={disabled}
-                        />
-                    </div>
-                </div>
-                <div className="col-12 md:col-4">
-                    <div className="p-inputgroup">
-                        <span className="p-inputgroup-addon">
-                            <p>Secondary Phone</p>
-                        </span>
-                        <InputText
-                            placeholder="Secondary Phone"
-                            name="secondary_phone"
-                            value={profileDetails.secondary_phone || ""}
-                            onChange={(e) => handleOnChange(e)}
-                        // disabled={disabled}
-                        />
-                    </div>
-                </div>
-                <div className="col-12 md:col-4">
-                    <div className="p-inputgroup">
-                        <span className="p-inputgroup-addon">
-                            <p>Groups</p>
-                        </span>
-                        <Dropdown
-                            id="groups"
-                            name="groups"
-                            value={profileDetails.groups}
-                            onChange={handleOnChange}
-                            options={profileOptions.groups.choices}
-                            optionLabel="display_name"
-                            optionValue="value"
-                            filterBy="display_name"
-                            placeholder="Groups"
-                            required
-                        />
-                    </div>
-                </div>
-            </div>
-            <div className="grid p-fluid">
                 <div className="col-12 md:col-4">
                     <div className="p-inputgroup">
                         <span className="p-inputgroup-addon">
@@ -638,6 +512,42 @@ function EditUser() {
                             onChange={(e) => handleOnChange(e)}
                             type="date"
                         // disabled={disabled}
+                        />
+                    </div>
+                </div>
+            </div>
+            <div className="grid p-fluid">
+
+                <div className="col-12 md:col-4">
+                    <div className="p-inputgroup">
+                        <span className="p-inputgroup-addon">
+                            <p>Home Phone</p>
+                        </span>
+                        <InputText
+                            placeholder="Home Phone"
+                            name="home_phone"
+                            value={profileDetails.home_phone || ""}
+                            onChange={(e) => handleOnChange(e)}
+                        // disabled={disabled}
+                        />
+                    </div>
+                </div>
+                <div className="col-12 md:col-4">
+                    <div className="p-inputgroup">
+                        <span className="p-inputgroup-addon">
+                            <p>Groups</p>
+                        </span>
+                        <Dropdown
+                            id="groups"
+                            name="groups"
+                            value={profileDetails.groups}
+                            onChange={handleOnChange}
+                            options={profileOptions.groups.choices}
+                            optionLabel="display_name"
+                            optionValue="value"
+                            filterBy="display_name"
+                            placeholder="Groups"
+                            required
                         />
                     </div>
                 </div>

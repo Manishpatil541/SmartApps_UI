@@ -5,13 +5,14 @@ import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
-import TablePagination from '@mui/material/TablePagination';
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
 import Grid from '@mui/material/Grid';
-import Pagination from '@mui/material/Pagination';
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import classes from "../../lmt/home/Home.module.css"
+
 
 import UserService from "./userservice";
 
@@ -21,8 +22,6 @@ const userservice = new UserService();
 
 function User() {
     const [userDetails, setUserdetails] = useState([]);
-    // const [rowsPerPage, setRowsPerPage] = React.useState(10);
-    // const [page, setPage] = React.useState(2);
     const [options, setOptions] = useState({
         work_zone: { choices: [] },
         employee_type: { choices: [] },
@@ -34,14 +33,7 @@ function User() {
         material_status: { choices: [] },
 
     })
-    // const handleChangePage = (event, newPage) => {
-    //     setPage(newPage);
-    // };
 
-    // const handleChangeRowsPerPage = (event) => {
-    //     setRowsPerPage(parseInt(event.target.value, 10));
-    //     setPage(0);
-    // };
     const navigate = useNavigate();
 
 
@@ -87,6 +79,102 @@ function User() {
         boxShadow: 24,
     }
 
+    const data = userDetails.map((values, index) => {
+
+        return {
+            ...values,
+            SL_NO: index + 1,
+        }
+    })
+
+    const columns = [
+        {
+            field: "SL_NO",
+            width: 170,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong className={classes.tablehead}>{"Serial No"}</strong>
+            ),
+        },
+        {
+            field: "employee_id",
+            width: 210,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong className={classes.tablehead}>{"Employee ID"}</strong>
+            ),
+        },
+        {
+            field: "first_name",
+            width: 200,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong className={classes.tablehead}>{"First Name"}</strong>
+            ),
+        },
+        {
+            field: "last_name",
+            width: 200,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong className={classes.tablehead}>{"Last Name"}</strong>
+            ),
+        },
+        {
+            field: "email",
+            width: 200,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong className={classes.tablehead}>{"Email ID"}</strong>
+            ),
+        },
+
+        {
+            field: "department",
+            width: 210,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong className={classes.tablehead}>{"Department"}</strong>
+            ),
+        },
+
+        {
+            field: "id",
+            width: 170,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong className={classes.tablehead}>{"View"}</strong>
+            ),
+            renderCell: (cellvalues) => {
+                const id = cellvalues.row.id;
+                return (
+                    <Button
+                        // onClick={() => handleViewDoc(users.id)}
+                        onClick={() => handleEditUser(id)}
+                        sx={style}
+                        variant="contained"
+                        color="success"
+                    >
+                        View</Button>
+                );
+            }
+        },
+    ];
+
     return (
         <>
             <Grid
@@ -105,94 +193,36 @@ function User() {
                 >
                     Add User</Button>
             </Grid>
-            <Box
-                style={{
-                    marginLeft: "15%",
-                    marginRight: "15%",
-                    boxShadow: "5px 10px 18px #888888",
-                }}
-            >
-                <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 550, justifyContent: "center", margin: "auto" }} aria-label="simple table">
-                        <TableHead>
-                            <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
-                                    Employee Id
-                                </TableCell>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
-                                    First Name
-                                </TableCell>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
-                                    Last Name
-                                </TableCell>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
-                                    Email
-                                </TableCell>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
-                                    Department
-                                </TableCell>
-                                <TableCell
-                                    align="center"
-                                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                                >
-                                    View
-                                </TableCell>
-                            </TableRow>
-                        </TableHead>
-                        <TableBody>
-                            {userDetails.map((users) => {
-                                console.log(users.id)
-                                return (
-                                    <TableRow>
-                                        <TableCell align="center">{users.employee_id}</TableCell>
-                                        <TableCell align="center">{users.first_name}</TableCell>
-                                        <TableCell align="center">{users.last_name}</TableCell>
-                                        <TableCell align="center">{users.email}</TableCell>
-                                        <TableCell align="center">{users.department}</TableCell>
-                                        <TableCell align="center">
-                                            <Button
-                                                onClick={() => handleEditUser(users.id)}
-                                                sx={style}
-                                                variant="contained"
-                                                color="success"
-                                            >
-                                                View</Button>
-                                        </TableCell>
-                                    </TableRow>
-                                )
-                            })}
-                        </TableBody>
-                    </Table>
-                </TableContainer>
-                {/* <TablePagination
-                    component="div"
-                    count={10}
-                    page={page}
-                    onPageChange={handleChangePage}
-                    rowsPerPage={rowsPerPage}
-                    onRowsPerPageChange={handleChangeRowsPerPage}
-                /> */}
-            </Box>
+            <Grid
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
+                <Box
+                    sx={{
+                        height: 667,
+                        width: "71%",
+
+                        top: "60px",
+                        "& .super-app-theme--header": {
+                            backgroundColor: "#20ad96",
+                        },
+                    }}
+                >
+                    <DataGrid
+                        rows={data}
+                        columns={columns}
+                        pageSize={10}
+                        rowsPerPageOptions={[10]}
+                        components={{ Toolbar: GridToolbar }}
+                        disableColumnSelector
+                        disableDensitySelector
+                    />
+                </Box>
+            </Grid>
         </>
+    );
+}
 
-    )
-
-
-};
 
 export default User;
