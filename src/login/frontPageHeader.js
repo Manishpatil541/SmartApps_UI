@@ -81,7 +81,7 @@ function Header({ logout, isAuthenticated, user }) {
           className="mr-2"
         ></img>
         <Link
-          className="nav-bar-link" to="/">
+          className="nav-bar-link" style={{textDecoration: 'none'}} to="/">
           Smart Enovations
         </Link>
       </div>

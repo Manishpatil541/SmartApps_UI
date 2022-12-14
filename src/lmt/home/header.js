@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
+import logo from "../../assets/smartenovations.png";
 import { UserContext } from "../../providers/UserProvider";
 import Header from "../../login/frontPageHeader"
 import { logout } from "../../login/actions/auth"
@@ -431,8 +432,15 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
 
   const start = (
     <div>
+      <img
+        alt="logo"
+        src={logo}
+        height="40"
+        id="header-logo"
+        className="mr-2"
+      ></img>
       <Link className="nav-bar-link" to="/">
-        SMART PMT
+        SMART LMT
       </Link>
     </div>
   );

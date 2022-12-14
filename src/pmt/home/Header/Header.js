@@ -98,7 +98,7 @@ const Header = () => {
         id="header-logo"
         className="mr-2"
       ></img>
-      <Link className="nav-bar-link" to="/">
+      <Link className="nav-bar-link" style={{textDecoration: 'none'}} to="/">
         SMART PMT
       </Link>
     </div>
