@@ -64,8 +64,6 @@ function App({ user }) {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
-  let userGroup = profileDetail.group
-
   return (
     <>
       {/* <Provider store={store}> */}
@@ -84,16 +82,16 @@ function App({ user }) {
             <Route path="change_password" element={<ChangePassword />} />
             <Route path="/" element={<Layout />}>
               <Route index element={<FrontPage />} />
-              {userGroup === "CEO" ||
-                userGroup === "BDE" ||
-                userGroup === "Admin" ||
-                userGroup === "DeliveryManager" ? (
+              {userRole === "Admin" ||
+                userRole === "HR Admin" ||
+                userRole === "Program Manager" ||
+                userRole === "BDE" ? (
                 <Route exact path="/crm/*" element={<CrmApp />} />
               ) : null}
-              {userGroup === "CEO" ||
-                userGroup === "Manager" ||
-                userGroup === "DeliveryManager" ||
-                userGroup === "Admin" ? (
+              {userRole === "Admin" ||
+                userRole === "HR Admin" ||
+                userRole === "Program Manager" ||
+                userRole === "Technical Manager" ? (
                 <Route exact path="/pmt/*" element={<PmtApp />} />
               ) : null}
               <Route exact path="/lmt/*" element={<LmtApp />} />

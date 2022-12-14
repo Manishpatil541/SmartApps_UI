@@ -36,19 +36,15 @@ export default function Payslip_Generation() {
   }, []);
 
   let currentYear = new Date().getFullYear();
-  let previousYear = currentYear - 1;
-  let nextYear = currentYear + 1;
 
-  const result = data.filter((month) => {
-    let dates = month.pay_month_year.substr(0, 4);
-    if (dates == previousYear) {
+  const result = data.filter((d) => {
+    let dates = d.pay_month_year.substr(0, 4);
+    if (dates == currentYear) {
       return {
-        ...data,
+        ...d,
       }
     }
-
   })
-  console.log(result)
 
   return (
     <>
@@ -72,7 +68,7 @@ export default function Payslip_Generation() {
             <TableBody>
               {
 
-                data && data.map((d, index) => {
+                result && result.map((d, index) => {
                   let monthyDate = moment(d.pay_month_year).format("MMMM - YYYY")
                   return <>
                     <TableRow>
@@ -96,5 +92,3 @@ export default function Payslip_Generation() {
     </>
   );
 }
-
-// react-pdf view pdf document on button click?

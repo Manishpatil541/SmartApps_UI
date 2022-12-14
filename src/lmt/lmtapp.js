@@ -71,6 +71,7 @@ function LmtApp({ user }) {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
+  let userGroup = profileDetail.group
 
   return (
     <ScopedCssBaseline>
@@ -91,24 +92,24 @@ function LmtApp({ user }) {
           <Route path="timesheet" element={<TimeSheetPage />} />
           <Route path="Swipe" element={<Swipe />} />
           <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
-          {userRole === "CEO" ||
-          userRole === "Support Manager" ||
+          {userRole === "Program Manager" ||
+          userRole === "Project Manager" ||
           userRole === "Admin" ? (
             <Route path="managerCompoff" element={<Manangercompoff />} />
           ) : null}
 
-          {userRole === "CEO" ||
-          userRole === "Support Manager" ||
+          {userRole === "HR Admin" ||
+          userRole === "Project Manager" ||
           userRole === "Admin" ? (
             <Route path="leaveapproval" element={<Leaveapproval />} />
           ) : null}
           {userRole === "CEO" ||
-          userRole === "Support Manager" ||
+          userRole === "Project Manager" ||
           userRole === "Admin" ? (
             <Route path="employeetimesheet" element={<Employeetimesheet />} />
           ) : null}
           {userRole === "CEO" ||
-          userRole === "Support Manager" ||
+          userRole === "Project Manager" ||
           userRole === "Admin" ? (
             <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
           ) : null}
