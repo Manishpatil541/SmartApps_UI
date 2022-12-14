@@ -154,7 +154,7 @@ function Policy({ user }) {
                 paddingBottom={5}
             >
                 {
-                    userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+                    userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
                         <Button
                             variant="contained"
                             onClick={handleOpen}>

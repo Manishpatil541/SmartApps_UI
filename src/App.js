@@ -82,16 +82,12 @@ function App({ user }) {
             <Route exact path="/activate/:uid/:token" element={<Activate />} />
             <Route path="/" element={<Layout />}>
               <Route index element={<FrontPage />} />
-              {userGroup === "CEO" ||
-                userGroup === "BDE" ||
-                userGroup === "Admin" ||
-                userGroup === "DeliveryManager" ? (
+              {userRole === "CEO" || userRole === "BDE" || userRole === "Admin" || userRole === "HR Admin"
+                || userRole === "Finance" || userRole === "Program Manager" ? (
                 <Route exact path="/crm/*" element={<CrmApp />} />
               ) : null}
-              {userGroup === "CEO" ||
-                userGroup === "Manager" ||
-                userGroup === "Admin" ||
-                userGroup === "DeliveryManager" ? (
+              {userRole === "CEO" || userRole === "Admin" || userRole === "HR Admin"
+                || userRole === "Technical Manager" || userRole === "Program Manager" ? (
                 <Route exact path="/pmt/*" element={<PmtApp />} />
               ) : null}
               <Route exact path="/lmt/*" element={<LmtApp />} />

@@ -34,8 +34,7 @@ function Approvalleave({ user }) {
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
   });
-
-  console.log("user",user)
+ 
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -76,8 +75,7 @@ function Approvalleave({ user }) {
         .catch((err) => console.error(err));
   }, []);
 
-
-  console.log(profileDetails)
+ 
   const a = profileDetails.filter(
     (d) =>
       d.username === formValues.employee ||
@@ -368,19 +366,7 @@ function Approvalleave({ user }) {
   ];
 
 
-  function CustomToolbar() {
-    return (
-      <GridToolbarContainer>
-        <GridToolbarDensitySelector />
-        <GridToolbarColumnsButton />
-        <GridToolbarFilterButton />
-        <GridToolbarExport csvOptions={{
-          fileName: 'ApprovalLeaves',
-          getro:"E:\Leaves_manager"
-        }} />
-      </GridToolbarContainer>
-    );
-  }
+  
   return (
     <div>
       <div className={styles.boxShadow}>
@@ -468,7 +454,7 @@ function Approvalleave({ user }) {
           columns={columns}
           pageSize={10}
           rowsPerPageOptions={[5]}
-          components={{ Toolbar: CustomToolbar }}
+          components={{ Toolbar: GridToolbar }}
 
         // checkboxSelection
         />

@@ -42,7 +42,7 @@ function Addholiday({ user }) {
     }
   }, [user]);
 
-
+  console.log('profileDetail', profileDetail)
   let userRole = profileDetail.role
 
   useEffect(() => {
@@ -93,7 +93,7 @@ function Addholiday({ user }) {
     const data = {
       date: newDate,
       holiday: formik.values.holiday,
-      location: formik.values.location ? formik.values.location : 0
+      location: formik.values.location,
       // comment: comment,
     };
 
@@ -132,6 +132,8 @@ function Addholiday({ user }) {
 
       {
         userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
+
+
           <Card
             sx={{
               boxShadow: "5px 10px 18px #888888",
@@ -178,12 +180,11 @@ function Addholiday({ user }) {
                       target: { name: "fromDate", value: value },
                     })
                   }
-                  onBlur={formik.handleBlur}
                   renderInput={(params) => <TextField size="small" {...params} />}
                   required
                 />
               </LocalizationProvider>
-              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
+              {formik.errors.fromDate ? <p style={{ color: "red" }}>
                 {formik.errors.fromDate}</p> : null}
 
               {/* <Typography>Select Type</Typography> */}
@@ -192,9 +193,8 @@ function Addholiday({ user }) {
                 name="holiday"
                 value={formik.values.holiday}
                 onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
               />
-              {formik.touched.holiday && formik.errors.holiday ? <p style={{ color: "red" }}>
+              {formik.errors.holiday ? <p style={{ color: "red" }}>
                 {formik.errors.holiday}</p> : null}
 
               <Typography>Location</Typography>
@@ -214,7 +214,7 @@ function Addholiday({ user }) {
                   </MenuItem>
                 ))}
               </Select>
-              {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
+              {formik.errors.location ? <p style={{ color: "red" }}>
                 {formik.errors.location}</p> : null}
 
 
@@ -291,16 +291,15 @@ function Addholiday({ user }) {
                     <TableCell align="center">{Leavedetail.holiday}</TableCell>
                     <TableCell align="center">{Leavedetail.date}</TableCell>
                     <TableCell align="center">{Leavedetail.location}</TableCell>
-                    {userRole === "CEO" || userRole === "HR" || userRole === "Admin" ?
-                      <TableCell align="center">
-                        <Button
-                          variant="outlined"
-                          color="error"
-                          onClick={() => deleteRow(Leavedetail.id)}
-                        >
-                          Delete
-                        </Button>
-                      </TableCell> : ''}
+                    {/* <TableCell align="center">
+                      <Button
+                        variant="outlined"
+                        color="error"
+                        onClick={() => deleteRow(Leavedetail.id)}
+                      >
+                        Delete
+                      </Button>
+                    </TableCell> */}
 
                   </TableRow>
                 );
