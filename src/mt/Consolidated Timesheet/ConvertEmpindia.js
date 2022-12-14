@@ -92,7 +92,7 @@ function ConvertEmpindia() {
         return { label: d.username, id: d.id }
     })
     const type = options.employee_type.choices.filter((j) => j.value === 'Permanent')
-    console.log('type', type)
+ 
 
     return (
         <div>
