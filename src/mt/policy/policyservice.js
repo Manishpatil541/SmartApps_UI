@@ -22,7 +22,7 @@ export default class PolicyService {
   };
 
   getProfileDetails = (user) => {
-    return axios.get(`api/profile/${user.id}`).then((res) => res.data);
+    return axios.get(`api/profile/${user.id}/`).then((res) => res.data);
   };
 
   deletePolicy = (id) => {

@@ -26,7 +26,7 @@ function Header({ logout, isAuthenticated, user }) {
   useEffect(() => {
     if (user) {
       axios
-        .get(`/api/profile/${user.id}`)
+        .get(`/api/profile/${user.id}/`)
         .then((res) => setProfileImage(res.data.avatar))
         .catch((err) => console.error(err));
     }
