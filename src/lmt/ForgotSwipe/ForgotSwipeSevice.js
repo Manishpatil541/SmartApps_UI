@@ -21,12 +21,12 @@ export default class ForgotSwipeSevice {
       return res.data;
     });
   };
-  
+
 
   getfotgotswipe = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
-  
+
   getfotgotswipeManager = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
@@ -70,7 +70,7 @@ export default class ForgotSwipeSevice {
 
   getLeaveOptions = () => {
     return axios
-      .options("api/forget_swipe/Forget_swipe")
+      .options("api/forget_swipe/Forget_swipe/")
       .then((response) => {
         return {
           options: response.data.actions.POST,

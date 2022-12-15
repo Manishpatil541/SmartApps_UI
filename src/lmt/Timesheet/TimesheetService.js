@@ -5,12 +5,6 @@ export default class LeaveService {
     return axios.get(`${params}`).then((res) => res.data);
   };
 
-  // getTimesheet = (data) => {
-  //   return axios.get("api/timesheet/Apply_Timesheet/", data).then((res) => {
-  //     return res.data;
-  //   });
-  // };
-
   getTimesheet = (params) => {
     return axios.get(`${params}`).then((res) => {
       return res.data;
@@ -27,17 +21,10 @@ export default class LeaveService {
     return axios.get(`api/holiday/`).then((res) => res.data);
   };
 
-  // getCompoffavaliedlDetails = (data) => {
-  //   return axios
-  //     .get("api/comp_off/availed_compff_history/", data)
-  //     .then((res) => {
-  //       return res.data;
-  //     });
-  // };
 
   getCompoffavaliedlDetails = (params) => {
     return axios
-    .get(`${params}`)
+      .get(`${params}`)
       .then((res) => {
         return res.data;
       });

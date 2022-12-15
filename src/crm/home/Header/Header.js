@@ -26,7 +26,7 @@ function Header({ logout, isAuthenticated, user }) {
   useEffect(() => {
     if (user) {
       axios
-        .get(`/api/profile/${user.id}`)
+        .get(`/api/profile/${user.id}/`)
         .then((res) => setProfileImage(res.data.avatar))
         .catch((err) => console.error(err));
     }
@@ -126,9 +126,9 @@ function Header({ logout, isAuthenticated, user }) {
             icon: "pi pi-fw pi-file-excel",
             command: () => navigate("/crm/report/generate"),
           },
-          
+
         ],
-        
+
       },
       {
         template: (item, options) => {
@@ -225,7 +225,7 @@ function Header({ logout, isAuthenticated, user }) {
 
   return (
     <div className="nav-bar">
-      <Menubar model={items} start={start} end={isAuthenticated && end}  />
+      <Menubar model={items} start={start} end={isAuthenticated && end} />
       <NotificationPanel
         show={showNotification}
         onClose={() => setShowNotification(false)}

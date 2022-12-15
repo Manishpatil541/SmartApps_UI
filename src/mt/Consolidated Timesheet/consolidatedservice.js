@@ -36,83 +36,77 @@ export default class HRService {
         default: response.data.default,
       };
     });
-};
+  };
 
-getHolidayDetails = (params) => {
-  return axios.get(`${params}`).then((res) => res.data);
-};
+  getHolidayDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
 
-postHolidayDetails = (data) => {
-  return axios.post("api/holiday/", data).then((res) => {
-    return res.data;
-  });
-};
+  postHolidayDetails = (data) => {
+    return axios.post("api/holiday/", data).then((res) => {
+      return res.data;
+    });
+  };
 
-getHolidayOptions = () => {
-  return axios.options("api/holiday/").then((response) => {
-    return {
-      options: response.data.actions.POST,
-      default: response.data.default,
-    };
-  });
-};
+  getHolidayOptions = () => {
+    return axios.options("api/holiday/").then((response) => {
+      return {
+        options: response.data.actions.POST,
+        default: response.data.default,
+      };
+    });
+  };
 
   getEntryHours = (dates) => {
     return axios
-      .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}`)
+      .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}/`)
       .then((res) => res.data);
   };
 
-//   getLeaveReport = data => {
-//     return axios.get("/api/leave_application/leave-report/", data).then(res => {
-//       return res.data;
-//     });
-// };
+  //   getLeaveReport = data => {
+  //     return axios.get("/api/leave_application/leave-report/", data).then(res => {
+  //       return res.data;
+  //     });
+  // };
 
-deleteHolidays = (id) => {
-  return axios.delete(`/api/holiday/${id}/`)
-}
+  deleteHolidays = (id) => {
+    return axios.delete(`/api/holiday/${id}/`)
+  }
 
-getEntryHours = (dates) => {
-  return axios
-    .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}`)
-    .then((res) => res.data);
-};
+  getEntryHours = (dates) => {
+    return axios
+      .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}/`)
+      .then((res) => res.data);
+  };
 
- 
-getLeaveReport = (params) => {
-  return axios.get(`${params}`).then((res) => res.data);
-};
 
-getLeaveBalance = data => {
-  return axios.get("/api/profile/", data).then(res => {
-    return res.data;
-  });
-};
-getLeavebalanceOptions = () => {
-  return axios.options("/api/profile/").then((response) => {
-    return {
-      options: response.data.actions.POST,
-      default: response.data.default,
-    };
-  });
-};
+  getLeaveReport = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
 
-// postConfrimTrainee = (data,id) => {
-//   return axios.put(`api/Trainee_confirm/${id}/`, data).then((res) => {
-//     return res.data;
-//   });
-// };
+  getLeaveBalance = data => {
+    return axios.get("/api/profile/", data).then(res => {
+      return res.data;
+    });
+  };
+  getLeavebalanceOptions = () => {
+    return axios.options("/api/profile/").then((response) => {
+      return {
+        options: response.data.actions.POST,
+        default: response.data.default,
+      };
+    });
+  };
 
-getConfrimTrainee = (data) => {
-  return axios.get("api/Trainee_confirm/", data).then((res) => {
-    return res.data;
-  });
-};
+  getConfrimTrainee = (data) => {
+    return axios.get("api/Trainee_confirm/", data).then((res) => {
+      return res.data;
+    });
+  };
 
 
   getProfileDetails = (user) => {
-    return axios.get(`api/profile/${user.id}`).then((res) => res.data);
+    return axios.get(`api/profile/${user.id}/`).then((res) => res.data);
   }
 
   getConfirmEmployee = (data) => {
@@ -121,7 +115,7 @@ getConfrimTrainee = (data) => {
     });
   };
 
-  patchConfirmEmployee = (data,id) => {
+  patchConfirmEmployee = (data, id) => {
     return axios
       .patch(`api/convert_employee/${id}/`, data)
       .then((res) => {
@@ -149,7 +143,7 @@ getConfrimTrainee = (data) => {
       return res.data;
     });
   };
-  postConvertEmployee = (data,id) => {
+  postConvertEmployee = (data, id) => {
     return axios.patch(`api/convert_employee/${id}/`, data).then((res) => {
       return res.data;
     });

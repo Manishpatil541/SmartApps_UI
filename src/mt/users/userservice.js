@@ -22,7 +22,7 @@ export default class UserService {
     };
 
     getProfileDetails = (pk) => {
-        return axios.get(`api/profile/${pk}`).then((res) => res.data);
+        return axios.get(`api/profile/${pk}/`).then((res) => res.data);
     };
 
     updateUser = (pk, data) => {

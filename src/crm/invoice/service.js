@@ -2,11 +2,11 @@ import axios from "../../axiosInstance";
 
 export default class CustomerInvoiceService {
   getCustomerInvoiceList = (params) => {
-    return axios.get(`${params}`).then((res) => 
-    res.data);
-  
+    return axios.get(`${params}`).then((res) =>
+      res.data);
+
   };
-  
+
   getCustomerInvoiceOptions = () => {
     return axios.options("/api/invoice/invoice/").then((response) => {
       return {
@@ -35,21 +35,21 @@ export default class CustomerInvoiceService {
   };
 
   getCustomerInvoiceDetail = (id) => {
-    return axios.get(`api/invoice/invoice/${id}`).then((res) => res.data);
+    return axios.get(`api/invoice/invoice/${id}/`).then((res) => res.data);
   };
 
   getCustomer = (id) => {
-    return axios.get(`api/invoice/customer/?id=${id}`).then((res) => res.data);
+    return axios.get(`api/invoice/customer/?id=${id}/`).then((res) => res.data);
   };
 
   getCustomerPo = (id) => {
     return axios
-      .get(`api/invoice/po-number/?customer_name=${id}`)
+      .get(`api/invoice/po-number/?customer_name=${id}/`)
       .then((res) => res.data);
   };
 
   getCustomerPoDetail = (po_id) => {
-    return axios.get(`api/customer_po/po/${po_id}`).then((res) => res.data);
+    return axios.get(`api/customer_po/po/${po_id}/`).then((res) => res.data);
   };
 
   getBankDetail = () => {
@@ -57,6 +57,6 @@ export default class CustomerInvoiceService {
   };
 
   getAcademicYear = () => {
-    return axios.get("api/inquiry/academic-year").then((res) => res.data);
+    return axios.get("api/inquiry/academic-year/").then((res) => res.data);
   };
 }
