@@ -90,7 +90,7 @@ function Header({ logout, isAuthenticated, user }) {
 
 
   return (
-    <div className="nav-bar"  >
+    <div className="nav-bar"   >
       <Menubar model={items} start={start} />
     </div>
   );
