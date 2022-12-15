@@ -128,8 +128,8 @@ const ProfileDetail = ({ user }) => {
         id="header-logo"
         className="mr-2"
       ></img>
-      <Link className="nav-bar-link" to="/">
-        Home Page
+      <Link className="nav-bar-link" style={{ textDecoration: "None" }} to="/">
+        Smart Enovations
       </Link>
     </div>
   );
@@ -139,7 +139,7 @@ const ProfileDetail = ({ user }) => {
       <div className="header">
         <div className="row">
           <h5 className="col mb-4">
-            <strong style={{color:"black"}}> Profile Information</strong>
+            <strong style={{ color: "black" }}> Profile Information</strong>
           </h5>
           <div className="col">
             <button
