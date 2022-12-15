@@ -72,7 +72,7 @@ const Login = ({ login, isAuthenticated }) => {
           <button className="btn btn-primary" type="submit">
             Login
           </button>
-          <Link to="/reset-password" style={{color:"white"}}>Reset Password</Link>
+          <Link to="/reset-password" style={{color:"white",position:"relative",left:"160px",textDecoration:"none"}}>Reset Password</Link>
         </div>
       </form>
 

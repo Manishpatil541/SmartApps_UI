@@ -15,22 +15,16 @@
 /* .nav-bar-link {
     color: #f8f9fa;
 } */
-* {
-	box-sizing: border-box;
-}
+ 
 body {
-	font-family: poppins;
-	font-size: 16px;
-	color: #fff;
+ 	color: #fff;
 }
 .form-box {
 	background-color: transparent;
 	margin: auto auto;
 	padding: 40px;
 	border-radius: 5px;
-	/* box-shadow: 0 0 10px #000; */
-  
-	position: absolute;
+ 	position: absolute;
 	top: 0;
 	bottom: 0;
 	left: 0;
