@@ -134,10 +134,12 @@ function Addholiday({ user }) {
         userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
           <Card
             sx={{
-              boxShadow: "5px 10px 18px #888888",
+              // boxShadow: "5px 10px 18px #888888",
               width: "40%",
-              marginLeft: 80,
-              marginTop: 10,
+              my: 1,
+              mx: 'auto',
+              p: 2,
+              mt: 2,
             }}
           >
             <Box
@@ -151,17 +153,22 @@ function Addholiday({ user }) {
                 },
               }}
             >
+              <Grid 
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                >
               <Chip
                 label="Add holidays"
                 variant="outlined"
                 style={{
-                  marginLeft: "25%",
                   width: "340px",
-                  //   marginTop:"60px",
                   fontSize: "20px",
                   fontWeight: "600",
                 }}
               />
+              </Grid>
 
               <Typography>From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -218,29 +225,33 @@ function Addholiday({ user }) {
 
 
               <div>
-                <Button
-                  variant="outlined"
-                  onClick={onSubmitHandle}
-                  style={{
+                <Grid 
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                >
+                  <Button
+                    variant="outlined"
+                    onClick={onSubmitHandle}
+                  sx={{
                     backgroundColor: "#20ad96",
                     color: "white",
-                    position: "relative",
-                    left: "295px",
-                    width: "160px",
-                    bottom: '4px'
+                    mt:1,
                   }}
-                >
-                  Add Holiday
-                </Button>
+                  >
+                    Add Holiday
+                  </Button>
+                </Grid>
               </div>
             </Box>
           </Card> : ''}
       <Grid
         sx={{
-          position: "relative",
-          left: "520px",
-          top: "90px",
-          boxShadow: "5px 10px 18px #888888",
+          my: 1,
+          mx: 'auto',
+          p: 2,
+          mt: 4,
         }}
         maxWidth={1000}
       >

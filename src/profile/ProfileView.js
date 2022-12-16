@@ -379,7 +379,7 @@ const ProfileDetail = ({ user }) => {
               name="other_email_id"
               value={profileDetail.other_email_id || ""}
               onChange={(e) => handleOnChange(e)}
-            // disabled={disabled}
+            disabled={disabled}
             />
           </div>
         </div>
@@ -404,7 +404,7 @@ const ProfileDetail = ({ user }) => {
             </span>
             <InputText
               placeholder="Home Phone"
-              name="office_phone"
+              name="home_phone"
               value={profileDetail.home_phone || ""}
               onChange={(e) => handleOnChange(e)}
             // disabled={disabled}
@@ -716,7 +716,7 @@ const ProfileDetail = ({ user }) => {
               name="aadhar_number"
               value={profileDetail.aadhar_number || ""}
               onChange={(e) => handleOnChange(e)}
-            // disabled={disabled}
+            disabled={disabled}
             />
           </div>
         </div>
@@ -732,7 +732,7 @@ const ProfileDetail = ({ user }) => {
               name="material_status"
               value={profileDetail.material_status || ""}
               onChange={(e) => handleOnChange(e)}
-              disabled={disabled}
+              // disabled={disabled}
             />
           </div>
         </div>
@@ -746,7 +746,7 @@ const ProfileDetail = ({ user }) => {
               name="bank_account_number"
               value={profileDetail.bank_account_number || ""}
               onChange={(e) => handleOnChange(e)}
-            // disabled={disabled}
+            disabled={disabled}
             />
           </div>
         </div>
@@ -760,7 +760,7 @@ const ProfileDetail = ({ user }) => {
               name="bank_branch_and_address"
               value={profileDetail.bank_branch_and_address || ""}
               onChange={(e) => handleOnChange(e)}
-            // disabled={disabled}
+            disabled={disabled}
             />
           </div>
         </div>
@@ -1098,16 +1098,16 @@ const ProfileDetail = ({ user }) => {
         </div>
       </div>
       {/* ############################## */}
-      <h5 style={{ paddingTop: "40px" }}>Emmergency Contact Details</h5>
+      <h5 style={{ paddingTop: "40px" }}>Emergency Contact Details</h5>
       <hr></hr>
       <div className="grid p-fluid">
         <div className="col-12 md:col-4">
           <div className="p-inputgroup">
             <span className="p-inputgroup-addon">
-              <p> Emmergency Contact Number 01 </p>
+              <p> Emergency Contact Number 01 </p>
             </span>
             <InputText
-              placeholder="Emmergency Contact Number 01"
+              placeholder="Emergency Contact Number 01"
               name="emmergency_contact_number_01"
               value={profileDetail.emmergency_contact_number_01 || ""}
               onChange={(e) => handleOnChange(e)}
@@ -1118,10 +1118,10 @@ const ProfileDetail = ({ user }) => {
         <div className="col-12 md:col-4">
           <div className="p-inputgroup">
             <span className="p-inputgroup-addon">
-              <p>Emmergency Contact 01 Name</p>
+              <p>Emergency Contact 01 Name</p>
             </span>
             <InputText
-              placeholder="Emmergency Contact 01 Name"
+              placeholder="Emergency Contact 01 Name"
               name="emmergency_contact_number_01_name"
               value={profileDetail.emmergency_contact_number_01_name || ""}
               onChange={(e) => handleOnChange(e)}
@@ -1132,10 +1132,10 @@ const ProfileDetail = ({ user }) => {
         <div className="col-12 md:col-4">
           <div className="p-inputgroup">
             <span className="p-inputgroup-addon">
-              <p>Emmergency Contact 01 Relation</p>
+              <p>Emergency Contact 01 Relation</p>
             </span>
             <InputText
-              placeholder="Emmergency Contact 01 Relation"
+              placeholder="Emergency Contact 01 Relation"
               name="emmergency_contact_number_01_relation"
               value={profileDetail.emmergency_contact_number_01_relation || ""}
               onChange={(e) => handleOnChange(e)}
@@ -1148,10 +1148,10 @@ const ProfileDetail = ({ user }) => {
         <div className="col-12 md:col-4">
           <div className="p-inputgroup">
             <span className="p-inputgroup-addon">
-              <p>Emmergency Contact Number 01</p>
+              <p>Emergency Contact Number 01</p>
             </span>
             <InputText
-              placeholder="Emmergency Contact Number 01"
+              placeholder="Emergency Contact Number 01"
               name="emmergency_contact_number_02"
               value={profileDetail.emmergency_contact_number_02 || ""}
               onChange={(e) => handleOnChange(e)}
@@ -1162,10 +1162,10 @@ const ProfileDetail = ({ user }) => {
         <div className="col-12 md:col-4">
           <div className="p-inputgroup">
             <span className="p-inputgroup-addon">
-              <p>Emmergency Contact 02 Name</p>
+              <p>Emergency Contact 02 Name</p>
             </span>
             <InputText
-              placeholder="Emmergency Contact 02 Name"
+              placeholder="Emergency Contact 02 Name"
               name="emmergency_contact_number_02_name"
               value={profileDetail.emmergency_contact_number_02_name || ""}
               onChange={(e) => handleOnChange(e)}
@@ -1176,10 +1176,10 @@ const ProfileDetail = ({ user }) => {
         <div className="col-12 md:col-4">
           <div className="p-inputgroup">
             <span className="p-inputgroup-addon">
-              <p>Emmergency Contact 02 Relation</p>
+              <p>Emergency Contact 02 Relation</p>
             </span>
             <InputText
-              placeholder="Emmergency Contact 02 Relation"
+              placeholder="Emergency Contact 02 Relation"
               name="emmergency_contact_number_02_relation"
               value={profileDetail.emmergency_contact_number_02_relation || ""}
               onChange={(e) => handleOnChange(e)}
