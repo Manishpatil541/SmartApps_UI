@@ -3,6 +3,10 @@ import { connect } from "react-redux";
 import { change_password } from "../actions/auth";
 import { Navigate } from "react-router-dom";
 import { ToastContext } from "../../providers/ToastProvider";
+import { Menubar } from "primereact/menubar";
+import logo from "../../assets/smartenovations.png";
+import { Link } from "react-router-dom";
+
 
 const ChangePassword = ({ change_password }) => {
   const [requestSent, setRequestSent] = useState(false);
@@ -44,13 +48,30 @@ const ChangePassword = ({ change_password }) => {
       toast.showWarning("Password Error");
     }
   }
-
+  const start = (
+    <div>
+      <img
+        alt="logo"
+        src={logo}
+        height="40"
+        id="header-logo"
+        className="mr-2"
+      ></img>
+      <Link className="nav-bar-link" to="/">
+        Home Page
+      </Link>
+    </div>
+  );
   return (
     <div>
+      <Menubar style={{ padding: "20px" }} start={start} />
       {!hasError && (
         <div className="container mt-5">
-          <h1>Change Your Password :</h1>
+           
+           
           <form onSubmit={(e) => onSubmit(e)}>
+          <div class="form-box_Changepassword">
+          <h1 style={{color:"black"}}>Change Your Password </h1>
             <div className="form-group">
               <input
                 className="form-control"
@@ -95,6 +116,7 @@ const ChangePassword = ({ change_password }) => {
             >
               Submit
             </button>
+            </div>
           </form>
         </div>
       )}
