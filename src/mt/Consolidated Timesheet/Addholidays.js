@@ -134,7 +134,7 @@ function Addholiday({ user }) {
         userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
           <Card
             sx={{
-              // boxShadow: "5px 10px 18px #888888",
+              boxShadow: "5px 10px 18px #888888",
               width: "40%",
               my: 1,
               mx: 'auto',
@@ -250,8 +250,8 @@ function Addholiday({ user }) {
         sx={{
           my: 1,
           mx: 'auto',
-          p: 2,
           mt: 4,
+          boxShadow: "5px 10px 18px #888888",
         }}
         maxWidth={1000}
       >

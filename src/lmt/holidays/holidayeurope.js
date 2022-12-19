@@ -12,6 +12,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import LeaveService from "./holidayservice";
+import Grid from '@mui/material/Grid';
 
 const leaveService = new LeaveService();
 export default function Europe() {
@@ -57,23 +58,33 @@ export default function Europe() {
   })
 
   return (
+    <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
     <Box
       sx={{
         width: "90%",
         maxWidth: 600,
-        position: "relative",
-        left: "590px",
         boxShadow: "5px 10px 18px #888888",
       }}
     >
       <TabContext value={value}>
+      <Grid
+        container
+        direction="column"
+        justifyContent="center"
+        alignItems="center"
+      >
         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <TabList onChange={handleChange} aria-label="lab API tabs example"
-            sx={{ position: "relative", left: "200px" }}>
+          <TabList onChange={handleChange} aria-label="lab API tabs example">
             <Tab label={currentyear} value="1" />
             <Tab label={previousyear} value="2" />
           </TabList>
         </Box>
+       </Grid>
         <TabPanel value="1">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
@@ -218,6 +229,7 @@ export default function Europe() {
         </TabPanel>
       </TabContext>
     </Box>
+    </Grid>
   );
 }
 
