@@ -33,8 +33,6 @@ export default function Holiday() {
   let d = new Date();
   let currentyear = d.getFullYear();
   let previousyear = currentyear - 1;
-  let comingyear = currentyear + 1;
-
 
   const location  = Leavedetails.filter((d)=>d.location==="India")
   const result = location.filter((data) => {
@@ -44,7 +42,6 @@ export default function Holiday() {
         ...data,
       }
     }
-
   })
  
   const result1 = location.filter((data) => {
@@ -54,7 +51,6 @@ export default function Holiday() {
         ...data,
       }
     }
-
   })
 
   return (
@@ -65,13 +61,7 @@ export default function Holiday() {
         alignItems="center"
       >
     <Box
-      sx={{
-        width: "90%",
-        maxWidth: 600,
-        // position: "relative",
-        // left: "590px",
-        boxShadow: "5px 10px 18px #888888",
-      }}
+      sx={{width: "90%",maxWidth: 600,boxShadow: "5px 10px 18px #888888"}}
     >
       <TabContext value={value}>
       <Grid
@@ -92,32 +82,27 @@ export default function Holiday() {
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     S.NO
                   </TableCell>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     Holiday
                   </TableCell>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     Date
                   </TableCell>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     Month
                   </TableCell>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     Day
@@ -126,28 +111,17 @@ export default function Holiday() {
               </TableHead>
               <TableBody>
                 {result.map((Leavedetail, index) => {
-
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
                   var day = Leavedetail.date.substr(0, 4);
-                  var days = [
-                    "Sunday",
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                  ];
+                  var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday",];
                   var d = new Date(Leavedetail.date);
                   var dayName = days[d.getDay()];
 
                   return (
                     <TableRow>
                       <TableCell align="center">{index + 1}</TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.holiday}
-                      </TableCell>
+                      <TableCell align="center">{Leavedetail.holiday}</TableCell>
                       <TableCell align="center">{date}</TableCell>
                       <TableCell align="center">{month}</TableCell>
                       <TableCell align="center">{dayName}</TableCell>
@@ -163,32 +137,27 @@ export default function Holiday() {
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     S.NO
                   </TableCell>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     Holiday
                   </TableCell>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     Date
                   </TableCell>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     Month
                   </TableCell>
-                  <TableCell
-                    align="center"
+                  <TableCell align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                   >
                     Day
@@ -197,28 +166,17 @@ export default function Holiday() {
               </TableHead>
               <TableBody>
                 {result1.map((Leavedetail, index) => {
-
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
                   var day = Leavedetail.date.substr(0, 4);
-                  var days = [
-                    "Sunday",
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                  ];
+                  var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
                   var d = new Date(Leavedetail.date);
                   var dayName = days[d.getDay()];
 
                   return (
                     <TableRow>
                       <TableCell align="center">{index + 1}</TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.holiday}
-                      </TableCell>
+                      <TableCell align="center">{Leavedetail.holiday}</TableCell>
                       <TableCell align="center">{date}</TableCell>
                       <TableCell align="center">{month}</TableCell>
                       <TableCell align="center">{dayName}</TableCell>

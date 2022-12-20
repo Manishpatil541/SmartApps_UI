@@ -227,3 +227,10 @@ function Consolidated1() {
 }
 
 export default Consolidated1;
+
+ // const leaveBalanced = leaveBalance.filter(
+  //   (data) => data.work_zone === location && data.employee_type === employeetype
+  // );
+
+
+  //  const leavesReport = leaveBalanced.map(t1 => ({...t1, ...leavedates.find(t2 => t2.id === t1.id)}))

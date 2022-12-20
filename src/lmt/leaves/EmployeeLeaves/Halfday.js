@@ -15,7 +15,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
-import { TextareaAutosize, TextField, Typography } from "@mui/material";
+import { Grid, TextareaAutosize, TextField, Typography } from "@mui/material";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -283,17 +283,24 @@ export default function HalfDay({ refresh }) {
               },
             }}
           >
+            <Grid 
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                >
             <Chip
               label="Half Day Leave Application"
               variant="outlined"
               style={{
-                marginLeft: "20%",
+                // marginLeft: "20%",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",
                 fontWeight: "600",
               }}
             />
+            </Grid>
 
             <Typography>Select Type</Typography>
             <Select
@@ -360,8 +367,10 @@ export default function HalfDay({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              marginLeft: "380px",
-              width: "100px",
+              // marginLeft: "380px",
+              width: "90px",
+              position:'relative',
+              left:390
             }}
           >
             Apply
@@ -373,7 +382,9 @@ export default function HalfDay({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              left: "14px",
+              // left: "14px",
+              position:'relative',
+              left: 400
             }}
           >
             Cancel
