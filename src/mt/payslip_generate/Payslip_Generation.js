@@ -35,10 +35,16 @@ export default function Payslip_Generation() {
       .catch((err) => console.error(err));
   }, []);
 
-  let finalDate = new Date().toLocaleString("en-in", {
-    month: "long",
-    year: "numeric",
-  });
+  let currentYear = new Date().getFullYear();
+
+  const result = data.filter((d) => {
+    let dates = d.pay_month_year.substr(0, 4);
+    if (dates == currentYear) {
+      return {
+        ...d,
+      }
+    }
+  })
 
   return (
     <>
@@ -47,51 +53,38 @@ export default function Payslip_Generation() {
         direction="column"
         justifyContent="center"
         alignItems="center"
-        paddingLeft={50}
-        paddingRight={50}
+        paddingLeft={30}
+        paddingRight={30}
       >
         <TableContainer>
           <Table aria-label="simple table">
             <TableHead>
-              <TableRow
-                sx={{ backgroundColor: "#eceff1", justifyContent: "center" }}
-              >
-                <TableCell align="center"> SL.NO</TableCell>
-                <TableCell align="center">Payslips</TableCell>
-                <TableCell align="center">View</TableCell>
+              <TableRow sx={{ backgroundColor: "#eceff1", }}>
+                <TableCell align='center'> SL.NO</TableCell>
+                <TableCell align='center'>Payslips</TableCell>
+                <TableCell align='center'>Download</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {data &&
-                data.map((d, index) => {
-                  let monthyDate = moment(d.pay_month_year).format(
-                    "MMMM - YYYY"
-                  );
-                  return (
-                    <>
-                      <TableRow>
-                        <TableCell align="center">{index + 1}</TableCell>
-                        <TableCell align="center" key={d.id}>
-                          Salary Slip for the Month - {monthyDate}
-                        </TableCell>
-                        <TableCell align="center">
-                          <PDFDownloadLink
-                            document={<MyDocument data={d} />}
-                            fileName={`${d.employee_name}_smart_payslip_${monthyDate}`}
-                          >
-                            <Button
-                              variant="contained"
-                              style={{ borderRadius: 28 }}
-                              startIcon={<DownloadForOfflineOutlinedIcon />}
-                            >
-                              Download{" "}
-                            </Button>
-                          </PDFDownloadLink>
-                        </TableCell>
-                      </TableRow>
-                    </>
-                  );
-                })}
+              {
+
+                result && result.map((d, index) => {
+                  let monthyDate = moment(d.pay_month_year).format("MMMM - YYYY")
+                  return <>
+                    <TableRow>
+                      <TableCell align='center'>{index + 1}</TableCell>
+                      <TableCell key={d.id} align='center'>
+                        Salary Slip for the Month - {monthyDate}
+                      </TableCell>
+                      <TableCell align='center'>
+                        <PDFDownloadLink document={<MyDocument data={d} />} fileName={`${d.employee_name}_smart_payslip_${monthyDate}`}>
+                          <Button variant='contained' style={{ borderRadius: 28 }} startIcon={<DownloadForOfflineOutlinedIcon />}>Download </Button>
+                        </PDFDownloadLink>
+                      </TableCell>
+                    </TableRow>
+                  </>
+                })
+              }
             </TableBody>
           </Table>
         </TableContainer>
