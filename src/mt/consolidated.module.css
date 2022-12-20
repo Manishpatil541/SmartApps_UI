@@ -74,36 +74,21 @@
     border-left: 1px solid black;
 }
 
-/* @media only screen and (min-width: 992px) {
-    .response {
-        position: relative;
-        left: 472px;
-        top: 92px;
-        justify-content: center;
-        box-shadow: 5px 10px 18px #888888;
-    }
+.cell {
+    font-weight: 600;
+    color: black;
+    font-size: '15px';
+}
+.card{
+box-shadow: 5px 10px 18px #888888;
+width: 40%;
 }
 
-@media only screen and (min-width: 768px) {
-    .response {
-        position: relative;
-        left: 472px;
-        top: 92px;
-        justify-content: center;
-        box-shadow: 5px 10px 18px #888888;
-    }
-} */
-
-/* @media only screen and (min-width: 1200px) {
-    .response {
-        position: relative; */
-        /* left: 472px; */
-        /* top: 92px;
-        justify-content: center;
-        box-shadow: 5px 10px 18px #888888;
-    }
-} */
-
+.chip{
+width: 340px;
+font-size: 20px;
+font-weight: 600;
+}
 
 
 /* sx={{ fontWeight: "600", color: "black", fontSize: "15px", paddingRight: 0, borderLeft: '1px solid black' }} */

@@ -21,6 +21,7 @@ import { connect } from "react-redux";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import Grid from '@mui/material/Grid';
+import style from "../Consolidated.module.css";
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -39,7 +40,7 @@ function Addholiday({ user }) {
   let userRole = profileDetail.role
 
   useEffect(() => {
-    getProfile();
+   getProfile();
   }, [getProfile]);
 
   function getList() {
@@ -116,20 +117,10 @@ function Addholiday({ user }) {
 
   return (
     <div>
-      {
-        userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-          <Card
-            sx={{
-              boxShadow: "5px 10px 18px #888888",
-              width: "40%",
-              my: 1,
-              mx: 'auto',
-              p: 2,
-              mt: 2,
-            }}
-          >
-            <Box
-              component="form" 
+      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+          <Card className={style.card}
+            sx={{my: 1,mx: 'auto',p: 2,mt: 2}}>
+            <Box 
               sx={{
                 "& > :not(style)": {
                   m: 0,
@@ -145,14 +136,9 @@ function Addholiday({ user }) {
                   justifyContent="center"
                   alignItems="center"
                 >
-              <Chip
+              <Chip className={style.chip}
                 label="Add holidays"
                 variant="outlined"
-                style={{
-                  width: "340px",
-                  fontSize: "20px",
-                  fontWeight: "600",
-                }}
               />
               </Grid>
 
@@ -218,8 +204,7 @@ function Addholiday({ user }) {
                   <Button
                     variant="outlined"
                     onClick={onSubmitHandle}
-                  sx={{
-                    backgroundColor: "#20ad96",
+                  sx={{backgroundColor: "#20ad96",
                     color: "white",
                     mt:1,
                   }}
@@ -234,34 +219,24 @@ function Addholiday({ user }) {
         sx={{my: 1,mx: 'auto',mt: 4,boxShadow: "5px 10px 18px #888888",}}
         maxWidth={1000}
       >
-        <TableContainer component={Paper} style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <TableContainer component={Paper}>
           <Table sx={{ minWidth: 550 }} aria-label="simple table">
             <TableHead>
               <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                <TableCell align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
+                <TableCell align="center" className={style.cell}>
                   S.NO
                 </TableCell>
-                <TableCell align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
+                <TableCell align="center" className={style.cell}>
                   Holiday Name
                 </TableCell>
-                <TableCell align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
+                <TableCell align="center" className={style.cell}>
                   Date
                 </TableCell>
-                <TableCell align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
+                <TableCell align="center" className={style.cell}>
                   Location
                 </TableCell>
                 {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.cell}>
                     Select
                   </TableCell> : ''}
               </TableRow>
@@ -276,8 +251,7 @@ function Addholiday({ user }) {
                     <TableCell align="center">{Leavedetail.location}</TableCell>
                     {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
                       <TableCell align="center">
-                        <Button
-                          variant="outlined"
+                        <Button variant="outlined"
                           color="error"
                           onClick={() => deleteRow(Leavedetail.id)}
                         >
