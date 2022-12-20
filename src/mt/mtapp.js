@@ -13,7 +13,7 @@ import ConfirmTrainee from "./Consolidated Timesheet/ConfirmTrainee";
 import TimeSheetSettings from "./timesheetSettings/TimeSheetSettings";
 import Policy from "./policy/Policy"
 import Consolidated from "./Consolidated Timesheet/consolidatedsheet";
-import UploadCSVTemplate from "./upload_payslip/upload_payslip1";
+import UploadCSVTemplate from "./upload_payslip/PayslipImport";
 import User from "./users/user";
 import AddUser from "./users/adduser"
 import EditUser from "./users/edituser";
@@ -46,7 +46,6 @@ function Mtapp({ user }) {
 
 
   let userRole = profileDetail.role;
-  console.log(userRole)
   return (
     <ScopedCssBaseline>
       <Routes>
