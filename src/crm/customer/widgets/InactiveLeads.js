@@ -34,7 +34,7 @@ export default function InactiveLeads() {
           </tr>
         </thead>
         <tbody>
-          {customers.map((customer) => {
+          {customers?.map((customer) => {
             return (
               <tr key={customer.id}>
                 <td>

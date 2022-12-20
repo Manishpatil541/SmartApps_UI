@@ -24,16 +24,16 @@ export default class InquiryService {
   };
 
   getInquiryDetails = (id) => {
-    return axios.get(`api/inquiry/${id}`).then((res) => res.data);
+    return axios.get(`api/inquiry/${id}/`).then((res) => res.data);
   };
 
   deleteInquiry = (data) => {
     return data.forEach((item, _) => {
-      axios.delete(`api/inquiry/${item.id}`).then((res) => res.data);
+      axios.delete(`api/inquiry/${item.id}/`).then((res) => res.data);
     });
   };
 
   getDateWiseCount = () => {
-    return axios.get("/api/inquiry/datewise-count").then((res) => res.data);
+    return axios.get("/api/inquiry/datewise-count/").then((res) => res.data);
   };
 }

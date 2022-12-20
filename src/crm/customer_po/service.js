@@ -25,6 +25,6 @@ export default class CustomerPoService {
   };
 
   getCustomerPoDetail = (id) => {
-    return axios.get(`/api/customer_po/po/${id}`).then((res) => res.data);
+    return axios.get(`/api/customer_po/po/${id}/`).then((res) => res.data);
   };
 }

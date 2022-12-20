@@ -59,7 +59,7 @@ const FrontPage = ({ user }) => {
 
           <Paper
             elevation={6}
-            onClick={(_) => navigate("/crm")}
+            onClick={(_) => navigate("/crm/")}
             sx={{
               bgcolor: "primary.dark",
               color: "white",

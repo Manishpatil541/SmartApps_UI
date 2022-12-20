@@ -57,7 +57,7 @@ const ProfileDetail = ({ user }) => {
   useEffect(() => {
     getProfile();
     getOptions();
-  }, []);
+  }, [user]);
 
   const handleOnChange = (e) => {
     setEditedProfile({

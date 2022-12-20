@@ -7,7 +7,7 @@ export default class CustomerService {
   };
 
   getIndustryList = () => {
-    return axios.get("/api/industry").then((res) => res.data);
+    return axios.get("/api/industry/").then((res) => res.data);
   };
 
   getCustomerOptions = () => {
@@ -43,7 +43,7 @@ export default class CustomerService {
 
   getStageDetail = (stageNumber, stageId) => {
     return axios
-      .get(`api/stagep${stageNumber}/${stageId}`)
+      .get(`api/stagep${stageNumber}/${stageId}/`)
       .then((res) => res.data);
   };
 
@@ -61,7 +61,7 @@ export default class CustomerService {
 
   acceptStage = (stageNumber, stageId) => {
     return axios
-      .get(`api/accept-stage/${stageNumber}/${stageId}`)
+      .get(`api/accept-stage/${stageNumber}/${stageId}/`)
       .then((res) => res.data);
   };
 
@@ -73,12 +73,12 @@ export default class CustomerService {
 
   getSimilarCustomer = (customerId) => {
     return axios
-      .get(`api/similar-customer/${customerId}`)
+      .get(`api/similar-customer/${customerId}/`)
       .then((res) => res.data);
   };
 
   getPlanAhead = (id) => {
-    return axios.get(`api/planahead/${id}`).then((res) => res.data);
+    return axios.get(`api/planahead/${id}/`).then((res) => res.data);
   };
 
   postPlanAhead = (data) => {
@@ -95,7 +95,7 @@ export default class CustomerService {
     let apiUrl = "api/customer-contact/";
 
     if (customerId) {
-      apiUrl = `api/customer-contact/?customer=${customerId}`;
+      apiUrl = `api/customer-contact/?customer=${customerId}/`;
     }
     return axios.get(apiUrl).then((res) => res.data);
   };
@@ -112,7 +112,7 @@ export default class CustomerService {
 
   getCustomerNotes = (customerId) => {
     return axios
-      .get(`api/customer-notes/?customer=${customerId}`)
+      .get(`api/customer-notes/?customer=${customerId}/`)
       .then((res) => res.data);
   };
 
@@ -141,14 +141,14 @@ export default class CustomerService {
     const twoWeeks = moment().utcOffset(0, true).subtract(2, "weeks").format();
     return axios
       .get(
-        `api/customer/?ordering=-modified_on&modified_on__lte=${twoWeeks}&outcome=Prospect&limit=5`
+        `api/customer/?ordering=-modified_on&modified_on__lte=${twoWeeks}&outcome=Prospect&limit=5/`
       )
       .then((res) => res.data);
   };
 
   getCustomerImportTemplate = () => {
     return axios({
-      url: "/api/customer-import/template",
+      url: "/api/customer-import/template/",
       method: "GET",
       responseType: "blob", // important
     }).then((response) => {
@@ -176,10 +176,10 @@ export default class CustomerService {
   };
 
   getCustomerWonDateWiseCount = () => {
-    return axios.get("api/datewise-count").then((res) => res.data);
+    return axios.get("api/datewise-count/").then((res) => res.data);
   };
 
   getStageCount = () => {
-    return axios.get("api/stage-count").then((res) => res.data);
+    return axios.get("api/stage-count/").then((res) => res.data);
   };
 }
