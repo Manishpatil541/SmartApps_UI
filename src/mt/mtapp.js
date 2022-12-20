@@ -13,7 +13,7 @@ import ConfirmTrainee from "./Consolidated Timesheet/ConfirmTrainee";
 import TimeSheetSettings from "./timesheetSettings/TimeSheetSettings";
 import Policy from "./policy/Policy"
 import Consolidated from "./Consolidated Timesheet/consolidatedsheet";
-import UploadTemplate from "./upload_payslip/upload_template";
+import UploadCSVTemplate from "./upload_payslip/PayslipImport";
 import User from "./users/user";
 import AddUser from "./users/adduser"
 import EditUser from "./users/edituser";
@@ -46,7 +46,6 @@ function Mtapp({ user }) {
 
 
   let userRole = profileDetail.role;
-  console.log(userRole)
   return (
     <ScopedCssBaseline>
       <Routes>
@@ -93,7 +92,7 @@ function Mtapp({ user }) {
                 <Route path="consolidated" element={<Consolidated />} />
                 <Route path="leavebalancereport" element={<LeaveBalanceReport />} />
                 <Route path="timesheetsettings" element={<TimeSheetSettings />} />
-                <Route path="import" element={<UploadTemplate />} />
+                <Route path="import" element={<UploadCSVTemplate />} />
                 <Route path="assignleave" element={<AssignLeave />} />
                 <Route path="leavebalanceEL" element={<LeaveBalanceEL />} />
               </>

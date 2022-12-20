@@ -70,6 +70,7 @@ function LmtApp({ user }) {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
+  let userGroup = profileDetail.group
 
   return (
     <ScopedCssBaseline>

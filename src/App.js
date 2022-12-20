@@ -26,6 +26,7 @@ import "flag-icon-css/css/flag-icon.min.css";
 import Login from "./login/containers/Login";
 import Activate from "./login/containers/Activate";
 import ResetPassword from "./login/containers/ResetPassword";
+import ChangePassword from "./login/containers/ChangePassword"
 import ResetPasswordConfirm from "./login/containers/ResetPasswordConfirm";
 import Signup from "./login/containers/Signup";
 import Layout from "./login/hocs/Layout";
@@ -33,7 +34,7 @@ import Layout from "./login/hocs/Layout";
 import ToastProvider from "./providers/ToastProvider";
 import UserProvider from "./providers/UserProvider";
 import store from "./store";
-import ChangePassword from "./login/containers/ChangePassword";
+
 import FrontPage from "./login/frontpage";
 import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
@@ -63,8 +64,6 @@ function App({ user }) {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
-  let userGroup = profileDetail.group
-
   return (
     <>
       {/* <Provider store={store}> */}
@@ -80,6 +79,7 @@ function App({ user }) {
               element={<ResetPasswordConfirm />}
             />
             <Route exact path="/activate/:uid/:token" element={<Activate />} />
+            <Route path="change_password" element={<ChangePassword />} />
             <Route path="/" element={<Layout />}>
               <Route index element={<FrontPage />} />
               {userRole === "CEO" || userRole === "BDE" || userRole === "Admin" || userRole === "HR Admin"

@@ -4,6 +4,7 @@ import { Menubar } from "primereact/menubar";
 import { Link } from "react-router-dom";
 import { logout } from "../../login/actions/auth"
 import { connect } from "react-redux";
+import  logo  from "../../assets/smartenovations.png";
 import PolicyService from "../policy/policyservice"
 
 
@@ -382,8 +383,15 @@ const HeaderMT = ({ logout, user }) => {
 
   const start = (
     <div>
-      <Link className="nav-bar-link" to="/">
-        SMART PMT
+      <img
+        alt="logo"
+        src={logo}
+        height="40"
+        id="header-logo"
+        className="mr-2"
+      ></img>
+      <Link className="nav-bar-link" style={{textDecoration: 'none'}} to="/" >
+        Smart MT
       </Link>
     </div>
   );

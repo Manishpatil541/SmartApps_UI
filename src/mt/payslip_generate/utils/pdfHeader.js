@@ -162,32 +162,32 @@ const PdfTemplate = ({ data }) => {
                         <View style={styles.LeftContainer}>
                             <View>
                                 <Text style={{ textAlign: "left", height: 18 }}>
-                                    Employee Name : {data?.employee_name}
+                                    Employee Name  :  {data?.employee_name}
                                 </Text>
                             </View>
                             <View>
                                 <Text style={{ textAlign: "left", height: 18 }}>
-                                    Employee No : {data?.employee_id}
+                                    Employee No        :    {data?.employee_id}
                                 </Text>
                             </View>
                             <View>
-                                <Text style={{ textAlign: "left", height: 18 }}>Month : {data?.pay_month_year}</Text>
+                                <Text style={{ textAlign: "left", height: 18 }}>Month                    :   {data?.pay_month_year}</Text>
                             </View>
                             <View>
-                                <Text style={{ textAlign: "left", height: 18 }}>Grade : {data?.grade}</Text>
+                                <Text style={{ textAlign: "left", height: 18 }}>Grade                    :   {data?.grade}</Text>
                             </View>
                             <View>
                                 <Text style={{ textAlign: "left", height: 18 }}>
-                                    No of datays to pay : 30
+                                    Days to pay          :     30
                                 </Text>
                             </View>
                             <View>
                                 <Text style={{ textAlign: "left", height: 18 }}>
-                                    datate Of Joining : {data?.joining_datate}
+                                    date Of Joining     : {data?.joining_datate}
                                 </Text>
                             </View>
                             <View>
-                                <Text style={{ textAlign: "left", height: 18 }}>Bank : AXIS BANK</Text>
+                                <Text style={{ textAlign: "left", height: 18 }}>Bank                     :      AXIS BANK</Text>
                             </View>
 
                         </View>
