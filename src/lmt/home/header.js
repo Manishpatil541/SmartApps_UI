@@ -78,7 +78,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",
@@ -112,7 +112,6 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Profile",
-
         items: [
           {
             label: "Profile",
@@ -168,7 +167,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",
@@ -256,7 +255,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",
@@ -341,7 +340,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",
@@ -405,7 +404,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       },
       {
         label: "Holidays",
-        command: () => navigate("/lmt/india"),
+        command: () => navigate("/lmt/holiday"),
       },
       {
         label: "Employee  Search",

@@ -1,220 +1,80 @@
-import React, { useState, useEffect } from 'react';
-import Box from '@mui/material/Box';
+import React ,{useState}from 'react';
+import PropTypes from 'prop-types';
+import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
-import TabContext from '@mui/lab/TabContext';
-import TabList from '@mui/lab/TabList';
-import TabPanel from '@mui/lab/TabPanel';
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import LeaveService from "./holidayservice";
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import India from './holidayindia';
+import Europe from './holidayeurope';
+import UK from './holidayuk';
+import US from './holidayus';
+ 
 
-const leaveService = new LeaveService();
+function TabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+TabPanel.propTypes = {
+  children: PropTypes.node,
+  index: PropTypes.number.isRequired,
+  value: PropTypes.number.isRequired,
+};
+
+function a11yProps(index) {
+  return {
+    id: `simple-tab-${index}`,
+    'aria-controls': `simple-tabpanel-${index}`,
+  };
+}
+
 export default function Holiday() {
-  const [value, setValue] = useState('1');
-  const [Leavedetails, setLeaveDetails] = useState([]);
+  const [value, setValue] = useState(0);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  useEffect(() => {
-    leaveService
-      .getHolidayDetails("api/holiday/")
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
-  }, []);
-
-  let d = new Date();
-  let currentyear = d.getFullYear();
-  let previousyear = currentyear - 1;
-  let comingyear = currentyear + 1;
-
-
-  const result = Leavedetails.filter((data) => {
-    let dates = data.date.substr(0, 4);
-    if (dates == currentyear) {
-      return {
-        ...data,
-      }
-    }
-
-  })
-  const result1 = Leavedetails.filter((data) => {
-    let dates = data.date.substr(0, 4);
-    if (dates == previousyear) {
-      return {
-        ...data,
-      }
-    }
-
-  })
-
   return (
-    <Box
-      sx={{
-        width: "90%",
-        maxWidth: 600,
-        position: "relative",
-        left: "590px",
-        boxShadow: "5px 10px 18px #888888",
-      }}
-    >
-      <TabContext value={value}>
-        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <TabList onChange={handleChange} aria-label="lab API tabs example"
-            sx={{ position: "relative", left: "200px" }}>
-            <Tab label={currentyear} value="1" />
-            <Tab label={previousyear} value="2" />
-          </TabList>
-        </Box>
-        <TabPanel value="1">
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 550 }} aria-label="simple table">
-              <TableHead>
-                <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    S.NO
-                  </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    Holiday
-                  </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    Date
-                  </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    Month
-                  </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    Day
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {result.map((Leavedetail, index) => {
+    <Box sx={{ width: '100%'}}>
+      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
+          <Tab label="India" {...a11yProps(0)} />
+          <Tab label="Europe" {...a11yProps(1)} />
+          <Tab label="US" {...a11yProps(2)} />
+          <Tab label="UK" {...a11yProps(3)} />
+        </Tabs>
+      </Box>
+      <TabPanel value={value} index={0}>
+        <India/>
+        {/* <Addholiday/> */}
+      </TabPanel>
+      <TabPanel value={value} index={1}>
+        <Europe/>
 
-                  var date = Leavedetail.date.substr(8, 9);
-                  var month = Leavedetail.date.substr(5, 2);
-                  var day = Leavedetail.date.substr(0, 4);
-                  var days = [
-                    "Sunday",
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                  ];
-                  var d = new Date(Leavedetail.date);
-                  var dayName = days[d.getDay()];
-
-                  return (
-                    <TableRow>
-                      <TableCell align="center">{index + 1}</TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.holiday}
-                      </TableCell>
-                      <TableCell align="center">{date}</TableCell>
-                      <TableCell align="center">{month}</TableCell>
-                      <TableCell align="center">{dayName}</TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </TabPanel>
-        <TabPanel value="2">
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 550 }} aria-label="simple table">
-              <TableHead>
-                <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    S.NO
-                  </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    Holiday
-                  </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    Date
-                  </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    Month
-                  </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
-                    Day
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {result1.map((Leavedetail, index) => {
-
-                  var date = Leavedetail.date.substr(8, 9);
-                  var month = Leavedetail.date.substr(5, 2);
-                  var day = Leavedetail.date.substr(0, 4);
-                  var days = [
-                    "Sunday",
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                  ];
-                  var d = new Date(Leavedetail.date);
-                  var dayName = days[d.getDay()];
-
-                  return (
-                    <TableRow>
-                      <TableCell align="center">{index + 1}</TableCell>
-                      <TableCell align="center">
-                        {Leavedetail.holiday}
-                      </TableCell>
-                      <TableCell align="center">{date}</TableCell>
-                      <TableCell align="center">{month}</TableCell>
-                      <TableCell align="center">{dayName}</TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </TabPanel>
-      </TabContext>
+      </TabPanel>
+      <TabPanel value={value} index={2}>
+       <US/>
+      </TabPanel>
+      <TabPanel value={value} index={3}>
+        <UK/>
+      </TabPanel>
     </Box>
   );
 }
+

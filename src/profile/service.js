@@ -2,7 +2,7 @@ import axios from "../axiosInstance";
 
 export default class ProfileService {
   getProfileDetails = (user) => {
-    return axios.get(`api/profile/${user.id}`).then((res) => res.data);
+    return axios.get(`api/profile/${user.id}/`).then((res) => res.data);
   };
 
   patchProfileDetail = (user, data) => {

@@ -16,7 +16,7 @@ import MenuItem from "@mui/material/MenuItem";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { Select, TextareaAutosize, TextField, Typography } from "@mui/material";
+import { Grid, Select, TextareaAutosize, TextField, Typography } from "@mui/material";
 import LeaveService from '../leaveservice';
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
@@ -284,17 +284,24 @@ export default function Fullday({ refresh }) {
               },
             }}
           >
+            <Grid 
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                >
             <Chip
               label="Full Day Leave Application"
               variant="outlined"
               style={{
-                marginLeft: "25%",
+                // marginLeft: "25%",
                 width: "340px",
                 marginBottom: "10px",
                 fontSize: "20px",
                 fontWeight: "600",
               }}
             />
+            </Grid>
             <Typography>*Select Type</Typography>
             <Select
               sx={{ fullWidth: true }}
@@ -384,8 +391,10 @@ export default function Fullday({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              marginLeft: "385px",
+              // marginLeft: "385px",
               width: "90px",
+              position:'relative',
+              left:370
             }}
           >
             Apply
@@ -397,7 +406,8 @@ export default function Fullday({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              left: "14px"
+              position:'relative',
+              left: 383
             }}
           >
             Cancel

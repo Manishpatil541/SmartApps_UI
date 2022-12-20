@@ -112,7 +112,7 @@ getConfrimTrainee = (data) => {
 
 
   getProfileDetails = (user) => {
-    return axios.get(`api/profile/${user.id}`).then((res) => res.data);
+    return axios.get(`api/profile/${user.id}/`).then((res) => res.data);
   }
 
   getConfirmEmployee = (data) => {
@@ -123,7 +123,7 @@ getConfrimTrainee = (data) => {
 
   patchConfirmEmployee = (data,id) => {
     return axios
-      .patch(`api/convert_employee/${id}/`, data)
+      .patch(`api/convert_employee_to_India/${id}/`, data)
       .then((res) => {
         return res.data;
       });

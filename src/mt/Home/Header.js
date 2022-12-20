@@ -58,7 +58,7 @@ const HeaderMT = ({ logout, user }) => {
         command: () => navigate("/mt/addholiday"),
       },
       {
-        label: "Convet Employee",
+        label: "Convert Employee",
         command: () => navigate("/mt/convetEmployee"),
       },
       {
@@ -383,7 +383,7 @@ const HeaderMT = ({ logout, user }) => {
   const start = (
     <div>
       <Link className="nav-bar-link" to="/">
-        SMART MT
+        SMART PMT
       </Link>
     </div>
   );
@@ -405,4 +405,3 @@ const mapStateToProps = (state) => ({
 });
 
 export default connect(mapStateToProps, { logout })(HeaderMT);
-
