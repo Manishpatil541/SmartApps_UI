@@ -16,7 +16,7 @@ const profileService = new ProfileService();
 
 const ProfileDetail = ({ user }) => {
   const [profileDetail, setProfileDetail] = useState({});
-  console.log(profileDetail)
+   
 
   const [imgData, setImgData] = useState({
     imgPreviewUrl: null,
@@ -34,9 +34,6 @@ const ProfileDetail = ({ user }) => {
     groups: { choices: [] },
   });
   const [disabled, setDisabled] = useState(true);
-
-  console.log(profileDetail)
-
   const toast = useContext(ToastContext);
 
   const getProfile = useCallback(() => {

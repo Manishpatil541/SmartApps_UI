@@ -9,8 +9,10 @@ const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
   const [searchField, setSearchField] = useState("");
   const [empolyeeSearch, setEmpolyeeSearch] = useState([]);
+  const [profileDetails, setProfileDetails] = useState([]);
   useEffect(() => {
     getList();
+    getProfile()
 
   }, []);
   function getList() {
@@ -19,10 +21,18 @@ function EmpolyeeSearch() {
       .catch(err => console.error(err));
   }
 
+  function getProfile() {
+    EmployeeSearchservice.getProfile()
+      .then(res => setProfileDetails(res))
+      .catch(err => console.error(err));
+  }
   const names = empolyeeSearch.map((d) => {
     return d.username
   })
   const result = empolyeeSearch.filter((user) => user.username === searchField)
+
+  const getImage = profileDetails.filter((data) => data.username === searchField)
+  console.log(getImage.avatar)
 
   return (
     <>
@@ -33,28 +43,37 @@ function EmpolyeeSearch() {
         alignItems="center"
 
       >
+
         <Autocomplete
           disablePortal
           options={names}
           onChange={(event, value) => setSearchField(value)}
           sx={{ width: 300, position: "relative", top: "20px" }}
-          renderInput={(params) => <TextField  autoFocus={true}  {...params} label="Search " placeholder="Search" />}
-          
+          renderInput={(params) => <TextField autoFocus={true}  {...params} label="Search " placeholder="Search" />}
+
         />
+        
         {searchField === "" ? "" : <div className={classes.cards}>
           {result.map((re) => {
             return (<>
               {searchField === "" ? "" : <>
-                < p style={{ display: "block" }}>Employee ID<span style={{ marginLeft:"200px", textAlign:"center"}}>{re.emp_id}</span> </p>
-                <p style={{ display: "block" }}>Name <span style={{  marginLeft:"240px", textAlign:"center" }}>{re.username}</span> </p>
-                <p style={{ display: "block" }}>Blood Group<span style={{ marginLeft:"200px", textAlign:"center" }}>{re.blood_group}</span> </p>
-                <p style={{ display: "block" }}> Reporting Manager<span style={{marginLeft:"150px", textAlign:"center" }}>{re.reports_to_name}</span>  </p>
-                <p style={{ display: "block" }}>Location<span style={{ marginLeft:"230px", textAlign:"center" }}>{"India"}</span> </p>
-                <p style={{ display: "block" }}>Employee Email<span style={{marginLeft:"170px", textAlign:"center"  }}>{re.email}</span> </p>
-                <p style={{ display: "block" }}>Contact No <span style={{ marginLeft:"200px", textAlign:"center"  }}>{re.mobile_phone}</span> </p>  </>}
+
+                < p style={{ display: "block" }}>Employee ID<span style={{ marginLeft: "200px", textAlign: "center" }}>{re.emp_id}</span> </p>
+                <p style={{ display: "block" }}>Name <span style={{ marginLeft: "240px", textAlign: "center" }}>{re.username}</span> </p>
+                <p style={{ display: "block" }}>Blood Group<span style={{ marginLeft: "200px", textAlign: "center" }}>{re.blood_group}</span> </p>
+                <p style={{ display: "block" }}> Reporting Manager<span style={{ marginLeft: "150px", textAlign: "center" }}>{re.reports_to_name}</span>  </p>
+                <p style={{ display: "block" }}>Location<span style={{ marginLeft: "230px", textAlign: "center" }}>{"India"}</span> </p>
+                <p style={{ display: "block" }}>Employee Email<span style={{ marginLeft: "170px", textAlign: "center" }}>{re.email}</span> </p>
+                <p style={{ display: "block" }}>Contact No <span style={{ marginLeft: "200px", textAlign: "center" }}>{re.mobile_phone}</span> </p>  </>}
+
+                {getImage.map((data) => {
+                return <img src={data.avatar} style={{ position:"relative",left:"500px",bottom:"260px"}} width="120" height="120" />
+              })}
             </>)
           })}
         </div>}
+
+
       </Grid>
 
     </>

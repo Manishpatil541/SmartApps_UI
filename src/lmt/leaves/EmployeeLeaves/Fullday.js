@@ -220,7 +220,7 @@ export default function Fullday({ refresh }) {
           leave: fullday,
 
         };
-console.log(data)
+        console.log(data)
         leaveService
           .postLeaveDetails(data)
           .then((_) => {
@@ -251,6 +251,10 @@ console.log(data)
     setOpen(false);
   };
 
+  function disableWeekends(date) {
+    return date.getDay() === 0 || date.getDay() === 6;
+  }
+  
   return (
     <div>
       <Button
@@ -320,6 +324,7 @@ console.log(data)
             <Typography>*From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
+              // shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -343,6 +348,7 @@ console.log(data)
             <Typography>*To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
+              //  shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
