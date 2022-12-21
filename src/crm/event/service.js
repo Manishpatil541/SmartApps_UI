@@ -23,18 +23,18 @@ export default class EventService {
   };
 
   getEventDetails = (id) => {
-    return axios.get(`api/events/${id}`).then((res) => res.data);
+    return axios.get(`api/events/${id}/`).then((res) => res.data);
   };
 
   deleteEvent = (data) => {
     return data.forEach((item, _) => {
-      axios.delete(`api/events/${item.id}`).then((res) => res.data);
+      axios.delete(`api/events/${item.id}/`).then((res) => res.data);
     });
   };
 
   getCustomer = () => {
     return axios
-      .get("api/customer/?ordering=created_on&outcome=Won")
+      .get("api/customer/?ordering=created_on&outcome=Won/")
       .then((res) => res.data);
   };
 
@@ -49,19 +49,19 @@ export default class EventService {
   getPlanAhead = (industry = "", country = "") => {
     return axios
       .get(
-        `api/planahead/?company_name__industry=${industry}&company_name__country=${country}`
+        `api/planahead/?company_name__industry=${industry}&company_name__country=${country}/`
       )
       .then((res) => res.data);
   };
 
   getPlanAheadWithinDates = (dates) => {
     return axios
-      .get(`api/plans-within-date/?start_date=${dates[0]}&end_date=${dates[1]}`)
+      .get(`api/plans-within-date/?start_date=${dates[0]}&end_date=${dates[1]}/`)
       .then((res) => res.data);
   };
 
   getCompletedPlanAhead = () => {
-    return axios.get("api/planahead/?completed=true").then((res) => res.data);
+    return axios.get("api/planahead/?completed=true/").then((res) => res.data);
   };
 
   putPlanAhead = (id, data) => {
@@ -94,8 +94,8 @@ export default class EventService {
   };
 
   getEventsReminders = () => {
-    let eventNotesApi = "api/events/notes/?is_reminder=true";
-    let customerNotesApi = "api/customer-notes/?is_reminder=true";
+    let eventNotesApi = "api/events/notes/?is_reminder=true/";
+    let customerNotesApi = "api/customer-notes/?is_reminder=true/";
     let eventsApi = "api/events/";
 
     const getEventNotes = axios.get(eventNotesApi);
@@ -132,6 +132,6 @@ export default class EventService {
   };
 
   getDateWiseCount = () => {
-    return axios.get("/api/events/datewise-count").then((res) => res.data);
+    return axios.get("/api/events/datewise-count/").then((res) => res.data);
   };
 }

@@ -107,8 +107,8 @@ function ConvertEmpindia() {
                 <Grid item sx={{ mt: 2, minWidth: 300 }} >
                     <FormControl fullWidth >
                         <InputLabel>Branch</InputLabel>
-                        <Select name="branch" label="Branch" value={formik.values.branch} 
-                        onChange={formik.handleChange} onBlur={formik.handleBlur}>
+                        <Select name="branch" label="Branch" value={formik.values.branch}
+                            onChange={formik.handleChange} onBlur={formik.handleBlur}>
                             {filterdLocation.map((name) => (
                                 <MenuItem key={name.value} value={name.value}>
                                     {name.display_name}
@@ -117,9 +117,9 @@ function ConvertEmpindia() {
                         </Select>
                     </FormControl>
                     {formik.touched.branch && formik.errors.branch ? <p style={{ color: "red" }}>
-                    {formik.errors.branch}</p> : null}
+                        {formik.errors.branch}</p> : null}
                 </Grid>
-               
+
 
                 <Grid item sx={{ minWidth: 300 }}>
                     <Autocomplete
@@ -133,11 +133,11 @@ function ConvertEmpindia() {
                     />
                 </Grid>
 
-                <Grid item sx={{ mt: 4, minWidth: 300 }} >  
+                <Grid item sx={{ mt: 4, minWidth: 300 }} >
                     <FormControl fullWidth >
                         <InputLabel>Employee Type</InputLabel>
                         <Select name="employeeType" label="EmployeeType" value={formik.values.employeeType}
-                         onChange={formik.handleChange} onBlur={formik.handleBlur}>
+                            onChange={formik.handleChange} onBlur={formik.handleBlur}>
                             {type.map((name) => (
                                 <MenuItem key={name.value} value={name.value}>
                                     {name.display_name}
@@ -146,7 +146,7 @@ function ConvertEmpindia() {
                         </Select>
                     </FormControl>
                     {formik.touched.employeeType && formik.errors.employeeType ? <p style={{ color: "red" }}>
-                    {formik.errors.employeeType}</p> : null}
+                        {formik.errors.employeeType}</p> : null}
                 </Grid>
 
 
@@ -167,7 +167,7 @@ function ConvertEmpindia() {
                         />
                     </LocalizationProvider>
                     {formik.touched.joining_date && formik.errors.joining_date ? <p style={{ color: "red" }}>
-                    {formik.errors.joining_date}</p> : null}
+                        {formik.errors.joining_date}</p> : null}
                 </Grid>
 
                 <Grid item sx={{ mt: 4 }} >

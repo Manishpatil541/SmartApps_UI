@@ -16,7 +16,7 @@ const Layout = (props) => {
       {props.isAuthenticated === undefined ? (
         <Spinner />
       ) : props.isAuthenticated ? (
-        <div>{props.children}</div>
+        <div><Outlet /></div>
       ) : (
         <Navigate
           to={{
@@ -24,7 +24,6 @@ const Layout = (props) => {
           }}
         />
       )}
-      <Outlet />
     </div>
   );
 };
