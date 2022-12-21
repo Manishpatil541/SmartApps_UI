@@ -42,12 +42,12 @@ function _NotificationPanel({ show, onClose, user }) {
   return show ? (
     <div className="notification-panel">
       <div className="notification-panel-header">{closeButton}</div>
-      {messages.length !== 0 ? (
+      {messages?.length !== 0 ? (
         <NotificationList messages={messages} />
       ) : (
         <p className="empty">no notification</p>
       )}
-      {messages.length !== 0 && seeMoreButton}
+      {messages?.length !== 0 && seeMoreButton}
     </div>
   ) : null;
 }
