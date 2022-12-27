@@ -5,7 +5,6 @@ import { login } from "../actions/auth";
 import Header from "../../crm/home/Header/Header";
 import { ToastContext } from "../../providers/ToastProvider";
 import FrontPageHeader from "../frontPageHeader";
-import EmpolyeeSearch from "../../lmt/EmployeeSearch/EmployeeSearch";
 import logo1 from "../../assets/smartenovations.png"
 import logo2 from "../../assets/logo.png"
 import logo3 from "../../assets/1.jpg"
@@ -50,6 +49,7 @@ const Login = ({ login, isAuthenticated }) => {
 
   let index = 0;
   function change() {
+
     let x = document.getElementsByClassName("slides");
     for (let i = 0; i < x.length; i++) {
       x[i].style.display = "none";
@@ -61,12 +61,11 @@ const Login = ({ login, isAuthenticated }) => {
     x[index - 1].style.display = "block";
     setTimeout(change, 4000);
   }
- 
+
+  document.body.style.overflow = "hidden"
   return (
 
     <div>
-
-
       <img className="slides" src={logo3} width="100%" />
       <img className="slides" src={logo4} width="100%" />
       <img className="slides" src={logo5} width="100%" />
@@ -76,7 +75,7 @@ const Login = ({ login, isAuthenticated }) => {
 
 
       <div class="form_LoginPage">
-       <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 100, paddingLeft: 10, paddingTop: 10 }}>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 100, paddingLeft: 10, paddingTop: 10 }}>
           <img src={logo1} />
         </div>
         <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 50 }}>
@@ -95,6 +94,7 @@ const Login = ({ login, isAuthenticated }) => {
             name="email"
             onChange={(e) => onChange(e)}
             required
+            autoFocus={true}
           />
           <input
             type="password"
@@ -108,7 +108,7 @@ const Login = ({ login, isAuthenticated }) => {
             Login
           </button>
           <div>
-            <Link to="/reset-password" style={{ color: "white", display: "flex", justifyContent: "center", textDecoration: "none" }}>Forgot Password ?</Link>
+            <Link to="/reset-password" style={{ color: "orange", display: "flex", justifyContent: "center", textDecoration: "none" }}>Forgot Password ?</Link>
           </div>
         </div>
       </form>

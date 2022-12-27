@@ -14,7 +14,7 @@ import { connect } from "react-redux";
 
 
 const leaveService = new LeaveService();
-  function Leavebalance({user}) {
+function Leavebalance({ user }) {
   const [mleavedetails, setMLeavedetails] = useState([]);
   const [Approved, setApproved] = useState("Approved");
   const [Rejeted, setRejected] = useState("Rejected");
@@ -39,22 +39,24 @@ const leaveService = new LeaveService();
     getOptions();
   }, []);
   useEffect(() => {
-   user &&  leaveService
+    user && leaveService
       .getLeaveDetails(`api/leave_application/leave-availability/?employee_name__reports_to=${user.id}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
   }, []);
 
- let result ="0";
-    result = mleavedetails.filter((data) => data.employee_name_user.startsWith(searchField) || data.employee_name == searchField)
+  let result = "0";
+  result = mleavedetails.filter((data) => data.employee_name_user.startsWith(searchField) || data.employee_name == searchField)
 
   const leaveDetailsData = result.map((d) => {
     let total =
       (new Date(d.to_date) - new Date(d.from_date)) / (3600 * 24 * 1000) + 1;
 
-    let from_date, todate;
+    let from_date = " ", todate = " ";
+
+    console.log(from_date)
     if (d.leave_type_leave === "Earned leave" || d.leave_type_leave === "Casual leave") {
-      from_date = d.financial_year_year;
+       from_date = d.financial_year_year;
       from_date = from_date.substr(0, 10)
       todate = d.financial_year_year;
       todate = todate.substr(13, 20)
@@ -75,7 +77,7 @@ const leaveService = new LeaveService();
 
     };
   });
- 
+
   const columns = [
 
     {
@@ -85,7 +87,7 @@ const leaveService = new LeaveService();
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{" Employee Name"}</strong>
+        <strong className={classes.tablehead}>{" Employee ID"}</strong>
       ),
     },
     {
@@ -95,7 +97,7 @@ const leaveService = new LeaveService();
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"Employee Id"}</strong>
+        <strong className={classes.tablehead}>{"Employee Name"}</strong>
       ),
     },
     {
@@ -118,7 +120,7 @@ const leaveService = new LeaveService();
         <strong className={classes.tablehead}>{"To Date"}</strong>
       ),
     },
-    
+
     {
       field: "leave_type_leave",
       width: 290,
@@ -144,7 +146,7 @@ const leaveService = new LeaveService();
 
   return (
     <div>
-      <TextField autoFocus={true}  sx={{display:"flex",justifyContent:"center",alignItems:"center"}}
+      <TextField autoFocus={true} sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
         value={searchField}
         onChange={(e) => setSearchField(e.target.value)}
         placeholder="Enter employee Id/Name" />
@@ -159,7 +161,7 @@ const leaveService = new LeaveService();
           },
         }}
       >
-         <DataGrid
+        <DataGrid
           rows={leaveDetailsData}
           columns={columns}
           pageSize={10}

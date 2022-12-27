@@ -153,10 +153,7 @@ export default function Availcompoff({ refreshTableData }) {
     });
   }
 
-console.log("leavesavailable",leavesavailable)
-
-console.log("total_leavess",total_leavess)
-  function getListAvaliedCompof() {
+   function getListAvaliedCompof() {
     compoffservice
       .getCompoffavaliedlDetails()
       .then(res => setCompoffAvalied(res))

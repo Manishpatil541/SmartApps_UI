@@ -26,7 +26,7 @@ function Applycompoffhistory({ user }) {
     getList();
   }, []);
 
-  const data = compOffDetails.map(compOffDetail => {
+  const data = compOffDetails.map((compOffDetail,i) => {
     const days = [
       "Sunday",
       "Monday",
@@ -52,7 +52,8 @@ function Applycompoffhistory({ user }) {
     return {
       ...compOffDetail,
       date_of_expiry: date_of_expiry,
-      total_leaves: total_leaves
+      total_leaves: total_leaves,
+      id:i+1
     };
   });
   const ApplyCompoffCancel = id => {
@@ -116,6 +117,20 @@ function Applycompoffhistory({ user }) {
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderCell: cellvalues => {
+        const status_leave1 = cellvalues.row.level1_compoffc_status;
+        const status_leave2 = cellvalues.row.level2_compoffc_status;
+        if(status_leave2==="Approved")
+        {
+          return <p>Approved</p>;
+           
+        }
+      else   if(status_leave1==="Approved")
+        {
+          return <p>Pending</p>;
+        }
+       
+      }
     },
     {
       field: "date_of_expiry",
@@ -144,7 +159,7 @@ function Applycompoffhistory({ user }) {
 
         if (newDate1 === newDate) {
           return <p>Leave Collapsed</p>;
-        }
+        };
       }
     },
 
@@ -184,13 +199,14 @@ function Applycompoffhistory({ user }) {
           return (
             <>
               <Chip
-                label="Approved "
+                label="Pending "
                 variant="outlined"
-                sx={{ border: "1px solid green", color: "green" }}
+                sx={{ border: "1px solid red", color: "red" }}
               />
             </>
           );
         }
+        
         if (compoffc_status === "Rejected") {
           return (
             <Chip

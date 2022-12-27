@@ -16,7 +16,7 @@ import { Button, TextField, Box, Checkbox } from "@mui/material";
 import { connect } from "react-redux";
 
 
- function Timesheetemployee({ user }) {
+function Timesheetemployee({ user }) {
 
   const leaveService = new LeaveService();
   const [applyTimeSheet, setApplyTimeSheet] = useState([]);
@@ -36,12 +36,22 @@ import { connect } from "react-redux";
   // );
 
   const getTimesheet = () => {
-    user && leaveService
-    .getTimesheet(
-      `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
-    )
-    .then((data) => setApplyTimeSheet(data));
-  };
+
+    if (user.role === "CEO" || "HR Admin") {
+      user && leaveService
+        .getTimesheet(
+          `api/timesheet/Apply_Timesheet/`
+        )
+        .then((data) => setApplyTimeSheet(data));
+    }
+    else {
+      user && leaveService
+        .getTimesheet(
+          `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
+        )
+        .then((data) => setApplyTimeSheet(data));
+    }
+  }
 
   useEffect(() => {
     getTimesheet();
@@ -556,12 +566,12 @@ import { connect } from "react-redux";
                     key={index}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
-                    
+
                     <TableCell component="th" scope="row">
-                      <Checkbox 
-                      // disabled ={data.approval_status ?  "Requested"  : ""}
-                      disabled ={(data.approval_status) == "Requested" ?  false : true}
-                      onClick={() => handleAddData(data)} />
+                      <Checkbox
+                        // disabled ={data.approval_status ?  "Requested"  : ""}
+                        disabled={(data.approval_status) == "Requested" ? false : true}
+                        onClick={() => handleAddData(data)} />
                     </TableCell>
                     <TableCell align="left">
                       <Box
@@ -954,7 +964,7 @@ import { connect } from "react-redux";
             flexDirection: "row",
             justifyContent: "center",
             alignItems: "center ",
-            marginBottom:"20px"
+            marginBottom: "20px"
           }}>
             <Button
               sx={{ margin: "2%", marginLeft: "2%" }}

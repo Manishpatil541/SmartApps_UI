@@ -68,14 +68,12 @@ function Mangercompofftable({ user }) {
 
   function getList() {
     user && compoffservice
-      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
 
-
-
-  const [options, setOptions] = useState({
+ const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] },
   });
 
@@ -184,7 +182,7 @@ function Mangercompofftable({ user }) {
       headerClassName: "super-app-theme--header"
     },
     {
-      field: "level1_compoffc_status",
+      field: "level2_compoffc_status",
       headerName: "CompOff Status",
       width: 200,
       headerAlign: "center",
@@ -216,8 +214,9 @@ function Mangercompofftable({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
-        const value = cellvalues.row.level1_compoffc_status;
+        const value = cellvalues.row.level2_compoffc_status;
 
+        console.log(value)
         if (value === "Requested") {
           return (
             <TextField
@@ -240,7 +239,7 @@ function Mangercompofftable({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderCell: cellvalues => {
-        const value = cellvalues.row.level1_compoffc_status;
+        const value = cellvalues.row.level2_compoffc_status;
         const id = cellvalues.row.id;
         if (value === "Requested") {
           return (

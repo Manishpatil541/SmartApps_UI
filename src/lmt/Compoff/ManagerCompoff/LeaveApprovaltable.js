@@ -48,10 +48,10 @@ function ManagerLeaveApproval({ user }) {
       .catch((err) => console.error(err));
 
   }, [])
-
+ 
   function getList() {
     user && compoffservice
-      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&&employee_name=${id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
   }
