@@ -312,6 +312,7 @@ export default function Availcompoff({ refreshTableData }) {
               }}
             >
               <Chip
+              className="chipcompoff"
                 label=" Avail Compoff"
                 variant="outlined"
                 style={{

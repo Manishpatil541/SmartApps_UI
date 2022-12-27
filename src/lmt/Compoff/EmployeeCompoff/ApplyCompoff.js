@@ -68,9 +68,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const toast = useContext(ToastContext);
   const [holidays, setHolidays] = useState([]);
 
-  const colol ={
-    backgroundColor:"blue"
-  }
+  
   const formik = useFormik({
     initialValues: {
       fromDate: null,

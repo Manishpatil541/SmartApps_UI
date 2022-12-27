@@ -104,7 +104,7 @@ export default function Outtime({ refresh }) {
 
   return (
     <div>
-      <Button size="large" variant="contained" onClick={handleClickOpen}>OUT-TIME</Button>
+      <Button size="large" variant="contained" onClick={handleClickOpen} style={{whiteSpace:"nowrap",width:"120px"}}>OUT-TIME</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
