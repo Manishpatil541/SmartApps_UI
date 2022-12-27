@@ -6,8 +6,8 @@ import Header from "../../crm/home/Header/Header";
 import { ToastContext } from "../../providers/ToastProvider";
 import FrontPageHeader from "../frontPageHeader";
 import EmpolyeeSearch from "../../lmt/EmployeeSearch/EmployeeSearch";
-import Birthday from "../../lmt/EmployeeSearch/Birthday";
-
+import logo1 from "../../assets/smartenovations.png"
+import logo2 from "../../assets/logo.png"
 export const UserContext = React.createContext();
 const Login = ({ login, isAuthenticated }) => {
   const [formData, setFormData] = useState({
@@ -41,18 +41,19 @@ const Login = ({ login, isAuthenticated }) => {
 
   return (
 
-    <>
-      <FrontPageHeader />
+    <div  >
+      <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 100, paddingLeft: 10, paddingTop: 10 }}>
+        <img src={logo1} />
+      </div>
+      <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 50 }}>
+        <img src={logo2} />
+      </div>
 
       <form
         onSubmit={(e) => onSubmit(e)}
         style={{ maxWidth: "800px", marginLeft: "9rem" }}
       >
         <div class="form-box">
-
-          <div class="header-text">
-            Login  
-          </div>
           <input
             type="email"
             placeholder="Email"
@@ -60,7 +61,6 @@ const Login = ({ login, isAuthenticated }) => {
             onChange={(e) => onChange(e)}
             required
           />
-
           <input
             type="password"
             placeholder="Password"
@@ -72,11 +72,12 @@ const Login = ({ login, isAuthenticated }) => {
           <button className="btn btn-primary" type="submit">
             Login
           </button>
-          <Link to="/reset-password" style={{color:"white",position:"relative",left:"160px",textDecoration:"none"}}>Reset Password</Link>
+          <div>
+            <Link to="/reset-password" style={{ color: "white", display: "flex", justifyContent: "center", textDecoration: "none" }}>Forgot Password</Link>
+          </div>
         </div>
       </form>
-
-    </>
+    </div>
   );
 };
 
