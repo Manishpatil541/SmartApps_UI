@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useContext } from 'react'
 import Box from '@mui/material/Box'
 import Chip from '@mui/material/Chip'
 import { Card, Select, TextField, Typography } from '@mui/material'
@@ -21,6 +21,7 @@ import Grid from '@mui/material/Grid'
 import { connect } from 'react-redux'
 import FormControl from '@mui/material/FormControl'
 import InputLabel from '@mui/material/InputLabel'
+import { ToastContext } from '../../providers/ToastProvider'
 
 const policyservice = new PolicyService()
 
@@ -48,6 +49,8 @@ function Policy ({ user }) {
   const [status, setStatus] = useState()
   const [createdby, setCreatedBy] = useState()
   const [selectedUri, setSelectedUri] = useState('')
+
+  const toast = useContext(ToastContext)
 
   const getProfile = useCallback(() => {
     if (user) {
@@ -95,11 +98,14 @@ function Policy ({ user }) {
     formData.append('created_by', createdby)
 
     policyservice.addPolicy(formData).then(_ => {
+      toast.showSuccess('saved')
       setPolicyName('')
       setFilePath('')
       setUserType('')
       setStatus('')
       setCreatedBy('')
+      handleClose()
+
       // handleClose("");
       // getPolicyList("");
     })
@@ -136,6 +142,7 @@ function Policy ({ user }) {
 
   const deleteRow = id => {
     policyservice.deletePolicy(id)
+    toast.showSuccess('deleted')
     // getPolicyList();
   }
 
