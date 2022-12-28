@@ -198,6 +198,10 @@ export default function Fullday({ refresh }) {
     formik.handleSubmit();
 
     const isOnHoliday = holidayDate.some(date => date === newDate);
+
+    const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate && date.to_date == newDate1)
+
+    console.log("isAlreadyApplied")
     let isvalid = true;
     if (validateForm()) {
       if (fromdateDay === 'Saturday' || fromdateDay === 'Sunday') {
@@ -211,6 +215,11 @@ export default function Fullday({ refresh }) {
       if (isOnHoliday) {
         toast.showError("select other day because you are choosing holiday date")
       }
+      if (isAlreadyApplied) {
+        displayErrorAlreadyApplied();
+
+      }
+
       else if (isvalid) {
         const data = {
           leave_type: formik.values.type,
@@ -220,7 +229,7 @@ export default function Fullday({ refresh }) {
           leave: fullday,
 
         };
-console.log(data)
+        console.log(data)
         leaveService
           .postLeaveDetails(data)
           .then((_) => {
@@ -244,12 +253,20 @@ console.log(data)
     toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
 
   }
+  const displayErrorAlreadyApplied = () => {
+    toast.current.show({ severity: 'error', summary: 'Already applied leave on these dates' });
+
+  }
   const handleClickOpen = () => {
     setOpen(true);
   };
   const handleClickClose = () => {
     setOpen(false);
   };
+
+  function disableWeekends(date) {
+    return date.getDay() === 0 || date.getDay() === 6;
+  }
 
   return (
     <div>
@@ -280,23 +297,23 @@ console.log(data)
               },
             }}
           >
-            <Grid 
-                  container
-                  direction="row"
-                  justifyContent="center"
-                  alignItems="center"
-                >
-            <Chip
-              label="Full Day Leave Application"
-              variant="outlined"
-              style={{
-                // marginLeft: "25%",
-                width: "340px",
-                marginBottom: "10px",
-                fontSize: "20px",
-                fontWeight: "600",
-              }}
-            />
+            <Grid
+              container
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
+            >
+              <Chip
+                label="Full Day Leave Application"
+                variant="outlined"
+                style={{
+                  // marginLeft: "25%",
+                  width: "340px",
+                  marginBottom: "10px",
+                  fontSize: "20px",
+                  fontWeight: "600",
+                }}
+              />
             </Grid>
             <Typography>*Select Type</Typography>
             <Select
@@ -320,6 +337,7 @@ console.log(data)
             <Typography>*From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
+                // shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -343,6 +361,7 @@ console.log(data)
             <Typography>*To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
+                //  shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -387,8 +406,8 @@ console.log(data)
               color: "white",
               // marginLeft: "385px",
               width: "90px",
-              position:'relative',
-              left:370
+              position: 'relative',
+              left: 370
             }}
           >
             Apply
@@ -400,7 +419,7 @@ console.log(data)
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              position:'relative',
+              position: 'relative',
               left: 383
             }}
           >

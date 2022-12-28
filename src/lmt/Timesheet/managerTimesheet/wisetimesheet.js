@@ -54,22 +54,33 @@ function Wisetimesheet({ user }) {
         .catch((err) => console.error(err));
   }, []);
 
-  const a = profileDetails.filter((d) => d.username === formValues.employee);
+  // const a = profileDetails.filter((d) => d.username === formValues.employee);
 
-  const id = a.map((d) => {
-    return d.id;
-  });
+  // const id = a.map((d) => {
+  //   return d.id;
+  // });
+
+ 
+  const getTimesheet = () => {
+    if (user.role === "CEO" || "HR Admin") {
+      leaveService
+        .getTimesheet(
+          `api/timesheet/Apply_Timesheet/`
+        )
+        .then((data) => setApplyTimeSheet(data));
+    }
+    else {
+      leaveService
+        .getTimesheet(
+          `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
+        )
+        .then((data) => setApplyTimeSheet(data));
+    }
+  }
 
   useEffect(() => {
     getTimesheet();
   }, []);
-  const getTimesheet = () => {
-    leaveService
-      .getTimesheet(
-        `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
-      )
-      .then((data) => setApplyTimeSheet(data));
-  };
   let monday,
     monday1,
     monday2,
@@ -150,7 +161,7 @@ function Wisetimesheet({ user }) {
   const getName = (data) => {
     let found = applyTimeSheet.find((d) => d.employee_id === data);
 
-    console.log("found", found);
+ 
     if (found) {
       applyTimeSheet.map((hours) => {
         getHours = hours.timesheet_data.map((value) => {
@@ -592,7 +603,7 @@ function Wisetimesheet({ user }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {id.map((values) => {
+              {uniqueid.map((values) => {
                 return (
                   <>
                     <TableRow>

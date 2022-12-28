@@ -5,11 +5,6 @@ export default class EmployeeSearchService {
       return res.data;
     });
   };
-  getProfile = data => {
-    return axios.get("api/profile/", data).then(res => {
-      return res.data;
-    });
-  };
-
+   
  
 }
