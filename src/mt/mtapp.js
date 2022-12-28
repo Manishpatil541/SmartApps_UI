@@ -14,6 +14,7 @@ import TimeSheetSettings from "./timesheetSettings/TimeSheetSettings";
 import Policy from "./policy/Policy"
 import Consolidated from "./Consolidated Timesheet/consolidatedsheet";
 import UploadCSVTemplate from "./upload_payslip/PayslipImport";
+import GenPayslip from "./payslip_generate/Payslip"
 import User from "./users/user";
 import AddUser from "./users/adduser"
 import EditUser from "./users/edituser";
@@ -64,7 +65,7 @@ function Mtapp({ user }) {
             <>
               <Route path="addholiday" element={<Addholiday />} />
               <Route path="policy" element={<Policy />} />
-              <Route path="payslip" element={<Payslip />} />
+              <Route path="payslip" element={<GenPayslip />} />
             </>
           ) : null}
 

@@ -4,7 +4,7 @@ import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
-import PayslipGenerate from './Payslip_Generation';
+import PayslipGenerate from './GeneratePayslip';
 import PayslipLastyear from './Payslip_Lastyear'
 import PayslipSecondlastyear from './Payslip_SecondLast'
 import MyDocument from '../payslip_generate/utils/pdfHeader';

@@ -4,15 +4,7 @@ import Paper from "@mui/material/Paper";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import PaySlipService from "./service";
-import {
-  PDFViewer,
-  PDFDownloadLink,
-  Page,
-  Document,
-  StyleSheet,
-  View,
-  Text,
-} from "@react-pdf/renderer";
+import { PDFDownloadLink } from "@react-pdf/renderer";
 import DownloadForOfflineOutlinedIcon from "@mui/icons-material/DownloadForOfflineOutlined";
 import MyDocument from "./utils/pdfHeader";
 import moment from "moment";
@@ -46,6 +38,10 @@ export default function Payslip_Generation() {
     }
   })
 
+  const downloadPdf = id => {
+    payslipservice.downloadFile(id);
+  };
+
   return (
     <>
       <Grid
@@ -67,7 +63,6 @@ export default function Payslip_Generation() {
             </TableHead>
             <TableBody>
               {
-
                 result && result.map((d, index) => {
                   let monthyDate = moment(d.pay_month_year).format("MMMM - YYYY")
                   return <>
@@ -77,9 +72,7 @@ export default function Payslip_Generation() {
                         Salary Slip for the Month - {monthyDate}
                       </TableCell>
                       <TableCell align='center'>
-                        <PDFDownloadLink document={<MyDocument data={d} />} fileName={`${d.employee_name}_smart_payslip_${monthyDate}`}>
-                          <Button variant='contained' style={{ borderRadius: 28 }} startIcon={<DownloadForOfflineOutlinedIcon />}>Download </Button>
-                        </PDFDownloadLink>
+                        <Button onClick={() => downloadPdf(d.id)} variant='contained' startIcon={<DownloadForOfflineOutlinedIcon />}>Download</Button>
                       </TableCell>
                     </TableRow>
                   </>
