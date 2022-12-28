@@ -27,14 +27,14 @@ export default function PayslipImport() {
       },
     };
     axios.post(url, formData, config)
-    .then((response) => {
-      console.log(response.data);
-      toast.showSuccess("File Uploaded Succssfully!");
-    })
-    .catch((err) => {
-      console.log(err)
-       toast.showError('Error In Uploading File!')
-    })
+      .then((response) => {
+        console.log(response.data);
+        toast.showSuccess("File Uploaded Succssfully!");
+      })
+      .catch((err) => {
+        console.log(err)
+        toast.showError('Error In Uploading File!')
+      })
 
   }
 
@@ -50,28 +50,35 @@ export default function PayslipImport() {
       >
         <form>
           <h3>Payslip Upload Template</h3>
-          <input
-            type="file"
-            name="file"
-            id="icon-button-photo"
-            accept=" .csv, .xls, .xlsx"
-            onChange={handleChange}
-          />
-          <FormControl >
-            <label htmlFor="icon-button-photo" >
-              Upload Files
-              <IconButton color="primary" component="span">
-                <UploadFileIcon /> 
-              </IconButton>
-            </label>
-          </FormControl>
-          <Button
-            variant="contained"
-            size="medium"
-            onClick={handleSubmit}
-          >
-            Submit
-          </Button>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <input
+              type="file"
+              name="file"
+              id="icon-button-photo"
+              accept=" .csv, .xls, .xlsx"
+              onChange={handleChange}
+            />
+            <FormControl>
+              <label htmlFor="icon-button-photo" >
+                Click Here To Upload Files
+                <IconButton color="primary" component="span">
+                  <UploadFileIcon />
+                </IconButton>
+              </label>
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                {file && `${file.name}`}
+              </div>
+            </FormControl>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '10px' }}>
+            <Button
+              variant="contained"
+              size="medium"
+              onClick={handleSubmit}
+            >
+              Submit
+            </Button>
+          </div>
         </form>
       </Grid>
     </div >

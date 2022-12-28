@@ -13,7 +13,6 @@ const UserProvider = ({ user, children }) => {
     },
     [user]
   );
-console.log('user',user)
   return (
     <UserContext.Provider value={{ hasPermission }}>
       {children}

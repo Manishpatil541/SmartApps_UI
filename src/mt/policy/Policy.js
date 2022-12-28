@@ -49,6 +49,7 @@ function Policy({ user }) {
     })
 
     const [policyName, setPolicyName] = useState()
+    const [file,setFile] = useState()
     const [filepath, setFilePath] = useState({})
     const [userType, setUserType] = useState()
     const [status, setStatus] = useState()
@@ -88,6 +89,7 @@ function Policy({ user }) {
 
     const handleOnChange = e => {
         setFilePath(e.target.files[0]);
+        setFile(e.target.files[0])
     };
 
     const handleOnSubmit = (e) => {
@@ -122,8 +124,8 @@ function Policy({ user }) {
         border: '2px solid #000',
         boxShadow: 24,
     }
-    
-    
+
+
 
     const getPolicyList = () => {
         policyservice
@@ -150,7 +152,7 @@ function Policy({ user }) {
     const deleteRow = (id) => {
         policyservice.deletePolicy(id);
         // getPolicyList();
-      };
+    };
 
     return (
         <div>
@@ -288,6 +290,9 @@ function Policy({ user }) {
                                     <UploadFileIcon />
                                 </IconButton>
                             </label>
+                            <div style={{ display: 'flex', justifyContent: 'center' }}>
+                                {file && `${file.name}`}
+                            </div>
                         </FormControl>
                         <Grid
                             container
