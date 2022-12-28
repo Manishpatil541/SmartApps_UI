@@ -94,22 +94,18 @@ function MForgotSwipe() {
   return (
     <div>
       <Chip
-
         label=" Employee Swipe Data"
         variant="outlined"
         style={{
           position: "relative",
           width: "240px",
           bottom: "40px",
-          left: "40%",
+          left: "30%",
           top:"20px",
           fontSize: "20px",
           fontWeight: "600",
-          fontFamily: "sans-serif",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center"
-
+        
+        
         }}
       />
     

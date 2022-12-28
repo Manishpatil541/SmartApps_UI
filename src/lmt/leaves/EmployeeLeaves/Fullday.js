@@ -218,6 +218,8 @@ export default function Fullday({ refresh }) {
             refresh()
             formik.resetForm();
             toast.showSuccess("Fullday Leave Applied Succssfully");
+          
+           
           })
           .catch((err) => {
             console.error(err);

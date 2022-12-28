@@ -62,7 +62,7 @@ export default function Leaveapproval() {
   };
 
   return (
-    <Box sx={{  width: "100%"}}>
+    <Box sx={{ width: "100%" }}>
       <Box
         sx={{
           borderBottom: 1,
@@ -82,19 +82,16 @@ export default function Leaveapproval() {
           aria-label="basic tabs example"
         >
           <Tab
-            label="Employee Leaves Approvals"
+            label=" Leaves Approvals"
             {...a11yProps(0)}
-            className="jv"
           />
           <Tab
-            label="Employee Leave Reports"
+            label=" Leaves Reports"
             {...a11yProps(1)}
-            className="jv"
           />
           <Tab
-            label="Employee Leaves Balance"
+            label=" Leaves Balance"
             {...a11yProps(2)}
-            className="jv"
           />
         </Tabs>
       </Box>

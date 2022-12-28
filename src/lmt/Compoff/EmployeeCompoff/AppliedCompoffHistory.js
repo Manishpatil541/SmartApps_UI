@@ -66,7 +66,7 @@ function Applycompoffhistory({ user }) {
   const columns = [
     {
       field: "id",
-      headerName: "ID",
+      headerName: "SL_NO",
       width: 100,
       headerAlign: "center",
       align: "center",
@@ -122,12 +122,12 @@ function Applycompoffhistory({ user }) {
         const status_leave2 = cellvalues.row.level2_compoffc_status;
         if(status_leave2==="Approved")
         {
-          return <p>Approved</p>;
+          return <p style={{position:"relative",top:"10px"}}>Approved</p>;
            
         }
       else   if(status_leave1==="Approved")
         {
-          return <p>Pending</p>;
+          return <p style={{position:"relative",top:"10px"}}>Pending</p>;
         }
        
       }
@@ -199,9 +199,9 @@ function Applycompoffhistory({ user }) {
           return (
             <>
               <Chip
-                label="Pending "
+                label="Approved "
                 variant="outlined"
-                sx={{ border: "1px solid red", color: "red" }}
+                sx={{ border: "1px solid green", color: "green" }}
               />
             </>
           );

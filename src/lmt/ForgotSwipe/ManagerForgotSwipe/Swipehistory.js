@@ -5,9 +5,8 @@ import { GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
 import ClearIcon from "@mui/icons-material/Clear";
-import { TextField, Tooltip, Chip, Typography, FormControl, InputLabel, Select, MenuItem } from "@mui/material";
+import { TextField, Tooltip, Chip, Typography, FormControl, InputLabel, Select, MenuItem, Grid } from "@mui/material";
 import { Box, Button } from "@mui/material";
-// import styles from "./ManagerForgotswipe.module.css"
 import { ToastContext } from "../../../providers/ToastProvider";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
@@ -351,67 +350,71 @@ function MforgotSwipehistory({ user }) {
 
   return (
     <div>
-      <div className={styles.boxShadow}>
-        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
-          <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
-            {profileDetails.map((name) => (
-              <MenuItem key={name.id} value={name.username}>
-                {name.username}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl sx={{ minWidth: 170, }}  >
-          <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", }}>
-            {options.swipe_type.choices.map((name) => (
-              <MenuItem key={name.value} value={name.display_name}>
-                {name.display_name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl sx={{ mt: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              label="From Date"
-              value={formValues.fromDate}
-              onChange={value =>
-                handleFormValues({
-                  target: { name: "fromDate", value: value }
-                })
-              }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
-            />
+      <Grid container direction="row" justifyContent="center" alignItems="center" sx={{ marginTop: "44px" }} >
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ m: 0.5, minWidth: 180, }}   >
+            <InputLabel>Select Employee</InputLabel>
+            <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
+              {profileDetails.map((name) => (
+                <MenuItem key={name.id} value={name.username}>
+                  {name.username}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ ml: 0.2, minWidth: 180, }}  >
+            <InputLabel>Status</InputLabel>
+            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px", }}>
+              {options.swipe_type.choices.map((name) => (
+                <MenuItem key={name.value} value={name.display_name}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ ml: 0.5, mt: 1, minWidth: 150, }}   >
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="From Date"
+                value={formValues.fromDate}
+                onChange={value =>
+                  handleFormValues({
+                    target: { name: "fromDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px"  }}  {...params} />}
+              />
+            </LocalizationProvider>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ mt: 1, ml: 0.5, minWidth: 130, }}   >
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="To Date"
+                value={formValues.toDate}
+                onChange={value =>
+                  handleFormValues({
+                    target: { name: "toDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px" ,right:"2px"}}  {...params} />}
+              />
+            </LocalizationProvider>
+          </FormControl>
+        </Grid>
+      </Grid>
 
-          </LocalizationProvider>
-        </FormControl>
-
-        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              label="To Date"
-              value={formValues.toDate}
-              onChange={value =>
-                handleFormValues({
-                  target: { name: "toDate", value: value }
-                })
-              }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}  {...params} />}
-            />
-
-          </LocalizationProvider>
-        </FormControl>
-
-
-      </div>
       <Box
         sx={{
           height: 400, width: "98%", position: "relative", top: "120px",

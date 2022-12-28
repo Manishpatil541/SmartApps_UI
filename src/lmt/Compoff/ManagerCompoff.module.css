@@ -15,7 +15,10 @@
 {
  display: inline-block;
   position: relative;
-   left: 280px;
+   /* left: 280px; */
+   display: flex;
+   justify-content: center;
+   align-items: center;
    top:40px;
    padding: 20px;
  
