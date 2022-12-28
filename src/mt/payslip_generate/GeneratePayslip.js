@@ -12,17 +12,23 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
+import Skeleton from '@mui/material/Skeleton';
+import Stack from '@mui/material/Stack';
 
 const payslipservice = new PaySlipService();
 
 function GeneratePayslip() {
 
   const [data, setData] = useState([]);
+  const [Loading, setLoading] = useState(true);
 
   useEffect(() => {
     payslipservice
       .getPayslipData()
-      .then((res) => setData(res))
+      .then((res) => {
+        setData(res)
+        setLoading(false)
+      })
       .catch((err) => console.error(err));
   }, []);
 
@@ -60,7 +66,14 @@ function GeneratePayslip() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {
+              {Loading ? (
+                <Stack spacing={1}>
+                  <Skeleton variant="text" sx={{ fontSize: '1rem' }} />
+                  <Skeleton variant="circular" width={40} height={40} />
+                  <Skeleton variant="rectangular" width={610} height={100} />
+                  <Skeleton variant="rounded" width={610} height={100} />
+                </Stack>
+              ) : (
                 result && result.map((d, index) => {
                   let monthyDate = moment(d.pay_month_year).format("MMMM - YYYY")
                   return <>
@@ -75,7 +88,7 @@ function GeneratePayslip() {
                     </TableRow>
                   </>
                 })
-              }
+              )}
             </TableBody>
           </Table>
         </TableContainer>

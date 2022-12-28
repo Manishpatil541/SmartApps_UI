@@ -11,17 +11,15 @@ export default class PaySlipService {
   downloadFile = async id => {
     // e.preventDefault();
     await axios({
-      url: `payslip/payable/${id}`,
+      url: `payslip/payable/${id}/`,
       method: "GET",
       responseType: "blob"
     }).then(response => {
       console.log(response)
       const url = window.URL.createObjectURL(new Blob([response.data]));
-      const filename = response.headers['content-disposition'].split('filename=')[1]
-      console.log(filename)
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download",`${filename}`);
+      link.setAttribute("download","file.pdf");
       document.body.appendChild(link);
       link.click();
     });

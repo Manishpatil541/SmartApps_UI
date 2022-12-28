@@ -1,18 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { styled } from "@mui/material/styles";
-import Paper from "@mui/material/Paper";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import PaySlipService from "./service";
-import {
-  PDFViewer,
-  PDFDownloadLink,
-  Page,
-  Document,
-  StyleSheet,
-  View,
-  Text,
-} from "@react-pdf/renderer";
 import DownloadForOfflineOutlinedIcon from "@mui/icons-material/DownloadForOfflineOutlined";
 import MyDocument from "./utils/pdfHeader";
 import moment from "moment";
@@ -71,7 +60,6 @@ export default function Payslip_Secondlastyear() {
             </TableHead>
             <TableBody>
               {
-
                 result && result.map((d, index) => {
                   let monthyDate = moment(d.pay_month_year).format("MMMM - YYYY")
                   return <>
