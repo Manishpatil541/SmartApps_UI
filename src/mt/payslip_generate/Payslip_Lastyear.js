@@ -40,8 +40,11 @@ export default function Payslip_Lastyear() {
     }
   })
 
-  const downloadPdf = id => {
-    payslipservice.downloadFile(id);
+  // const downloadPdf = id => {
+  //   payslipservice.downloadFile(id);
+  // };
+  const downloadPdf = data => {
+    payslipservice.downloadFile(data.id, `${data.employee_name}_smartpayslip_${data.pay_month_year}`);
   };
 
   return (
@@ -81,7 +84,7 @@ export default function Payslip_Lastyear() {
                         Salary Slip for the Month - {monthyDate}
                       </TableCell>
                       <TableCell align='center'>
-                        <Button onClick={() => downloadPdf(d.id)} variant='contained' startIcon={<DownloadForOfflineOutlinedIcon />}>Download</Button>
+                        <Button onClick={() => downloadPdf(d)} variant='contained' startIcon={<DownloadForOfflineOutlinedIcon />}>Download</Button>
                       </TableCell>
                     </TableRow>
                   </>

@@ -8,7 +8,7 @@ export default class PaySlipService {
     });
   };
 
-  downloadFile = async id => {
+  downloadFile = async (id, filename) => {
     // e.preventDefault();
     await axios({
       url: `payslip/payable/${id}/`,
@@ -19,7 +19,7 @@ export default class PaySlipService {
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download","file.pdf");
+      link.setAttribute("download",`${filename}.pdf`);
       document.body.appendChild(link);
       link.click();
     });

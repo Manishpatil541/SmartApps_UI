@@ -2,9 +2,8 @@ import React, { useState, useEffect } from 'react'
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import PaySlipService from "./service";
-import { PDFDownloadLink } from "@react-pdf/renderer";
+
 import DownloadForOfflineOutlinedIcon from "@mui/icons-material/DownloadForOfflineOutlined";
-import MyDocument from "./utils/pdfHeader";
 import moment from "moment";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -43,8 +42,8 @@ function GeneratePayslip() {
     }
   })
 
-  const downloadPdf = id => {
-    payslipservice.downloadFile(id);
+  const downloadPdf = data => {
+    payslipservice.downloadFile(data.id, `${data.employee_name}_smartpayslip_${data.pay_month_year}`);
   };
   return (
     <>
@@ -83,7 +82,7 @@ function GeneratePayslip() {
                         Salary Slip for the Month - {monthyDate}
                       </TableCell>
                       <TableCell align='center'>
-                        <Button onClick={() => downloadPdf(d.id)} variant='contained' startIcon={<DownloadForOfflineOutlinedIcon />}>Download</Button>
+                        <Button onClick={() => downloadPdf(d)} variant='contained' startIcon={<DownloadForOfflineOutlinedIcon />}>Download</Button>
                       </TableCell>
                     </TableRow>
                   </>
