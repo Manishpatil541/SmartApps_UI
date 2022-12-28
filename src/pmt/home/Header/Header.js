@@ -1,75 +1,75 @@
-import React from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Menubar } from 'primereact/menubar'
-import { InputText } from 'primereact/inputtext'
-import { Link } from 'react-router-dom'
-import './Header.css'
-import logo from '../../../assets/smartenovations.png'
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { Menubar } from "primereact/menubar";
+import { InputText } from "primereact/inputtext";
+import { Link } from "react-router-dom";
+import "./Header.css";
+import logo from "../../../assets/smartenovations.png";
 
 const Header = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const items = [
     {
       // label: "Home",
-      icon: 'pi pi-th-large',
+      icon: "pi pi-th-large",
       items: [
         {
-          label: 'Smart_CRM',
+          label: "Smart_CRM",
 
-          command: () => navigate('/crm')
+          command: () => navigate("/crm"),
         },
         {
-          label: 'Smart_LMT',
+          label: "Smart_LMT",
 
-          command: () => navigate('/lmt/createLeaves')
+          command: () => navigate("/lmt/createLeaves"),
         },
 
         {
-          label: 'Miscellaneous Tools',
+          label: "Miscellaneous Tools",
 
-          command: () => navigate('/mt/addholiday')
-        }
-      ]
+          command: () => navigate("/mt/addholiday"),
+        },
+      ],
     },
 
     {
-      label: ' Project Create',
-      command: () => navigate('/pmt/projecreate')
+      label: " Project Create",
+      command: () => navigate("/pmt/projecreate"),
     },
     {
-      label: 'Assign Roles',
-      command: () => navigate('/pmt/asignroles')
+      label: "Assign Roles",
+      command: () => navigate("/pmt/asignroles"),
     },
     {
-      label: 'Create Project Code',
+      label: "Create Project Code",
       // command: () => navigate("/pmt/createprojectcode"),
       items: [
         {
-          label: 'Create Project Code',
+          label: "Create Project Code",
 
-          command: () => navigate('/pmt/createprojectcode')
+          command: () => navigate("/pmt/createprojectcode"),
         },
         {
-          label: 'Assign Project Code',
+          label: "Assign Project Code",
 
-          command: () => navigate('/pmt/assignprojectcode')
-        }
-      ]
+          command: () => navigate("/pmt/assignprojectcode"),
+        },
+      ],
     },
 
     {
-      label: 'Project Report',
-      command: () => navigate('/pmt/projectreport')
+      label: "Project Report",
+      command: () => navigate("/pmt/projectreport"),
     },
     {
-      label: 'TimeSheet Activities',
-      command: () => navigate('/pmt/timesheetactivity')
+      label: "TimeSheet Activities",
+      command: () => navigate("/pmt/timesheetactivity"),
     },
     {
-      label: 'Employee Confirmation',
-      command: () => navigate('/pmt/employeeconfirmation')
-    }
+      label: "Employee Confirmation",
+      command: () => navigate("/pmt/employeeconfirmation"),
+    },
     // {
     //   label: "Job Requirements",
     //   // command: () => navigate("/pmt/blog"),
@@ -86,32 +86,32 @@ const Header = () => {
     //     }
     //   ]
     // },
-  ]
+  ];
 
   const start = (
     <div>
       <img
-        alt='logo'
+        alt="logo"
         src={logo}
-        height='40'
-        id='header-logo'
-        className='mr-2'
+        height="40"
+        id="header-logo"
+        className="mr-2"
       ></img>
-      <Link className='nav-bar-link' to='/'>
+      <Link className="nav-bar-link" style={{ textDecoration: "none" }} to="/">
         SMART PMT
       </Link>
     </div>
-  )
+  );
 
-  const end = <InputText placeholder='Search' type='text' />
+  const end = <InputText placeholder="Search" type="text" />;
 
   return (
     <div>
-      <div style={{ width: '100%' }} className='card'>
+      <div style={{ width: "100%" }} className="card">
         <Menubar model={items} start={start} />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;
