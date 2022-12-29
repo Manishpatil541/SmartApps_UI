@@ -67,10 +67,19 @@ function Mangercompofftable({ user }) {
   }, [formValues]);
 
   function getList() {
+    if (user.role ==="HR Admin" ||user.role ==="CEO") {
     user && compoffservice
       .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
+    }
+    else
+    { user && compoffservice
+      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+      .then(res => setCompoffDetails(res))
+      .catch(err => console.error(err));
+
+    }
   }
 
   const [options, setOptions] = useState({
@@ -151,37 +160,41 @@ function Mangercompofftable({ user }) {
 
   const customColumn = (user.role === "CEO") ? (
     {
-      width: 100,
+      width: 200,
       field: "level2_compoffc_status",
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Compoff Status"}</strong>
+      ),
 
     }
   ) : (
     {
-      width: 100,
+      width: 200,
       field: "level1_compoffc_status",
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Compoff Status"}</strong>
+      ),
 
     }
   )
 
-  const handleChange = e => {
-    setcomment(e.target.value)
-  }
-
-
-  const columns = [
+   const columns = [
     {
       field: "employee_name",
       headerName: "Employee Id",
       width: 160,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Employee Id"}</strong>
+      ),
     },
     {
       field: "from_date",
@@ -189,7 +202,10 @@ function Mangercompofftable({ user }) {
       width: 140,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"From Date"}</strong>
+      ),
     },
 
     {
@@ -198,7 +214,10 @@ function Mangercompofftable({ user }) {
       width: 140,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"To Date"}</strong>
+      ),
     },
     {
       field: "applied_employee_name",
@@ -206,19 +225,22 @@ function Mangercompofftable({ user }) {
       width: 220,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Compoff Requested By"}</strong>
+      ),
     },
-
-
     customColumn,
-
     {
       field: "Total_Leavs",
       headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Total Leaves"}</strong>
+      ),
     },
     {
       field: "comment",
@@ -226,16 +248,22 @@ function Mangercompofftable({ user }) {
       width: 180,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"User Comment"}</strong>
+      ),
     },
 
     {
       field: "manager_comment",
-      headerName: " Manager Comment",
+      headerName: "Manager Comment",
       width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Manager Comment"}</strong>
+      ),
       renderCell: cellvalues => {
 
         let value;
@@ -255,8 +283,7 @@ function Mangercompofftable({ user }) {
                 "& fieldset": { top: 0 }
               }}
               size="small"
-              onChange={handleChange}
-              // onclick={e=>e.stopPropagation()}
+              onChange={e=> setcomment(e.target.value)}
               onKeyDown={e => { e.stopPropagation() }}
 
 
@@ -272,6 +299,9 @@ function Mangercompofftable({ user }) {
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Action"}</strong>
+      ),
       renderCell: cellvalues => {
         let value;
         if (user.role === "CEO") {

@@ -80,10 +80,19 @@ function Leavereports({ user }) {
   })
 
   function getList() {
+    if (user.role ==="HR Admin" ||user.role ==="CEO") {
     user && leaveService
+      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
+      .then((res) => setMLeavedetails(res))
+      .catch((err) => console.error(err));
+    }
+    else
+    {
+      user && leaveService
       .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
+    }
   }
 
   useEffect(() => {

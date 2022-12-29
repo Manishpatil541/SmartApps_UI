@@ -62,13 +62,27 @@ function MforgotSwipehistory({ user }) {
   const id = a.map((d) => {
     return d.id;
   });
+  if(formValues.leaveType==="In And Out")
+  {
+    formValues.leaveType="In and Out"
+  }
+  const addingSymbol  = formValues.leaveType.replaceAll(" ","+");
+
   function getList() {
-    user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?leave_status=${formValues.leaveType}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+    if (user.role ==="HR Admin" ||user.role ==="CEO") {
+    user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}`)
       .then(res => setMangerforgotswipe(res))
       .catch(err => console.error(err));
+    }
+    else
+    {
+      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
+      .then(res => setMangerforgotswipe(res))
+      .catch(err => console.error(err)); 
+    }
   }
 
-
+console.log(managerForgotswipe)
   const [options, setOptions] = useState({
     swipe_type: { choices: [] },
   });
@@ -277,6 +291,7 @@ function MforgotSwipehistory({ user }) {
               }}
               size="small"
               onChange={e => setcomment(e.target.value)}
+              onKeyDown={e => { e.stopPropagation() }}
             />
           );
         }
@@ -417,7 +432,7 @@ function MforgotSwipehistory({ user }) {
 
       <Box
         sx={{
-          height: 400, width: "98%", position: "relative", top: "120px",
+          height: 500, width: "98%", position: "relative", top: " 40px",
           left: "20px",
           "& .super-app-theme--header": {
             backgroundColor: "#20ad96",
@@ -430,7 +445,7 @@ function MforgotSwipehistory({ user }) {
           }}
           rows={data}
           columns={columns}
-          pageSize={4}
+          pageSize={10}
           rowsPerPageOptions={[1]}
 
         />

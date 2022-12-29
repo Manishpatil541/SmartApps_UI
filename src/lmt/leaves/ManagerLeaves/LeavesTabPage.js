@@ -71,7 +71,7 @@ export default function Leaveapproval() {
           justifyContent: "center",
           alignItems: "center"
         }}
-        className="tab"
+        // className="tab"
       >
         <Tabs
           sx={{
@@ -82,15 +82,15 @@ export default function Leaveapproval() {
           aria-label="basic tabs example"
         >
           <Tab
-            label=" Leaves Approvals"
+            label="Leaves Approvals"
             {...a11yProps(0)}
           />
           <Tab
-            label=" Leaves Reports"
+            label="Leaves Reports"
             {...a11yProps(1)}
           />
           <Tab
-            label=" Leaves Balance"
+            label="Leaves Balance"
             {...a11yProps(2)}
           />
         </Tabs>

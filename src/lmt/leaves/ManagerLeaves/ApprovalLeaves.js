@@ -58,7 +58,7 @@ function Approvalleave({ user }) {
     toDateConvert = "";
   }
   function getList() {
-    if (user.role === "CEO" || "HR Admin") {
+    if (user.role ==="HR Admin" ||user.role ==="CEO") {
       user &&
         leaveService
           .getmanagerleaves(
@@ -303,9 +303,7 @@ function Approvalleave({ user }) {
       ),
       renderCell: (cellvalues) => {
         const status = cellvalues.row.leave_status;
-
-        console.log(cellvalues)
-        if (status) {
+        if (status === "Requested") {
           return (
             <TextField
               sx={{
@@ -393,8 +391,8 @@ function Approvalleave({ user }) {
 
   return (
     <div>
-      {/* <div className={styles.boxShadow}> */}
-      <Grid     container  direction="row" justifyContent="center"alignItems="center" >
+
+      <Grid container direction="row" justifyContent="center" alignItems="center" >
         <Grid item xs={6} xl={1.5}>
           <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
             <InputLabel>Select Employee</InputLabel>
@@ -411,7 +409,7 @@ function Approvalleave({ user }) {
         <Grid item xs={6} xl={1.5}>
           <FormControl sx={{ ml: 1.6, minWidth: 170, }}   >
             <InputLabel>Status</InputLabel>
-            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px",  position: "relative", bottom: "4px", }}>
+            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px", }}>
               {options.leave_status.choices.map((name) => (
                 <MenuItem key={name.value} value={name.display_name}>
                   {name.display_name}
@@ -469,13 +467,12 @@ function Approvalleave({ user }) {
           </FormControl>
         </Grid>
       </Grid>
-      {/* </div> */}
       <Box
         sx={{
-          height: 500,
+          height: "500px",
           width: "100%",
           position: "relative",
-          top: "50px",
+          top: "20px",
           "& .super-app-theme--header": {
             backgroundColor: "#20ad96",
           },
@@ -487,11 +484,7 @@ function Approvalleave({ user }) {
           pageSize={10}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
-
-        // checkboxSelection
         />
-
-
       </Box>
     </div>
   );
