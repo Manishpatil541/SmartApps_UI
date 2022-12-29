@@ -111,7 +111,6 @@ function AssignProjectCode() {
     setOpen1(false);
   };
 
-
   const onSubmitHandle = () => {
     convertDate()
     const data = {
@@ -148,10 +147,11 @@ function AssignProjectCode() {
       <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Assign Project Code
       </Typography>
+     
       <Grid>
-        <Card style={{ maxWidth: 600, padding: "20px 5px", backgroundColor: "#f5f5f5", margin: "0 auto" }}>
+        <Card style={{ maxWidth: 600, padding: "20px ", backgroundColor: "#f5f5f5", margin: "0 auto" }}>
           <CardContent>
-
+          <form>
             <Grid container spacing={1}>
               <Grid xs={12} sm={6} item>
                 <Typography gutterbottom =" true" variant="h7" align="left">
@@ -184,7 +184,7 @@ function AssignProjectCode() {
                 <Typography gutterbottom =" true" variant="h7" align="left">
                   Project Code
                 </Typography>
-                <FormControl sx={{ minWidth: 220 }}>
+                <FormControl sx={{ m:1, minWidth: 220 }}>
                   <InputLabel id="demo-simple-select-helper-label">Project Code</InputLabel>
                   <Select
                     labelId="demo-simple-select-label"
@@ -196,7 +196,6 @@ function AssignProjectCode() {
                       setProjectCode(e.target.value)
                       // console.log(e)
                     }
-
                     input={<OutlinedInput label="Location" />}
                     MenuProps={MenuProps}
                   >
@@ -263,7 +262,7 @@ function AssignProjectCode() {
                 <Typography gutterbottom =" true" variant="h7" align="left">
                   Start Date
                 </Typography>
-                <FormControl sx={{ minWidth: 200 }}>
+                <FormControl sx={{m:1, minWidth: 200 }}>
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label="."
@@ -279,7 +278,7 @@ function AssignProjectCode() {
                 <Typography gutterbottom =" true" variant="h7" align="left">
                   End Date
                 </Typography>
-                <FormControl sx={{ width: 250 }}>
+                <FormControl sx={{ m:1, minWidth: 200 }}>
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker sx={{height:"30px"}}
                       label="."
@@ -293,6 +292,7 @@ function AssignProjectCode() {
                   </LocalizationProvider>
                 </FormControl>
               </Grid>
+
               <Grid xs={12} sm={6} item>
                 <Typography gutterbottom =" true" variant="h7" align="left">
                   Team Members
@@ -324,7 +324,7 @@ function AssignProjectCode() {
                 <Typography gutterbottom =" true" variant="h7" align="left">
                   Comments
                 </Typography>
-                <FormControl sx={{ minWidth: 220 }}>
+                <FormControl sx={{ m:1, minWidth: 220 }}>
                   <TextField
                     sx={{ minWidth: 150 }}
                     placeholder="Comments"
@@ -336,6 +336,7 @@ function AssignProjectCode() {
                 </FormControl>
               </Grid>
               <Button
+              sx={{marginLeft:"42%"}}
                 align="left"
                 variant="outlined"
                 color="primary"
@@ -344,7 +345,7 @@ function AssignProjectCode() {
               </Button>
 
             </Grid>
-
+            </form>
           </CardContent>
         </Card>
       </Grid>
@@ -431,11 +432,9 @@ function AssignProjectCode() {
           <Button onClick={onSubmitHandle1}>Add</Button>
         </DialogActions>
       </Dialog>
-
     </div>
   );
 }
 
 export default AssignProjectCode;
-
 

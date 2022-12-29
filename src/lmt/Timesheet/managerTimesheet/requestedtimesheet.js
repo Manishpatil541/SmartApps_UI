@@ -99,17 +99,25 @@ const leaveService = new LeaveService();
   };
 
   const getTimesheet = () => {
+   if(user.role === "CEO" || "admin"){
     user && leaveService
-        .getTimesheet(
-          `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
-        )
-        .then((data) => setTimeSheetData(data));
+    .getTimesheet(
+      `api/timesheet/Apply_Timesheet/`
+    )
+    .then((data) => setTimeSheetData(data));
+   } 
+   else {
+    user && leaveService
+    .getTimesheet(
+      `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
+    )
+    .then((data) => setTimeSheetData(data));
+   }
   };
-
 
   React.useEffect(() => {
     getTimesheet();
-  }, [  ]);
+  }, [ ]);
 
   const handleChangeManagerComment = (value, index) => {
     managerComment[index] = value;

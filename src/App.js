@@ -43,6 +43,8 @@ import Birthday from "./lmt/EmployeeSearch/Birthday";
 import Profile from "./profile/ProfileView";
 import { connect } from "react-redux";
 import PolicyService from "./mt/policy/policyservice";
+const LazyLmtApp = React.lazy(() => import("./lmt/lmtapp"))
+const LazyMtApp = React.lazy(() => import("./mt/mtapp"))
 
 const payslipservice = new PolicyService();
 
@@ -90,8 +92,13 @@ function App({ user }) {
                 || userRole === "Technical Manager" || userRole === "Program Manager" ? (
                 <Route exact path="/pmt/*" element={<PmtApp />} />
               ) : null}
-              <Route exact path="/lmt/*" element={<LmtApp />} />
-              <Route exact path="/mt/*" element={<Mtapp />} />
+
+              <Route exact path="/lmt/*" element={ <React.Suspense fallback= "Loading....">
+                <LazyLmtApp />
+              </React.Suspense> } />
+              <Route exact path="/mt/*" element={ <React.Suspense fallback= "Loading....">
+                <LazyMtApp />
+              </React.Suspense> } />
               <Route exact path="/user-profile/*" element={<Profile />} />
               <Route path="change_password" element={<ChangePassword />} />
             </Route>

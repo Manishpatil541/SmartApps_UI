@@ -152,14 +152,13 @@ function EditProject() {
       });
   };
 
-
   return (
     <div>
       <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Assign Roles
       </Typography>
       <Grid>
-        <Card style={{ maxWidth: 600, backgroundColor:"#f5f5f5", padding: "20px 5px", margin: "0 auto" }}>
+        <Card style={{ maxWidth: 600, backgroundColor:"#f5f5f5", padding: "20px", margin: "0 auto" }}>
           <CardContent>
             <form>
               <Grid container spacing={1}>
@@ -195,12 +194,13 @@ function EditProject() {
                     Working location
                   </Typography>
                   <TextField
+                   sx={{ m: 1 }}
                     placeholder="Working location"
                     label=" Working location"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     variant="outlined"
-                    fullWidth required />
+                    />
                 </Grid>
                 <Grid xs={12} sm={6} item>
                   <Typography gutterbottom =" true" variant="h7" align="left">

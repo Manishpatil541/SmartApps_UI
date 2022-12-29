@@ -21,6 +21,8 @@ import { TableContainer } from "@mui/material";
 import "./TimeSheet.css";
 import Button from "@mui/material/Button";
 import ProjectService from "../service";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
 
 const projectService = new ProjectService();
 
@@ -28,7 +30,6 @@ export default function TimeSheetActivity() {
   const [activity, setActivity] = React.useState("");
   const [activityData, setActivityData] = React.useState([]);
   const [user, setUser] = React.useState("");
-
 
   const [options, setOptions] = React.useState({
     user_type: { choices: [] },
@@ -52,13 +53,13 @@ export default function TimeSheetActivity() {
 
   const getData = () => {
     projectService
-    .getTimeSheetActivityData()
-    .then((res) => setActivityData(res.data))
-    .catch((err) => console.error(err));
-  }
+      .getTimeSheetActivityData()
+      .then((res) => setActivityData(res.data))
+      .catch((err) => console.error(err));
+  };
 
   React.useEffect(() => {
-    getData()
+    getData();
   }, []);
 
   const getOptions = () => {
@@ -86,16 +87,53 @@ export default function TimeSheetActivity() {
   };
 
   const deleteActivity = (id) => {
-   projectService.deleteActivityRow(id)
-    getData()
-  }
+    projectService.deleteActivityRow(id);
+    getData();
+  };
 
   return (
     <div>
-      <Box
-        sx={{ padding: "20px", backgroundColor: "#f5f5f5", marginTop: "20px" }}
-      >
-        <Grid container spacing={2} sx={{ padding: "15px" }}>
+      <Card style={{   padding: "0px ", margin: "0 auto" }}>
+        <CardContent>
+          <form>
+            <Grid container spacing={1}>
+              <Grid xs={12} sm={2} item>
+                <FormControl sx={{ m: 1 }} size="small">
+                  <InputLabel id="demo-simple-select-helper-label">
+                    Project Name
+                  </InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    label="Project Name"
+                    sx={{ width: "150px" }}
+                  ></Select>
+                </FormControl>
+              </Grid>
+              <Grid xs={12} sm={2} item>
+                  <TextField
+                    sx={{ m: 1, width: "150px" }}
+                    placeholder="Project Code"
+                    label=" Project Code"
+                    variant="outlined"
+                    size="small"
+                  />
+              </Grid>
+              <Grid item xs={12} sm={2}>
+                 
+                <Button sx={{marginTop:"10px"}} align="left" variant="outlined"  size="small"  color="primary">
+                  Add
+                </Button>
+              </Grid>
+            </Grid>
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* <Grid container spacing={2} sx={{ padding: "15px" ,    display: "flex",
+              flexFlow: "wrap row",
+              flexDirection: "row" }}>
+                
           <Grid item xs={2}>
             <FormControl fullWidth size="small">
               <InputLabel
@@ -145,8 +183,8 @@ export default function TimeSheetActivity() {
               ADD
             </Button>
           </Grid>
-        </Grid>
-      </Box>
+        </Grid> */}
+
       <div className="float" style={{ display: "flex", height: "fitContent" }}>
         <Typography
           variant="h5"
@@ -154,6 +192,7 @@ export default function TimeSheetActivity() {
           id="tableTitle"
           padding="1px"
           marginLeft="40%"
+        
           color="black"
         >
           TimeSheet Activity
@@ -194,16 +233,16 @@ export default function TimeSheetActivity() {
                 </TableCell>
                 <TableCell sx={{ fontSize: "16px" }}>Yogesh DV</TableCell>
                 <TableCell sx={{ fontSize: "16px" }}>
-             
-                  <Button 
-                  onClick={() => deleteActivity(activityData.id)}
-                   variant="outlined" 
-                   color="error">
+                  <Button
+                    onClick={() => deleteActivity(activityData.id)}
+                    variant="outlined"
+                    color="error"
+                  >
                     Delete
                   </Button>
                 </TableCell>
               </TableRow>
-                ))}
+            ))}
           </TableBody>
         </Table>
       </TableContainer>
