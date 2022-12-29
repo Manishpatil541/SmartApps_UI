@@ -105,9 +105,7 @@ function Policy({ user }) {
       setStatus("");
       setCreatedBy("");
       handleClose();
-
-      // handleClose("");
-      // getPolicyList("");
+      getPolicyList();
     });
   };
 
@@ -127,7 +125,6 @@ function Policy({ user }) {
       .then((res) => setPolicyDetails(res))
       .catch((err) => console.error(err));
   };
-  console.log(policyDetails);
 
   useEffect(() => {
     getPolicyList();
@@ -143,7 +140,7 @@ function Policy({ user }) {
   const deleteRow = (id) => {
     policyservice.deletePolicy(id);
     toast.showSuccess("deleted");
-    // getPolicyList();
+    getPolicyList();
   };
 
   return (
