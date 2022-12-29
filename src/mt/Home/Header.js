@@ -2,18 +2,16 @@ import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { Link } from "react-router-dom";
-import { logout } from "../../login/actions/auth"
+import { logout } from "../../login/actions/auth";
 import { connect } from "react-redux";
-import  logo  from "../../assets/smartenovations.png";
-import PolicyService from "../policy/policyservice"
-
+import logo from "../../assets/smartenovations.png";
+import PolicyService from "../policy/policyservice";
 
 const policyservice = new PolicyService();
 
 const HeaderMT = ({ logout, user }) => {
   const navigate = useNavigate();
   const [profileDetail, setProfileDetail] = React.useState({});
-
 
   const getProfile = React.useCallback(() => {
     if (user) {
@@ -31,7 +29,12 @@ const HeaderMT = ({ logout, user }) => {
   let userRole = profileDetail.role;
 
   let items;
-  if (userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO" || userRole === "Program Manager") {
+  if (
+    userRole === "HR Admin" ||
+    userRole === "Admin" ||
+    userRole === "CEO" ||
+    userRole === "Program Manager"
+  ) {
     items = [
       {
         icon: "pi pi-th-large",
@@ -42,11 +45,11 @@ const HeaderMT = ({ logout, user }) => {
           },
           {
             label: "Smart PMT",
-            command: () => navigate("/pmt"),
+            command: () => navigate("/pmt/projecreate"),
           },
           {
             label: "Smart LMT",
-            command: () => navigate("/lmt"),
+            command: () => navigate("/lmt/createLeaves"),
           },
         ],
       },
@@ -65,7 +68,6 @@ const HeaderMT = ({ logout, user }) => {
       {
         label: "Leaves Details",
         items: [
-
           {
             label: "Leave Balance Details ",
             command: () => navigate("/mt/leavebalancereport"),
@@ -77,7 +79,6 @@ const HeaderMT = ({ logout, user }) => {
         ],
       },
       {
-
         label: "Confirm Trainee ",
         command: () => navigate("/mt/confirmTrainee"),
       },
@@ -121,11 +122,9 @@ const HeaderMT = ({ logout, user }) => {
             icon: "pi pi-power-off",
             command: () => logout("/login"),
           },
-
         ],
       },
-
-    ]
+    ];
   } else if (userRole === "Technical Manager") {
     items = [
       {
@@ -133,11 +132,11 @@ const HeaderMT = ({ logout, user }) => {
         items: [
           {
             label: "Smart PMT",
-            command: () => navigate("/pmt"),
+            command: () => navigate("/pmt/projecreate"),
           },
           {
             label: "Smart LMT",
-            command: () => navigate("/lmt"),
+            command: () => navigate("/lmt/createLeaves"),
           },
         ],
       },
@@ -146,7 +145,6 @@ const HeaderMT = ({ logout, user }) => {
         command: () => navigate("/mt/addholiday"),
       },
       {
-
         label: "Confirm Trainee ",
         command: () => navigate("/mt/confirmTrainee"),
       },
@@ -176,18 +174,18 @@ const HeaderMT = ({ logout, user }) => {
             icon: "pi pi-power-off",
             command: () => logout("/login"),
           },
-
         ],
       },
-    ]
+    ];
   } else if (userRole === "HR") {
     items = [
       {
         icon: "pi pi-th-large",
-        items: [,
+        items: [
+          ,
           {
             label: "Smart LMT",
-            command: () => navigate("/lmt"),
+            command: () => navigate("/lmt/createLeaves"),
           },
         ],
       },
@@ -226,11 +224,9 @@ const HeaderMT = ({ logout, user }) => {
             icon: "pi pi-power-off",
             command: () => logout("/login"),
           },
-
         ],
       },
-
-    ]
+    ];
   } else if (userRole === "BDE Manager") {
     items = [
       {
@@ -242,7 +238,7 @@ const HeaderMT = ({ logout, user }) => {
           },
           {
             label: "Smart LMT",
-            command: () => navigate("/lmt"),
+            command: () => navigate("/lmt/createLeaves"),
           },
         ],
       },
@@ -251,7 +247,6 @@ const HeaderMT = ({ logout, user }) => {
         command: () => navigate("/mt/addholiday"),
       },
       {
-
         label: "Confirm Trainee ",
         command: () => navigate("/mt/confirmTrainee"),
       },
@@ -281,10 +276,9 @@ const HeaderMT = ({ logout, user }) => {
             icon: "pi pi-power-off",
             command: () => logout("/login"),
           },
-
-        ],    
+        ],
       },
-    ]
+    ];
   } else if (userRole === "Employee") {
     items = [
       {
@@ -292,7 +286,7 @@ const HeaderMT = ({ logout, user }) => {
         items: [
           {
             label: "Smart LMT",
-            command: () => navigate("/lmt"),
+            command: () => navigate("/lmt/createLeaves"),
           },
         ],
       },
@@ -326,10 +320,9 @@ const HeaderMT = ({ logout, user }) => {
             icon: "pi pi-power-off",
             command: () => logout("/login"),
           },
-
         ],
       },
-    ]
+    ];
   } else if (userRole === "BDE" || userRole === "Finance") {
     items = [
       {
@@ -341,7 +334,7 @@ const HeaderMT = ({ logout, user }) => {
           },
           {
             label: "Smart LMT",
-            command: () => navigate("/lmt"),
+            command: () => navigate("/lmt/createLeaves"),
           },
         ],
       },
@@ -375,10 +368,9 @@ const HeaderMT = ({ logout, user }) => {
             icon: "pi pi-power-off",
             command: () => logout("/login"),
           },
-
         ],
       },
-    ]
+    ];
   }
 
   const start = (
@@ -390,7 +382,7 @@ const HeaderMT = ({ logout, user }) => {
         id="header-logo"
         className="mr-2"
       ></img>
-      <Link className="nav-bar-link" style={{textDecoration: 'none'}} to="/" >
+      <Link className="nav-bar-link" style={{ textDecoration: "none" }} to="/">
         Smart MT
       </Link>
     </div>

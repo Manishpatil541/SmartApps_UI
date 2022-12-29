@@ -81,7 +81,15 @@ function CrmApp() {
       <ToastProvider>
         <UserProvider>
           <Routes>
-            <Route path="/" element={<> <Header /> <Outlet /> </>}>
+            <Route
+              path="/"
+              element={
+                <>
+                  {" "}
+                  <Header /> <Outlet />{" "}
+                </>
+              }
+            >
               <Route path="" element={<Home />} />
               <Route path="customer" element={<Customer />}>
                 <Route path="contacts" element={<AdditionalContactPage />} />
@@ -140,7 +148,7 @@ function CrmApp() {
               <Route path="planning" element={<Planning />}></Route>
               <Route path="notification" element={<NotificationPage />} />
               {/* <Route path="profile" element={<Profile />} /> */}
-              
+
               <Route path="search" element={<Search />} />
               <Route path="timeline" element={<TimelineList />} />
               <Route path="*" element={() => <div>404 Not found </div>} />

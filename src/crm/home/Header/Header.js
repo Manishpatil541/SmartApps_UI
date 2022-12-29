@@ -34,162 +34,158 @@ function Header({ logout, isAuthenticated, user }) {
 
   const items = isAuthenticated
     ? [
-
-      {
-        // label: "Home",
-        icon: "pi pi-th-large",
-        items: [
-          {
-            label: "Smart_PMT",
-            command: () => navigate("/pmt/projecreate"),
-          },
-          {
-            label: "Smart_LMT",
-            command: () => navigate("/lmt"),
-          },
-          {
-            label: "Miscellaneous Tools",
-          },
-        ],
-      },
-
-      {
-        label: "Customer",
-        items: [
-          {
-            label: "Customers",
-            icon: "pi pi-fw pi-user",
-            command: () => navigate("/crm/customer"),
-          },
-          {
-            label: "Additional Contact",
-            icon: "pi pi-fw pi-id-card",
-            command: () => navigate("/crm/customer/contacts"),
-          },
-        ],
-      },
-      {
-        label: "Event",
-        items: [
-          {
-            label: "Events",
-            icon: "pi pi-fw pi-calendar",
-            command: () => navigate("/crm/event"),
-          },
-          {
-            label: "Plan Ahead",
-            icon: "pi pi-fw pi-calendar-plus",
-            command: () => navigate("/crm/event/plan-ahead"),
-          },
-          {
-            label: "Calendar View",
-            icon: "pi pi-fw pi-calendar-times",
-            command: () => navigate("/crm/event/calendar"),
-          },
-        ],
-      },
-      {
-        label: "Inquiries",
-        command: () => navigate("/crm/inquiry"),
-      },
-      {
-        label: "Customer PO",
-        items: [
-          {
-            label: "PO",
-            icon: "pi pi-pencil",
-            command: () => navigate("/crm/customerpo"),
-          },
-          {
-            label: "Invoice",
-            icon: "pi pi-pencil",
-            command: () => navigate("/crm/invoice"),
-          },
-        ],
-      },
-
-      {
-        label: "Planning",
-        command: () => navigate("/crm/planning"),
-      },
-
-      {
-        label: "Report",
-        items: [
-          {
-            label: "Reports",
-            icon: "pi pi-fw pi-chart-line",
-            command: () => navigate("/crm/report"),
-          },
-          {
-            label: "Export",
-            icon: "pi pi-fw pi-file-excel",
-            command: () => navigate("/crm/report/generate"),
-          },
-
-        ],
-
-      },
-      {
-        template: (item, options) => {
-          return (
-            <Button
-              type="button"
-              onClick={() => setShowEventNotes(true)}
-              icon="pi pi-fw pi-book"
-              className="p-button-rounded p-button-text"
-              style={{ color: "white" }}
-              tooltipOptions={{ position: "bottom" }}
-              tooltip="Notes & Reminders"
-            />
-          );
+        {
+          // label: "Home",
+          icon: "pi pi-th-large",
+          items: [
+            {
+              label: "Smart_PMT",
+              command: () => navigate("/pmt/projecreate"),
+            },
+            {
+              label: "Smart_LMT",
+              command: () => navigate("/lmt/createLeaves"),
+            },
+            {
+              label: "Miscellaneous Tools",
+              command: () => navigate("/mt/addholiday"),
+            },
+          ],
         },
-      },
-      {
-        template: (item, options) => {
-          return (
-            <Button
-              type="button"
-              onClick={() => setShowNotification((s) => !s)}
-              icon="pi pi-fw pi-bell"
-              className="p-button-rounded p-button-text"
-              style={{ color: "white" }}
-              tooltipOptions={{ position: "bottom" }}
-              tooltip="Notifications"
-            />
-          );
+
+        {
+          label: "Customer",
+          items: [
+            {
+              label: "Customers",
+              icon: "pi pi-fw pi-user",
+              command: () => navigate("/crm/customer"),
+            },
+            {
+              label: "Additional Contact",
+              icon: "pi pi-fw pi-id-card",
+              command: () => navigate("/crm/customer/contacts"),
+            },
+          ],
         },
-      },
-      {
-        label: "Profile",
+        {
+          label: "Event",
+          items: [
+            {
+              label: "Events",
+              icon: "pi pi-fw pi-calendar",
+              command: () => navigate("/crm/event"),
+            },
+            {
+              label: "Plan Ahead",
+              icon: "pi pi-fw pi-calendar-plus",
+              command: () => navigate("/crm/event/plan-ahead"),
+            },
+            {
+              label: "Calendar View",
+              icon: "pi pi-fw pi-calendar-times",
+              command: () => navigate("/crm/event/calendar"),
+            },
+          ],
+        },
+        {
+          label: "Inquiries",
+          command: () => navigate("/crm/inquiry"),
+        },
+        {
+          label: "Customer PO",
+          items: [
+            {
+              label: "PO",
+              icon: "pi pi-pencil",
+              command: () => navigate("/crm/customerpo"),
+            },
+            {
+              label: "Invoice",
+              icon: "pi pi-pencil",
+              command: () => navigate("/crm/invoice"),
+            },
+          ],
+        },
 
-        items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-unlock",
-            command: () => navigate("/change_password"),
-          },
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout("/login"),
-          },
+        {
+          label: "Planning",
+          command: () => navigate("/crm/planning"),
+        },
 
-        ],
-      },
-    ]
-    :
-    [
-      {
-        label: "Forgot Password",
-        command: () => navigate("/reset-password"),
-      },
-    ];
+        {
+          label: "Report",
+          items: [
+            {
+              label: "Reports",
+              icon: "pi pi-fw pi-chart-line",
+              command: () => navigate("/crm/report"),
+            },
+            {
+              label: "Export",
+              icon: "pi pi-fw pi-file-excel",
+              command: () => navigate("/crm/report/generate"),
+            },
+          ],
+        },
+        {
+          template: (item, options) => {
+            return (
+              <Button
+                type="button"
+                onClick={() => setShowEventNotes(true)}
+                icon="pi pi-fw pi-book"
+                className="p-button-rounded p-button-text"
+                style={{ color: "white" }}
+                tooltipOptions={{ position: "bottom" }}
+                tooltip="Notes & Reminders"
+              />
+            );
+          },
+        },
+        {
+          template: (item, options) => {
+            return (
+              <Button
+                type="button"
+                onClick={() => setShowNotification((s) => !s)}
+                icon="pi pi-fw pi-bell"
+                className="p-button-rounded p-button-text"
+                style={{ color: "white" }}
+                tooltipOptions={{ position: "bottom" }}
+                tooltip="Notifications"
+              />
+            );
+          },
+        },
+        {
+          label: "Profile",
+
+          items: [
+            {
+              label: "Profile",
+              icon: "pi pi-user",
+              command: () => navigate("/user-profile/*"),
+            },
+            {
+              label: "Change Password",
+              icon: "pi pi-unlock",
+              command: () => navigate("/change_password"),
+            },
+            {
+              label: "Log Out",
+              icon: "pi pi-power-off",
+              command: () => logout("/login"),
+            },
+          ],
+        },
+      ]
+    : [
+        {
+          label: "Forgot Password",
+          command: () => navigate("/reset-password"),
+        },
+      ];
 
   const start = (
     <>
@@ -200,7 +196,7 @@ function Header({ logout, isAuthenticated, user }) {
         id="header-logo"
         className="mr-2"
       ></img>
-      <Link className="nav-bar-link" style={{textDecoration: 'none'}} to="/">
+      <Link className="nav-bar-link" style={{ textDecoration: "none" }} to="/">
         SMART CRM
       </Link>
     </>

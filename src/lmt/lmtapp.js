@@ -50,6 +50,8 @@ import MForgotSwipe from "./ForgotSwipe/ManagerForgotSwipe/ManagerSwipeApproval"
 import Leaveapproval from "./leaves/ManagerLeaves/LeavesTabPage";
 import PolicyService from "../mt/policy/policyservice.js";
 import { connect } from "react-redux";
+import { LMT } from "../userRoles";
+import RolePermissionLayout from "../RolePermissionLayout";
 
 const payslipservice = new PolicyService();
 
@@ -70,7 +72,7 @@ function LmtApp({ user }) {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
-  let userGroup = profileDetail.group
+  let userGroup = profileDetail.group;
 
   return (
     <ScopedCssBaseline>
@@ -90,42 +92,88 @@ function LmtApp({ user }) {
           <Route path="timesheet" element={<TimeSheetPage />} />
           <Route path="Swipe" element={<Swipe />} />
           <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
-          {userRole === "CEO" ||
-          userRole === "Support Manager" ||
-          userRole === "Techical Manager" ||
-          userRole === "Admin" ? (
-            <Route path="managerCompoff" element={<Manangercompoff />} />
-          ) : null}
 
-          {userRole === "CEO" ||
-          userRole === "Support Manager" ||
-          userRole === "Techical Manager" ||
-          userRole === "Admin" ? (
-            <Route path="leaveapproval" element={<Leaveapproval />} />
-          ) : null}
-          {userRole === "CEO" ||
-          userRole === "Support Manager" ||
-          userRole === "Techical Manager" ||
-          userRole === "Admin" ? (
-            <Route path="employeetimesheet" element={<Employeetimesheet />} />
-          ) : null}
-          {userRole === "CEO" ||
-          userRole === "Support Manager" ||
-          userRole === "Techical Manager" ||
-          userRole === "Admin" ? (
-            <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
-          ) : null}
-          {userRole === "CEO" || userRole === "Admin" || userRole === "HR Admin"
-            || userRole === "Program Manager" || userRole === "Technical Manager"
-            ? (
-              <>
-                <Route path="managerCompoff" element={<Manangercompoff />} />
-                <Route path="leaveapproval" element={<Leaveapproval />} />
-                <Route path="employeetimesheet" element={<Employeetimesheet />} />
-                <Route path="ManagerForgotSwipe" element={<MForgotSwipe />} />
-              </>
-            ) : null}
-
+          <Route
+            exact
+            path="managerCompoff"
+            element={
+              <RolePermissionLayout userRole={userRole} allowedRoles={LMT}>
+                <Manangercompoff />
+              </RolePermissionLayout>
+            }
+          />
+          <Route
+            exact
+            path="leaveapproval"
+            element={
+              <RolePermissionLayout userRole={userRole} allowedRoles={LMT}>
+                <Leaveapproval />
+              </RolePermissionLayout>
+            }
+          />
+          <Route
+            exact
+            path="employeetimesheet"
+            element={
+              <RolePermissionLayout userRole={userRole} allowedRoles={LMT}>
+                <Employeetimesheet />
+              </RolePermissionLayout>
+            }
+          />
+          <Route
+            exact
+            path="ManagerForgotSwipe"
+            element={
+              <RolePermissionLayout userRole={userRole} allowedRoles={LMT}>
+                <MForgotSwipe />
+              </RolePermissionLayout>
+            }
+          />
+          <Route
+            exact
+            path="ManagerForgotSwipe"
+            element={
+              <RolePermissionLayout userRole={userRole} allowedRoles={LMT}>
+                <MForgotSwipe />
+              </RolePermissionLayout>
+            }
+          />
+          <Route
+            exact
+            path="managerCompoff"
+            element={
+              <RolePermissionLayout userRole={userRole} allowedRoles={LMT}>
+                <Manangercompoff />
+              </RolePermissionLayout>
+            }
+          />
+          <Route
+            exact
+            path="leaveapproval"
+            element={
+              <RolePermissionLayout userRole={userRole} allowedRoles={LMT}>
+                <Leaveapproval />
+              </RolePermissionLayout>
+            }
+          />
+          <Route
+            exact
+            path="employeetimesheet"
+            element={
+              <RolePermissionLayout userRole={userRole} allowedRoles={LMT}>
+                <Employeetimesheet />
+              </RolePermissionLayout>
+            }
+          />
+          <Route
+            exact
+            path="ManagerForgotSwipe"
+            element={
+              <RolePermissionLayout userRole={userRole} allowedRoles={LMT}>
+                <MForgotSwipe />
+              </RolePermissionLayout>
+            }
+          />
           <Route path="leaveHistory" element={<LeaveHistory />} />
         </Route>
       </Routes>

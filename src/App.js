@@ -1,4 +1,9 @@
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Navigate,
+  Route,
+  Routes,
+} from "react-router-dom";
 import { Provider } from "react-redux";
 import React, { useState, useEffect, useCallback } from "react";
 
@@ -26,7 +31,6 @@ import "flag-icon-css/css/flag-icon.min.css";
 import Login from "./login/containers/Login";
 import Activate from "./login/containers/Activate";
 import ResetPassword from "./login/containers/ResetPassword";
-import ChangePassword from "./login/containers/ChangePassword"
 import ResetPasswordConfirm from "./login/containers/ResetPasswordConfirm";
 import Signup from "./login/containers/Signup";
 import Layout from "./login/hocs/Layout";
@@ -34,7 +38,7 @@ import Layout from "./login/hocs/Layout";
 import ToastProvider from "./providers/ToastProvider";
 import UserProvider from "./providers/UserProvider";
 import store from "./store";
-
+import ChangePassword from "./login/containers/ChangePassword";
 import FrontPage from "./login/frontpage";
 import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
@@ -44,6 +48,8 @@ import Birthday from "./lmt/EmployeeSearch/Birthday";
 import Profile from "./profile/ProfileView";
 import { connect } from "react-redux";
 import PolicyService from "./mt/policy/policyservice";
+import RolePermissionLayout from "./RolePermissionLayout";
+import { CRM, PMT } from "./userRoles";
 
 const payslipservice = new PolicyService();
 
@@ -64,6 +70,7 @@ function App({ user }) {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
+
   return (
     <>
       {/* <Provider store={store}> */}
@@ -79,17 +86,26 @@ function App({ user }) {
               element={<ResetPasswordConfirm />}
             />
             <Route exact path="/activate/:uid/:token" element={<Activate />} />
-            <Route path="change_password" element={<ChangePassword />} />
             <Route path="/" element={<Layout />}>
               <Route index element={<FrontPage />} />
-              {userRole === "CEO" || userRole === "BDE" || userRole === "Admin" || userRole === "HR Admin"
-                || userRole === "Finance" || userRole === "Program Manager" ? (
-                <Route exact path="/crm/*" element={<CrmApp />} />
-              ) : null}
-              {userRole === "CEO" || userRole === "Admin" || userRole === "HR Admin"
-                || userRole === "Technical Manager" || userRole === "Program Manager" ? (
-                <Route exact path="/pmt/*" element={<PmtApp />} />
-              ) : null}
+              <Route
+                exact
+                path="/crm/*"
+                element={
+                  <RolePermissionLayout userRole={userRole} allowedRoles={CRM}>
+                    <CrmApp />
+                  </RolePermissionLayout>
+                }
+              />
+              <Route
+                exact
+                path="/pmt/*"
+                element={
+                  <RolePermissionLayout userRole={userRole} allowedRoles={PMT}>
+                    <PmtApp />
+                  </RolePermissionLayout>
+                }
+              />
               <Route exact path="/lmt/*" element={<LmtApp />} />
               <Route exact path="/mt/*" element={<Mtapp />} />
               <Route exact path="/user-profile/*" element={<Profile />} />

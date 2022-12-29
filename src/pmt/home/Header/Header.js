@@ -3,11 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
-import "./Header.css"
+import "./Header.css";
 import logo from "../../../assets/smartenovations.png";
 
 const Header = () => {
-
   const navigate = useNavigate();
 
   const items = [
@@ -17,19 +16,19 @@ const Header = () => {
       items: [
         {
           label: "Smart_CRM",
-           
+
           command: () => navigate("/crm"),
         },
         {
           label: "Smart_LMT",
-           
-          command: () => navigate("/lmt"),
+
+          command: () => navigate("/lmt/createLeaves"),
         },
-       
+
         {
           label: "Miscellaneous Tools",
-           
-          // command: () => navigate("/lmt"),
+
+          command: () => navigate("/mt/addholiday"),
         },
       ],
     },
@@ -48,17 +47,17 @@ const Header = () => {
       items: [
         {
           label: "Create Project Code",
-           
+
           command: () => navigate("/pmt/createprojectcode"),
         },
         {
           label: "Assign Project Code",
-           
+
           command: () => navigate("/pmt/assignprojectcode"),
-        }
-      ]
+        },
+      ],
     },
-   
+
     {
       label: "Project Report",
       command: () => navigate("/pmt/projectreport"),
@@ -77,12 +76,12 @@ const Header = () => {
     //   items: [
     //     {
     //       label: "Post Job",
-           
+
     //       command: () =>  navigate("/pmt/blog"),
     //     },
     //     {
     //       label: "User",
-           
+
     //       command: () =>  navigate("/pmt/user"),
     //     }
     //   ]
@@ -90,7 +89,7 @@ const Header = () => {
   ];
 
   const start = (
-    <div  >
+    <div>
       <img
         alt="logo"
         src={logo}
@@ -98,7 +97,7 @@ const Header = () => {
         id="header-logo"
         className="mr-2"
       ></img>
-      <Link className="nav-bar-link" style={{textDecoration: 'none'}} to="/">
+      <Link className="nav-bar-link" style={{ textDecoration: "none" }} to="/">
         SMART PMT
       </Link>
     </div>
@@ -107,14 +106,12 @@ const Header = () => {
   const end = <InputText placeholder="Search" type="text" />;
 
   return (
-    <div >
-      <div  style={{ width:"100%"  }} className="card" >
-        <Menubar
-        model={items} start={start}  />
+    <div>
+      <div style={{ width: "100%" }} className="card">
+        <Menubar model={items} start={start} />
       </div>
     </div>
   );
 };
 
 export default Header;
-

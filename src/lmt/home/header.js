@@ -5,17 +5,14 @@ import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import logo from "../../assets/smartenovations.png";
 import { UserContext } from "../../providers/UserProvider";
-import Header from "../../login/frontPageHeader"
-import { logout } from "../../login/actions/auth"
+import Header from "../../login/frontPageHeader";
+import { logout } from "../../login/actions/auth";
 import { connect } from "react-redux";
 import PolicyService from "../../mt/policy/policyservice";
 
-
 const payslipservice = new PolicyService();
 
-
 const HeaderLMT = ({ logout, isAuthenticated, user }) => {
-
   const navigate = useNavigate();
   const users = useContext(UserContext);
 
@@ -37,8 +34,12 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
   let userRole = profileDetail.role;
 
   let items;
-  if (userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO"
-    || userRole === "Program Manager") {
+  if (
+    userRole === "HR Admin" ||
+    userRole === "Admin" ||
+    userRole === "CEO" ||
+    userRole === "Program Manager"
+  ) {
     items = [
       {
         icon: "pi pi-th-large",
@@ -49,11 +50,11 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
           },
           {
             label: "Smart PMT",
-            command: () => navigate("/pmt"),
+            command: () => navigate("/pmt/projecreate"),
           },
           {
             label: "Miscellaneous Tools",
-            command: () => navigate("/mt"),
+            command: () => navigate("/mt/addholiday"),
           },
         ],
       },
@@ -61,12 +62,10 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       {
         label: "Leaves",
         command: () => navigate("/lmt/createLeaves"),
-
       },
       {
         label: "Compoff",
         command: () => navigate("/lmt/compoff"),
-
       },
       {
         label: "Forgot Swipe",
@@ -129,23 +128,21 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
             icon: "pi pi-power-off",
             command: () => logout("/login"),
           },
-
         ],
       },
-    ]
-  }
-  else if (userRole === "Technical Manager") {
+    ];
+  } else if (userRole === "Technical Manager") {
     items = [
       {
         icon: "pi pi-th-large",
         items: [
           {
             label: "Smart PMT",
-            command: () => navigate("/pmt"),
+            command: () => navigate("/pmt/projecreate"),
           },
           {
             label: "Miscellaneous Tools",
-            command: () => navigate("/mt"),
+            command: () => navigate("/mt/addholiday"),
           },
         ],
       },
@@ -220,9 +217,8 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
           },
         ],
       },
-    ]
-  }
-  else if (userRole === "BDE Manager") {
+    ];
+  } else if (userRole === "BDE Manager") {
     items = [
       {
         icon: "pi pi-th-large",
@@ -233,7 +229,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
           },
           {
             label: "Miscellaneous Tools",
-            command: () => navigate("/mt"),
+            command: () => navigate("/mt/addholiday"),
           },
         ],
       },
@@ -308,9 +304,8 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
           },
         ],
       },
-    ]
-  }
-  else if (userRole === "Employee" || userRole === "HR") {
+    ];
+  } else if (userRole === "Employee" || userRole === "HR") {
     items = [
       {
         icon: "pi pi-th-large",
@@ -318,7 +313,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
           {
             label: "Miscellaneous Tools",
 
-            command: () => navigate("/mt"),
+            command: () => navigate("/mt/addholiday"),
           },
         ],
       },
@@ -366,12 +361,10 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
             icon: "pi pi-power-off",
             command: () => logout("/login"),
           },
-
         ],
       },
-    ]
-  }
-  else if (userRole === "BDE" || userRole === "Finance") {
+    ];
+  } else if (userRole === "BDE" || userRole === "Finance") {
     items = [
       {
         icon: "pi pi-th-large",
@@ -382,7 +375,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
           },
           {
             label: "Miscellaneous Tools",
-            command: () => navigate("/mt"),
+            command: () => navigate("/mt/addholiday"),
           },
         ],
       },
@@ -431,7 +424,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
           },
         ],
       },
-    ]
+    ];
   }
 
   const start = (
@@ -449,15 +442,11 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
     </div>
   );
   return (
-    <div   >
-
-      <Menubar
-        model={items} start={start} />
-
+    <div>
+      <Menubar model={items} start={start} />
     </div>
   );
 };
-
 
 const mapStateToProps = (state) => ({
   isAuthenticated: state.isAuthenticated,
