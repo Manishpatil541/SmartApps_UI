@@ -21,6 +21,7 @@ import LeaveService from '../leaveservice';
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
+import { connect } from "react-redux";
 
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -85,7 +86,7 @@ const isNotValidDate = (
 
 
 const leaveService = new LeaveService();
-export default function Fullday({ refresh }) {
+ function Fullday({ refresh,user }) {
   const [open, setOpen] = useState(false);
   const [fullday, setFullday] = useState("Fullday_Leave");
   const toast = useContext(ToastContext);
@@ -126,8 +127,9 @@ export default function Fullday({ refresh }) {
   }, []);
 
   useEffect(() => {
+    user && 
     leaveService
-      .getLeaveDetails("api/leave_application/leave-availability/")
+      .getLeaveDetails(`api/leave_application/leave-availability/?employee_name=${user.id}`)
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
@@ -225,13 +227,15 @@ export default function Fullday({ refresh }) {
             console.error(err);
           });
       }
-      else {
+      else{
         toast.showError('No leave balance')
       }
 
-    };
-  }
 
+    };
+
+  }
+console.log(formik.values.type)
   const displayErrorDayname = () => {
     toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
 
@@ -416,3 +420,10 @@ export default function Fullday({ refresh }) {
   );
 }
 
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Fullday);

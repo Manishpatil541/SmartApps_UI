@@ -57,6 +57,10 @@ function Approvalleave({ user }) {
   if (formValues.toDate === null) {
     toDateConvert = "";
   }
+
+  console.log("user", user.role)
+  
+  console.log("mleavedetails", mleavedetails)
   function getList() {
     if (user.role ==="HR Admin" ||user.role ==="CEO") {
       user &&

@@ -5,9 +5,6 @@ import Box from '@mui/material/Box';
 import LeaveAvailability from '../EmployeeLeaves/LeaveAvailability';
 import LeaveHistory from '../EmployeeLeaves/LeaveHistory';
 import LeaveProvider from '../EmployeeLeaves/LeaveProvider';
-import TabPanel from '@mui/lab/TabPanel';
-
-import TabList from '@mui/lab/TabList';
 import PropTypes from "prop-types";
 import { Typography } from '@mui/material';
 function CreateLeaves() {

@@ -15,21 +15,16 @@ export default function ConvertEmployee() {
   };
 
   return (
-    <Box sx={{ width: '100%', typography: 'body1' }}>
+    <Box sx={{ width: '100%' }}>
       <TabContext value={value}>
-            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center"
-    }}>
-          <TabList onChange={handleChange} aria-label="lab API tabs example">
-            <Tab label="Convert Employee to Other Location" value="1"  />
-            <Tab label="Convert Employee to India" value="2" />
+            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <TabList onChange={handleChange} aria-label="lab API tabs example" centered>
+            <Tab label="Convert Employee to Other Location" value="1" wrapped />
+            <Tab label="Convert Employee to India" value="2" wrapped />
           </TabList>
         </Box>
-        <TabPanel value="1"><ConvetEmployeeLocation/></TabPanel>
-        <TabPanel value="2"><ConvertEmpindia/></TabPanel>
+        <TabPanel value="1" centered><ConvetEmployeeLocation/></TabPanel>
+        <TabPanel value="2" centered><ConvertEmpindia/></TabPanel>
       </TabContext>
     </Box>
   );

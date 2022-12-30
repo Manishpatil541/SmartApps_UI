@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
-import {Card,Select,TextField,Typography} from "@mui/material";
+import { Card, Select, TextField, Typography } from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -21,6 +21,7 @@ import { connect } from "react-redux";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import Grid from '@mui/material/Grid';
+import style from "../Consolidated.module.css";
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -116,152 +117,140 @@ function Addholiday({ user }) {
 
   return (
     <div>
-      {
-        userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-          <Card
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
+      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+        <Card 
+          sx={{mt:2, boxShadow: '5px 10px 18px #888888',padding:4 }}>
+          <Box
             sx={{
-              boxShadow: "5px 10px 18px #888888",
-              width: "40%",
-              my: 1,
-              mx: 'auto',
-              p: 2,
-              mt: 2,
+              "& > :not(style)": {
+                m: 0,
+                width: "100%",
+                // marginLeft: "1ch",
+                marginTop: "1ch",
+              },
             }}
           >
-            <Box
-              component="form" 
-              sx={{
-                "& > :not(style)": {
-                  m: 0,
-                  width: "96%",
-                  marginLeft: "1ch",
-                  marginTop: "1ch",
-                },
-              }}
+            <Grid
+              container
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
             >
-              <Grid 
-                  container
-                  direction="row"
-                  justifyContent="center"
-                  alignItems="center"
-                >
               <Chip
+                sx={{ fontSize: '20px', width: '340px', fontWeight: "600" }}
                 label="Add holidays"
                 variant="outlined"
-                style={{
-                  width: "340px",
-                  fontSize: "20px",
-                  fontWeight: "600",
-                }}
               />
-              </Grid>
+            </Grid>
 
-              <Typography>From Date</Typography>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DesktopDatePicker
-                  sx={{ fullWidth: true }}
-                  variant="outlined"
-                  size="small"
-                  name="fromDate"
-                  label="Form Date"
-                  value={formik.values.fromDate}
-                  onChange={(value) =>
-                    formik.handleChange({
-                      target: { name: "fromDate", value: value },
-                    })
-                  }
-                  onBlur={formik.handleBlur}
-                  renderInput={(params) => <TextField size="small" {...params} />}
-                  required
-                />
-              </LocalizationProvider>
-              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
-                {formik.errors.fromDate}</p> : null}
-
-              <TextField
-                label="holiday"
-                name="holiday"
-                value={formik.values.holiday}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.holiday && formik.errors.holiday ? <p style={{ color: "red" }}>
-                {formik.errors.holiday}</p> : null}
-
-              <Typography>Location</Typography>
-              <Select
+            <Typography>From Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                name="location"
-                label="Location"
-                value={formik.values.location}
-                onChange={formik.handleChange}
+                name="fromDate"
+                label="Form Date"
+                value={formik.values.fromDate}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "fromDate", value: value },
+                  })
+                }
+                onBlur={formik.handleBlur}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
-              >
-                {options.location.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
-              {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
-                {formik.errors.location}</p> : null}
+              />
+            </LocalizationProvider>
+            {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
+              {formik.errors.fromDate}</p> : null}
 
-              <div>
-                <Grid 
-                  container
-                  direction="row"
-                  justifyContent="center"
-                  alignItems="center"
-                >
-                  <Button
-                    variant="outlined"
-                    onClick={onSubmitHandle}
+            <TextField
+              label="holiday"
+              name="holiday"
+              value={formik.values.holiday}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
+            {formik.touched.holiday && formik.errors.holiday ? <p style={{ color: "red" }}>
+              {formik.errors.holiday}</p> : null}
+
+            <Typography>Location</Typography>
+            <Select
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              name="location"
+              label="Location"
+              value={formik.values.location}
+              onChange={formik.handleChange}
+              required
+            >
+              {options.location.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+            {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
+              {formik.errors.location}</p> : null}
+
+            <div>
+              <Grid
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+              >
+                <Button
+                  variant="outlined"
+                  onClick={onSubmitHandle}
                   sx={{
                     backgroundColor: "#20ad96",
                     color: "white",
-                    mt:1,
+                    mt: 1,
                   }}
-                  >
-                    Add Holiday
-                  </Button>
-                </Grid>
-              </div>
-            </Box>
-          </Card> : ''}
-      <Grid
-        sx={{my: 1,mx: 'auto',mt: 4,boxShadow: "5px 10px 18px #888888",}}
-        maxWidth={1000}
-      >
-        <TableContainer component={Paper} style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
+                >
+                  Add Holiday
+                </Button>
+              </Grid>
+            </div>
+          </Box>
+        </Card> : ''}
+        </Grid>
+  
+      <Grid 
+      container
+      direction="row"
+      justifyContent="center"
+      alignItems="center"
+    >
+      {/* sx={{ my: 1, mx: 'auto', mt: 4, boxShadow: "5px 10px 18px #888888"}} */}
+      <Box sx={{ mt:4, width: "60%",boxShadow: "5px 10px 18px #888888" }}>
+        <TableContainer component={Paper}>
           <Table sx={{ minWidth: 550 }} aria-label="simple table">
             <TableHead>
               <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                <TableCell align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
+                <TableCell align="center" className={style.cell1}>
                   S.NO
                 </TableCell>
-                <TableCell align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
+                <TableCell align="center" className={style.cell1}>
                   Holiday Name
                 </TableCell>
-                <TableCell align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
+                <TableCell align="center" className={style.cell1}>
                   Date
                 </TableCell>
-                <TableCell align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
+                <TableCell align="center" className={style.cell1}>
                   Location
                 </TableCell>
                 {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.cell1}>
                     Select
                   </TableCell> : ''}
               </TableRow>
@@ -276,8 +265,7 @@ function Addholiday({ user }) {
                     <TableCell align="center">{Leavedetail.location}</TableCell>
                     {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
                       <TableCell align="center">
-                        <Button
-                          variant="outlined"
+                        <Button variant="outlined"
                           color="error"
                           onClick={() => deleteRow(Leavedetail.id)}
                         >
@@ -290,6 +278,7 @@ function Addholiday({ user }) {
             </TableBody>
           </Table>
         </TableContainer>
+        </Box>
       </Grid>
     </div>
   );
