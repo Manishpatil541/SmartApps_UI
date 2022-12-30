@@ -119,6 +119,8 @@ const leaveService = new LeaveService();
   const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
   const newDate1 = moment(formik.values.toDate).format("YYYY-MM-DD");
 
+  console.log(newDate)
+
   useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -201,6 +203,8 @@ const leaveService = new LeaveService();
  const available = leave.map((data) => {
     return data.available_leaves;
 })
+
+console.log(formik.values.type)
   const handleSubmit = () => {
     formik.handleSubmit();
     const isOnHoliday = holidayDate.some(date => date === newDate);
@@ -230,9 +234,8 @@ const leaveService = new LeaveService();
             setOpen("");
             refresh()
             formik.resetForm();
-            toast.showSuccess("Fullday Leave Applied Succssfully");
-          
-           
+           toast.showSuccess("Fullday Leave Applied Succssfully");
+              
           })
           .catch((err) => {
             console.error(err);

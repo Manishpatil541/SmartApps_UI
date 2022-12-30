@@ -231,6 +231,8 @@ export default function HalfDay({ refresh }) {
     setOpen(false);
   };
 
+  const filterdLocation = options.leave_type.choices.filter((location) => location.value !== "LOP")
+
   return (
     <div>
       <Button
@@ -290,7 +292,7 @@ export default function HalfDay({ refresh }) {
               onChange={formik.handleChange}
               required
             >
-              {options.leave_type.choices.map((name) => (
+              {filterdLocation.map((name) => (
                 <MenuItem key={name.value} value={name.value}>
                   {name.display_name}
                 </MenuItem>
