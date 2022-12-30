@@ -81,7 +81,7 @@ function CreateProjectCode() {
                   <Typography gutterbottom =" true" variant="h7" align="left">
                     Project Name
                   </Typography>
-                  <FormControl sx={{ m: 1, minWidth: 220 }}>
+                  <FormControl sx={{ m: 1  }}>
                     <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
                     <Select
                       labelId="demo-simple-select-label"
@@ -104,18 +104,19 @@ function CreateProjectCode() {
                     </Select>
                   </FormControl>
                 </Grid>
+
                 <Grid xs={12} sm={6} item>
                   <Typography gutterbottom =" true" variant="h7" align="left">
                     Project Code
                   </Typography>
-
                   <TextField
+                   sx={{ m: 1 }}
                     placeholder="Project Code"
                     label=" Project Code"
                     value={projectCode}
                     onChange={(e) => setProjectCode(e.target.value)}
                     variant="outlined"
-                    fullWidth required />
+                     />
                 </Grid>
 
                 <Grid xs={12} sm={6} item>
@@ -123,13 +124,13 @@ function CreateProjectCode() {
                     Add Comments
                   </Typography>
                   <TextField
-                    sx={{ m: 1, minWidth: 150 }}
+                    sx={{ m: 1 }}
                     placeholder="Text"
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     label="Text "
                     variant="outlined"
-                    fullWidth required />
+                    />
                 </Grid>
                 <Grid item xs={12}>
                   <Button

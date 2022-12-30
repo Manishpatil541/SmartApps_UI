@@ -5,7 +5,7 @@ import CompoffService from "../CompoffService";
 import Mangercompofftable from "../ManagerCompoff/Mangercompofftable";
 import moment from "moment";
 import dayjs from "dayjs";
-import { Tabs, Typography,Box,Tab } from "@mui/material";
+import { Tabs, Typography, Box, Tab } from "@mui/material";
 import styles from "../ManagerCompoff.module.css";
 import { ToastContext } from "../../../providers/ToastProvider";
 function TabPanel(props) {
@@ -55,7 +55,7 @@ export default function Manangercompoff() {
   const [query, setQuery] = useState("");
   const [searchField, setSearchField] = useState("");
 
-   const toast = useContext(ToastContext);
+  const toast = useContext(ToastContext);
   const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] }
   });
@@ -98,22 +98,22 @@ export default function Manangercompoff() {
   };
 
   return (
-    <Box sx={{ width: "100%"}}>
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+    <Box sx={{ width: "100%" }}>
+      <Box sx={{
+        borderBottom: 1, borderColor: "divider", display: "flex",
+        justifyContent: "center",
+        alignItems: "center"
+      }}>
         <Tabs
-          sx={{ marginLeft: "35%" }}
-          className="Ecompofftab"
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
         >
           <Tab
-            sx={{ marginRight: "10px", borderRadius: "15px" }}
             label="Compoff Approvals"
             {...a11yProps(0)}
           />
           <Tab
-            sx={{ marginRight: "10px", borderRadius: "15px" }}
             label="Compoff Leave Approvals"
             {...a11yProps(1)}
           />
@@ -134,7 +134,7 @@ export default function Manangercompoff() {
         style={{ position: "relative", right: "40px" }}
       >
         <Mcompoffleaveapprovals />
-        
+
       </TabPanel>
     </Box>
   );

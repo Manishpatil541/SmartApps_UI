@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import { TextField, Box, Button, Select, InputLabel } from "@mui/material";
+import { TextField, Box, Button, Select, InputLabel, Grid } from "@mui/material";
 import LeaveService from "../leaveservice";
 import { ToastContext } from "../../../providers/ToastProvider";
 import {
@@ -74,16 +74,25 @@ function Leavereports({ user }) {
 
   }, [])
   const a = profileDetails.filter((d) => d.username === formValues.employee || d.username === formValues.searchField)
- 
+
   const id = a.map((d) => {
     return d.id
   })
 
   function getList() {
+    if (user.role ==="HR Admin" ||user.role ==="CEO") {
     user && leaveService
+      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
+      .then((res) => setMLeavedetails(res))
+      .catch((err) => console.error(err));
+    }
+    else
+    {
+      user && leaveService
       .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then((res) => setMLeavedetails(res))
       .catch((err) => console.error(err));
+    }
   }
 
   useEffect(() => {
@@ -203,7 +212,7 @@ function Leavereports({ user }) {
       renderCell: (params) => {
 
         const leave = params.row.leave_type_name;
-         if (leave === "Earned leave") {
+        if (leave === "Earned leave") {
           leavesAvailable.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;
@@ -233,46 +242,53 @@ function Leavereports({ user }) {
 
   return (
     <div>
-      <div className={styles.boxShadow}>
-        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
-          <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee"  sx={{ height: "56px", bottom: "4px" }}>
-            {profileDetails.map((name) => (
-              <MenuItem key={name.id} value={name.username}>
-                {name.username}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl sx={{ minWidth: 170, }}   >
-          <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues}label="Status" sx={{ height: "56px", }}>
-            {options.leave_status.choices.map((name) => (
-              <MenuItem key={name.value} value={name.display_name}>
-                {name.display_name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl sx={{ mt: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              label="From Date"
-              value={formValues.fromDate}
-              onChange={value =>
-                handleFormValues({
-                  target: { name: "fromDate", value: value }
-                })
-              }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
-            />
+      {/* <div className={styles.boxShadow}> */}
+      <Grid container direction="row" justifyContent="center" alignItems="center" >
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
+            <InputLabel>Select Employee</InputLabel>
+            <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
+              {profileDetails.map((name) => (
+                <MenuItem key={name.id} value={name.username}>
+                  {name.username}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ ml: 1.6, minWidth: 170,  }}   >
+            <InputLabel>Status</InputLabel>
+            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px",position: "relative", bottom: "4px",  }}>
+              {options.leave_status.choices.map((name) => (
+                <MenuItem key={name.value} value={name.display_name}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ mt: 1, minWidth: 170, }}   >
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="From Date"
+                value={formValues.fromDate}
+                onChange={value =>
+                  handleFormValues({
+                    target: { name: "fromDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
+              />
 
-          </LocalizationProvider>
-        </FormControl>
-
+            </LocalizationProvider>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}> 
         <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DesktopDatePicker
@@ -291,30 +307,32 @@ function Leavereports({ user }) {
 
           </LocalizationProvider>
         </FormControl>
-
-
-      </div>
-      <Box
-        sx={{
-          height: 500,
-          width: "100%",
-          position: "relative",
-          top: "90px",
-          "& .super-app-theme--header": {
-            backgroundColor: "#20ad96",
-          },
-        }}
-      >
-        <DataGrid
-          rows={leaveDetailsData}
-          columns={columns}
-          pageSize={10}
-          rowsPerPageOptions={[5]}
-          components={{ Toolbar: GridToolbar }}
-        // checkboxSelection
-        />
-      </Box>
-    </div>
+     </Grid>
+     </Grid>
+    
+    {/* </div> */ }
+  < Box
+    sx={{
+      height: 500,
+      width: "100%",
+      position: "relative",
+      top: "90px",
+      "& .super-app-theme--header": {
+        backgroundColor: "#20ad96",
+      },
+    }
+    }
+  >
+    <DataGrid
+      rows={leaveDetailsData}
+      columns={columns}
+      pageSize={10}
+      rowsPerPageOptions={[5]}
+      components={{ Toolbar: GridToolbar }}
+    // checkboxSelection
+    />
+  </Box >
+    </div >
   );
 }
 const mapStateToProps = (state) => {

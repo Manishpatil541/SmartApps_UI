@@ -1,20 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { styled } from "@mui/material/styles";
-import Paper from "@mui/material/Paper";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import PaySlipService from "./service";
-import {
-  PDFViewer,
-  PDFDownloadLink,
-  Page,
-  Document,
-  StyleSheet,
-  View,
-  Text,
-} from "@react-pdf/renderer";
 import DownloadForOfflineOutlinedIcon from "@mui/icons-material/DownloadForOfflineOutlined";
-import MyDocument from "./utils/pdfHeader";
 import moment from "moment";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -22,16 +10,22 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
+import Skeleton from '@mui/material/Skeleton';
+import Stack from '@mui/material/Stack';
 
 const payslipservice = new PaySlipService();
 
 export default function Payslip_Lastyear() {
   const [data, setData] = useState([]);
+  const [Loading, setLoading] = useState(true);
 
   useEffect(() => {
     payslipservice
       .getPayslipData()
-      .then((res) => setData(res))
+      .then((res) => {
+        setData(res)
+        setLoading(false)
+      })
       .catch((err) => console.error(err));
   }, []);
 
@@ -46,8 +40,11 @@ export default function Payslip_Lastyear() {
     }
   })
 
-  const downloadPdf = id => {
-    payslipservice.downloadFile(id);
+  // const downloadPdf = id => {
+  //   payslipservice.downloadFile(id);
+  // };
+  const downloadPdf = data => {
+    payslipservice.downloadFile(data.id, `${data.employee_name}_smartpayslip_${data.pay_month_year}`);
   };
 
   return (
@@ -70,8 +67,14 @@ export default function Payslip_Lastyear() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {
-
+              {Loading ? (
+                <Stack spacing={1}>
+                  <Skeleton variant="text" sx={{ fontSize: '1rem' }} />
+                  <Skeleton variant="circular" width={40} height={40} />
+                  <Skeleton variant="rectangular" width={610} height={100} />
+                  <Skeleton variant="rounded" width={610} height={100} />
+                </Stack>
+              ) : (
                 result && result.map((d, index) => {
                   let monthyDate = moment(d.pay_month_year).format("MMMM - YYYY")
                   return <>
@@ -81,12 +84,12 @@ export default function Payslip_Lastyear() {
                         Salary Slip for the Month - {monthyDate}
                       </TableCell>
                       <TableCell align='center'>
-                        <Button onClick={() => downloadPdf(d.id)} variant='contained' startIcon={<DownloadForOfflineOutlinedIcon />}>Download</Button>
+                        <Button onClick={() => downloadPdf(d)} variant='contained' startIcon={<DownloadForOfflineOutlinedIcon />}>Download</Button>
                       </TableCell>
                     </TableRow>
                   </>
                 })
-              }
+              )}
             </TableBody>
           </Table>
         </TableContainer>

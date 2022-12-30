@@ -1,20 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { styled } from "@mui/material/styles";
-import Paper from "@mui/material/Paper";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import PaySlipService from "./service";
-import {
-  PDFViewer,
-  PDFDownloadLink,
-  Page,
-  Document,
-  StyleSheet,
-  View,
-  Text,
-} from "@react-pdf/renderer";
 import DownloadForOfflineOutlinedIcon from "@mui/icons-material/DownloadForOfflineOutlined";
-import MyDocument from "./utils/pdfHeader";
 import moment from "moment";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -46,8 +34,11 @@ export default function Payslip_Secondlastyear() {
     }
   })
 
-  const downloadPdf = id => {
-    payslipservice.downloadFile(id);
+  // const downloadPdf = id => {
+  //   payslipservice.downloadFile(id);
+  // };
+  const downloadPdf = data => {
+    payslipservice.downloadFile(data.id, `${data.employee_name}_smartpayslip_${data.pay_month_year}`);
   };
 
   return (
@@ -71,7 +62,6 @@ export default function Payslip_Secondlastyear() {
             </TableHead>
             <TableBody>
               {
-
                 result && result.map((d, index) => {
                   let monthyDate = moment(d.pay_month_year).format("MMMM - YYYY")
                   return <>
@@ -81,7 +71,7 @@ export default function Payslip_Secondlastyear() {
                         Salary Slip for the Month - {monthyDate}
                       </TableCell>
                       <TableCell align='center'>
-                        <Button onClick={() => downloadPdf(d.id)} variant='contained' startIcon={<DownloadForOfflineOutlinedIcon />}>Download</Button>
+                        <Button onClick={() => downloadPdf(d)} variant='contained' startIcon={<DownloadForOfflineOutlinedIcon />}>Download</Button>
                       </TableCell>
                     </TableRow>
                   </>

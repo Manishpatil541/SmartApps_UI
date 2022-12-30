@@ -14,8 +14,9 @@ const projectService = new ProjectService();
 
 function EditProject() {
   const { projectId } = useParams();
-
   const [projectDetails, setProjectDetails] = React.useState({})
+  console.log(projectId)
+  console.log(projectDetails)
   
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },

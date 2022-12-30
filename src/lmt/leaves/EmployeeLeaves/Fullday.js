@@ -184,34 +184,15 @@ export default function Fullday({ refresh }) {
     return holiday.date;
   });
 
-  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const from_Day = formik.values.fromDate === null ? null : new Date(formik.values.fromDate)
-  const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
-  const to_Day = formik.values.toDate === null ? null : new Date(formik.values.toDate);
-  const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
-  const fromdate1 = new Date(formik.values.fromDate);
-  const todate1 = new Date(formik.values.toDate);
-  const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
-  const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-
+ 
   const handleSubmit = () => {
     formik.handleSubmit();
-
     const isOnHoliday = holidayDate.some(date => date === newDate);
-
     const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate && date.to_date == newDate1)
 
-    console.log("isAlreadyApplied")
     let isvalid = true;
     if (validateForm()) {
-      if (fromdateDay === 'Saturday' || fromdateDay === 'Sunday') {
-        displayErrorDayname();
-        isvalid = false;
-      }
-      if (todateDay === 'Saturday' || todateDay === 'Sunday') {
-        displayErrorDayname();
-        isvalid = false;
-      }
+
       if (isOnHoliday) {
         toast.showError("select other day because you are choosing holiday date")
       }
@@ -237,6 +218,8 @@ export default function Fullday({ refresh }) {
             refresh()
             formik.resetForm();
             toast.showSuccess("Fullday Leave Applied Succssfully");
+          
+           
           })
           .catch((err) => {
             console.error(err);
@@ -331,13 +314,15 @@ export default function Fullday({ refresh }) {
                 </MenuItem>
               ))}
             </Select>
+
+
             {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
               {formik.errors.type}</p> : null}
 
             <Typography>*From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
-                // shouldDisableDate={disableWeekends}
+                shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -361,7 +346,7 @@ export default function Fullday({ refresh }) {
             <Typography>*To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
-                //  shouldDisableDate={disableWeekends}
+                shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -404,10 +389,9 @@ export default function Fullday({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              // marginLeft: "385px",
               width: "90px",
-              position: 'relative',
-              left: 370
+              margin: '0 auto',
+              display: "flex"
             }}
           >
             Apply
@@ -419,15 +403,14 @@ export default function Fullday({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              position: 'relative',
-              left: 383
+              margin: '10px auto',
+              display: "flex"
             }}
           >
             Cancel
           </Button>
           <Toast ref={toast} />
         </Card>
-
       </BootstrapDialog>
     </div>
   );

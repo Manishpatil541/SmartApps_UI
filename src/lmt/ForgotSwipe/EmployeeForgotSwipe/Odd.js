@@ -105,7 +105,7 @@ export default function ODD({ refresh }) {
   };
   return (
     <div>
-      <Button size="large" variant="contained" onClick={handleClickOpen}>ODD</Button>
+      <Button size="large" variant="contained" onClick={handleClickOpen} style={{whiteSpace:"nowrap",width:"120px"}}>ODD</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"

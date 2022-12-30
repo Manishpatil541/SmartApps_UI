@@ -3,10 +3,12 @@ import { useNavigate } from "react-router-dom";
 import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
+import { logout } from "../../../login/actions/auth";
+
 import "./Header.css";
 import logo from "../../../assets/smartenovations.png";
 
-const Header = () => {
+const Header = ({}) => {
   const navigate = useNavigate();
 
   const items = [
@@ -64,6 +66,26 @@ const Header = () => {
     {
       label: "Employee Confirmation",
       command: () => navigate("/pmt/employeeconfirmation"),
+    },
+    {
+      label: "Profile",
+      items: [
+        {
+          label: "Profile",
+          icon: "pi pi-user",
+          command: () => navigate("/user-profile/*"),
+        },
+        {
+          label: "Change Password",
+          icon: "pi pi-key",
+          command: () => navigate("/change_password"),
+        },
+        {
+          label: "Log Out",
+          icon: "pi pi-power-off",
+          command: () => logout("/login"),
+        },
+      ],
     },
   ];
 

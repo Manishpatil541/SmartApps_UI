@@ -45,6 +45,12 @@ const Login = ({ login, isAuthenticated }) => {
     toast.showSuccess("Login Successfully");
     return <Navigate to="/" />;
   }
+  const imagestyle = {
+    maxWidth: '100%',
+    height: 'auto',
+    padding: 0,
+    margin: 0,
+  }
 
 
   let index = 0;
@@ -65,13 +71,14 @@ const Login = ({ login, isAuthenticated }) => {
   document.body.style.overflow = "hidden"
   return (
 
-    <div>
-      <img className="slides" src={logo3} width="100%" />
-      <img className="slides" src={logo4} width="100%" />
-      <img className="slides" src={logo5} width="100%" />
-      <img className="slides" src={logo6} width="100%" />
-      <img className="slides" src={logo7} width="100%" />
-      <img className="slides" src={logo8} width="100%" />
+
+    <div >
+      <img className="slides" src={logo3}/>
+      <img className="slides" src={logo4}/>
+      <img className="slides" src={logo5}/>
+      <img className="slides" src={logo6}/>
+      <img className="slides" src={logo7}/>
+      <img className="slides" src={logo8}/>
 
 
       <div class="form_LoginPage">
@@ -83,7 +90,7 @@ const Login = ({ login, isAuthenticated }) => {
         </div>
       </div>
 
-      <form
+      <form 
         onSubmit={(e) => onSubmit(e)}
         style={{ maxWidth: "800px", marginLeft: "9rem" }}
       >

@@ -54,7 +54,7 @@ export default function ManiCompoff() {
         }}
       >
         <Tabs
-          className="applycompoff"
+          // className="applycompoff"
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
