@@ -116,6 +116,7 @@ function ProjectApproval() {
           style={{ display: "flex", height: "fitContent" }}
         >
           <Typography
+          sx={{ flex: '1 1 100%', padding: "20px" }}
             variant="h5"
             id="tableTitle"
             padding="5px"

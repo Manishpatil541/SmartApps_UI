@@ -53,7 +53,13 @@ export default function ProjectCreate() {
   return (
     <Box sx={{ width: '100%',padding:"10px" }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider'}}>
-        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
+        <Tabs  TabIndicatorProps={{ sx: { display: 'none' } }}
+         sx={{
+          '& .MuiTabs-flexContainer': {
+            flexWrap: 'wrap',
+          },
+        }}
+         value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab style={{marginRight :15}} label="Project Table" {...a11yProps(0)} />
           <Tab style={{marginRight :15}} label="Project Approval" {...a11yProps(1)} />
           <Tab  style={{marginRight :15}}label="Rejected Projects" {...a11yProps(2)} />

@@ -50,6 +50,8 @@ import { connect } from "react-redux";
 import PolicyService from "./mt/policy/policyservice";
 import RolePermissionLayout from "./RolePermissionLayout";
 import { CRM, PMT } from "./userRoles";
+const LazyLmtApp = React.lazy(() => import("./lmt/lmtapp"))
+const LazyMtApp = React.lazy(() => import("./mt/mtapp"))
 
 const payslipservice = new PolicyService();
 
