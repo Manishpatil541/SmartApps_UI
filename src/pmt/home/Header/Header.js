@@ -15,11 +15,6 @@ const Header = () => {
       icon: "pi pi-th-large",
       items: [
         {
-          label: "Smart_CRM",
-
-          command: () => navigate("/crm"),
-        },
-        {
           label: "Smart_LMT",
 
           command: () => navigate("/lmt/createLeaves"),
@@ -70,22 +65,6 @@ const Header = () => {
       label: "Employee Confirmation",
       command: () => navigate("/pmt/employeeconfirmation"),
     },
-    // {
-    //   label: "Job Requirements",
-    //   // command: () => navigate("/pmt/blog"),
-    //   items: [
-    //     {
-    //       label: "Post Job",
-
-    //       command: () =>  navigate("/pmt/blog"),
-    //     },
-    //     {
-    //       label: "User",
-
-    //       command: () =>  navigate("/pmt/user"),
-    //     }
-    //   ]
-    // },
   ];
 
   const start = (
