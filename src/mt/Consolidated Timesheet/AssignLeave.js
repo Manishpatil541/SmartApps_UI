@@ -4,7 +4,7 @@ import HRService from './consolidatedservice';
 import moment from "moment"
 import { ToastContext } from "../../providers/ToastProvider";
 import { Toast } from 'primereact/toast';
-import { Autocomplete, Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, TextareaAutosize, TextField } from '@mui/material';
+import { Autocomplete, Box, Button, Card, FormControl, Grid, InputLabel, MenuItem, Select, TextareaAutosize, TextField } from '@mui/material';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -104,20 +104,29 @@ function AssignLeave() {
 
             <Grid
                 container
-                direction="column"
+                direction="row"
                 justifyContent="center"
                 alignItems="center"
             >
-                <Grid item>
+                <Card sx={{mt:4, boxShadow: '5px 10px 18px #888888',padding:4 }}>
+                <Grid item sx={{}}
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <Autocomplete
                         disablePortal
                         options={names}
                         onChange={(event, value) => setSeletedEmployee(value ? value.id : null)}
-                        sx={{ width: 300, position: "relative", top: "20px" }}
+                        sx={{ width: 300}}
                         renderInput={(params) => <TextField   {...params} label="Search Employee" />}
                     />
                 </Grid>
-                <Grid item sx={{ mt: 4, minWidth: 300 }} >
+                <Grid item sx={{ mt: 2 }} 
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <FormControl fullWidth>
                         <InputLabel>Day Type</InputLabel>
                         <Select value={formValues.dayType} onChange={handleFormValues} name="dayType" label="Day Type">
@@ -129,7 +138,11 @@ function AssignLeave() {
                         </Select>
                     </FormControl>
                 </Grid>
-                <Grid item sx={{ mt: 2, minWidth: 300 }} >
+                <Grid item sx={{ mt: 2 }} 
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <FormControl fullWidth>
                         <InputLabel>Select  Leave Type</InputLabel>
                         <Select value={formValues.leaveType} onChange={handleFormValues} name="leaveType" label="Select  Leave Type"  >
@@ -143,7 +156,11 @@ function AssignLeave() {
                         </Select>
                     </FormControl>
                 </Grid>
-                <Grid item sx={{ mt: 2 }} >
+                <Grid item sx={{ mt: 2 }} 
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DesktopDatePicker
                             value={formValues.fromDate}
@@ -154,7 +171,11 @@ function AssignLeave() {
                         />
                     </LocalizationProvider>
                 </Grid>
-                <Grid item sx={{ mt: 2 }} >
+                <Grid item sx={{ mt: 2 }} 
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DesktopDatePicker
                             value={formValues.toDate}
@@ -165,14 +186,22 @@ function AssignLeave() {
                         />
                     </LocalizationProvider>
                 </Grid>
-                <Grid item sx={{ mt: 2 }} >
+                <Grid item sx={{ mt: 2}} 
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <TextareaAutosize name="comment" value={formValues.comment} onChange={handleFormValues} />
                 </Grid>
-                <Grid item sx={{ mt: 2 }} >
+                <Grid item sx={{ mt: 2 }} 
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <Toast ref={toast} />
                     <Button onClick={formSubmit} variant='contained'>Assign Leave</Button>
-
                 </Grid>
+                </Card>
             </Grid>
 
         </div>

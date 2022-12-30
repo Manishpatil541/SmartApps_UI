@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import LeaveBalanceEL from './leavebalanceEL';
 import LeavebalanceCL from './leavebalanceCL';
-import LeavebalanceCompoff from './leavebalancecompoff';
+import LeavebalanceLOP from './leavebalanceLop';
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -59,7 +59,7 @@ export default function LeaveBalanceReport() {
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="Earned Leave" {...a11yProps(0)} sx={{ marginRight: "10px", borderRadius: "15px" }} />
           <Tab label="Casual Leave" {...a11yProps(1)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
-          <Tab label="Compoff" {...a11yProps(2)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
+          <Tab label="LOP" {...a11yProps(2)} sx={{ marginRight: "10px", borderRadius: "15px" }}/>
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
@@ -69,7 +69,7 @@ export default function LeaveBalanceReport() {
         <LeavebalanceCL/>
       </TabPanel>
       <TabPanel value={value} index={2}>
-        <LeavebalanceCompoff/>
+        <LeavebalanceLOP/>
       </TabPanel>
     </Box>
   );

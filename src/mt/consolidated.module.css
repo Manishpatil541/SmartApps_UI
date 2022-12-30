@@ -74,19 +74,17 @@
     border-left: 1px solid black;
 }
 
-.cell {
+.cell1 {
     font-weight: 600;
     color: black;
     font-size: '15px';
 }
 .card{
-box-shadow: 5px 10px 18px #888888;
 width: 40%;
 }
 
 .chip{
 width: 340px;
-font-size: 20px;
 font-weight: 600;
 }
 

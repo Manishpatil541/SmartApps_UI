@@ -50,7 +50,7 @@ export default function Payslip_Generation() {
     <>
       <Grid
         container
-        direction="column"
+        direction="row"
         justifyContent="center"
         alignItems="center"
         paddingLeft={30}

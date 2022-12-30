@@ -34,7 +34,7 @@ function Approvalleave({ user }) {
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
   });
- 
+
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -57,14 +57,29 @@ function Approvalleave({ user }) {
   if (formValues.toDate === null) {
     toDateConvert = "";
   }
+
+  console.log("user", user.role)
+  
+  console.log("mleavedetails", mleavedetails)
   function getList() {
-    user &&
-      leaveService
-        .getmanagerleaves(
-          `api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`
-        )
-        .then((res) => setMLeavedetails(res))
-        .catch((err) => console.error(err));
+    if (user.role === "HR Admin") {
+      user &&
+        leaveService
+          .getmanagerleaves(
+            `api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`
+          )
+          .then((res) => setMLeavedetails(res))
+          .catch((err) => console.error(err));
+    }
+    else {
+      user &&
+        leaveService
+          .getmanagerleaves(
+            `api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`
+          )
+          .then((res) => setMLeavedetails(res))
+          .catch((err) => console.error(err));
+    }
   }
 
   useEffect(() => {
@@ -75,7 +90,7 @@ function Approvalleave({ user }) {
         .catch((err) => console.error(err));
   }, []);
 
- 
+
   const a = profileDetails.filter(
     (d) =>
       d.username === formValues.employee ||
@@ -366,7 +381,7 @@ function Approvalleave({ user }) {
   ];
 
 
-  
+
   return (
     <div>
       <div className={styles.boxShadow}>

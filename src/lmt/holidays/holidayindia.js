@@ -62,8 +62,7 @@ export default function Holiday() {
         alignItems="center"
       >
     <Box
-      sx={{maxWidth: 600,boxShadow: "5px 10px 18px #888888"}}
-    >
+      sx={{maxWidth: 600,boxShadow: "5px 10px 18px #888888"}}>
       <TabContext value={value}>
       <Grid
         container

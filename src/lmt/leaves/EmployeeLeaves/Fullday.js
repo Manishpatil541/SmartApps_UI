@@ -21,6 +21,7 @@ import LeaveService from '../leaveservice';
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
+import { connect } from "react-redux";
 
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -85,7 +86,7 @@ const isNotValidDate = (
 
 
 const leaveService = new LeaveService();
-export default function Fullday({ refresh }) {
+ function Fullday({ refresh,user }) {
   const [open, setOpen] = useState(false);
   const [fullday, setFullday] = useState("Fullday_Leave");
   const toast = useContext(ToastContext);
@@ -126,8 +127,9 @@ export default function Fullday({ refresh }) {
   }, []);
 
   useEffect(() => {
+    user && 
     leaveService
-      .getLeaveDetails("api/leave_application/leave-availability/")
+      .getLeaveDetails(`api/leave_application/leave-availability/?employee_name=${user.id}`)
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
@@ -194,6 +196,11 @@ export default function Fullday({ refresh }) {
   const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
   const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
 
+  const leave = leavedetails.filter((data)=>data.leave_type===formik.values.type)
+
+ const available = leave.map((data) => {
+    return data.available_leaves;
+})
   const handleSubmit = () => {
     formik.handleSubmit();
 
@@ -211,7 +218,9 @@ export default function Fullday({ refresh }) {
       if (isOnHoliday) {
         toast.showError("select other day because you are choosing holiday date")
       }
-      else if (isvalid) {
+
+      
+      else if (isvalid && available >= 1 || formik.values.type===4 ) {
         const data = {
           leave_type: formik.values.type,
           from_date: newDate,
@@ -233,13 +242,15 @@ export default function Fullday({ refresh }) {
             console.error(err);
           });
       }
-      else {
+      else{
         toast.showError('No leave balance')
       }
 
-    };
-  }
 
+    };
+
+  }
+console.log(formik.values.type)
   const displayErrorDayname = () => {
     toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
 
@@ -254,7 +265,7 @@ export default function Fullday({ refresh }) {
   function disableWeekends(date) {
     return date.getDay() === 0 || date.getDay() === 6;
   }
-  
+
   return (
     <div>
       <Button
@@ -284,23 +295,23 @@ export default function Fullday({ refresh }) {
               },
             }}
           >
-            <Grid 
-                  container
-                  direction="row"
-                  justifyContent="center"
-                  alignItems="center"
-                >
-            <Chip
-              label="Full Day Leave Application"
-              variant="outlined"
-              style={{
-                // marginLeft: "25%",
-                width: "340px",
-                marginBottom: "10px",
-                fontSize: "20px",
-                fontWeight: "600",
-              }}
-            />
+            <Grid
+              container
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
+            >
+              <Chip
+                label="Full Day Leave Application"
+                variant="outlined"
+                style={{
+                  // marginLeft: "25%",
+                  width: "340px",
+                  marginBottom: "10px",
+                  fontSize: "20px",
+                  fontWeight: "600",
+                }}
+              />
             </Grid>
             <Typography>*Select Type</Typography>
             <Select
@@ -324,7 +335,7 @@ export default function Fullday({ refresh }) {
             <Typography>*From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
-              // shouldDisableDate={disableWeekends}
+                // shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -348,7 +359,7 @@ export default function Fullday({ refresh }) {
             <Typography>*To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
-              //  shouldDisableDate={disableWeekends}
+                //  shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -393,8 +404,8 @@ export default function Fullday({ refresh }) {
               color: "white",
               // marginLeft: "385px",
               width: "90px",
-              position:'relative',
-              left:370
+              position: 'relative',
+              left: 370
             }}
           >
             Apply
@@ -406,7 +417,7 @@ export default function Fullday({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              position:'relative',
+              position: 'relative',
               left: 383
             }}
           >
@@ -420,3 +431,10 @@ export default function Fullday({ refresh }) {
   );
 }
 
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Fullday);
