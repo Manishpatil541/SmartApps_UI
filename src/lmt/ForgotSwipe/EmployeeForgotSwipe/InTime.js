@@ -127,7 +127,7 @@ export default function InTime({ refresh }) {
 
   return (
     <div>
-      <Button onClick={handleClickOpen} size="large" variant="contained">IN-TIME</Button>
+      <Button onClick={handleClickOpen}   variant="contained" style={{whiteSpace:"nowrap",width:"120px"}}>IN-TIME</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"

@@ -3,12 +3,8 @@ import TextField from "@mui/material/TextField";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { OutlinedInput } from "@mui/material";
 import { FormControl } from "@mui/material";
-import Select from "@mui/material/Select";
-import MenuItem from "@mui/material/MenuItem";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import InputLabel from "@mui/material/InputLabel";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import ProjectService from "../service";
 import DataTableCrudDemo from "./ExcelReport";
@@ -16,14 +12,11 @@ import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
 import Paper from "@mui/material/Paper";
 import dayjs from "dayjs";
-import Table3 from "./table3";
 import Fuse from "fuse.js";
-import "./ProjectReport.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import Pagination from "@mui/material/Pagination";
 import PaginationItem from "@mui/material/PaginationItem";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import SearchIcon from "@mui/icons-material/Search";
 import { alpha } from "@mui/material/styles";
 import InputBase from "@mui/material/InputBase";
 import {
@@ -32,7 +25,6 @@ import {
   useGridApiContext,
   useGridSelector,
 } from "@mui/x-data-grid";
-import SearchTwoToneIcon from '@mui/icons-material/SearchTwoTone';
 
 const projectService = new ProjectService();
 
@@ -285,14 +277,14 @@ function ProjectReport() {
   return (
     <div>
       <Typography
-        style={{ padding: 10 }}
+        style={{  margin: 20 }}
         gutterbottom=" true"
         variant="h5"
         align="center"
       >
         Project Report
       </Typography>
-      <Box
+      {/* <Box
         sx={{
           flexGrow: 1,
           padding: "20px",
@@ -353,10 +345,10 @@ function ProjectReport() {
            
           </Grid>
         </Grid>
-      </Box>
+      </Box> */}
 
       <Grid
-        sx={{ marginLeft: "20px", marginRight: "20px", marginBottom: "40px" }}
+        sx={{ marginLeft: "20px", marginRight: "20px", marginBottom: "20px" }}
       >
         {/* <Table3 projectName={projectName} toDate={toDate} startDate={startDate} /> */}
 
@@ -372,9 +364,9 @@ function ProjectReport() {
           <StyledDataGrid
             columns={[
               { field: "entry_date", headerName: "Date", width: 150 },
-              { field: "entry_day", width: 150 },
+              { field: "entry_day", headerName: "Entry Day", width: 150 },
               {
-                field: "project_id",
+                field: "project_id", headerName: "Project ID",
                 valueGetter: (params) => {
                   return params.row.timesheet_row_id?.project_id;
                 },
@@ -413,7 +405,7 @@ function ProjectReport() {
                 headerName: "Employee",
                 width: 200,
               },
-              { field: "entry_description", width: 300 },
+              { field: "entry_description", headerName: "Entry Description", width: 300 },
               {
                 field: "activity_name",
                 valueGetter: (params) => {
@@ -423,7 +415,7 @@ function ProjectReport() {
                 width: 150,
               },
 
-              { field: "entry_hour", width: 100 },
+              { field: "entry_hour", headerName: " Entry Hour", width: 100 },
             ]}
             rows={characherResults}
             components={{ Toolbar: GridToolbar, Pagination: CustomPagination }}

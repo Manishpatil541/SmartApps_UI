@@ -14,12 +14,26 @@ const leaveService = new LeaveService();
   const [total, setTotal] = React.useState(0);
 
   const getTimesheet = () => {
-    leaveService
-    .getTimesheet(
-      `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
-    )
-    .then((data) => setTimeSheetData(data));
-  };
+
+    if(user.role==="CEO" ||"HR Admin")
+    {
+      leaveService
+      .getTimesheet(
+        `api/timesheet/Apply_Timesheet/`
+      )
+      .then((data) => setTimeSheetData(data));
+    }
+    else
+    {
+      leaveService
+      .getTimesheet(
+        `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
+      )
+      .then((data) => setTimeSheetData(data));
+    };
+    
+    }
+   
 
   const ODD_OPACITY = 0.2;
 

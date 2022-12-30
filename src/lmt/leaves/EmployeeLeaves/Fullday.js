@@ -203,18 +203,12 @@ const leaveService = new LeaveService();
 })
   const handleSubmit = () => {
     formik.handleSubmit();
-
     const isOnHoliday = holidayDate.some(date => date === newDate);
+    const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate && date.to_date == newDate1)
+
     let isvalid = true;
     if (validateForm()) {
-      if (fromdateDay === 'Saturday' || fromdateDay === 'Sunday') {
-        displayErrorDayname();
-        isvalid = false;
-      }
-      if (todateDay === 'Saturday' || todateDay === 'Sunday') {
-        displayErrorDayname();
-        isvalid = false;
-      }
+
       if (isOnHoliday) {
         toast.showError("select other day because you are choosing holiday date")
       }
@@ -237,6 +231,8 @@ const leaveService = new LeaveService();
             refresh()
             formik.resetForm();
             toast.showSuccess("Fullday Leave Applied Succssfully");
+          
+           
           })
           .catch((err) => {
             console.error(err);
@@ -253,6 +249,10 @@ const leaveService = new LeaveService();
 console.log(formik.values.type)
   const displayErrorDayname = () => {
     toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
+
+  }
+  const displayErrorAlreadyApplied = () => {
+    toast.current.show({ severity: 'error', summary: 'Already applied leave on these dates' });
 
   }
   const handleClickOpen = () => {
@@ -329,13 +329,15 @@ console.log(formik.values.type)
                 </MenuItem>
               ))}
             </Select>
+
+
             {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
               {formik.errors.type}</p> : null}
 
             <Typography>*From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
-                // shouldDisableDate={disableWeekends}
+                shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -359,7 +361,7 @@ console.log(formik.values.type)
             <Typography>*To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
-                //  shouldDisableDate={disableWeekends}
+                shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -402,10 +404,9 @@ console.log(formik.values.type)
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              // marginLeft: "385px",
               width: "90px",
-              position: 'relative',
-              left: 370
+              margin: '0 auto',
+              display: "flex"
             }}
           >
             Apply
@@ -417,15 +418,14 @@ console.log(formik.values.type)
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              position: 'relative',
-              left: 383
+              margin: '10px auto',
+              display: "flex"
             }}
           >
             Cancel
           </Button>
           <Toast ref={toast} />
         </Card>
-
       </BootstrapDialog>
     </div>
   );

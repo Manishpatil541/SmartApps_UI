@@ -179,25 +179,10 @@ export default function HalfDay({ refresh }) {
   const holidayDate = holiday.map(holiday => {
     return holiday.date;
   });
-  const days = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
 
-
-  const from_Day =
-    formik.values.fromDate === null ? null : new Date(formik.values.fromDate);
-  const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
-  const fromdate1 = new Date(formik.values.fromDate);
-  const todate1 = new Date(formik.values.toDate);
-  const totalseconds = Math.abs(todate1 - fromdate1) / 1000;
-  const total_leavess = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
-
+  function disableWeekends(date) {
+    return date.getDay() === 0 || date.getDay() === 6;
+  }
 
   const handleSubmit = () => {
     formik.handleSubmit();
@@ -206,17 +191,9 @@ export default function HalfDay({ refresh }) {
 
     let isvalid = true;
     if (validateForm()) {
-      if (fromdateDay === "Saturday" || fromdateDay === "Sunday") {
-        displayErrorDayname();
-        isvalid = false;
-      }
-
       if (isOnHoliday) {
         toast.showError("select other day because you are choosing holiday date")
       }
-      // if (todateDay === 'Saturday' || todateDay === 'Sunday' ) {
-      //   displayErrorDayname();
-      // }
       else if (isvalid) {
         const data = {
           leave_type: formik.values.type,
@@ -283,23 +260,23 @@ export default function HalfDay({ refresh }) {
               },
             }}
           >
-            <Grid 
-                  container
-                  direction="row"
-                  justifyContent="center"
-                  alignItems="center"
-                >
-            <Chip
-              label="Half Day Leave Application"
-              variant="outlined"
-              style={{
-                // marginLeft: "20%",
-                width: "340px",
-                marginBottom: "10px",
-                fontSize: "20px",
-                fontWeight: "600",
-              }}
-            />
+            <Grid
+              container
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
+            >
+              <Chip
+                label="Half Day Leave Application"
+                variant="outlined"
+                style={{
+                  // marginLeft: "20%",
+                  width: "340px",
+                  marginBottom: "10px",
+                  fontSize: "20px",
+                  fontWeight: "600",
+                }}
+              />
             </Grid>
 
             <Typography>Select Type</Typography>
@@ -325,6 +302,7 @@ export default function HalfDay({ refresh }) {
             <Typography>From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
+                shouldDisableDate={disableWeekends}
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
@@ -367,10 +345,9 @@ export default function HalfDay({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              // marginLeft: "380px",
               width: "90px",
-              position:'relative',
-              left:390
+              margin: '0 auto',
+              display: "flex"
             }}
           >
             Apply
@@ -382,9 +359,8 @@ export default function HalfDay({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              // left: "14px",
-              position:'relative',
-              left: 400
+              margin: '10px  auto',
+              display: "flex"
             }}
           >
             Cancel

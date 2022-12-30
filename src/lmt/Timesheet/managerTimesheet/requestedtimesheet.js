@@ -22,7 +22,7 @@ import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
 
-  function Requestedtimesheet({ user }) {
+function Requestedtimesheet({ user }) {
   const [selectedData, setData] = React.useState([]);
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [compoffdetails, setCompoffDetails] = React.useState([]);
@@ -39,7 +39,7 @@ const leaveService = new LeaveService();
       (data) => data.approval_status === status
     );
     setFilteredDt(filteredData);
-  }, [status,timeSheetData]);
+  }, [status, timeSheetData]);
 
   // let filteredData = timeSheetData.filter(
   //   (data) => data.approval_status === status
@@ -99,17 +99,25 @@ const leaveService = new LeaveService();
   };
 
   const getTimesheet = () => {
-    user && leaveService
+    if (user.role === "CEO" || "HR Admin") {
+      user && leaveService
+        .getTimesheet(
+          `api/timesheet/Apply_Timesheet/`
+        )
+        .then((data) => setTimeSheetData(data));
+    }
+    else {
+      user && leaveService
         .getTimesheet(
           `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
         )
         .then((data) => setTimeSheetData(data));
-  };
-
+    }
+  }
 
   React.useEffect(() => {
     getTimesheet();
-  }, [  ]);
+  }, []);
 
   const handleChangeManagerComment = (value, index) => {
     managerComment[index] = value;
@@ -745,7 +753,7 @@ const leaveService = new LeaveService();
               </TableBody>
             </Table>
           </TableContainer>
-           
+
           <div
             style={{
               display: "flex",
@@ -782,7 +790,7 @@ const leaveService = new LeaveService();
               Reject Selected
             </Button>
           </div>
-      
+
         </div>
       )}
     </div>

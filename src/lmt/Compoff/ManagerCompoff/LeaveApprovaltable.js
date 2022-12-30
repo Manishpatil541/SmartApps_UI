@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { ToastContext } from "../../../providers/ToastProvider";
 import styles from "../ManagerCompoff.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import { FormControl, Grid, InputLabel, MenuItem, Select } from "@mui/material";
 import CompoffService from "../CompoffService";
 import { TextField, Box, Button, Chip } from "@mui/material";
 import moment from "moment";
@@ -48,12 +48,21 @@ function ManagerLeaveApproval({ user }) {
       .catch((err) => console.error(err));
 
   }, [])
-
+console.log(user.id)
   function getList() {
+    if (user.role === "CEO" || "HR Admin") {
     user && compoffservice
+      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
+      .then(res => setCompoffDetails(res))
+      .catch(err => console.error(err));
+    }
+    else
+    {
+      user && compoffservice
       .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
+    }
   }
 
   const a = profileDetails.filter(
@@ -66,7 +75,7 @@ function ManagerLeaveApproval({ user }) {
   });
   useEffect(() => {
     getList()
-  }, [formValues]);
+  }, [ formValues]);
 
   const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] },
@@ -210,6 +219,7 @@ function ManagerLeaveApproval({ user }) {
               }}
               size="small"
               onChange={e => setcomment(e.target.value)}
+              onKeyDown={e => { e.stopPropagation() }}
             />
           );
         }
@@ -287,65 +297,72 @@ function ManagerLeaveApproval({ user }) {
 
   return (
     <div>
-      <div className={styles.boxShadow}>
-        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
-          <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
-            {profileDetails.map((name) => (
-              <MenuItem key={name.id} value={name.username}>
-                {name.username}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl sx={{ minWidth: 170, }}   >
-          <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px" }}>
-            {options.level1_compoffc_status.choices.map((name) => (
-              <MenuItem key={name.value} value={name.display_name}>
-                {name.display_name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              label="From Date"
-              value={formValues.fromDate}
-              onChange={value =>
-                handleFormValues({
-                  target: { name: "fromDate", value: value }
-                })
-              }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}   {...params} />}
-            />
+      <Grid container direction="row" justifyContent="center" alignItems="center" >
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ ml: 4, minWidth: 170, }}   >
+            <InputLabel>Select Employee</InputLabel>
+            <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
+              {profileDetails.map((name) => (
+                <MenuItem key={name.id} value={name.username}>
+                  {name.username}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ ml: 6, minWidth: 170,  }}   >
+            <InputLabel>Status</InputLabel>
+            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px" ,position: "relative", bottom: "4px",}}>
+              {options.level1_compoffc_status.choices.map((name) => (
+                <MenuItem key={name.value} value={name.display_name}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ml:3, mt: 1 , minWidth: 170, }}   >
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="From Date"
+                value={formValues.fromDate}
+                onChange={value =>
+                  handleFormValues({
+                    target: { name: "fromDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}   {...params} />}
+              />
 
-          </LocalizationProvider>
-        </FormControl>
+            </LocalizationProvider>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ mt: 1, ml: 5, minWidth: 170, }}   >
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="To Date"
+                value={formValues.toDate}
+                onChange={value =>
+                  handleFormValues({
+                    target: { name: "toDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
+              />
 
-        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              label="To Date"
-              value={formValues.toDate}
-              onChange={value =>
-                handleFormValues({
-                  target: { name: "toDate", value: value }
-                })
-              }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
-            />
-
-          </LocalizationProvider>
-        </FormControl>
-      </div>
+            </LocalizationProvider>
+          </FormControl>
+        </Grid>
+      </Grid>
       <Box sx={{
         height: 400, width: "100%", position: "relative", top: "78px", left: "40px", "& .super-app-theme--header": {
           backgroundColor: "#20ad96",

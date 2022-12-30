@@ -8,7 +8,7 @@ import {
   GridToolbarQuickFilter
 } from "@mui/x-data-grid";
 import CompoffService from "../CompoffService";
-import { TextField, Box, Button, Chip, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import { TextField, Box, Button, Chip, FormControl, InputLabel, MenuItem, Select, Grid } from "@mui/material";
 import moment from "moment";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
@@ -67,13 +67,20 @@ function Mangercompofftable({ user }) {
   }, [formValues]);
 
   function getList() {
+    if (user.role ==="HR Admin" ||user.role ==="CEO") {
     user && compoffservice
+      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
+      .then(res => setCompoffDetails(res))
+      .catch(err => console.error(err));
+    }
+    else
+    { user && compoffservice
       .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
       .then(res => setCompoffDetails(res))
       .catch(err => console.error(err));
+
+    }
   }
-
-
 
   const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] },
@@ -109,25 +116,26 @@ function Mangercompofftable({ user }) {
     setFormValues({
       ...formValues,
       [e.target.name]: e.target.value
+
     })
+
   }
 
   const postManagercompoffcommentApprove = id => {
     if (!manager_comments) {
       toast.showError("Please Enter the comment")
     }
-    else
-    {
-    const data = {
-      manager_comment: manager_comments
-    };
-    compoffservice
-      .patchManagercompoffcomment(id, data, "approve_compoff")
-      .then(_ => {
-        setcomment("");
-        getList();
-        toast.showSuccess("Approved Succssfull");
-      });
+    else {
+      const data = {
+        manager_comment: manager_comments
+      };
+      compoffservice
+        .patchManagercompoffcomment(id, data, "approve_compoff")
+        .then(_ => {
+          setcomment("");
+          getList();
+          toast.showSuccess("Approved Succssfull");
+        });
     };
   };
 
@@ -135,28 +143,58 @@ function Mangercompofftable({ user }) {
     if (!manager_comments) {
       toast.showError("Please Enter the comment")
     }
-    else{
-    const data = {
-      manager_comment: manager_comments
-    };
-   
-    compoffservice
-      .patchManagercompoffcomment(id, data, "reject_compoff")
-      .then(_ => {
-        setcomment("");
-        getList();
-        toast.showError("Rejeted Succssfull");
-      });
+    else {
+      const data = {
+        manager_comment: manager_comments
+      };
+
+      compoffservice
+        .patchManagercompoffcomment(id, data, "reject_compoff")
+        .then(_ => {
+          setcomment("");
+          getList();
+          toast.showError("Rejeted Succssfull");
+        });
     };
   };
-  const columns = [
+
+  const customColumn = (user.role === "CEO") ? (
+    {
+      width: 200,
+      field: "level2_compoffc_status",
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Compoff Status"}</strong>
+      ),
+
+    }
+  ) : (
+    {
+      width: 200,
+      field: "level1_compoffc_status",
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Compoff Status"}</strong>
+      ),
+
+    }
+  )
+
+   const columns = [
     {
       field: "employee_name",
       headerName: "Employee Id",
       width: 160,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Employee Id"}</strong>
+      ),
     },
     {
       field: "from_date",
@@ -164,16 +202,22 @@ function Mangercompofftable({ user }) {
       width: 140,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"From Date"}</strong>
+      ),
     },
 
     {
       field: "to_date",
-      headerName: " To Date",
+      headerName: "To Date",
       width: 140,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"To Date"}</strong>
+      ),
     },
     {
       field: "applied_employee_name",
@@ -181,23 +225,22 @@ function Mangercompofftable({ user }) {
       width: 220,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Compoff Requested By"}</strong>
+      ),
     },
-    {
-      field: "level1_compoffc_status",
-      headerName: "CompOff Status",
-      width: 200,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header"
-    },
+    customColumn,
     {
       field: "Total_Leavs",
       headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Total Leaves"}</strong>
+      ),
     },
     {
       field: "comment",
@@ -205,18 +248,32 @@ function Mangercompofftable({ user }) {
       width: 180,
       headerAlign: "center",
       align: "center",
-      headerClassName: "super-app-theme--header"
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"User Comment"}</strong>
+      ),
     },
 
     {
       field: "manager_comment",
-      headerName: " Manager Comment",
+      headerName: "Manager Comment",
       width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Manager Comment"}</strong>
+      ),
       renderCell: cellvalues => {
-        const value = cellvalues.row.level1_compoffc_status;
+
+        let value;
+        if (user.role === "CEO") {
+          value = cellvalues.row.level2_compoffc_status;
+        }
+        else {
+          value = cellvalues.row.level1_compoffc_status;
+        }
+
 
         if (value === "Requested") {
           return (
@@ -226,7 +283,10 @@ function Mangercompofftable({ user }) {
                 "& fieldset": { top: 0 }
               }}
               size="small"
-              onChange={e => setcomment(e.target.value)}
+              onChange={e=> setcomment(e.target.value)}
+              onKeyDown={e => { e.stopPropagation() }}
+
+
             />
           );
         }
@@ -239,8 +299,20 @@ function Mangercompofftable({ user }) {
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Action"}</strong>
+      ),
       renderCell: cellvalues => {
-        const value = cellvalues.row.level1_compoffc_status;
+        let value;
+        if (user.role === "CEO") {
+          value = cellvalues.row.level2_compoffc_status;
+
+        }
+        else {
+
+          value = cellvalues.row.level1_compoffc_status;
+        }
+
         const id = cellvalues.row.id;
         if (value === "Requested") {
           return (
@@ -298,70 +370,79 @@ function Mangercompofftable({ user }) {
         }
       }
     }
+
   ];
 
 
   return (
     <div>
-      <div className={styles.boxShadow}>
-        <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
-          <InputLabel>Select Employee</InputLabel>
-          <Select name="employee" value={formValues.employee} onChange={handleFormValues}label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
-            {profileDetails.map((name) => (
-              <MenuItem key={name.id} value={name.username}>
-                {name.username}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl sx={{ minWidth: 170, }}   >
-          <InputLabel>Status</InputLabel>
-          <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues}label="Status" sx={{ height: "56px", }}>
-            {options.level1_compoffc_status.choices.map((name) => (
-              <MenuItem key={name.value} value={name.display_name}>
-                {name.display_name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              label="From Date"
-              value={formValues.fromDate}
-              onChange={value =>
-                handleFormValues({
-                  target: { name: "fromDate", value: value }
-                })
-              }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
-            />
+      <Grid container direction="row" justifyContent="center" alignItems="center" >
+        <Grid item xs={6} xl={1.5}>
 
-          </LocalizationProvider>
-        </FormControl>
+          <FormControl sx={{ ml: 4, minWidth: 170, }}   >
+            <InputLabel>Select Employee</InputLabel>
+            <Select name="employee" value={formValues.employee} onChange={handleFormValues} label="Select Employee" sx={{ height: "56px", bottom: "4px" }}>
+              {profileDetails.map((name) => (
+                <MenuItem key={name.id} value={name.username}>
+                  {name.username}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ ml: 6, minWidth: 170, }}   >
+            <InputLabel>Status</InputLabel>
+            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px" }}>
+              {options.level1_compoffc_status.choices.map((name) => (
+                <MenuItem key={name.value} value={name.display_name}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ mt: 1, ml: 3, minWidth: 170, }}   >
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="From Date"
+                value={formValues.fromDate}
+                onChange={value =>
+                  handleFormValues({
+                    target: { name: "fromDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
+              />
 
-        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              label="To Date"
-              value={formValues.toDate}
-              onChange={value =>
-                handleFormValues({
-                  target: { name: "toDate", value: value }
-                })
-              }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
-            />
+            </LocalizationProvider>
+          </FormControl>
+        </Grid>
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ mt: 1, ml: 5, minWidth: 170, }}   >
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="To Date"
+                value={formValues.toDate}
+                onChange={value =>
+                  handleFormValues({
+                    target: { name: "toDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }} {...params} />}
+              />
 
-          </LocalizationProvider>
-        </FormControl>
-      </div>
+            </LocalizationProvider>
+          </FormControl>
+        </Grid>
+      </Grid>
       <Box
         sx={{
           height: 400, width: "100%", position: "relative", top: "78px", left: "40px", "& .super-app-theme--header": {

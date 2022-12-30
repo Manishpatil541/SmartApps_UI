@@ -12,7 +12,7 @@ import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { TextField, Box, Chip, makeStyles, Select } from "@mui/material";
 import { MenuItem, InputLabel, FormControl, Button } from "@mui/material";
 import { Typography, Tooltip, IconButton, Link } from "@mui/material";
-import { display, Stack } from "@mui/system";
+ 
  
 const forgotSwipeSevice = new ForgotSwipeSevice();
 function MForgotSwipe() {
@@ -94,22 +94,18 @@ function MForgotSwipe() {
   return (
     <div>
       <Chip
-
         label=" Employee Swipe Data"
         variant="outlined"
         style={{
           position: "relative",
           width: "240px",
           bottom: "40px",
-          left: "40%",
+          left: "30%",
           top:"20px",
           fontSize: "20px",
           fontWeight: "600",
-          fontFamily: "sans-serif",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center"
-
+        
+        
         }}
       />
     
