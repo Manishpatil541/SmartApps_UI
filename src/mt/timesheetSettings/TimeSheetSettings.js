@@ -4,88 +4,42 @@ import { Box, Tabs, Tab, Typography } from "@mui/material";
 import EnableTimeSheet from "./EnableTimesheet";
 import SelectApp from "./OpenTimesheet";
 import BlockApp from "./BlockTimeSheet";
+import TabContext from '@mui/lab/TabContext';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
+import Grid from "@mui/material/Grid";
+
 
 export default function TimeSheetSettings() {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = React.useState('1');
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  function TabPanel(props) {
-    const { children, value, index, ...other } = props;
-    return (
-      <div
-        role="tabpanel"
-        hidden={value !== index}
-        id={`simple-tabpanel-${index}`}
-        aria-labelledby={`simple-tab-${index}`}
-        {...other}
-      >
-        {value === index && (
-          <Box sx={{ p: 3 }}>
-            <Typography>{children}</Typography>
-          </Box>
-        )}
-      </div>
-    );
-  }
-
-  TabPanel.propTypes = {
-    children: PropTypes.node,
-    index: PropTypes.number.isRequired,
-    value: PropTypes.number.isRequired
-  };
-
-  function a11yProps(index) {
-    return {
-      id: `simple-tab-${index}`,
-      "aria-controls": `simple-tabpanel-${index}`
-    };
-  }
-  
   return (
-    <Box sx={{width:"100%"}}>
-      <Box
-        sx={{ borderBottom: 1, borderColor: "divider" }}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center"
-        }}
+    <>
+      <Grid
+        container
+        direction="column"
+        justifyContent="center"
+        alignItems="center"
       >
-        <Tabs
-          className="applycompoff"
-          value={value}
-          onChange={handleChange}
-          aria-label="basic tabs example"
-        >
-          <Tab
-            sx={{ marginRight: "10px", borderRadius: "15px" }}
-            label="Open Timesheet"
-            {...a11yProps(0)}
-          />
-          <Tab
-            sx={{ marginRight: "10px", borderRadius: "15px" }}
-            label="Block TimeSheet"
-            {...a11yProps(1)}
-          />
-          <Tab
-            sx={{ borderRadius: "15px" }}
-            label="Enable/Disable Timesheet"
-            {...a11yProps(2)}
-          />
-        </Tabs>
-      </Box>
-      <TabPanel value={value} index={0}>
-        <SelectApp />
-      </TabPanel>
-      <TabPanel value={value} index={1}>
-        <BlockApp />
-      </TabPanel>
-      <TabPanel value={value} index={2}>
-      <EnableTimeSheet/>
-      </TabPanel>
-    </Box>
+        <Box sx={{ width: '100%', typography: 'body1' }}>
+          <TabContext value={value}>
+            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+              <TabList onChange={handleChange} aria-label="lab API tabs example" centered>
+                <Tab label="Open Timesheet" value="1" wrapped />
+                <Tab label="Block TimeSheet" value="2" wrapped />
+                <Tab label="Enable/Disable Timesheet" value="3" wrapped />
+              </TabList>
+            </Box>
+            <TabPanel value="1"> <SelectApp /></TabPanel>
+            <TabPanel value="2"> <BlockApp /></TabPanel>
+            <TabPanel value="3"><EnableTimeSheet /></TabPanel>
+          </TabContext>
+        </Box>
+      </Grid>
+    </>
   );
 }

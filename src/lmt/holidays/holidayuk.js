@@ -61,21 +61,22 @@ export default function UK() {
         justifyContent="center"
         alignItems="center"
       >
-    <Box sx={{maxWidth: 600,boxShadow: "5px 10px 18px #888888",}}>
+    {/* <Box sx={{maxWidth: 600,boxShadow: "5px 10px 18px #888888",}}> */}
       <TabContext value={value}>
-      <Grid
-        container
-        direction="column"
-        justifyContent="center"
-        alignItems="center"
-      >
         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <TabList onChange={handleChange} aria-label="lab API tabs example">
+          <TabList onChange={handleChange} aria-label="lab API tabs example" centered>
             <Tab label={currentyear} value="1" />
             <Tab label={previousyear} value="2" />
           </TabList>
         </Box>
-        </Grid>
+
+        <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
+        <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
         <TabPanel value="1">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
@@ -122,6 +123,10 @@ export default function UK() {
             </Table>
           </TableContainer>
         </TabPanel>
+        </Box>
+        </Grid>
+
+        <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
         <TabPanel value="2">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
@@ -168,8 +173,8 @@ export default function UK() {
             </Table>
           </TableContainer>
         </TabPanel>
+        </Box>
       </TabContext>
-    </Box>
     </Grid>
   );
 }

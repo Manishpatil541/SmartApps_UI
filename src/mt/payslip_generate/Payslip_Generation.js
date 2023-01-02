@@ -48,8 +48,7 @@ export default function Payslip_Generation() {
         direction="row"
         justifyContent="center"
         alignItems="center"
-        paddingLeft={30}
-        paddingRight={30}
+     
       >
         <TableContainer>
           <Table aria-label="simple table">

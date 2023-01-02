@@ -8,73 +8,34 @@ import India from './holidayindia';
 import Europe from './holidayeurope';
 import UK from './holidayuk';
 import US from './holidayus';
- 
+import TabContext from '@mui/lab/TabContext';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
 
-function TabPanel(props) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && (
-        <Box sx={{ p: 3 }}>
-          <Typography>{children}</Typography>
-        </Box>
-      )}
-    </div>
-  );
-}
-
-TabPanel.propTypes = {
-  children: PropTypes.node,
-  index: PropTypes.number.isRequired,
-  value: PropTypes.number.isRequired,
-};
-
-function a11yProps(index) {
-  return {
-    id: `simple-tab-${index}`,
-    'aria-controls': `simple-tabpanel-${index}`,
-  };
-}
 
 export default function Holiday() {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = React.useState('1');
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
   return (
-    <Box sx={{ width: '100%'}}>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label="India" {...a11yProps(0)} />
-          <Tab label="Europe" {...a11yProps(1)} />
-          <Tab label="US" {...a11yProps(2)} />
-          <Tab label="UK" {...a11yProps(3)} />
-        </Tabs>
-      </Box>
-      <TabPanel value={value} index={0}>
-        <India/>
-        {/* <Addholiday/> */}
-      </TabPanel>
-      <TabPanel value={value} index={1}>
-        <Europe/>
-
-      </TabPanel>
-      <TabPanel value={value} index={2}>
-       <US/>
-      </TabPanel>
-      <TabPanel value={value} index={3}>
-        <UK/>
-      </TabPanel>
+    <Box sx={{ width: '100%', typography: 'body1' }}>
+      <TabContext value={value}>
+        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <TabList onChange={handleChange} aria-label="lab API tabs example" centered>
+            <Tab label="India" value="1" />
+            <Tab label="Europe" value="2" />
+            <Tab label="US" value="3" />
+            <Tab label="UK" value="4" />
+          </TabList>
+        </Box>
+        <TabPanel value="1"><India/></TabPanel>
+        <TabPanel value="2"><Europe/></TabPanel>
+        <TabPanel value="3"><US/></TabPanel>
+        <TabPanel value="4"><UK/></TabPanel>
+      </TabContext>
     </Box>
   );
 }
-
