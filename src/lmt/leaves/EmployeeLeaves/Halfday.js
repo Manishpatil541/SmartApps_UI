@@ -99,7 +99,7 @@ export default function HalfDay({ refresh }) {
   const { getLeaveDetails: refreshLeaveDetails } =
     useContext(LeaveContext);
 
-
+console.log(options.leave_type)
   const formik = useFormik({
     initialValues: {
       fromDate: null,

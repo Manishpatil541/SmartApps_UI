@@ -45,14 +45,7 @@ const Login = ({ login, isAuthenticated }) => {
     toast.showSuccess("Login Successfully");
     return <Navigate to="/" />;
   }
-  const imagestyle = {
-    maxWidth: '100%',
-    height: 'auto',
-    padding: 0,
-    margin: 0,
-  }
-
-
+ 
   let index = 0;
   function change() {
 
@@ -72,7 +65,7 @@ const Login = ({ login, isAuthenticated }) => {
   return (
 
 
-    <div >
+    <div className="page"  >
       <img className="slides" src={logo3}/>
       <img className="slides" src={logo4}/>
       <img className="slides" src={logo5}/>
@@ -82,11 +75,11 @@ const Login = ({ login, isAuthenticated }) => {
 
 
       <div class="form_LoginPage">
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 100, paddingLeft: 10, paddingTop: 10 }}>
-          <img src={logo1} />
+        <div  style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 100, paddingLeft: 10, paddingTop: 10 }}>
+          <img  classname="img1" src={logo1} />
         </div>
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 50 }}>
-          <img src={logo2} />
+        <div  style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 50 }}>
+          <img  classname="img1"src={logo2} />
         </div>
       </div>
 

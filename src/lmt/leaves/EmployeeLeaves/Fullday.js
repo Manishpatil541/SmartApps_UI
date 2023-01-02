@@ -186,6 +186,7 @@ const leaveService = new LeaveService();
     return holiday.date;
   });
 
+   
  
   const handleSubmit = () => {
     formik.handleSubmit();
@@ -235,7 +236,7 @@ const leaveService = new LeaveService();
     };
 
   }
-console.log(formik.values.type)
+ 
   const displayErrorDayname = () => {
     toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
 

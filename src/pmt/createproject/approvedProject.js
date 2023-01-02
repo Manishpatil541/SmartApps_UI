@@ -72,7 +72,7 @@ function ProjectTable() {
                         <TableCell sx={{ fontWeight: "550" , fontSize:"16px", fontFamily:"inherit"}}>HardWare Requirement</TableCell>
                         <TableCell sx={{ fontWeight: "550",fontSize:"16px", fontFamily:"inherit" }}>Resource type</TableCell>
                         <TableCell sx={{ fontWeight: "550" , fontSize:"16px", fontFamily:"inherit"}}>Location</TableCell>
-                        <TableCell sx={{ fontWeight: "550", fontSize:"16px" , fontFamily:"inherit"}}>Type pf project</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize:"16px" , fontFamily:"inherit"}}>Type of project</TableCell>
                         <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Start date</TableCell>
                         <TableCell sx={{ fontWeight: "550", fontSize:"16px" , fontFamily:"inherit"}}>Estimated hours</TableCell>
 
