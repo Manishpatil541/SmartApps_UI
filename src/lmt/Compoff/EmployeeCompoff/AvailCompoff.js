@@ -23,12 +23,12 @@ import {
   DialogContent,
   DialogTitle,
   DialogActions,
-  Dialog
+  Dialog,
 } from "@mui/material";
 import {
   DateTimePicker,
   LocalizationProvider,
-  DesktopDatePicker
+  DesktopDatePicker,
 } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import AddBoxIcon from "@mui/icons-material/AddBox";
@@ -38,14 +38,14 @@ import * as Yup from "yup";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
-    padding: theme.spacing(2)
+    padding: theme.spacing(2),
   },
   "& .MuiDialogActions-root": {
-    padding: theme.spacing(1)
-  }
+    padding: theme.spacing(1),
+  },
 }));
 
-const BootstrapDialogTitle = props => {
+const BootstrapDialogTitle = (props) => {
   const { children, onClose, ...other } = props;
 
   return (
@@ -59,7 +59,7 @@ const BootstrapDialogTitle = props => {
             position: "absolute",
             right: 8,
             top: 8,
-            color: theme => theme.palette.grey[500]
+            color: (theme) => theme.palette.grey[500],
           }}
         >
           {/* <CloseIcon /> */}
@@ -71,7 +71,7 @@ const BootstrapDialogTitle = props => {
 
 BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
-  onClose: PropTypes.func.isRequired
+  onClose: PropTypes.func.isRequired,
 };
 
 const compoffservice = new CompoffService();
@@ -90,7 +90,7 @@ export default function Availcompoff({ refreshTableData }) {
       from_date: null,
       to_date: null,
       comments: "",
-      type: ""
+      type: "",
     },
     onSubmit: (values) => {
       convertDate();
@@ -119,20 +119,20 @@ export default function Availcompoff({ refreshTableData }) {
           to_date: todate_format,
           from_date: fromdate_fromat,
           comment: formik.values.comments,
-          total_leaves: total_leavess
+          total_leaves: total_leavess,
         };
 
         compoffservice
           .postAvail(data)
-          .then(_ => {
+          .then((_) => {
             refreshTableData();
             setOpen("");
-            formik.resetForm()
+            formik.resetForm();
             convertDate();
             getList();
             toast.showSuccess("CompOff Applied   Succssfully !!!!");
           })
-          .catch(err => {
+          .catch((err) => {
             console.error(err);
           });
       }
@@ -141,8 +141,7 @@ export default function Availcompoff({ refreshTableData }) {
       type: Yup.string().required("select type is required"),
       from_date: Yup.string().required("From Date is required").nullable(true),
       to_date: Yup.string().required("To Date is required").nullable(true),
-      comments: Yup.string()
-        .required("Comment is required"),
+      comments: Yup.string().required("Comment is required"),
     }),
   });
   const handleClickOpen = () => {
@@ -153,7 +152,7 @@ export default function Availcompoff({ refreshTableData }) {
   };
 
   const [options, setOptions] = useState({
-    leave_type: { choices: [] }
+    leave_type: { choices: [] },
   });
 
   let fromdate_fromat, todate_format;
@@ -173,11 +172,10 @@ export default function Availcompoff({ refreshTableData }) {
     "Wednesday",
     "Thursday",
     "Friday",
-    "Saturday"
+    "Saturday",
   ];
   const fromDateDay = days[fromdate.getDay()];
   const toDateDay = days[todate.getDay()];
-
 
   useEffect(() => {
     getList();
@@ -186,10 +184,10 @@ export default function Availcompoff({ refreshTableData }) {
   function getList() {
     compoffservice
       .getCompoffavailabelDetails("api/comp_off/compoff_availability/")
-      .then(res => setCompoffDetails(res))
-      .catch(err => console.error(err));
+      .then((res) => setCompoffDetails(res))
+      .catch((err) => console.error(err));
 
-    compOffDetails.map(compOffDetail => {
+    compOffDetails.map((compOffDetail) => {
       leavesavailable =
         compOffDetail.available_compoff - compOffDetail.requested_compoff;
     });
@@ -197,9 +195,9 @@ export default function Availcompoff({ refreshTableData }) {
 
   function getListAvaliedCompof() {
     compoffservice
-      .getCompoffavaliedlDetails()
-      .then(res => setCompoffAvalied(res))
-      .catch(err => console.error(err));
+      .getCompoffavaliedlDetails("api/comp_off/avail_compoff/")
+      .then((res) => setCompoffAvalied(res))
+      .catch((err) => console.error(err));
   }
   useEffect(() => {
     getListAvaliedCompof();
@@ -208,59 +206,59 @@ export default function Availcompoff({ refreshTableData }) {
   useEffect(() => {
     leaveService
       .getHolidayDetails("api/holiday/")
-      .then(res => setHolidays(res))
-      .catch(err => console.error(err));
+      .then((res) => setHolidays(res))
+      .catch((err) => console.error(err));
   }, []);
-  const avaliedcompoff = compoffAvalied.map(compoffAvail => {
+  const avaliedcompoff = compoffAvalied.map((compoffAvail) => {
     return compoffAvail.from_date;
   });
 
   const newDate = moment(formik.values.from_date).format("YYYY-MM-DD");
-  const compoff = avaliedcompoff.some(date => date === newDate);
+  const compoff = avaliedcompoff.some((date) => date === newDate);
 
-  const holidayDate = holidays.map(holiday => {
+  const holidayDate = holidays.map((holiday) => {
     return holiday.date;
   });
 
-  const isOnHoliday = holidayDate.some(date => date === newDate);
+  const isOnHoliday = holidayDate.some((date) => date === newDate);
 
   const displayErrorDayname = () => {
     toast.current.show({
       severity: "error",
-      summary: "Select Difffernt Date to apply Because selecting Saturday or Sunday!!!!"
+      summary:
+        "Select Difffernt Date to apply Because selecting Saturday or Sunday!!!!",
     });
   };
 
   const displayErrorHoliday = () => {
     toast.current.show({
       severity: "error",
-      summary: "You are applying  on holiday"
+      summary: "You are applying  on holiday",
     });
   };
   const displayErrorCompoff = () => {
     toast.current.show({
       severity: "error",
-      summary: "You are already requested compoff on this date"
+      summary: "You are already requested compoff on this date",
     });
   };
   const displayErrorCompoffAvailable = () => {
     toast.current.show({
       severity: "error",
-      summary: "You don't have any compoff to apply!!!!"
+      summary: "You don't have any compoff to apply!!!!",
     });
   };
   const onSubmitHandle = () => {
-    formik.handleSubmit()
-
+    formik.handleSubmit();
   };
 
   const getOptions = () => {
     compoffservice
       .getCompoffOptions()
-      .then(data => {
+      .then((data) => {
         setOptions(data.options);
       })
-      .catch(_ => "There was an error fetching data");
+      .catch((_) => "There was an error fetching data");
   };
 
   useEffect(() => {
@@ -270,10 +268,9 @@ export default function Availcompoff({ refreshTableData }) {
   const displayError = () => {
     toast.current.show({
       severity: "error",
-      summary: "Select Difffernt Date to apply!!!!"
+      summary: "Select Difffernt Date to apply!!!!",
     });
   };
-
 
   return (
     <>
@@ -285,7 +282,7 @@ export default function Availcompoff({ refreshTableData }) {
           top: "38px",
           width: "190px",
           backgroundColor: "#57C4BE",
-          color: "white"
+          color: "white",
         }}
         startIcon={<AddBoxIcon />}
       >
@@ -307,8 +304,8 @@ export default function Availcompoff({ refreshTableData }) {
                   m: 0,
                   width: "96%",
                   marginLeft: "1ch",
-                  marginTop: "1ch"
-                }
+                  marginTop: "1ch",
+                },
               }}
             >
               <Chip
@@ -320,7 +317,7 @@ export default function Availcompoff({ refreshTableData }) {
                   width: "240px",
                   marginBottom: "10px",
                   fontSize: "20px",
-                  fontWeight: "600"
+                  fontWeight: "600",
                 }}
               />
 
@@ -335,12 +332,13 @@ export default function Availcompoff({ refreshTableData }) {
                 onChange={formik.handleChange}
                 required
               >
-                {options.leave_type.choices.map(name => (
+                {options.leave_type.choices.map((name) => (
                   <MenuItem value={name.value}>{name.display_name}</MenuItem>
                 ))}
               </Select>
-              {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
-                {formik.errors.type}</p> : null}
+              {formik.touched.type && formik.errors.type ? (
+                <p style={{ color: "red" }}>{formik.errors.type}</p>
+              ) : null}
 
               <Typography>From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -356,12 +354,15 @@ export default function Availcompoff({ refreshTableData }) {
                       target: { name: "from_date", value: value },
                     })
                   }
-                  renderInput={params => <TextField size="small" {...params} />}
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
                   required
                 />
               </LocalizationProvider>
-              {formik.touched.from_date && formik.errors.from_date ? <p style={{ color: "red" }}>
-                {formik.errors.from_date}</p> : null}
+              {formik.touched.from_date && formik.errors.from_date ? (
+                <p style={{ color: "red" }}>{formik.errors.from_date}</p>
+              ) : null}
               <Typography>To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
@@ -376,13 +377,16 @@ export default function Availcompoff({ refreshTableData }) {
                       target: { name: "to_date", value: value },
                     })
                   }
-                  renderInput={params => <TextField size="small" {...params} />}
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
                   required
                 />
               </LocalizationProvider>
 
-              {formik.touched.to_date && formik.errors.to_date ? <p style={{ color: "red" }}>
-                {formik.errors.to_date}</p> : null}
+              {formik.touched.to_date && formik.errors.to_date ? (
+                <p style={{ color: "red" }}>{formik.errors.to_date}</p>
+              ) : null}
 
               <Typography>Comment</Typography>
               <TextareaAutosize
@@ -394,8 +398,9 @@ export default function Availcompoff({ refreshTableData }) {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               />
-              {formik.touched.comments && formik.errors.comments ? <p style={{ color: "red" }}>
-                {formik.errors.comments}</p> : null}
+              {formik.touched.comments && formik.errors.comments ? (
+                <p style={{ color: "red" }}>{formik.errors.comments}</p>
+              ) : null}
               <DialogActions>
                 <Toast ref={toast} />
                 <Button
@@ -404,7 +409,7 @@ export default function Availcompoff({ refreshTableData }) {
                   style={{
                     backgroundColor: "#20ad96",
                     color: "white",
-                    left: "249px"
+                    left: "249px",
                   }}
                 >
                   Apply
@@ -414,7 +419,7 @@ export default function Availcompoff({ refreshTableData }) {
                     backgroundColor: "#20ad96",
                     color: "white",
                     marginLeft: "269px",
-                    width: "100px"
+                    width: "100px",
                   }}
                   onClick={handleClickClose}
                 >
