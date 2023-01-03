@@ -82,7 +82,37 @@ function Fullday({ refresh, user }) {
       comment: "",
     },
     onSubmit: (values) => {
-      console.log(values)
+      const isOnHoliday = holidayDate.some(date => date === newDate);
+    const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate && date.to_date == newDate1)
+
+    if (isOnHoliday) {
+      toast.showError("select other day because you are choosing holiday date")
+    }
+    if (isAlreadyApplied) {
+      displayErrorAlreadyApplied();
+    }
+    else {
+      const data = {
+        leave_type: formik.values.type,
+        from_date: newDate,
+        to_date: newDate1,
+        comment: formik.values.comment,
+        leave: fullday,
+
+      };
+      console.log(data)
+      leaveService
+        .postLeaveDetails(data)
+        .then((_) => {
+          setOpen("");
+          refresh()
+          formik.resetForm();
+          toast.showSuccess("Fullday Leave Applied Succssfully");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
@@ -137,37 +167,7 @@ function Fullday({ refresh, user }) {
 
   const handleSubmit = () => {
     formik.handleSubmit();
-    const isOnHoliday = holidayDate.some(date => date === newDate);
-    const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate && date.to_date == newDate1)
-
-    if (isOnHoliday) {
-      toast.showError("select other day because you are choosing holiday date")
-    }
-    if (isAlreadyApplied) {
-      displayErrorAlreadyApplied();
-    }
-    else {
-      const data = {
-        leave_type: formik.values.type,
-        from_date: newDate,
-        to_date: newDate1,
-        comment: formik.values.comment,
-        leave: fullday,
-
-      };
-      console.log(data)
-      leaveService
-        .postLeaveDetails(data)
-        .then((_) => {
-          setOpen("");
-          refresh()
-          formik.resetForm();
-          toast.showSuccess("Fullday Leave Applied Succssfully");
-        })
-        .catch((err) => {
-          console.error(err);
-        });
-    }
+     
   }
 
   const displayErrorDayname = () => {

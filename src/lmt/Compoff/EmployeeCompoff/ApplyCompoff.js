@@ -76,7 +76,53 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
       comment: ""
     },
     onSubmit: (values) => {
-      console.log(values)
+      convertDate();
+    const isOnHoliday = holidayDate.some(date => date === newDate);
+    let isvalid = true;
+    if (validateForm()) {
+
+      if (!isOnHoliday) {
+        if (
+          fromdateDay === "Monday" ||
+          fromdateDay === "Tuesday" ||
+          fromdateDay === "Wednesday" ||
+          fromdateDay === "Thursday" ||
+          fromdateDay === "Friday"
+        ) {
+          displayErrorDayname();
+          isvalid = false;
+        }
+        if (
+          todateDay === "Monday" ||
+          todateDay === "Tuesday" ||
+          todateDay === "Wednesday" ||
+          todateDay === "Thursday" ||
+          todateDay === "Friday"
+        ) {
+          displayErrorDayname();
+          isvalid = false;
+        }
+      }
+
+      if (isOnHoliday || isvalid) {
+        const data = {
+          to_date: todate_format,
+          from_date: fromdate_fromat,
+          comment: formik.values.comment
+        };
+
+        compoffservice
+          .postCompoff(data)
+          .then(_ => {
+            setOpen("");
+            toast.showSuccess("CompOff Applied   Succssfully !!!!");
+            refreshTableData();
+          })
+          .catch(err => {
+            console.error(err);
+          });
+      }
+    }
     },
     validationSchema: Yup.object({
       fromDate: Yup.string().required("From Date is required").nullable(true),
@@ -189,53 +235,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const onSubmitHandle = () => {
 
     formik.handleSubmit()
-    convertDate();
-    const isOnHoliday = holidayDate.some(date => date === newDate);
-    let isvalid = true;
-    if (validateForm()) {
-
-      if (!isOnHoliday) {
-        if (
-          fromdateDay === "Monday" ||
-          fromdateDay === "Tuesday" ||
-          fromdateDay === "Wednesday" ||
-          fromdateDay === "Thursday" ||
-          fromdateDay === "Friday"
-        ) {
-          displayErrorDayname();
-          isvalid = false;
-        }
-        if (
-          todateDay === "Monday" ||
-          todateDay === "Tuesday" ||
-          todateDay === "Wednesday" ||
-          todateDay === "Thursday" ||
-          todateDay === "Friday"
-        ) {
-          displayErrorDayname();
-          isvalid = false;
-        }
-      }
-
-      if (isOnHoliday || isvalid) {
-        const data = {
-          to_date: todate_format,
-          from_date: fromdate_fromat,
-          comment: formik.values.comment
-        };
-
-        compoffservice
-          .postCompoff(data)
-          .then(_ => {
-            setOpen("");
-            toast.showSuccess("CompOff Applied   Succssfully !!!!");
-            refreshTableData();
-          })
-          .catch(err => {
-            console.error(err);
-          });
-      }
-    }
+     
   };
 
   const displayErrorDayname = () => {

@@ -37,6 +37,7 @@ const Login = ({ login, isAuthenticated }) => {
         toast.showWarning(
           "There was an error, please check email and password"
         );
+
       }
     });
   };
@@ -45,7 +46,8 @@ const Login = ({ login, isAuthenticated }) => {
     toast.showSuccess("Login Successfully");
     return <Navigate to="/" />;
   }
- 
+
+
   let index = 0;
   function change() {
 
@@ -66,24 +68,24 @@ const Login = ({ login, isAuthenticated }) => {
 
 
     <div className="page"  >
-      <img className="slides" src={logo3}/>
-      <img className="slides" src={logo4}/>
-      <img className="slides" src={logo5}/>
-      <img className="slides" src={logo6}/>
-      <img className="slides" src={logo7}/>
-      <img className="slides" src={logo8}/>
+      <img className="slides" src={logo3} />
+      <img className="slides" src={logo4} />
+      <img className="slides" src={logo5} />
+      <img className="slides" src={logo6} />
+      <img className="slides" src={logo7} />
+      <img className="slides" src={logo8} />
 
 
       <div class="form_LoginPage">
-        <div  style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 100, paddingLeft: 10, paddingTop: 10 }}>
-          <img  classname="img1" src={logo1} />
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 100, paddingLeft: 10, paddingTop: 10 }}>
+          <img classname="img1" src={logo1} />
         </div>
-        <div  style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 50 }}>
-          <img  classname="img1"src={logo2} />
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 50 }}>
+          <img classname="img1" src={logo2} />
         </div>
       </div>
 
-      <form 
+      <form
         onSubmit={(e) => onSubmit(e)}
         style={{ maxWidth: "800px", marginLeft: "9rem" }}
       >

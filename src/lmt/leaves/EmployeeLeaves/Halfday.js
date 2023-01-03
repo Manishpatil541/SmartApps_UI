@@ -107,7 +107,34 @@ console.log(options.leave_type)
       comment: "",
     },
     onSubmit: (values) => {
-      console.log(values)
+      const isOnHoliday = holidayDate.some(date => date === newDate);
+
+    let isvalid = true;
+    if (validateForm()) {
+      if (isOnHoliday) {
+        toast.showError("select other day because you are choosing holiday date")
+      }
+      else if (isvalid) {
+        const data = {
+          leave_type: formik.values.type,
+          from_date: newDate,
+          to_date: newDate,
+          comment: formik.values.comment,
+          leave: HalfLeave,
+        };
+        leaveService
+          .postLeaveDetails(data)
+          .then((_) => {
+            setOpen("");
+            refresh();
+            formik.resetForm();
+            toast.showSuccess("Halfday Leave Applied Succssfully");
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      }
+    }
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
@@ -187,34 +214,7 @@ console.log(options.leave_type)
   const handleSubmit = () => {
     formik.handleSubmit();
 
-    const isOnHoliday = holidayDate.some(date => date === newDate);
-
-    let isvalid = true;
-    if (validateForm()) {
-      if (isOnHoliday) {
-        toast.showError("select other day because you are choosing holiday date")
-      }
-      else if (isvalid) {
-        const data = {
-          leave_type: formik.values.type,
-          from_date: newDate,
-          to_date: newDate,
-          comment: formik.values.comment,
-          leave: HalfLeave,
-        };
-        leaveService
-          .postLeaveDetails(data)
-          .then((_) => {
-            setOpen("");
-            refresh();
-            formik.resetForm();
-            toast.showSuccess("Halfday Leave Applied Succssfully");
-          })
-          .catch((err) => {
-            console.error(err);
-          });
-      }
-    }
+    
   };
   const displayErrorDayname = () => {
     toast.current.show({

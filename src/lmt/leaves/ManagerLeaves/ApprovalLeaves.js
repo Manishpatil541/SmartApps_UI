@@ -316,6 +316,7 @@ function Approvalleave({ user }) {
               }}
               size="small"
               onChange={(e) => setcomment(e.target.value)}
+              onKeyDown={e=>e.stopPropagation()}
             />
           );
         }

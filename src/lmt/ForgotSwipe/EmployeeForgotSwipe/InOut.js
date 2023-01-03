@@ -63,7 +63,23 @@ export default function InOuttime({ refresh }) {
       comment: ""
     },
     onSubmit: (values) => {
-      console.log(values)
+      const data = {
+        intime: formik.values.intime,
+        outtime: formik.values.intime,
+        swipe_type: swipe_type,
+        user_comment: formik.values.comment
+      };
+      forgotSwipeSevice
+        .postInOuttime(data)
+        .then(_ => {
+          setOpen("");
+          refresh();
+          formik.resetForm();
+          toast.showSuccess("In and Out Applied Succssfully");
+        })
+        .catch(err => {
+          console.error(err);
+        });
     },
     validationSchema: Yup.object({
       intime: Yup.string().required("InTime   is required").nullable(true),
@@ -81,23 +97,7 @@ export default function InOuttime({ refresh }) {
 
   const onSubmitHandle = () => {
     formik.handleSubmit()
-    const data = {
-      intime: formik.values.intime,
-      outtime: formik.values.intime,
-      swipe_type: swipe_type,
-      user_comment: formik.values.comment
-    };
-    forgotSwipeSevice
-      .postInOuttime(data)
-      .then(_ => {
-        setOpen("");
-        refresh();
-        formik.resetForm();
-        toast.showSuccess("In and Out Applied Succssfully");
-      })
-      .catch(err => {
-        console.error(err);
-      });
+     
 
   };
   const handleClickClose = () => {

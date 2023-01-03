@@ -17,10 +17,10 @@ import {
 } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-
 import styles from "../ManagerForgotswipe.module.css"
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import moment from "moment";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -30,8 +30,6 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
     padding: theme.spacing(1)
   }
 }));
-
-
 
 const BootstrapDialogTitle = props => {
   const { children, onClose, ...other } = props;
@@ -75,7 +73,27 @@ export default function InTime({ refresh }) {
       comment: ""
     },
     onSubmit: (values) => {
-      console.log(values)
+      if (isAlreadyApplied) {
+        toast.showError("Already applied on this date")
+      }
+      else {
+        const data = {
+          intime: formik.values.intime,
+          swipe_type: swipe_type,
+          user_comment: formik.values.comment
+        };
+        forgotSwipeSevice
+          .postIntime(data)
+          .then(_ => {
+            setOpen("");
+            refresh();
+            formik.resetForm();
+            toast.showSuccess("In Time Applied Succssfully");
+          })
+          .catch(err => {
+            console.error(err);
+          });
+      }
     },
     validationSchema: Yup.object({
       intime: Yup.string().required("InTime   is required").nullable(true),
@@ -89,7 +107,7 @@ export default function InTime({ refresh }) {
 
   function getList() {
     forgotSwipeSevice
-      .getfotgotswipe()
+      .getfotgotswipe("api/forget_swipe/Forget_swipe/")
       .then(res => setForgotswipe(res))
       .catch(err => console.error(err));
   }
@@ -99,35 +117,20 @@ export default function InTime({ refresh }) {
   const handleClose = () => {
     setOpen(false);
   };
-  const onSubmitHandle = () => {
-    formik.handleSubmit()
-    const data = {
-      intime: formik.values.intime,
-      swipe_type: swipe_type,
-      user_comment: formik.values.comment
-    };
-    forgotSwipeSevice
-      .postIntime(data)
-      .then(_ => {
-        setOpen("");
-        refresh();
-        formik.resetForm();
-        toast.showSuccess("In Time Applied Succssfully");
-      })
-      .catch(err => {
-        console.error(err);
-      });
-
-  };
   const handleClickClose = () => {
     setOpen(false);
   };
 
+  const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
+  const isAlreadyApplied = forgotSwipe.some(date => date.intime === dateConvert)
 
+  const onSubmitHandle = () => {
+    formik.handleSubmit();
+  }
 
   return (
     <div>
-      <Button onClick={handleClickOpen}   variant="contained" style={{whiteSpace:"nowrap",width:"120px"}}>IN-TIME</Button>
+      <Button onClick={handleClickOpen} variant="contained" style={{ whiteSpace: "nowrap", width: "120px" }}>IN-TIME</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
@@ -163,10 +166,10 @@ export default function InTime({ refresh }) {
                 }
                 renderInput={params => <TextField size="small" {...params} />}
               />
-              {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
-                {formik.errors.intime}</p> : null}
-            </LocalizationProvider>
 
+            </LocalizationProvider>
+            {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
+              {formik.errors.intime}</p> : null}
             <Typography>COMMENT</Typography>
             <TextareaAutosize
               minRows={3}

@@ -29,29 +29,28 @@ function LeaveHistory({ user }) {
     getList();
   }, [])
 
-
   const cancelLeaveStatus = (id) => {
     leaveService.CancelLeavesHistory(id, "cancel_leave").then((_) => {
       toast.showError("Cancelled");
       getList();
     });
   };
-  const data = leaveHistory.map((values, index) => {
+  const data = leaveHistory.map(values => {
     return {
       ...values,
-      SL_NO: index + 1,
+      date: values.from_date.concat(" " + "to" + " " + values.to_date)
     }
   })
 
   const columns = [
     {
-      field: "SL_NO",
-      width: 170,
+      field: "date",
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"SL.NO"}</strong>
+        <strong className={classes.tablehead}>{"Date"}</strong>
       ),
     },
     {
@@ -62,26 +61,6 @@ function LeaveHistory({ user }) {
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Leave"}</strong>
-      ),
-    },
-    {
-      field: "from_date",
-      width: 200,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"From Date"}</strong>
-      ),
-    },
-    {
-      field: "to_date",
-      width: 230,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"To Date"}</strong>
       ),
     },
     {
@@ -104,7 +83,16 @@ function LeaveHistory({ user }) {
         <strong className={classes.tablehead}>{"Total Leaves"}</strong>
       ),
     },
-
+    {
+      field: "approve_or_reject_by",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Approved/Rejected By"}</strong>
+      ),
+    },
     {
       field: "leave_status",
       width: 210,
@@ -190,7 +178,7 @@ function LeaveHistory({ user }) {
   return (
     <>
       <Fullday refresh={getList} />
-      <div style={{ position: "relative", left: "190px", bottom: "37px ",display:"inline-block" }}>
+      <div style={{ position: "relative", left: "190px", bottom: "37px ", display: "inline-block" }}>
         <HalfDay refresh={getList} />
       </div>
       <Box
