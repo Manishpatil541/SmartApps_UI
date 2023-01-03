@@ -58,7 +58,7 @@ function ClosedProjects() {
                         <TableCell sx={{ fontWeight: "600" }}>HardWare Requirement</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Resource type</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Location</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Type pf project</TableCell>
+                        <TableCell sx={{ fontWeight: "600" }}>Type of project</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Start date</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Estimated hours</TableCell>
                         

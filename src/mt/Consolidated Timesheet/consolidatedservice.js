@@ -2,11 +2,16 @@ import axios from "../../axiosInstance";
 
 export default class HRService {
 
-  getHrDetails = data => {
-    return axios.get("/api/timesheet/consolidated-timesheet/", data).then(res => {
-      return res.data;
-    });
+  // getHrDetails = data => {
+  //   return axios.get("/api/timesheet/consolidated-timesheet/", data).then(res => {
+  //     return res.data;
+  //   });
+  // };
+
+  getHrDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
   };
+
 
   getLeaveOptions = () => {
     return axios
@@ -38,37 +43,6 @@ export default class HRService {
     });
   };
 
-  getHolidayDetails = (params) => {
-    return axios.get(`${params}`).then((res) => res.data);
-  };
-
-  postHolidayDetails = (data) => {
-    return axios.post("api/holiday/", data).then((res) => {
-      return res.data;
-    });
-  };
-
-  getHolidayOptions = () => {
-    return axios.options("api/holiday/").then((response) => {
-      return {
-        options: response.data.actions.POST,
-        default: response.data.default,
-      };
-    });
-  };
-
-  getEntryHours = (dates) => {
-    return axios
-      .get(`api/timesheet/excel/?entry_date__gte=${dates[0]}&entry_date__lte=${dates[1]}/`)
-      .then((res) => res.data);
-  };
-
-  //   getLeaveReport = data => {
-  //     return axios.get("/api/leave_application/leave-report/", data).then(res => {
-  //       return res.data;
-  //     });
-  // };
-
   deleteHolidays = (id) => {
     return axios.delete(`/api/holiday/${id}/`)
   }
@@ -80,7 +54,14 @@ export default class HRService {
   };
 
 
-  getLeaveReport = (params) => {
+  getLeaveReportEL = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+
+  getLeaveReportCL = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+  getLeaveReportLOP = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
 
@@ -137,7 +118,9 @@ export default class HRService {
   getleaveAvailibity = (params) => {
     return axios.get(`${params}`).then((res) => res.data);
   };
-
+  getAssignLeave = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
   postAssignLeave = (data) => {
     return axios.post(`/api/leave_application/assign-leave/`, data).then((res) => {
       return res.data;

@@ -211,16 +211,16 @@ function Swipe({ user }) {
         alignItems="center"
 
       >
-        <Grid container direction="row"justifyContent="center"alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
+        <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <Intime refresh={getList} />
         </Grid>
-        <Grid  container direction="row" justifyContent="center"alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
+        <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <Outtime refresh={getList} />
         </Grid>
-        <Grid  container direction="row"justifyContent="center"alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
+        <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <InOuttime refresh={getList} />
         </Grid>
-        <Grid  container direction="row"justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
+        <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
           <ODD refresh={getList} />
         </Grid>
       </Grid>
@@ -231,7 +231,7 @@ function Swipe({ user }) {
           width: "90%",
           position: "relative",
           top: "90px",
-          left: "20px",
+          left: "80px",
           "& .super-app-theme--header": {
             backgroundColor: "#20ad96",
           },
@@ -247,8 +247,6 @@ function Swipe({ user }) {
 
         />
       </Box>
-
-
     </div>
   );
 }

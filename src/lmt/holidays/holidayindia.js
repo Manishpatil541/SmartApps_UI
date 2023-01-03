@@ -13,6 +13,7 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import LeaveService from "./holidayservice";
 import Grid from '@mui/material/Grid';
+import style from './holiday.module.css'
 
 const leaveService = new LeaveService();
 export default function Holiday() {
@@ -60,51 +61,39 @@ export default function Holiday() {
         justifyContent="center"
         alignItems="center"
       >
-    <Box
-      sx={{width: "90%",maxWidth: 600,boxShadow: "5px 10px 18px #888888"}}
-    >
       <TabContext value={value}>
-      <Grid
-        container
-        direction="column"
-        justifyContent="center"
-        alignItems="center"
-      >
         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <TabList onChange={handleChange} aria-label="lab API tabs example">
+          <TabList onChange={handleChange} aria-label="lab API tabs example" centered>
             <Tab label={currentyear} value="1" />
             <Tab label={previousyear} value="2" />
           </TabList>
         </Box>
-        </Grid>
+       
+        <Grid item
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
+      <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
         <TabPanel value="1">
-          <TableContainer component={Paper}>
+          <TableContainer>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     S.NO
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     Holiday
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     Date
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     Month
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     Day
                   </TableCell>
                 </TableRow>
@@ -132,34 +121,28 @@ export default function Holiday() {
             </Table>
           </TableContainer>
         </TabPanel>
+        </Box>
+        </Grid>
+
+        <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
         <TabPanel value="2">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     S.NO
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     Holiday
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     Date
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     Month
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                  >
+                  <TableCell align="center" className={style.table}>
                     Day
                   </TableCell>
                 </TableRow>
@@ -187,8 +170,9 @@ export default function Holiday() {
             </Table>
           </TableContainer>
         </TabPanel>
+        </Box>
       </TabContext>
-    </Box>
+    {/* </Box> */}
     </Grid>
   );
 }

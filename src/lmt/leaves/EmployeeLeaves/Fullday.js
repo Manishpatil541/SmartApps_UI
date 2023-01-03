@@ -21,6 +21,7 @@ import LeaveService from '../leaveservice';
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
+import { connect } from "react-redux";
 
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -61,31 +62,8 @@ BootstrapDialogTitle.propTypes = {
   onClose: PropTypes.func.isRequired,
 };
 
-const removeTimezoneOffset = (date) => {
-  var userTimezoneOffset = date.getTimezoneOffset() * 60000;
-  return new Date(date.getTime() + userTimezoneOffset);
-};
-
-const isNotValidDate = (
-  leaveHistoryFromDate,
-  leaveHistoryToDate,
-  formValueFromDate,
-  formValueToDate
-) => {
-  leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
-  leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
-
-  return !(
-    (formValueFromDate < leaveHistoryFromDate &&
-      formValueToDate < leaveHistoryFromDate) ||
-    (formValueFromDate > leaveHistoryToDate &&
-      formValueToDate > leaveHistoryToDate)
-  );
-};
-
-
 const leaveService = new LeaveService();
-export default function Fullday({ refresh }) {
+function Fullday({ refresh, user }) {
   const [open, setOpen] = useState(false);
   const [fullday, setFullday] = useState("Fullday_Leave");
   const toast = useContext(ToastContext);
@@ -104,7 +82,37 @@ export default function Fullday({ refresh }) {
       comment: "",
     },
     onSubmit: (values) => {
-      console.log(values)
+      const isOnHoliday = holidayDate.some(date => date === newDate);
+    const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate && date.to_date == newDate1)
+
+    if (isOnHoliday) {
+      toast.showError("select other day because you are choosing holiday date")
+    }
+    if (isAlreadyApplied) {
+      displayErrorAlreadyApplied();
+    }
+    else {
+      const data = {
+        leave_type: formik.values.type,
+        from_date: newDate,
+        to_date: newDate1,
+        comment: formik.values.comment,
+        leave: fullday,
+
+      };
+      console.log(data)
+      leaveService
+        .postLeaveDetails(data)
+        .then((_) => {
+          setOpen("");
+          refresh()
+          formik.resetForm();
+          toast.showSuccess("Fullday Leave Applied Succssfully");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
@@ -126,10 +134,11 @@ export default function Fullday({ refresh }) {
   }, []);
 
   useEffect(() => {
-    leaveService
-      .getLeaveDetails("api/leave_application/leave-availability/")
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
+    user &&
+      leaveService
+        .getLeaveDetails(`api/leave_application/leave-availability/?employee_name=${user.id}`)
+        .then((res) => setLeaveDetails(res))
+        .catch((err) => console.error(err));
   }, []);
 
   useEffect(() => {
@@ -138,7 +147,6 @@ export default function Fullday({ refresh }) {
       .then((res) => setHoliday(res))
       .catch((err) => console.error(err));
   }, []);
-
 
   const getOptions = () => {
     leaveService
@@ -153,92 +161,20 @@ export default function Fullday({ refresh }) {
     getOptions();
   }, []);
 
-
-  const validateForm = () => {
-    let isValid = true;
-    let errors = {};
-
-    if (
-      formik.values.fromDate &&
-      formik.values.toDate &&
-      formik.values.fromDate <= formik.values.toDate
-    ) {
-      const isNewDateNotValid = leaveHistory.some((leaveData) =>
-        isNotValidDate(
-          new Date(leaveData.from_date),
-          new Date(leaveData.to_date),
-          formik.values.fromDate,
-          formik.values.toDate
-        )
-      );
-      if (isNewDateNotValid) {
-        console.log(isNewDateNotValid);
-        isValid = false;
-        errors.formError = "Already applied leave on these dates";
-      }
-    }
-    return isValid;
-  };
-
   const holidayDate = holiday.map(holiday => {
     return holiday.date;
   });
 
- 
   const handleSubmit = () => {
     formik.handleSubmit();
-    const isOnHoliday = holidayDate.some(date => date === newDate);
-    const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate && date.to_date == newDate1)
-
-    let isvalid = true;
-    if (validateForm()) {
-
-      if (isOnHoliday) {
-        toast.showError("select other day because you are choosing holiday date")
-      }
-      if (isAlreadyApplied) {
-        displayErrorAlreadyApplied();
-
-      }
-
-      else if (isvalid) {
-        const data = {
-          leave_type: formik.values.type,
-          from_date: newDate,
-          to_date: newDate1,
-          comment: formik.values.comment,
-          leave: fullday,
-
-        };
-        console.log(data)
-        leaveService
-          .postLeaveDetails(data)
-          .then((_) => {
-            setOpen("");
-            refresh()
-            formik.resetForm();
-            toast.showSuccess("Fullday Leave Applied Succssfully");
-          
-           
-          })
-          .catch((err) => {
-            console.error(err);
-          });
-      }
-      else {
-        toast.showError('No leave balance')
-      }
-
-    };
+     
   }
 
   const displayErrorDayname = () => {
     toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
-
   }
   const displayErrorAlreadyApplied = () => {
     toast.current.show({ severity: 'error', summary: 'Already applied leave on these dates' });
-
   }
   const handleClickOpen = () => {
     setOpen(true);
@@ -416,3 +352,10 @@ export default function Fullday({ refresh }) {
   );
 }
 
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Fullday);

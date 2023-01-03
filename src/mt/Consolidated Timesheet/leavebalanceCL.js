@@ -15,6 +15,7 @@ import { Select } from "@mui/material";
 import { CSVLink } from "react-csv";
 import Box from "@mui/material/Box";
 import json from './jsondata.json'
+import Grid from '@mui/material/Grid';
 
 const leavebalanceCLService = new LeaveBalanceCLService();
 const initialValues = {
@@ -26,8 +27,9 @@ const initialValues = {
 
 function LeavebalanceCL() {
     const [formvalues,setFormValues]=useState(initialValues);
-    // const [leavedates, setLeaveDates] = React.useState([]);
-    const [leavedates, setLeaveDates] = React.useState([])
+    const [leavedates, setLeaveDates] = React.useState([]);
+    const [leaveBalance, setLeaveBalane] = React.useState([]);
+
     const [options, setOptions] = useState({
       work_zone: { choices: [] },
       employee_type: { choices: [] },
@@ -40,29 +42,40 @@ function LeavebalanceCL() {
         });
       };
 
-      // const getOptions = () => {
-      //   leavebalanceCLService
-      //     .getLeavebalanceOptions()
-      //     .then((data) => {
-      //       setOptions(data.options);
-      //     })
-      //     .catch((_) => "There was an error fetching data");
-      // };
+      const getOptions = () => {
+        leavebalanceCLService
+          .getLeavebalanceOptions()
+          .then((data) => {
+            setOptions(data.options);
+          })
+          .catch((_) => "There was an error fetching data");
+      };
     
-      // useEffect(() => {
-      //   getOptions();
-      // }, []);
-
       useEffect(() => {
-        setLeaveDates(json.CL);
+        getOptions();
       }, []);
 
-      // useEffect(() => {
-      //     leavebalanceCLService
-      //     .getLeaveReport(`api/leave_application/leave-report/EL//?work_zone=${formvalues.location}&employee_type=${formvalues.employeetype}`)
-      //     .then((res) => setLeaveDates(res))
-      //     .catch((err) => console.log(err));
-      // }, [formvalues.location,formvalues.employeetype]);
+      useEffect(() => {
+          leavebalanceCLService
+          .getLeaveReportCL(`api/leave_application/leave-report/EL/?work_zone=${formvalues.location}&employee_type=${formvalues.employeetype}&employee_name01__leave_type=2`)
+          .then((res) => setLeaveDates(res))
+          .catch((err) => console.log(err));
+      }, [formvalues.location,formvalues.employeetype]);
+
+      useEffect(() => {
+        leavebalanceCLService
+          .getLeaveReportEL(`api/leave_application/leave-report/EL/?work_zone=&employee_type=&employee_name01__leave_type=2`)
+          .then((res) => setLeaveBalane(res))
+          .catch((err) => console.log(err));
+      }, [])
+
+      const unique = leaveBalance.filter((obj, index) => {
+        return index === leaveBalance.findIndex(o => obj.id === o.id);
+      });
+      // let leaves = leavedates.filter((data, i) => i === 0)
+      const leaves = leavedates.filter((obj, index) => {
+        return index === leavedates.findIndex(o => obj.id === o.id);
+      });
 
       const headers = [
         { label: "Employee Id", key: "username" },
@@ -88,19 +101,28 @@ function LeavebalanceCL() {
       ];
       
       const csvReport = {
-        data: leavedates,
+        data: unique,
         headers: headers,
         filename: 'LeaveBalanceCL.csv'
       };
+      let d = new Date();
+      let currentyear = d.getFullYear();
+      let comingyear = currentyear + 1;
 
   return (
     <div>
-      <label className={styles.label}>
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
+      <label>
         <b>Select Location:</b>
       </label>
       <FormControl
-        className={styles.form}
-        sx={{ minWidth: 170, m: 1 }}
+        // className={styles.form}
+        sx={{ minWidth: 170 }}
         size="small"
       >
         <Select
@@ -116,14 +138,21 @@ function LeavebalanceCL() {
           ))}
         </Select>
       </FormControl>
-      <br />
+      </Grid>
+      {/* <br /> */}
 
-      <label className={styles.labels}>
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
+      <label >
         <b>Employee Type:</b>
       </label>
       <FormControl
-        className={styles.forms}
-        sx={{ minWidth: 170, m: 1 }}
+        // className={styles.forms}
+        sx={{ minWidth: 170,mt: 2}}
         size="small"
       >
         <Select
@@ -139,21 +168,31 @@ function LeavebalanceCL() {
           ))}
         </Select>
       </FormControl>
+     </Grid>
 
+     <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
       <CSVLink {...csvReport}><Button
-        sx={{position:'relative',top:'17px',right:'110px'}}
+        sx={{mt:2}}
         variant="contained"
         color="primary">Export</Button>
         </CSVLink>
+        </Grid>
 
+        <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
         <Box
         sx={{
-          width: "90%",
-          maxWidth: 1400,
-          position: "relative",
-          left:'200px',
-          // top: "50px",
-          boxShadow: "5px 10px 18px #888888",
+          width: "80%",
+          mt:1,
         }}
       >
         <TableContainer component={Paper}>
@@ -182,13 +221,7 @@ function LeavebalanceCL() {
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  Location
-                </TableCell>
-                <TableCell
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
-                >
-                  Employee Type
+                  Designation
                 </TableCell>
                 <TableCell
                   align="center"
@@ -206,73 +239,73 @@ function LeavebalanceCL() {
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  April-2022
+                  April-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  May-2022
+                  May-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  June-2022
+                  June-{currentyear}
+                </TableCell>  
+                <TableCell className={styles.vertical}
+                  align="center"
+                  sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
+                >
+                  July-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  July-2022
+                  August-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  Aug-2022
+                  September-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  Sep-2022
+                  October-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  Oct-2022
+                  November-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  Nov-2022
+                  December-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  Dec-2022
+                  January-{comingyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  Jan-2023
-                </TableCell>
-                <TableCell className={styles.vertical}
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
-                >
-                  Feb-2023
+                  February-{comingyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px" ,padding:0,borderLeft:'1px solid black'}}
                 >
-                  Mar-2023
+                  March-{comingyear}
                 </TableCell>
                 <TableCell 
                   align="center"
@@ -280,12 +313,10 @@ function LeavebalanceCL() {
                 >
                   CL Total Leave
                 </TableCell>
-                
-
               </TableRow>
             </TableHead>
             <TableBody>
-              {leavedates.map((balancereport,index)=>{
+              {leaves.map((balancereport,index)=>{
                 return (
                   <TableRow >
                     <TableCell align="center" className={styles.tablecell}>{index+1}</TableCell>
@@ -295,11 +326,8 @@ function LeavebalanceCL() {
                     <TableCell align="center" className={styles.tablecell}>
                       {balancereport.username}
                     </TableCell>
-                    <TableCell align="center" className={styles.tablecell} >
-                      {balancereport.work_zone}
-                    </TableCell>
                     <TableCell align="center" className={styles.tablecell}>
-                      {balancereport.employee_type}
+                      {balancereport.designation}
                     </TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.gender}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>
@@ -317,7 +345,7 @@ function LeavebalanceCL() {
                     <TableCell align="center" className={styles.tablecell}>{balancereport.January?balancereport.January:0}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.February?balancereport.February:0}</TableCell>
                     <TableCell align="center" className={styles.tablecell}>{balancereport.March?balancereport.March:0}</TableCell>
-                    <TableCell align="center" className={styles.tablecell}>{balancereport.CL_total_leave}</TableCell>
+                    <TableCell align="center" className={styles.tablecell}>{balancereport.El_EL_CF}</TableCell>
                   </TableRow>
                 );
                   })}
@@ -326,6 +354,7 @@ function LeavebalanceCL() {
           </Table>
         </TableContainer>
       </Box>
+      </Grid>
       </div>
   )
 }

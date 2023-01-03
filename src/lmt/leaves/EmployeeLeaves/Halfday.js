@@ -99,7 +99,7 @@ export default function HalfDay({ refresh }) {
   const { getLeaveDetails: refreshLeaveDetails } =
     useContext(LeaveContext);
 
-
+console.log(options.leave_type)
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -107,7 +107,34 @@ export default function HalfDay({ refresh }) {
       comment: "",
     },
     onSubmit: (values) => {
-      console.log(values)
+      const isOnHoliday = holidayDate.some(date => date === newDate);
+
+    let isvalid = true;
+    if (validateForm()) {
+      if (isOnHoliday) {
+        toast.showError("select other day because you are choosing holiday date")
+      }
+      else if (isvalid) {
+        const data = {
+          leave_type: formik.values.type,
+          from_date: newDate,
+          to_date: newDate,
+          comment: formik.values.comment,
+          leave: HalfLeave,
+        };
+        leaveService
+          .postLeaveDetails(data)
+          .then((_) => {
+            setOpen("");
+            refresh();
+            formik.resetForm();
+            toast.showSuccess("Halfday Leave Applied Succssfully");
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      }
+    }
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
@@ -187,34 +214,7 @@ export default function HalfDay({ refresh }) {
   const handleSubmit = () => {
     formik.handleSubmit();
 
-    const isOnHoliday = holidayDate.some(date => date === newDate);
-
-    let isvalid = true;
-    if (validateForm()) {
-      if (isOnHoliday) {
-        toast.showError("select other day because you are choosing holiday date")
-      }
-      else if (isvalid) {
-        const data = {
-          leave_type: formik.values.type,
-          from_date: newDate,
-          to_date: newDate,
-          comment: formik.values.comment,
-          leave: HalfLeave,
-        };
-        leaveService
-          .postLeaveDetails(data)
-          .then((_) => {
-            setOpen("");
-            refresh();
-            formik.resetForm();
-            toast.showSuccess("Halfday Leave Applied Succssfully");
-          })
-          .catch((err) => {
-            console.error(err);
-          });
-      }
-    }
+    
   };
   const displayErrorDayname = () => {
     toast.current.show({
@@ -230,6 +230,8 @@ export default function HalfDay({ refresh }) {
   const handleClickClose = () => {
     setOpen(false);
   };
+
+  const filterdLocation = options.leave_type.choices.filter((location) => location.value !== "LOP")
 
   return (
     <div>
@@ -290,7 +292,7 @@ export default function HalfDay({ refresh }) {
               onChange={formik.handleChange}
               required
             >
-              {options.leave_type.choices.map((name) => (
+              {filterdLocation.map((name) => (
                 <MenuItem key={name.value} value={name.value}>
                   {name.display_name}
                 </MenuItem>

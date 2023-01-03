@@ -54,8 +54,6 @@ export default function Payslip_Lastyear() {
         direction="column"
         justifyContent="center"
         alignItems="center"
-        paddingLeft={30}
-        paddingRight={30}
       >
         <TableContainer>
           <Table aria-label="simple table">

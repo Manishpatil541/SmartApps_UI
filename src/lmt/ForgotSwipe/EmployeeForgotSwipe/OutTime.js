@@ -63,7 +63,23 @@ export default function Outtime({ refresh }) {
       comment: ""
     },
     onSubmit: (values) => {
-      console.log(values)
+      const data = {
+        outtime: formik.values.outtime,
+        swipe_type: swipe_type,
+        user_comment: formik.values.comment
+      };
+      forgotSwipeSevice
+        .postOuttime(data)
+        .then(_ => {
+          setOpen("");
+          refresh();
+          formik.resetForm()
+          toast.showSuccess("Out Time Applied Succssfully");
+        })
+        .catch(err => {
+          console.error(err);
+        });
+  
     },
     validationSchema: Yup.object({
       outtime: Yup.string().required("Out Time   is required").nullable(true),
@@ -80,23 +96,7 @@ export default function Outtime({ refresh }) {
 
   const onSubmitHandle = () => {
     formik.handleSubmit()
-    const data = {
-      outtime: formik.values.outtime,
-      swipe_type: swipe_type,
-      user_comment: formik.values.comment
-    };
-    forgotSwipeSevice
-      .postOuttime(data)
-      .then(_ => {
-        setOpen("");
-        refresh();
-        formik.resetForm()
-        toast.showSuccess("Out Time Applied Succssfully");
-      })
-      .catch(err => {
-        console.error(err);
-      });
-
+     
   };
   const handleClickClose = () => {
     setOpen(false);

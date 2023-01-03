@@ -104,22 +104,31 @@ function ConvetEmployeeLocation() {
 
             <Grid
                 container
-                direction="column"
+                direction="row"
                 justifyContent="center"
                 alignItems="center"
-            > <Grid item>
+            > 
+            <Grid 
+               container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <Autocomplete
                         disablePortal
                         options={names}
                         value={selectedEmployee}
                         onChange={(event, value) => setSeletedEmployee(value)}
-                        sx={{ width: 300, position: "relative", top: "20px" }}
+                        sx={{ width: 300}}
                         renderInput={(params) => <TextField   {...params} label="Search Employee" />}
                     />
 
                 </Grid>
-                <Grid item sx={{ mt: 4, minWidth: 300 }} >
-                    <FormControl fullWidth >
+                <Grid sx={{ mt: 2, }}
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center" >
+                    <FormControl fullWidth sx={{ maxWidth: 300}} >
                         <InputLabel>Select Location</InputLabel>
                         <Select value={formik.values.location} onBlur={formik.handleBlur}
                             onChange={formik.handleChange} name="location" label="Select Location">
@@ -134,8 +143,12 @@ function ConvetEmployeeLocation() {
                         {formik.errors.location}</p> : null}
                 </Grid>
 
-                <Grid item sx={{ mt: 2, minWidth: 300 }} >
-                    <FormControl fullWidth >
+                <Grid sx={{ mt: 2 }} 
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
+                    <FormControl fullWidth sx={{ maxWidth: 300}}>
                         <InputLabel>Employee Type</InputLabel>
                         <Select onBlur={formik.handleBlur} value={formik.values.employeeType} onChange={formik.handleChange} name="employeeType" label="employeeType">
                             {options.employee_type.choices.map((name) => (
@@ -148,7 +161,11 @@ function ConvetEmployeeLocation() {
                     {formik.touched.employeeType && formik.errors.employeeType ? <p style={{ color: "red" }}>
                         {formik.errors.employeeType}</p> : null}
                 </Grid>
-                <Grid item sx={{ mt: 2 }}>
+                <Grid sx={{ mt: 2 }}
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DesktopDatePicker label="Relieve Date" disableFuture
                             value={formik.values.relieve_date}
@@ -160,7 +177,11 @@ function ConvetEmployeeLocation() {
                     {formik.touched.relieve_date && formik.errors.relieve_date ? <p style={{ color: "red" }}>
                         {formik.errors.relieve_date}</p> : null}
                 </Grid>
-                <Grid item sx={{ mt: 2 }} >
+                <Grid item sx={{ mt: 2 }}
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center" >
                     <LocalizationProvider dateAdapter={AdapterDateFns}  >
                         <DesktopDatePicker label="Joining Date"
                             disableFuture
@@ -176,7 +197,11 @@ function ConvetEmployeeLocation() {
                         {formik.errors.date_of_joining_other_location}</p> : null}
                 </Grid>
                 <Toast ref={toast} />
-                <Grid item sx={{ mt: 4 }} >
+                <Grid item sx={{ mt: 4 }} 
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center">
                     <Button variant='contained' onClick={formSubmit}>Convert</Button>
                 </Grid>
             </Grid>

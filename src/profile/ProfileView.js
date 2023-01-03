@@ -122,7 +122,7 @@ const ProfileDetail = ({ user }) => {
   const start = (
     <div>
       <Link className="nav-bar-link" to="/">
-        SMART LMT
+        Home Page
       </Link>
     </div>
   );

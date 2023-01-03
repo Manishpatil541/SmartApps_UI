@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from 'react';
-import { Card } from '@mui/material';
+import { Card, Grid } from '@mui/material';
 import Box from '@mui/material/Box';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
@@ -92,9 +92,22 @@ function ConfirmTrainee() {
     }
 
     return (
-        <div style={{margin:"20px" } } className="top_menu">
-            <label style={{ top: '15px', position: 'relative', left: '10px' }}><b>Select Location:</b></label>
-            <FormControl sx={{ m: 1, minWidth: 170, position: 'relative', left: '7px' }} size="small">
+        <div>
+            <Grid
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+            >
+            <Card sx={{mt:4, boxShadow: '5px 10px 18px #888888',padding:4 }}>
+            <Grid
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+            >
+            <label ><b>Select Location:</b></label>
+            <FormControl sx={{ minWidth: 170 }} size="small">
                 <Select name="location" value={formValues.location} onChange={handleFormValues}>
                     {options.work_zone.choices.map((name) => (
                         <MenuItem key={name.value} value={name.display_name}>
@@ -102,9 +115,17 @@ function ConfirmTrainee() {
                         </MenuItem>
                     ))}
                 </Select>
-            </FormControl><br />
-            <label style={{ top: '15px', position: 'relative' }}><b>Employee Name:</b></label>
-            <FormControl sx={{ m: 1, minWidth: 170, }} size="small">
+            </FormControl>
+            </Grid><br />
+
+            <Grid sx={{}}
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+            >
+            <label><b>Employee Name:</b></label>
+            <FormControl sx={{  minWidth: 170 }} size="small">
                 <Select name="employeeName" value={formValues.employeeName} onChange={handleFormValues}>
                     {result.map((name) => (
                         <MenuItem key={name.value} value={name.username}>
@@ -112,9 +133,17 @@ function ConfirmTrainee() {
                         </MenuItem>
                     ))}
                 </Select>
-            </FormControl><br />
-            <label style={{ top: '15px', position: 'relative', left: '30px' }}><b>Designation:</b></label>
-            <FormControl sx={{ m: 1, minWidth: 170, position: 'relative', left: '30px' }} size="small">
+            </FormControl>
+            </Grid><br/>
+
+            <Grid sx={{ml:1.7}}
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+            >
+            <label><b>Designation:</b></label>
+            <FormControl sx={{ minWidth: 170}} size="small">
                 <Select name="desig" value={formValues.desig} onChange={handleFormValues}>
                     {options.designation.choices.map((name) => (
                         <MenuItem key={name.value} value={name.display_name}>
@@ -122,19 +151,38 @@ function ConfirmTrainee() {
                         </MenuItem>
                     ))}
                 </Select>
-            </FormControl><br />
-            <label style={{ top: '5px', position: 'relative', left: '38px' }}><b>From Date:</b></label>
+            </FormControl>
+            </Grid><br />
+
+            <Grid sx={{ml:2.4}}
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+            >
+            <label><b>From Date:</b></label>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                     value={formValues.date}
                     onChange={(value) => handleFormValues({ target: { name: "date", value: value } })}
                     renderInput={(params) => (
-                        <TextField size="small" sx={{ width: "170px", position: 'relative', left: '50px' }} {...params} />
+                        <TextField size="small" sx={{ width: "170px"}} {...params} />
                     )}
                 />
             </LocalizationProvider>
+            </Grid>
             <Toast ref={toast} />
-            <Button onClick={handleSubmit} variant="contained" style={{ position: "relative", top: "20px", left: "110px" }}>Confirm Trainee</Button>
+
+            <Grid sx={{mt:1.7}}
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+            >
+            <Button onClick={handleSubmit} variant="contained">Confirm Trainee</Button>
+            </Grid>
+            </Card>
+            </Grid>
         </div>
     );
 }
