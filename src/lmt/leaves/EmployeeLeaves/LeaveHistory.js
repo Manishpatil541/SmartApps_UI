@@ -12,6 +12,7 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { Chip } from "@mui/material";
 import classes from "../../home/Home.module.css"
 import { connect } from "react-redux";
+import moment from "moment";
 
 const leaveService = new LeaveService();
 function LeaveHistory({ user }) {
@@ -36,9 +37,12 @@ function LeaveHistory({ user }) {
     });
   };
   const data = leaveHistory.map(values => {
+    const fromDate = moment(values.from_date).format("YYYY/MM/DD")
+    const toDate = moment(values.from_date).format("YYYY/MM/DD")
     return {
       ...values,
-      date: values.from_date.concat(" " + "to" + " " + values.to_date)
+      date: fromDate.concat(" " + "to" + " " + toDate)
+
     }
   })
 

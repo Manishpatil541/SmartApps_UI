@@ -1,20 +1,14 @@
 import React, { useState, useEffect, useContext } from "react";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { GridToolbarQuickFilter, GridToolbarContainer } from "@mui/x-data-grid";
-import DeleteIcon from "@mui/icons-material/Delete";
-import IconButton from "@mui/material/IconButton";
-import ClearIcon from "@mui/icons-material/Clear";
-import { TextField, Tooltip, Chip, Typography, FormControl, InputLabel, Select, MenuItem, Grid } from "@mui/material";
+import { TextField, Chip, FormControl, InputLabel, Select, MenuItem, Grid } from "@mui/material";
 import { Box, Button } from "@mui/material";
 import { ToastContext } from "../../../providers/ToastProvider";
-import { alpha, styled } from "@mui/material/styles";
-import { gridClasses } from "@mui/x-data-grid";
 import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import moment from "moment";
-import styles from "../../Compoff/ManagerCompoff.module.css";
+ 
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 const initialValues =
 {
@@ -62,27 +56,25 @@ function MforgotSwipehistory({ user }) {
   const id = a.map((d) => {
     return d.id;
   });
-  if(formValues.leaveType==="In And Out")
-  {
-    formValues.leaveType="In and Out"
+  if (formValues.leaveType === "In And Out") {
+    formValues.leaveType = "In and Out"
   }
-  const addingSymbol  = formValues.leaveType.replaceAll(" ","+");
+  const addingSymbol = formValues.leaveType.replaceAll(" ", "+");
 
   function getList() {
-    if (user.role ==="HR Admin" ||user.role ==="CEO") {
-    user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}`)
-      .then(res => setMangerforgotswipe(res))
-      .catch(err => console.error(err));
+    if (user.role === "HR Admin" || user.role === "CEO") {
+      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}&employee_name=${id}`)
+        .then(res => setMangerforgotswipe(res))
+        .catch(err => console.error(err));
     }
-    else
-    {
-      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}&employee_name__reports_to=${user.id}`)
-      .then(res => setMangerforgotswipe(res))
-      .catch(err => console.error(err)); 
+    else {
+      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+        .then(res => setMangerforgotswipe(res))
+        .catch(err => console.error(err));
     }
   }
 
-console.log(managerForgotswipe)
+   
   const [options, setOptions] = useState({
     swipe_type: { choices: [] },
   });
@@ -404,7 +396,7 @@ console.log(managerForgotswipe)
                     target: { name: "fromDate", value: value }
                   })
                 }
-                renderInput={params => <TextField style={{ position: "relative", bottom: "8px"  }}  {...params} />}
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px" }}  {...params} />}
               />
             </LocalizationProvider>
           </FormControl>
@@ -423,7 +415,7 @@ console.log(managerForgotswipe)
                     target: { name: "toDate", value: value }
                   })
                 }
-                renderInput={params => <TextField style={{ position: "relative", bottom: "8px" ,right:"2px"}}  {...params} />}
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px", right: "2px" }}  {...params} />}
               />
             </LocalizationProvider>
           </FormControl>

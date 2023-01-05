@@ -67,55 +67,55 @@ const ChangePassword = ({ change_password }) => {
       <Menubar style={{ padding: "20px" }} start={start} />
       {!hasError && (
         <div className="container mt-5">
-           
-           
-          <form onSubmit={(e) => onSubmit(e)}>
-          <div class="form-box_Changepassword">
-          <h1 style={{color:"black"}}>Change Your Password </h1>
-            <div className="form-group">
-              <input
-                className="form-control"
-                type="password"
-                placeholder="Current Password"
-                name="current_password"
-                value={current_password}
-                onChange={(e) => onChange(e)}
-                minLength="6"
-                required
-              />
-            </div>
-            <div className="form-group">
-              <input
-                className="form-control"
-                type="password"
-                placeholder="New Password"
-                name="new_password"
-                value={new_password}
-                onChange={(e) => onChange(e)}
-                minLength="6"
-                required
-              />
-            </div>
-            <div className="form-group">
-              <input
-                className="form-control"
-                type="password"
-                placeholder="Confirm New Password"
-                name="re_new_password"
-                value={re_new_password}
-                onChange={(e) => onChange(e)}
-                minLength="6"
-                required
-              />
-            </div>
 
-            <button
-              className="btn btn-primary"
-              type="submit"
-              onClick={getPassword}
-            >
-              Submit
-            </button>
+
+          <form onSubmit={(e) => onSubmit(e)}>
+            <div class="form-box_Changepassword">
+              <h1 style={{ color: "black" }}>Change Your Password </h1>
+              <div className="form-group">
+                <input
+                  className="form-control"
+                  type="password"
+                  placeholder="Current Password"
+                  name="current_password"
+                  value={current_password}
+                  onChange={(e) => onChange(e)}
+                  minLength="6"
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <input
+                  className="form-control"
+                  type="password"
+                  placeholder="New Password"
+                  name="new_password"
+                  value={new_password}
+                  onChange={(e) => onChange(e)}
+                  minLength="6"
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <input
+                  className="form-control"
+                  type="password"
+                  placeholder="Confirm New Password"
+                  name="re_new_password"
+                  value={re_new_password}
+                  onChange={(e) => onChange(e)}
+                  minLength="6"
+                  required
+                />
+              </div>
+
+              <button
+                className="btn btn-primary"
+                type="submit"
+                onClick={getPassword}
+              >
+                Submit
+              </button>
             </div>
           </form>
         </div>

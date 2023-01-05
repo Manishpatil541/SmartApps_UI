@@ -1,96 +1,7 @@
-import React, { useState, useEffect, useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { Chip } from "@mui/material";
 import MforgotSwipehistory from "./Swipehistory";
-import moment from "moment";
-import dayjs from "dayjs";
-import { ToastContext } from "../../../providers/ToastProvider";
-import ForgotSwipeSevice from "../ForgotSwipeSevice";
-import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
-import { TextField, Box, Chip, makeStyles, Select } from "@mui/material";
-import { MenuItem, InputLabel, FormControl, Button } from "@mui/material";
-import { Typography, Tooltip, IconButton, Link } from "@mui/material";
- 
- 
-const forgotSwipeSevice = new ForgotSwipeSevice();
+
 function MForgotSwipe() {
-  const [filteredData, setfilteredData] = useState([]);
-  const [Fromdate, setFromdate] = useState(null);
-  const [Todate, setTodate] = useState(null);
-  const [enable, setEnable] = useState(false);
-  const [mforgotswipe, setMforgotswipe] = useState([]);
-  const [SelectType, setSelectType] = useState("");
-  const [SelectEmp, setSelectEmp] = useState("");
-  const [Selectstatus, setStatus] = useState("");
-  const [manager_comment, setcomment] = useState("");
-  const [name, setName] = useState(null);
-  const [Approved, setApproved] = useState("Approved");
-  const [Rejeted, setRejected] = useState("Rejected");
-  const toast = useContext(ToastContext);
-  const [options, setOptions] = useState({
-    swipe_type: { choices: [] },
-    status: { choices: [] },
-    employee_name: { choices: [] }
-  });
-
-  let newDate = moment(Fromdate).format("YYYY-MM-DD");
-  let newDate1 = moment(Todate).format("YYYY-MM-DD");
-
-  const handleChange1 = newValue => {
-    setFromdate(newValue);
-  };
-  const handleChange2 = newValue => {
-    setTodate(newValue);
-  };
-
-  const getOptions = () => {
-    forgotSwipeSevice.getMforgotswipe()
-      .then(data => {
-        setOptions(data.options);
-      })
-      .catch(_ => "There was an error fetching data");
-  };
-
-  useEffect(() => {
-    getOptions();
-  }, []);
-
-  function getList() {
-    forgotSwipeSevice.getfotgotswipe()
-      .then(res => setMforgotswipe(res))
-      .catch(err => console.error(err));
-  }
-
-  useEffect(() => {
-    getList();
-  }, []);
-
-  const postManagercomment = id => {
-    const data = {
-      manager_comment: manager_comment,
-      status: Approved
-    };
-
-  
-    forgotSwipeSevice.patchManagercomment(id, data).then(_ => {
-      setcomment("");
-    });
-    toast.showSuccess("Approved Succssfull");
-  };
-  const postManagercomment1 = id => {
-    const data = {
-      manager_comment: manager_comment,
-      status: Rejeted
-    };
- 
-    forgotSwipeSevice.patchManagercomment(id, data).then(_ => {
-      setcomment("");
-    });
-    toast.showError("Rejected Succssfull");
-  };
- 
   return (
     <div>
       <Chip
@@ -101,14 +12,14 @@ function MForgotSwipe() {
           width: "240px",
           bottom: "40px",
           left: "30%",
-          top:"20px",
+          top: "20px",
           fontSize: "20px",
           fontWeight: "600",
-        
-        
+
+
         }}
       />
-    
+
       <div>
         <MforgotSwipehistory />
       </div>

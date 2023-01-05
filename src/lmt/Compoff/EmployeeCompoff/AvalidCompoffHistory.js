@@ -8,13 +8,14 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import { connect } from "react-redux";
+import moment from "moment";
 const compoffservice = new CompoffService();
- 
+
 
 
 function Availedcompoffhistory({ refreshTableData, user }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
- const  toast = useContext(ToastContext);
+  const toast = useContext(ToastContext);
   function getList() {
     user && compoffservice
       .getCompoffavaliedlDetails(`api/comp_off/availed_compff_history/?employee_name=${user.id}`)
@@ -28,6 +29,8 @@ function Availedcompoffhistory({ refreshTableData, user }) {
 
 
   const data = compOffDetails.map(compOffDetail => {
+   const fromDate =  moment(compOffDetail.from_date).format("YYYY/MM/DD")
+   const toDate =  moment(compOffDetail.from_date).format("YYYY/MM/DD")
     let d = new Date(compOffDetail.from_date);
     d.setMonth(d.getMonth() + 3);
     let cc = JSON.stringify(d);
@@ -38,7 +41,8 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     let total_leaves = Math.floor(totalseconds / (60 * 60 * 24)) + 1;
     return {
       ...compOffDetail,
-      total_leaves: total_leaves
+      total_leaves: total_leaves,
+      date: fromDate.concat(" " + "to" + " " +  toDate)
     };
   });
 
@@ -52,26 +56,11 @@ function Availedcompoffhistory({ refreshTableData, user }) {
   };
 
   const columns = [
+
     {
-      field: "id",
-      headerName: "ID",
-      width: 100,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-    },
-    {
-      field: "from_date",
-      headerName: "From Date",
-      width: 140,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-    },
-    {
-      field: "to_date",
-      headerName: "To Date",
-      width: 140,
+      field: "date",
+      headerName: "Date",
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -79,7 +68,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     {
       field: "leave_type",
       headerName: "Leave Type",
-      width: 160,
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -87,7 +76,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     {
       field: "total_leaves",
       headerName: "Total Leaves",
-      width: 200,
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -95,7 +84,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     {
       field: "level1_approve_or_reject_by",
       headerName: "Approve/Rejected By",
-      width: 210,
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -103,7 +92,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     {
       field: "level1_compoffc_status",
       headerName: "Compoff Status",
-      width: 200,
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -112,7 +101,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     {
       field: "comment",
       headerName: "Comments",
-      width: 200,
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -120,7 +109,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     {
       field: "Action",
       headerName: "Action",
-      width: 200,
+      width: 230,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -168,7 +157,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
         }
       }
     },
-     
+
   ];
 
   return (

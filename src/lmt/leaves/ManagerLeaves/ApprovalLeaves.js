@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import { TextField, Box, Button, InputLabel, Chip, Card, Grid } from "@mui/material";
+import { TextField, Box, Button, InputLabel, Chip, Grid } from "@mui/material";
 import LeaveService from "../leaveservice";
 import { ToastContext } from "../../../providers/ToastProvider";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
@@ -11,7 +11,7 @@ import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import moment from "moment";
-import styles from "../../Compoff/ManagerCompoff.module.css";
+ 
 const initialValues = {
   leaveType: "",
   fromDate: null,
@@ -58,9 +58,7 @@ function Approvalleave({ user }) {
     toDateConvert = "";
   }
 
-  console.log("user", user.role)
   
-  console.log("mleavedetails", mleavedetails)
   function getList() {
     if (user.role ==="HR Admin" ||user.role ==="CEO") {
       user &&
@@ -82,11 +80,20 @@ function Approvalleave({ user }) {
     }
   }
   useEffect(() => {
+    if (user.role ==="HR Admin" ||user.role ==="CEO") {
     user &&
       leaveService
         .getProfileDetails(`api/profile/`)
         .then((res) => setProfileDetails(res))
         .catch((err) => console.error(err));
+    }
+    else{
+      user &&
+      leaveService
+        .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
   }, []);
 
 
@@ -104,7 +111,7 @@ function Approvalleave({ user }) {
   }, [formValues]);
 
   useEffect(() => {
-    if (user.role === "CEO" || "HR Admin") {
+    if (user.role === "CEO" || user.role === "HR Admin") {
       user &&
         leaveService
           .getLeaveDetails(

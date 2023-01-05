@@ -26,7 +26,9 @@ function Applycompoffhistory({ user }) {
     getList();
   }, []);
 
-  const data = compOffDetails.map((compOffDetail,i) => {
+  const data = compOffDetails.map((compOffDetail, i) => {
+    const fromDate = moment(compOffDetail.from_date).format("YYYY/MM/DD")
+    const toDate = moment(compOffDetail.from_date).format("YYYY/MM/DD")
     const days = [
       "Sunday",
       "Monday",
@@ -53,7 +55,8 @@ function Applycompoffhistory({ user }) {
       ...compOffDetail,
       date_of_expiry: date_of_expiry,
       total_leaves: total_leaves,
-      id:i+1
+      date: fromDate.concat(" " + "to" + " " + toDate)
+
     };
   });
   const ApplyCompoffCancel = id => {
@@ -64,28 +67,16 @@ function Applycompoffhistory({ user }) {
   };
 
   const columns = [
+
     {
-      field: "id",
-      headerName: "SL_NO",
-      width: 100,
+      field: "date",
+      headerName: "Date",
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
     },
-    {
-      field: "from_date",
-      headerName: "From Date",
-      width: 140,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-    },
-    {
-      field: "to_date",
-      headerName: "To Date",
-      width: 140,
-      headerClassName: "super-app-theme--header",
-    },
+
     {
       field: "leave_type",
       headerName: "Leave Type",
@@ -120,16 +111,14 @@ function Applycompoffhistory({ user }) {
       renderCell: cellvalues => {
         const status_leave1 = cellvalues.row.level1_compoffc_status;
         const status_leave2 = cellvalues.row.level2_compoffc_status;
-        if(status_leave2==="Approved")
-        {
-          return <p style={{position:"relative",top:"10px"}}>Approved</p>;
-           
+        if (status_leave2 === "Approved") {
+          return <p style={{ position: "relative", top: "10px" }}>Approved</p>;
+
         }
-      else   if(status_leave1==="Approved")
-        {
-          return <p style={{position:"relative",top:"10px"}}>Pending</p>;
+        else if (status_leave1 === "Approved") {
+          return <p style={{ position: "relative", top: "10px" }}>Pending</p>;
         }
-       
+
       }
     },
     {
@@ -206,7 +195,7 @@ function Applycompoffhistory({ user }) {
             </>
           );
         }
-        
+
         if (compoffc_status === "Rejected") {
           return (
             <Chip
