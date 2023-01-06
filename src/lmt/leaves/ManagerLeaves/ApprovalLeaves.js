@@ -431,7 +431,7 @@ function Approvalleave({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ mt: 1, minWidth: 170 }}>
+          <FormControl sx={{ mt: 1, ml:2,minWidth: 170 }}>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -455,7 +455,7 @@ function Approvalleave({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ mt: 1, ml: 1, minWidth: 170 }}>
+          <FormControl sx={{ mt: 1, ml: 3, minWidth: 170 }}>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}

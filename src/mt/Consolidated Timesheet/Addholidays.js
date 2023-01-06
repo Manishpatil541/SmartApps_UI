@@ -127,8 +127,8 @@ function Addholiday({ user }) {
         alignItems="center"
       >
         {userRole === "CEO" ||
-        userRole === "HR Admin" ||
-        userRole === "Admin" ? (
+          userRole === "HR Admin" ||
+          userRole === "Admin" ? (
           <Card sx={{ mt: 2, boxShadow: "5px 10px 18px #888888", padding: 4 }}>
             <Box
               sx={{
@@ -231,8 +231,8 @@ function Addholiday({ user }) {
                     Location
                   </TableCell>
                   {userRole === "CEO" ||
-                  userRole === "HR Admin" ||
-                  userRole === "Admin" ? (
+                    userRole === "HR Admin" ||
+                    userRole === "Admin" ? (
                     <TableCell align="center" className={style.cell1}>
                       Select
                     </TableCell>
@@ -254,8 +254,8 @@ function Addholiday({ user }) {
                         {Leavedetail.location}
                       </TableCell>
                       {userRole === "CEO" ||
-                      userRole === "HR Admin" ||
-                      userRole === "Admin" ? (
+                        userRole === "HR Admin" ||
+                        userRole === "Admin" ? (
                         <TableCell align="center">
                           <Button
                             variant="outlined"

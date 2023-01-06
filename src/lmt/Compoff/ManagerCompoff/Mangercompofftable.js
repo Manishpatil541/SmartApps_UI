@@ -391,7 +391,7 @@ function Mangercompofftable({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ ml: 6, minWidth: 170, }}   >
+          <FormControl sx={{ ml: 4, minWidth: 170, }}   >
             <InputLabel>Status</InputLabel>
             <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px" }}>
               {options.level1_compoffc_status.choices.map((name) => (

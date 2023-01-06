@@ -402,7 +402,7 @@ function MforgotSwipehistory({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ mt: 1, ml: 0.5, minWidth: 130, }}   >
+          <FormControl sx={{ mt: 1, ml: 2, minWidth: 130, }}   >
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
