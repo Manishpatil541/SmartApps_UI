@@ -106,16 +106,18 @@ function Addholiday({ user }) {
       .catch((_) => "There was an error fetching data");
   };
 
+  const deleteHoliday = (id) => {
+    addholidayservice
+      .deleteHolidays(id)
+      .then(() => getList())
+      .catch((err) => console.error(err));
+  };
+
   useEffect(() => {
     getOptions();
     deleteHoliday();
   }, []);
 
-  const deleteRow = (id) => {
-    addholidayservice.deleteHolidays(id).then((_) => {
-      getList();
-    });
-  };
   return (
     <div>
       <Grid
@@ -258,7 +260,7 @@ function Addholiday({ user }) {
                           <Button
                             variant="outlined"
                             color="error"
-                            onClick={() => deleteRow(Leavedetail.id)}
+                            onClick={() => deleteHoliday(Leavedetail.id)}
                           >
                             Delete
                           </Button>

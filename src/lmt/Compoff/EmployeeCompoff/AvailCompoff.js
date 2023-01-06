@@ -93,49 +93,7 @@ export default function Availcompoff({ refreshTableData }) {
       type: "",
     },
     onSubmit: (values) => {
-      convertDate();
-      let isValid = true;
-
-      if (fromDateDay === "Saturday" || fromDateDay === "Sunday") {
-        displayErrorDayname();
-        isValid = false;
-      } else if (toDateDay === "Saturday" || toDateDay === "Sunday") {
-        displayErrorDayname();
-        isValid = false;
-      } else if (isOnHoliday) {
-        displayErrorHoliday();
-        isValid = false;
-      } else if (compoff) {
-        displayErrorCompoff();
-        isValid = false;
-      } else if (leavesavailable >= 1 && total_leavess <= leavesavailable) {
-        displayErrorCompoffAvailable();
-        isValid = false;
-      }
-
-      if (isValid) {
-        const data = {
-          leave_type: formik.values.type,
-          to_date: todate_format,
-          from_date: fromdate_fromat,
-          comment: formik.values.comments,
-          total_leaves: total_leavess,
-        };
-
-        compoffservice
-          .postAvail(data)
-          .then((_) => {
-            refreshTableData();
-            setOpen("");
-            formik.resetForm();
-            convertDate();
-            getList();
-            toast.showSuccess("CompOff Applied   Succssfully !!!!");
-          })
-          .catch((err) => {
-            console.error(err);
-          });
-      }
+      console.log(values);
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
@@ -187,10 +145,11 @@ export default function Availcompoff({ refreshTableData }) {
       .then((res) => setCompoffDetails(res))
       .catch((err) => console.error(err));
 
-    compOffDetails.map((compOffDetail) => {
-      leavesavailable =
-        compOffDetail.available_compoff - compOffDetail.requested_compoff;
-    });
+    compOffDetails &&
+      compOffDetails.map((compOffDetail) => {
+        leavesavailable =
+          compOffDetail.available_compoff - compOffDetail.requested_compoff;
+      });
   }
 
   function getListAvaliedCompof() {
@@ -209,16 +168,20 @@ export default function Availcompoff({ refreshTableData }) {
       .then((res) => setHolidays(res))
       .catch((err) => console.error(err));
   }, []);
-  const avaliedcompoff = compoffAvalied.map((compoffAvail) => {
-    return compoffAvail.from_date;
-  });
+  const avaliedcompoff =
+    compoffAvalied &&
+    compoffAvalied.map((compoffAvail) => {
+      return compoffAvail.from_date;
+    });
 
   const newDate = moment(formik.values.from_date).format("YYYY-MM-DD");
   const compoff = avaliedcompoff.some((date) => date === newDate);
 
-  const holidayDate = holidays.map((holiday) => {
-    return holiday.date;
-  });
+  const holidayDate =
+    holidays &&
+    holidays.map((holiday) => {
+      return holiday.date;
+    });
 
   const isOnHoliday = holidayDate.some((date) => date === newDate);
 
@@ -250,6 +213,49 @@ export default function Availcompoff({ refreshTableData }) {
   };
   const onSubmitHandle = () => {
     formik.handleSubmit();
+    convertDate();
+    let isValid = true;
+
+    if (fromDateDay === "Saturday" || fromDateDay === "Sunday") {
+      displayErrorDayname();
+      isValid = false;
+    } else if (toDateDay === "Saturday" || toDateDay === "Sunday") {
+      displayErrorDayname();
+      isValid = false;
+    } else if (isOnHoliday) {
+      displayErrorHoliday();
+      isValid = false;
+    } else if (compoff) {
+      displayErrorCompoff();
+      isValid = false;
+    } else if (leavesavailable >= 1 && total_leavess <= leavesavailable) {
+      displayErrorCompoffAvailable();
+      isValid = false;
+    }
+
+    if (isValid) {
+      const data = {
+        leave_type: formik.values.type,
+        to_date: todate_format,
+        from_date: fromdate_fromat,
+        comment: formik.values.comments,
+        total_leaves: total_leavess,
+      };
+
+      compoffservice
+        .postAvail(data)
+        .then((_) => {
+          refreshTableData();
+          setOpen("");
+          formik.resetForm();
+          convertDate();
+          getList();
+          toast.showSuccess("CompOff Applied   Succssfully !!!!");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
   };
 
   const getOptions = () => {
@@ -332,9 +338,10 @@ export default function Availcompoff({ refreshTableData }) {
                 onChange={formik.handleChange}
                 required
               >
-                {options.leave_type.choices.map((name) => (
-                  <MenuItem value={name.value}>{name.display_name}</MenuItem>
-                ))}
+                {options.leave_type.choices &&
+                  options.leave_type.choices.map((name) => (
+                    <MenuItem value={name.value}>{name.display_name}</MenuItem>
+                  ))}
               </Select>
               {formik.touched.type && formik.errors.type ? (
                 <p style={{ color: "red" }}>{formik.errors.type}</p>
