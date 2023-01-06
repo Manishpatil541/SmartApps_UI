@@ -62,7 +62,6 @@ function Policy({ user }) {
   }, [user]);
 
   let userRole = profileDetail.role;
-  console.log("userRole", userRole);
 
   useEffect(() => {
     getProfile();
@@ -126,8 +125,16 @@ function Policy({ user }) {
       .catch((err) => console.error(err));
   };
 
+  const deletePolicy = (id) => {
+    policyservice
+      .deletePolicy(id)
+      .then(() => getPolicyList())
+      .catch((err) => console.error(err));
+  };
+
   useEffect(() => {
     getPolicyList();
+    deletePolicy();
   }, []);
 
   const handleViewDoc = (filepath) => {
@@ -136,12 +143,6 @@ function Policy({ user }) {
   };
 
   const docs = [{ uri: selectedUri }];
-
-  const deleteRow = (id) => {
-    policyservice.deletePolicy(id);
-    toast.showSuccess("deleted");
-    getPolicyList();
-  };
 
   return (
     <div>
@@ -328,7 +329,7 @@ function Policy({ user }) {
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
                 >
-                  SL.NO
+                  SL.No
                 </TableCell>
                 <TableCell
                   align="center"
@@ -348,12 +349,16 @@ function Policy({ user }) {
                 >
                   View
                 </TableCell>
-                <TableCell
-                  align="center"
-                  sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
-                >
-                  Select
-                </TableCell>
+                {userRole === "CEO" ||
+                userRole === "HR Admin" ||
+                userRole === "Admin" ? (
+                  <TableCell
+                    align="center"
+                    sx={{ fontWeight: "600", color: "black", fontSize: "15px" }}
+                  >
+                    Action
+                  </TableCell>
+                ) : null}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -379,16 +384,20 @@ function Policy({ user }) {
                         View
                       </Button>
                     </TableCell>
-                    <TableCell align="center">
-                      <Button
-                        onClick={() => deleteRow(PolicyDetail.id)}
-                        // sx={{widows:200}}
-                        variant="contained"
-                        color="error"
-                      >
-                        Delete
-                      </Button>
-                    </TableCell>
+                    {userRole === "CEO" ||
+                    userRole === "HR Admin" ||
+                    userRole === "Admin" ? (
+                      <TableCell align="center">
+                        <Button
+                          onClick={() => deletePolicy(PolicyDetail.id)}
+                          // sx={{widows:200}}
+                          variant="contained"
+                          color="error"
+                        >
+                          Delete
+                        </Button>
+                      </TableCell>
+                    ) : null}
                     <Card
                       sx={{
                         boxShadow: "5px 10px 18px #888888",

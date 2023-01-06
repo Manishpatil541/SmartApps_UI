@@ -20,7 +20,7 @@ import Paper from "@mui/material/Paper";
 import { connect } from "react-redux";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import Grid from '@mui/material/Grid';
+import Grid from "@mui/material/Grid";
 import style from "../Consolidated.module.css";
 
 const addholidayservice = new HRService();
@@ -37,12 +37,11 @@ function Addholiday({ user }) {
     }
   }, [user]);
 
-  let userRole = profileDetail.role
+  let userRole = profileDetail.role;
 
   useEffect(() => {
     getProfile();
   }, [getProfile]);
-
 
   useEffect(() => {
     getList();
@@ -54,7 +53,6 @@ function Addholiday({ user }) {
       .catch((err) => console.error(err));
   }
 
-
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -62,7 +60,7 @@ function Addholiday({ user }) {
       holiday: "",
     },
     onSubmit: (values) => {
-      console.log(values)
+      console.log(values);
     },
     validationSchema: Yup.object({
       fromDate: Yup.string().required("From Date is required").nullable(true),
@@ -80,11 +78,11 @@ function Addholiday({ user }) {
 
   const onSubmitHandle = () => {
     formik.handleSubmit();
-    console.log(formik.touched)
+    console.log(formik.touched);
     const data = {
       date: newDate,
       holiday: formik.values.holiday,
-      location: formik.values.location ? formik.values.location : 0
+      location: formik.values.location ? formik.values.location : 0,
       // comment: comment,
     };
 
@@ -108,16 +106,18 @@ function Addholiday({ user }) {
       .catch((_) => "There was an error fetching data");
   };
 
+  const deleteHoliday = (id) => {
+    addholidayservice
+      .deleteHolidays(id)
+      .then(() => getList())
+      .catch((err) => console.error(err));
+  };
+
   useEffect(() => {
     getOptions();
+    deleteHoliday();
   }, []);
 
-  const deleteRow = (id) => {
-    addholidayservice.deleteHolidays(id)
-      .then((_) => {
-        getList();
-      })
-  }
   return (
     <div>
       <Grid
@@ -126,9 +126,10 @@ function Addholiday({ user }) {
         justifyContent="center"
         alignItems="center"
       >
-        {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-          <Card
-            sx={{ mt: 2, boxShadow: '5px 10px 18px #888888', padding: 4 }}>
+        {userRole === "CEO" ||
+        userRole === "HR Admin" ||
+        userRole === "Admin" ? (
+          <Card sx={{ mt: 2, boxShadow: "5px 10px 18px #888888", padding: 4 }}>
             <Box
               sx={{
                 "& > :not(style)": {
@@ -146,7 +147,7 @@ function Addholiday({ user }) {
                 alignItems="center"
               >
                 <Chip
-                  sx={{ fontSize: '20px', width: '340px', fontWeight: "600" }}
+                  sx={{ fontSize: "20px", width: "340px", fontWeight: "600" }}
                   label="Add holidays"
                   variant="outlined"
                 />
@@ -167,42 +168,15 @@ function Addholiday({ user }) {
                     })
                   }
                   onBlur={formik.handleBlur}
-                  renderInput={(params) => <TextField size="small" {...params} />}
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
                   required
                 />
               </LocalizationProvider>
-              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
-                {formik.errors.fromDate}</p> : null}
-
-              <TextField
-                label="holiday"
-                name="holiday"
-                value={formik.values.holiday}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.holiday && formik.errors.holiday ? <p style={{ color: "red" }}>
-                {formik.errors.holiday}</p> : null}
-
-              <Typography>Location</Typography>
-              <Select
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                name="location"
-                label="Location"
-                value={formik.values.location}
-                onChange={formik.handleChange}
-                required
-              >
-                {options.location.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
-              {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
-                {formik.errors.location}</p> : null}
+              {formik.touched.fromDate && formik.errors.fromDate ? (
+                <p style={{ color: "red" }}>{formik.errors.fromDate}</p>
+              ) : null}
 
               <div>
                 <Grid
@@ -217,7 +191,7 @@ function Addholiday({ user }) {
                     sx={{
                       backgroundColor: "#20ad96",
                       color: "white",
-                      
+
                       mt: 1,
                     }}
                   >
@@ -226,7 +200,10 @@ function Addholiday({ user }) {
                 </Grid>
               </div>
             </Box>
-          </Card> : ''}
+          </Card>
+        ) : (
+          ""
+        )}
       </Grid>
 
       <Grid
@@ -253,10 +230,15 @@ function Addholiday({ user }) {
                   <TableCell align="center" className={style.cell1}>
                     Location
                   </TableCell>
-                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                  {userRole === "CEO" ||
+                  userRole === "HR Admin" ||
+                  userRole === "Admin" ? (
                     <TableCell align="center" className={style.cell1}>
                       Select
-                    </TableCell> : ''}
+                    </TableCell>
+                  ) : (
+                    ""
+                  )}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -264,18 +246,28 @@ function Addholiday({ user }) {
                   return (
                     <TableRow>
                       <TableCell align="center">{index + 1}</TableCell>
-                      <TableCell align="center">{Leavedetail.holiday}</TableCell>
+                      <TableCell align="center">
+                        {Leavedetail.holiday}
+                      </TableCell>
                       <TableCell align="center">{Leavedetail.date}</TableCell>
-                      <TableCell align="center">{Leavedetail.location}</TableCell>
-                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                      <TableCell align="center">
+                        {Leavedetail.location}
+                      </TableCell>
+                      {userRole === "CEO" ||
+                      userRole === "HR Admin" ||
+                      userRole === "Admin" ? (
                         <TableCell align="center">
-                          <Button variant="outlined"
+                          <Button
+                            variant="outlined"
                             color="error"
-                            onClick={() => deleteRow(Leavedetail.id)}
+                            onClick={() => deleteHoliday(Leavedetail.id)}
                           >
                             Delete
                           </Button>
-                        </TableCell> : ''}
+                        </TableCell>
+                      ) : (
+                        ""
+                      )}
                     </TableRow>
                   );
                 })}
@@ -293,6 +285,3 @@ const mapStateToProps = (state) => {
   };
 };
 export default connect(mapStateToProps)(Addholiday);
-
-
-
