@@ -94,10 +94,11 @@ function Consolidated() {
         const leave_string_value = row[`${field}_leave_string`]
 
         const isHalfDay = leave_string_value === "Halfday_Leave"
+        console.log('ishalfday',isHalfDay)
 
         
-        let value1 = [];
-        value1 = row["datewise_data"]
+        // let value1 = [];
+        // value1 = row["datewise_data"]
 
         
         // value1.map((d)=>{
@@ -239,8 +240,7 @@ function Consolidated() {
 
   const rows = useMemo(() => {
     return sheet.map(d => {
-
-
+      
       let total_hour = 0
       let no_of_cl = 0
       let no_of_el = 0
@@ -318,18 +318,6 @@ function Consolidated() {
 
   return (
     <>
-      {/* <Box
-        component="form"
-        sx={{
-          "& > :not(style)": {
-            m: 0,
-            width: "46%",
-            marginLeft: "1ch",
-            marginTop: "3ch",
-          },
-        }}
-      > */}
-
       <Grid sx={{ mt: 2 }}
         container
         direction="row"
@@ -349,14 +337,7 @@ function Consolidated() {
             renderInput={(params) => <TextField size="small" {...params} />}
           />
         </LocalizationProvider>&nbsp;
-        {/* </Grid> */}
-
-        {/* <Grid
-          container
-          direction="row"
-          justifyContent="center"
-          alignItems="center"
-        > */}
+      
         <LocalizationProvider dateAdapter={AdapterDateFns}>
           <DesktopDatePicker
             sx={{ fullWidth: true }}
@@ -371,7 +352,6 @@ function Consolidated() {
           />
         </LocalizationProvider>
       </Grid>
-      {/* </Box> */}
 
         <Grid
           container
@@ -387,7 +367,7 @@ function Consolidated() {
         }}
       >
       <DataGrid
-        sx={{  }}
+        sx={{ }}
         rows={rows}
         columns={columns}
         headerHeight={90}

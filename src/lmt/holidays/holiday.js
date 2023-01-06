@@ -1,4 +1,4 @@
-import React ,{useState}from 'react';
+import React ,{useEffect, useState}from 'react';
 import PropTypes from 'prop-types';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
@@ -13,12 +13,15 @@ import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 
 
-export default function Holiday() {
+export default function Holiday({refresh}) {
   const [value, setValue] = React.useState('1');
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+  useEffect(()=>{
+
+  },[refresh])
 
   return (
     <Box sx={{ width: '100%', typography: 'body1' }}>

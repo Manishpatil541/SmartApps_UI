@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect,useCallback } from 'react';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
@@ -14,22 +14,29 @@ import Paper from "@mui/material/Paper";
 import LeaveService from "./holidayservice";
 import Grid from '@mui/material/Grid';
 import style from './holiday.module.css'
+import HRService from '../../mt/Consolidated Timesheet/consolidatedservice';
+import { Button } from '@mui/material';
+import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
-export default function Holiday() {
+ function Holiday({ user }) {
   const [value, setValue] = useState('1');
   const [Leavedetails, setLeaveDetails] = useState([]);
+  const [profileDetail, setProfileDetail] = useState({});
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  useEffect(() => {
+  function getList(){
     leaveService
-      .getHolidayDetails("api/holiday/")
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
-  }, []);
+    .getHolidayDetails("api/holiday/")
+    .then((res) => setLeaveDetails(res))
+    .catch((err) => console.error(err));
+  }
+  useEffect(() => {
+    getList();
+  }, [ ]);
 
   let d = new Date();
   let currentyear = d.getFullYear();
@@ -54,7 +61,30 @@ export default function Holiday() {
     }
   })
 
+  const deleteRow = (id) => {
+    leaveService.deleteHolidayss(id)
+      .then((_) => {
+        getList();
+      })
+  };
+
+  const getProfile = useCallback(() => {
+    if (user) {
+      leaveService
+        .getProfileDetails(user)
+        .then((response) => setProfileDetail(response))
+        .catch((err) => console.error(err));
+    }
+  }, [user]);
+
+  let userRole = profileDetail.role
+
+  useEffect(() => {
+    getProfile();
+  }, [getProfile]);
+
   return (
+    <>
     <Grid
         container
         direction="row"
@@ -75,7 +105,8 @@ export default function Holiday() {
         justifyContent="center"
         alignItems="center"
       >
-      <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
+      {/* <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}> */}
+      <Paper elevation={5} sx={{width:'40%',mt:1}}>
         <TabPanel value="1">
           <TableContainer>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
@@ -96,6 +127,10 @@ export default function Holiday() {
                   <TableCell align="center" className={style.table}>
                     Day
                   </TableCell>
+                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                  <TableCell align="center" className={style.table}>
+                    Select
+                  </TableCell>:''}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -114,6 +149,15 @@ export default function Holiday() {
                       <TableCell align="center">{date}</TableCell>
                       <TableCell align="center">{month}</TableCell>
                       <TableCell align="center">{dayName}</TableCell>
+                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                      <TableCell align="center">
+                          <Button variant="outlined"
+                            color="error"
+                            onClick={() => deleteRow(Leavedetail.id)}
+                          >
+                            Delete
+                          </Button>
+                        </TableCell>:''}
                     </TableRow>
                   );
                 })}
@@ -121,10 +165,11 @@ export default function Holiday() {
             </Table>
           </TableContainer>
         </TabPanel>
-        </Box>
+        {/* </Box> */}
+        </Paper>
         </Grid>
 
-        <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
+        <Paper elevation={5} sx={{width:'40%',mt:1}}>
         <TabPanel value="2">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
@@ -145,6 +190,10 @@ export default function Holiday() {
                   <TableCell align="center" className={style.table}>
                     Day
                   </TableCell>
+                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                  <TableCell align="center" className={style.table}>
+                    Select
+                  </TableCell>:''}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -163,6 +212,15 @@ export default function Holiday() {
                       <TableCell align="center">{date}</TableCell>
                       <TableCell align="center">{month}</TableCell>
                       <TableCell align="center">{dayName}</TableCell>
+                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                      <TableCell align="center">
+                          <Button variant="outlined"
+                            color="error"
+                            onClick={() => deleteRow(Leavedetail.id)}
+                          >
+                            Delete
+                          </Button>
+                        </TableCell>:''}
                     </TableRow>
                   );
                 })}
@@ -170,9 +228,15 @@ export default function Holiday() {
             </Table>
           </TableContainer>
         </TabPanel>
-        </Box>
+        </Paper>
       </TabContext>
-    {/* </Box> */}
     </Grid>
+    </>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(Holiday);

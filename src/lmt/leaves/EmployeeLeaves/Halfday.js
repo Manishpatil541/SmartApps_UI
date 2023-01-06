@@ -231,7 +231,8 @@ console.log(options.leave_type)
     setOpen(false);
   };
 
-  const filterdLocation = options.leave_type.choices.filter((location) => location.value !== "LOP")
+  const filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
+  console.log('filteredlocation',filterdLocation)
 
   return (
     <div>

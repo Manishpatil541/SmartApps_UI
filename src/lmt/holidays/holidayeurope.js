@@ -14,21 +14,28 @@ import Paper from "@mui/material/Paper";
 import LeaveService from "./holidayservice";
 import Grid from '@mui/material/Grid';
 import style from './holiday.module.css'
+import { Button } from '@mui/material';
+import { connect } from "react-redux";
+import { useCallback } from 'react';
 
 const leaveService = new LeaveService();
-export default function Europe() {
+function Europe({user}) {
   const [value, setValue] = useState('1');
   const [Leavedetails, setLeaveDetails] = useState([]);
+  const [profileDetail, setProfileDetail] = useState({});
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  useEffect(() => {
+  function getList(){
     leaveService
-      .getHolidayDetails("api/holiday/")
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
+    .getHolidayDetails("api/holiday/")
+    .then((res) => setLeaveDetails(res))
+    .catch((err) => console.error(err));
+  }
+  useEffect(() => {
+    getList();
   }, []);
 
   let d = new Date();
@@ -55,6 +62,27 @@ export default function Europe() {
 
   })
 
+  const deleteRow = (id) => {
+    leaveService.deleteHolidayss(id)
+      .then((_) => {
+        getList();
+      })
+  };
+
+  const getProfile = useCallback(() => {
+    if (user) {
+      leaveService
+        .getProfileDetails(user)
+        .then((response) => setProfileDetail(response))
+        .catch((err) => console.error(err));
+    }
+  }, [user]);
+
+  let userRole = profileDetail.role
+
+  useEffect(() => {
+    getProfile();
+  }, [getProfile]);
   return (
     <Grid
         container
@@ -77,7 +105,8 @@ export default function Europe() {
         justifyContent="center"
         alignItems="center"
       >
-        <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
+        {/* <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}> */}
+        <Paper elevation={5} sx={{width:'40%',mt:1}}>
         <TabPanel value="1">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
@@ -98,11 +127,14 @@ export default function Europe() {
                   <TableCell align="center" className={style.table}>
                     Day
                   </TableCell>
+                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                  <TableCell align="center" className={style.table}>
+                    Select
+                  </TableCell>:''}
                 </TableRow>
               </TableHead>
               <TableBody>
                 {result.map((Leavedetail, index) => {
-
                   var date = Leavedetail.date.substr(8, 9);
                   var month = Leavedetail.date.substr(5, 2);
                   var day = Leavedetail.date.substr(0, 4);
@@ -117,6 +149,15 @@ export default function Europe() {
                       <TableCell align="center">{date}</TableCell>
                       <TableCell align="center">{month}</TableCell>
                       <TableCell align="center">{dayName}</TableCell>
+                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                      <TableCell align="center">
+                          <Button variant="outlined"
+                            color="error"
+                            onClick={() => deleteRow(Leavedetail.id)}
+                          >
+                            Delete
+                          </Button>
+                        </TableCell>:''}
                     </TableRow>
                   );
                 })}
@@ -124,10 +165,12 @@ export default function Europe() {
             </Table>
           </TableContainer>
         </TabPanel>
-        </Box>
+        {/* </Box> */}
+        </Paper>
         </Grid>
 
-        <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
+        {/* <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}> */}
+        <Paper elevation={5} sx={{width:'40%',mt:1}}>
         <TabPanel value="2">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
@@ -148,6 +191,10 @@ export default function Europe() {
                   <TableCell align="center" className={style.table}>
                     Day
                   </TableCell>
+                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                  <TableCell align="center" className={style.table}>
+                    Select
+                  </TableCell>:''}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -166,6 +213,15 @@ export default function Europe() {
                       <TableCell align="center">{date}</TableCell>
                       <TableCell align="center">{month}</TableCell>
                       <TableCell align="center">{dayName}</TableCell>
+                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                      <TableCell align="center">
+                          <Button variant="outlined"
+                            color="error"
+                            onClick={() => deleteRow(Leavedetail.id)}
+                          >
+                            Delete
+                          </Button>
+                        </TableCell>:''}
                     </TableRow>
                   );
                 })}
@@ -173,9 +229,14 @@ export default function Europe() {
             </Table>
           </TableContainer>
         </TabPanel>
-        </Box>
+        </Paper>
       </TabContext>
     </Grid>
   );
 }
-
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(Europe);
