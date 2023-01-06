@@ -376,6 +376,7 @@ console.log(user.id)
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
+          disableDensitySelector
         />
       </Box>
     </div>

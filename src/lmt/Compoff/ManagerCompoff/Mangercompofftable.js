@@ -458,6 +458,7 @@ function Mangercompofftable({ user }) {
           columns={columns}
           pageSize={4}
           rowsPerPageOptions={[1]}
+          disableDensitySelector
 
         />
       </Box>

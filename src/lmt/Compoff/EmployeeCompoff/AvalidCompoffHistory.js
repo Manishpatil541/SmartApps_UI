@@ -176,6 +176,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
               pageSize={8}
               rowsPerPageOptions={[5]}
               components={{ Toolbar: GridToolbar }}
+              disableDensitySelector
 
             />
           </Box>

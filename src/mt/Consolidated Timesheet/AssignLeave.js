@@ -91,7 +91,7 @@ function AssignLeave() {
 
     const formSubmit = () => {
         const leave_type_pk = options.leave_type.choices.find(o => o.display_name === formValues.leaveType).value
-     
+
         if (isFromDateApplied) {
             toast.showError(`Already Applied on ${fromdateConvert} date`)
         }
@@ -206,12 +206,12 @@ function AssignLeave() {
                             />
                         </LocalizationProvider>
                     </Grid>
-                    <Grid item sx={{ mt: 2 }}
+                    <Grid item sx={{ mt: 2, }}
                         container
                         direction="row"
                         justifyContent="center"
                         alignItems="center">
-                        <TextareaAutosize name="comment" value={formValues.comment} onChange={handleFormValues} />
+                        <TextField name="comment" value={formValues.comment} onChange={handleFormValues} sx={{ minWidth: 300 }}  placeholder="comment"   />
                     </Grid>
                     <Grid item sx={{ mt: 2 }}
                         container

@@ -24,6 +24,7 @@ import LeaveBalanceEL from "./Consolidated Timesheet/leavebalanceEL";
 import ConvetEmployee from "./Consolidated Timesheet/convertemployee";
 import { connect } from "react-redux";
 import PolicyService from "../mt/policy/policyservice.js";
+import BirthdayList from "../lmt/EmployeeSearch/BirthdayList";
 
 const policyservice = new PolicyService();
 
@@ -97,6 +98,7 @@ function Mtapp({ user }) {
             <>
               <Route path="convetEmployee" element={<ConvetEmployee />} />
               <Route path="consolidated" element={<Consolidated />} />
+              {/* <Route path="Birthday" element={<BirthdayList />} /> */}
               <Route
                 path="leavebalancereport"
                 element={<LeaveBalanceReport />}

@@ -439,6 +439,7 @@ function MforgotSwipehistory({ user }) {
           columns={columns}
           pageSize={10}
           rowsPerPageOptions={[1]}
+          disableDensitySelector
 
         />
       </Box>

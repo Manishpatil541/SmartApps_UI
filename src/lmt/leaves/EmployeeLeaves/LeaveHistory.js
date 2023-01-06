@@ -202,7 +202,7 @@ function LeaveHistory({ user }) {
           pageSize={10}
           rowsPerPageOptions={[10]}
           components={{ Toolbar: GridToolbar }}
-
+          disableDensitySelector
         />
       </Box>
     </>

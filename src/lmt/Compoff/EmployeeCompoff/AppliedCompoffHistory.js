@@ -242,6 +242,7 @@ function Applycompoffhistory({ user }) {
           pageSize={8}
           rowsPerPageOptions={[1]}
           components={{ Toolbar: GridToolbar }}
+          disableDensitySelector
 
         />
       </Box>

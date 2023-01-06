@@ -168,6 +168,7 @@ function Leavebalance({ user }) {
           rowsPerPageOptions={[10]}
           components={{ Toolbar: GridToolbar }}
         // checkboxSelection
+        disableDensitySelector
         />
       </Box>
     </div>

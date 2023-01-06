@@ -330,6 +330,7 @@ function Leavereports({ user }) {
       rowsPerPageOptions={[5]}
       components={{ Toolbar: GridToolbar }}
     // checkboxSelection
+    disableDensitySelector
     />
   </Box >
     </div >
