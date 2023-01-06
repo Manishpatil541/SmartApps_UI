@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
-import { Select } from "@mui/material";
+import { InputLabel, Select } from "@mui/material";
 import LeaveBalanceELService from "./consolidatedservice";
 import Button from "@mui/material/Button";
 import Table from "@mui/material/Table";
@@ -113,14 +113,15 @@ export default function LeaveBalanceEL() {
         justifyContent="center"
         alignItems="center"
       >
-        <label ><b>Select Location:</b></label>
+        {/* <label ><b>Select Location:</b></label> */}
         <FormControl
           sx={{ minWidth: 170 }}
           size="small"
         >
+          <InputLabel>Select Location</InputLabel>
           <Select
             value={location}
-            label="Age"
+            label="Select Location"
             onChange={(e) => setLocation(e.target.value)}
           >
             {options.work_zone.choices.map((name) => (
@@ -138,14 +139,15 @@ export default function LeaveBalanceEL() {
         justifyContent="center"
         alignItems="center"
       >
-        <label><b>Employee Type:</b></label>
+        {/* <label><b>Employee Type:</b></label> */}
         <FormControl
           sx={{ minWidth: 170, mt: 2 }}
           size="small"
         >
+          <InputLabel>Employee Type</InputLabel>
           <Select
             value={employeetype}
-            label="Age"
+            label="Employee Type"
             onChange={(e) => setEmployeeType(e.target.value)}
           >
             {options.employee_type.choices.map((name) => (
@@ -219,7 +221,7 @@ export default function LeaveBalanceEL() {
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    April-{currentyear}
+                    Apr-{currentyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
@@ -229,52 +231,52 @@ export default function LeaveBalanceEL() {
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    June-{currentyear}
+                    Jun-{currentyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    July-{currentyear}
+                    Jul-{currentyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    August-{currentyear}
+                    Aug-{currentyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    September-{currentyear}
+                    Sep-{currentyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    October-{currentyear}
+                    Oct-{currentyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    November-{currentyear}
+                    Nov-{currentyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    December-{currentyear}
+                    Dec-{currentyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    January-{comingyear}
+                    Jan-{comingyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    February-{comingyear}
+                    Feb-{comingyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
                   >
-                    March-{comingyear}
+                    Mar-{comingyear}
                   </TableCell>
                   <TableCell className={styles.vertical} align="center"
                     sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
