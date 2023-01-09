@@ -97,11 +97,7 @@ function Approvalleave({ user }) {
   }, []);
 
 
-  const a = profileDetails.filter(
-    (d) =>
-      d.username === formValues.employee ||
-      d.username === formValues.searchField
-  );
+  const a = profileDetails.filter(  (d) =>    d.username === formValues.employee);
   const id = a.map((d) => {
     return d.id;
   });

@@ -8,7 +8,7 @@ import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import moment from "moment";
- 
+
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 const initialValues =
 {
@@ -25,6 +25,10 @@ function MforgotSwipehistory({ user }) {
   const [formValues, setFormValues] = useState(initialValues);
   const [profileDetails, setProfileDetails] = useState([]);
   const toast = useContext(ToastContext);
+  const [options, setOptions] = useState({
+    swipe_type: { choices: [] },
+  });
+
   let outime, outdate, intime, indate;
 
   let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
@@ -38,47 +42,43 @@ function MforgotSwipehistory({ user }) {
   }
 
   useEffect(() => {
-    user && ForgotSwipeSevices
-      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
-      .then((res) => setProfileDetails(res))
-      .catch((err) => console.error(err));
+    if (user.role === "HR Admin" || user.role === "CEO") {
+      user && ForgotSwipeSevices
+        .getProfileDetails(`api/profile/`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
+    else {
+      user && ForgotSwipeSevices
+        .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
 
   }, [])
   useEffect(() => {
     getList();
   }, [formValues]);
 
-  const a = profileDetails.filter(
-    (d) =>
-      d.username === formValues.employee ||
-      d.username === formValues.searchField
-  );
+  const a = profileDetails.filter((d) => d.username === formValues.employee);
   const id = a.map((d) => {
     return d.id;
   });
-  if (formValues.leaveType === "In And Out") {
-    formValues.leaveType = "In and Out"
-  }
+
   const addingSymbol = formValues.leaveType.replaceAll(" ", "+");
 
   function getList() {
     if (user.role === "HR Admin" || user.role === "CEO") {
-      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}&employee_name=${id}`)
+      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&date_after=${fromDateConvert}&date_before=${toDateConvert}&employee_name=${id}`)
         .then(res => setMangerforgotswipe(res))
         .catch(err => console.error(err));
     }
     else {
-      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&date_after=${fromDateConvert}&date_before=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
         .then(res => setMangerforgotswipe(res))
         .catch(err => console.error(err));
     }
   }
-
-   
-  const [options, setOptions] = useState({
-    swipe_type: { choices: [] },
-  });
-
 
   const getOptions = () => {
     ForgotSwipeSevices
@@ -375,8 +375,8 @@ function MforgotSwipehistory({ user }) {
             <InputLabel>Status</InputLabel>
             <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px", }}>
               {options.swipe_type.choices.map((name) => (
-                <MenuItem key={name.value} value={name.display_name}>
-                  {name.display_name}
+                <MenuItem key={name.value} value={name.value}>
+                  {name.value}
                 </MenuItem>
               ))}
             </Select>

@@ -110,7 +110,7 @@ const Login = ({ login, isAuthenticated }) => {
             Login
           </button>
           <div>
-            <Link to="/reset-password" style={{ color: "orange", display: "flex", justifyContent: "center", textDecoration: "none" }}>Forgot Password ?</Link>
+            <Link to="/reset-password" style={{ color: "white", display: "flex", justifyContent: "center", textDecoration: "none" }}>Forgot Password ?</Link>
           </div>
         </div>
       </form>

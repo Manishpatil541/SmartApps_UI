@@ -67,22 +67,7 @@ const removeTimezoneOffset = (date) => {
   return new Date(date.getTime() + userTimezoneOffset);
 };
 
-const isNotValidDate = (
-  leaveHistoryFromDate,
-  leaveHistoryToDate,
-  formValueFromDate,
-  formValueToDate
-) => {
-  leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
-  leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
 
-  return !(
-    (formValueFromDate < leaveHistoryFromDate &&
-      formValueToDate < leaveHistoryFromDate) ||
-    (formValueFromDate > leaveHistoryToDate &&
-      formValueToDate > leaveHistoryToDate)
-  );
-};
 
 
 
@@ -99,7 +84,7 @@ export default function HalfDay({ refresh }) {
   const { getLeaveDetails: refreshLeaveDetails } =
     useContext(LeaveContext);
 
-console.log(options.leave_type)
+
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -108,9 +93,7 @@ console.log(options.leave_type)
     },
     onSubmit: (values) => {
       const isOnHoliday = holidayDate.some(date => date === newDate);
-
-    let isvalid = true;
-    if (validateForm()) {
+      let isvalid = true;
       if (isOnHoliday) {
         toast.showError("select other day because you are choosing holiday date")
       }
@@ -134,7 +117,7 @@ console.log(options.leave_type)
             console.error(err);
           });
       }
-    }
+
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
@@ -176,32 +159,6 @@ console.log(options.leave_type)
     getOptions();
   }, []);
 
-  const validateForm = () => {
-    let isValid = true;
-    let errors = {};
-
-    if (
-      formik.values.fromDate &&
-      formik.values.toDate &&
-      formik.values.fromDate <= formik.values.toDate
-    ) {
-      const isNewDateNotValid = leaveHistory.some((leaveData) =>
-        isNotValidDate(
-          new Date(leaveData.from_date),
-          new Date(leaveData.from_date),
-          formik.values.fromDate,
-          formik.values.toDate
-        )
-      );
-
-      if (isNewDateNotValid) {
-        console.log(isNewDateNotValid);
-        isValid = false;
-        errors.formError = "Already applied leave on these dates";
-      }
-    }
-    return isValid;
-  };
 
   const holidayDate = holiday.map(holiday => {
     return holiday.date;
@@ -214,7 +171,7 @@ console.log(options.leave_type)
   const handleSubmit = () => {
     formik.handleSubmit();
 
-    
+
   };
   const displayErrorDayname = () => {
     toast.current.show({
@@ -231,7 +188,8 @@ console.log(options.leave_type)
     setOpen(false);
   };
 
-  const filterdLocation = options.leave_type.choices.filter((location) => location.value !== "LOP")
+  const filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
+
 
   return (
     <div>

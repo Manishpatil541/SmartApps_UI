@@ -36,19 +36,23 @@ function Mangercompofftable({ user }) {
   const toast = useContext(ToastContext);
 
   useEffect(() => {
-    user && compoffservice
-      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
-      .then((res) => setProfileDetails(res))
-      .catch((err) => console.error(err));
+    if (user.role === "HR Admin" || user.role === "CEO") {
+      user && compoffservice
+        .getProfileDetails(`api/profile/`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
+    else {
+      user && compoffservice
+        .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
 
   }, [])
 
 
-  const a = profileDetails.filter(
-    (d) =>
-      d.username === formValues.employee ||
-      d.username === formValues.searchField
-  );
+  const a = profileDetails.filter( (d) => d.username === formValues.employee);
   const id = a.map((d) => {
     return d.id;
   });
@@ -67,17 +71,17 @@ function Mangercompofftable({ user }) {
   }, [formValues]);
 
   function getList() {
-    if (user.role ==="HR Admin" ||user.role ==="CEO") {
-    user && compoffservice
-      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
-      .then(res => setCompoffDetails(res))
-      .catch(err => console.error(err));
+    if (user.role === "HR Admin" || user.role === "CEO") {
+      user && compoffservice
+        .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
+        .then(res => setCompoffDetails(res))
+        .catch(err => console.error(err));
     }
-    else
-    { user && compoffservice
-      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
-      .then(res => setCompoffDetails(res))
-      .catch(err => console.error(err));
+    else {
+      user && compoffservice
+        .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+        .then(res => setCompoffDetails(res))
+        .catch(err => console.error(err));
 
     }
   }
@@ -184,7 +188,7 @@ function Mangercompofftable({ user }) {
     }
   )
 
-   const columns = [
+  const columns = [
     {
       field: "employee_name",
       headerName: "Employee Id",
@@ -283,7 +287,7 @@ function Mangercompofftable({ user }) {
                 "& fieldset": { top: 0 }
               }}
               size="small"
-              onChange={e=> setcomment(e.target.value)}
+              onChange={e => setcomment(e.target.value)}
               onKeyDown={e => { e.stopPropagation() }}
 
 

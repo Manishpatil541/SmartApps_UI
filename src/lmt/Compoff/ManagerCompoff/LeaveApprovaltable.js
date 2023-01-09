@@ -42,40 +42,43 @@ function ManagerLeaveApproval({ user }) {
     toDateConvert = ""
   }
   useEffect(() => {
-    user && compoffservice
-      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
-      .then((res) => setProfileDetails(res))
-      .catch((err) => console.error(err));
+    if (user.role === "HR Admin" || user.role === "CEO") {
+      user && compoffservice
+        .getProfileDetails(`api/profile/`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
+    else {
+      user && compoffservice
+        .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
 
   }, [])
-console.log(user.id)
+  
   function getList() {
-    if (user.role === "CEO" || "HR Admin") {
-    user && compoffservice
-      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
-      .then(res => setCompoffDetails(res))
-      .catch(err => console.error(err));
-    }
-    else
-    {
+    if (user.role === "CEO" ||user.role ===  "HR Admin") {
       user && compoffservice
-      .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
-      .then(res => setCompoffDetails(res))
-      .catch(err => console.error(err));
+        .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
+        .then(res => setCompoffDetails(res))
+        .catch(err => console.error(err));
+    }
+    else {
+      user && compoffservice
+        .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+        .then(res => setCompoffDetails(res))
+        .catch(err => console.error(err));
     }
   }
 
-  const a = profileDetails.filter(
-    (d) =>
-      d.username === formValues.employee ||
-      d.username === formValues.searchField
-  );
+  const a = profileDetails.filter( (d) =>  d.username === formValues.employee);
   const id = a.map((d) => {
     return d.id;
   });
   useEffect(() => {
     getList()
-  }, [ formValues]);
+  }, [formValues]);
 
   const [options, setOptions] = useState({
     level1_compoffc_status: { choices: [] },
@@ -311,9 +314,9 @@ console.log(user.id)
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ ml: 4, minWidth: 170,  }}   >
+          <FormControl sx={{ ml: 4, minWidth: 170, }}   >
             <InputLabel>Status</InputLabel>
-            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px" ,position: "relative", bottom: "4px",}}>
+            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px", }}>
               {options.level1_compoffc_status.choices.map((name) => (
                 <MenuItem key={name.value} value={name.display_name}>
                   {name.display_name}
@@ -323,7 +326,7 @@ console.log(user.id)
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ml:3, mt: 1 , minWidth: 170, }}   >
+          <FormControl sx={{ ml: 3, mt: 1, minWidth: 170, }}   >
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}

@@ -76,7 +76,7 @@ export default function ODD({ refresh }) {
           refresh();
           toast.showSuccess("ODD Applied Succssfully");
         })
-  
+
         .catch(err => {
           console.error(err);
         });
@@ -97,7 +97,7 @@ export default function ODD({ refresh }) {
 
   const onSubmitHandle = () => {
     formik.handleSubmit()
-     
+
 
   };
   const handleClickClose = () => {
@@ -105,7 +105,7 @@ export default function ODD({ refresh }) {
   };
   return (
     <div>
-      <Button size="large" variant="contained" onClick={handleClickOpen} style={{whiteSpace:"nowrap",width:"120px"}}>ODD</Button>
+      <Button size="large" variant="contained" onClick={handleClickOpen} style={{ whiteSpace: "nowrap", width: "120px" }}>ODD</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
@@ -125,51 +125,31 @@ export default function ODD({ refresh }) {
           >
             <Chip label="ODD" className="chip" sx={{ fontSize: "20px" }} />
             <Typography>IN-TIME</Typography>
-
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DateTimePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="IN-TIME"
-                value={formik.values.intime}
-                onBlur={formik.handleBlur}
-                onChange={(value) =>
-                  formik.handleChange({
-                    target: { name: "intime", value: value },
-                  })
-                }
-                renderInput={params => (
-                  <TextField TextField size="small" {...params} />
-                )}
-                required
-              />
-
-            </LocalizationProvider>
+            <TextField
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label=""
+              type="datetime-local"
+              name="intime"
+              onBlur={formik.handleBlur}
+              value={formik.values.intime}
+              onChange={formik.handleChange}
+            />
             {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
               {formik.errors.intime}</p> : null}
             <Typography>OUT-TIME</Typography>
-
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DateTimePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="OUT-TIME"
-                onBlur={formik.handleBlur}
-                value={formik.values.outtime}
-                onChange={(value) =>
-                  formik.handleChange({
-                    target: { name: "outtime", value: value },
-                  })
-                }
-                renderInput={params => (
-                  <TextField TextField size="small" {...params} />
-                )}
-                required
-              />
-
-            </LocalizationProvider>
+            <TextField
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label=""
+              type="datetime-local"
+              name="outtime"
+              onBlur={formik.handleBlur}
+              value={formik.values.outtime}
+              onChange={formik.handleChange}
+            />
             {formik.touched.outtime && formik.errors.outtime ? <p style={{ color: "red" }}>
               {formik.errors.outtime}</p> : null}
             <Typography>COMMENT</Typography>
