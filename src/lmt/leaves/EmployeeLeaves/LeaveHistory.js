@@ -38,7 +38,7 @@ function LeaveHistory({ user }) {
   };
   const data = leaveHistory.map(values => {
     const fromDate = moment(values.from_date).format("YYYY/MM/DD")
-    const toDate = moment(values.from_date).format("YYYY/MM/DD")
+    const toDate = moment(values.to_date).format("YYYY/MM/DD")
     return {
       ...values,
       date: fromDate.concat(" " + "to" + " " + toDate)
