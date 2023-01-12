@@ -74,6 +74,12 @@ function Fullday({ refresh, user }) {
     leave_type: { choices: [] },
   });
 
+  const leave = leavedetails.filter((data) => data.leave_type === formik.values.type)
+
+  const available = leave.map((data) => {
+    return data.available_leaves;
+  });
+
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -82,37 +88,37 @@ function Fullday({ refresh, user }) {
       comment: "",
     },
     onSubmit: (values) => {
-      const isOnHoliday = holidayDate.some(date => date === newDate);
-    const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate && date.to_date == newDate1)
 
-    if (isOnHoliday) {
-      toast.showError("select other day because you are choosing holiday date")
-    }
-    if (isAlreadyApplied) {
-      displayErrorAlreadyApplied();
-    }
-    else {
-      const data = {
-        leave_type: formik.values.type,
-        from_date: newDate,
-        to_date: newDate1,
-        comment: formik.values.comment,
-        leave: fullday,
+      const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate && date.to_date == newDate1)
 
-      };
-      console.log(data)
-      leaveService
-        .postLeaveDetails(data)
-        .then((_) => {
-          setOpen("");
-          refresh()
-          formik.resetForm();
-          toast.showSuccess("Fullday Leave Applied Succssfully");
-        })
-        .catch((err) => {
-          console.error(err);
-        });
-    }
+      if (isAlreadyApplied) {
+        displayErrorAlreadyApplied();
+      }
+      else if (available >= 1 || formik.values.type === 4) {
+        const data = {
+          leave_type: formik.values.type,
+          from_date: newDate,
+          to_date: newDate1,
+          comment: formik.values.comment,
+          leave: fullday,
+
+        };
+        console.log(data)
+        leaveService
+          .postLeaveDetails(data)
+          .then((_) => {
+            setOpen("");
+            refresh()
+            formik.resetForm();
+            toast.showSuccess("Fullday Leave Applied Succssfully");
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      }
+      else {
+        displayError();
+      }
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
@@ -122,6 +128,7 @@ function Fullday({ refresh, user }) {
         .required("Comment is required"),
     }),
   });
+
 
   const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
   const newDate1 = moment(formik.values.toDate).format("YYYY-MM-DD");
@@ -141,12 +148,7 @@ function Fullday({ refresh, user }) {
         .catch((err) => console.error(err));
   }, []);
 
-  useEffect(() => {
-    leaveService
-      .getHolidayDetails("api/holiday/")
-      .then((res) => setHoliday(res))
-      .catch((err) => console.error(err));
-  }, []);
+
 
   const getOptions = () => {
     leaveService
@@ -167,14 +169,21 @@ function Fullday({ refresh, user }) {
 
   const handleSubmit = () => {
     formik.handleSubmit();
-     
-  }
 
-  const displayErrorDayname = () => {
-    toast.current.show({ severity: 'error', summary: 'Please choose different day for fromdate,because saturday and sunday are holidays' });
   }
+  useEffect(() => {
+    leaveService
+      .getHolidayDetails("api/holiday/")
+      .then((res) => setHoliday(res))
+      .catch((err) => console.error(err));
+  }, []);
+
+
   const displayErrorAlreadyApplied = () => {
     toast.current.show({ severity: 'error', summary: 'Already applied leave on these dates' });
+  }
+  const displayError = () => {
+    toast.current.show({ severity: 'error', summary: 'No leave balance' });
   }
   const handleClickOpen = () => {
     setOpen(true);
@@ -184,8 +193,10 @@ function Fullday({ refresh, user }) {
   };
 
   function disableWeekends(date) {
-    return date.getDay() === 0 || date.getDay() === 6;
+    let formatedDate = moment(date).format("YYYY-MM-DD")
+    return date.getDay() === 0 || date.getDay() === 6 || holidayDate.some(d => formatedDate === d);
   }
+
 
   return (
     <div>
@@ -234,6 +245,7 @@ function Fullday({ refresh, user }) {
                 }}
               />
             </Grid>
+
             <Typography>*Select Type</Typography>
             <Select
               sx={{ fullWidth: true }}
@@ -331,6 +343,7 @@ function Fullday({ refresh, user }) {
             }}
           >
             Apply
+
           </Button>
 
           <Button
