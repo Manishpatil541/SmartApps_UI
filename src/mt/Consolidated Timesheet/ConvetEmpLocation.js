@@ -101,7 +101,6 @@ function ConvetEmployeeLocation() {
     }
     return (
         <div>
-
             <Grid
                 container
                 direction="row"
@@ -123,7 +122,7 @@ function ConvetEmployeeLocation() {
                     />
 
                 </Grid>
-                <Grid sx={{ mt: 2,minWidth: 300  }}
+                <Grid sx={{ mt: 2, minWidth: 300 }}
                     container
                     direction="row"
                     justifyContent="center"
@@ -142,13 +141,13 @@ function ConvetEmployeeLocation() {
                     {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
                         {formik.errors.location}</p> : null}
                 </Grid>
- 
+
                 <Grid item sx={{ mt: 4, minWidth: 300 }} >
                     <FormControl fullWidth >
                         <InputLabel>Employee Type</InputLabel>
                         <Select name="employeeType" label="EmployeeType" value={formik.values.employeeType}
                             onChange={formik.handleChange} onBlur={formik.handleBlur}>
-                             {options.employee_type.choices.map((name) => (
+                            {options.employee_type.choices.map((name) => (
                                 <MenuItem key={name.value} value={name.value}   >
                                     {name.display_name}
                                 </MenuItem>
@@ -164,7 +163,7 @@ function ConvetEmployeeLocation() {
                     justifyContent="center"
                     alignItems="center">
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
-                        <DesktopDatePicker label="Relieve Date" disableFuture
+                        <DesktopDatePicker label="Relieve Date"
                             value={formik.values.relieve_date}
                             onChange={(value) => formik.handleChange({ target: { name: "relieve_date", value: value } })}
                             renderInput={(params) => (
@@ -181,7 +180,6 @@ function ConvetEmployeeLocation() {
                     alignItems="center" >
                     <LocalizationProvider dateAdapter={AdapterDateFns}  >
                         <DesktopDatePicker label="Joining Date"
-                            disableFuture
                             value={formik.values.date_of_joining_other_location}
                             onChange={(value) => formik.handleChange({ target: { name: "date_of_joining_other_location", value: value } })}
                             renderInput={(params) => (

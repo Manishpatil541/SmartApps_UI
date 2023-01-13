@@ -149,25 +149,19 @@ export default function InTime({ refresh }) {
             }}
           >
             <Chip label="IN-TIME" className="chip" sx={{ fontSize: "20px" }} />
-
             <Typography>IN-TIME</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DateTimePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="IN-TIME"
-                value={formik.values.intime}
-                onBlur={formik.handleBlur}
-                onChange={(value) =>
-                  formik.handleChange({
-                    target: { name: "intime", value: value },
-                  })
-                }
-                renderInput={params => <TextField size="small" {...params} />}
-              />
-
-            </LocalizationProvider>
+            <TextField
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              type="datetime-local"
+              // label="IN-TIME"
+              placeholder="IN-Time"
+              name="intime"
+              value={formik.values.intime}
+              onBlur={formik.handleBlur}
+              onChange={formik.handleChange}
+            />
             {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
               {formik.errors.intime}</p> : null}
             <Typography>COMMENT</Typography>

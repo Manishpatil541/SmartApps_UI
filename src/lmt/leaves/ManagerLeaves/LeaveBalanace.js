@@ -155,7 +155,7 @@ function Leavebalance({ user }) {
           height: 460,
           width: "100%",
           position: "relative",
-          top: "90px",
+          top: "20px",
           "& .super-app-theme--header": {
             backgroundColor: "#20ad96",
           },

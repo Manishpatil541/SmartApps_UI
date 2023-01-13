@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useContext, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
 import { Card, FormControl, InputLabel, Select, TextField, Typography } from "@mui/material";
@@ -26,6 +26,7 @@ import Modal from '@mui/material/Modal';
 import Holiday from "../../lmt/holidays/holiday";
 import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { ToastContext } from '../../providers/ToastProvider';
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -34,6 +35,7 @@ function Addholiday({ user }) {
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+  const toast=useContext(ToastContext);
 
   const getProfile = useCallback(() => {
     if (user) {
@@ -94,7 +96,9 @@ function Addholiday({ user }) {
     }),
   });
   let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
-
+  const displayMessage = () => {
+    toast.current.show({ severity: 'success', summary: 'Holiday Added Successfully!!' });
+  }
   const [options, setOptions] = useState({
     location: { choices: [] },
   });

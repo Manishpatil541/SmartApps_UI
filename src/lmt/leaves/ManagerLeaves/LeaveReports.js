@@ -67,31 +67,40 @@ function Leavereports({ user }) {
   }
 
   useEffect(() => {
-    user && leaveService
-      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
-      .then((res) => setProfileDetails(res))
-      .catch((err) => console.error(err));
+    if (user.role === "HR Admin" || user.role === "CEO") {
+      user && leaveService
+        .getProfileDetails(`api/profile/`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+
+    }
+    else {
+      user && leaveService
+        .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+
+    }
 
   }, [])
-  const a = profileDetails.filter((d) => d.username === formValues.employee || d.username === formValues.searchField)
+  const a = profileDetails.filter((d) => d.username === formValues.employee)
 
   const id = a.map((d) => {
     return d.id
   })
 
   function getList() {
-    if (user.role ==="HR Admin" ||user.role ==="CEO") {
-    user && leaveService
-      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
-      .then((res) => setMLeavedetails(res))
-      .catch((err) => console.error(err));
-    }
-    else
-    {
+    if (user.role === "HR Admin" || user.role === "CEO") {
       user && leaveService
-      .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
-      .then((res) => setMLeavedetails(res))
-      .catch((err) => console.error(err));
+        .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
+        .then((res) => setMLeavedetails(res))
+        .catch((err) => console.error(err));
+    }
+    else {
+      user && leaveService
+        .getmanagerleaves(`api/leave_application/leave-history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+        .then((res) => setMLeavedetails(res))
+        .catch((err) => console.error(err));
     }
   }
 
@@ -257,9 +266,9 @@ function Leavereports({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ ml: 1.6, minWidth: 170,  }}   >
+          <FormControl sx={{ ml: 1.6, minWidth: 170, }}   >
             <InputLabel>Status</InputLabel>
-            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px",position: "relative", bottom: "4px",  }}>
+            <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px", }}>
               {options.leave_status.choices.map((name) => (
                 <MenuItem key={name.value} value={name.display_name}>
                   {name.display_name}
@@ -269,7 +278,7 @@ function Leavereports({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ mt: 1, minWidth: 170, }}   >
+          <FormControl sx={{ mt: 1, ml: 2, minWidth: 170, }}   >
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -288,51 +297,51 @@ function Leavereports({ user }) {
             </LocalizationProvider>
           </FormControl>
         </Grid>
-        <Grid item xs={6} xl={1.5}> 
-        <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              label="To Date"
-              value={formValues.toDate}
-              onChange={value =>
-                handleFormValues({
-                  target: { name: "toDate", value: value }
-                })
-              }
-              renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}{...params} />}
-            />
+        <Grid item xs={6} xl={1.5}>
+          <FormControl sx={{ mt: 1, ml: 3, minWidth: 170, }}   >
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="To Date"
+                value={formValues.toDate}
+                onChange={value =>
+                  handleFormValues({
+                    target: { name: "toDate", value: value }
+                  })
+                }
+                renderInput={params => <TextField style={{ position: "relative", bottom: "8px", left: "6px" }}{...params} />}
+              />
 
-          </LocalizationProvider>
-        </FormControl>
-     </Grid>
-     </Grid>
-    
-    {/* </div> */ }
-  < Box
-    sx={{
-      height: 500,
-      width: "100%",
-      position: "relative",
-      top: "90px",
-      "& .super-app-theme--header": {
-        backgroundColor: "#20ad96",
-      },
-    }
-    }
-  >
-    <DataGrid
-      rows={leaveDetailsData}
-      columns={columns}
-      pageSize={10}
-      rowsPerPageOptions={[5]}
-      components={{ Toolbar: GridToolbar }}
-    // checkboxSelection
-    disableDensitySelector
-    />
-  </Box >
+            </LocalizationProvider>
+          </FormControl>
+        </Grid>
+      </Grid>
+
+      {/* </div> */}
+      < Box
+        sx={{
+          height: 500,
+          width: "100%",
+          position: "relative",
+          top: "20px",
+          "& .super-app-theme--header": {
+            backgroundColor: "#20ad96",
+          },
+        }
+        }
+      >
+        <DataGrid
+          rows={leaveDetailsData}
+          columns={columns}
+          pageSize={10}
+          rowsPerPageOptions={[5]}
+          components={{ Toolbar: GridToolbar }}
+          // checkboxSelection
+          disableDensitySelector
+        />
+      </Box >
     </div >
   );
 }

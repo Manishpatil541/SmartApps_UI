@@ -54,7 +54,7 @@ BootstrapDialogTitle.propTypes = {
 const forgotSwipeSevice = new ForgotSwipeSevice();
 export default function Outtime({ refresh }) {
   const [open, setOpen] = useState(false);
-  const [swipe_type, setswipe_type] = useState("Out time");
+  const [swipe_type, setswipe_type] = useState("Out Time");
   const toast = useContext(ToastContext);
 
   const formik = useFormik({
@@ -79,7 +79,7 @@ export default function Outtime({ refresh }) {
         .catch(err => {
           console.error(err);
         });
-  
+
     },
     validationSchema: Yup.object({
       outtime: Yup.string().required("Out Time   is required").nullable(true),
@@ -96,7 +96,7 @@ export default function Outtime({ refresh }) {
 
   const onSubmitHandle = () => {
     formik.handleSubmit()
-     
+
   };
   const handleClickClose = () => {
     setOpen(false);
@@ -104,7 +104,7 @@ export default function Outtime({ refresh }) {
 
   return (
     <div>
-      <Button size="large" variant="contained" onClick={handleClickOpen} style={{whiteSpace:"nowrap",width:"120px"}}>OUT-TIME</Button>
+      <Button size="large" variant="contained" onClick={handleClickOpen} style={{ whiteSpace: "nowrap", width: "120px" }}>OUT-TIME</Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
@@ -124,24 +124,17 @@ export default function Outtime({ refresh }) {
           >
             <Chip label="OUT-TIME" className="chip" sx={{ fontSize: "20px" }} />
             <Typography>OUT-TIME</Typography>
-
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DateTimePicker
-                sx={{ fullWidth: true }}
-                variant="outlined"
-                size="small"
-                label="OUT-TIME"
-                onBlur={formik.handleBlur}
-                value={formik.values.outtime}
-                onChange={(value) =>
-                  formik.handleChange({
-                    target: { name: "outtime", value: value },
-                  })
-                }
-                renderInput={params => <TextField size="small" {...params} />}
-              />
-
-            </LocalizationProvider>
+            <TextField
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label=""
+              type="datetime-local"
+              name="outtime"
+              onBlur={formik.handleBlur}
+              value={formik.values.outtime}
+              onChange={formik.handleChange}
+            />
             {formik.touched.outtime && formik.errors.outtime ? <p style={{ color: "red" }}>
               {formik.errors.outtime}</p> : null}
             <Typography>COMMENT</Typography>

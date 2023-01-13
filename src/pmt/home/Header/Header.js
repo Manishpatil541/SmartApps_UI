@@ -8,7 +8,7 @@ import { logout } from "../../../login/actions/auth";
 import "./Header.css";
 import logo from "../../../assets/smartenovations.png";
 
-const Header = ({}) => {
+const Header = ({ }) => {
   const navigate = useNavigate();
 
   const items = [
@@ -38,21 +38,31 @@ const Header = ({}) => {
       label: "Assign Roles",
       command: () => navigate("/pmt/asignroles"),
     },
+    // {
+    //   label: "Create Project Code",
+    //   // command: () => navigate("/pmt/createprojectcode"),
+    //   items: [
+    //     {
+    //       label: "Create Project Code",
+
+    //       command: () => navigate("/pmt/createprojectcode"),
+    //     },
+    //     {
+    //       label: "Assign Project Code",
+
+    //       command: () => navigate("/pmt/assignprojectcode"),
+    //     },
+    //   ],
+    // },
     {
       label: "Create Project Code",
-      // command: () => navigate("/pmt/createprojectcode"),
-      items: [
-        {
-          label: "Create Project Code",
 
-          command: () => navigate("/pmt/createprojectcode"),
-        },
-        {
-          label: "Assign Project Code",
+      command: () => navigate("/pmt/createprojectcode"),
+    },
+    {
+      label: "Assign Project Code",
 
-          command: () => navigate("/pmt/assignprojectcode"),
-        },
-      ],
+      command: () => navigate("/pmt/assignprojectcode"),
     },
 
     {
@@ -63,10 +73,10 @@ const Header = ({}) => {
       label: "TimeSheet Activities",
       command: () => navigate("/pmt/timesheetactivity"),
     },
-    {
-      label: "Employee Confirmation",
-      command: () => navigate("/pmt/employeeconfirmation"),
-    },
+    // {
+    //   label: "Employee Confirmation",
+    //   command: () => navigate("/pmt/employeeconfirmation"),
+    // },
     {
       label: "Profile",
       items: [

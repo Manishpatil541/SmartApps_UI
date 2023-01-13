@@ -36,19 +36,23 @@ function Mangercompofftable({ user }) {
   const toast = useContext(ToastContext);
 
   useEffect(() => {
-    user && compoffservice
-      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
-      .then((res) => setProfileDetails(res))
-      .catch((err) => console.error(err));
+    if (user.role === "HR Admin" || user.role === "CEO") {
+      user && compoffservice
+        .getProfileDetails(`api/profile/`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
+    else {
+      user && compoffservice
+        .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
 
   }, [])
 
 
-  const a = profileDetails.filter(
-    (d) =>
-      d.username === formValues.employee ||
-      d.username === formValues.searchField
-  );
+  const a = profileDetails.filter( (d) => d.username === formValues.employee);
   const id = a.map((d) => {
     return d.id;
   });
@@ -67,17 +71,17 @@ function Mangercompofftable({ user }) {
   }, [formValues]);
 
   function getList() {
-    if (user.role ==="HR Admin" ||user.role ==="CEO") {
-    user && compoffservice
-      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
-      .then(res => setCompoffDetails(res))
-      .catch(err => console.error(err));
+    if (user.role === "HR Admin" || user.role === "CEO") {
+      user && compoffservice
+        .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
+        .then(res => setCompoffDetails(res))
+        .catch(err => console.error(err));
     }
-    else
-    { user && compoffservice
-      .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
-      .then(res => setCompoffDetails(res))
-      .catch(err => console.error(err));
+    else {
+      user && compoffservice
+        .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+        .then(res => setCompoffDetails(res))
+        .catch(err => console.error(err));
 
     }
   }
@@ -184,18 +188,8 @@ function Mangercompofftable({ user }) {
     }
   )
 
-   const columns = [
-    {
-      field: "employee_name",
-      headerName: "Employee Id",
-      width: 160,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"Employee Id"}</strong>
-      ),
-    },
+  const columns = [
+   
     {
       field: "from_date",
       headerName: "From Date",
@@ -245,7 +239,7 @@ function Mangercompofftable({ user }) {
     {
       field: "comment",
       headerName: "User Comment",
-      width: 180,
+      width: 270,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -257,7 +251,7 @@ function Mangercompofftable({ user }) {
     {
       field: "manager_comment",
       headerName: "Manager Comment",
-      width: 200,
+      width: 270,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -283,7 +277,7 @@ function Mangercompofftable({ user }) {
                 "& fieldset": { top: 0 }
               }}
               size="small"
-              onChange={e=> setcomment(e.target.value)}
+              onChange={e => setcomment(e.target.value)}
               onKeyDown={e => { e.stopPropagation() }}
 
 
@@ -391,7 +385,7 @@ function Mangercompofftable({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ ml: 6, minWidth: 170, }}   >
+          <FormControl sx={{ ml: 4, minWidth: 170, }}   >
             <InputLabel>Status</InputLabel>
             <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px" }}>
               {options.level1_compoffc_status.choices.map((name) => (

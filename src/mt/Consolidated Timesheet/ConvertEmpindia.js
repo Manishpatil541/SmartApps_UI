@@ -152,7 +152,7 @@ function ConvertEmpindia() {
                 <Grid item sx={{ mt: 2, minWidth: 300 }} >
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DesktopDatePicker label="Joining Date"
-                            disableFuture
+                           
                             value={formik.values.joining_date}
                             onBlur={formik.handleBlur}
                             onChange={(value) =>

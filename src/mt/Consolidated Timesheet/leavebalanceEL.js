@@ -57,7 +57,7 @@ export default function LeaveBalanceEL() {
       .then((res) => setLeaveBalane(res))
       .catch((err) => console.log(err));
   }, [])
-  
+
   const unique = leaveBalance.filter((obj, index) => {
     return index === leaveBalance.findIndex(o => obj.id === o.id);
   });
@@ -123,6 +123,7 @@ export default function LeaveBalanceEL() {
             value={location}
             label="Select Location"
             onChange={(e) => setLocation(e.target.value)}
+            label="Select Location"
           >
             {options.work_zone.choices.map((name) => (
               <MenuItem key={name.value} value={name.value}>
@@ -149,6 +150,7 @@ export default function LeaveBalanceEL() {
             value={employeetype}
             label="Employee Type"
             onChange={(e) => setEmployeeType(e.target.value)}
+            label="Employee Type"
           >
             {options.employee_type.choices.map((name) => (
               <MenuItem key={name.value} value={name.value}>
@@ -165,11 +167,11 @@ export default function LeaveBalanceEL() {
         justifyContent="center"
         alignItems="center"
       >
-      <CSVLink {...csvReport}><Button
-        sx={{mt:2}}
-        variant="contained"
-        color="primary">Export</Button>
-      </CSVLink>
+        <CSVLink {...csvReport}><Button
+          sx={{ mt: 2 }}
+          variant="contained"
+          color="primary">Export</Button>
+        </CSVLink>
       </Grid>
 
       <Grid
@@ -178,7 +180,7 @@ export default function LeaveBalanceEL() {
         justifyContent="center"
         alignItems="center"
       >
-        <Box sx={{ mt:1, width: "80%", }}>
+        <Box sx={{ mt: 1, width: "80%", }}>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 750 }} aria-label="simple table">
               <TableHead >
