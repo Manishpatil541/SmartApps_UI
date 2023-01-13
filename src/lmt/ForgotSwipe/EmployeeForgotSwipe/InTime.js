@@ -127,7 +127,9 @@ export default function InTime({ refresh }) {
   const onSubmitHandle = () => {
     formik.handleSubmit();
   }
-
+  function disableWeekends(date) {
+    return date.getDay() === 0 || date.getDay() === 6;
+  }
   return (
     <div>
       <Button onClick={handleClickOpen} variant="contained" style={{ whiteSpace: "nowrap", width: "120px" }}>IN-TIME</Button>

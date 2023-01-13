@@ -278,6 +278,10 @@ export default function Availcompoff({ refreshTableData }) {
     });
   };
 
+
+  function disableWeekends(date) {
+      return date.getDay() === 0 || date.getDay() === 6;
+  }
   return (
     <>
       <Button
@@ -351,6 +355,7 @@ export default function Availcompoff({ refreshTableData }) {
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
+                  shouldDisableDate={disableWeekends}
                   variant="outlined"
                   size="small"
                   label="From Date"
@@ -374,6 +379,7 @@ export default function Availcompoff({ refreshTableData }) {
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
+                  shouldDisableDate={disableWeekends}
                   variant="outlined"
                   size="small"
                   label="To Date"
