@@ -99,7 +99,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
           todateDay === "Thursday" ||
           todateDay === "Friday"
         ) {
-          displayErrorDayname();
+          // displayErrorDayname();
           isvalid = false;
         }
       }
@@ -198,10 +198,13 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   };
   const allowedDates = ['2023-01-04'];
 
-  // function disableWeekends(date) {
-  //   let formatedDate = moment(date).format("YYYY-MM-DD")
-  //   return date.getDay() === 1 || date.getDay() === 2 || date.getDay() === 3 || date.getDay() === 4 || date.getDay() === 5 || allowedDates.includes(formatedDate);
-  // }
+  function disableWeekdays(date) {
+    let formatedDate = moment(date).format("YYYY-MM-DD")
+    let isVallid = holidayDate.some(d => formatedDate === d)
+
+    console.log(isVallid)
+    return date.getDay() === 1 || date.getDay() === 2 || date.getDay() === 3 || date.getDay() === 4 || date.getDay() === 5;
+  }
 
 
   return (
@@ -255,7 +258,8 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
-                // shouldDisableDate={disableWeekends}
+                // shouldDisableDate={disableWeekdays}
+
                 variant="outlined"
                 size="small"
                 label="From Date"
