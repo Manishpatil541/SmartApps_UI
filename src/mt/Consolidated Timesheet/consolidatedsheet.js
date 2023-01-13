@@ -90,34 +90,36 @@ function Consolidated() {
         );
       },
       renderCell: ({ field, row }) => {
+        console.log(row, 'ghk')
         const value = row[field]
         const leave_string_value = row[`${field}_leave_string`]
+        const leave_type_string = row[`${field}_leave_type_string`]
 
         const isHalfDay = leave_string_value === "Halfday_Leave"
-        console.log('ishalfday',isHalfDay)
+        console.log('ishalfday', isHalfDay)
 
-        
+
         // let value1 = [];
         // value1 = row["datewise_data"]
 
-        
+
         // value1.map((d)=>{
         //   if(d.leave_string==="Halfday_Leave"&&value==="Earned leave" ){
         //     return <div className={styles.EL} >{d.entry_hours}</div>
         //   }
         // })
-         
-        if (value === "Earned leave") {
-          return <div className={styles.EL} >{isHalfDay ? value : "EL" }</div>
+
+        if (leave_type_string === "Earned leave") {
+          return <div className={styles.EL} >{isHalfDay ? value : "EL"}</div>
         }
-        
-        if (value === "Casual leave") {
-          return <div className={styles.CL}>{ isHalfDay ? value : "CL"}</div>
+
+        if (leave_type_string === "Casual leave") {
+          return <div className={styles.CL}>{isHalfDay ? value : "CL"}</div>
         }
-        if (value === "Optional leave") {
-          return <div className={styles.CL}>{ isHalfDay ? value : "OL" }</div>
+        if (leave_type_string === "Optional leave") {
+          return <div className={styles.CL}>{isHalfDay ? value : "OL"}</div>
         }
-        if (value === "LOP") {
+        if (leave_type_string === "LOP") {
           return <div className={styles.LOP}>{value}</div>
         }
         if (value === "0") {
@@ -240,7 +242,7 @@ function Consolidated() {
 
   const rows = useMemo(() => {
     return sheet.map(d => {
-      
+
       let total_hour = 0
       let no_of_cl = 0
       let no_of_el = 0
@@ -262,33 +264,28 @@ function Consolidated() {
         leave_string_data[`${date_data.entry_date}_leave_string`] = date_data.leave_string
         leave_type_string_data[`${date_data.entry_date}_leave_type_string`] = date_data.leave_type_string
         entry_hour[`${date_data.entry_date}_entry_hour`] = date_data.entry_hours
-        console.log('leave_type_string_data',entry_hour)
+        console.log('leave_type_string_data', entry_hour)
 
         if (date_data.leave_type_string === "Earned leave") {
           no_of_el += 1
-          day_data[date_data.entry_date] = 'Earned leave'
+          // day_data[date_data.entry_date] = 'Earned leave'
         }
         else if (date_data.leave_type_string === "Casual leave") {
           no_of_cl += 1
-          day_data[date_data.entry_date] = 'Casual leave'
+          // day_data[date_data.entry_date] = 'Casual leave'
         }
         else if (date_data.leave_type_string === "Optional leave") {
           no_of_ol += 1
-          day_data[date_data.entry_date] = 'Optional leave'
+          // day_data[date_data.entry_date] = 'Optional leave'
         } else if (date_data.leave_type_string === "LOP") {
           no_of_lop += 1
-          day_data[date_data.entry_date] = 'LOP'
+          // day_data[date_data.entry_date] = 'LOP'
         }
+        total_hour += parseInt(date_data.entry_hours)
 
+        if (day_data[date_data.entry_date] = date_data.entry_hours) {
+          total += 1;
 
-
-        else if (day_data[date_data.entry_date] = date_data.entry_hours) {
-          total_hour += parseInt(date_data.entry_hours)
-
-          if (day_data[date_data.entry_date] = date_data.entry_hours) {
-            total += 1;
-
-          }
         }
 
       })
@@ -337,7 +334,7 @@ function Consolidated() {
             renderInput={(params) => <TextField size="small" {...params} />}
           />
         </LocalizationProvider>&nbsp;
-      
+
         <LocalizationProvider dateAdapter={AdapterDateFns}>
           <DesktopDatePicker
             sx={{ fullWidth: true }}
@@ -353,31 +350,32 @@ function Consolidated() {
         </LocalizationProvider>
       </Grid>
 
-        <Grid
-          container
-          direction="row"
-          justifyContent="center"
-          alignItems="center"
-        >
-      <Box
-        sx={{
-          height: 750,
-          width: "90%",
-          mt:3,
-        }}
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
       >
-      <DataGrid
-        sx={{ }}
-        rows={rows}
-        columns={columns}
-        headerHeight={90}
-        pageSize={100}
-        rowsPerPageOptions={[10]}
-        minHeight={500}
-        components={{ Toolbar: GridToolbar }}
-      />
-     </Box>
-     </Grid>
+        <Box
+          sx={{
+            height: 750,
+            width: "90%",
+            mt: 3,
+          }}
+        >
+          <DataGrid
+            sx={{}}
+            rows={rows}
+            columns={columns}
+            headerHeight={90}
+            pageSize={100}
+            rowsPerPageOptions={[10]}
+            minHeight={500}
+            components={{ Toolbar: GridToolbar }}
+            disableDensitySelector
+          />
+        </Box>
+      </Grid>
     </>
   );
 }

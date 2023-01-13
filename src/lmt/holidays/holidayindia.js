@@ -127,10 +127,6 @@ const leaveService = new LeaveService();
                   <TableCell align="center" className={style.table}>
                     Day
                   </TableCell>
-                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                  <TableCell align="center" className={style.table}>
-                    Select
-                  </TableCell>:''}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -149,15 +145,6 @@ const leaveService = new LeaveService();
                       <TableCell align="center">{date}</TableCell>
                       <TableCell align="center">{month}</TableCell>
                       <TableCell align="center">{dayName}</TableCell>
-                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                      <TableCell align="center">
-                          <Button variant="outlined"
-                            color="error"
-                            onClick={() => deleteRow(Leavedetail.id)}
-                          >
-                            Delete
-                          </Button>
-                        </TableCell>:''}
                     </TableRow>
                   );
                 })}
@@ -190,10 +177,6 @@ const leaveService = new LeaveService();
                   <TableCell align="center" className={style.table}>
                     Day
                   </TableCell>
-                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                  <TableCell align="center" className={style.table}>
-                    Select
-                  </TableCell>:''}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -212,15 +195,6 @@ const leaveService = new LeaveService();
                       <TableCell align="center">{date}</TableCell>
                       <TableCell align="center">{month}</TableCell>
                       <TableCell align="center">{dayName}</TableCell>
-                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                      <TableCell align="center">
-                          <Button variant="outlined"
-                            color="error"
-                            onClick={() => deleteRow(Leavedetail.id)}
-                          >
-                            Delete
-                          </Button>
-                        </TableCell>:''}
                     </TableRow>
                   );
                 })}
