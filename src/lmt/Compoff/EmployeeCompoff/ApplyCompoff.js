@@ -196,16 +196,13 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
         "Please choose different day ,because you have selected working day(s)"
     });
   };
-  const allowedDates = ['2023-01-04'];
+ 
 
   function disableWeekdays(date) {
     let formatedDate = moment(date).format("YYYY-MM-DD")
     let isVallid = holidayDate.some(d => formatedDate === d)
-
-    console.log(isVallid)
-    return date.getDay() === 1 || date.getDay() === 2 || date.getDay() === 3 || date.getDay() === 4 || date.getDay() === 5;
+    return  date.getDay() === 1 && !isVallid || date.getDay() ===2  && !isVallid || date.getDay() ===3 && !isVallid || date.getDay() ===4  && !isVallid || date.getDay() ===5  && !isVallid;
   }
-
 
   return (
     <div>
@@ -258,8 +255,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
-                // shouldDisableDate={disableWeekdays}
-
+                shouldDisableDate={disableWeekdays}
                 variant="outlined"
                 size="small"
                 label="From Date"
@@ -280,6 +276,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
+                shouldDisableDate={disableWeekdays}
                 variant="outlined"
                 size="small"
                 label="TO Date"
