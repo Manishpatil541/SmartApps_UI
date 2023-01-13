@@ -189,17 +189,7 @@ function Mangercompofftable({ user }) {
   )
 
   const columns = [
-    {
-      field: "employee_name",
-      headerName: "Employee Id",
-      width: 160,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"Employee Id"}</strong>
-      ),
-    },
+   
     {
       field: "from_date",
       headerName: "From Date",
@@ -249,7 +239,7 @@ function Mangercompofftable({ user }) {
     {
       field: "comment",
       headerName: "User Comment",
-      width: 180,
+      width: 270,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -261,7 +251,7 @@ function Mangercompofftable({ user }) {
     {
       field: "manager_comment",
       headerName: "Manager Comment",
-      width: 200,
+      width: 270,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",

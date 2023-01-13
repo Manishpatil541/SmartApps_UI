@@ -20,7 +20,7 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import moment from "moment";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -68,7 +68,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const toast = useContext(ToastContext);
   const [holidays, setHolidays] = useState([]);
 
-  
+
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -77,9 +77,9 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     },
     onSubmit: (values) => {
       convertDate();
-    const isOnHoliday = holidayDate.some(date => date === newDate);
-    let isvalid = true;
-    if (validateForm()) {
+      const isOnHoliday = holidayDate.some(date => date === newDate);
+      let isvalid = true;
+
 
       if (!isOnHoliday) {
         if (
@@ -121,8 +121,8 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
           .catch(err => {
             console.error(err);
           });
+
       }
-    }
     },
     validationSchema: Yup.object({
       fromDate: Yup.string().required("From Date is required").nullable(true),
@@ -161,55 +161,6 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   };
 
 
-  const removeTimezoneOffset = date => {
-    var userTimezoneOffset = date.getTimezoneOffset() * 60000;
-    return new Date(date.getTime() + userTimezoneOffset);
-  };
-  const isNotValidDate = (
-    leaveHistoryFromDate,
-    leaveHistoryToDate,
-    formValueFromDate,
-    formValueToDate
-  ) => {
-    leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
-    leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
-
-    return !(
-      (formValueFromDate < leaveHistoryFromDate &&
-        formValueToDate < leaveHistoryFromDate) ||
-      (formValueFromDate > leaveHistoryToDate &&
-        formValueToDate > leaveHistoryToDate)
-    );
-  };
-
-  const validateForm = () => {
-    let isValid = true;
-    let errors = {};
-
-    if (
-      formik.values.fromDate &&
-      formik.values.toDate &&
-      formik.values.fromDate <= formik.values.toDate
-    ) {
-      const isNewDateNotValid = compOffDetails.some(leaveData =>
-        isNotValidDate(
-          new Date(leaveData.from_date),
-          new Date(leaveData.to_date),
-          formik.values.fromDate,
-          formik.values.toDate
-        )
-      );
-
-      if (isNewDateNotValid) {
-        isValid = false;
-        displayErrorfromdate();
-      }
-    }
-
-
-    return isValid;
-  };
-
   const holidayDate = holidays.map(holiday => {
     return holiday.date;
   });
@@ -233,9 +184,8 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
 
   const onSubmitHandle = () => {
-
     formik.handleSubmit()
-     
+
   };
 
   const displayErrorDayname = () => {
@@ -246,6 +196,13 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
         "Please choose different day ,because you have selected working day(s)"
     });
   };
+  const allowedDates = ['2023-01-04'];
+
+  // function disableWeekends(date) {
+  //   let formatedDate = moment(date).format("YYYY-MM-DD")
+  //   return date.getDay() === 1 || date.getDay() === 2 || date.getDay() === 3 || date.getDay() === 4 || date.getDay() === 5 || allowedDates.includes(formatedDate);
+  // }
+
 
   return (
     <div>
@@ -298,6 +255,7 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
+                // shouldDisableDate={disableWeekends}
                 variant="outlined"
                 size="small"
                 label="From Date"

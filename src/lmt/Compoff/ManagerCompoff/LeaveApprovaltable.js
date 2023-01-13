@@ -56,9 +56,9 @@ function ManagerLeaveApproval({ user }) {
     }
 
   }, [])
-  
+
   function getList() {
-    if (user.role === "CEO" ||user.role ===  "HR Admin") {
+    if (user.role === "CEO" || user.role === "HR Admin") {
       user && compoffservice
         .getCompoffDetailsAvalied(`api/comp_off/availed_compff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
         .then(res => setCompoffDetails(res))
@@ -72,7 +72,7 @@ function ManagerLeaveApproval({ user }) {
     }
   }
 
-  const a = profileDetails.filter( (d) =>  d.username === formValues.employee);
+  const a = profileDetails.filter((d) => d.username === formValues.employee);
   const id = a.map((d) => {
     return d.id;
   });
@@ -146,46 +146,44 @@ function ManagerLeaveApproval({ user }) {
   };
   const columns = [
     {
-      field: "employee_name",
-      headerName: "Employee Id",
-      width: 160,
+      field: "from_date",
+      width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"From Date"}</strong>
+      ),
+    },
+    {
+      field: "to_date",
+      width: 140,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"To Date"}</strong>
+      ),
     },
     {
       field: "applied_employee_name",
-      headerName: "Compoff Requested By",
       width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Compoff Requested By"}</strong>
+      ),
     },
-    {
-      field: "from_date",
-      headerName: "From Date",
-      width: 140,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-    },
-
-    {
-      field: "to_date",
-      headerName: " To Date",
-      width: 140,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-    },
-
     {
       field: "level1_compoffc_status",
-      headerName: "CompOff Status",
       width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"CompOff Status"}</strong>
+      ),
     },
     {
       field: "Total_Leavs",
@@ -194,23 +192,30 @@ function ManagerLeaveApproval({ user }) {
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Total Leaves"}</strong>
+      ),
     },
     {
       field: "comment",
-      headerName: "User Comment",
-      width: 180,
+      width: 270,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"User Comment"}</strong>
+      ),
     },
 
     {
       field: "manager_comment",
-      headerName: " Manager Comment",
-      width: 200,
+      width: 280,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Manager Comment"}</strong>
+      ),
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         if (value === "Requested") {
@@ -230,11 +235,13 @@ function ManagerLeaveApproval({ user }) {
     },
     {
       field: "Action",
-      headerName: " Action",
       width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Action"}</strong>
+      ),
       renderCell: cellvalues => {
         const value = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;

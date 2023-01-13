@@ -69,15 +69,16 @@ const Login = ({ login, isAuthenticated }) => {
     return (
 
 
-        <div className="page"  >
+        <div className="page">
+            <img className="slides" src={logo9} />
+            <img className="slides" src={logo10} />
             <img className="slides" src={logo3} />
             <img className="slides" src={logo4} />
             <img className="slides" src={logo5} />
             <img className="slides" src={logo6} />
             <img className="slides" src={logo7} />
             <img className="slides" src={logo8} />
-            <img className="slides" src={logo9} />
-            <img className="slides" src={logo10} />
+
             <div class="form_LoginPage">
                 <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 100, paddingLeft: 10, paddingTop: 10 }}>
                     <img classname="img1" src={logo1} />

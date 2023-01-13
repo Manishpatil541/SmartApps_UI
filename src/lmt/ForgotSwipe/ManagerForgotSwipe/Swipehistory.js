@@ -191,86 +191,95 @@ function MforgotSwipehistory({ user }) {
   };
   const columns = [
     {
-      field: "SN_NO",
-      headerName: "SN_NO",
-      width: 100,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-    },
-
-    {
       field: "employee_name_user",
-      headerName: "Employee name",
       width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Employee name"}</strong>
+      ),
     },
     {
       field: "swipe_type",
-      headerName: "Swipe Type",
       width: 160,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Swipe Type"}</strong>
+      ),
     },
 
     {
       field: "indate",
-      headerName: "In Date",
       width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"In Date"}</strong>
+      ),
     },
     {
       field: "intime",
-      headerName: "In Time",
       width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"In Time"}</strong>
+      ),
     },
     {
       field: "outdate",
-      headerName: "Out Date",
       width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Out Date"}</strong>
+      ),
     },
     {
       field: "outime",
-      headerName: "Out Time",
       width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Out Time"}</strong>
+      ),
     },
     {
       field: "user_comment",
-      headerName: "User Comment",
       width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"User Comment"}</strong>
+      ),
     },
     {
       field: "status",
-      headerName: "Status",
-      width: 140,
+      width: 130,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Status"}</strong>
+      ),
     },
     {
       field: "manager_comment",
-      headerName: " Manager Comment",
       width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Manager Comment"}</strong>
+      ),
       renderCell: cellvalues => {
         const status = cellvalues.row.status;
 
@@ -291,11 +300,13 @@ function MforgotSwipehistory({ user }) {
     },
     {
       field: "Action",
-      headerName: " Action",
-      width: 140,
+      width: 136,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Action"}</strong>
+      ),
       renderCell: cellvalues => {
         const value = cellvalues.row.status;
         const id = cellvalues.row.id;
