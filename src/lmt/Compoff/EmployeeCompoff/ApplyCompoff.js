@@ -19,6 +19,7 @@ import LeaveService from "../../holidays/holidayservice";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import moment from "moment";
 import { useFormik } from "formik";
+import { connect } from "react-redux";
 import * as Yup from "yup";
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -63,12 +64,24 @@ BootstrapDialogTitle.propTypes = {
 const compoffservice = new CompoffService();
 const leaveService = new LeaveService();
 
-export default function Compoffapply({ compOffDetails, refreshTableData }) {
+function Compoffapply({ compOffDetails, refreshTableData, user }) {
   const [open, setOpen] = useState(false);
   const toast = useContext(ToastContext);
   const [holidays, setHolidays] = useState([]);
+  const [compOffDetailss, setCompoffDetails] = useState([]);
 
+  function getList() {
+    user && compoffservice
+      .getCompoffDetails(`api/comp_off/applied_compoff_history/?employee_name=${user.id}`)
+      .then(data => setCompoffDetails(data))
+      .catch(err => console.error(err));
+  }
 
+  useEffect(() => {
+    getList();
+  }, []);
+
+  
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -76,35 +89,11 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
       comment: ""
     },
     onSubmit: (values) => {
-      convertDate();
-      const isOnHoliday = holidayDate.some(date => date === newDate);
-      let isvalid = true;
-
-
-      if (!isOnHoliday) {
-        if (
-          fromdateDay === "Monday" ||
-          fromdateDay === "Tuesday" ||
-          fromdateDay === "Wednesday" ||
-          fromdateDay === "Thursday" ||
-          fromdateDay === "Friday"
-        ) {
-          displayErrorDayname();
-          isvalid = false;
-        }
-        if (
-          todateDay === "Monday" ||
-          todateDay === "Tuesday" ||
-          todateDay === "Wednesday" ||
-          todateDay === "Thursday" ||
-          todateDay === "Friday"
-        ) {
-          // displayErrorDayname();
-          isvalid = false;
-        }
+      const isAlreadyApplied = compOffDetailss.some((date) => date.from_date == fromdate_fromat && date.to_date == todate_format)
+      if (isAlreadyApplied) {
+        displayErrorfromdate();
       }
-
-      if (isOnHoliday || isvalid) {
+      else {
         const data = {
           to_date: todate_format,
           from_date: fromdate_fromat,
@@ -146,12 +135,6 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
   const handleOnCancel = () => {
     setOpen(false);
   };
-  let fromdate_fromat, todate_format;
-
-  function convertDate() {
-    fromdate_fromat = moment(formik.values.fromDate).format("YYYY-MM-DD");
-    todate_format = moment(formik.values.toDate).format("YYYY-MM-DD");
-  }
 
   const displayErrorfromdate = () => {
     toast.current.show({
@@ -165,45 +148,18 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     return holiday.date;
   });
 
-  const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
-  const days = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday"
-  ];
-  const from_Day =
-    formik.values.fromDate === null ? null : new Date(formik.values.fromDate);
-  const fromdateDay = from_Day === null ? "" : days[from_Day.getDay()];
-
-  const to_Day =
-    formik.values.toDate === null ? null : new Date(formik.values.toDate);
-  const todateDay = to_Day === null ? "" : days[to_Day.getDay()];
-
   const onSubmitHandle = () => {
-    formik.handleSubmit()
+   formik.handleSubmit()
 
   };
-
-  const displayErrorDayname = () => {
-    toast.current.show({
-      severity: "error",
-      duration: 102000,
-      summary:
-        "Please choose different day ,because you have selected working day(s)"
-    });
-  };
- 
 
   function disableWeekdays(date) {
     let formatedDate = moment(date).format("YYYY-MM-DD")
     let isVallid = holidayDate.some(d => formatedDate === d)
-    return  date.getDay() === 1 && !isVallid || date.getDay() ===2  && !isVallid || date.getDay() ===3 && !isVallid || date.getDay() ===4  && !isVallid || date.getDay() ===5  && !isVallid;
+    return date.getDay() === 1 && !isVallid || date.getDay() === 2 && !isVallid || date.getDay() === 3 && !isVallid || date.getDay() === 4 && !isVallid || date.getDay() === 5 && !isVallid;
   }
-
+  let fromdate_fromat = moment(formik.values.fromDate).format("YYYY-MM-DD");
+  let todate_format = moment(formik.values.toDate).format("YYYY-MM-DD");
   return (
     <div>
       <Button
@@ -333,3 +289,10 @@ export default function Compoffapply({ compOffDetails, refreshTableData }) {
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(Compoffapply);
