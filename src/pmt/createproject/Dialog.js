@@ -1,4 +1,4 @@
-import * as React from 'react';
+import  React, {useContext} from 'react';
 import PropTypes from 'prop-types';
 import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
@@ -25,6 +25,7 @@ import FormControl from '@mui/material/FormControl';
 import ProjectService from '../service';
 import Grid from '@mui/material/Grid';
 import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded';
+import { ToastContext } from "../../providers/ToastProvider";
 
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -123,6 +124,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
   const [addprojectType, setAddProjectType] = useState("");
   const [addLocation, setAddLocation] = useState("");
   const [addTool, setAddTool] = useState("");
+  const toast = useContext(ToastContext);
 
   const [options, setOptions] = useState({
     project_status: { choices: [] },
@@ -246,6 +248,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         setHours("");
         setDate("");
         setEndDate("");
+        toast.showSuccess("Data Added  Succssfully !!!!");
       })
       .catch((err) => {
         console.error(err);

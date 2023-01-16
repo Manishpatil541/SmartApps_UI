@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, {useContext} from 'react';
 import { useState } from 'react';
 import TextField from '@mui/material/TextField';
 import { OutlinedInput } from "@mui/material";
@@ -18,11 +18,24 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import { ToastContext } from "../../providers/ToastProvider";
+import {
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
+import { TableContainer } from "@mui/material";
+import Paper from "@mui/material/Paper";
+import { Table } from "react-bootstrap";
+
+
 const projectService = new ProjectService();
 
 function EditProject() {
 
   const [projectName, setProjectName] = useState('');
+  const [projectData, setProjectData] = useState('');
   const [location, setLocation] = useState('');
   const [role, setRole] = useState('');
   const [employeeName, setEmployeeName] = useState('');
@@ -30,6 +43,8 @@ function EditProject() {
   const [addRole, setAddRole] = useState('');
   const [roleDept, setRoleDept] = useState('');
   const [addDept, setAddDept] = useState('');
+  const toast = useContext(ToastContext);
+
   const [options, setOptions] = useState({
     user: { choices: [] },
   });
@@ -39,6 +54,7 @@ function EditProject() {
     department: { choices: [] },
     project_name: { choices: [] },
   });
+  console.log(roleOptions)
   const [open, setOpen] = React.useState(false);
   const [open1, setOpen1] = React.useState(false);
 
@@ -69,6 +85,7 @@ function EditProject() {
         setAddDept("");
         handleClose("");
         getroleOptions();
+       
       })
       .catch((err) => {
         console.error(err);
@@ -86,6 +103,14 @@ function EditProject() {
     },
   };
 
+  const getData = () => {
+    projectService
+      .getAssignRoleData()
+      .then((res) => setProjectData(res.data))
+      .catch((err) => console.error(err));
+  };
+
+  
   const getOptions = () => {
     projectService
       .getProjectOptions()
@@ -97,6 +122,7 @@ function EditProject() {
 
   React.useEffect(() => {
     getOptions();
+    getData();
   }, []);
 
   const getroleOptions = () => {
@@ -124,7 +150,7 @@ function EditProject() {
         setAddRole("")
         handleClose1("")
     getroleOptions();
-
+    
       })
       .catch((err) => {
         console.error(err);
@@ -147,6 +173,7 @@ function EditProject() {
         setRole("");
         setLocation("");
         setProjectName("");
+        toast.showSuccess("Data Added  Succssfully !!!!");
       })
       .catch((err) => {
         console.error(err);
@@ -155,6 +182,7 @@ function EditProject() {
 
   return (
     <div>
+       <div>
       <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Assign Roles
       </Typography>
@@ -179,7 +207,7 @@ function EditProject() {
                       input={<OutlinedInput label="Location" />}
                       MenuProps={MenuProps}
                     >
-                      {roleOptions.project_name.choices.map((name) => (
+                      {roleOptions && roleOptions.project_name.choices.map((name) => (
                         <MenuItem
                           key={name.value}
                           value={name.value}
@@ -246,7 +274,7 @@ function EditProject() {
                       input={<OutlinedInput label="Location" />}
                       MenuProps={MenuProps}
                     >
-                      {roleOptions.department.choices.map((name) => (
+                      {roleOptions && roleOptions.department.choices.map((name) => (
                         <MenuItem
                           key={name.value}
                           value={name.value}
@@ -277,7 +305,7 @@ function EditProject() {
                       input={<OutlinedInput label="Location" />}
                       MenuProps={MenuProps}
                     >
-                      {roleOptions.role.choices.map((name) => (
+                      {roleOptions && roleOptions.role.choices.map((name) => (
                         <MenuItem
                           key={name.value}
                           value={name.value}
@@ -380,6 +408,55 @@ function EditProject() {
       </Dialog>
 
     </div>
+    <TableContainer sx={{ padding: "50px" }} component={Paper}>
+    <Table>
+      <TableHead>
+        <TableRow
+          sx={{
+            "& .MuiTableCell-root": {
+              fontWeight: 600,
+            },
+          }}
+          style={{ backgroundColor: "#57C4BE" }}
+        >
+          <TableCell sx={{ fontSize: "14px" }}> Sl.no</TableCell>
+          <TableCell sx={{ fontSize: "14px" }}>
+            Employee Name
+          </TableCell>
+          <TableCell sx={{ fontSize: "14px" }}>Employee Role </TableCell>
+          <TableCell sx={{ fontSize: "14px" }}>Created By</TableCell>
+          <TableCell sx={{ fontSize: "14px" }}>Action</TableCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+      {projectData && projectData.map((data) => (
+          <TableRow>
+            <TableCell sx={{ fontSize: "16px" }}>
+             {data.id}
+            </TableCell>
+            <TableCell sx={{ fontSize: "16px" }}>
+             {data.employeename}
+            </TableCell>
+            <TableCell sx={{ fontSize: "16px" }}>
+               {data.userrole}
+            </TableCell>
+            <TableCell sx={{ fontSize: "16px" }}>   {data.created_by_name}</TableCell>
+            <TableCell sx={{ fontSize: "16px" }}>
+              <Button
+                // onClick={() => deleteActivity(activityData.id)}
+                variant="outlined"
+                color="error"
+              >
+                Delete
+              </Button>
+            </TableCell>
+          </TableRow>
+         ))} 
+      </TableBody>
+    </Table>
+  </TableContainer>
+    </div>
+   
   );
 }
 

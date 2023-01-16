@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext, useState} from 'react';
 import TextField from '@mui/material/TextField';
 import { OutlinedInput } from "@mui/material";
 import Grid from '@mui/material/Grid';
@@ -11,6 +11,17 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import ProjectService from '../service';
+import { ToastContext } from "../../providers/ToastProvider";
+import {
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
+import { Table } from "react-bootstrap";
+import { TableContainer } from "@mui/material";
+import Paper from "@mui/material/Paper";
+
 
 const projectService = new ProjectService();
 
@@ -18,7 +29,11 @@ function CreateProjectCode() {
 
   const [projectName, setProjectName] = React.useState('');
   const [projectCode, setProjectCode] = React.useState('');
+  const [projectData, setProjectData] = useState('');
+  console.log(projectData)
   const [text, setText] = React.useState('');
+  const toast = useContext(ToastContext);
+
   const [options, setOptions] = React.useState({
     project_name: { choices: [] },
   });
@@ -48,6 +63,17 @@ function CreateProjectCode() {
     },
   };
 
+  const getData = () => {
+    projectService
+      .getProjectCode()
+      .then((res) => setProjectData(res.data))
+      .catch((err) => console.error(err));
+  };
+
+  React.useEffect(() => {
+    getData();
+  }, []);
+
   const onSubmitHandle = () => {
     const data = {
       project_name: projectName,
@@ -60,6 +86,7 @@ function CreateProjectCode() {
         setProjectName("")
         setProjectCode("");
         setText("");
+        toast.showSuccess("Data Added  Succssfully !!!!");
       })
       .catch((err) => {
         console.error(err);
@@ -67,6 +94,9 @@ function CreateProjectCode() {
   }
 
   return (
+    <div>
+
+   
     <div>
       <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Create Project Code
@@ -147,6 +177,56 @@ function CreateProjectCode() {
         </Card>
 
       </Grid>
+    </div>
+    <TableContainer sx={{ padding: "50px" }} component={Paper}>
+    <Table>
+      <TableHead>
+        <TableRow
+          sx={{
+            "& .MuiTableCell-root": {
+              fontWeight: 600,
+            },
+          }}
+          style={{ backgroundColor: "#57C4BE" }}
+        >
+          <TableCell sx={{ fontSize: "14px" }}> Sl.no</TableCell>
+          <TableCell sx={{ fontSize: "14px" }}>
+            Project Name
+          </TableCell>
+          <TableCell sx={{ fontSize: "14px" }}>Project Code</TableCell>
+          <TableCell sx={{ fontSize: "14px" }}>Created By</TableCell>
+          <TableCell sx={{ fontSize: "14px" }}>Comments</TableCell>
+          <TableCell sx={{ fontSize: "14px" }}>Action</TableCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+      {projectData && projectData.map((data) => (
+          <TableRow>
+            <TableCell sx={{ fontSize: "16px" }}>
+             {data.id}
+            </TableCell>
+            <TableCell sx={{ fontSize: "16px" }}>
+             {data.project_name}
+            </TableCell>
+            <TableCell sx={{ fontSize: "16px" }}>
+               {data.project_code}
+            </TableCell>
+            <TableCell sx={{ fontSize: "16px" }}>   {data.created_by_name} </TableCell>
+            <TableCell sx={{ fontSize: "16px" }}> {data.comments} </TableCell>
+            <TableCell sx={{ fontSize: "16px" }}>
+              <Button
+                // onClick={() => deleteActivity(activityData.id)}
+                variant="outlined"
+                color="error"
+              >
+                Delete
+              </Button>
+            </TableCell>
+          </TableRow>
+         ))} 
+      </TableBody>
+    </Table>
+  </TableContainer>
     </div>
   );
 }

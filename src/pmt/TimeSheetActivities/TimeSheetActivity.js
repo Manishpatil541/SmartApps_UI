@@ -1,12 +1,5 @@
 
-
-
-
-
-
-
-
-import * as React from "react";
+import  React, {useContext} from "react";
 import { styled } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
@@ -31,6 +24,8 @@ import Button from "@mui/material/Button";
 import ProjectService from "../service";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
+import { ToastContext } from "../../providers/ToastProvider";
+
 
 const projectService = new ProjectService();
 
@@ -38,27 +33,12 @@ export default function TimeSheetActivity() {
   const [activity, setActivity] = React.useState("");
   const [activityData, setActivityData] = React.useState([]);
   const [user, setUser] = React.useState("");
+  const toast = useContext(ToastContext);
 
   const [options, setOptions] = React.useState({
     user_type: { choices: [] },
   });
-  console.log(options)
-  const onSubmitHandle = () => {
-    const data = {
-      activity_name: activity,
-      user_type: user,
-    };
-    projectService
-      .postTimeSheetActivity(data)
-      .then((_) => {
-        setActivity("");
-        setUser("");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
-
+  
   const getData = () => {
     projectService
       .getTimeSheetActivityData()
@@ -69,6 +49,26 @@ export default function TimeSheetActivity() {
   React.useEffect(() => {
     getData();
   }, []);
+
+  const onSubmitHandle = () => {
+    const data = {
+      activity_name: activity,
+      user_type: user,
+    };
+    projectService
+      .postTimeSheetActivity(data)
+      .then((_) => {
+        setActivity("");
+        setUser("");
+        toast.showSuccess("Activity Added  Succssfully !!!!");
+       getData();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+ 
 
   const getOptions = () => {
     projectService
@@ -95,8 +95,13 @@ export default function TimeSheetActivity() {
   };
 
   const deleteActivity = (id) => {
-    projectService.deleteActivityRow(id);
-    getData();
+    projectService
+    .deleteActivityRow(id)
+    .then(( ) => {
+      toast.showError("Activity Deleted  Succssfully !!!!");
+      getData();
+    })
+   
   };
 
   return (
@@ -258,7 +263,7 @@ export default function TimeSheetActivity() {
                 <TableCell sx={{ fontSize: "16px" }}>
                   {activityData.user_type}{" "}
                 </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>Yogesh DV</TableCell>
+                <TableCell sx={{ fontSize: "16px" }}> </TableCell>
                 <TableCell sx={{ fontSize: "16px" }}>
                   <Button
                     onClick={() => deleteActivity(activityData.id)}

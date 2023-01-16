@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button'
@@ -35,6 +35,9 @@ function EditProject() {
   };
 
  
+  React.useEffect(() => {
+    getOptions();
+  }, []);
 
   const handleOnChange = (e) => {
     setProjectDetails({...projectDetails,[e.target.name]: e.target.value})
@@ -164,7 +167,7 @@ function EditProject() {
                     input={<OutlinedInput label="Month" />}
                   // MenuProps={MenuProps}
                   >
-                    {options.location.choices.map((location) => (
+                    {options && options.location.choices.map((location) => (
                       <MenuItem
                         key={location.value}
                         value={location.value}

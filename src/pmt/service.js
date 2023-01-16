@@ -171,6 +171,18 @@ export default class ProjectService {
       return axios.get("api/activity/ts-activity/").then((res) => res);
     };
 
+    getAssignRoleData = () => {
+      return axios.get("api/role/assign/").then((res) => res);
+    };
+
+    getProjectCode = () => {
+      return axios.get("api/code/create/").then((res) => res);
+    };
+
+    getAssignProjectCode = () => {
+      return axios.get("api/code/assign/").then((res) => res);
+    };
+
     getEmployeeConfirmationData = () => {
       return axios.get("api/activity/confirm/").then((res) => res);
     };

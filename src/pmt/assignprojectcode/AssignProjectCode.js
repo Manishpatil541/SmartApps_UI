@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext, useState } from 'react';
 import TextField from '@mui/material/TextField';
 import { OutlinedInput } from "@mui/material";
 import Grid from '@mui/material/Grid';
@@ -21,26 +21,40 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import { ToastContext } from "../../providers/ToastProvider";
+import {
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
+import { Table } from "react-bootstrap";
+import { TableContainer } from "@mui/material";
+import Paper from "@mui/material/Paper";
+
 
 const projectService = new ProjectService();
 
 function AssignProjectCode() {
 
-  const [employeeName, setEmployeeName] = React.useState('');
-  const [projectName, setProjectName] = React.useState('');
-  const [projectCode, setProjectCode] = React.useState('');
-  const [partNumber, setPartNumber] = React.useState('');
-  const [estimatedHre, setEstimatedHrs] = React.useState('');
-  const [endDate, setEndDate] = React.useState(null);
-  const [open1, setOpen1] = React.useState(false);
-  const [startDate, setStartDate] = React.useState(null);
-  const [comments, setComments] = React.useState('');
+  const [employeeName, setEmployeeName] = useState('');
+  const [projectName, setProjectName] = useState('');
+  const [projectCode, setProjectCode] = useState('');
+  const [partNumber, setPartNumber] = useState('');
+  const [estimatedHre, setEstimatedHrs] = useState('');
+  const [endDate, setEndDate] = useState(null);
+  const [open1, setOpen1] = useState(false);
+  const [startDate, setStartDate] = useState(null);
+  const [comments, setComments] = useState('');
 
-  const [addPartNo, setAddPartNo] = React.useState('');
-  const [partProjectName, setPartProjectName] = React.useState('');
-  const [partProjectCode, setPartProjectCode] = React.useState('');
+  const [addPartNo, setAddPartNo] = useState('');
+  const [partProjectName, setPartProjectName] = useState('');
+  const [partProjectCode, setPartProjectCode] = useState('');
+  const toast = useContext(ToastContext);
+  const [projectData, setProjectData] = useState('');
 
-  const [options, setOptions] = React.useState({
+
+  const [options, setOptions] = useState({
     project_name: { choices: [] },
     project_code: { choices: [] },
     team_member: { choices: [] },
@@ -54,6 +68,17 @@ function AssignProjectCode() {
     return [date.getFullYear(), month, day].join("-");
 
   }
+
+  const getData = () => {
+    projectService
+      .getAssignProjectCode()
+      .then((res) => setProjectData(res.data))
+      .catch((err) => console.error(err));
+  };
+
+  React.useEffect(() => {
+    getData();
+  }, []);
 
   const getOptions = () => {
     projectService
@@ -136,6 +161,7 @@ function AssignProjectCode() {
         setComments("")
         // convertDate1()
         convertDate()
+        toast.showSuccess("Data Added  Succssfully !!!!");
       })
       .catch((err) => {
         console.error(err);
@@ -144,294 +170,355 @@ function AssignProjectCode() {
 
   return (
     <div>
-      <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
-        Assign Project Code
-      </Typography>
-     
-      <Grid>
-        <Card style={{ maxWidth: 600, padding: "20px ", backgroundColor: "#f5f5f5", margin: "0 auto" }}>
-          <CardContent>
-          <form>
-            <Grid container spacing={1}>
-              <Grid xs={12} sm={6} item>
-                <Typography gutterbottom =" true" variant="h7" align="left">
-                  Project Name
-                </Typography>
-                <FormControl sx={{ m: 1, minWidth: 220 }}>
-                  <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    label="Project Name"
-                    sx={{ width: "220px" }}
-                    value={projectName}
-                    onChange={(e) => setProjectName(e.target.value)}
-                    input={<OutlinedInput label="Location" />}
-                    MenuProps={MenuProps}
-                  >
-                    {options.project_name.choices.map((name) => (
-                      <MenuItem
-                        key={name.value}
-                        value={name.value}
-                      >
-                        {name.display_name}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </Grid>
-              <Grid xs={12} sm={6} item>
-                <Typography gutterbottom =" true" variant="h7" align="left">
-                  Project Code
-                </Typography>
-                <FormControl sx={{ m:1, minWidth: 220 }}>
-                  <InputLabel id="demo-simple-select-helper-label">Project Code</InputLabel>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    label="Project Code"
-                    sx={{ width: "220px" }}
-                    value={projectCode}
-                    onChange={(e) =>
-                      setProjectCode(e.target.value)
-                      // console.log(e)
-                    }
-                    input={<OutlinedInput label="Location" />}
-                    MenuProps={MenuProps}
-                  >
-                    {options.project_code.choices.map((name) => (
-                      <MenuItem
-                        key={name.value}
-                        value={name.value}
-                      >
-                        {name.display_name}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </Grid>
-              <Grid xs={12} sm={6} item>
-                <Typography gutterbottom =" true" variant="h7" align="left">
-                  Part Number
-                </Typography>
-                <FormControl sx={{ m: 1, minWidth: 220 }}>
-                  <InputLabel id="demo-simple-select-helper-label"> Part Number</InputLabel>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    label="Part Number"
-                    sx={{ width: "220px" }}
-                    value={partNumber}
-                    onChange={(e) => setPartNumber(e.target.value)}
-                    input={<OutlinedInput label="Location" />}
-                    MenuProps={MenuProps}
-                  >
-                    {options.part_no.choices.map((name) => (
-                      <MenuItem
-                        key={name.value}
-                        value={name.value}
-                      >
-                        {name.display_name}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-                <AddCircleOutlineRoundedIcon
-                  onClick={handleClickOpen1}
-                  sx={{ marginTop: "20px" }}
-                />
-              </Grid>
-              <Grid xs={12} sm={6} item>
-                <Typography sx={{marginBottom:"15px"}}
-                 gutterbottom =" true" variant="h7" align="left">
-                  Estimated Hours
-                </Typography>
-                <FormControl sx={{ minWidth: 220 }}>
-                  <TextField
-                    sx={{ minWidth: 150 }}
-                    placeholder="Estimated Hours"
-                    onChange={(e) => setEstimatedHrs(e.target.value)}
-                    value={estimatedHre}
-                    label="Estimated Hours"
-                    variant="outlined"
-                    fullWidth required />
-                </FormControl>
+      <div>
+        <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
+          Assign Project Code
+        </Typography>
 
-              </Grid>
-              <Grid xs={12} sm={6} item>
-                <Typography gutterbottom =" true" variant="h7" align="left">
-                  Start Date
-                </Typography>
-                <FormControl sx={{m:1, minWidth: 200 }}>
-                  <LocalizationProvider dateAdapter={AdapterDateFns}>
-                    <DatePicker
-                      label="."
-                      value={startDate}
-                      // onChange={(e) => setStartDate(e.target.value)} 
-                      onChange={handleChange1}
-                      renderInput={(params) => <TextField {...params} />}
+        <Grid>
+          <Card style={{ maxWidth: 600, padding: "20px ", backgroundColor: "#f5f5f5", margin: "0 auto" }}>
+            <CardContent>
+              <form>
+                <Grid container spacing={1}>
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Project Name
+                    </Typography>
+                    <FormControl sx={{ m: 1, minWidth: 220 }}>
+                      <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-label"
+                        id="demo-simple-select"
+                        label="Project Name"
+                        sx={{ width: "220px" }}
+                        value={projectName}
+                        onChange={(e) => setProjectName(e.target.value)}
+                        input={<OutlinedInput label="Location" />}
+                        MenuProps={MenuProps}
+                      >
+                        {options.project_name.choices.map((name) => (
+                          <MenuItem
+                            key={name.value}
+                            value={name.value}
+                          >
+                            {name.display_name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Grid>
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Project Code
+                    </Typography>
+                    <FormControl sx={{ m: 1, minWidth: 220 }}>
+                      <InputLabel id="demo-simple-select-helper-label">Project Code</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-label"
+                        id="demo-simple-select"
+                        label="Project Code"
+                        sx={{ width: "220px" }}
+                        value={projectCode}
+                        onChange={(e) =>
+                          setProjectCode(e.target.value)
+                          // console.log(e)
+                        }
+                        input={<OutlinedInput label="Location" />}
+                        MenuProps={MenuProps}
+                      >
+                        {options.project_code.choices.map((name) => (
+                          <MenuItem
+                            key={name.value}
+                            value={name.value}
+                          >
+                            {name.display_name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Grid>
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Part Number
+                    </Typography>
+                    <FormControl sx={{ m: 1, minWidth: 220 }}>
+                      <InputLabel id="demo-simple-select-helper-label"> Part Number</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-label"
+                        id="demo-simple-select"
+                        label="Part Number"
+                        sx={{ width: "220px" }}
+                        value={partNumber}
+                        onChange={(e) => setPartNumber(e.target.value)}
+                        input={<OutlinedInput label="Location" />}
+                        MenuProps={MenuProps}
+                      >
+                        {options.part_no.choices.map((name) => (
+                          <MenuItem
+                            key={name.value}
+                            value={name.value}
+                          >
+                            {name.display_name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                    <AddCircleOutlineRoundedIcon
+                      onClick={handleClickOpen1}
+                      sx={{ marginTop: "20px" }}
                     />
-                  </LocalizationProvider>
-                </FormControl>
-              </Grid>
-              <Grid xs={12} sm={6} item>
-                <Typography gutterbottom =" true" variant="h7" align="left">
-                  End Date
-                </Typography>
-                <FormControl sx={{ m:1, minWidth: 200 }}>
-                  <LocalizationProvider dateAdapter={AdapterDateFns}>
-                    <DatePicker sx={{height:"30px"}}
-                      label="."
-                      value={endDate}
-                      onChange={(newValue) => { 
-                        setEndDate(newValue);
-                      }}
-                      format="YYYY-MM-DD"
-                      renderInput={(params) => <TextField {...params} />}
-                    />
-                  </LocalizationProvider>
-                </FormControl>
-              </Grid>
+                  </Grid>
+                  <Grid xs={12} sm={6} item>
+                    <Typography sx={{ marginBottom: "15px" }}
+                      gutterbottom=" true" variant="h7" align="left">
+                      Estimated Hours
+                    </Typography>
+                    <FormControl sx={{ minWidth: 220 }}>
+                      <TextField
+                        sx={{ minWidth: 150 }}
+                        placeholder="Estimated Hours"
+                        onChange={(e) => setEstimatedHrs(e.target.value)}
+                        value={estimatedHre}
+                        label="Estimated Hours"
+                        variant="outlined"
+                        fullWidth required />
+                    </FormControl>
 
-              <Grid xs={12} sm={6} item>
-                <Typography gutterbottom =" true" variant="h7" align="left">
-                  Team Members
-                </Typography>
-                <FormControl sx={{ m: 1, minWidth: 220 }}>
-                  <InputLabel id="demo-simple-select-helper-label">Team Members</InputLabel>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    label="Select"
-                    sx={{ width: "220px" }}
-                    value={employeeName}
-                    onChange={(e) => setEmployeeName(e.target.value)}
-                    input={<OutlinedInput label="Location" />}
-                    MenuProps={MenuProps}
-                  >
-                    {options.team_member.choices.map((name) => (
-                      <MenuItem
-                        key={name.value}
-                        value={name.value}
+                  </Grid>
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Start Date
+                    </Typography>
+                    <FormControl sx={{ m: 1, minWidth: 200 }}>
+                      <LocalizationProvider dateAdapter={AdapterDateFns}>
+                        <DatePicker
+                          label="."
+                          value={startDate}
+                          // onChange={(e) => setStartDate(e.target.value)} 
+                          onChange={handleChange1}
+                          renderInput={(params) => <TextField {...params} />}
+                        />
+                      </LocalizationProvider>
+                    </FormControl>
+                  </Grid>
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      End Date
+                    </Typography>
+                    <FormControl sx={{ m: 1, minWidth: 200 }}>
+                      <LocalizationProvider dateAdapter={AdapterDateFns}>
+                        <DatePicker sx={{ height: "30px" }}
+                          label="."
+                          value={endDate}
+                          onChange={(newValue) => {
+                            setEndDate(newValue);
+                          }}
+                          format="YYYY-MM-DD"
+                          renderInput={(params) => <TextField {...params} />}
+                        />
+                      </LocalizationProvider>
+                    </FormControl>
+                  </Grid>
+
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Team Members
+                    </Typography>
+                    <FormControl sx={{ m: 1, minWidth: 220 }}>
+                      <InputLabel id="demo-simple-select-helper-label">Team Members</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-label"
+                        id="demo-simple-select"
+                        label="Select"
+                        sx={{ width: "220px" }}
+                        value={employeeName}
+                        onChange={(e) => setEmployeeName(e.target.value)}
+                        input={<OutlinedInput label="Location" />}
+                        MenuProps={MenuProps}
                       >
-                        {name.display_name}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </Grid>
-              <Grid xs={12} sm={6} item>
-                <Typography gutterbottom =" true" variant="h7" align="left">
-                  Comments
-                </Typography>
-                <FormControl sx={{ m:1, minWidth: 220 }}>
-                  <TextField
-                    sx={{ minWidth: 150 }}
-                    placeholder="Comments"
-                    onChange={(e) => setComments(e.target.value)}
-                    value={comments}
-                    label="Comments"
+                        {options.team_member.choices.map((name) => (
+                          <MenuItem
+                            key={name.value}
+                            value={name.value}
+                          >
+                            {name.display_name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Grid>
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Comments
+                    </Typography>
+                    <FormControl sx={{ m: 1, minWidth: 220 }}>
+                      <TextField
+                        sx={{ minWidth: 150 }}
+                        placeholder="Comments"
+                        onChange={(e) => setComments(e.target.value)}
+                        value={comments}
+                        label="Comments"
+                        variant="outlined"
+                        fullWidth required />
+                    </FormControl>
+                  </Grid>
+                  <Button
+                    sx={{ marginLeft: "42%" }}
+                    align="left"
                     variant="outlined"
-                    fullWidth required />
-                </FormControl>
-              </Grid>
-              <Button
-              sx={{marginLeft:"42%"}}
-                align="left"
-                variant="outlined"
-                color="primary"
-                onClick={onSubmitHandle}>
-                Add
-              </Button>
+                    color="primary"
+                    onClick={onSubmitHandle}>
+                    Add
+                  </Button>
 
-            </Grid>
-            </form>
-          </CardContent>
-        </Card>
-      </Grid>
+                </Grid>
+              </form>
+            </CardContent>
+          </Card>
+        </Grid>
 
-      <Dialog open={open1} onClose={handleClose1}>
-        {/* <DialogTitle>Add Part No</DialogTitle> */}
-        <DialogActions >
-          <Typography sx={{ marginRight: "70%", fontWeight: "bold" }}>
-            Add Part Number
-          </Typography>
-        </DialogActions>
-        <DialogContent dividers>
-          <FormControl sx={{ minWidth: 220 }}>
-            <Typography style={{ paddingTop: 1 }}
-              gutterbottom =" true" variant="h7" align="left">
+        <Dialog open={open1} onClose={handleClose1}>
+          {/* <DialogTitle>Add Part No</DialogTitle> */}
+          <DialogActions >
+            <Typography sx={{ marginRight: "70%", fontWeight: "bold" }}>
               Add Part Number
             </Typography>
-            <TextField
-              placeholder=" Add Part Number"
-              label=" Add Part Number"
-              value={addPartNo}
-              onChange={(e) => setAddPartNo(e.target.value)}
-              variant="outlined"
-              fullWidth required />
-          </FormControl>
-          <FormControl sx={{ minWidth: 240, marginLeft: "20px" }}>
-            <Typography style={{ paddingTop: 1 }}
-              gutterbottom =" true" variant="h7" align="left">
-              Project Name
-            </Typography>
-            <Select
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              label="Project Name"
-              sx={{ width: "220px" }}
-              value={partProjectName}
-              onChange={(e) => setPartProjectName(e.target.value)}
-              input={<OutlinedInput label="Location" />}
-              MenuProps={MenuProps}
-            >
-              {options.project_name.choices.map((name) => (
-                <MenuItem
-                  key={name.value}
-                  value={name.value}
-                >
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-          <FormControl sx={{ m: 1, minWidth: 240 }}>
-            <Typography style={{ paddingTop: 1 }}
-              gutterbottom =" true" variant="h7" align="left">
-              Project Code
-            </Typography>
-            <Select
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              label="Project Code"
-              sx={{ width: "220px" }}
-              value={partProjectCode}
-              onChange={(e) =>
-                setPartProjectCode(e.target.value)
-                // console.log(e)
-              }
+          </DialogActions>
+          <DialogContent dividers>
+            <FormControl sx={{ minWidth: 220 }}>
+              <Typography style={{ paddingTop: 1 }}
+                gutterbottom=" true" variant="h7" align="left">
+                Add Part Number
+              </Typography>
+              <TextField
+                placeholder=" Add Part Number"
+                label=" Add Part Number"
+                value={addPartNo}
+                onChange={(e) => setAddPartNo(e.target.value)}
+                variant="outlined"
+                fullWidth required />
+            </FormControl>
+            <FormControl sx={{ minWidth: 240, marginLeft: "20px" }}>
+              <Typography style={{ paddingTop: 1 }}
+                gutterbottom=" true" variant="h7" align="left">
+                Project Name
+              </Typography>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                label="Project Name"
+                sx={{ width: "220px" }}
+                value={partProjectName}
+                onChange={(e) => setPartProjectName(e.target.value)}
+                input={<OutlinedInput label="Location" />}
+                MenuProps={MenuProps}
+              >
+                {options.project_name.choices.map((name) => (
+                  <MenuItem
+                    key={name.value}
+                    value={name.value}
+                  >
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl sx={{ m: 1, minWidth: 240 }}>
+              <Typography style={{ paddingTop: 1 }}
+                gutterbottom=" true" variant="h7" align="left">
+                Project Code
+              </Typography>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                label="Project Code"
+                sx={{ width: "220px" }}
+                value={partProjectCode}
+                onChange={(e) =>
+                  setPartProjectCode(e.target.value)
+                  // console.log(e)
+                }
 
-              input={<OutlinedInput label="Location" />}
-              MenuProps={MenuProps}
-            >
-              {options.project_code.choices.map((name) => (
-                <MenuItem
-                  key={name.value}
-                  value={name.value}
-                >
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
+                input={<OutlinedInput label="Location" />}
+                MenuProps={MenuProps}
+              >
+                {options.project_code.choices.map((name) => (
+                  <MenuItem
+                    key={name.value}
+                    value={name.value}
+                  >
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
 
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose1}>Cancel</Button>
-          <Button onClick={onSubmitHandle1}>Add</Button>
-        </DialogActions>
-      </Dialog>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={handleClose1}>Cancel</Button>
+            <Button onClick={onSubmitHandle1}>Add</Button>
+          </DialogActions>
+        </Dialog>
+      </div>
+      <TableContainer sx={{ padding: "50px" }} component={Paper}>
+        <Table>
+          <TableHead>
+            <TableRow
+              sx={{
+                "& .MuiTableCell-root": {
+                  fontWeight: 600,
+                },
+              }}
+              style={{ backgroundColor: "#57C4BE" }}
+            >
+              <TableCell sx={{ fontSize: "14px" }}> Sl.no</TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>
+                Project Name
+              </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Project Code </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Part No </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Assigned To </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Assigned By </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Start Date </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>End Date </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Estimated Hours </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Comments</TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Action</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {projectData && projectData.map((data) => (
+              <TableRow>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {data.id}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {data.project}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {data.project_code}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>{data.part_no} </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>{data.teammember} </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>{data.created_by_name}  </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>{data.start_date} </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>{data.end_date} </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>{data.estimated_hours} </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>{data.comments} </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  <Button
+                    // onClick={() => deleteActivity(activityData.id)}
+                    variant="outlined"
+                    color="error"
+                  >
+                    Delete
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </div>
   );
 }
