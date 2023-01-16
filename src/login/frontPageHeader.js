@@ -43,7 +43,7 @@ function Header({ logout, isAuthenticated, user }) {
         .catch((err) => console.error(err));
     }
   }, [user]);
-  
+
   function getList() {
     policyservice
       .getbirthday(`/api/birthday/`)
@@ -58,7 +58,7 @@ function Header({ logout, isAuthenticated, user }) {
     getProfile();
   }, [getProfile]);
 
-  console.log('birthdaydate',birthdaydate)
+  console.log('birthdaydate', birthdaydate)
 
   let userRole = profileDetail.role;
 
@@ -243,44 +243,50 @@ function Header({ logout, isAuthenticated, user }) {
     textAlign: 'center',
     color: theme.palette.text.secondary,
   }));
-  
+ 
   return (
     <div style={{ width: "100%" }} className="nav-bar"   >
       <Menubar model={items} start={start} />
 
       <Box
-      sx={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        justifyContent:'center',
-        '& > :not(style)': {
-          m: 2,
-          width: 258,
-          height: 358,
-        },
-      }}
-    >
-      <Paper elevation={3} sx={{textAlign:'center',fontSize:'22px',overflowY:'scroll'}}>
-        Birthday <hr/>
-        <div>
-          {birthdaydate.length===0 && <p>no birthday dates</p>}
-        {birthdaydate.map((birday)=>{
-          return(
-            <>
-            <img src={birday.avatar} alt="" style={{}}/>
-            <p>{birday.employee_id}</p>
-            <p>{birday.username}</p>
-            <p>{birday.work_zone}</p>
-            <p>{birday.department}</p>  <hr/>                
-            </>
-          )
-        })}
-        </div>
-      </Paper>
-      <Paper elevation={3}>New Joinees</Paper>
-      <Paper elevation={3}>Announcements</Paper>
-      <Paper elevation={3}>Events</Paper>
-    </Box>
+        sx={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          '& > :not(style)': {
+            m: 1,
+            width: 768,
+            height: 458,
+          },
+        }}
+      >
+        <Paper elevation={3} sx={{ textAlign: 'center', overflowY: 'scroll', }}>
+        
+          <marquee direction="right">
+          <h3>Today Birthday's</h3> 
+            </marquee>
+          <hr />
+          <div>
+            {birthdaydate.length === 0 && <p>no birthday dates</p>}
+            {birthdaydate.map((birday) => {
+              return (
+                <>
+                  <img src={birday.avatar} alt="" style={{}} />
+                  <p style={{color:"green",fontSize:"20px"}}>{birday.username}</p>
+                  <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
+                  <p id="demo"></p>
+                  <hr/>
+
+                </>
+              )
+            })}
+          </div>
+        </Paper>
+        <Paper elevation={3}>New Joinees</Paper>
+
+        <Paper elevation={3}>Announcements</Paper>
+
+        <Paper elevation={3}>Events</Paper>
+      </Box>
     </div>
   );
 }
