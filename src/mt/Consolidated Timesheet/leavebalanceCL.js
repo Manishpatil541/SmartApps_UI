@@ -160,7 +160,7 @@ function LeavebalanceCL() {
         <Select
           value={formvalues.employeetype}
           name="employeetype"
-        //   label="Age"
+         label="Employee Type"
           onChange={handleFormValueChange}
         >
           {options.employee_type.choices.map((name) => (
