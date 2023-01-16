@@ -29,53 +29,54 @@ function Compoffavailability({ refreshCompoffavailability, user }) {
   });
   const columns = [
     {
-      field: "id",
-      headerName: "ID",
-      width: 100,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-    },
-
-    {
       field: "leavetype",
-      headerName: "Leave Type",
-      width: 300,
+       width: 300,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Leave Type"}</strong>
+      ),
     },
     {
       field: "availed_compoff",
-      headerName: "Availed Compoffs",
       width: 300,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Availed Compoffs"}</strong>
+      ),
     },
     {
       field: "available_compoff",
-      headerName: "Available Compoffs",
       width: 300,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Available Compoffs"}</strong>
+      ),
     },
     {
       field: "requested_compoff",
-      headerName: "Requested Compoffs",
       width: 300,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Requested Compoffs"}</strong>
+      ),
     },
     {
       field: "collapsed_compoff",
-      headerName: "Collapsed Compoffs",
-      width: 250,
+      width: 350,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Collapsed Compoffs"}</strong>
+      ),
     }
   ];
 

@@ -8,7 +8,7 @@ import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import moment from "moment";
- 
+
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 const initialValues =
 {
@@ -25,6 +25,10 @@ function MforgotSwipehistory({ user }) {
   const [formValues, setFormValues] = useState(initialValues);
   const [profileDetails, setProfileDetails] = useState([]);
   const toast = useContext(ToastContext);
+  const [options, setOptions] = useState({
+    swipe_type: { choices: [] },
+  });
+
   let outime, outdate, intime, indate;
 
   let fromDateConvert = moment(formValues.fromDate).format("YYYY-MM-DD")
@@ -38,47 +42,43 @@ function MforgotSwipehistory({ user }) {
   }
 
   useEffect(() => {
-    user && ForgotSwipeSevices
-      .getProfileDetails(`api/profile/?reports_to=${user.id}`)
-      .then((res) => setProfileDetails(res))
-      .catch((err) => console.error(err));
+    if (user.role === "HR Admin" || user.role === "CEO") {
+      user && ForgotSwipeSevices
+        .getProfileDetails(`api/profile/`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
+    else {
+      user && ForgotSwipeSevices
+        .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
+    }
 
   }, [])
   useEffect(() => {
     getList();
   }, [formValues]);
 
-  const a = profileDetails.filter(
-    (d) =>
-      d.username === formValues.employee ||
-      d.username === formValues.searchField
-  );
+  const a = profileDetails.filter((d) => d.username === formValues.employee);
   const id = a.map((d) => {
     return d.id;
   });
-  if (formValues.leaveType === "In And Out") {
-    formValues.leaveType = "In and Out"
-  }
+
   const addingSymbol = formValues.leaveType.replaceAll(" ", "+");
 
   function getList() {
     if (user.role === "HR Admin" || user.role === "CEO") {
-      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}&employee_name=${id}`)
+      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&date_after=${fromDateConvert}&date_before=${toDateConvert}&employee_name=${id}`)
         .then(res => setMangerforgotswipe(res))
         .catch(err => console.error(err));
     }
     else {
-      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&indate__lte=${fromDateConvert}&outdate__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+      user && ForgotSwipeSevices.getfotgotswipeManager(`api/forget_swipe/Forget_swipe/?swipe_type=${addingSymbol}&date_after=${fromDateConvert}&date_before=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
         .then(res => setMangerforgotswipe(res))
         .catch(err => console.error(err));
     }
   }
-
-   
-  const [options, setOptions] = useState({
-    swipe_type: { choices: [] },
-  });
-
 
   const getOptions = () => {
     ForgotSwipeSevices
@@ -191,86 +191,95 @@ function MforgotSwipehistory({ user }) {
   };
   const columns = [
     {
-      field: "SN_NO",
-      headerName: "SN_NO",
-      width: 100,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-    },
-
-    {
       field: "employee_name_user",
-      headerName: "Employee name",
       width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Employee name"}</strong>
+      ),
     },
     {
       field: "swipe_type",
-      headerName: "Swipe Type",
       width: 160,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Swipe Type"}</strong>
+      ),
     },
 
     {
       field: "indate",
-      headerName: "In Date",
       width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"In Date"}</strong>
+      ),
     },
     {
       field: "intime",
-      headerName: "In Time",
       width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"In Time"}</strong>
+      ),
     },
     {
       field: "outdate",
-      headerName: "Out Date",
       width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Out Date"}</strong>
+      ),
     },
     {
       field: "outime",
-      headerName: "Out Time",
       width: 140,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Out Time"}</strong>
+      ),
     },
     {
       field: "user_comment",
-      headerName: "User Comment",
       width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"User Comment"}</strong>
+      ),
     },
     {
       field: "status",
-      headerName: "Status",
-      width: 140,
+      width: 130,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Status"}</strong>
+      ),
     },
     {
       field: "manager_comment",
-      headerName: " Manager Comment",
       width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Manager Comment"}</strong>
+      ),
       renderCell: cellvalues => {
         const status = cellvalues.row.status;
 
@@ -291,11 +300,13 @@ function MforgotSwipehistory({ user }) {
     },
     {
       field: "Action",
-      headerName: " Action",
-      width: 140,
+      width: 136,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Action"}</strong>
+      ),
       renderCell: cellvalues => {
         const value = cellvalues.row.status;
         const id = cellvalues.row.id;
@@ -375,8 +386,8 @@ function MforgotSwipehistory({ user }) {
             <InputLabel>Status</InputLabel>
             <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px", }}>
               {options.swipe_type.choices.map((name) => (
-                <MenuItem key={name.value} value={name.display_name}>
-                  {name.display_name}
+                <MenuItem key={name.value} value={name.value}>
+                  {name.value}
                 </MenuItem>
               ))}
             </Select>
@@ -402,7 +413,7 @@ function MforgotSwipehistory({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ mt: 1, ml: 0.5, minWidth: 130, }}   >
+          <FormControl sx={{ mt: 1, ml: 2, minWidth: 130, }}   >
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}

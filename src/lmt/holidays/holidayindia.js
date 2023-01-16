@@ -1,9 +1,9 @@
-import React, { useState, useEffect,useCallback } from 'react';
-import Box from '@mui/material/Box';
-import Tab from '@mui/material/Tab';
-import TabContext from '@mui/lab/TabContext';
-import TabList from '@mui/lab/TabList';
-import TabPanel from '@mui/lab/TabPanel';
+import React, { useState, useEffect, useCallback } from "react";
+import Box from "@mui/material/Box";
+import Tab from "@mui/material/Tab";
+import TabContext from "@mui/lab/TabContext";
+import TabList from "@mui/lab/TabList";
+import TabPanel from "@mui/lab/TabPanel";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -12,15 +12,15 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import LeaveService from "./holidayservice";
-import Grid from '@mui/material/Grid';
-import style from './holiday.module.css'
-import HRService from '../../mt/Consolidated Timesheet/consolidatedservice';
-import { Button } from '@mui/material';
+import Grid from "@mui/material/Grid";
+import style from "./holiday.module.css";
+import HRService from "../../mt/Consolidated Timesheet/consolidatedservice";
+import { Button } from "@mui/material";
 import { connect } from "react-redux";
 
 const leaveService = new LeaveService();
- function Holiday({ user }) {
-  const [value, setValue] = useState('1');
+function Holiday({ user }) {
+  const [value, setValue] = useState("1");
   const [Leavedetails, setLeaveDetails] = useState([]);
   const [profileDetail, setProfileDetail] = useState({});
 
@@ -28,209 +28,203 @@ const leaveService = new LeaveService();
     setValue(newValue);
   };
 
-  function getList(){
+  function getList() {
     leaveService
-    .getHolidayDetails("api/holiday/")
-    .then((res) => setLeaveDetails(res))
-    .catch((err) => console.error(err));
+      .getHolidayDetails("api/holiday/")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
   }
   useEffect(() => {
     getList();
-  }, [ ]);
+  }, []);
 
   let d = new Date();
   let currentyear = d.getFullYear();
   let previousyear = currentyear - 1;
 
-  const location  = Leavedetails.filter((d)=>d.location==="India")
+  const location = Leavedetails.filter((d) => d.location === "India");
   const result = location.filter((data) => {
     let dates = data.date.substr(0, 4);
     if (dates == currentyear) {
       return {
         ...data,
-      }
+      };
     }
-  })
- 
+  });
+
   const result1 = location.filter((data) => {
     let dates = data.date.substr(0, 4);
     if (dates == previousyear) {
       return {
         ...data,
-      }
+      };
     }
-  })
+  });
+  const monthNames = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
 
-  const deleteRow = (id) => {
-    leaveService.deleteHolidayss(id)
-      .then((_) => {
-        getList();
-      })
-  };
-
-  const getProfile = useCallback(() => {
-    if (user) {
-      leaveService
-        .getProfileDetails(user)
-        .then((response) => setProfileDetail(response))
-        .catch((err) => console.error(err));
-    }
-  }, [user]);
-
-  let userRole = profileDetail.role
-
-  useEffect(() => {
-    getProfile();
-  }, [getProfile]);
-
+  const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ];
   return (
     <>
-    <Grid
+      <Grid
         container
         direction="row"
         justifyContent="center"
         alignItems="center"
       >
-      <TabContext value={value}>
-        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <TabList onChange={handleChange} aria-label="lab API tabs example" centered>
-            <Tab label={currentyear} value="1" />
-            <Tab label={previousyear} value="2" />
-          </TabList>
-        </Box>
-       
-        <Grid item
-        container
-        direction="row"
-        justifyContent="center"
-        alignItems="center"
-      >
-      {/* <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}> */}
-      <Paper elevation={5} sx={{width:'40%',mt:1}}>
-        <TabPanel value="1">
-          <TableContainer>
-            <Table sx={{ minWidth: 550 }} aria-label="simple table">
-              <TableHead>
-                <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell align="center" className={style.table}>
-                    S.NO
-                  </TableCell>
-                  <TableCell align="center" className={style.table}>
-                    Holiday
-                  </TableCell>
-                  <TableCell align="center" className={style.table}>
-                    Date
-                  </TableCell>
-                  <TableCell align="center" className={style.table}>
-                    Month
-                  </TableCell>
-                  <TableCell align="center" className={style.table}>
-                    Day
-                  </TableCell>
-                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                  <TableCell align="center" className={style.table}>
-                    Select
-                  </TableCell>:''}
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {result.map((Leavedetail, index) => {
-                  var date = Leavedetail.date.substr(8, 9);
-                  var month = Leavedetail.date.substr(5, 2);
-                  var day = Leavedetail.date.substr(0, 4);
-                  var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday",];
-                  var d = new Date(Leavedetail.date);
-                  var dayName = days[d.getDay()];
+        <TabContext value={value}>
+          <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+            <TabList
+              onChange={handleChange}
+              aria-label="lab API tabs example"
+              centered
+            >
+              <Tab label={currentyear} value="1" />
+              <Tab label={previousyear} value="2" />
+            </TabList>
+          </Box>
 
-                  return (
-                    <TableRow>
-                      <TableCell align="center">{index + 1}</TableCell>
-                      <TableCell align="center">{Leavedetail.holiday}</TableCell>
-                      <TableCell align="center">{date}</TableCell>
-                      <TableCell align="center">{month}</TableCell>
-                      <TableCell align="center">{dayName}</TableCell>
-                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                      <TableCell align="center">
-                          <Button variant="outlined"
-                            color="error"
-                            onClick={() => deleteRow(Leavedetail.id)}
-                          >
-                            Delete
-                          </Button>
-                        </TableCell>:''}
+          <Grid
+            item
+            container
+            direction="row"
+            justifyContent="center"
+            alignItems="center"
+          >
+            <Box
+              sx={{ mt: 1, width: "40%", boxShadow: "5px 10px 18px #888888" }}
+            >
+              <TabPanel value="1">
+                <TableContainer>
+                  <Table sx={{ minWidth: 550 }} aria-label="simple table">
+                    <TableHead>
+                      <TableRow sx={{ backgroundColor: "#eceff1" }}>
+                        <TableCell align="center" className={style.table}>
+                          S.NO
+                        </TableCell>
+                        <TableCell align="center" className={style.table}>
+                          Holiday
+                        </TableCell>
+                        <TableCell align="center" className={style.table}>
+                          Date
+                        </TableCell>
+                        <TableCell align="center" className={style.table}>
+                          Month
+                        </TableCell>
+                        <TableCell align="center" className={style.table}>
+                          Day
+                        </TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {result.map((Leavedetail, index) => {
+                        const date = Leavedetail.date.substr(8, 9);
+                        const month = Leavedetail.date.substr(5, 2);
+                        const monthName = new Date(month);
+                        const name = monthNames[monthName.getMonth()];
+                        const day = Leavedetail.date.substr(0, 4);
+                        const d = new Date(Leavedetail.date);
+                        const dayName = days[d.getDay()];
+
+                        return (
+                          <TableRow>
+                            <TableCell align="center">{index + 1}</TableCell>
+                            <TableCell align="center">
+                              {Leavedetail.holiday}
+                            </TableCell>
+                            <TableCell align="center">{date}</TableCell>
+                            <TableCell align="center">{name}</TableCell>
+                            <TableCell align="center">{dayName}</TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+              </TabPanel>
+            </Box>
+          </Grid>
+
+          <Box sx={{ mt: 1, width: "40%", boxShadow: "5px 10px 18px #888888" }}>
+            <TabPanel value="2">
+              <TableContainer component={Paper}>
+                <Table sx={{ minWidth: 550 }} aria-label="simple table">
+                  <TableHead>
+                    <TableRow sx={{ backgroundColor: "#eceff1" }}>
+                      <TableCell align="center" className={style.table}>
+                        S.NO
+                      </TableCell>
+                      <TableCell align="center" className={style.table}>
+                        Holiday
+                      </TableCell>
+                      <TableCell align="center" className={style.table}>
+                        Date
+                      </TableCell>
+                      <TableCell align="center" className={style.table}>
+                        Month
+                      </TableCell>
+                      <TableCell align="center" className={style.table}>
+                        Day
+                      </TableCell>
                     </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </TabPanel>
+                  </TableHead>
+                  <TableBody>
+                    {result1.map((Leavedetail, index) => {
+                      var date = Leavedetail.date.substr(8, 9);
+                      var month = Leavedetail.date.substr(5, 2);
+                      var day = Leavedetail.date.substr(0, 4);
+                      var days = [
+                        "Sunday",
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday",
+                      ];
+                      var d = new Date(Leavedetail.date);
+                      var dayName = days[d.getDay()];
+
+                      return (
+                        <TableRow>
+                          <TableCell align="center">{index + 1}</TableCell>
+                          <TableCell align="center">
+                            {Leavedetail.holiday}
+                          </TableCell>
+                          <TableCell align="center">{date}</TableCell>
+                          <TableCell align="center">{month}</TableCell>
+                          <TableCell align="center">{dayName}</TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </TabPanel>
+          </Box>
+        </TabContext>
         {/* </Box> */}
-        </Paper>
-        </Grid>
-
-        <Paper elevation={5} sx={{width:'40%',mt:1}}>
-        <TabPanel value="2">
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 550 }} aria-label="simple table">
-              <TableHead>
-                <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell align="center" className={style.table}>
-                    S.NO
-                  </TableCell>
-                  <TableCell align="center" className={style.table}>
-                    Holiday
-                  </TableCell>
-                  <TableCell align="center" className={style.table}>
-                    Date
-                  </TableCell>
-                  <TableCell align="center" className={style.table}>
-                    Month
-                  </TableCell>
-                  <TableCell align="center" className={style.table}>
-                    Day
-                  </TableCell>
-                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                  <TableCell align="center" className={style.table}>
-                    Select
-                  </TableCell>:''}
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {result1.map((Leavedetail, index) => {
-                  var date = Leavedetail.date.substr(8, 9);
-                  var month = Leavedetail.date.substr(5, 2);
-                  var day = Leavedetail.date.substr(0, 4);
-                  var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-                  var d = new Date(Leavedetail.date);
-                  var dayName = days[d.getDay()];
-
-                  return (
-                    <TableRow>
-                      <TableCell align="center">{index + 1}</TableCell>
-                      <TableCell align="center">{Leavedetail.holiday}</TableCell>
-                      <TableCell align="center">{date}</TableCell>
-                      <TableCell align="center">{month}</TableCell>
-                      <TableCell align="center">{dayName}</TableCell>
-                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                      <TableCell align="center">
-                          <Button variant="outlined"
-                            color="error"
-                            onClick={() => deleteRow(Leavedetail.id)}
-                          >
-                            Delete
-                          </Button>
-                        </TableCell>:''}
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </TabPanel>
-        </Paper>
-      </TabContext>
-    </Grid>
+      </Grid>
     </>
   );
 }

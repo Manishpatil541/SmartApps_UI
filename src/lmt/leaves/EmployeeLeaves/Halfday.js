@@ -67,25 +67,6 @@ const removeTimezoneOffset = (date) => {
   return new Date(date.getTime() + userTimezoneOffset);
 };
 
-const isNotValidDate = (
-  leaveHistoryFromDate,
-  leaveHistoryToDate,
-  formValueFromDate,
-  formValueToDate
-) => {
-  leaveHistoryFromDate = removeTimezoneOffset(leaveHistoryFromDate);
-  leaveHistoryToDate = removeTimezoneOffset(leaveHistoryToDate);
-
-  return !(
-    (formValueFromDate < leaveHistoryFromDate &&
-      formValueToDate < leaveHistoryFromDate) ||
-    (formValueFromDate > leaveHistoryToDate &&
-      formValueToDate > leaveHistoryToDate)
-  );
-};
-
-
-
 const leaveService = new LeaveService();
 export default function HalfDay({ refresh }) {
   const [open, setOpen] = React.useState(false);
@@ -96,10 +77,8 @@ export default function HalfDay({ refresh }) {
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
-  const { getLeaveDetails: refreshLeaveDetails } =
-    useContext(LeaveContext);
+  const { getLeaveDetails: refreshLeaveDetails } = useContext(LeaveContext);
 
-console.log(options.leave_type)
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -107,40 +86,29 @@ console.log(options.leave_type)
       comment: "",
     },
     onSubmit: (values) => {
-      const isOnHoliday = holidayDate.some(date => date === newDate);
-
-    let isvalid = true;
-    if (validateForm()) {
-      if (isOnHoliday) {
-        toast.showError("select other day because you are choosing holiday date")
-      }
-      else if (isvalid) {
-        const data = {
-          leave_type: formik.values.type,
-          from_date: newDate,
-          to_date: newDate,
-          comment: formik.values.comment,
-          leave: HalfLeave,
-        };
-        leaveService
-          .postLeaveDetails(data)
-          .then((_) => {
-            setOpen("");
-            refresh();
-            formik.resetForm();
-            toast.showSuccess("Halfday Leave Applied Succssfully");
-          })
-          .catch((err) => {
-            console.error(err);
-          });
-      }
-    }
+      const data = {
+        leave_type: formik.values.type,
+        from_date: newDate,
+        to_date: newDate,
+        comment: formik.values.comment,
+        leave: HalfLeave,
+      };
+      leaveService
+        .postLeaveDetails(data)
+        .then((_) => {
+          setOpen("");
+          refresh();
+          formik.resetForm();
+          toast.showSuccess("Halfday Leave Applied Succssfully");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
       fromDate: Yup.string().required("From Date is required").nullable(true),
-      comment: Yup.string()
-        .required("Comment is required"),
+      comment: Yup.string().required("Comment is required"),
     }),
   });
 
@@ -176,45 +144,21 @@ console.log(options.leave_type)
     getOptions();
   }, []);
 
-  const validateForm = () => {
-    let isValid = true;
-    let errors = {};
-
-    if (
-      formik.values.fromDate &&
-      formik.values.toDate &&
-      formik.values.fromDate <= formik.values.toDate
-    ) {
-      const isNewDateNotValid = leaveHistory.some((leaveData) =>
-        isNotValidDate(
-          new Date(leaveData.from_date),
-          new Date(leaveData.from_date),
-          formik.values.fromDate,
-          formik.values.toDate
-        )
-      );
-
-      if (isNewDateNotValid) {
-        console.log(isNewDateNotValid);
-        isValid = false;
-        errors.formError = "Already applied leave on these dates";
-      }
-    }
-    return isValid;
-  };
-
-  const holidayDate = holiday.map(holiday => {
+  const holidayDate = holiday.map((holiday) => {
     return holiday.date;
   });
 
   function disableWeekends(date) {
-    return date.getDay() === 0 || date.getDay() === 6;
+    let formatedDate = moment(date).format("YYYY-MM-DD");
+    return (
+      date.getDay() === 0 ||
+      date.getDay() === 6 ||
+      holidayDate.some((d) => formatedDate === d)
+    );
   }
 
   const handleSubmit = () => {
     formik.handleSubmit();
-
-    
   };
   const displayErrorDayname = () => {
     toast.current.show({
@@ -231,9 +175,9 @@ console.log(options.leave_type)
     setOpen(false);
   };
 
-  const filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
-  console.log('filteredlocation',filterdLocation)
-
+  const filterdLocation = options.leave_type.choices.filter(
+    (location) => location.display_name !== "LOP"
+  );
   return (
     <div>
       <Button
@@ -299,8 +243,9 @@ console.log(options.leave_type)
                 </MenuItem>
               ))}
             </Select>
-            {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
-              {formik.errors.type}</p> : null}
+            {formik.touched.type && formik.errors.type ? (
+              <p style={{ color: "red" }}>{formik.errors.type}</p>
+            ) : null}
 
             <Typography>From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -318,15 +263,13 @@ console.log(options.leave_type)
                     target: { name: "fromDate", value: value },
                   })
                 }
-
-                renderInput={(params) => (
-                  <TextField size="small" {...params} />
-                )}
+                renderInput={(params) => <TextField size="small" {...params} />}
                 required
               />
             </LocalizationProvider>
-            {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
-              {formik.errors.fromDate}</p> : null}
+            {formik.touched.fromDate && formik.errors.fromDate ? (
+              <p style={{ color: "red" }}>{formik.errors.fromDate}</p>
+            ) : null}
 
             <Typography>Comment</Typography>
             <TextareaAutosize
@@ -338,8 +281,9 @@ console.log(options.leave_type)
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
             />
-            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
-              {formik.errors.comment}</p> : null}
+            {formik.touched.comment && formik.errors.comment ? (
+              <p style={{ color: "red" }}>{formik.errors.comment}</p>
+            ) : null}
           </Box>
 
           <Button
@@ -349,8 +293,8 @@ console.log(options.leave_type)
               backgroundColor: "#20ad96",
               color: "white",
               width: "90px",
-              margin: '0 auto',
-              display: "flex"
+              margin: "0 auto",
+              display: "flex",
             }}
           >
             Apply
@@ -362,8 +306,8 @@ console.log(options.leave_type)
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              margin: '10px  auto',
-              display: "flex"
+              margin: "10px  auto",
+              display: "flex",
             }}
           >
             Cancel
@@ -372,6 +316,5 @@ console.log(options.leave_type)
         </Card>
       </BootstrapDialog>
     </div>
-
   );
 }

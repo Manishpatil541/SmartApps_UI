@@ -75,39 +75,50 @@ function Applycompoffhistory({ user }) {
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Date"}</strong>
+      ),
     },
 
     {
       field: "leave_type",
-      headerName: "Leave Type",
       width: 150,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Leave Type"}</strong>
+      ),
     },
     {
       field: "total_leaves",
-      headerName: "Total Leaves",
       width: 160,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Total Leaves"}</strong>
+      ),
     },
     {
       field: "level1_approve_or_reject_by",
-      headerName: "Approve/Rejected By",
       width: 210,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Approve/Rejected By"}</strong>
+      ),
     },
     {
       field: "level1_compoffc_status",
-      headerName: "Compoff Status",
       width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Compoff Status"}</strong>
+      ),
       renderCell: cellvalues => {
         const status_leave1 = cellvalues.row.level1_compoffc_status;
         const status_leave2 = cellvalues.row.level2_compoffc_status;
@@ -123,19 +134,23 @@ function Applycompoffhistory({ user }) {
     },
     {
       field: "date_of_expiry",
-      headerName: "Date of Expiry",
       width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Date of Expiry"}</strong>
+      ),
     },
     {
       field: "leave_collapsed",
-      headerName: "Leave Collapsed",
       width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Leave Collapsed"}</strong>
+      ),
       renderCell: cellvalues => {
         const from_date = cellvalues.row.from_date;
 
@@ -154,20 +169,24 @@ function Applycompoffhistory({ user }) {
 
     {
       field: "comment",
-      headerName: "Comments",
       width: 150,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Comments"}</strong>
+      ),
     },
 
     {
       field: "Action",
-      headerName: "Action",
       width: 120,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Action"}</strong>
+      ),
       renderCell: cellvalues => {
         const compoffc_status = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;

@@ -38,7 +38,7 @@ function LeaveHistory({ user }) {
   };
   const data = leaveHistory.map(values => {
     const fromDate = moment(values.from_date).format("YYYY/MM/DD")
-    const toDate = moment(values.from_date).format("YYYY/MM/DD")
+    const toDate = moment(values.to_date).format("YYYY/MM/DD")
     return {
       ...values,
       date: fromDate.concat(" " + "to" + " " + toDate)
@@ -131,7 +131,13 @@ function LeaveHistory({ user }) {
       renderCell: (cellvalues) => {
         const a = cellvalues.row.leave_status;
         const id = cellvalues.row.id;
-        if (a === "Requested") {
+
+        let fromdates = cellvalues.row.from_date;
+        fromdates = moment(fromdates).format("MM")
+        const date = new Date()
+        let month = date.getMonth() + 1;
+
+        if (a === "Requested" && month == fromdates) {
           return (
             <Tooltip title="Cancel">
               <IconButton
@@ -165,10 +171,20 @@ function LeaveHistory({ user }) {
               sx={{ border: "1px solid red", color: "red" }}
             />
           );
-        } else {
+        } else if (a === "Cancelled") {
           return (
             <Chip
               label="Cancelled"
+              variant="outlined"
+              size="small"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
+        }
+        else {
+          return (
+            <Chip
+              label="Cannot cancel leave"
               variant="outlined"
               size="small"
               sx={{ border: "1px solid red", color: "red" }}

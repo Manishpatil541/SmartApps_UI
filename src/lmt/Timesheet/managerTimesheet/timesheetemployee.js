@@ -106,7 +106,7 @@ function Timesheetemployee({ user }) {
   let uniqueid = [...new Set(applyTimeSheet.map(item => item.employee_id))];
   uniqueid = uniqueid.sort((a, b) => a - b)
 
-
+  console.log(uniqueid)
 
   let getHours = [],
     totalMondayConverted = "",
@@ -139,14 +139,14 @@ function Timesheetemployee({ user }) {
           return value.entry_hour;
         })
 
-        if (hours.week_startd_date === mondayConverted && hours.employee_id === data) {
+        if (hours.week_startd_date === mondayConverted && hours.employee_id === data && hours.employee_name) {
           totalMondayConverted = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
+          console.log("totalMondayConverted", totalMondayConverted, hours.employee_id, hours.employee_name)
           mondayStatus = hours.approval_status
         }
 
         if (hours.week_startd_date === mondayConverted3 && hours.employee_id === data) {
           totalmondayConverted3 = getHours.reduce((previous_value, current_value, i) => previous_value + current_value, 0);
-
           mondayStatus3 = hours.approval_status
         }
         if (hours.week_startd_date === mondayConverted1 && hours.employee_id === data) {
@@ -531,7 +531,7 @@ function Timesheetemployee({ user }) {
                   <TableCell sx={{ color: mondayStatus3 === "Requested" || mondayStatus3 === "" ? "red" : "green" }} align="center">{totalmondayConverted3 === "" ? 0 : totalmondayConverted3}</TableCell>
                   <TableCell sx={{ color: mondayStatus2 === "Requested" || mondayStatus2 === "" ? "red" : "green" }} align="center">{totalmondayConverted2 === "" ? 0 : totalmondayConverted2}</TableCell>
                   <TableCell sx={{ color: mondayStatus1 === "Requested" || mondayStatus1 === "" ? "red" : "green" }} align="center">{totalmondayConverted1 === "" ? 0 : totalmondayConverted1}</TableCell>
-                  <TableCell sx={{ color: mondayStatus === "Requested" || mondayStatus === "" ? "red" : "green" }} align="center">{totalMondayConverted === "" ? 0 : totalMondayConverted}</TableCell>
+                  <TableCell sx={{ color: mondayStatus ===  "Requested" || mondayStatus === "" ? "red" : "green" }} align="center">{totalMondayConverted === "" ? 0 : totalMondayConverted}</TableCell>
                 </TableRow>
               </>)
             })}

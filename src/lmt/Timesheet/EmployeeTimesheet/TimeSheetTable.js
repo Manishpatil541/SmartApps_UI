@@ -37,6 +37,7 @@ function TimeSheetTable({ user }) {
   const toast = useContext(ToastContext);
   const [OpenTimeSheetData, setOpenTimeSheetData] = React.useState([]);
   const [status, setStatus] = React.useState(" ");
+  const [selected, setSelected] = React.useState(0);
 
   const getDay = () => {
     let d = new Date();
@@ -130,9 +131,10 @@ function TimeSheetTable({ user }) {
 
   const [formValues, setFormValues] = useState(INITIALDATA);
 
-  const handleChange = (name) => {
+   const handleChange = (name) => {
     // setFormValues(INITIALDATA)
     setWeeks(name);
+    setSelected(name);
   };
   
  console.log(formValues)
@@ -289,7 +291,7 @@ function TimeSheetTable({ user }) {
   };
 
   const disableSendForApproval = React.useMemo(() => {
-    return formValues.some((d) => d.approval_status === "Requested");
+    return formValues.some((d) => d.approval_status === "Requested" || d.approval_status === "Approved");
   }, [formValues]);
 
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
@@ -684,7 +686,11 @@ function TimeSheetTable({ user }) {
       <div>
         {filterDate.map((week) => (
           <Button
-            sx={{ backgroundColor: "#b2dfdb", margin: "2px" }}
+          sx={{
+            // backgroundColor: "#b2dfdb",
+            backgroundColor: week === selected ? "#f5f5f5" : "#b2dfdb" ,
+            margin: "2px",
+          }}
             color="secondary"
             onClick={() => handleChange(week)}
           >

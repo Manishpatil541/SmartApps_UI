@@ -1,10 +1,10 @@
 
 
 
- 
 
- 
- 
+
+
+
 
 import * as React from "react";
 import { styled } from "@mui/material/styles";
@@ -42,7 +42,7 @@ export default function TimeSheetActivity() {
   const [options, setOptions] = React.useState({
     user_type: { choices: [] },
   });
-
+  console.log(options)
   const onSubmitHandle = () => {
     const data = {
       activity_name: activity,
@@ -101,35 +101,52 @@ export default function TimeSheetActivity() {
 
   return (
     <div>
-      <Card style={{   padding: "0px ", margin: "0 auto" }}>
+      <Card style={{ padding: "0px ", margin: "0 auto" }}>
         <CardContent>
           <form>
             <Grid container spacing={1}>
               <Grid xs={12} sm={2} item>
                 <FormControl sx={{ m: 1 }} size="small">
                   <InputLabel id="demo-simple-select-helper-label">
-                    Project Name
+                    User
                   </InputLabel>
                   <Select
                     labelId="demo-simple-select-label"
                     id="demo-simple-select"
                     label="Project Name"
                     sx={{ width: "150px" }}
-                  ></Select>
+                    value={user}
+                    onChange={(e) => setUser(e.target.value)}
+                    input={<OutlinedInput label="Location" />}
+                    MenuProps={MenuProps}
+                  >
+                    {options.user_type.choices.map((name) => (
+                      <MenuItem key={name.value} value={name.value}>
+                        {name.display_name}
+                      </MenuItem>
+                    ))}
+                  </Select>
                 </FormControl>
               </Grid>
               <Grid xs={12} sm={2} item>
-                  <TextField
-                    sx={{ m: 1, width: "150px" }}
-                    placeholder="Project Code"
-                    label=" Project Code"
-                    variant="outlined"
-                    size="small"
-                  />
+                <TextField
+                  sx={{ m: 1, width: "150px" }}
+                  placeholder="Activity"
+                  label=" Activity"
+                  variant="outlined"
+                  size="small"
+                  value={activity}
+                  onChange={(e) => setActivity(e.target.value)}
+                />
               </Grid>
               <Grid item xs={12} sm={2}>
-                 
-                <Button sx={{marginTop:"10px"}} align="left" variant="outlined"  size="small"  color="primary">
+
+                <Button sx={{ marginTop: "10px" }}
+                  onClick={onSubmitHandle}
+                  variant="contained"
+                  color="primary"
+                  align="left"
+                  size="small" >
                   Add
                 </Button>
               </Grid>
@@ -138,60 +155,62 @@ export default function TimeSheetActivity() {
         </CardContent>
       </Card>
 
-      {/* <Grid container spacing={2} sx={{ padding: "15px" ,    display: "flex",
-              flexFlow: "wrap row",
-              flexDirection: "row" }}>
-                
-          <Grid item xs={2}>
-            <FormControl fullWidth size="small">
-              <InputLabel
-                sx={{ textAlign: "center", alignContent: "center" }}
-                id="demo-simple-select-label"
-              >
-                {" "}
-                User
-              </InputLabel>
-              <Select
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
-                label="Project Name"
-                sx={{ width: "220px" }}
-                value={user}
-                onChange={(e) => setUser(e.target.value)}
-                input={<OutlinedInput label="Location" />}
-                MenuProps={MenuProps}
-              >
-                {options.user_type.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Grid>
-          <Grid item xs={2}>
-            <TextField
-              size="small"
-              sx={{ width: "200px" }}
-              value={activity}
-              onChange={(e) => setActivity(e.target.value)}
-              id="outlined-basic"
-              label="Activity"
-              variant="outlined"
-            />
-          </Grid>
-          <Grid item xs={2}>
-            <Button
-              sx={{ marginTop: "5px" }}
-              onClick={onSubmitHandle}
-              variant="contained"
-              color="primary"
-              size="small"
+      {/* <Grid container spacing={2} sx={{
+        padding: "15px", display: "flex",
+        flexFlow: "wrap row",
+        flexDirection: "row"
+      }}>
+
+        <Grid item xs={2}>
+          <FormControl fullWidth size="small">
+            <InputLabel
+              sx={{ textAlign: "center", alignContent: "center" }}
+              id="demo-simple-select-label"
             >
-              ADD
-            </Button>
-          </Grid>
-        </Grid> */}
+              {" "}
+              User
+            </InputLabel>
+            <Select
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              label="Project Name"
+              sx={{ width: "220px" }}
+              value={user}
+              onChange={(e) => setUser(e.target.value)}
+              input={<OutlinedInput label="Location" />}
+              MenuProps={MenuProps}
+            >
+              {options.user_type.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={2}>
+          <TextField
+            size="small"
+            sx={{ width: "200px" }}
+            value={activity}
+            onChange={(e) => setActivity(e.target.value)}
+            id="outlined-basic"
+            label="Activity"
+            variant="outlined"
+          />
+        </Grid>
+        <Grid item xs={2}>
+          <Button
+            sx={{ marginTop: "5px" }}
+            onClick={onSubmitHandle}
+            variant="contained"
+            color="primary"
+            size="small"
+          >
+            ADD
+          </Button>
+        </Grid>
+      </Grid> */}
 
       <div className="float" style={{ display: "flex", height: "fitContent" }}>
         <Typography
@@ -200,7 +219,7 @@ export default function TimeSheetActivity() {
           id="tableTitle"
           padding="1px"
           marginLeft="40%"
-        
+
           color="black"
         >
           TimeSheet Activity
@@ -257,4 +276,3 @@ export default function TimeSheetActivity() {
     </div>
   );
 }
- 

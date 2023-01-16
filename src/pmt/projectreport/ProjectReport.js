@@ -38,7 +38,7 @@ function ProjectReport() {
   const [projectDetailsData, setProjectDetailsData] = React.useState([]);
   const [filteredData, setfilteredData] = React.useState([]);
   const [query, setQuery] = React.useState("");
-
+  
   React.useEffect(() => {
     projectService
       .getProjectDetails("/api/project_create/project-create/")

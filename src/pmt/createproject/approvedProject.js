@@ -56,7 +56,7 @@ function ProjectTable() {
                      
                     borderRadius={"25px"}
                 >
-                    Projects waiting for approval
+                   Approved Projects 
                 </Typography>
             </div>
             <DialogueForm
