@@ -61,6 +61,8 @@ function Consolidated() {
     return moment(v).format("YYYY-MM-DD");
   });
 
+  console.log('sheet',sheet)
+
   let leaveEntryHour, type;
   const CUSTOM_COLUMNS = dateStrArr.map((item) => {
     const days = [
@@ -90,15 +92,13 @@ function Consolidated() {
         );
       },
       renderCell: ({ field, row }) => {
-        console.log(row, 'ghk')
+        
         const value = row[field]
         const leave_string_value = row[`${field}_leave_string`]
         const leave_type_string = row[`${field}_leave_type_string`]
 
         const isHalfDay = leave_string_value === "Halfday_Leave"
-        console.log('ishalfday', isHalfDay)
-
-
+        
         // let value1 = [];
         // value1 = row["datewise_data"]
 
@@ -112,7 +112,7 @@ function Consolidated() {
         if (leave_type_string === "Earned leave") {
           return <div className={styles.EL} >{isHalfDay ? value : "EL"}</div>
         }
-
+        
         if (leave_type_string === "Casual leave") {
           return <div className={styles.CL}>{isHalfDay ? value : "CL"}</div>
         }
@@ -120,7 +120,7 @@ function Consolidated() {
           return <div className={styles.CL}>{isHalfDay ? value : "OL"}</div>
         }
         if (leave_type_string === "LOP") {
-          return <div className={styles.LOP}>{value}</div>
+          return <div className={styles.LOP}>{isHalfDay ? value :"LOP"}</div>
         }
         if (value === "0") {
           return <div className={styles.weekends}>{value}</div>
@@ -236,7 +236,6 @@ function Consolidated() {
         // console.log('value',d.row) 
       }
     },
-
   ];
 
 
@@ -262,9 +261,11 @@ function Consolidated() {
       d.datewise_data.forEach(date_data => {
 
         leave_string_data[`${date_data.entry_date}_leave_string`] = date_data.leave_string
+        // console.log('leave string',leave_string_data)
         leave_type_string_data[`${date_data.entry_date}_leave_type_string`] = date_data.leave_type_string
         entry_hour[`${date_data.entry_date}_entry_hour`] = date_data.entry_hours
-        console.log('leave_type_string_data', entry_hour)
+        // console.log('Entry hour',entry_hour)
+       
 
         if (date_data.leave_type_string === "Earned leave") {
           no_of_el += 1
@@ -281,21 +282,23 @@ function Consolidated() {
           no_of_lop += 1
           // day_data[date_data.entry_date] = 'LOP'
         }
-        total_hour += parseInt(date_data.entry_hours)
+        // else if(date_data.leave_string === 'Halfday_Leave'){
+        //   // no_of_el  =  no_of_el - 0.5;
+        // }
+        else if (day_data[date_data.entry_date] = date_data.entry_hours) {
+        total_hour += parseInt(date_data.entry_hours)}
 
         if (day_data[date_data.entry_date] = date_data.entry_hours) {
           total += 1;
-
         }
-
       })
-
+      // console.log(total,'total')
       total_no_of_leaves = no_of_cl + no_of_el + no_of_lop + no_of_ol;
       total_days_of_present = total_no_of_leaves - no_of_lop + total;
+      // console.log(total_days_of_present)
 
       return {
         id: d.employee_id,
-        ...d,
         ...day_data,
         ...leave_string_data,
         ...leave_type_string_data,
@@ -307,8 +310,7 @@ function Consolidated() {
         no_of_ol,
         total_no_of_leaves,
         total_days_of_present,
-        leaveEntryHour
-
+        leaveEntryHour,
       }
     })
   }, [sheet])
@@ -364,7 +366,6 @@ function Consolidated() {
           }}
         >
           <DataGrid
-            sx={{}}
             rows={rows}
             columns={columns}
             headerHeight={90}

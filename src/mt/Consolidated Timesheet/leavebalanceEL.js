@@ -123,7 +123,6 @@ export default function LeaveBalanceEL() {
             value={location}
             label="Select Location"
             onChange={(e) => setLocation(e.target.value)}
-            label="Select Location"
           >
             {options.work_zone.choices.map((name) => (
               <MenuItem key={name.value} value={name.value}>

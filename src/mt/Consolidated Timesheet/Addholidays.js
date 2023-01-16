@@ -277,7 +277,7 @@ function Addholiday({ user }) {
                   variant="outlined"
                   size="small"
                   name="fromDate"
-                  label="Form Date"
+                  label="From Date"
                   value={formik.values.fromDate}
                   onChange={(value) =>
                     formik.handleChange({
@@ -293,7 +293,7 @@ function Addholiday({ user }) {
                 {formik.errors.fromDate}</p> : null}
 
               <TextField
-                label="holiday"
+                label="Holiday"
                 name="holiday"
                 value={formik.values.holiday}
                 onChange={formik.handleChange}

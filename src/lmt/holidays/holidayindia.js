@@ -87,25 +87,26 @@ const leaveService = new LeaveService();
           justifyContent="center"
           alignItems="center"
         >
+          {/* className={style.table} */}
           <Box sx={{ mt: 1, width: "40%", boxShadow: "5px 10px 18px #888888" }}>
             <TabPanel value="1">
               <TableContainer>
                 <Table sx={{ minWidth: 550 }} aria-label="simple table">
                   <TableHead>
                     <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                      <TableCell align="center" className={style.table}>
+                      <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>                 
                         S.NO
                       </TableCell>
-                      <TableCell align="center" className={style.table}>
+                      <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                         Holiday
                       </TableCell>
-                      <TableCell align="center" className={style.table}>
+                      <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                         Date
                       </TableCell>
-                      <TableCell align="center" className={style.table}>
+                      <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                         Month
                       </TableCell>
-                      <TableCell align="center" className={style.table}>
+                      <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                         Day
                       </TableCell>
                     </TableRow>
@@ -143,19 +144,19 @@ const leaveService = new LeaveService();
               <Table sx={{ minWidth: 550 }} aria-label="simple table">
                 <TableHead>
                   <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                    <TableCell align="center" className={style.table}>
+                    <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                       S.NO
                     </TableCell>
-                    <TableCell align="center" className={style.table}>
+                    <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                       Holiday
                     </TableCell>
-                    <TableCell align="center" className={style.table}>
+                    <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                       Date
                     </TableCell>
-                    <TableCell align="center" className={style.table}>
+                    <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                       Month
                     </TableCell>
-                    <TableCell align="center" className={style.table}>
+                    <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                       Day
                     </TableCell>
                   </TableRow>

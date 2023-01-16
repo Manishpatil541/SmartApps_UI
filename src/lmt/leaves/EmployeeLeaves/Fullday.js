@@ -74,11 +74,9 @@ function Fullday({ refresh, user }) {
     leave_type: { choices: [] },
   });
 
-  const leave = leavedetails.filter((data) => data.leave_type === formik.values.type)
+   
 
-  const available = leave.map((data) => {
-    return data.available_leaves;
-  });
+  
 
   const formik = useFormik({
     initialValues: {
@@ -129,6 +127,11 @@ function Fullday({ refresh, user }) {
     }),
   });
 
+  const leave = leavedetails.filter((data) => data.leave_type === formik.values.type)
+  const available = leave.map((data) => {
+    return data.available_leaves;
+  });
+  
 
   const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
   const newDate1 = moment(formik.values.toDate).format("YYYY-MM-DD");
