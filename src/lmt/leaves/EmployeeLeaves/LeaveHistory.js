@@ -171,10 +171,10 @@ function LeaveHistory({ user }) {
               sx={{ border: "1px solid red", color: "red" }}
             />
           );
-        } else if (a === "Requested" && month == fromdates) {
+        } else if (a === "Cancelled") {
           return (
             <Chip
-              label="Empty"
+              label="Cancelled"
               variant="outlined"
               size="small"
               sx={{ border: "1px solid red", color: "red" }}
@@ -184,7 +184,7 @@ function LeaveHistory({ user }) {
         else {
           return (
             <Chip
-              label="Cancelled"
+              label="Cannot cancel leave"
               variant="outlined"
               size="small"
               sx={{ border: "1px solid red", color: "red" }}

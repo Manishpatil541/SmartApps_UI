@@ -95,7 +95,7 @@ const Login = ({ login, isAuthenticated }) => {
                 <div class="form-box">
                     <input
                         type="email"
-                        placeholder="Email"
+                                   placeholder="Email"
                         name="email"
                         onChange={(e) => onChange(e)}
                         required
