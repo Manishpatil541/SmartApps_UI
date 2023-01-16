@@ -29,8 +29,8 @@ function Availedcompoffhistory({ refreshTableData, user }) {
 
 
   const data = compOffDetails.map(compOffDetail => {
-   const fromDate =  moment(compOffDetail.from_date).format("YYYY/MM/DD")
-   const toDate =  moment(compOffDetail.from_date).format("YYYY/MM/DD")
+    const fromDate = moment(compOffDetail.from_date).format("YYYY/MM/DD")
+    const toDate = moment(compOffDetail.from_date).format("YYYY/MM/DD")
     let d = new Date(compOffDetail.from_date);
     d.setMonth(d.getMonth() + 3);
     let cc = JSON.stringify(d);
@@ -42,7 +42,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     return {
       ...compOffDetail,
       total_leaves: total_leaves,
-      date: fromDate.concat(" " + "to" + " " +  toDate)
+      date: fromDate.concat(" " + "to" + " " + toDate)
     };
   });
 
@@ -59,60 +59,74 @@ function Availedcompoffhistory({ refreshTableData, user }) {
 
     {
       field: "date",
-      headerName: "Date",
       width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Date"}</strong>
+      ),
     },
     {
       field: "leave_type",
-      headerName: "Leave Type",
       width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Leave Type"}</strong>
+      ),
     },
     {
       field: "total_leaves",
-      headerName: "Total Leaves",
       width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Total Leaves"}</strong>
+      ),
     },
     {
       field: "level1_approve_or_reject_by",
-      headerName: "Approve/Rejected By",
       width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Approved/Rejcted By"}</strong>
+      ),
     },
     {
       field: "level1_compoffc_status",
-      headerName: "Compoff Status",
       width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Compoff Status"}</strong>
+      ),
     },
 
     {
       field: "comment",
-      headerName: "Comments",
       width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Comment"}</strong>
+      ),
     },
     {
       field: "Action",
-      headerName: "Action",
       width: 230,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong>{"Action"}</strong>
+      ),
       renderCell: cellvalues => {
         const compoffc_status = cellvalues.row.level1_compoffc_status;
         const id = cellvalues.row.id;

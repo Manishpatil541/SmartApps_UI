@@ -113,15 +113,16 @@ export default function LeaveBalanceEL() {
         justifyContent="center"
         alignItems="center"
       >
+        {/* <label ><b>Select Location:</b></label> */}
         <FormControl
           sx={{ minWidth: 170 }}
           size="small"
-        >    <InputLabel>Select Location</InputLabel>
+        >
+          <InputLabel>Select Location</InputLabel>
           <Select
             value={location}
-            label="Age"
-            onChange={(e) => setLocation(e.target.value)}
             label="Select Location"
+            onChange={(e) => setLocation(e.target.value)}
           >
             {options.work_zone.choices.map((name) => (
               <MenuItem key={name.value} value={name.value}>
@@ -138,6 +139,7 @@ export default function LeaveBalanceEL() {
         justifyContent="center"
         alignItems="center"
       >
+        {/* <label><b>Employee Type:</b></label> */}
         <FormControl
           sx={{ minWidth: 170, mt: 2 }}
           size="small"
@@ -145,7 +147,7 @@ export default function LeaveBalanceEL() {
           <InputLabel>Employee Type</InputLabel>
           <Select
             value={employeetype}
-            label="Age"
+            label="Employee Type"
             onChange={(e) => setEmployeeType(e.target.value)}
             label="Employee Type"
           >

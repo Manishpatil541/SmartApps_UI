@@ -49,7 +49,7 @@ function LeaveHistory({ user }) {
   const columns = [
     {
       field: "date",
-      width: 200,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -59,7 +59,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "leave",
-      width: 210,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -69,7 +69,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "leave_type_name",
-      width: 230,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -79,7 +79,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "total_leaves",
-      width: 200,
+      width: 230,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -89,7 +89,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "approve_or_reject_by",
-      width: 200,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -99,7 +99,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "leave_status",
-      width: 210,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -110,7 +110,7 @@ function LeaveHistory({ user }) {
 
     {
       field: "comment",
-      width: 210,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -121,7 +121,7 @@ function LeaveHistory({ user }) {
 
     {
       field: "Action",
-      width: 216,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -131,7 +131,13 @@ function LeaveHistory({ user }) {
       renderCell: (cellvalues) => {
         const a = cellvalues.row.leave_status;
         const id = cellvalues.row.id;
-        if (a === "Requested") {
+
+        let fromdates = cellvalues.row.from_date;
+        fromdates = moment(fromdates).format("MM")
+        const date = new Date()
+        let month = date.getMonth() + 1;
+
+        if (a === "Requested" && month == fromdates) {
           return (
             <Tooltip title="Cancel">
               <IconButton
@@ -165,10 +171,20 @@ function LeaveHistory({ user }) {
               sx={{ border: "1px solid red", color: "red" }}
             />
           );
-        } else {
+        } else if (a === "Cancelled") {
           return (
             <Chip
               label="Cancelled"
+              variant="outlined"
+              size="small"
+              sx={{ border: "1px solid red", color: "red" }}
+            />
+          );
+        }
+        else {
+          return (
+            <Chip
+              label="Cannot cancel leave"
               variant="outlined"
               size="small"
               sx={{ border: "1px solid red", color: "red" }}

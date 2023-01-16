@@ -11,7 +11,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import styles from "../Consolidated.module.css";
-import { Select } from "@mui/material";
+import { InputLabel, Select } from "@mui/material";
 import { CSVLink } from "react-csv";
 import Box from "@mui/material/Box";
 import json from './jsondata.json';
@@ -114,17 +114,18 @@ function LeavebalanceLOP() {
         justifyContent="center"
         alignItems="center"
       >
-      <label>
+      {/* <label>
         <b>Select Location:</b>
-      </label>
+      </label> */}
       <FormControl
         sx={{ minWidth: 170}}
         size="small"
       >
+        <InputLabel>Select Location</InputLabel>
         <Select
           value={formvalues.location}
           name="location"
-          label="Age"
+          label="Select Location"
           onChange={handleFormValueChange}
         >
           {options.work_zone.choices.map((name) => (
@@ -142,18 +143,19 @@ function LeavebalanceLOP() {
         justifyContent="center"
         alignItems="center"
       >
-      <label>
+      {/* <label>
         <b>Employee Type:</b>
-      </label>
+      </label> */}
       <FormControl
         // className={styles.forms}
         sx={{ minWidth: 170, mt: 2 }}
         size="small"
       >
+        <InputLabel>Employee Type</InputLabel>
         <Select
           value={formvalues.employeetype}
           name="employeetype"
-        //   label="Age"
+          label="Employee Type"
           onChange={handleFormValueChange}
         >
           {options.employee_type.choices.map((name) => (
@@ -228,7 +230,7 @@ function LeavebalanceLOP() {
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  April-{currentyear}
+                  Apr-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
@@ -240,61 +242,61 @@ function LeavebalanceLOP() {
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  June-{currentyear}
+                  Jun-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  July-{currentyear}
+                  Jul-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  August-{currentyear}
+                  Aug-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  September-{currentyear}
+                  Sep-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  October-{currentyear}
+                  Oct-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  November-{currentyear}
+                  Nov-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  December-{currentyear}
+                  Dec-{currentyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  January-{comingyear}
+                  Jan-{comingyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px",padding:0,borderLeft:'1px solid black' }}
                 >
-                  February-{comingyear}
+                  Feb-{comingyear}
                 </TableCell>
                 <TableCell className={styles.vertical}
                   align="center"
                   sx={{ fontWeight: "600", color: "black", fontSize: "15px" ,padding:0,borderLeft:'1px solid black'}}
                 >
-                  March-{comingyear}
+                  Mar-{comingyear}
                 </TableCell>
               </TableRow>
             </TableHead>

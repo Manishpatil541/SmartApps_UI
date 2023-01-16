@@ -325,7 +325,7 @@ function Leavereports({ user }) {
           height: 500,
           width: "100%",
           position: "relative",
-          top: "90px",
+          top: "20px",
           "& .super-app-theme--header": {
             backgroundColor: "#20ad96",
           },
