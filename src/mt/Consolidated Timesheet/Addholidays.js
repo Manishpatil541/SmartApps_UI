@@ -1,7 +1,7 @@
 import React, { useCallback, useContext, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
-import { Card, InputLabel, Select, TextField, Typography } from "@mui/material";
+import { Card, FormControl, InputLabel, Select, TextField, Typography } from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -24,9 +24,9 @@ import Grid from "@mui/material/Grid";
 import style from "../Consolidated.module.css";
 import Modal from '@mui/material/Modal';
 import Holiday from "../../lmt/holidays/holiday";
-import { ToastContext } from "../../providers/ToastProvider";
-import { Toast } from "primereact/toast";
-
+import classes from "../../lmt/home/Home.module.css";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { ToastContext } from '../../providers/ToastProvider';
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -35,7 +35,7 @@ function Addholiday({ user }) {
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
-  const toast = useContext(ToastContext);
+  const toast=useContext(ToastContext);
 
   const getProfile = useCallback(() => {
     if (user) {
@@ -81,7 +81,6 @@ function Addholiday({ user }) {
         .then((_) => {
           getList();
           handleClose(true)
-          displayMessage();
           formik.resetForm();
         })
         .catch((err) => {
@@ -145,6 +144,88 @@ function Addholiday({ user }) {
     getOptions();
   }, []);
 
+  const data = Leavedetails.map((Leavedetail, index) => {
+    return {
+      ...Leavedetail,
+      index: index + 1,
+    };
+  });
+
+  const customColumn = (userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin") ? (
+    {
+      field: "delete",
+      width: 240,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        
+        <strong className={classes.tablehead}>
+          {'Action'}
+        </strong>
+      ),
+      renderCell: (p) => {
+
+        const id = p.row.id
+
+        if (p) {
+          return <Button variant="contained" color="error" onClick={() => deleteRow(id)}>DELETE</Button>
+        }
+      }
+    }
+  ) : ""
+  const columns = [
+    {
+      field: "index",
+      width: 180,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>
+          {'Sl.No '}
+        </strong>
+      ),
+    },
+    {
+      field: "holiday",
+      width: 220,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>
+          {'Holiday Name '}
+        </strong>
+      ),
+    },
+    {
+      field: "date",
+      width: 300,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>
+          {'Date'}
+        </strong>
+      ),
+    },
+    {
+      field: "location",
+      width: 240,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>
+          {'Location'}
+        </strong>
+      ),
+    },
+    customColumn,
+  ];
+
   return (
     <div>
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
@@ -196,7 +277,7 @@ function Addholiday({ user }) {
                   variant="outlined"
                   size="small"
                   name="fromDate"
-                  label="Form Date"
+                  label="From Date"
                   value={formik.values.fromDate}
                   onChange={(value) =>
                     formik.handleChange({
@@ -212,7 +293,7 @@ function Addholiday({ user }) {
                 {formik.errors.fromDate}</p> : null}
 
               <TextField
-                label="holiday"
+                label="Holiday"
                 name="holiday"
                 value={formik.values.holiday}
                 onChange={formik.handleChange}
@@ -221,23 +302,28 @@ function Addholiday({ user }) {
               {formik.touched.holiday && formik.errors.holiday ? <p style={{ color: "red" }}>
                 {formik.errors.holiday}</p> : null}
 
-              <InputLabel id="demo-simple-select-label">Location</InputLabel>
-              <Select
-                sx={{ fullWidth: true }}
-                variant="outlined"
+              <FormControl
+                sx={{ minWidth: 170 }}
                 size="small"
-                name="location"
-                label="Location"
-                value={formik.values.location}
-                onChange={formik.handleChange}
-                required
               >
-                {options.location.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
+                <InputLabel id="demo-simple-select-label">Location</InputLabel>
+                <Select
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  name="location"
+                  label="Location"
+                  value={formik.values.location}
+                  onChange={formik.handleChange}
+                  required
+                >
+                  {options.location.choices.map((name) => (
+                    <MenuItem key={name.value} value={name.value}>
+                      {name.display_name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
               {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
                 {formik.errors.location}</p> : null}
 
@@ -266,13 +352,91 @@ function Addholiday({ user }) {
           </Typography>
         </Box>
       </Modal>
-
-
-      <div style={{ marginTop: '40px' }}>
+      {/* <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      > */}
+      {/* sx={{ my: 1, mx: 'auto', mt: 4, boxShadow: "5px 10px 18px #888888"}} */}
+      {/* <Box sx={{ mt: 4, width: "60%", boxShadow: "5px 10px 18px #888888" }}>
+          <TableContainer component={Paper}>
+            <Table sx={{ minWidth: 550 }} aria-label="simple table">
+              <TableHead>
+                <TableRow sx={{ backgroundColor: "#eceff1" }}>
+                  <TableCell align="center" className={style.cell1}>
+                    S.NO
+                  </TableCell>
+                  <TableCell align="center" className={style.cell1}>
+                    Holiday Name
+                  </TableCell>
+                  <TableCell align="center" className={style.cell1}>
+                    Date
+                  </TableCell>
+                  <TableCell align="center" className={style.cell1}>
+                    Location
+                  </TableCell>
+                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                    <TableCell align="center" className={style.cell1}>
+                      Select
+                    </TableCell> : ''}
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {Leavedetails.map((Leavedetail, index) => {
+                  return (
+                    <TableRow>
+                      <TableCell align="center">{index + 1}</TableCell>
+                      <TableCell align="center">{Leavedetail.holiday}</TableCell>
+                      <TableCell align="center">{Leavedetail.date}</TableCell>
+                      <TableCell align="center">{Leavedetail.location}</TableCell>
+                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                        <TableCell align="center">
+                          <Button variant="outlined"
+                            color="error"
+                            onClick={() => deleteRow(Leavedetail.id)}
+                          >
+                            Delete
+                          </Button>
+                        </TableCell> : ''}
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Box>
+      </Grid> */}
+      {/* <div style={{ marginTop: '40px' }}>
         <Holiday refresh={getList} />
-      </div>
-
-      <Toast ref={toast} />
+      </div> */}
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
+        <Box
+          sx={{
+            height: 500,
+            width: "60%",
+            position: "relative",
+            top: "60px",
+            "& .super-app-theme--header": {
+              backgroundColor: "#20ad96",
+            },
+          }}
+        >
+          <DataGrid
+            rows={data}
+            columns={columns}
+            pageSize={10}
+            rowsPerPageOptions={[10]}
+            components={{ Toolbar: GridToolbar }}
+            disableDensitySelector
+          />
+        </Box>
+      </Grid>
     </div>
   );
 }

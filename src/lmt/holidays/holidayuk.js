@@ -14,21 +14,29 @@ import Paper from "@mui/material/Paper";
 import LeaveService from "./holidayservice";
 import Grid from '@mui/material/Grid';
 import style from './holiday.module.css'
+import { Button } from '@mui/material';
+import { connect } from "react-redux";
+import { useCallback } from 'react';
 
 const leaveService = new LeaveService();
-export default function UK() {
+ function UK({user}) {
   const [value, setValue] = useState('1');
   const [Leavedetails, setLeaveDetails] = useState([]);
+  const [profileDetail, setProfileDetail] = useState({});
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  useEffect(() => {
+  function getList(){
     leaveService
       .getHolidayDetails("api/holiday/")
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
+  }
+
+  useEffect(() => {
+    getList();
   }, []);
 
   let d = new Date();
@@ -54,6 +62,20 @@ export default function UK() {
     }
   })
 
+  const getProfile = useCallback(() => {
+    if (user) {
+      leaveService
+        .getProfileDetails(user)
+        .then((response) => setProfileDetail(response))
+        .catch((err) => console.error(err));
+    }
+  }, [user]);
+
+  let userRole = profileDetail.role
+
+  useEffect(() => {
+    getProfile();
+  }, [getProfile]);
   return (
     <Grid
         container
@@ -76,25 +98,26 @@ export default function UK() {
         justifyContent="center"
         alignItems="center"
       >
-        <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
+        {/* <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}> */}
+        <Paper elevation={5} sx={{width:'40%',mt:1}}>
         <TabPanel value="1">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     S.NO
                   </TableCell>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     Holiday
                   </TableCell>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     Date
                   </TableCell>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     Month
                   </TableCell>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     Day
                   </TableCell>
                 </TableRow>
@@ -123,28 +146,28 @@ export default function UK() {
             </Table>
           </TableContainer>
         </TabPanel>
-        </Box>
+        </Paper>
         </Grid>
 
-        <Box sx={{ mt:1, width: "40%", boxShadow: "5px 10px 18px #888888"}}>
+        <Paper elevation={5} sx={{width:'40%',mt:1}}>
         <TabPanel value="2">
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 550 }} aria-label="simple table">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     S.NO
                   </TableCell>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     Holiday
                   </TableCell>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     Date
                   </TableCell>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     Month
                   </TableCell>
-                  <TableCell align="center" className={style.table}>
+                  <TableCell align="center" sx={{fontWeight:'600',fontSize:'15px'}}>
                     Day
                   </TableCell>
                 </TableRow>
@@ -173,8 +196,14 @@ export default function UK() {
             </Table>
           </TableContainer>
         </TabPanel>
-        </Box>
+        </Paper>
       </TabContext>
     </Grid>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(UK);

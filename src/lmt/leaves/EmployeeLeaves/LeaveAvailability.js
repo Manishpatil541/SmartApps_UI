@@ -23,7 +23,7 @@ function LeaveAvailability({ user }) {
 
     {
       field: "leave_type_leave",
-      width: 180,
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",

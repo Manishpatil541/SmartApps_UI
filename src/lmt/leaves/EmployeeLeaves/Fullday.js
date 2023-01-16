@@ -265,7 +265,6 @@ function Fullday({ refresh, user }) {
               ))}
             </Select>
 
-
             {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
               {formik.errors.type}</p> : null}
 
