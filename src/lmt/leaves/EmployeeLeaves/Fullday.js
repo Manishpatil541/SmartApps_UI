@@ -74,6 +74,8 @@ function Fullday({ refresh, user }) {
     leave_type: { choices: [] },
   });
 
+   
+
   
 
   const formik = useFormik({
@@ -198,7 +200,6 @@ function Fullday({ refresh, user }) {
     let formatedDate = moment(date).format("YYYY-MM-DD")
     return date.getDay() === 0 || date.getDay() === 6 || holidayDate.some(d => formatedDate === d);
   }
-
 
   return (
     <div>

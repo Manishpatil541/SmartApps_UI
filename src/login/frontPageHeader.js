@@ -18,6 +18,9 @@ import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
 // import { InputText } from "primereact/inputtext";
+import Newjoinees from './newjoinees'
+import imgs from '../assets/7.JPG'
+import imgs1 from '../assets/8.JPG'
 
 const policyservice = new PolicyService();
 function Header({ logout, isAuthenticated, user }) {
@@ -243,48 +246,78 @@ function Header({ logout, isAuthenticated, user }) {
     textAlign: 'center',
     color: theme.palette.text.secondary,
   }));
- 
+  useEffect(() => {
+    change();
+  }, [])
+  let index = 0;
+  function change() {
+
+    let x = document.getElementsByClassName("slides");
+    for (let i = 0; i < x.length; i++) {
+      x[i].style.display = "none";
+    }
+    index++;
+    if (index > x.length) {
+      index = 1;
+    }
+    x[index - 1].style.display = "block";
+    setTimeout(change, 4000);
+  }
   return (
     <div style={{ width: "100%" }} className="nav-bar"   >
       <Menubar model={items} start={start} />
+      <div className="page">
 
+        <img className="slides" src={imgs1} width='1500px' height='500px' style={{ marginLeft: '200px' }} />
+        <img className="slides" src={imgs} width='1500px' height='500px' style={{ marginLeft: '200px' }} />
+      </div>
       <Box
         sx={{
           display: 'flex',
           flexWrap: 'wrap',
+          justifyContent: 'center',
           '& > :not(style)': {
-            m: 1,
-            width: 768,
-            height: 458,
+            m: 2,
+            width: 758,
+            height: 268,
           },
         }}
       >
-        <Paper elevation={3} sx={{ textAlign: 'center', overflowY: 'scroll', }}>
-        
-          <marquee direction="right">
-          <h3>Today Birthday's</h3> 
-            </marquee>
-          <hr />
+        <Paper elevation={3} sx={{ textAlign: 'center', fontSize: '22px', overflowY: 'scroll' }}>
+          Birthday <hr />
           <div>
             {birthdaydate.length === 0 && <p>no birthday dates</p>}
             {birthdaydate.map((birday) => {
               return (
                 <>
-                  <img src={birday.avatar} alt="" style={{}} />
-                  <p style={{color:"green",fontSize:"20px"}}>{birday.username}</p>
-                  <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
-                  <p id="demo"></p>
-                  <hr/>
 
+                  <div class="flip-card">
+                    <div class="flip-card-inner">
+                      <div class="flip-card-front">
+                        <img src={birday.avatar} alt=""  width="100px" height="100px"/>
+                        <p>{birday.username}</p>
+                      </div>
+                      <div class="flip-card-back">
+                        <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
+                      
+
+                      </div>
+                    </div>
+                    
+                  </div>
+                 
+
+                  <hr />
                 </>
               )
             })}
           </div>
         </Paper>
-        <Paper elevation={3}>New Joinees</Paper>
-
+        <Paper sx={{ overflowY: 'scroll' }} elevation={3} >
+          <h3 style={{ textAlign: 'center' }}>New Joinees </h3><hr />
+          <Newjoinees />
+        </Paper>
         <Paper elevation={3}>Announcements</Paper>
-
         <Paper elevation={3}>Events</Paper>
       </Box>
     </div>

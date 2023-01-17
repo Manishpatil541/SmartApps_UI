@@ -27,6 +27,8 @@ import Holiday from "../../lmt/holidays/holiday";
 import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { ToastContext } from '../../providers/ToastProvider';
+import Alert from '@mui/material/Alert';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -82,6 +84,7 @@ function Addholiday({ user }) {
           getList();
           handleClose(true)
           formik.resetForm();
+          toast.showSuccess("Holiday Added Successfully!!");
         })
         .catch((err) => {
           console.error(err);
@@ -96,9 +99,7 @@ function Addholiday({ user }) {
     }),
   });
   let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
-  const displayMessage = () => {
-    toast.current.show({ severity: 'success', summary: 'Holiday Added Successfully!!' });
-  }
+
   const [options, setOptions] = useState({
     location: { choices: [] },
   });
@@ -352,64 +353,7 @@ function Addholiday({ user }) {
           </Typography>
         </Box>
       </Modal>
-      {/* <Grid
-        container
-        direction="row"
-        justifyContent="center"
-        alignItems="center"
-      > */}
-      {/* sx={{ my: 1, mx: 'auto', mt: 4, boxShadow: "5px 10px 18px #888888"}} */}
-      {/* <Box sx={{ mt: 4, width: "60%", boxShadow: "5px 10px 18px #888888" }}>
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 550 }} aria-label="simple table">
-              <TableHead>
-                <TableRow sx={{ backgroundColor: "#eceff1" }}>
-                  <TableCell align="center" className={style.cell1}>
-                    S.NO
-                  </TableCell>
-                  <TableCell align="center" className={style.cell1}>
-                    Holiday Name
-                  </TableCell>
-                  <TableCell align="center" className={style.cell1}>
-                    Date
-                  </TableCell>
-                  <TableCell align="center" className={style.cell1}>
-                    Location
-                  </TableCell>
-                  {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                    <TableCell align="center" className={style.cell1}>
-                      Select
-                    </TableCell> : ''}
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {Leavedetails.map((Leavedetail, index) => {
-                  return (
-                    <TableRow>
-                      <TableCell align="center">{index + 1}</TableCell>
-                      <TableCell align="center">{Leavedetail.holiday}</TableCell>
-                      <TableCell align="center">{Leavedetail.date}</TableCell>
-                      <TableCell align="center">{Leavedetail.location}</TableCell>
-                      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-                        <TableCell align="center">
-                          <Button variant="outlined"
-                            color="error"
-                            onClick={() => deleteRow(Leavedetail.id)}
-                          >
-                            Delete
-                          </Button>
-                        </TableCell> : ''}
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </Box>
-      </Grid> */}
-      {/* <div style={{ marginTop: '40px' }}>
-        <Holiday refresh={getList} />
-      </div> */}
+      
       <Grid
         container
         direction="row"

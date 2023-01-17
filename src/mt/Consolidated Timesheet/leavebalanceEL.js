@@ -149,7 +149,6 @@ export default function LeaveBalanceEL() {
             value={employeetype}
             label="Employee Type"
             onChange={(e) => setEmployeeType(e.target.value)}
-            label="Employee Type"
           >
             {options.employee_type.choices.map((name) => (
               <MenuItem key={name.value} value={name.value}>
