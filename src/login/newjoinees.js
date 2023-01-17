@@ -26,21 +26,20 @@ function Newjoinees() {
                 const { avatar, department, work_zone, username, employee_id } = person;
                 return (
                     <>
-
                         {index % 2 !== 0 && <marquee direction="left"  >
                             <Paper sx={{ width: '450px', textAlign: '', backgroundColor: '#CCF4F2' }} elevation={4}>
                                 <img src={avatar} width="100px" height="100px"/>
-                                <b style={{ position: "relative", left: "20px" }}>{username}</b>
-                                <b style={{ position: "relative", left: "40px" }}>{department}</b>
-                                <b style={{ position: "relative", left: "60px" }}>{work_zone}</b>
+                                <b style={{ position: "relative", left: "20px" }}>Name:-{username}</b>
+                                <b style={{ position: "relative", left: "40px" }}>Department:-{department}</b>
+                                {/* <b style={{ position: "relative", left: "60px" }}>{work_zone}</b> */}
                             </Paper>
                         </marquee>}
                         {index % 2 == 0 && <marquee direction="right" >
                             <Paper sx={{ width: '450px', textAlign: '', backgroundColor: '#CCF4F2' }} elevation={4}>
                                 <img src={avatar} width="100px" height="100px"/>
-                                <b style={{ position: "relative", left: "20px" }}>{username}</b>
-                                <b style={{ position: "relative", left: "40px" }}>{department}</b>
-                                <b style={{ position: "relative", left: "60px" }}>{work_zone}</b>
+                                <b style={{ position: "relative", left: "20px" }}>Name:-{username}</b>
+                                <b style={{ position: "relative", left: "40px" }}>Department:-{department}</b>
+                                {/* <b style={{ position: "relative", left: "60px" }}>{work_zone}</b> */}
                             </Paper>
                         </marquee>}
                     </>
