@@ -180,7 +180,8 @@ function Availedcompoffhistory({ refreshTableData, user }) {
       <div style={{ position: "relative", top: "80px" }}>
         <>
           <Box sx={{
-            height: 500, width: "100%", "& .super-app-theme--header": {
+            height: 500, width: "100%", position: "relative",
+            bottom: "40px", "& .super-app-theme--header": {
               backgroundColor: "#20ad96",
             },
           }}>

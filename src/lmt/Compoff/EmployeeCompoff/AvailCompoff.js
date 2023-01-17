@@ -281,7 +281,7 @@ export default function Availcompoff({ refreshTableData }) {
 
   function disableWeekends(date) {
     let formatedDate = moment(date).format("YYYY-MM-DD")
-       return date.getDay() === 0 || date.getDay() === 6 || holidayDate.some(d => formatedDate === d);
+    return date.getDay() === 0 || date.getDay() === 6 || holidayDate.some(d => formatedDate === d);
   }
   return (
     <>
@@ -290,7 +290,6 @@ export default function Availcompoff({ refreshTableData }) {
         sx={{ width: "5%" }}
         onClick={handleClickOpen}
         style={{
-          top: "38px",
           width: "190px",
           backgroundColor: "#57C4BE",
           color: "white",

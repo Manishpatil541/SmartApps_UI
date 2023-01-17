@@ -264,7 +264,7 @@ function Header({ logout, isAuthenticated, user }) {
     setTimeout(change, 4000);
   }
   return (
-    <div style={{ width: "100%" }} className="nav-bar"   >
+    <div style={{ width: "100%", }} className="nav-bar"   >
       <Menubar model={items} start={start} />
       <Grid
         container
@@ -272,11 +272,10 @@ function Header({ logout, isAuthenticated, user }) {
         justifyContent="center"
         alignItems="center"
       >
-      <div className="page">
-
-        <img className="slides" src={imgs1} width='1500px' height='500px'  />
-        <img className="slides" src={imgs} width='1500px' height='500px' />
-      </div>
+        <div className="page">
+          <img className="slides" src={imgs1} width='1500px' height='500px' />
+          <img className="slides" src={imgs} width='1500px' height='500px' />
+        </div>
       </Grid>
       <Box
         sx={{
@@ -290,38 +289,32 @@ function Header({ logout, isAuthenticated, user }) {
           },
         }}
       >
-        <Paper elevation={3} sx={{ overflowY: 'scroll',backgroundColor:'#eeeeee' }}>
-        <h3 style={{ textAlign: 'center',backgroundColor:'#64B7E9' }}>Birthday</h3>
+        <Paper elevation={3} sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Birthday</h3>
           <div>
             {birthdaydate.length === 0 && <p>no birthday dates</p>}
             {birthdaydate.map((birday) => {
               return (
                 <>
-
-                  <div class="flip-card">
+                 <div class="flip-card">
                     <div class="flip-card-inner">
                       <div class="flip-card-front">
-                        <img src={birday.avatar} alt=""  width="100px" height="100px"/>
+                        <img src={birday.avatar} alt="" width="100px" height="100px" />
                         <p>{birday.username}</p>
                       </div>
                       <div class="flip-card-back">
                         <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
-                      
-
                       </div>
                     </div>
-                    
                   </div>
-                 
-
                   <hr />
                 </>
               )
             })}
           </div>
         </Paper>
-        <Paper sx={{ overflowY: 'scroll',backgroundColor:'#eeeeee' }} elevation={3} >
-          <h3 style={{ textAlign: 'center',backgroundColor:'#64B7E9' }}>New Joinees </h3>
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }} elevation={3} >
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>New Joinees </h3>
           <Newjoinees />
         </Paper>
         <Paper elevation={3}>Announcements</Paper>
