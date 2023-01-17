@@ -201,7 +201,6 @@ function Fullday({ refresh, user }) {
     return date.getDay() === 0 || date.getDay() === 6 || holidayDate.some(d => formatedDate === d);
   }
 
-
   return (
     <div>
       <Button

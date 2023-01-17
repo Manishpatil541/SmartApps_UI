@@ -70,8 +70,8 @@ const Login = ({ login, isAuthenticated }) => {
 
 
         <div className="page">
-            <img className="slides" src={logo9} />
-            <img className="slides" src={logo10} />
+            {/* <img className="slides" src={logo9} />
+            <img className="slides" src={logo10} /> */}
             <img className="slides" src={logo3} />
             <img className="slides" src={logo4} />
             <img className="slides" src={logo5} />

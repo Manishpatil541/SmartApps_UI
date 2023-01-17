@@ -31,7 +31,7 @@ const FrontPage = ({ user }) => {
   return (
     <div>
       <FrontPageHeader />
-      <Box
+      {/* <Box
         sx={{
           display: "flex",
           flexWrap: "wrap",
@@ -120,7 +120,7 @@ const FrontPage = ({ user }) => {
         >
           <Typography variant="h5">Miscellaneous Tools</Typography>
         </Paper>
-      </Box>
+      </Box> */}
     </div>
   );
 };

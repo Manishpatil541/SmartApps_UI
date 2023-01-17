@@ -2,6 +2,10 @@ import axios from "../../axiosInstance";
 
 export default class PolicyService {
 
+  getbirthday = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+  
   getPolicyDetails = () => {
     return axios.get(`api/policy/`).then((res) => res.data);
   };
