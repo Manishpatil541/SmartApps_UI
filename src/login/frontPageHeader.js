@@ -290,7 +290,7 @@ function Header({ logout, isAuthenticated, user }) {
           },
         }}
       >
-        <Paper elevation={3} sx={{ overflowY: 'scroll',backgroundColor:'#eeeeee' }}>
+        <Paper sx={{ overflowY: 'scroll',backgroundColor:'#eeeeee' }}>
         <h3 style={{ textAlign: 'center',backgroundColor:'#64B7E9' }}>Birthday</h3>
           <div>
             {birthdaydate.length === 0 && <p>no birthday dates</p>}
@@ -320,12 +320,12 @@ function Header({ logout, isAuthenticated, user }) {
             })}
           </div>
         </Paper>
-        <Paper sx={{ overflowY: 'scroll',backgroundColor:'#eeeeee' }} elevation={3} >
+        <Paper sx={{ overflowY: 'scroll',backgroundColor:'#eeeeee' }} >
           <h3 style={{ textAlign: 'center',backgroundColor:'#64B7E9' }}>New Joinees </h3>
           <Newjoinees />
         </Paper>
-        <Paper elevation={3}>Announcements</Paper>
-        <Paper elevation={3}>Events</Paper>
+        <Paper >Announcements</Paper>
+        <Paper >Events</Paper>
       </Box>
     </div>
   );
