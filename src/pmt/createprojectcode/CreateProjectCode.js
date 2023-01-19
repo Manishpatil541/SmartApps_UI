@@ -93,6 +93,16 @@ function CreateProjectCode() {
       });
   }
 
+  const deleteActivity = (id) => {
+    projectService
+    .deleteProjectCode(id)
+    .then(( ) => {
+      toast.showError("Activity Deleted  Succssfully !!!!");
+      getData();
+    })
+   
+  };
+
   return (
     <div>
 
@@ -215,7 +225,7 @@ function CreateProjectCode() {
             <TableCell sx={{ fontSize: "16px" }}> {data.comments} </TableCell>
             <TableCell sx={{ fontSize: "16px" }}>
               <Button
-                // onClick={() => deleteActivity(activityData.id)}
+                onClick={() => deleteActivity(data.id)}
                 variant="outlined"
                 color="error"
               >
