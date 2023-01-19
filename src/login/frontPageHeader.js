@@ -21,6 +21,7 @@ import Box from '@mui/material/Box';
 import Newjoinees from './newjoinees'
 import imgs from '../assets/7.JPG'
 import imgs1 from '../assets/8.JPG'
+import people from '../lmt/EmployeeSearch/data'
 
 const policyservice = new PolicyService();
 function Header({ logout, isAuthenticated, user }) {
@@ -28,6 +29,7 @@ function Header({ logout, isAuthenticated, user }) {
   const [profileImage, setProfileImage] = useState(null);
   const [profileDetail, setProfileDetail] = useState({});
   const [birthdaydate, setBirthdayDate] = useState([]);
+  const [index1, setIndex] = React.useState(0);
 
   useEffect(() => {
     if (user) {
@@ -241,6 +243,7 @@ function Header({ logout, isAuthenticated, user }) {
 
   useEffect(() => {
     change();
+    
   }, [])
   let index = 0;
   function change() {
@@ -256,10 +259,115 @@ function Header({ logout, isAuthenticated, user }) {
     x[index - 1].style.display = "block";
     setTimeout(change, 4000);
   }
+  
+  const delay = 1500;
+
+  useEffect(() => {
+    setTimeout(
+      () =>
+        setIndex((prevIndex) =>
+          prevIndex === people.length - 1 ? 0 : prevIndex + 1
+        ),
+      delay
+    );
+
+    return () => {};
+  }, [index1]);
  
   return (
-    <div>
- 
+    <div style={{ width: "100%" }} className="nav-bar"   >
+      <Menubar model={items} start={start} />
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
+        <div className="page">
+
+          <img className="slides" src={imgs1} width='1500px' height='500px' />
+          <img className="slides" src={imgs} width='1500px' height='500px' />
+        </div>
+      </Grid>
+      <Box
+        sx={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          '& > :not(style)': {
+            m: 2,
+            width: 400,
+            height: 268,
+          },
+        }}
+      >
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Birthday</h3>
+          <div>
+            {birthdaydate.length === 0 && <p>no birthday dates</p>}
+            {birthdaydate.map((birday) => {
+              return (
+                <>
+
+                  <div class="flip-card">
+                    <div class="flip-card-inner">
+                      <div class="flip-card-front">
+                        <img src={birday.avatar} alt="" width="100px" height="100px" />
+                        <p>{birday.username}</p>
+                      </div>
+                      <div class="flip-card-back">
+                        <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
+
+
+                      </div>
+                    </div>
+
+                  </div>
+
+
+                  <hr />
+                </>
+              )
+            })}
+          </div>
+        </Paper>
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }} >
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>New Joinees </h3>
+          <Newjoinees />
+        </Paper>
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Announcements </h3></Paper>
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Events </h3></Paper>
+      </Box>
+      <div className="slideshow">
+      <div
+        className="slideshowSlider"
+        style={{ transform: `translate3d(${-index1 * 100}%, 0, 0)` }}
+      >
+        {people.map((backgroundColor, index) => (
+          <div
+            className="slide"
+            key={index}
+            // style={{ backgroundColor }}
+          ><img src={backgroundColor.image} width='300px' height='300px'/></div>
+        ))}
+      </div>
+
+      <div className="slideshowDots">
+        {people.map((_, idx) => (
+          <div
+            key={idx}
+            className={`slideshowDot${index1 === idx ? " active" : ""}`}
+            onClick={() => {
+              setIndex(idx);
+            }}
+          ></div>
+        ))}
+      </div>
+    </div>
+     
+
     </div>
   );
 }
