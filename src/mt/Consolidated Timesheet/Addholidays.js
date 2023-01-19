@@ -332,7 +332,7 @@ function Addholiday({ user }) {
                 {formik.errors.location}</p> : null}
 
               <FormGroup>
-                <FormControlLabel control={<Checkbox defaultChecked onClick={} />} label="Select to view clients" sx={{ color: 'black', }} />
+                <FormControlLabel control={<Checkbox defaultChecked  />} label="Select to view clients" sx={{ color: 'black', }} />
               </FormGroup>
 
               <Box sx={{

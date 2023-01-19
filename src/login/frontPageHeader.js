@@ -22,6 +22,7 @@ import Newjoinees from './newjoinees'
 import imgs from '../assets/7.JPG'
 import imgs1 from '../assets/8.JPG'
 import people from '../lmt/EmployeeSearch/data'
+import { Chip } from "@mui/material";
 
 const policyservice = new PolicyService();
 function Header({ logout, isAuthenticated, user }) {
@@ -243,7 +244,7 @@ function Header({ logout, isAuthenticated, user }) {
 
   useEffect(() => {
     change();
-    
+
   }, [])
   let index = 0;
   function change() {
@@ -259,7 +260,7 @@ function Header({ logout, isAuthenticated, user }) {
     x[index - 1].style.display = "block";
     setTimeout(change, 4000);
   }
-  
+
   const delay = 1500;
 
   useEffect(() => {
@@ -271,9 +272,9 @@ function Header({ logout, isAuthenticated, user }) {
       delay
     );
 
-    return () => {};
+    return () => { };
   }, [index1]);
- 
+
   return (
     <div style={{ width: "100%" }} className="nav-bar"   >
       <Menubar model={items} start={start} />
@@ -301,10 +302,10 @@ function Header({ logout, isAuthenticated, user }) {
           },
         }}
       >
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '' }}>
           <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Birthday</h3>
           <div>
-            {birthdaydate.length === 0 && <p>no birthday dates</p>}
+            {birthdaydate.length === 0 && <p style={{ textAlign: "center", color: "red", fontSize: "20px", marginTop: "30px" }}>No Birthday Dates For Today</p>}
             {birthdaydate.map((birday) => {
               return (
                 <>
@@ -331,42 +332,52 @@ function Header({ logout, isAuthenticated, user }) {
             })}
           </div>
         </Paper>
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }} >
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '' }} >
           <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>New Joinees </h3>
           <Newjoinees />
         </Paper>
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Announcements </h3></Paper>
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Events </h3></Paper>
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '' }}>
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Announcements </h3>
+
+        </Paper>
+
       </Box>
+      <Grid container direction="row" justifyContent="center" alignItems="center">
+        <Chip
+          sx={{ fontSize: '20px', width: '340px', fontWeight: "600", backgroundColor: "#64B7E9", color: 'black' }}
+          label="Events"
+          variant="outlined"
+        />
+      </Grid>
+
       <div className="slideshow">
-      <div
-        className="slideshowSlider"
-        style={{ transform: `translate3d(${-index1 * 100}%, 0, 0)` }}
-      >
-        {people.map((backgroundColor, index) => (
-          <div
-            className="slide"
-            key={index}
+
+        <div
+          className="slideshowSlider"
+          style={{ transform: `translate3d(${-index1 * 100}%, 0, 0)` }}
+        >
+          {people.map((backgroundColor, index) => (
+            <div
+              className="slide"
+              key={index}
             // style={{ backgroundColor }}
-          ><img src={backgroundColor.image} width='300px' height='300px'/></div>
-        ))}
+            ><img src={backgroundColor.image} width='400px' height='300px'  /></div>
+          ))}
+        </div>
+
+        <div className="slideshowDots">
+          {people.map((_, idx) => (
+            <div
+              key={idx}
+              className={`slideshowDot${index1 === idx ? " active" : ""}`}
+              onClick={() => {
+                setIndex(idx);
+              }}
+            ></div>
+          ))}
+        </div>
       </div>
 
-      <div className="slideshowDots">
-        {people.map((_, idx) => (
-          <div
-            key={idx}
-            className={`slideshowDot${index1 === idx ? " active" : ""}`}
-            onClick={() => {
-              setIndex(idx);
-            }}
-          ></div>
-        ))}
-      </div>
-    </div>
-     
 
     </div>
   );
