@@ -37,15 +37,15 @@ const addholidayservice = new HRService();
 function Addholiday({ user }) {
   const [Leavedetails, setLeaveDetails] = React.useState([]);
   const [profileDetail, setProfileDetail] = useState({});
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
-  const [checked, setChecked] = React.useState(false);
+  const [checked, setChecked] = useState(false);
 
   const toast = useContext(ToastContext);
 
   const handleChange1 = () => {
-    setChecked(value=>!value)
+    setChecked(value => !value)
   };
   const getProfile = useCallback(() => {
     if (user) {
@@ -57,7 +57,7 @@ function Addholiday({ user }) {
   }, [user]);
 
   let userRole = profileDetail.role;
-console.log(checked)
+  console.log(checked)
   useEffect(() => {
     getProfile();
   }, [getProfile]);
@@ -177,7 +177,6 @@ console.log(checked)
       renderCell: (p) => {
 
         const id = p.row.id
-
         if (p) {
           return <Button variant="contained" color="error" onClick={() => deleteRow(id)}>DELETE</Button>
         }
@@ -235,7 +234,7 @@ console.log(checked)
     },
     customColumn,
   ];
-console.log(checked)
+  console.log(checked)
   return (
     <div>
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
@@ -335,19 +334,19 @@ console.log(checked)
                 </Select>
               </FormControl>
               {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
-                {formik.errors.location}</p> : null}<br/>
+                {formik.errors.location}</p> : null}<br />
 
-            
+
               <FormGroup>
                 <FormControlLabel control={<Checkbox onClick={handleChange1} />}
-                  label="Select to view clients" sx={{ color: 'black',position:'relative',top:'20px' }} />
+                  label="Select to view clients" sx={{ color: 'black', position: 'relative', top: '20px' }} />
               </FormGroup>
               {checked &&
                 <Box sx={{
                   maxWidth: 200,
                   '& legend': { display: 'none' }, '& fieldset': { top: 0 }
                 }}>
-                  <FormControl fullWidth sx={{ml:26,position:'relative',bottom:'40px'}}>
+                  <FormControl fullWidth sx={{ ml: 26, position: 'relative', bottom: '40px' }}>
                     <Select
                       labelId="demo-simple-select-label"
                       id="demo-simple-select"
