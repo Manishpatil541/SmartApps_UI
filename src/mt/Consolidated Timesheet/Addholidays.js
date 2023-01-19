@@ -65,6 +65,7 @@ function Addholiday({ user }) {
   useEffect(() => {
     getList();
   }, []);
+  
   function getList() {
     addholidayservice
       .getHolidayDetails("api/holiday/")
