@@ -284,6 +284,7 @@ function Header({ logout, isAuthenticated, user }) {
     return () => { };
   }, [index1]);
 
+  console.log(anniversary);
   return (
     <div style={{ width: "100%" }} className="nav-bar"   >
       <Menubar model={items} start={start} />
@@ -327,14 +328,9 @@ function Header({ logout, isAuthenticated, user }) {
                       </div>
                       <div class="flip-card-back">
                         <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
-
-
                       </div>
                     </div>
-
                   </div>
-
-
                   <hr />
                 </>
               )
@@ -346,7 +342,18 @@ function Header({ logout, isAuthenticated, user }) {
           <Newjoinees />
         </Paper>
         <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Announcements </h3></Paper>
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Work Anniversary Wishes  </h3>
+          <Grid containerdirection="row" justifyContent="center" alignItems="center">
+
+            {anniversary.map((person, index) => (
+              <div style={{}}>
+                <p style={{ textAlign: "center" }}> <b>{person.username} </b> have made this year an absolute success with your hard work and dedication. Thank you! &#127775; </p>
+              <p style={{textAlign:"center"}}>___________________</p>
+              </div>
+            ))}
+          </Grid>
+        </Paper>
+
       </Box>
       <Grid container direction="row" justifyContent="center" alignItems="center">
         <Chip
