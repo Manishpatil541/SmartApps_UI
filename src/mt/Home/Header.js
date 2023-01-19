@@ -104,6 +104,10 @@ const HeaderMT = ({ logout, user }) => {
         label: "Add User",
         command: () => navigate("/mt/users"),
       },
+      {
+        label: "Discussions",
+        command: () => navigate("/mt/hrd"),
+      },
       // {
       //   label: "BirthDay List",
       //   command: () => navigate("/mt/BirthDay"),
