@@ -40,8 +40,13 @@ function Addholiday({ user }) {
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+  const [checked, setChecked] = React.useState(false);
+
   const toast = useContext(ToastContext);
 
+  const handleChange1 = () => {
+    setChecked(value=>!value)
+  };
   const getProfile = useCallback(() => {
     if (user) {
       addholidayservice
@@ -52,7 +57,7 @@ function Addholiday({ user }) {
   }, [user]);
 
   let userRole = profileDetail.role;
-
+console.log(checked)
   useEffect(() => {
     getProfile();
   }, [getProfile]);
@@ -129,6 +134,7 @@ function Addholiday({ user }) {
     addholidayservice.deleteHolidays(id)
       .then((_) => {
         getList();
+        toast.showError("Holiday Deleted Successfully!!");
       })
   };
 
@@ -229,7 +235,7 @@ function Addholiday({ user }) {
     },
     customColumn,
   ];
-
+console.log(checked)
   return (
     <div>
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
@@ -329,31 +335,29 @@ function Addholiday({ user }) {
                 </Select>
               </FormControl>
               {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
-                {formik.errors.location}</p> : null}
+                {formik.errors.location}</p> : null}<br/>
 
+            
               <FormGroup>
-                <FormControlLabel control={<Checkbox defaultChecked  />} label="Select to view clients" sx={{ color: 'black', }} />
+                <FormControlLabel control={<Checkbox onClick={handleChange1} />}
+                  label="Select to view clients" sx={{ color: 'black',position:'relative',top:'20px' }} />
               </FormGroup>
-
-              <Box sx={{
-                maxWidth: 200,
-                '& legend': { display: 'none' }, '& fieldset': { top: 0 }
-              }}>
-                <FormControl fullWidth>
-                  {/* <InputLabel id="demo-simple-select-label">Age</InputLabel> */}
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                  // value={age}
-                  // label="Age"
-                  // onChange={handleChange}
-                  >
-                    <MenuItem value={10}>Ten</MenuItem>
-                    <MenuItem value={20}>Twenty</MenuItem>
-                    <MenuItem value={30}>Thirty</MenuItem>
-                  </Select>
-                </FormControl>
-              </Box>
+              {checked &&
+                <Box sx={{
+                  maxWidth: 200,
+                  '& legend': { display: 'none' }, '& fieldset': { top: 0 }
+                }}>
+                  <FormControl fullWidth sx={{ml:26,position:'relative',bottom:'40px'}}>
+                    <Select
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                    >
+                      <MenuItem value={10}>Epiroc</MenuItem>
+                      <MenuItem value={20}>MBRDI</MenuItem>
+                      <MenuItem value={30}>Triveni Turbines</MenuItem>
+                    </Select>
+                  </FormControl>
+                </Box>}
 
               <div>
                 <Grid
