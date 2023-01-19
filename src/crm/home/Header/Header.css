@@ -94,8 +94,8 @@ a:focus {
 
 .nav-bar .p-menuitem-active > .p-menuitem-link,
 .p-menuitem-link:hover {
-  background: rgb(34, 34, 250) !important;
-  background-color: rgb(34, 34, 250) !important;
+  background: rgba(11, 222, 81, 0.943) !important;
+  background-color: rgb(11, 222, 81, 0.943) !important;
 }
 
 .nav-bar-link {

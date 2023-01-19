@@ -64,7 +64,7 @@ function Header({ logout, isAuthenticated, user }) {
     getProfile();
   }, [getProfile]);
 
-  console.log('birthdaydate', birthdaydate)
+ 
 
   let userRole = profileDetail.role;
 
@@ -139,6 +139,7 @@ function Header({ logout, isAuthenticated, user }) {
       {
         label: "Leave Management System",
         command: () => navigate("/lmt/createLeaves"),
+        
       },
       {
         label: "Miscellaneous Tools",
