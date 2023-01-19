@@ -87,9 +87,42 @@ function TimeSheetTable({ user }) {
     return previous;
   }
 
-  let listOfWeeks = [0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70].map((t) =>
+  var d = new Date();
+  let dd = d.toString().slice(3, 16)
+  var n = d.getMonth() + 1;
+  let CurrentYear = new Date().getFullYear()
+
+  let lastDateofTheMonth = new Date(CurrentYear, n, 0)
+
+  let lastDaysOfMonth = [0, 1, 2, 3, 4, 5, 6].map((t) =>
+    getPreviousDay(lastDateofTheMonth, t).toString().slice(3, 16)
+  );
+
+  let CurrentWeek = [0].map((t) =>
     getPreviousDay(currMonday, t).toString().slice(3, 16)
   );
+
+  let listOfWeeks = [0, 7, 14, 21, 28].map((t) =>
+    getPreviousDay(currMonday, t).toString().slice(3, 16)
+  );
+
+  const findDay = React.useMemo(() => {
+    return lastDaysOfMonth.some((d) => d === dd)
+  })
+
+  let weeksList = findDay ? "false" : CurrentWeek
+
+  const GetListOfWeeks = () => {
+    let list;
+    if (findDay == true) {
+      list = listOfWeeks
+    } else {
+      list = CurrentWeek
+    }
+    return list
+  }
+
+
   let CurrWeek = OpenTimeSheetData[0]?.modified_week;
 
   let filterDate = listOfWeeks.filter(
@@ -112,7 +145,7 @@ function TimeSheetTable({ user }) {
   let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
   let mondayDte1 = moment(mondayDt).format("YYYY-MM-DD");
   let sundayDt1 = moment(sundayDt).format("YYYY-MM-DD");
-   
+
   const INITIALDATA = [
     {
       project_id: " ",
@@ -131,13 +164,12 @@ function TimeSheetTable({ user }) {
 
   const [formValues, setFormValues] = useState(INITIALDATA);
 
-   const handleChange = (name) => {
+  const handleChange = (name) => {
     // setFormValues(INITIALDATA)
     setWeeks(name);
     setSelected(name);
   };
-  
- console.log(formValues)
+
 
   const [options, setOptions] = useState({
     project_id: { choices: [] },
@@ -290,9 +322,12 @@ function TimeSheetTable({ user }) {
     return 0;
   };
 
+
   const disableSendForApproval = React.useMemo(() => {
     return formValues.some((d) => d.approval_status === "Requested" || d.approval_status === "Approved");
   }, [formValues]);
+
+
 
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     let found = data.find((d) => d[searchKey] === searchValue);
@@ -301,6 +336,8 @@ function TimeSheetTable({ user }) {
     }
     return null;
   };
+
+  console.log(getDataOrNull())
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -312,6 +349,15 @@ function TimeSheetTable({ user }) {
       },
     },
   };
+
+  const TorF = () => {
+    if (formValues.length < 0) {
+      return "true"
+    } else {
+      return "false"
+    }
+  }
+
 
   let mondayColor,
     tuesdayColor,
@@ -615,8 +661,10 @@ function TimeSheetTable({ user }) {
       // if (isSendForApproval) {
       //   data = { ...data, approval_status: "Requested" };
       // }
-       data = { ...data,  week_startd_date: mondayDt,
-        week_end_date: sundayDt, }
+      data = {
+        ...data, week_startd_date: mondayDt,
+        week_end_date: sundayDt,
+      }
 
       if (data.id) {
         leaveService
@@ -681,16 +729,17 @@ function TimeSheetTable({ user }) {
     return dt.reduce((a, b) => a + b, 0);
   };
 
+
   return (
     <Box style={{ width: "100%" }}>
       <div>
-        {filterDate.map((week) => (
+        {GetListOfWeeks().map((week) => (
           <Button
-          sx={{
-            // backgroundColor: "#b2dfdb",
-            backgroundColor: week === selected ? "#f5f5f5" : "#b2dfdb" ,
-            margin: "2px",
-          }}
+            sx={{
+              // backgroundColor: "#b2dfdb",
+              backgroundColor: week === selected ? "#f5f5f5" : "#b2dfdb",
+              margin: "2px",
+            }}
             color="secondary"
             onClick={() => handleChange(week)}
           >
@@ -1070,7 +1119,9 @@ function TimeSheetTable({ user }) {
                     </TableCell>
                     <TableCell component="th" scope="row" align="center">
                       <TextField
-                        label=" Hrs "
+                        // label=" Hrs "
+                        placeholder="0"
+                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
                         size="small"
                         disabled={mondayColor ? "#7e57c2" : "" || mondayDt > currDate}
                         sx={{
@@ -1126,7 +1177,9 @@ function TimeSheetTable({ user }) {
                       <TextField
                         size="small"
                         disabled={tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate}
-                        label="hrs"
+                        // label="hrs"
+                        placeholder="0"
+                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1178,7 +1231,9 @@ function TimeSheetTable({ user }) {
                     <TableCell component="th" scope="row" align="center">
                       <TextField
                         size="small"
-                        label="hrs"
+                        // label="hrs"
+                        placeholder="0"
+                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
                         disabled={wednesdayColor ? "#7e57c2" : "" || wednesdayDt > currDate}
                         value={
                           getDataOrNull(
@@ -1248,7 +1303,9 @@ function TimeSheetTable({ user }) {
                         }
                         size="small"
                         disabled={thursdayColor ? "#7e57c2" : "" || thursdayDt > currDate}
-                        label="hrs"
+                        // label="hrs"
+                        placeholder="0"
+                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
                         sx={{
                           width: "50px",
                           backgroundColor: thursdayColor,
@@ -1285,7 +1342,9 @@ function TimeSheetTable({ user }) {
                       <TextField
                         size="small"
                         disabled={fridayColor ? "#7e57c2" : "" || fridayDt > currDate}
-                        label="hrs"
+                        // label="hrs"
+                        placeholder="0"
+                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1337,7 +1396,9 @@ function TimeSheetTable({ user }) {
                     <TableCell component="th" scope="row" align="center">
                       <TextField
                         size="small"
-                        label="hrs"
+                        // label="hrs"
+                        placeholder="0"
+                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
                         disabled={saturdayDt > currDate}
                         value={
                           getDataOrNull(
@@ -1389,7 +1450,9 @@ function TimeSheetTable({ user }) {
                     <TableCell component="th" scope="row" align="center">
                       <TextField
                         size="small"
-                        label="hrs"
+                        // label="hrs"
+                        placeholder="0"
+                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
                         disabled={sundayDt > currDate}
                         value={
                           getDataOrNull(

@@ -98,6 +98,9 @@ export default function OpenTimesheet() {
       });
   };
 
+  const Dateformat = "DD-MM-YYYY"
+  const timeformat = "hh:mm:ss a"
+
   return (
     <div>
       <div
@@ -182,9 +185,9 @@ export default function OpenTimesheet() {
                   key={index}
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
-                  <TableCell align="left">{data.modified_time}</TableCell>
+                  <TableCell align="left">{moment(data.modified_time).format(Dateformat)}</TableCell>
                   <TableCell align="left"> {data.creted_by_name}</TableCell>
-                  <TableCell align="left">{data.modified_time}</TableCell>
+                  <TableCell align="left">{moment(data.modified_time).format(timeformat)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
