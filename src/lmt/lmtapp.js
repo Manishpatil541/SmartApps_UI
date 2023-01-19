@@ -52,6 +52,7 @@ import PolicyService from "../mt/policy/policyservice.js";
 import { connect } from "react-redux";
 import { LMT } from "../userRoles";
 import RolePermissionLayout from "../RolePermissionLayout";
+import BirthdayList from "./EmployeeSearch/BirthdayList";
 
 const payslipservice = new PolicyService();
 
@@ -174,6 +175,7 @@ function LmtApp({ user }) {
               </RolePermissionLayout>
             }
           />
+          
           <Route path="leaveHistory" element={<LeaveHistory />} />
         </Route>
       </Routes>

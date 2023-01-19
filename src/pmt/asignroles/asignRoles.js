@@ -102,6 +102,7 @@ function EditProject() {
       },
     },
   };
+  console.log(projectData)
 
   const getData = () => {
     projectService

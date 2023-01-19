@@ -98,7 +98,7 @@ function Mtapp({ user }) {
             <>
               <Route path="convetEmployee" element={<ConvetEmployee />} />
               <Route path="consolidated" element={<Consolidated />} />
-              {/* <Route path="Birthday" element={<BirthdayList />} /> */}
+              <Route path="Birthday" element={<BirthdayList />} />
               <Route
                 path="leavebalancereport"
                 element={<LeaveBalanceReport />}

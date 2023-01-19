@@ -7,55 +7,104 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { TextField } from '@mui/material';
+import { Box, Chip, Grid, TextField } from '@mui/material';
+import { DataGrid, GridToolbar } from '@mui/x-data-grid';
 
 const EmployeeSearchServices = new EmployeeSearchService()
 function BirthdayList(props) {
     const [date, setDate] = useState([])
-    const [search, setSerach] = useState([])
+
     useEffect(() => {
-        EmployeeSearchServices.getProfile()
+        EmployeeSearchServices.getBirthdayDates()
             .then((res) => setDate(res))
             .catch((err) => console.log(err))
     }, [])
+    const rows = date.map((data, index) => {
+        return {
+            ...data,
+            index: index + 1,
+            name: data.username,
+            month: data.date_of_birth,
+        };
+    })
 
- 
+    const columns = [
+        {
+            field: "index",
+            width: 250,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong>
+                    {'Sl.No '}
+                </strong>
+            ),
+        },
+        {
+            field: "name",
+            width: 300,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong>
+                    {"Name"}
+                </strong>
+            ),
+        },
+        {
+            field: "month",
+            width: 300,
+            headerAlign: "center",
+            align: "center",
+            headerClassName: "super-app-theme--header",
+            renderHeader: (params) => (
+                <strong>
+                    {"Date"}
+                </strong>
+            ),
+        },
+    ]
 
-    let result = date.filter((d) => d.username == search)
-    console.log(result.length,'d')
-   
-    if(result.length===0)
-    {
-         result = date.map((d)=>{
-            return {username:d.username,date_of_birth:d.date_of_birth};
-        })
-        console.log(result,'d')
-    }
+
     return (
-        <div  >
-            <TextField value={search} onChange={e => setSerach(e.target.value)} />
-            <TableContainer component={Paper} sx={{ overflowY: "scroll" }}>
-                <Table sx={{ maxWidth: 400, overflowY: "scroll", height: 200 }} aria-label="simple table">
-                    <TableHead>
-                        <TableRow>
-                            <TableCell>Name</TableCell>
-                            <TableCell>DOB</TableCell>
-
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {result.map((data) =>
-
-                        (
-                            <TableRow>
-                                <TableCell>{data.username}</TableCell>
-                                <TableCell>{data.date_of_birth}</TableCell>
-                            </TableRow>
-                        )
-                        )}
-                    </TableBody>
-                </Table>
-            </TableContainer>
+        <div>
+            <Grid
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+            >
+                <Box
+                    sx={{
+                        height: 500,
+                        width: "50%",
+                        position: "relative",
+                        top: "60px",
+                        "& .super-app-theme--header": {
+                            backgroundColor: "#20ad96",
+                        },
+                    }}
+                >
+                    <Grid
+                        container
+                        direction="row"
+                        justifyContent="center"
+                        alignItems="center"
+                    >
+                        <Chip sx={{ width: '300px', fontSize: '24px', mb: 4, backgroundColor: "#20ad96", color: 'white' }} label="Birthday List"></Chip>
+                    </Grid>
+                    <DataGrid
+                        rows={rows}
+                        columns={columns}
+                        pageSize={10}
+                        rowsPerPageOptions={[10]}
+                        components={{ Toolbar: GridToolbar }}
+                        disableDensitySelector
+                    />
+                </Box>
+            </Grid>
         </div>
     );
 }

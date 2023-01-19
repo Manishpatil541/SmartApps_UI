@@ -70,16 +70,17 @@ function Mangercompofftable({ user }) {
     getList();
   }, [formValues]);
 
+ 
   function getList() {
     if (user.role === "HR Admin" || user.role === "CEO") {
       user && compoffservice
-        .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
+        .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?level1_compoffc_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name=${id}`)
         .then(res => setCompoffDetails(res))
         .catch(err => console.error(err));
     }
     else {
       user && compoffservice
-        .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?leave_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
+        .getCompoffDetailsManager(`api/comp_off/applied_compoff_history/?level1_compoffc_status=${formValues.leaveType}&from_date__gte=${fromDateConvert}&to_date__lte=${toDateConvert}&employee_name__reports_to=${user.id}&employee_name=${id}`)
         .then(res => setCompoffDetails(res))
         .catch(err => console.error(err));
 

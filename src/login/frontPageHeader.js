@@ -239,13 +239,6 @@ function Header({ logout, isAuthenticated, user }) {
   );
 
 
-  const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-    ...theme.typography.body2,
-    padding: theme.spacing(1),
-    textAlign: 'center',
-    color: theme.palette.text.secondary,
-  }));
   useEffect(() => {
     change();
   }, [])
@@ -263,63 +256,10 @@ function Header({ logout, isAuthenticated, user }) {
     x[index - 1].style.display = "block";
     setTimeout(change, 4000);
   }
+ 
   return (
-    <div style={{ width: "100%", }} className="nav-bar"   >
-      <Menubar model={items} start={start} />
-      <Grid
-        container
-        direction="row"
-        justifyContent="center"
-        alignItems="center"
-      >
-        <div className="page">
-          <img className="slides" src={imgs1} width='1500px' height='500px' />
-          <img className="slides" src={imgs} width='1500px' height='500px' />
-        </div>
-      </Grid>
-      <Box
-        sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          '& > :not(style)': {
-            m: 2,
-            width: 758,
-            height: 268,
-          },
-        }}
-      >
-        <Paper elevation={3} sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Birthday</h3>
-          <div>
-            {birthdaydate.length === 0 && <p>no birthday dates</p>}
-            {birthdaydate.map((birday) => {
-              return (
-                <>
-                 <div class="flip-card">
-                    <div class="flip-card-inner">
-                      <div class="flip-card-front">
-                        <img src={birday.avatar} alt="" width="100px" height="100px" />
-                        <p>{birday.username}</p>
-                      </div>
-                      <div class="flip-card-back">
-                        <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
-                      </div>
-                    </div>
-                  </div>
-                  <hr />
-                </>
-              )
-            })}
-          </div>
-        </Paper>
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }} elevation={3} >
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>New Joinees </h3>
-          <Newjoinees />
-        </Paper>
-        <Paper elevation={3}>Announcements</Paper>
-        <Paper elevation={3}>Events</Paper>
-      </Box>
+    <div>
+ 
     </div>
   );
 }

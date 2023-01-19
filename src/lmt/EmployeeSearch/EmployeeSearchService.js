@@ -6,8 +6,8 @@ export default class EmployeeSearchService {
     });
   };
    
-  getProfile = data => {
-    return axios.get("api/profile/", data).then(res => {
+  getBirthdayDates = data => {
+    return axios.get("api/bday_on_month/", data).then(res => {
       return res.data;
     });
   };

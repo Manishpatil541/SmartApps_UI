@@ -51,7 +51,6 @@ function ConfirmTrainee() {
         idss = d.id;
     })
 
-
     const getOptions = () => {
         hrservice
             .getLeaveOptions()
@@ -71,6 +70,7 @@ function ConfirmTrainee() {
             [e.target.name]: e.target.value
         })
     }
+
 
     const handleSubmit = () => {
         const data = {
@@ -97,7 +97,7 @@ function ConfirmTrainee() {
 
             <Grid container direction="row" justifyContent="center" alignItems="center">
                 <Card sx={{ mt: 4, boxShadow: '5px 10px 18px #888888', padding: 4, width: 400 }}>
-                    <Chip sx={{backgroundColor:"#1976d2",color:"white", fontSize: '20px', width: '240px', marginLeft: "50px" }} label="Confirm Trainee" />
+                    <Chip sx={{ backgroundColor: "#1976d2", color: "white", fontSize: '20px', width: '240px', marginLeft: "50px" }} label="Confirm Trainee" />
                     <Grid container direction="row" justifyContent="center" alignItems="center" sx={{ mt: 2 }}>
                         <FormControl fullWidth>
                             <InputLabel>Location</InputLabel>
