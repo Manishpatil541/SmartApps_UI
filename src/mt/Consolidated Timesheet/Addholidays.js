@@ -29,6 +29,9 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { ToastContext } from '../../providers/ToastProvider';
 import Alert from '@mui/material/Alert';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import FormGroup from '@mui/material/FormGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -37,7 +40,7 @@ function Addholiday({ user }) {
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
-  const toast=useContext(ToastContext);
+  const toast = useContext(ToastContext);
 
   const getProfile = useCallback(() => {
     if (user) {
@@ -160,7 +163,7 @@ function Addholiday({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        
+
         <strong className={classes.tablehead}>
           {'Action'}
         </strong>
@@ -328,6 +331,30 @@ function Addholiday({ user }) {
               {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
                 {formik.errors.location}</p> : null}
 
+              <FormGroup>
+                <FormControlLabel control={<Checkbox defaultChecked   />} label="Select to view clients" sx={{ color: 'black', }} />
+              </FormGroup>
+
+              <Box sx={{
+                maxWidth: 200,
+                '& legend': { display: 'none' }, '& fieldset': { top: 0 }
+              }}>
+                <FormControl fullWidth>
+                  {/* <InputLabel id="demo-simple-select-label">Age</InputLabel> */}
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                  // value={age}
+                  // label="Age"
+                  // onChange={handleChange}
+                  >
+                    <MenuItem value={10}>Ten</MenuItem>
+                    <MenuItem value={20}>Twenty</MenuItem>
+                    <MenuItem value={30}>Thirty</MenuItem>
+                  </Select>
+                </FormControl>
+              </Box>
+
               <div>
                 <Grid
                   container
@@ -353,7 +380,7 @@ function Addholiday({ user }) {
           </Typography>
         </Box>
       </Modal>
-      
+
       <Grid
         container
         direction="row"

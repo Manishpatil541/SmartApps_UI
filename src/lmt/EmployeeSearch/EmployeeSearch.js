@@ -4,8 +4,8 @@ import { Select, Typography, Box, TextField, IconButton, Autocomplete, Button, M
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import classes from "./Employee.module.css";
 import Grid from '@mui/material/Grid';
-import { Birthday } from "./Birthday";
-
+import Comment from "./Comment";
+ 
 
 const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
@@ -58,7 +58,7 @@ function EmpolyeeSearch() {
           })}
         </div>}
       </Grid>
-
+  <Comment/>
     </>
   );
 }
