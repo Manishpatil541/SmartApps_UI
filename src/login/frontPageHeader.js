@@ -337,8 +337,6 @@ function Header({ logout, isAuthenticated, user }) {
         </Paper>
         <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
           <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Announcements </h3></Paper>
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Events </h3></Paper>
       </Box>
       <div className="slideshow">
       <div

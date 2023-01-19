@@ -134,6 +134,7 @@ console.log(checked)
     addholidayservice.deleteHolidays(id)
       .then((_) => {
         getList();
+        toast.showError("Holiday Deleted Successfully!!");
       })
   };
 
@@ -334,25 +335,26 @@ console.log(checked)
                 </Select>
               </FormControl>
               {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
-                {formik.errors.location}</p> : null}
+                {formik.errors.location}</p> : null}<br/>
 
+            
               <FormGroup>
                 <FormControlLabel control={<Checkbox onClick={handleChange1} />}
-                  label="Select to view clients" sx={{ color: 'black', }} />
+                  label="Select to view clients" sx={{ color: 'black',position:'relative',top:'20px' }} />
               </FormGroup>
               {checked &&
                 <Box sx={{
                   maxWidth: 200,
                   '& legend': { display: 'none' }, '& fieldset': { top: 0 }
                 }}>
-                  <FormControl fullWidth sx={{}}>
+                  <FormControl fullWidth sx={{ml:26,position:'relative',bottom:'40px'}}>
                     <Select
                       labelId="demo-simple-select-label"
                       id="demo-simple-select"
                     >
-                      <MenuItem value={10}>Ten</MenuItem>
-                      <MenuItem value={20}>Twenty</MenuItem>
-                      <MenuItem value={30}>Thirty</MenuItem>
+                      <MenuItem value={10}>Epiroc</MenuItem>
+                      <MenuItem value={20}>MBRDI</MenuItem>
+                      <MenuItem value={30}>Triveni Turbines</MenuItem>
                     </Select>
                   </FormControl>
                 </Box>}
