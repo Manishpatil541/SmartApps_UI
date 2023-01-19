@@ -1,7 +1,14 @@
 import React, { useCallback, useContext, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
-import { Card, FormControl, InputLabel, Select, TextField, Typography } from "@mui/material";
+import {
+  Card,
+  FormControl,
+  InputLabel,
+  Select,
+  TextField,
+  Typography,
+} from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -26,12 +33,12 @@ import Modal from "@mui/material/Modal";
 import Holiday from "../../lmt/holidays/holiday";
 import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { ToastContext } from '../../providers/ToastProvider';
-import Alert from '@mui/material/Alert';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
+import { ToastContext } from "../../providers/ToastProvider";
+import Alert from "@mui/material/Alert";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import FormGroup from "@mui/material/FormGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Checkbox from "@mui/material/Checkbox";
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -84,7 +91,7 @@ function Addholiday({ user }) {
         .postHolidayDetails(data)
         .then((_) => {
           getList();
-          handleClose(true)
+          handleClose(true);
           formik.resetForm();
           toast.showSuccess("Holiday Added Successfully!!");
         })
@@ -151,29 +158,34 @@ function Addholiday({ user }) {
     };
   });
 
-  const customColumn = (userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin") ? (
-    {
-      field: "delete",
-      width: 240,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
+  const customColumn =
+    userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin"
+      ? {
+          field: "delete",
+          width: 240,
+          headerAlign: "center",
+          align: "center",
+          headerClassName: "super-app-theme--header",
+          renderHeader: (params) => (
+            <strong className={classes.tablehead}>{"Action"}</strong>
+          ),
+          renderCell: (p) => {
+            const id = p.row.id;
 
-        <strong className={classes.tablehead}>
-          {'Action'}
-        </strong>
-      ),
-      renderCell: (p) => {
-
-        const id = p.row.id
-
-        if (p) {
-          return <Button variant="contained" color="error" onClick={() => deleteRow(id)}>DELETE</Button>
+            if (p) {
+              return (
+                <Button
+                  variant="contained"
+                  color="error"
+                  onClick={() => deleteRow(id)}
+                >
+                  DELETE
+                </Button>
+              );
+            }
+          },
         }
-      }
-    }
-  ) : ""
+      : "";
   const columns = [
     {
       field: "index",
@@ -182,9 +194,7 @@ function Addholiday({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>
-          {'Sl.No '}
-        </strong>
+        <strong className={classes.tablehead}>{"Sl.No "}</strong>
       ),
     },
     {
@@ -194,9 +204,7 @@ function Addholiday({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>
-          {'Holiday Name '}
-        </strong>
+        <strong className={classes.tablehead}>{"Holiday Name "}</strong>
       ),
     },
     {
@@ -206,9 +214,7 @@ function Addholiday({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>
-          {'Date'}
-        </strong>
+        <strong className={classes.tablehead}>{"Date"}</strong>
       ),
     },
     {
@@ -218,9 +224,7 @@ function Addholiday({ user }) {
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>
-          {'Location'}
-        </strong>
+        <strong className={classes.tablehead}>{"Location"}</strong>
       ),
     },
     customColumn,
@@ -228,8 +232,9 @@ function Addholiday({ user }) {
 
   return (
     <div>
-      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-        <Grid sx={{ mt: 4 }}
+      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ? (
+        <Grid
+          sx={{ mt: 4 }}
           container
           direction="row"
           justifyContent="center"
@@ -317,10 +322,7 @@ function Addholiday({ user }) {
                 <p style={{ color: "red" }}>{formik.errors.holiday}</p>
               ) : null}
 
-              <FormControl
-                sx={{ minWidth: 170 }}
-                size="small"
-              >
+              <FormControl sx={{ minWidth: 170 }} size="small">
                 <InputLabel id="demo-simple-select-label">Location</InputLabel>
                 <Select
                   sx={{ fullWidth: true }}
@@ -339,25 +341,33 @@ function Addholiday({ user }) {
                   ))}
                 </Select>
               </FormControl>
-              {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
-                {formik.errors.location}</p> : null}
+              {formik.touched.location && formik.errors.location ? (
+                <p style={{ color: "red" }}>{formik.errors.location}</p>
+              ) : null}
 
               <FormGroup>
-                <FormControlLabel control={<Checkbox defaultChecked  />} label="Select to view clients" sx={{ color: 'black', }} />
+                <FormControlLabel
+                  control={<Checkbox defaultChecked />}
+                  label="Select to view clients"
+                  sx={{ color: "black" }}
+                />
               </FormGroup>
 
-              <Box sx={{
-                maxWidth: 200,
-                '& legend': { display: 'none' }, '& fieldset': { top: 0 }
-              }}>
+              <Box
+                sx={{
+                  maxWidth: 200,
+                  "& legend": { display: "none" },
+                  "& fieldset": { top: 0 },
+                }}
+              >
                 <FormControl fullWidth>
                   {/* <InputLabel id="demo-simple-select-label">Age</InputLabel> */}
                   <Select
                     labelId="demo-simple-select-label"
                     id="demo-simple-select"
-                  // value={age}
-                  // label="Age"
-                  // onChange={handleChange}
+                    // value={age}
+                    // label="Age"
+                    // onChange={handleChange}
                   >
                     <MenuItem value={10}>Ten</MenuItem>
                     <MenuItem value={20}>Twenty</MenuItem>

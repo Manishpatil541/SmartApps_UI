@@ -157,41 +157,55 @@ export default function HalfDay({ refresh }) {
     );
   }
 
-const filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
-return (
-  <div>
-    <Button
-      variant="outlined"
-      onClick={handleClickOpen}
-      startIcon={<AddBoxIcon />}
-      style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
-    >
-      Half day
-    </Button>
-    <BootstrapDialog
-      onClose={handleClickClose}
-      maxWidth="sm"
-      fullWidth
-      aria-labelledby="customized-dialog-title"
-      open={open}
-    >
-      <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
-        <Box
-          component="form"
-          sx={{
-            "& > :not(style)": {
-              m: 0,
-              width: "96%",
-              marginLeft: "1ch",
-              marginTop: "1ch",
-            },
-          }}
-        >
-          <Grid
-            container
-            direction="row"
-            justifyContent="center"
-            alignItems="center"
+  const handleSubmit = () => {
+    formik.handleSubmit();
+  };
+  const displayErrorDayname = () => {
+    toast.current.show({
+      severity: "error",
+      summary:
+        "Please choose different day for fromdate,because saturday and sunday are holidays",
+    });
+  };
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+  const handleClickClose = () => {
+    setOpen(false);
+  };
+
+  const filterdLocation = options.leave_type.choices.filter(
+    (location) => location.display_name !== "LOP"
+  );
+  return (
+    <div>
+      <Button
+        variant="outlined"
+        onClick={handleClickOpen}
+        startIcon={<AddBoxIcon />}
+        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
+      >
+        Half day
+      </Button>
+      <BootstrapDialog
+        onClose={handleClickClose}
+        maxWidth="sm"
+        fullWidth
+        aria-labelledby="customized-dialog-title"
+        open={open}
+      >
+        <Card style={{ boxShadow: "5px 10px 18px #888888", padding: 10 }}>
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": {
+                m: 0,
+                width: "96%",
+                marginLeft: "1ch",
+                marginTop: "1ch",
+              },
+            }}
           >
             <Grid
               container
