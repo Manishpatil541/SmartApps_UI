@@ -345,14 +345,8 @@ function Header({ logout, isAuthenticated, user }) {
           <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>New Joinees </h3>
           <Newjoinees />
         </Paper>
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '' }}>
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Announcements </h3>
-          
-            {anniversary.map((data)=>(
-              <div>{data.username}</div>
-            ))}
-        </Paper>
-
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Announcements </h3></Paper>
       </Box>
       <Grid container direction="row" justifyContent="center" alignItems="center">
         <Chip
