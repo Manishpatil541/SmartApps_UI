@@ -32,7 +32,7 @@ function Newjoinees() {
                             justifyContent="center"
                             alignItems="center"
                         >
-                            {index % 2 !== 0 && <marquee direction="left"  >
+                            {index % 2 !== 0 && <marquee direction="left">
                                 <Paper sx={{ width: 'auto', height: '120px', backgroundColor: '#CCF4F2' }} elevation={4}>
                                     <img src={avatar} width="100px" height="100px" />
                                     <div style={{ position: "relative", bottom: "80px", left: "40px" }}>
@@ -54,7 +54,6 @@ function Newjoinees() {
                                     <div style={{ position: "relative", bottom: "80px", left: "40px" }}>
                                         <p style={{ textAlign: "center" }}><b>Name :-  {username}</b> </p>
                                         <p style={{ textAlign: "center" }}><b>Designation :- {designation_name}</b></p >
-
                                     </div>
                                 </Paper>
                             </marquee>}
