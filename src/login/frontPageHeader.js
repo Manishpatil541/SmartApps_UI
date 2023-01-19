@@ -260,7 +260,11 @@ function Header({ logout, isAuthenticated, user }) {
     x[index - 1].style.display = "block";
     setTimeout(change, 4000);
   }
+<<<<<<< HEAD
 
+=======
+  
+>>>>>>> 2c5f07c5124ee9988826b44271fb35cf45ba718b
   const delay = 1500;
 
   useEffect(() => {
@@ -377,7 +381,6 @@ function Header({ logout, isAuthenticated, user }) {
           ))}
         </div>
       </div>
-
 
     </div>
   );
