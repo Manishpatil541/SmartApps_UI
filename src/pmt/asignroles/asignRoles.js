@@ -181,6 +181,16 @@ function EditProject() {
       });
   };
 
+  const deleteActivity = (id) => {
+    projectService
+    .deleteAssignRole(id)
+    .then(( ) => {
+      toast.showError("Activity Deleted  Succssfully !!!!");
+      getData();
+    })
+   
+  };
+
   return (
     <div>
        <div>
@@ -444,7 +454,7 @@ function EditProject() {
             <TableCell sx={{ fontSize: "16px" }}>   {data.created_by_name}</TableCell>
             <TableCell sx={{ fontSize: "16px" }}>
               <Button
-                // onClick={() => deleteActivity(activityData.id)}
+                onClick={() => deleteActivity(data.id)}
                 variant="outlined"
                 color="error"
               >

@@ -191,6 +191,18 @@ export default class ProjectService {
       return axios.delete(`api/activity/ts-activity/${id}`)
     }
 
+    deleteAssignRole = (id) => {
+      return axios.delete(`api/role/assign/${id}`)
+    }
+
+    deleteProjectCode = (id) => {
+      return axios.delete(`api/code/create/${id}`)
+    }
+
+    deleteAssignProjectCode = (id) => {
+      return axios.delete(`api/code/assign/${id}`)
+    }
+
     postConfirmationData = (data) => {
       return axios.post("api/activity/confirm/", data)
       .then((res) => {
