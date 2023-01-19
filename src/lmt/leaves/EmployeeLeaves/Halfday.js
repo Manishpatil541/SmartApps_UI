@@ -67,10 +67,6 @@ const removeTimezoneOffset = (date) => {
   return new Date(date.getTime() + userTimezoneOffset);
 };
 
-
-
-
-
 const leaveService = new LeaveService();
 export default function HalfDay({ refresh }) {
   const [open, setOpen] = React.useState(false);
@@ -81,9 +77,7 @@ export default function HalfDay({ refresh }) {
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
-  const { getLeaveDetails: refreshLeaveDetails } =
-    useContext(LeaveContext);
-
+  const { getLeaveDetails: refreshLeaveDetails } = useContext(LeaveContext);
 
   const formik = useFormik({
     initialValues: {
@@ -110,74 +104,58 @@ export default function HalfDay({ refresh }) {
         .catch((err) => {
           console.error(err);
         });
-      },
+    },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
       fromDate: Yup.string().required("From Date is required").nullable(true),
-      comment: Yup.string()
-        .required("Comment is required"),
+      comment: Yup.string().required("Comment is required"),
     }),
   });
 
-let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
+  let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
 
-function getList() {
-  leaveService
-    .getLeaveDetails("api/leave_application/leave-history/")
-    .then((res) => setLeaveHistory(res))
-    .catch((err) => console.error(err));
-}
-useEffect(() => {
-  getList();
-}, []);
+  function getList() {
+    leaveService
+      .getLeaveDetails("api/leave_application/leave-history/")
+      .then((res) => setLeaveHistory(res))
+      .catch((err) => console.error(err));
+  }
+  useEffect(() => {
+    getList();
+  }, []);
 
-useEffect(() => {
-  leaveService
-    .getHolidayDetails("api/holiday/")
-    .then((res) => setHoliday(res))
-    .catch((err) => console.error(err));
-}, []);
+  useEffect(() => {
+    leaveService
+      .getHolidayDetails("api/holiday/")
+      .then((res) => setHoliday(res))
+      .catch((err) => console.error(err));
+  }, []);
 
-const getOptions = () => {
-  leaveService
-    .getLeaveOptions()
-    .then((data) => {
-      setOptions(data.options);
-    })
-    .catch((_) => "There was an error fetching data");
-};
+  const getOptions = () => {
+    leaveService
+      .getLeaveOptions()
+      .then((data) => {
+        setOptions(data.options);
+      })
+      .catch((_) => "There was an error fetching data");
+  };
 
-useEffect(() => {
-  getOptions();
-}, []);
+  useEffect(() => {
+    getOptions();
+  }, []);
 
-
-const holidayDate = holiday.map(holiday => {
-  return holiday.date;
-});
-
-function disableWeekends(date) {
-  let formatedDate = moment(date).format("YYYY-MM-DD")
-  return date.getDay() === 0 || date.getDay() === 6 || holidayDate.some(d => formatedDate === d);
-}
-
-const handleSubmit = () => {
-  formik.handleSubmit();
-};
-const displayErrorDayname = () => {
-  toast.current.show({
-    severity: "error",
-    summary:
-      "Please choose different day for fromdate,because saturday and sunday are holidays",
+  const holidayDate = holiday.map((holiday) => {
+    return holiday.date;
   });
-};
 
-const handleClickOpen = () => {
-  setOpen(true);
-};
-const handleClickClose = () => {
-  setOpen(false);
-};
+  function disableWeekends(date) {
+    let formatedDate = moment(date).format("YYYY-MM-DD");
+    return (
+      date.getDay() === 0 ||
+      date.getDay() === 6 ||
+      holidayDate.some((d) => formatedDate === d)
+    );
+  }
 
 const filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
 return (
@@ -215,109 +193,114 @@ return (
             justifyContent="center"
             alignItems="center"
           >
-            <Chip
-              label="Half Day Leave Application"
-              variant="outlined"
-              style={{
-                // marginLeft: "20%",
-                width: "340px",
-                marginBottom: "10px",
-                fontSize: "20px",
-                fontWeight: "600",
-              }}
-            />
-          </Grid>
+            <Grid
+              container
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
+            >
+              <Chip
+                label="Half Day Leave Application"
+                variant="outlined"
+                style={{
+                  // marginLeft: "20%",
+                  width: "340px",
+                  marginBottom: "10px",
+                  fontSize: "20px",
+                  fontWeight: "600",
+                }}
+              />
+            </Grid>
 
-          <Typography>Select Type</Typography>
-          <Select
-            sx={{ fullWidth: true }}
-            variant="outlined"
-            size="small"
-            name="type"
-            label="Select Type"
-            value={formik.values.type}
-            onChange={formik.handleChange}
-            required
-          >
-            {filterdLocation.map((name) => (
-              <MenuItem key={name.value} value={name.value}>
-                {name.display_name}
-              </MenuItem>
-            ))}
-          </Select>
-          {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
-            {formik.errors.type}</p> : null}
-
-          <Typography>From Date</Typography>
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DesktopDatePicker
-              shouldDisableDate={disableWeekends}
+            <Typography>Select Type</Typography>
+            <Select
               sx={{ fullWidth: true }}
               variant="outlined"
               size="small"
-              label="From Date"
-              name="fromDate"
-              value={formik.values.fromDate}
-              onBlur={formik.handleBlur}
-              onChange={(value) =>
-                formik.handleChange({
-                  target: { name: "fromDate", value: value },
-                })
-              }
-
-              renderInput={(params) => (
-                <TextField size="small" {...params} />
-              )}
+              name="type"
+              label="Select Type"
+              value={formik.values.type}
+              onChange={formik.handleChange}
               required
+            >
+              {filterdLocation.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+            {formik.touched.type && formik.errors.type ? (
+              <p style={{ color: "red" }}>{formik.errors.type}</p>
+            ) : null}
+
+            <Typography>From Date</Typography>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                shouldDisableDate={disableWeekends}
+                sx={{ fullWidth: true }}
+                variant="outlined"
+                size="small"
+                label="From Date"
+                name="fromDate"
+                value={formik.values.fromDate}
+                onBlur={formik.handleBlur}
+                onChange={(value) =>
+                  formik.handleChange({
+                    target: { name: "fromDate", value: value },
+                  })
+                }
+                renderInput={(params) => <TextField size="small" {...params} />}
+                required
+              />
+            </LocalizationProvider>
+            {formik.touched.fromDate && formik.errors.fromDate ? (
+              <p style={{ color: "red" }}>{formik.errors.fromDate}</p>
+            ) : null}
+
+            <Typography>Comment</Typography>
+            <TextareaAutosize
+              label="Hardware Requirement"
+              aria-label="minimum height"
+              minRows={3}
+              name="comment"
+              value={formik.values.comment}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
-          </LocalizationProvider>
-          {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
-            {formik.errors.fromDate}</p> : null}
+            {formik.touched.comment && formik.errors.comment ? (
+              <p style={{ color: "red" }}>{formik.errors.comment}</p>
+            ) : null}
+          </Box>
 
-          <Typography>Comment</Typography>
-          <TextareaAutosize
-            label="Hardware Requirement"
-            aria-label="minimum height"
-            minRows={3}
-            name="comment"
-            value={formik.values.comment}
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-          />
-          {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
-            {formik.errors.comment}</p> : null}
-        </Box>
+          <Button
+            autoFocus
+            onClick={handleSubmit}
+            style={{
+              backgroundColor: "#20ad96",
+              color: "white",
+              width: "90px",
+              margin: "0 auto",
+              display: "flex",
+            }}
+          >
+            Apply
+          </Button>
 
-        <Button
-          autoFocus
-          onClick={handleSubmit}
-          style={{
-            backgroundColor: "#20ad96",
-            color: "white",
-            width: "90px",
-            margin: '0 auto',
-            display: "flex"
-          }}
-        >
-          Apply
-        </Button>
-
-        <Button
-          autoFocus
-          onClick={handleClickClose}
-          style={{
-            backgroundColor: "#20ad96",
-            color: "white",
-            margin: '10px  auto',
-            display: "flex"
-          }}
-        >
-          Cancel
-        </Button>
-        <Toast ref={toast} />
-      </Card>
-    </BootstrapDialog>
-  </div>
-
-);
+          <Button
+            autoFocus
+            onClick={handleClickClose}
+            style={{
+              backgroundColor: "#20ad96",
+              color: "white",
+              margin: "10px  auto",
+              display: "flex",
+            }}
+          >
+            Cancel
+          </Button>
+          <Toast ref={toast} />
+        </Card>
+      </BootstrapDialog>
+    </div>
+  );
 }

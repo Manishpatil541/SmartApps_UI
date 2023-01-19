@@ -22,7 +22,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import Grid from "@mui/material/Grid";
 import style from "../Consolidated.module.css";
-import Modal from '@mui/material/Modal';
+import Modal from "@mui/material/Modal";
 import Holiday from "../../lmt/holidays/holiday";
 import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
@@ -77,10 +77,9 @@ function Addholiday({ user }) {
       const data = {
         date: newDate,
         holiday: formik.values.holiday,
-        location: formik.values.location ? formik.values.location : 0
+        location: formik.values.location ? formik.values.location : 0,
         // comment: comment,
       };
-
       addholidayservice
         .postHolidayDetails(data)
         .then((_) => {
@@ -102,14 +101,12 @@ function Addholiday({ user }) {
     }),
   });
   let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
-
   const [options, setOptions] = useState({
     location: { choices: [] },
   });
 
   const onSubmitHandle = () => {
     formik.handleSubmit();
-
   };
 
   const getOptions = () => {
@@ -126,19 +123,18 @@ function Addholiday({ user }) {
   }, []);
 
   const deleteRow = (id) => {
-    addholidayservice.deleteHolidays(id)
-      .then((_) => {
-        getList();
-      })
+    addholidayservice.deleteHolidays(id).then((_) => {
+      getList();
+    });
   };
 
   const style = {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
+    position: "absolute",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
     width: 600,
-    bgcolor: 'background.paper',
+    bgcolor: "background.paper",
     // border: '2px solid #000',
     // boxShadow: 24,
     p: 4,
@@ -239,15 +235,20 @@ function Addholiday({ user }) {
           justifyContent="center"
           alignItems="center"
         >
-          <Button variant="contained" onClick={handleOpen}>Add Holiday</Button>
-        </Grid> : ''}
+          <Button variant="contained" onClick={handleOpen}>
+            Add Holiday
+          </Button>
+        </Grid>
+      ) : (
+        ""
+      )}
       <Modal
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
-      // maxWidth="sm"
-      // fullWidth
+        // maxWidth="sm"
+        // fullWidth
       >
         <Box sx={style}>
           <Typography id="modal-modal-title" variant="h6" component="h2">
@@ -268,7 +269,13 @@ function Addholiday({ user }) {
                 alignItems="center"
               >
                 <Chip
-                  sx={{ fontSize: '20px', width: '340px', fontWeight: "600", backgroundColor: "#20ad96", color: 'white' }}
+                  sx={{
+                    fontSize: "20px",
+                    width: "340px",
+                    fontWeight: "600",
+                    backgroundColor: "#20ad96",
+                    color: "white",
+                  }}
                   label="Add holidays"
                   variant="outlined"
                 />
@@ -289,12 +296,15 @@ function Addholiday({ user }) {
                     })
                   }
                   onBlur={formik.handleBlur}
-                  renderInput={(params) => <TextField size="small" {...params} />}
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
                   required
                 />
               </LocalizationProvider>
-              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
-                {formik.errors.fromDate}</p> : null}
+              {formik.touched.fromDate && formik.errors.fromDate ? (
+                <p style={{ color: "red" }}>{formik.errors.fromDate}</p>
+              ) : null}
 
               <TextField
                 label="Holiday"
@@ -303,8 +313,9 @@ function Addholiday({ user }) {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               />
-              {formik.touched.holiday && formik.errors.holiday ? <p style={{ color: "red" }}>
-                {formik.errors.holiday}</p> : null}
+              {formik.touched.holiday && formik.errors.holiday ? (
+                <p style={{ color: "red" }}>{formik.errors.holiday}</p>
+              ) : null}
 
               <FormControl
                 sx={{ minWidth: 170 }}

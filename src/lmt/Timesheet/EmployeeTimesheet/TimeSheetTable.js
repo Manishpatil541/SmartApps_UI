@@ -70,7 +70,6 @@ function TimeSheetTable({ user }) {
   let CurrentDate = new Date();
   let currDate = moment(CurrentDate).format("YYYY-MM-DD");
 
-
   function getMondayOfCurrentWeek() {
     const today = new Date();
     const first = today.getDate() - today.getDay() + 1;
@@ -249,13 +248,11 @@ function TimeSheetTable({ user }) {
     getTimesheet();
   }, [mondayDte]);
 
-
   let handleTimesheetWeekChange = (i, e) => {
     let newFormValues = [...formValues];
     newFormValues[i][e.target.name] = e.target.value;
     setFormValues(newFormValues);
   };
-
 
   let addFormFields = () => {
     setFormValues([
@@ -324,7 +321,10 @@ function TimeSheetTable({ user }) {
 
 
   const disableSendForApproval = React.useMemo(() => {
-    return formValues.some((d) => d.approval_status === "Requested" || d.approval_status === "Approved");
+    return formValues.some(
+      (d) =>
+        d.approval_status === "Requested" || d.approval_status === "Approved"
+    );
   }, [formValues]);
 
 
@@ -904,7 +904,8 @@ function TimeSheetTable({ user }) {
             <TableBody>
               {formValues.map((element, index) => {
                 return (
-                  <TableRow key={element.id}
+                  <TableRow
+                    key={element.id}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
                     <TableCell component="th" scope="row">
@@ -1056,8 +1057,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.startdate
                               ? new Date(element.startdate)
-                                .toISOString()
-                                .split(".")[0]
+                                  .toISOString()
+                                  .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1082,8 +1083,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.enddate
                               ? new Date(element.enddate)
-                                .toISOString()
-                                .split(".")[0]
+                                  .toISOString()
+                                  .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1123,7 +1124,9 @@ function TimeSheetTable({ user }) {
                         placeholder="0"
                         inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
                         size="small"
-                        disabled={mondayColor ? "#7e57c2" : "" || mondayDt > currDate}
+                        disabled={
+                          mondayColor ? "#7e57c2" : "" || mondayDt > currDate
+                        }
                         sx={{
                           width: "50px",
                           backgroundColor: mondayColor,
@@ -1147,7 +1150,9 @@ function TimeSheetTable({ user }) {
                         }
                       />
                       <TextField
-                        disabled={mondayColor ? "#7e57c2" : "" || mondayDt > currDate}
+                        disabled={
+                          mondayColor ? "#7e57c2" : "" || mondayDt > currDate
+                        }
                         multiline
                         maxRows={2}
                         sx={{
@@ -1202,7 +1207,9 @@ function TimeSheetTable({ user }) {
                         }}
                       />
                       <TextField
-                        disabled={tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate}
+                        disabled={
+                          tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate
+                        }
                         multiline
                         maxRows={2}
                         value={
@@ -1259,7 +1266,11 @@ function TimeSheetTable({ user }) {
                       <TextField
                         multiline
                         maxRows={2}
-                        disabled={wednesdayColor ? "#7e57c2" : "" || wednesdayDt > currDate}
+                        disabled={
+                          wednesdayColor
+                            ? "#7e57c2"
+                            : "" || wednesdayDt > currDate
+                        }
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1314,7 +1325,11 @@ function TimeSheetTable({ user }) {
                       <TextField
                         multiline
                         maxRows={2}
-                        disabled={thursdayColor ? "#7e57c2" : "" || thursdayDt > currDate}
+                        disabled={
+                          thursdayColor
+                            ? "#7e57c2"
+                            : "" || thursdayDt > currDate
+                        }
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1369,7 +1384,9 @@ function TimeSheetTable({ user }) {
                       <TextField
                         multiline
                         maxRows={2}
-                        disabled={fridayColor ? "#7e57c2" : "" || fridayDt > currDate}
+                        disabled={
+                          fridayColor ? "#7e57c2" : "" || fridayDt > currDate
+                        }
                         value={
                           getDataOrNull(
                             element.timesheet_data,

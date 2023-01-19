@@ -22,8 +22,11 @@ import AssignLeave from "./Consolidated Timesheet/AssignLeave";
 import LeaveBalanceReport from "./Consolidated Timesheet/leavebalancereport";
 import LeaveBalanceEL from "./Consolidated Timesheet/leavebalanceEL";
 import ConvetEmployee from "./Consolidated Timesheet/convertemployee";
+import HRDiscussion from "./HRDiscussions/discussions";
 import { connect } from "react-redux";
 import PolicyService from "../mt/policy/policyservice.js";
+import HRDForm from "./HRDiscussions/AddDiscussion";
+import Detailpage from "./HRDiscussions/detailpage";
 import BirthdayList from "../lmt/EmployeeSearch/BirthdayList";
 
 const policyservice = new PolicyService();
@@ -80,6 +83,9 @@ function Mtapp({ user }) {
           userRole === "Technical Manager" ? (
             <>
               <Route path="confirmTrainee" element={<ConfirmTrainee />} />
+              <Route path="hrd" element={<HRDiscussion />} />
+              <Route path="add-hrd" element={<HRDForm />} />
+              <Route path="details/:pk" element={<Detailpage />} />
             </>
           ) : null}
           {userRole === "HR Admin" ||

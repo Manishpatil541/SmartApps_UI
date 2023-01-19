@@ -105,9 +105,13 @@ const HeaderMT = ({ logout, user }) => {
         command: () => navigate("/mt/users"),
       },
       {
-        label: "BirthDayList",
-        command: () => navigate("/mt/BirthDay"),
+        label: "Discussions",
+        command: () => navigate("/mt/hrd"),
       },
+      // {
+      //   label: "BirthDay List",
+      //   command: () => navigate("/mt/BirthDay"),
+      // },
       {
         label: "Profile",
         items: [
