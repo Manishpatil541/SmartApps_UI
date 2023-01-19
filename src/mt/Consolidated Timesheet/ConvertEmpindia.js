@@ -85,17 +85,16 @@ function ConvertEmpindia() {
                 console.error(err);
             });
     }
-  
+
     const filterdLocation = options.work_zone.choices.filter((location) => location.value !== "India")
-    console.log('filterdLocation',filterdLocation)
-    const namesFilter = empolyeNames.filter((name) => name.employee_type === "Permanent" && name.work_zone===formik.values.branch)
-    // console.log('namesFilter',namesFilter)
+    const namesFilter = empolyeNames.filter((name) => name.employee_type === "Permanent" && name.work_zone === formik.values.branch)
+
 
     const names = namesFilter.map((d) => {
         return { label: d.username, id: d.id }
     })
     const type = options.employee_type.choices.filter((j) => j.value === 'Permanent')
-    
+
     return (
         <div>
             <Grid
@@ -128,7 +127,7 @@ function ConvertEmpindia() {
                         onBlur={formik.handleBlur}
                         onChange={(event, value) => setSeletedEmployee(value)}
                         sx={{ width: 300, position: "relative", top: "20px" }}
-                        renderInput={(params) => <TextField   {...params} label="Search Employee"/>}
+                        renderInput={(params) => <TextField   {...params} label="Search Employee" />}
                     />
                 </Grid>
 
@@ -152,7 +151,7 @@ function ConvertEmpindia() {
                 <Grid item sx={{ mt: 2, minWidth: 300 }} >
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DesktopDatePicker label="Joining Date"
-                           
+
                             value={formik.values.joining_date}
                             onBlur={formik.handleBlur}
                             onChange={(value) =>
