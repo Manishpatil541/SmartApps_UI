@@ -338,12 +338,8 @@ function Addholiday({ user }) {
 
 
               <FormGroup>
-<<<<<<< Updated upstream
                 <FormControlLabel control={<Checkbox onClick={handleChange1} />}
                   label="Select to view clients" sx={{ color: 'black', position: 'relative', top: '20px' }} />
-=======
-                <FormControlLabel control={<Checkbox defaultChecked  />} label="Select to view clients" sx={{ color: 'black', }} />
->>>>>>> Stashed changes
               </FormGroup>
               {checked &&
                 <Box sx={{
