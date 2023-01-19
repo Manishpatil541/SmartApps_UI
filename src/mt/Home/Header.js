@@ -54,7 +54,7 @@ const HeaderMT = ({ logout, user }) => {
         ],
       },
       {
-        label: " Consolidated Timesheet",
+        label: " ConsolidatedTimesheet",
         command: () => navigate("/mt/consolidated"),
       },
       {
@@ -62,36 +62,36 @@ const HeaderMT = ({ logout, user }) => {
         command: () => navigate("/mt/addholiday"),
       },
       {
-        label: "Convert Employee",
+        label: "ConvertEmployee",
         command: () => navigate("/mt/convetEmployee/"),
       },
       {
-        label: "Leaves Details",
+        label: "LeavesDetails",
         items: [
           {
-            label: "Leave Balance Details ",
+            label: "LeaveBalanceDetails ",
             command: () => navigate("/mt/leavebalancereport"),
           },
           {
-            label: "Assign leave ",
+            label: "Assignleave ",
             command: () => navigate("/mt/assignleave"),
           },
         ],
       },
       {
-        label: "Confirm Trainee ",
+        label: "ConfirmTrainee ",
         command: () => navigate("/mt/confirmTrainee"),
       },
       {
-        label: "TimeSheet Settings ",
+        label: "TimeSheetSettings ",
         command: () => navigate("/mt/timesheetsettings"),
       },
       {
-        label: "Pay Slip",
+        label: "PaySlip",
         command: () => navigate("/mt/payslip"),
       },
       {
-        label: "PaySlip UploadTemplate",
+        label: "PaySlipUploadTemplate",
         command: () => navigate("/mt/import"),
       },
 
@@ -101,11 +101,11 @@ const HeaderMT = ({ logout, user }) => {
       },
 
       {
-        label: "Add User",
+        label: "AddUser",
         command: () => navigate("/mt/users"),
       },
       {
-        label: "BirthDay List",
+        label: "BirthDayList",
         command: () => navigate("/mt/BirthDay"),
       },
       {
