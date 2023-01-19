@@ -40,8 +40,13 @@ function Addholiday({ user }) {
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+  const [checked, setChecked] = React.useState(false);
+
   const toast = useContext(ToastContext);
 
+  const handleChange1 = () => {
+    setChecked(value=>!value)
+  };
   const getProfile = useCallback(() => {
     if (user) {
       addholidayservice
@@ -52,7 +57,7 @@ function Addholiday({ user }) {
   }, [user]);
 
   let userRole = profileDetail.role;
-
+console.log(checked)
   useEffect(() => {
     getProfile();
   }, [getProfile]);
@@ -229,7 +234,7 @@ function Addholiday({ user }) {
     },
     customColumn,
   ];
-
+console.log(checked)
   return (
     <div>
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
@@ -332,28 +337,25 @@ function Addholiday({ user }) {
                 {formik.errors.location}</p> : null}
 
               <FormGroup>
-                <FormControlLabel control={<Checkbox defaultChecked onClick={} />} label="Select to view clients" sx={{ color: 'black', }} />
+                <FormControlLabel control={<Checkbox onClick={handleChange1} />}
+                  label="Select to view clients" sx={{ color: 'black', }} />
               </FormGroup>
-
-              <Box sx={{
-                maxWidth: 200,
-                '& legend': { display: 'none' }, '& fieldset': { top: 0 }
-              }}>
-                <FormControl fullWidth>
-                  {/* <InputLabel id="demo-simple-select-label">Age</InputLabel> */}
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                  // value={age}
-                  // label="Age"
-                  // onChange={handleChange}
-                  >
-                    <MenuItem value={10}>Ten</MenuItem>
-                    <MenuItem value={20}>Twenty</MenuItem>
-                    <MenuItem value={30}>Thirty</MenuItem>
-                  </Select>
-                </FormControl>
-              </Box>
+              {checked &&
+                <Box sx={{
+                  maxWidth: 200,
+                  '& legend': { display: 'none' }, '& fieldset': { top: 0 }
+                }}>
+                  <FormControl fullWidth sx={{}}>
+                    <Select
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                    >
+                      <MenuItem value={10}>Ten</MenuItem>
+                      <MenuItem value={20}>Twenty</MenuItem>
+                      <MenuItem value={30}>Thirty</MenuItem>
+                    </Select>
+                  </FormControl>
+                </Box>}
 
               <div>
                 <Grid
