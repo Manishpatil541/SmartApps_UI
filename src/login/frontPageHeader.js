@@ -23,15 +23,17 @@ import imgs from '../assets/7.JPG'
 import imgs1 from '../assets/8.JPG'
 import people from '../lmt/EmployeeSearch/data'
 import { Chip } from "@mui/material";
+import FrontpageService from "./frontpageservice";
 
 const policyservice = new PolicyService();
+const FrontpageServicess = new FrontpageService();
 function Header({ logout, isAuthenticated, user }) {
   const navigate = useNavigate();
   const [profileImage, setProfileImage] = useState(null);
   const [profileDetail, setProfileDetail] = useState({});
   const [birthdaydate, setBirthdayDate] = useState([]);
   const [index1, setIndex] = React.useState(0);
-
+  const [anniversary, setAnniversary] = useState([]);
   useEffect(() => {
     if (user) {
       axios
@@ -41,6 +43,12 @@ function Header({ logout, isAuthenticated, user }) {
     }
   }, [user]);
 
+  useEffect(() => {
+    FrontpageServicess.getAnniversary("/api/anniversary/")
+      .then((res) => setAnniversary(res))
+      .catch((err) => console.log(err))
+  }, [])
+  console.log(anniversary, 's');
   const getProfile = useCallback(() => {
     if (user) {
       policyservice
@@ -64,7 +72,7 @@ function Header({ logout, isAuthenticated, user }) {
     getProfile();
   }, [getProfile]);
 
- 
+
 
   let userRole = profileDetail.role;
 
@@ -139,7 +147,7 @@ function Header({ logout, isAuthenticated, user }) {
       {
         label: "Leave Management System",
         command: () => navigate("/lmt/createLeaves"),
-        
+
       },
       {
         label: "Miscellaneous Tools",
@@ -261,7 +269,7 @@ function Header({ logout, isAuthenticated, user }) {
     x[index - 1].style.display = "block";
     setTimeout(change, 4000);
   }
-  
+
   const delay = 1500;
 
   useEffect(() => {
@@ -339,7 +347,10 @@ function Header({ logout, isAuthenticated, user }) {
         </Paper>
         <Paper sx={{ overflowY: 'scroll', backgroundColor: '' }}>
           <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Announcements </h3>
-
+          
+            {anniversary.map((data)=>(
+              <div>{data.username}</div>
+            ))}
         </Paper>
 
       </Box>
@@ -362,7 +373,7 @@ function Header({ logout, isAuthenticated, user }) {
               className="slide"
               key={index}
             // style={{ backgroundColor }}
-            ><img src={backgroundColor.image} width='400px' height='300px'  /></div>
+            ><img src={backgroundColor.image} width='400px' height='300px' /></div>
           ))}
         </div>
 

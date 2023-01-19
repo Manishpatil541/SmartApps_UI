@@ -54,7 +54,6 @@ a:focus {
     width: 100%;
     display: flex;
     justify-content: flex-end;
-    
   }
 }
 
@@ -94,8 +93,8 @@ a:focus {
 
 .nav-bar .p-menuitem-active > .p-menuitem-link,
 .p-menuitem-link:hover {
-  background: rgba(11, 222, 81, 0.943) !important;
-  background-color: rgb(11, 222, 81, 0.943) !important;
+  background: rgb(4, 59, 210) !important;
+  background-color: rgb(4, 59, 210) !important;
 }
 
 .nav-bar-link {
@@ -129,6 +128,4 @@ a:focus {
     display: flex;
     justify-content: space-between;
   }
-  
 }
-

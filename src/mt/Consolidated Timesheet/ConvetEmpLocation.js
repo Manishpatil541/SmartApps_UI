@@ -14,6 +14,15 @@ import * as Yup from "yup";
 const service = new HRService();
 const EmployeeSearchservice = new EmployeeSearchService();
 function ConvetEmployeeLocation() {
+    const [empolyeNames, setEmpolyeNames] = useState([]);
+    const [selectedEmployee, setSeletedEmployee] = useState(null);
+    const toast = useContext(ToastContext);
+    const [options, setOptions] = useState({
+        username: { choices: [] },
+        work_zone: { choices: [] },
+        employee_type: { choices: [] },
+    });
+
 
     const formik = useFormik({
         initialValues: {
@@ -54,18 +63,7 @@ function ConvetEmployeeLocation() {
         }),
     });
 
-    const [empolyeNames, setEmpolyeNames] = useState([]);
-    const [selectedEmployee, setSeletedEmployee] = useState(null);
-    const toast = useContext(ToastContext);
-    const [options, setOptions] = useState({
-        username: { choices: [] },
-        work_zone: { choices: [] },
-        employee_type: { choices: [] },
-    });
-
-
-
-    function getList() {
+   function getList() {
         EmployeeSearchservice.getProfile()
             .then(res => setEmpolyeNames(res))
             .catch(err => console.error(err));
@@ -83,8 +81,6 @@ function ConvetEmployeeLocation() {
         getOptions();
         getList();
     }, []);
-
-
 
     const namesFilter = empolyeNames.filter((d) => d.employee_type === "Permanent")
     const filterdLocation = options.work_zone.choices.filter((d) => d.value !== "India")
