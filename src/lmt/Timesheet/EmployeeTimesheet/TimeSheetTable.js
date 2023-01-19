@@ -337,7 +337,6 @@ function TimeSheetTable({ user }) {
     return null;
   };
 
-  console.log(getDataOrNull())
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -350,13 +349,7 @@ function TimeSheetTable({ user }) {
     },
   };
 
-  const TorF = () => {
-    if (formValues.length < 0) {
-      return "true"
-    } else {
-      return "false"
-    }
-  }
+  let lent = formValues.map((dt) => dt.timesheet_data.length);
 
 
   let mondayColor,
@@ -1121,7 +1114,7 @@ function TimeSheetTable({ user }) {
                       <TextField
                         // label=" Hrs "
                         placeholder="0"
-                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
                         size="small"
                         disabled={mondayColor ? "#7e57c2" : "" || mondayDt > currDate}
                         sx={{
@@ -1179,7 +1172,7 @@ function TimeSheetTable({ user }) {
                         disabled={tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate}
                         // label="hrs"
                         placeholder="0"
-                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1233,7 +1226,7 @@ function TimeSheetTable({ user }) {
                         size="small"
                         // label="hrs"
                         placeholder="0"
-                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
                         disabled={wednesdayColor ? "#7e57c2" : "" || wednesdayDt > currDate}
                         value={
                           getDataOrNull(
@@ -1305,7 +1298,7 @@ function TimeSheetTable({ user }) {
                         disabled={thursdayColor ? "#7e57c2" : "" || thursdayDt > currDate}
                         // label="hrs"
                         placeholder="0"
-                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
                         sx={{
                           width: "50px",
                           backgroundColor: thursdayColor,
@@ -1344,7 +1337,7 @@ function TimeSheetTable({ user }) {
                         disabled={fridayColor ? "#7e57c2" : "" || fridayDt > currDate}
                         // label="hrs"
                         placeholder="0"
-                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1398,7 +1391,7 @@ function TimeSheetTable({ user }) {
                         size="small"
                         // label="hrs"
                         placeholder="0"
-                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
                         disabled={saturdayDt > currDate}
                         value={
                           getDataOrNull(
@@ -1452,7 +1445,7 @@ function TimeSheetTable({ user }) {
                         size="small"
                         // label="hrs"
                         placeholder="0"
-                        inputProps={disableSendForApproval ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
                         disabled={sundayDt > currDate}
                         value={
                           getDataOrNull(
