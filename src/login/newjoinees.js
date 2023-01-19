@@ -23,7 +23,7 @@ function Newjoinees() {
 
         <div>
             {name.map((person, index) => {
-                const { avatar, department, work_zone, username, employee_id } = person;
+                const { avatar, department, work_zone, username, employee_id, designation_name } = person;
                 return (
                     <>
                         <Grid
@@ -33,11 +33,12 @@ function Newjoinees() {
                             alignItems="center"
                         >
                             {index % 2 !== 0 && <marquee direction="left"  >
-                                <Paper sx={{ width: '350px', textAlign: '', backgroundColor: '#CCF4F2' }} elevation={4}>
+                                <Paper sx={{ width: 'auto', height: '120px', backgroundColor: '#CCF4F2' }} elevation={4}>
                                     <img src={avatar} width="100px" height="100px" />
-                                    <b style={{ position: "relative", left: "20px", bottom: '25px' }}>Name :- {username}</b>
-                                    <b style={{ position: "relative", right: '78px' }}>Department :- {department}</b>
-                                    <b style={{ position: "relative", right: '280px', top: '25px' }}>Location :- {work_zone}</b>
+                                    <div style={{ position: "relative", bottom: "80px", left: "40px" }}>
+                                        <p style={{ textAlign: "center" }}><b>Name :- {username}</b></p>
+                                        <p style={{ textAlign: "center" }}><b>Designation :- {designation_name}</b></p >
+                                    </div>
                                 </Paper>
                             </marquee>}
                         </Grid>
@@ -47,14 +48,16 @@ function Newjoinees() {
                             justifyContent="center"
                             alignItems="center"
                         >
-                        {index % 2 == 0 && <marquee direction="right" >
-                            <Paper sx={{ width: '350px', textAlign: '', backgroundColor: '#CCF4F2' }} elevation={4}>
-                                <img src={avatar} width="100px" height="100px"/>
-                                <b style={{ position: "relative", left: "20px",bottom:'25px' }}>Name :- {username}</b>
-                                <b style={{ position: "relative",right:'106px' }}>Department :- {department}</b>
-                                <b style={{ position: "relative", right:'305px',top:'25px'  }}>Location :- {work_zone}</b>
-                            </Paper>
-                        </marquee>}
+                            {index % 2 == 0 && <marquee direction="right" >
+                                <Paper sx={{ width: 'auto', height: '120px', backgroundColor: '#CCF4F2' }} elevation={4}>
+                                    <img src={avatar} width="100px" height="100px" />
+                                    <div style={{ position: "relative", bottom: "80px", left: "40px" }}>
+                                        <p style={{ textAlign: "center" }}><b>Name :-  {username}</b> </p>
+                                        <p style={{ textAlign: "center" }}><b>Designation :- {designation_name}</b></p >
+
+                                    </div>
+                                </Paper>
+                            </marquee>}
                         </Grid>
                     </>
 
