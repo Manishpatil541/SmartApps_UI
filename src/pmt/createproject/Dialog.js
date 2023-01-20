@@ -1,4 +1,4 @@
-import  React, {useContext} from 'react';
+import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
 import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
@@ -518,6 +518,15 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
                   renderInput={(params) => <TextField {...params} />}
                 />
               </LocalizationProvider>
+               {/* <TextField
+                id="datetime-local"
+                label="Start Date&Time"
+                type="datetime-local"
+                onChange={handleChange1}
+                InputLabelProps={{
+                  shrink: true,
+                }}
+              /> */}
             </Stack>
             <Stack spacing={1} marginBottom={2}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -529,9 +538,17 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
                   renderInput={(params) => <TextField {...params} />}
                 />
               </LocalizationProvider>
+              {/* <TextField
+                id="datetime-local"
+                label="End Date&Time"
+                type="datetime-local"
+                onChange={handleChange2}
+                InputLabelProps={{
+                  shrink: true,
+                }}
+              /> */}
             </Stack>
           </Box>
-
         </DialogContent>
         <DialogActions>
           <Button autoFocus onClick={handleClickClose} >
@@ -556,7 +573,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         <DialogContent dividers>
           <FormControl sx={{ m: 1, minWidth: 320 }}>
             <Typography style={{ paddingTop: 12 }}
-              gutterbottom =" true" variant="h7" align="left">
+              gutterbottom=" true" variant="h7" align="left">
               Project Type
             </Typography>
             <TextField
@@ -591,7 +608,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         <DialogContent dividers>
           <FormControl sx={{ m: 1, minWidth: 320 }}>
             <Typography style={{ paddingTop: 12 }}
-              gutterbottom =" true" variant="h7" align="left">
+              gutterbottom=" true" variant="h7" align="left">
               Add Location
             </Typography>
             <TextField
@@ -627,7 +644,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         <DialogContent dividers>
           <FormControl sx={{ m: 1, minWidth: 320 }}>
             <Typography style={{ paddingTop: 12 }}
-              gutterbottom =" true" variant="h7" align="left">
+              gutterbottom=" true" variant="h7" align="left">
               Add Tool
             </Typography>
             <TextField
