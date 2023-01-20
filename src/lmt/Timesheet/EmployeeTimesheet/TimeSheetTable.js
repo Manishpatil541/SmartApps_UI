@@ -664,7 +664,7 @@ function TimeSheetTable({ user }) {
           .putTimesheet(data.id, data)
           .then((res) => {
             getTimesheet();
-            toast.showSuccess("TimeSheet Applied   Succssfully !!!!");
+            toast.showSuccess("TimeSheet Saved  Succssfully !!!!");
           })
           .catch((err) => {
             console.error(err);
@@ -675,7 +675,7 @@ function TimeSheetTable({ user }) {
           .then((res) => {
             getTimesheet();
             setTimeSheetData(res);
-            toast.showSuccess("TimeSheet Applied   Succssfully !!!!");
+            toast.showSuccess("TimeSheet Saved  Succssfully !!!!");
           })
           .catch((err) => {
             console.error(err);
