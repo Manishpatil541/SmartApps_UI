@@ -66,4 +66,4 @@ function Newjoinees() {
     )
 }
 
-export default Newjoinees
+export default React.memo(Newjoinees)

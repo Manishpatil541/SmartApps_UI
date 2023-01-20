@@ -396,8 +396,9 @@ function Header({ logout, isAuthenticated, user }) {
 }
 
 const mapStateToProps = (state) => ({
+  
   isAuthenticated: state.isAuthenticated,
   user: state.user,
 });
 
-export default connect(mapStateToProps, { logout })(Header);
+export default connect(mapStateToProps ,{ logout })(Header);

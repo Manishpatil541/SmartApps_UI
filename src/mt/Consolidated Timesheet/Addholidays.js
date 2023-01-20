@@ -45,7 +45,8 @@ function Addholiday({ user }) {
   const toast = useContext(ToastContext);
 
   const handleChange1 = () => {
-    setChecked(value => !value)
+    // setChecked(value => !value)
+    setChecked(!checked)
   };
   const getProfile = useCallback(() => {
     if (user) {
@@ -57,7 +58,7 @@ function Addholiday({ user }) {
   }, [user]);
 
   let userRole = profileDetail.role;
-  console.log(checked)
+  console.log('userRole', userRole)
   useEffect(() => {
     getProfile();
   }, [getProfile]);
@@ -65,7 +66,7 @@ function Addholiday({ user }) {
   useEffect(() => {
     getList();
   }, []);
-  
+
   function getList() {
     addholidayservice
       .getHolidayDetails("api/holiday/")
@@ -161,30 +162,10 @@ function Addholiday({ user }) {
       index: index + 1,
     };
   });
-
-  const customColumn = (userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin") ? (
-    {
-      field: "delete",
-      width: 240,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-
-        <strong className={classes.tablehead}>
-          {'Action'}
-        </strong>
-      ),
-      renderCell: (p) => {
-
-        const id = p.row.id
-        if (p) {
-          return <Button variant="contained" color="error" onClick={() => deleteRow(id)}>DELETE</Button>
-        }
-      }
-    }
-  ) : ""
-  const columns = [
+let columns;
+ if(userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin")  
+ {
+  columns = [
     {
       field: "index",
       width: 180,
@@ -233,9 +214,82 @@ function Addholiday({ user }) {
         </strong>
       ),
     },
-    customColumn,
-  ];
-  console.log(checked)
+    {
+      field: "delete",
+      width: 240,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+
+        <strong className={classes.tablehead}>
+          {'Action'}
+        </strong>
+      ),
+      renderCell: (p) => {
+
+        const id = p.row.id
+        if (p) {
+          return <Button variant="contained" color="error" onClick={() => deleteRow(id)}>DELETE</Button>
+        }
+      }
+    }
+  ]
+ }
+ else
+ {
+  columns = [
+    {
+      field: "index",
+      width: 250,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>
+          {'Sl.No '}
+        </strong>
+      ),
+    },
+    {
+      field: "holiday",
+      width: 300,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>
+          {'Holiday Name '}
+        </strong>
+      ),
+    },
+    {
+      field: "date",
+      width: 300,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>
+          {'Date'}
+        </strong>
+      ),
+    },
+    {
+      field: "location",
+      width: 300,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>
+          {'Location'}
+        </strong>
+      ),
+    },
+  ]
+ }
+
   return (
     <div>
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
@@ -409,6 +463,7 @@ function Addholiday({ user }) {
             rowsPerPageOptions={[10]}
             components={{ Toolbar: GridToolbar }}
             disableDensitySelector
+
           />
         </Box>
       </Grid>
