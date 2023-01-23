@@ -347,7 +347,7 @@ function Header({ logout, isAuthenticated, user }) {
 
             {anniversary.map((person, index) => (
               <div style={{}}>
-                <p style={{ textAlign: "center" }}> <b>{person.username} </b> have made this year an absolute success with your hard work and dedication. Thank you! &#127775; </p>
+                <p style={{ textAlign: "center" }}> <b>{person.username} </b> have made this year an absolute success with your hard work and dedication. Thank you! &#127775;  </p>
               <p style={{textAlign:"center"}}>___________________</p>
               </div>
             ))}

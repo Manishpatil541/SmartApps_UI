@@ -379,6 +379,7 @@ function TimeSheetTable({ user }) {
       {
         if (
           dayName === "Monday" &&
+          Leavedetail.leave === "Fullday_Leave" &&
           Leavedetail.leave_status === "Approved" &&
           Leavedetail.from_date === mondayDt
         ) {
@@ -386,6 +387,7 @@ function TimeSheetTable({ user }) {
         }
         if (
           dayName === "Monday" &&
+          Leavedetail.leave === "Fullday_Leave" &&
           Leavedetail.leave_status === "Requested" &&
           Leavedetail.from_date === mondayDt
         ) {
@@ -428,6 +430,7 @@ function TimeSheetTable({ user }) {
 
       if (
         dayName === "Tuesday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Approved" &&
         Leavedetail.from_date === tuesdayDt
       ) {
@@ -435,6 +438,7 @@ function TimeSheetTable({ user }) {
       }
       if (
         dayName === "Tuesday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Requested" &&
         Leavedetail.from_date === tuesdayDt
       ) {
@@ -481,6 +485,7 @@ function TimeSheetTable({ user }) {
 
       if (
         dayName === "Wednesday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Approved" &&
         Leavedetail.from_date === wednesdayDt
       ) {
@@ -488,6 +493,7 @@ function TimeSheetTable({ user }) {
       }
       if (
         dayName === "Wednesday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Requested" &&
         Leavedetail.from_date === wednesdayDt
       ) {
@@ -531,6 +537,7 @@ function TimeSheetTable({ user }) {
 
       if (
         dayName === "Thursday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Approved" &&
         Leavedetail.from_date === thursdayDt
       ) {
@@ -538,6 +545,7 @@ function TimeSheetTable({ user }) {
       }
       if (
         dayName === "Thursday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Requested" &&
         Leavedetail.from_date === thursdayDt
       ) {
@@ -582,6 +590,7 @@ function TimeSheetTable({ user }) {
 
       if (
         dayName === "Friday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Approved" &&
         Leavedetail.from_date === fridayDt
       ) {
@@ -589,6 +598,7 @@ function TimeSheetTable({ user }) {
       }
       if (
         dayName === "Friday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Requested" &&
         Leavedetail.from_date === fridayDt
       ) {
