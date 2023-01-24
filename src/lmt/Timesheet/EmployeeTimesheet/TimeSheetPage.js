@@ -49,21 +49,14 @@ const Timesheet = ({ user }) => {
 
   return (
     <>
-      <Box sx={{ width: "100%", margin:"2%",  paddingRight:"2%"  }}>
-        <Box sx={{ paddingBottom:"8px" }}>
-          {/* <Tabs
-            value={value}
-            aria-label="basic tabs example"
-          >
-            <Tab
-              label={user.username + name}
-            />
-          </Tabs> */}
-       <ColorBox/>
+      <Box sx={{ width: "100%", margin: "2%", paddingRight: "1%" }}>
+        <Box sx={{ paddingBottom: "8px" }}>
+
+          <ColorBox />
         </Box>
-      
-          <TimeSheetTable />
-        
+
+        <TimeSheetTable />
+
       </Box>
     </>
   );

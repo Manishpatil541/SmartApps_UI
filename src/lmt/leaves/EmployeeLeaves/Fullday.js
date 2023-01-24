@@ -74,9 +74,7 @@ function Fullday({ refresh, user }) {
     leave_type: { choices: [] },
   });
 
-   
 
-  
 
   const formik = useFormik({
     initialValues: {
@@ -154,6 +152,7 @@ function Fullday({ refresh, user }) {
 
 
 
+
   const getOptions = () => {
     leaveService
       .getLeaveOptions()
@@ -199,6 +198,29 @@ function Fullday({ refresh, user }) {
   function disableWeekends(date) {
     let formatedDate = moment(date).format("YYYY-MM-DD")
     return date.getDay() === 0 || date.getDay() === 6 || holidayDate.some(d => formatedDate === d);
+  }
+
+  const date = new Date(user && user.date_of_joining);
+  date.setMonth(date.getMonth() + 3);
+  const date_of_joining = moment(date).format("YYYY-MM-DD");
+  const today = new Date();
+  const newDates = moment(today).format("YYYY-MM-DD");
+  let filterdLocation;
+  if (user && user.employee_type === "Trainee") {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave")
+  }
+  if (user && user.employee_type === "Trainee" && date_of_joining === newDates) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave")
+  }
+  if (user && user.employee_type === "Trainee" && date_of_joining !== newDates) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "LOP")
+  }
+
+  if (user && user.employee_type === "Permanent" && date_of_joining === newDates) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Optional Leave")
+  }
+  if (user && user.employee_type === "Permanent" && date_of_joining !== newDates) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "LOP")
   }
 
   return (
@@ -259,7 +281,7 @@ function Fullday({ refresh, user }) {
               value={formik.values.type}
               onChange={formik.handleChange}
             >
-              {options.leave_type.choices.map((name) => (
+              {user && filterdLocation.map((name) => (
                 <MenuItem key={name.value} value={name.value}  >
                   {name.display_name}
                 </MenuItem>

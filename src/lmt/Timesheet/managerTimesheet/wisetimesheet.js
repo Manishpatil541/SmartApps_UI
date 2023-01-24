@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import styles from "../ManagerTimsheet.module.css";
+import styles from "../ManagerTimsheet.module.css"
 import Requestedtimesheet from "./requestedtimesheet";
 import ColorBox from "../EmployeeTimesheet/ColorBox";
 import LeaveService from "../ManagerServicePage";
@@ -12,50 +12,40 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import {
-  Button,
-  TextField,
-  Box,
-  Checkbox,
-  Typography,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
-} from "@mui/material";
-import { Stack } from "@mui/system";
+import { Button, TextField, Box, Checkbox } from "@mui/material";
 import { connect } from "react-redux";
-const initialValues = {
-  employee: "",
-};
+
+
 function Wisetimesheet({ user }) {
+
   const leaveService = new LeaveService();
   const [applyTimeSheet, setApplyTimeSheet] = useState([]);
   const [visible, setVisible] = useState(false);
-  const [selectedData, setData] = useState([]);
+  const [id, setId] = useState([]);
+  const [selectedData, setData] = useState([])
   const [status, setStatus] = useState(" ");
-  const [Leavedetails, setLeaveDetails] = React.useState([]);
-  const [compoffdetails, setCompoffDetails] = React.useState([]);
-  const [holidaysData, setHolidaysData] = React.useState([]);
   const [managerComment, setManagerComment] = useState([]);
-  const [formValues, setFormValues] = useState(initialValues);
+  const [Leavedetails, setLeaveDetails] = useState([]);
+  const [compoffdetails, setCompoffDetails] = useState([]);
+  const [holidaysData, setHolidaysData] = useState([]);
+  const [finalData, setFinalData] = useState([]);
   const toast = useContext(ToastContext);
 
-  let filteredData = applyTimeSheet.filter(
-    (data) => data.approval_status === "Requested"
-  );
-
+  // let filteredData = applyTimeSheet.filter(
+  //   (data) => data.approval_status === "Requested"
+  // );
 
   const getTimesheet = () => {
+
     if (user.role === "CEO" || user.role === "HR Admin") {
-      leaveService
+      user && leaveService
         .getTimesheet(
           `api/timesheet/Apply_Timesheet/`
         )
         .then((data) => setApplyTimeSheet(data));
     }
     else {
-      leaveService
+      user && leaveService
         .getTimesheet(
           `api/timesheet/Apply_Timesheet/?employee_name__reports_to=${user.id}`
         )
@@ -66,16 +56,10 @@ function Wisetimesheet({ user }) {
   useEffect(() => {
     getTimesheet();
   }, []);
-  let monday,
-    monday1,
-    monday2,
-    monday3,
-    monday4,
-    monday5,
-    monday6,
-    monday7,
-    monday8,
-    monday9;
+
+
+  let monday, monday1, monday2, monday3, monday4, monday5, monday6, monday7, monday8, monday9;
+
   const today = new Date();
 
   const first = today.getDate() - today.getDay() + 1;
@@ -118,19 +102,21 @@ function Wisetimesheet({ user }) {
   monday9 = new Date(today.setDate(first9));
   const mondayConverted9 = moment(monday9).format("YYYY-MM-DD");
 
-  let uniqueid = [...new Set(applyTimeSheet.map((item) => item.employee_id))];
-  uniqueid = uniqueid.sort((a, b) => a - b);
+
+  let uniqueid = [...new Set(applyTimeSheet.map(item => item.employee_id))];
+  uniqueid = uniqueid.sort((a, b) => a - b)
+
 
   let getHours = [];
-
-
-  const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
+     
+ const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     const getDay = (datestring) => {
       let d = new Date(datestring);
       let dayName = d.toString().split(" ")[0];
       return dayName;
     };
     let found = data.find((d) => getDay(d[searchKey]) === searchValue);
+
     if (found) {
       return found[getKey];
     }
@@ -144,13 +130,21 @@ function Wisetimesheet({ user }) {
     } else {
       selectedData.splice(index, 1);
     }
+
   }
+
+  const handleChange = (event) => {
+    setStatus(event.target.value);
+  };
+
+
+  let dt = applyTimeSheet.filter((value) => value.employee_id === visible);
+
+
+
   const handleChangeManagerComment = (value, index) => {
     managerComment[index] = value;
     setManagerComment(managerComment);
-  };
-  const handleChange = (event) => {
-    setStatus(event.target.value);
   };
   const handleSubmit = () => {
     selectedData.map((data) => {
@@ -160,16 +154,13 @@ function Wisetimesheet({ user }) {
         .putTimesheetData(data.id, data)
         .then((res) => {
           getTimesheet();
-          toast.showSuccess("Approved");
+          toast.showSuccess("Approved")
         })
         .catch((err) => {
-          console.log(err);
         });
     });
   };
-  const finalData = filteredData.filter(
-    (value) => value.employee_id === visible
-  );
+
   const handleSubmitReject = () => {
     selectedData.map((data, index) => {
       data = {
@@ -194,6 +185,7 @@ function Wisetimesheet({ user }) {
     const oneDayInMs = 86400 * 1000;
     return new Date(Date.parse(date) + n * oneDayInMs);
   };
+
 
   React.useEffect(() => {
     leaveService
@@ -253,10 +245,7 @@ function Wisetimesheet({ user }) {
           if (dayName === "Monday" && Leavedetail.leave_status === "Approved") {
             mondayColor = "#ffee58";
           }
-          if (
-            dayName === "Monday" &&
-            Leavedetail.leave_status === "Requested"
-          ) {
+          if (dayName === "Monday" && Leavedetail.leave_status === "Requested") {
             mondayColor = "#ffb74d";
           } else if (
             Leavedetail.level1_compoffc_status === "Requested" &&
@@ -375,12 +364,27 @@ function Wisetimesheet({ user }) {
     }
     return "";
   };
-  const handleFormValues = (e) => {
-    setFormValues({
-      ...formValues,
-      [e.target.name]: e.target.value,
-    });
+
+  const handleChangeCheck = (e) => {
+    const { name, checked } = e.target;
+
+    if (name === "allSelect") {
+      let tempUser = finalData.map((dt) => {
+        return { ...dt, isChecked: true };
+      });
+
+      setFinalData(tempUser);
+    } else {
+      let tempUser = finalData.map((dt) => {
+        return dt.id === Number(name) ? { ...dt, isChecked: checked } : dt;
+      });
+
+      setFinalData(tempUser);
+
+    }
   };
+
+
 
   const getEmpName = (id) => {
     let found = applyTimeSheet.find((d) => d.employee_id == id);
@@ -422,80 +426,83 @@ function Wisetimesheet({ user }) {
     }
 
   }
+
   return (
     <div>
+      <TableContainer
+        component={Paper}
+        style={{ marginTop: "80px" }}
+      >
+        <Table>
+          <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
+            <TableRow style={{ backgroundColor: "#4db6ac" }}>
+              <TableCell  >
+                <p className={styles.tablecell}> Employee ID</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>Employee Name</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted9}</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted8}</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted7}</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted6}</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted5}</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted4}</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted3}</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted2}</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted1}</p>
+              </TableCell>
+              <TableCell>
+                <p className={styles.tablecell}>{mondayConverted}</p>
+              </TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {uniqueid.map((id, index) => (
+              <TableRow
+                key={index}
+                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+              >
 
-      <>
-        <TableContainer component={Paper} style={{ marginTop: "80px" }}>
-          <Table>
-            <TableHead>
-              <TableRow style={{ backgroundColor: "#4db6ac" }}>
-                <TableCell>
-                  <p className={styles.tablecell}> Employee ID</p>
+                <TableCell align="left">
+                  <Button variant="outlined" onClick={() => setVisible(id)}>{id}</Button>
                 </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>Employee Name</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted9}</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted8}</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted7}</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted6}</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted5}</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted4}</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted3}</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted2}</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted1}</p>
-                </TableCell>
-                <TableCell>
-                  <p className={styles.tablecell}>{mondayConverted}</p>
-                </TableCell>
+                <TableCell align="center" >{getEmpName(id)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted9) }} >{getWeekHours(id, mondayConverted9)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted8) }} >{getWeekHours(id, mondayConverted8)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted7) }} >{getWeekHours(id, mondayConverted7)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted6) }} >{getWeekHours(id, mondayConverted6)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted5) }} >{getWeekHours(id, mondayConverted5)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted4) }} >{getWeekHours(id, mondayConverted4)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted3) }} >{getWeekHours(id, mondayConverted3)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted2) }} >{getWeekHours(id, mondayConverted2)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted1) }} >{getWeekHours(id, mondayConverted1)}</TableCell>
+                <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted9) }} >{getWeekHours(id, mondayConverted)}</TableCell>
               </TableRow>
-            </TableHead>
-            <TableBody>
-              {uniqueid.map((id, index) => (
-                <TableRow
-                  key={index}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
+            ))}
+          </TableBody>
 
-                  <TableCell align="left">
-                    <Button variant="outlined" onClick={() => setVisible(id)}>{id}</Button>
-                  </TableCell>
-                  <TableCell align="center" >{getEmpName(id)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted9) }} >{getWeekHours(id, mondayConverted9)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted8) }} >{getWeekHours(id, mondayConverted8)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted7) }} >{getWeekHours(id, mondayConverted7)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted6) }} >{getWeekHours(id, mondayConverted6)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted5) }} >{getWeekHours(id, mondayConverted5)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted4) }} >{getWeekHours(id, mondayConverted4)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted3) }} >{getWeekHours(id, mondayConverted3)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted2) }} >{getWeekHours(id, mondayConverted2)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted1) }} >{getWeekHours(id, mondayConverted1)}</TableCell>
-                  <TableCell align="center" sx={{ color: getCellColor(id, mondayConverted9) }} >{getWeekHours(id, mondayConverted)}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </>
-      {visible && (
+        </Table>
+      </TableContainer>
+      {
+        visible &&
         <div style={{ position: "relative", top: "60px" }}>
           <ColorBox />
           <TableContainer sx={{ marginTop: "10px" }} component={Paper}>
@@ -503,41 +510,32 @@ function Wisetimesheet({ user }) {
               <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
                 <TableRow style={{ backgroundColor: "#4db6ac" }}>
                   <TableCell className={styles.tableheadcell}>Select</TableCell>
-                  <TableCell className={styles.tableheadcell}>
-                    {" "}
-                    Employee ID{" "}
-                  </TableCell>
-                  <TableCell className={styles.tableheadcell}>
-                    {" "}
-                    Employee Name
-                  </TableCell>
-                  <TableCell className={styles.tableheadcell}>
-                    {" "}
-                    Week Start Date{" "}
-                  </TableCell>
-                  <TableCell className={styles.tableheadcell}>
-                    Status{" "}
-                  </TableCell>
+                  <TableCell className={styles.tableheadcell}> Employee ID </TableCell>
+                  <TableCell className={styles.tableheadcell}> Employee Name</TableCell>
+                  <TableCell className={styles.tableheadcell}> Week Start Date </TableCell>
+                  <TableCell className={styles.tableheadcell} >Status </TableCell>
                   <TableCell className={styles.tableheadcell}>Mon</TableCell>
                   <TableCell className={styles.tableheadcell}>Tue </TableCell>
                   <TableCell className={styles.tableheadcell}> Wed</TableCell>
                   <TableCell className={styles.tableheadcell}> Thu</TableCell>
-                  <TableCell className={styles.tableheadcell}>Fri </TableCell>
+                  <TableCell className={styles.tableheadcell} >Fri </TableCell>
                   <TableCell className={styles.tableheadcell}> Sat</TableCell>
-                  <TableCell className={styles.tableheadcell}>Sun </TableCell>
-                  <TableCell className={styles.tableheadcell}>
-                    Manager Comment{" "}
-                  </TableCell>
+                  <TableCell className={styles.tableheadcell} >Sun </TableCell>
+                  <TableCell className={styles.tableheadcell} >Manager Comment </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                {finalData.map((data, index) => (
+                {dt.map((data, index) => (
                   <TableRow
                     key={index}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
+
                     <TableCell component="th" scope="row">
-                      <Checkbox onClick={() => handleAddData(data)} />
+                      <Checkbox
+                        // disabled ={data.approval_status ?  "Requested"  : ""}
+                        disabled={(data.approval_status) == "Requested" ? false : true}
+                        onClick={() => handleAddData(data)} />
                     </TableCell>
                     <TableCell align="left">
                       <Box
@@ -894,7 +892,7 @@ function Wisetimesheet({ user }) {
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
                             input: { color: colour },
-                            backgroundColor: "#bdbdbd",
+                            backgroundColor: "#bdbdbd"
                           }}
                         />
                       </Box>
@@ -925,10 +923,24 @@ function Wisetimesheet({ user }) {
             </Table>
           </TableContainer>
 
-          <div style={{ justifyContent: "center" }}>
+          <div style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center ",
+            marginBottom: "20px"
+          }}>
+            <Button
+              sx={{ margin: "2%", marginLeft: "2%" }}
+              variant="contained"
+              name="allSelect"
+              onClick={handleChangeCheck}
+            >
+              Select All
+            </Button>
             <Button
               onClick={handleSubmit}
-              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              sx={{ margin: "2%", marginLeft: "2%" }}
               variant="contained"
               color="success"
             >
@@ -936,7 +948,7 @@ function Wisetimesheet({ user }) {
             </Button>
             <Button
               onClick={handleSubmitReject}
-              sx={{ marginTop: "3%", marginLeft: "45%" }}
+              sx={{ margin: "2%", marginLeft: "2%" }}
               variant="contained"
               color="error"
             >
@@ -944,8 +956,8 @@ function Wisetimesheet({ user }) {
             </Button>
           </div>
         </div>
-      )}
-    </div>
+      }
+    </div >
   );
 }
 
@@ -954,5 +966,5 @@ const mapStateToProps = (state) => {
     user: state.user,
   };
 };
-
 export default connect(mapStateToProps)(Wisetimesheet);
+ 

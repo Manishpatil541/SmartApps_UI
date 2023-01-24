@@ -45,6 +45,7 @@ function ClosedProjects() {
                     variant="h5"
                     id="tableTitle"
                     padding="10px"
+                    marginLeft="42%"
                 >
                     Pending Project 
                 </Typography>

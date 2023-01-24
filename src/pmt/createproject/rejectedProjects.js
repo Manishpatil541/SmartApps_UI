@@ -34,6 +34,7 @@ function RejectedProjects() {
                 variant="h5"
                 id="tableTitle"
                 padding="10px"
+                marginLeft="40%"
             >
                 Rejected Project
             </Typography>

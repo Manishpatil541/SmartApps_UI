@@ -212,6 +212,7 @@ function EditProject() {
                       labelId="demo-simple-select-label"
                       id="demo-simple-select"
                       label="Project Name"
+                      required
                       sx={{ width: "220px" }}
                       value={projectName}
                       onChange={(e) => setProjectName(e.target.value)}

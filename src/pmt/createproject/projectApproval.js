@@ -120,7 +120,7 @@ function ProjectApproval() {
             variant="h5"
             id="tableTitle"
             padding="5px"
-            marginLeft="1%"
+            marginLeft="38%"
           >
             Projects waiting for approval
           </Typography>

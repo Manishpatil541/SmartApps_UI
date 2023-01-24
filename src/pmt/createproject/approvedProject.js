@@ -51,7 +51,7 @@ function ProjectTable() {
                     variant="h5"
                     id="tableTitle"
                     padding="5px"
-                    marginLeft="25%"
+                    marginLeft="38%"    
                     // backgroundColor="aliceblue"
                      
                     borderRadius={"25px"}

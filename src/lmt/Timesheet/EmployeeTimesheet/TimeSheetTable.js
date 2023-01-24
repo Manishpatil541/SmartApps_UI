@@ -734,7 +734,7 @@ function TimeSheetTable({ user }) {
 
 
   return (
-    <Box style={{ width: "100%" }}>
+    <Box sx={{ width: "98%" }}>
       <div>
         {GetListOfWeeks().map((week) => (
           <Button
@@ -853,7 +853,7 @@ function TimeSheetTable({ user }) {
                   fontSize: "15px",
                 }}
               >
-                Friday {fridayDt}
+                Friday<br/> {fridayDt}
               </TableCell>
               <TableCell
                 align="center"
@@ -1520,6 +1520,7 @@ function TimeSheetTable({ user }) {
                         onClick={() => removeFormFields(index)}
                         href="#text-buttons"
                         color="error"
+                        hidden={index == 0}
                       >
                         <HighlightOffRoundedIcon />
                       </Button>
