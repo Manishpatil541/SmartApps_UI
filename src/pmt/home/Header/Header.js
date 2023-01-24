@@ -73,10 +73,20 @@ const Header = ({ }) => {
       label: "TimeSheet Activities",
       command: () => navigate("/pmt/timesheetactivity"),
     },
-    // {
-    //   label: "Employee Confirmation",
-    //   command: () => navigate("/pmt/employeeconfirmation"),
-    // },
+    {
+      label: "Employee Confirmation",
+      items: [
+        {
+          label: "Employee Confirmation",
+          command: () => navigate("/pmt/employeeconfirmation"),
+        },
+        {
+          label: "View Employee Confirmation Details",
+          command: () => navigate("/pmt/employeeconfirmationdetails"),
+        },
+      ],
+      
+    },
     {
       label: "Profile",
       items: [
