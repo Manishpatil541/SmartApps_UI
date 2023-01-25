@@ -216,7 +216,6 @@ function EditProject() {
 
   return (
     <div>
-<<<<<<< Updated upstream
        <div>
       <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
         Assign Roles
@@ -265,61 +264,6 @@ function EditProject() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     variant="outlined"
-=======
-
-      <div>
-        <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
-          Assign Roles
-        </Typography>
-        <Grid>
-          <Card style={{ maxWidth: 600, backgroundColor: "#f5f5f5", padding: "20px", margin: "0 auto" }}>
-            <CardContent>
-              <form  >
-                <Grid container spacing={1}>
-                  <Grid xs={12} sm={6} item>
-                    <Typography gutterbottom=" true" variant="h7" align="left">
-                      Project Name
-                    </Typography>
-                    <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
-                      <Select
-                        labelId="demo-simple-select-label"
-                        id="demo-simple-select"
-                        label="Project Name"
-                        name="project_name"
-                        sx={{ width: "220px" }}
-                        value={formik.values.project_name}
-                        onChange={formik.handleChange}
-                        // onChange={(e) => setProjectName(e.target.value)}
-                        input={<OutlinedInput label="Project Name" />}
-                        MenuProps={MenuProps}
-                      >
-                        {roleOptions && roleOptions.project_name.choices.map((name) => (
-                          <MenuItem
-                            key={name.value}
-                            value={name.value}
-                          >
-                            {name.display_name}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    </FormControl>
-                    {formik.touched.project_name && formik.errors.project_name ? <p style={{ color: "red" }}>
-                      {formik.errors.project_name}</p> : null}
-                  </Grid>
-                  <Grid xs={12} sm={6} style={{ paddingTop: 12 }} item>
-                    <Typography style={{ paddingTop: 12 }} gutterbottom=" true" variant="h7" align="left">
-                      Working location
-                    </Typography>
-                    <TextField
-                      sx={{ m: 1 }}
-                      placeholder="Working location"
-                      label=" Working location"
-                      name="working_location"
-                      value={formik.values.working_location}
-                      onChange={formik.handleChange}
-                      variant="outlined"
->>>>>>> Stashed changes
                     />
                     {formik.touched.working_location && formik.errors.working_location ? <p style={{ color: "red" }}>
                       {formik.errors.working_location}</p> : null}
