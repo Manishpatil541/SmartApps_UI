@@ -1,4 +1,4 @@
-import React, {useContext, useState} from 'react';
+import React, { useContext, useState } from 'react';
 import TextField from '@mui/material/TextField';
 import { OutlinedInput } from "@mui/material";
 import Grid from '@mui/material/Grid';
@@ -21,7 +21,8 @@ import {
 import { Table } from "react-bootstrap";
 import { TableContainer } from "@mui/material";
 import Paper from "@mui/material/Paper";
-
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 const projectService = new ProjectService();
 
@@ -74,169 +75,213 @@ function CreateProjectCode() {
     getData();
   }, []);
 
+  const formik = useFormik({
+    initialValues: {
+      project_name: "",
+      project_code: "",
+      comments: ""
+    },
+    onSubmit: ( values) => {
+      const data = {
+        project_name: formik.values.project_name,
+        project_code: formik.values.project_code,
+        comments: formik.values.comments
+      };
+      projectService
+        .postRoleDetails(data)
+        .then((_) => {
+          setProjectName("")
+          setProjectCode("");
+          setText("");
+          formik.resetForm();
+          toast.showSuccess("Data Added  Succssfully !!!!");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    },
+    validationSchema: Yup.object({
+      project_name: Yup.string().required("Project name is required"),
+      project_code: Yup.string().required("Project code is required"),
+      comments: Yup.string().required("Comments are required"),
+    }),
+  });
+
   const onSubmitHandle = () => {
-    const data = {
-      project_name: projectName,
-      project_code: projectCode,
-      comments: text
-    };
-    projectService
-      .postCreateProjectCode(data)
-      .then((_) => {
-        setProjectName("")
-        setProjectCode("");
-        setText("");
-        toast.showSuccess("Data Added  Succssfully !!!!");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  }
+    formik.handleSubmit()
+  };
+
+  // const onSubmitHandle = () => {
+  //   const data = {
+  //     project_name: projectName,
+  //     project_code: projectCode,
+  //     comments: text
+  //   };
+  //   projectService
+  //     .postCreateProjectCode(data)
+  //     .then((_) => {
+  //       setProjectName("")
+  //       setProjectCode("");
+  //       setText("");
+  //       toast.showSuccess("Data Added  Succssfully !!!!");
+  //     })
+  //     .catch((err) => {
+  //       console.error(err);
+  //     });
+  // }
 
   const deleteActivity = (id) => {
     projectService
-    .deleteProjectCode(id)
-    .then(( ) => {
-      toast.showError("Activity Deleted  Succssfully !!!!");
-      getData();
-    })
-   
+      .deleteProjectCode(id)
+      .then(() => {
+        toast.showError("Activity Deleted  Succssfully !!!!");
+        getData();
+      })
+
   };
 
   return (
     <div>
 
-   
-    <div>
-      <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
-        Create Project Code
-      </Typography>
-      <Grid>
-        
-        <Card style={{ maxWidth: 600, padding: "20px 5px", backgroundColor:"#f5f5f5", margin: "0 auto" }}>
-          <CardContent>
-            <form>
-              <Grid container spacing={1}>
-                <Grid xs={12} sm={6} item>
-                  <Typography gutterbottom =" true" variant="h7" align="left">
-                    Project Name
-                  </Typography>
-                  <FormControl sx={{ m: 1  }}>
-                    <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
-                    <Select
-                      labelId="demo-simple-select-label"
-                      id="demo-simple-select"
-                      label="Project Name"
-                      sx={{ width: "220px" }}
-                      value={projectName}
-                      onChange={(e) => setProjectName(e.target.value)}
-                      input={<OutlinedInput label="Location" />}
-                      MenuProps={MenuProps}
-                    >
-                      {options.project_name.choices.map((name) => (
-                        <MenuItem
-                          key={name.value}
-                          value={name.value}
-                        >
-                          {name.display_name}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                </Grid>
 
-                <Grid xs={12} sm={6} item>
-                  <Typography gutterbottom =" true" variant="h7" align="left">
-                    Project Code
-                  </Typography>
-                  <TextField
-                   sx={{ m: 1 }}
-                    placeholder="Project Code"
-                    label=" Project Code"
-                    value={projectCode}
-                    onChange={(e) => setProjectCode(e.target.value)}
-                    variant="outlined"
-                     />
-                </Grid>
+      <div>
+        <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
+          Create Project Code
+        </Typography>
+        <Grid>
 
-                <Grid xs={12} sm={6} item>
-                  <Typography gutterbottom =" true" variant="h7" align="left">
-                    Add Comments
-                  </Typography>
-                  <TextField
-                    sx={{ m: 1 }}
-                    placeholder="Text"
-                    value={text}
-                    onChange={(e) => setText(e.target.value)}
-                    label="Text "
-                    variant="outlined"
+          <Card style={{ maxWidth: 600, padding: "20px 5px", backgroundColor: "#f5f5f5", margin: "0 auto" }}>
+            <CardContent>
+              <form>
+                <Grid container spacing={1}>
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Project Name
+                    </Typography>
+                    <FormControl sx={{ m: 1 }}>
+                      <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-label"
+                        id="demo-simple-select"
+                        label="Project Name"
+                        sx={{ width: "220px" }}
+                        name ="project_name"
+                        value={formik.values.project_name}
+                        onChange={formik.handleChange}
+                        input={<OutlinedInput label="Project Name" />}
+                        MenuProps={MenuProps}
+                      >
+                        {options.project_name.choices.map((name) => (
+                          <MenuItem
+                            key={name.value}
+                            value={name.value}
+                          >
+                            {name.display_name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                    {formik.touched.project_name && formik.errors.project_name ? <p style={{ color: "red" }}>
+                      {formik.errors.project_name}</p> : null}
+                  </Grid>
+
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Project Code
+                    </Typography>
+                    <TextField
+                      sx={{ m: 1 }}
+                      placeholder="Project Code"
+                      label=" Project Code"
+                      name ="project_code"
+                      value={formik.values.project_code}
+                      onChange={formik.handleChange}
+                      variant="outlined"
                     />
-                </Grid>
-                <Grid item xs={12}>
-                  <Button
-                    align="left"
-                    variant="outlined"
-                    color="primary"
-                     onClick={onSubmitHandle}>
-                      Add
-                      </Button>
-                </Grid>
-              </Grid>
-            </form>
-          </CardContent>
-        </Card>
+                    {formik.touched.project_code && formik.errors.project_code ? <p style={{ color: "red" }}>
+                      {formik.errors.project_code}</p> : null}
+                  </Grid>
 
-      </Grid>
-    </div>
-    <TableContainer sx={{ padding: "50px" }} component={Paper}>
-    <Table>
-      <TableHead>
-        <TableRow
-          sx={{
-            "& .MuiTableCell-root": {
-              fontWeight: 600,
-            },
-          }}
-          style={{ backgroundColor: "#57C4BE" }}
-        >
-          <TableCell sx={{ fontSize: "14px" }}> Sl.no</TableCell>
-          <TableCell sx={{ fontSize: "14px" }}>
-            Project Name
-          </TableCell>
-          <TableCell sx={{ fontSize: "14px" }}>Project Code</TableCell>
-          <TableCell sx={{ fontSize: "14px" }}>Created By</TableCell>
-          <TableCell sx={{ fontSize: "14px" }}>Comments</TableCell>
-          <TableCell sx={{ fontSize: "14px" }}>Action</TableCell>
-        </TableRow>
-      </TableHead>
-      <TableBody>
-      {projectData && projectData.map((data) => (
-          <TableRow>
-            <TableCell sx={{ fontSize: "16px" }}>
-             {data.id}
-            </TableCell>
-            <TableCell sx={{ fontSize: "16px" }}>
-             {data.project_name}
-            </TableCell>
-            <TableCell sx={{ fontSize: "16px" }}>
-               {data.project_code}
-            </TableCell>
-            <TableCell sx={{ fontSize: "16px" }}>   {data.created_by_name} </TableCell>
-            <TableCell sx={{ fontSize: "16px" }}> {data.comments} </TableCell>
-            <TableCell sx={{ fontSize: "16px" }}>
-              <Button
-                onClick={() => deleteActivity(data.id)}
-                variant="outlined"
-                color="error"
-              >
-                Delete
-              </Button>
-            </TableCell>
-          </TableRow>
-         ))} 
-      </TableBody>
-    </Table>
-  </TableContainer>
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Add Comments
+                    </Typography>
+                    <TextField
+                      sx={{ m: 1 }}
+                      placeholder="Text"
+                      name ="comments"
+                      value={formik.values.comments}
+                      onChange={formik.handleChange}
+                      label="Comments "
+                      variant="outlined"
+                    />
+                    {formik.touched.comments && formik.errors.comments ? <p style={{ color: "red" }}>
+                      {formik.errors.comments}</p> : null}
+                  </Grid>
+                  <Grid item xs={12}>
+                    <Button
+                      align="left"
+                      variant="outlined"
+                      color="primary"
+                      onClick={onSubmitHandle}>
+                      Add
+                    </Button>
+                  </Grid>
+                </Grid>
+              </form>
+            </CardContent>
+          </Card>
+        </Grid>
+      </div>
+      <TableContainer sx={{ padding: "50px" }} component={Paper}>
+        <Table>
+          <TableHead>
+            <TableRow
+              sx={{
+                "& .MuiTableCell-root": {
+                  fontWeight: 600,
+                },
+              }}
+              style={{ backgroundColor: "#57C4BE" }}
+            >
+              <TableCell sx={{ fontSize: "14px" }}> Sl.no</TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>
+                Project Name
+              </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Project Code</TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Created By</TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Comments</TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Action</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {projectData && projectData.map((data) => (
+              <TableRow>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {data.id}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {data.project_name}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  {data.project_code}
+                </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>   {data.created_by_name} </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}> {data.comments} </TableCell>
+                <TableCell sx={{ fontSize: "16px" }}>
+                  <Button
+                    onClick={() => deleteActivity(data.id)}
+                    variant="outlined"
+                    color="error"
+                  >
+                    Delete
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </div>
   );
 }
