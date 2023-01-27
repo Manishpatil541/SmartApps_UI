@@ -346,10 +346,11 @@ function Header({ logout, isAuthenticated, user }) {
           <Grid containerdirection="row" justifyContent="center" alignItems="center">
 
             {anniversary.map((person, index) => (
-              <div style={{}}>
+             
+                <marquee direction="up"> 
                 <p style={{ textAlign: "center" }}> <b>{person.username} </b> have made this year an absolute success with your hard work and dedication. Thank you! &#127775;  </p>
               <p style={{textAlign:"center"}}>___________________</p>
-              </div>
+              </marquee>  
             ))}
           </Grid>
         </Paper>

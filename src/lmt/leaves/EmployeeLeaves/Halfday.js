@@ -180,34 +180,25 @@ function HalfDay({ refresh, user }) {
     setOpen(false);
   };
 
-  // let filterdLocation;
-  // if (user && user.employee_type === "Trainee") {
-  //   filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave" && location.display_name !== "LOP")
-  // }
-
-  // if (user && user.employee_type === "Permanent") {
-  //   filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
-  // }
-
-
   const date = new Date(user && user.date_of_joining);
-  date.setMonth(date.getMonth() + 3);
   const date_of_joining = moment(date).format("YYYY-MM-DD");
   const today = new Date();
   const newDates = moment(today).format("YYYY-MM-DD");
+
+  let total = (new Date(newDates) - new Date(date_of_joining)) / (3600 * 24 * 1000) + 1;
+
   let filterdLocation;
-  if (user && user.employee_type === "Trainee") {
-    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave" && location.display_name === "LOP")
+  if (user && user.employee_type === "Trainee" && total < 90) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "")
   }
-  if (user && user.employee_type === "Trainee" && date_of_joining === newDates) {
+  if (user && user.employee_type === "Trainee" && total >= 90) {
     filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave" && location.display_name !== "LOP")
   }
-
-  if (user && user.employee_type === "Permanent" && date_of_joining === newDates) {
-    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
+  if (user && user.employee_type === "Permanent" && total >= 90) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Optional Leave")
   }
-  else {
-    filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "Optional Leave")
+  if (user && user.employee_type === "Permanent" && total < 90) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "")
   }
 
 

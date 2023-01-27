@@ -11,7 +11,7 @@ import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import moment from "moment";
- 
+
 const initialValues = {
   leaveType: "",
   fromDate: null,
@@ -58,9 +58,9 @@ function Approvalleave({ user }) {
     toDateConvert = "";
   }
 
-  
+
   function getList() {
-    if (user.role ==="HR Admin" ||user.role ==="CEO") {
+    if (user.role === "HR Admin" || user.role === "CEO") {
       user &&
         leaveService
           .getmanagerleaves(
@@ -80,24 +80,24 @@ function Approvalleave({ user }) {
     }
   }
   useEffect(() => {
-    if (user.role ==="HR Admin" ||user.role ==="CEO") {
-    user &&
-      leaveService
-        .getProfileDetails(`api/profile/`)
-        .then((res) => setProfileDetails(res))
-        .catch((err) => console.error(err));
-    }
-    else{
+    if (user.role === "HR Admin" || user.role === "CEO") {
       user &&
-      leaveService
-        .getProfileDetails(`api/profile/?reports_to=${user.id}`)
-        .then((res) => setProfileDetails(res))
-        .catch((err) => console.error(err));
+        leaveService
+          .getProfileDetails(`api/profile/`)
+          .then((res) => setProfileDetails(res))
+          .catch((err) => console.error(err));
+    }
+    else {
+      user &&
+        leaveService
+          .getProfileDetails(`api/profile/?reports_to=${user.id}`)
+          .then((res) => setProfileDetails(res))
+          .catch((err) => console.error(err));
     }
   }, []);
 
 
-  const a = profileDetails.filter(  (d) =>    d.username === formValues.employee);
+  const a = profileDetails.filter((d) => d.username === formValues.employee);
   const id = a.map((d) => {
     return d.id;
   });
@@ -106,6 +106,7 @@ function Approvalleave({ user }) {
     getList();
   }, [formValues]);
 
+ 
   useEffect(() => {
     if (user.role === "CEO" || user.role === "HR Admin") {
       user &&
@@ -319,7 +320,7 @@ function Approvalleave({ user }) {
               }}
               size="small"
               onChange={(e) => setcomment(e.target.value)}
-              onKeyDown={e=>e.stopPropagation()}
+              onKeyDown={e => e.stopPropagation()}
             />
           );
         }
@@ -427,7 +428,7 @@ function Approvalleave({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ mt: 1, ml:2,minWidth: 170 }}>
+          <FormControl sx={{ mt: 1, ml: 2, minWidth: 170 }}>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
