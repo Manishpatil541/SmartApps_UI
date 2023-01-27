@@ -205,7 +205,7 @@ function EmployeeConfirmation() {
                 sx={{ textAlign: "center", alignContent: "center" }}
                 id="demo-simple-select-label"
               >
-                Employee
+                Employee Name
               </InputLabel>
               <Select
                 label="Employee"
