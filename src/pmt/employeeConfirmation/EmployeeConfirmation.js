@@ -70,6 +70,7 @@ function EmployeeConfirmation() {
     adherence_to_office_hour: { choices: [] },
     overall_health: { choices: [] },
     kra_employee_name: { choices: [] },
+    reason_for_recomendation:{ choices: [] },
   });
 
   const handleFormValues = (e) => {
@@ -136,8 +137,9 @@ function EmployeeConfirmation() {
       adherence_to_office_hour: adherence,
       period_on_probation: probationPeriod,
       overall_health: overallhealth,
-      reason_for_recomendation: formValues.reason,
-      recomended_for:recommended,
+      reason_for_recomendation:recommended,
+      recomended_for: formValues.reason,
+      
       kra_employee_name: {
         customer_orientation_1: formValues.customer_orientation_1,
         customer_orientation_2: formValues.customer_orientation_2,
@@ -592,15 +594,6 @@ function EmployeeConfirmation() {
         </TableContainer>
       </Grid>
 
-      {/* <Box
-        sx={{
-          padding: "20px",
-          margin: "20px",
-          paddingLeft: "50px",
-          backgroundColor: "#f5f5f5",
-          borderRadius: "15px",
-        }}
-      > */}
       <Grid
         container
         direction="row"
@@ -615,14 +608,26 @@ function EmployeeConfirmation() {
             alignItems="center"
           >
             <Grid>
-              <TextField label='Recommended For'
+                <FormControl sx={{ width: "260px", mt: 1 }}>
+              <InputLabel>Recommended For</InputLabel>
+              <Select
+                label="Recommended For"
+                sx={{ width: "260px" }}
                 value={recommended}
-                onChange={(e) => setRecommended(e.target.value)} />
+                onChange={(e) => setRecommended(e.target.value)}
+                MenuProps={MenuProps}
+              >
+                {options.reason_for_recomendation.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
             </Grid>
 
             <Grid sx={{ mt: 2 }}>
-            {/* <InputLabel>Reason for Recommendation</InputLabel> */}
-              <TextField label='Reason for Recommendation' multiline style={{ width: 220 }} 
+              <TextField  multiline style={{ width: 220 }} 
                 value={formValues.reason}
                 name='reason'
                 onChange={handleFormValues}></TextField>
