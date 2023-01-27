@@ -60,12 +60,28 @@ export default class ProjectService {
     return axios.patch(`/api/project_create/project-create/${id}/`, data).then((res) => res.data);
   };
 
+  postCodeDetails = (data) => {
+    "creae code"
+    return axios.post("api/code/create/", data).then((res) => {
+      return res.data;
+    });
+   
+  };
+
   postRoleDetails = (data) => {
     return axios.post("api/role/assign/", data).then((res) => {
       return res.data;
     });
   };
 
+  postProjectCode = (data) => {
+    "creae code"
+    return axios.post("api/code/assign/", data).then((res) => {
+      return res.data;
+    });
+   
+  };
+  
   postRole = (data) => {
     return axios.post("api/role/role/", data).then((res) => {
       return res.data;

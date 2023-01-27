@@ -12,6 +12,7 @@ import DialogueForm from "./Dialog";
 import DataTable from "./Table";
 import CustomizedTables from "./Table2"
 import "./approvedProject.css"
+import moment from "moment";
 
 const projectService = new ProjectService();
 
@@ -88,7 +89,7 @@ function ProjectTable() {
                             <TableCell sx={{ fontSize:"16px" }}>{projectDetail.resource_type}</TableCell>
                             <TableCell sx={{ fontSize:"16px" }}>{projectDetail.working_loc}</TableCell>
                             <TableCell sx={{ fontSize:"16px" }}>{projectDetail.project_type}</TableCell>
-                            <TableCell sx={{ fontSize:"15px" }}>{projectDetail.start_date}</TableCell>
+                            <TableCell sx={{ fontSize:"15px" }}> {moment(projectDetail.start_date).format("YYYY-MM-DD")} </TableCell>
                             <TableCell sx={{ fontSize:"16px" }}>{projectDetail.estimated_hours}</TableCell>
 
                         </TableRow>

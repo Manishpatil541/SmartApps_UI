@@ -214,7 +214,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
     const data = {
       project_name: projectName,
       project_id: projectId,
-      project_type: projectType,
+      type_pf_project: projectType,
       scope_of_project: projectScope,
       project_desc: projectDescription,
       hardware_requirements: projectHardware,
@@ -336,7 +336,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
               {options.type_pf_project.choices.map((name) => (
                 <MenuItem
                   key={name.value}
-                  value={name.display_name}
+                  value={name.value}
                 >
                   {name.display_name}
                 </MenuItem>
