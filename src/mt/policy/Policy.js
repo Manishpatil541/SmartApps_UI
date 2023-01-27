@@ -139,7 +139,7 @@ function Policy({ user }) {
 
   const handleViewDoc = (filepath) => {
     setSelectedUri(filepath);
-    ViewHandleOpen();
+      ViewHandleOpen();
   };
 
   const docs = [{ uri: selectedUri }];

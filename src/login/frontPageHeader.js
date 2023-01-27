@@ -312,7 +312,7 @@ function Header({ logout, isAuthenticated, user }) {
           },
         }}
       >
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '' }}>
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '', }}>
           <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Birthday</h3>
           <div>
             {birthdaydate.length === 0 && <p style={{ textAlign: "center", color: "red", fontSize: "20px", marginTop: "30px" }}>No Birthday Dates For Today</p>}
@@ -397,8 +397,9 @@ function Header({ logout, isAuthenticated, user }) {
 }
 
 const mapStateToProps = (state) => ({
+  
   isAuthenticated: state.isAuthenticated,
   user: state.user,
 });
 
-export default connect(mapStateToProps, { logout })(Header);
+export default connect(mapStateToProps ,{ logout })(Header);

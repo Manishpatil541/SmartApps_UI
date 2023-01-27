@@ -249,7 +249,7 @@ function Consolidated() {
       let total_days_of_present = 0
       let day_data = {}
       let total = 0
-    let no_of_el_halfday=0
+      let no_of_el_halfday = 0
       // holds half day or full day 
       // key: 12-12-2022_leave_string
       let leave_string_data = {}
@@ -259,57 +259,57 @@ function Consolidated() {
       d.datewise_data.forEach(date_data => {
 
         leave_string_data[`${date_data.entry_date}_leave_string`] = date_data.leave_string
- 
+
         leave_type_string_data[`${date_data.entry_date}_leave_type_string`] = date_data.leave_type_string
-     
+
         entry_hour[`${date_data.entry_date}_entry_hour`] = date_data.entry_hours
-   
+
 
 
         if (date_data.leave_type_string === "Earned leave" && date_data.leave_string === "Fullday_Leave") {
           no_of_el += 1
-        
         }
-        if (date_data.leave_type_string === "Earned leave" && date_data.leave_string === "Halfday_Leave") {
-          no_of_el+= 0.5
+
+        else if (date_data.leave_type_string === "Earned leave" && date_data.leave_string === "Halfday_Leave") {
+          no_of_el += 0.5
           total_hour += parseInt(date_data.entry_hours)
-                 
         }
+
+        else if (date_data.leave_type_string === "Casual leave" && date_data.leave_string === "Fullday_Leave") {
+          no_of_cl += 1
+        }
+
         else if (date_data.leave_type_string === "Casual leave" && date_data.leave_string === "Halfday_Leave") {
           no_of_cl += 0.5
           total_hour += parseInt(date_data.entry_hours)
         }
-        else if (date_data.leave_type_string === "Casual leave" && date_data.leave_string === "Fullday_Leave") {
-         no_of_cl += 1
-      
+
+        else if (date_data.leave_type_string === "Optional leave" && date_data.leave_string === "Fullday_Leave") {
+          no_of_ol += 1
         }
+
         else if (date_data.leave_type_string === "Optional leave" && date_data.leave_string === "Halfday_Leave") {
           no_of_ol += 0.5
           total_hour += parseInt(date_data.entry_hours)
-         
-        }
-        else if (date_data.leave_type_string === "Optional leave" && date_data.leave_string === "Fullday_Leave") {
-          no_of_ol += 1
-          
-          
-        } else if (date_data.leave_type_string === "LOP") {
-          no_of_lop += 1
-         
         }
         
+        else if (date_data.leave_type_string === "LOP") {
+          no_of_lop += 1
+        }
+
         else if (day_data[date_data.entry_date] = date_data.entry_hours) {
           total_hour += parseInt(date_data.entry_hours)
         }
 
-        if (day_data[date_data.entry_date] = date_data.entry_hours ) {
+        if (day_data[date_data.entry_date] = date_data.entry_hours) {
           total += 1;
         }
       })
 
       total_no_of_leaves = no_of_cl + no_of_el + no_of_lop + no_of_ol;
-  
-      total_days_of_present =    total+no_of_el+no_of_cl+no_of_ol;
-      
+
+      total_days_of_present = total + no_of_el + no_of_cl + no_of_ol;
+
       total_days_of_present = Math.floor(total_days_of_present)
 
       return {

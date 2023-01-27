@@ -25,15 +25,15 @@ function Newjoinees() {
             {name.map((person, index) => {
                 const { avatar, department, work_zone, username, employee_id, designation_name } = person;
                 return (
-                    <>
-                        <Grid
+                    <div style={{ }}>
+                        <Grid 
                             container
                             direction="row"
                             justifyContent="center"
                             alignItems="center"
                         >
                             {index % 2 !== 0 && <marquee direction="left">
-                                <Paper sx={{ width: 'auto', height: '120px', backgroundColor: '#CCF4F2' }} elevation={4}>
+                                <Paper sx={{ width: 'auto', height: '120px', backgroundColor: '#CCF4F2',}}  elevation={4}>
                                     <img src={avatar} width="100px" height="100px" />
                                     <div style={{ position: "relative", bottom: "80px", left: "40px" }}>
                                         <p style={{ textAlign: "center" }}><b>Name :- {username}</b></p>
@@ -57,8 +57,8 @@ function Newjoinees() {
                                     </div>
                                 </Paper>
                             </marquee>}
-                        </Grid>
-                    </>
+                        </Grid><br/>
+                        </div>
 
                 )
             })}
@@ -66,4 +66,4 @@ function Newjoinees() {
     )
 }
 
-export default Newjoinees
+export default React.memo(Newjoinees)
