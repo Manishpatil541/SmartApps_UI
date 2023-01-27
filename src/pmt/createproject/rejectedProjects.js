@@ -6,6 +6,7 @@ import TableCell from '@mui/material/TableCell';
 import Table from '@mui/material/Table';
 import TableRow from '@mui/material/TableRow';
 import TableBody from '@mui/material/TableBody';
+import moment from "moment";
 
 
 const projectService = new ProjectService();
@@ -63,7 +64,7 @@ function RejectedProjects() {
                             <TableCell>{projectDetail.resource_type}</TableCell>
                             <TableCell>{projectDetail.working_loc}</TableCell>
                             <TableCell>{projectDetail.project_type}</TableCell>
-                            <TableCell>{projectDetail.start_date}</TableCell>
+                            <TableCell> {moment(projectDetail.start_date).format("YYYY-MM-DD")} </TableCell>
                             <TableCell>{projectDetail.estimated_hours}</TableCell>
                         </TableRow>
                     ))}

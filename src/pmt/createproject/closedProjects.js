@@ -10,6 +10,7 @@ import TableRow from '@mui/material/TableRow';
 import TableBody from '@mui/material/TableBody';
 // import { useResolvedPath } from "react-router-dom";
 // import Createproject from  './Createproject.css'
+import moment from "moment";
 
 
 const projectService = new ProjectService();
@@ -75,7 +76,7 @@ function ClosedProjects() {
                                 <TableCell>{projectDetail.resource_type}</TableCell>
                                 <TableCell>{projectDetail.working_loc}</TableCell>
                                 <TableCell>{projectDetail.project_type}</TableCell>
-                                <TableCell>{projectDetail.start_date }</TableCell>
+                                <TableCell> {moment(projectDetail.start_date).format("YYYY-MM-DD")}</TableCell>
                                 <TableCell>{projectDetail.estimated_hours }</TableCell>
                             </TableRow>
                         ))}
