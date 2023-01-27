@@ -54,8 +54,18 @@ const HeaderMT = ({ logout, user }) => {
         ],
       },
       {
-        label: " ConsolidatedTimesheet",
-        command: () => navigate("/mt/consolidated"),
+        label: "Timesheet settings",
+        items: [
+          {
+            label: "TimeSheet Settings ",
+            command: () => navigate("/mt/timesheetsettings"),
+          },
+          {
+            label: "Consolidated Timesheet ",
+            command: () => navigate("/mt/consolidated"),
+          },
+        ],
+        
       },
       {
         label: "Holidays",
@@ -83,11 +93,7 @@ const HeaderMT = ({ logout, user }) => {
         command: () => navigate("/mt/confirmTrainee"),
       },
       {
-        label: "TimeSheetSettings ",
-        command: () => navigate("/mt/timesheetsettings"),
-      },
-      {
-        label: "PaySlip",
+        label: "Pay Slip",
         command: () => navigate("/mt/payslip"),
       },
       {

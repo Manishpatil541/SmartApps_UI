@@ -23,15 +23,17 @@ import imgs from "../assets/7.JPG";
 import imgs1 from "../assets/8.JPG";
 import people from "../lmt/EmployeeSearch/data";
 import { Chip } from "@mui/material";
+import FrontpageService from "./frontpageservice";
 
 const policyservice = new PolicyService();
+const FrontpageServicess = new FrontpageService();
 function Header({ logout, isAuthenticated, user }) {
   const navigate = useNavigate();
   const [profileImage, setProfileImage] = useState(null);
   const [profileDetail, setProfileDetail] = useState({});
   const [birthdaydate, setBirthdayDate] = useState([]);
   const [index1, setIndex] = React.useState(0);
-
+  const [anniversary, setAnniversary] = useState([]);
   useEffect(() => {
     if (user) {
       axios
@@ -41,6 +43,12 @@ function Header({ logout, isAuthenticated, user }) {
     }
   }, [user]);
 
+  useEffect(() => {
+    FrontpageServicess.getAnniversary("/api/anniversary/")
+      .then((res) => setAnniversary(res))
+      .catch((err) => console.log(err))
+  }, [])
+  console.log(anniversary, 's');
   const getProfile = useCallback(() => {
     if (user) {
       policyservice
@@ -63,8 +71,6 @@ function Header({ logout, isAuthenticated, user }) {
   useEffect(() => {
     getProfile();
   }, [getProfile]);
-
-  console.log("birthdaydate", birthdaydate);
 
   let userRole = profileDetail.role;
 
@@ -139,6 +145,7 @@ function Header({ logout, isAuthenticated, user }) {
       {
         label: "Leave Management System",
         command: () => navigate("/lmt/createLeaves"),
+
       },
       {
         label: "Miscellaneous Tools",
@@ -267,6 +274,7 @@ function Header({ logout, isAuthenticated, user }) {
     return () => {};
   }, [index1]);
 
+  console.log(anniversary);
   return (
     <div style={{ width: "100%" }} className="nav-bar">
       <Menubar model={items} start={start} />
@@ -325,15 +333,10 @@ function Header({ logout, isAuthenticated, user }) {
                         <p>{birday.username}</p>
                       </div>
                       <div class="flip-card-back">
-                        <p>
-                          I hope your special day will bring you lots of
-                          happiness, love, and fun. You deserve them a lot.
-                          Enjoy!
-                        </p>
+                        <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
                       </div>
                     </div>
                   </div>
-
                   <hr />
                 </>
               );
@@ -346,10 +349,17 @@ function Header({ logout, isAuthenticated, user }) {
           </h3>
           <Newjoinees />
         </Paper>
-        <Paper sx={{ overflowY: "scroll", backgroundColor: "" }}>
-          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
-            Announcements{" "}
-          </h3>
+        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
+          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Work Anniversary Wishes  </h3>
+          <Grid containerdirection="row" justifyContent="center" alignItems="center">
+
+            {anniversary.map((person, index) => (
+              <div style={{}}>
+                <p style={{ textAlign: "center" }}> <b>{person.username} </b> have made this year an absolute success with your hard work and dedication. Thank you! &#127775; </p>
+              <p style={{textAlign:"center"}}>___________________</p>
+              </div>
+            ))}
+          </Grid>
         </Paper>
       </Box>
       <Grid
@@ -366,7 +376,7 @@ function Header({ logout, isAuthenticated, user }) {
             backgroundColor: "#64B7E9",
             color: "black",
           }}
-          label="Events"
+          label="Company Events"
           variant="outlined"
         />
       </Grid>
@@ -380,10 +390,8 @@ function Header({ logout, isAuthenticated, user }) {
             <div
               className="slide"
               key={index}
-              // style={{ backgroundColor }}
-            >
-              <img src={backgroundColor.image} width="400px" height="300px" />
-            </div>
+            // style={{ backgroundColor }}
+            ><img src={backgroundColor.image} width='400px' height='300px' /></div>
           ))}
         </div>
 
