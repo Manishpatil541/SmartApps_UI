@@ -44,7 +44,6 @@ import CrmApp from "./crm/crmapp";
 import PmtApp from "./pmt/pmtapp";
 import LmtApp from "./lmt/lmtapp";
 import Mtapp from "./mt/mtapp";
-import Birthday from "./lmt/EmployeeSearch/Birthday";
 import Profile from "./profile/ProfileView";
 import { connect } from "react-redux";
 import PolicyService from "./mt/policy/policyservice";
@@ -118,7 +117,7 @@ function App({ user }) {
       </ToastProvider>
       {/* </Provider> */}
 
-      {/* <Birthday /> */}
+     
     </>
   );
 }

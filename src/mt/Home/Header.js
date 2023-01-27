@@ -54,15 +54,15 @@ const HeaderMT = ({ logout, user }) => {
         ],
       },
       {
-        label: "Timesheet settings",
+        label: "Timesheet/Consolidated",
         items: [
-          {
-            label: "TimeSheet Settings ",
-            command: () => navigate("/mt/timesheetsettings"),
-          },
           {
             label: "Consolidated Timesheet ",
             command: () => navigate("/mt/consolidated"),
+          },
+          {
+            label: "TimeSheet Settings ",
+            command: () => navigate("/mt/timesheetsettings"),
           },
         ],
         

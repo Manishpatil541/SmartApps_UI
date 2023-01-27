@@ -18,7 +18,6 @@ function Newjoinees() {
     getList();
   }, []);
 
-  console.log("name", name);
   return (
     <div>
       {name.map((person, index) => {
@@ -31,7 +30,7 @@ function Newjoinees() {
           designation_name,
         } = person;
         return (
-          <>
+          <div style={{}}>
             <Grid
               container
               direction="row"
@@ -102,11 +101,12 @@ function Newjoinees() {
                 </marquee>
               )}
             </Grid>
-          </>
+            <br />
+          </div>
         );
       })}
     </div>
   );
 }
 
-export default Newjoinees;
+export default React.memo(Newjoinees);

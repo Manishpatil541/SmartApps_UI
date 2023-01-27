@@ -221,7 +221,7 @@ function Leavereports({ user }) {
       renderCell: (params) => {
 
         const leave = params.row.leave_type_name;
-        if (leave === "Earned leave") {
+        if (leave === "Earned Leave") {
           leavesAvailable.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;
@@ -229,7 +229,7 @@ function Leavereports({ user }) {
           })
           return leavess;
         }
-        if (leave === "Casual leave") {
+        if (leave === "Casual Leave") {
           leavesAvailable.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;
@@ -237,7 +237,7 @@ function Leavereports({ user }) {
           })
           return leavess;
         }
-        if (leave === "optional leave") {
+        if (leave === "optional Leave") {
           leavesAvailable.filter((leaves) => {
             if (leaves.leave_type_leave === leave) {
               leavess = leaves.available_leaves;

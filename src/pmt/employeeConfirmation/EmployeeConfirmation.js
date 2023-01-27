@@ -7,7 +7,7 @@ import TableCell from "@mui/material/TableCell";
 import Table from "@mui/material/Table";
 import TableRow from "@mui/material/TableRow";
 import TableBody from "@mui/material/TableBody";
-import { OutlinedInput } from "@mui/material";
+import { Chip, OutlinedInput, TextareaAutosize } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -26,6 +26,7 @@ import "./empConfirmation.css";
 import { PDFDownloadLink, PDFViewer } from "@react-pdf/renderer";
 import IndiaTemplate from "./Templet";
 import ProjectService from "../service";
+import { ToastContext } from '../../providers/ToastProvider';
 
 const projectService = new ProjectService();
 
@@ -37,35 +38,54 @@ const Item = styled(Paper)(({ theme }) => ({
   color: theme.palette.text.secondary,
 }));
 
-export default function EmployeeConfirmation() {
+function EmployeeConfirmation() {
+  const initialValues = {
+    customer_orientation_1: "",
+    customer_orientation_2: "",
+    customer_orientation_3: "",
+    operational_excellence_1: "",
+    operational_excellence_2: "",
+    self_development_1: "",
+    self_development_2: "",
+    people_management_1: "",
+    people_management_2: "",
+    reason: '',
+  }
 
-  const [age, setAge] = React.useState("");
   const [employeeName, setEmployeeName] = React.useState("");
   const [adherence, setAdherence] = React.useState("");
-  const [employeeConfirmationData, setEmployeeConfirmationData] = React.useState([]);
   const [startDate, setStartDate] = React.useState(null);
   const [confirmationduedate, setconfirmationduedate] = React.useState(null);
   const [grade, setGrade] = React.useState('');
   const [probationPeriod, setProbationPeriod] = React.useState('');
-  const [ activity, setActivity] = React.useState('');
-  const [ location, setLocation] = React.useState('');
-  const [ overallhealth, setOverallHealth] = React.useState('');
+  const [location, setLocation] = React.useState('');
+  const [overallhealth, setOverallHealth] = React.useState('');
+  const [formValues, setFormvalues] = React.useState(initialValues);
+  const [recommended, setRecommended] = React.useState('');
+  const toast = React.useContext(ToastContext);
 
 
   const [options, setOptions] = React.useState({
     employee_name: { choices: [] },
     adherence_to_office_hour: { choices: [] },
     overall_health: { choices: [] },
+    kra_employee_name: { choices: [] },
+    reason_for_recomendation:{ choices: [] },
   });
 
-
-  React.useEffect(() => {
-    projectService
-      .getEmployeeConfirmationData()
-      .then((res) => setEmployeeConfirmationData(res.data))
-      .catch((err) => console.error(err));
-  }, []);
-
+  const handleFormValues = (e) => {
+    setFormvalues({
+      ...formValues,
+      [e.target.name]: e.target.value,
+    });
+  }
+  let names = [];
+  names = options.employee_name.choices
+  names.map((d) => {
+    let a = d.display_name;
+    console.log(a.replace("@smartenovations.com", ""))
+  })
+  console.log(names)
   const getOptions = () => {
     projectService
       .getConfirmationOptions()
@@ -82,38 +102,11 @@ export default function EmployeeConfirmation() {
   const handleChange1 = (newValue) => {
     setStartDate(newValue);
   };
-  
-  const handleChange = (newValue) => {
-    setAge(newValue);
-  };
 
   const handleChange2 = (newValue) => {
     setconfirmationduedate(newValue);
   };
 
-  const label = { inputProps: { "aria-label": "Checkbox demo" } };
-
-  let region = "india";
-
-  const renderFooter = (name) => {
-    return (
-      <div>
-        {region === "India" ? (
-          <PDFDownloadLink document={<IndiaTemplate />} fileName={`123.pdf`}>
-            {({ blob, url, loading, error }) =>
-              loading ? "Loading..." : <Button label="Download"></Button>
-            }
-          </PDFDownloadLink>
-        ) : (
-          <PDFDownloadLink fileName={`123.pdf`}>
-            {({ blob, url, loading, error }) =>
-              loading ? "Loading..." : <Button label="Download"></Button>
-            }
-          </PDFDownloadLink>
-        )}
-      </div>
-    );
-  };
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
   const MenuProps = {
@@ -137,13 +130,27 @@ export default function EmployeeConfirmation() {
     convertDate()
     const data = {
       employee_name: employeeName,
-      employee_grade:grade, 
-      location:location,
-      doj:startDate ? convertDate(startDate) : "",
+      employee_grade: grade,
+      location: location,
+      doj: startDate ? convertDate(startDate) : "",
       confirmation_due_date: confirmationduedate ? convertDate(startDate) : "",
       adherence_to_office_hour: adherence,
       period_on_probation: probationPeriod,
-      overall_health: overallhealth
+      overall_health: overallhealth,
+      reason_for_recomendation:recommended,
+      recomended_for: formValues.reason,
+      
+      kra_employee_name: {
+        customer_orientation_1: formValues.customer_orientation_1,
+        customer_orientation_2: formValues.customer_orientation_2,
+        customer_orientation_3: formValues.customer_orientation_3,
+        operational_excellence_1: formValues.operational_excellence_1,
+        operational_excellence_2: formValues.operational_excellence_2,
+        self_development_1: formValues.self_development_1,
+        self_development_2: formValues.self_development_2,
+        people_management_1: formValues.people_management_1,
+        people_management_2: formValues.people_management_2,
+      }
     };
     projectService
       .postConfirmationData(data)
@@ -154,66 +161,70 @@ export default function EmployeeConfirmation() {
         setLocation("")
         setStartDate(null)
         setOverallHealth("")
-        setconfirmationduedate("")
+        setProbationPeriod("")
         setconfirmationduedate(null)
+        setFormvalues(initialValues)
+        setRecommended('')
+        toast.showSuccess("Submit Successfully!!");
       })
       .catch((err) => {
         console.error(err);
       });
   }
-  
+
   return (
     <div>
-      <Typography
-        sx={{ padding: "10px", textalign: "center" }}
-        variant="h5"
-        id="tableTitle"
-        padding="10px"
-        align="center"
+      <Grid
+        container
+        direction="column"
+        justifyContent="center"
+        alignItems="center"
       >
-        Employee Confirmation
-      </Typography>
-      <Divider />
+        <Paper elevation={2} sx={{ width: '400px', mt: 3, padding: 2 }}>
+          <Grid
+            container
+            direction="row"
+            justifyContent="center"
+            alignItems="center"
+          >
+            <Chip
+              sx={{ fontSize: '20px', width: '340px', fontWeight: "600", backgroundColor: "#57C4BE", }}
+              label="Employee Confirmation"
+              variant="outlined"
+            />
+          </Grid>
+          <Grid
+            container
+            direction="column"
+            justifyContent="center"
+            alignItems="center"
+          >
 
-      <Box
-        sx={{
-          padding: "20px",
-          alignContent: "center",
-          marginTop: "10px",
-          backgroundColor: "#f5f5f5",
-          borderRadius: "15px",
-        }}
-      >
-        <Grid container spacing={1}>
-          <Grid item xs={1.4}>
-            <FormControl fullWidth size="small">
+            <FormControl size="small" sx={{ mt: 2 }}>
               <InputLabel
                 sx={{ textAlign: "center", alignContent: "center" }}
                 id="demo-simple-select-label"
               >
-                {" "}
-                Employee
+                Employee Name
               </InputLabel>
               <Select
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
-                label="Select Employee"
-                sx={{ width: "140px" }}
+                label="Employee"
+                sx={{ width: "260px" }}
                 value={employeeName}
                 onChange={(e) => setEmployeeName(e.target.value)}
                 input={<OutlinedInput label="Location" />}
                 MenuProps={MenuProps}
               >
                 {options.employee_name.choices.map((name) => (
+
                   <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
                 ))}
               </Select>
             </FormControl>
-          </Grid>
-          <Grid item xs={1.5}>
-            <FormControl sx={{ width: "140px" }}>
+
+            <FormControl fullWidth sx={{ width: "260px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="DOJ"
@@ -225,34 +236,29 @@ export default function EmployeeConfirmation() {
                 />
               </LocalizationProvider>
             </FormControl>
-          </Grid>
 
-          <Grid item xs={1.5}>
             <TextField
               size="small"
               value={grade}
-              sx={{ width: "140px" }}
+              sx={{ width: "260px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setGrade(e.target.value)}
               label="Grade"
               variant="outlined"
             />
-          </Grid>
-          <Grid item xs={1.6}>
+
             <TextField
               size="small"
-              disabled
+              // disabled
               value={probationPeriod}
-              sx={{ width: "140px" }}
+              sx={{ width: "260px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setProbationPeriod(e.target.value)}
               label="Period on Probation"
               variant="outlined"
             />
-          </Grid>
 
-          <Grid item xs={1.5}>
-            <FormControl sx={{ width: "140px" }}>
+            <FormControl sx={{ width: "260px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="Due date"
@@ -264,33 +270,24 @@ export default function EmployeeConfirmation() {
                 />
               </LocalizationProvider>
             </FormControl>
-          </Grid>
-          <Grid item xs={1.5}>
+
             <TextField
               size="small"
-              sx={{ width: "140px" }}
+              sx={{ width: "260px", mt: 1 }}
               id="outlined-basic"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               label="Location"
               variant="outlined"
             />
-          </Grid>
+            {/* </Grid> */}
 
-          <Grid item xs={1.5}>
-            <FormControl fullWidth size="small">
-              <InputLabel
-                sx={{ textAlign: "center", alignContent: "center" }}
-                id="demo-simple-select-label"
-              >
-                {" "}
-                Adherence 
-              </InputLabel>
+
+            <FormControl sx={{ width: "260px", mt: 1 }}>
+              <InputLabel>Adherence</InputLabel>
               <Select
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
                 label=" Adherence"
-                sx={{ width: "140px" }}
+                sx={{ width: "260px" }}
                 value={adherence}
                 onChange={(e) => setAdherence(e.target.value)}
                 input={<OutlinedInput label="Adherence" />}
@@ -303,21 +300,14 @@ export default function EmployeeConfirmation() {
                 ))}
               </Select>
             </FormControl>
-          </Grid>
-          <Grid item xs={1.5}>
-          <FormControl fullWidth size="small">
-              <InputLabel
-                sx={{ textAlign: "center", alignContent: "center" }}
-                id="demo-simple-select-label"
-              >
-                {" "}
-                Overall Health 
+
+            <FormControl sx={{ width: "260px", mt: 1 }}>
+              <InputLabel>
+                Overall Health
               </InputLabel>
               <Select
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
                 label="Overall Health "
-                sx={{ width: "140px" }}
+                sx={{ width: "260px" }}
                 value={overallhealth}
                 onChange={(e) => setOverallHealth(e.target.value)}
                 input={<OutlinedInput label="Overall Health " />}
@@ -331,198 +321,337 @@ export default function EmployeeConfirmation() {
               </Select>
             </FormControl>
           </Grid>
-        </Grid>
-        <Grid container spacing={1} sx={{ marginTop: "15px" }}></Grid>
-      </Box>
+        </Paper>
+      </Grid>
+      {/* </Box> */}
 
-      <TableContainer
-        sx={{
-          width: "100%",
-          // marginRight: "50px",
-          // marginLeft: "80px",
-          padding: "20px",
-          overflow: "inherit",
-        }}
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
       >
-        <Table
+
+        <TableContainer
           sx={{
-            marginRight: "300px",
-            padding: "50px",
-            justifyContent: "center",
+            width: "70%",
+            // marginRight: "50px",
+            // marginLeft: "80px",
+            padding: "20px",
+            overflow: "inherit",
           }}
         >
-          <TableHead>
-            <TableRow
-              style={{
-                height: "50px",
-                backgroundColor: "#57C4BE",
-                fontWeight: "bold",
-              }}
-            >
-              <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>
-                KRA Parameter
-              </TableCell>
-              <TableCell
-                sx={{
-                  fontWeight: "600",
-                  fontSize: "0.8rem",
-                  textalign: "center",
+          <Table
+            sx={{
+              marginRight: "300px",
+              padding: "50px",
+              justifyContent: "center",
+            }}
+          >
+            <TableHead>
+              <TableRow
+                style={{
+                  height: "50px",
+                  backgroundColor: "#57C4BE",
+                  fontWeight: "bold",
                 }}
               >
-                {" "}
-                KRA Description
-              </TableCell>
-              <TableCell sx={{ fontWeight: "600", fontSize: "0.8rem" }}>
-                Action
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            <TableRow>
-              <TableCell textalign="center"> Self Development </TableCell>
-              <TableCell>
-                {" "}
-                Thin line that groups content in lists and layouts Thin line
-                that groups content in lists and layouts Thin line that groups
-                content in lists and layouts..
-              </TableCell>
-              <TableCell>
-                {" "}
-                <Select
-                  sx={{ height: "50px", width: "150px" }}
-                  labelId="demo-simple-select-label"
-                  id="demo-simple-select"
-                  value={age}
-                  label="Age"
-                  onChange={handleChange}
+                <TableCell align="center" sx={{ fontWeight: "600", fontSize: "0.8rem" }}>
+                  KRA Parameter
+                </TableCell>
+                <TableCell align="center"
+                  sx={{
+                    fontWeight: "600",
+                    fontSize: "0.8rem",
+                  }}
                 >
-                  <MenuItem value={10}>Star</MenuItem>
-                  <MenuItem value={20}>Meritorious</MenuItem>
-                  <MenuItem value={30}>Achiever </MenuItem>
-                  <MenuItem value={30}>Reasonable </MenuItem>
-                  <MenuItem value={30}>Trailing </MenuItem>
-                </Select>{" "}
-              </TableCell>
-            </TableRow>
-          </TableBody>
+                  KRA Description
+                </TableCell>
+                <TableCell align="center" sx={{ fontWeight: "600", fontSize: "0.8rem", position: 'relative' }}>
+                  Action
+                </TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              <TableRow>
+                <TableCell align="center">Customer Orientation</TableCell>
+                <TableCell align="center">
+                  Adaptability to work in new project,processes and domains
+                </TableCell>
+                <TableCell align="center">
+                  <FormControl fullWidth>
+                    <Select
+                      sx={{ height: "50px", width: "150px" }}
+                      value={formValues.customer_orientation_1}
+                      name='customer_orientation_1'
+                      onChange={handleFormValues}
+                    >
+                      <MenuItem value={"Trailing"}>Trailing</MenuItem>
+                      <MenuItem value={"Reasonable"}>Reasonable</MenuItem>
+                      <MenuItem value={"Achiever"}>Achiever</MenuItem>
+                      <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
+                      <MenuItem value={"Star"}>Star</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            </TableBody>
 
-          <TableBody>
-            <TableRow>
-              <TableCell textalign="center"> Self Development </TableCell>
-              <TableCell>
-                {" "}
-                Thin line that groups content in lists and layouts Thin line
-                that groups content in lists and layouts Thin line that groups
-                content in lists and layouts..
-              </TableCell>
-              <TableCell>
-                {" "}
-                <Select
-                  sx={{ height: "50px", width: "150px" }}
-                  labelId="demo-simple-select-label"
-                  id="demo-simple-select"
-                  value={age}
-                  label="Age"
-                  onChange={handleChange}
-                >
-                  <MenuItem value={10}>Star</MenuItem>
-                  <MenuItem value={20}>Meritorious</MenuItem>
-                  <MenuItem value={30}>Achiever </MenuItem>
-                  <MenuItem value={30}>Reasonable </MenuItem>
-                  <MenuItem value={30}>Trailing </MenuItem>
-                </Select>{" "}
-              </TableCell>
-            </TableRow>
-          </TableBody>
-          <TableBody>
-            <TableRow>
-              <TableCell textalign="center"> Self Development </TableCell>
-              <TableCell>
-                {" "}
-                Thin line that groups content in lists and layouts Thin line
-                that groups content in lists and layouts Thin line that groups
-                content in lists and layouts..
-              </TableCell>
-              <TableCell>
-                {" "}
-                <Select
-                  sx={{ height: "50px", width: "150px" }}
-                  labelId="demo-simple-select-label"
-                  id="demo-simple-select"
-                  value={age}
-                  label="Age"
-                  onChange={handleChange}
-                >
-                  <MenuItem value={10}>Star</MenuItem>
-                  <MenuItem value={20}>Meritorious</MenuItem>
-                  <MenuItem value={30}>Achiever </MenuItem>
-                  <MenuItem value={30}>Reasonable </MenuItem>
-                  <MenuItem value={30}>Trailing </MenuItem>
-                </Select>{" "}
-              </TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
-      </TableContainer>
+            <TableBody>
+              <TableRow>
+                <TableCell align="center">Customer Orientation</TableCell>
+                <TableCell align="center">
+                  Appreciations from the client
+                </TableCell>
+                <TableCell align="center">
+                  <FormControl fullWidth >
+                    <Select
+                      sx={{ height: "50px", width: "150px" }}
+                      value={formValues.customer_orientation_2}
+                      name='customer_orientation_2'
+                      onChange={handleFormValues}
+                    >
+                      <MenuItem value={"Trailing"}>Trailing</MenuItem>
+                      <MenuItem value={"Reasonable"}>Reasonable</MenuItem>
+                      <MenuItem value={"Achiever"}>Achiever</MenuItem>
+                      <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
+                      <MenuItem value={"Star"}>Star</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+            <TableBody>
+              <TableRow>
+                <TableCell align="center">Customer Orientation</TableCell>
+                <TableCell align="center">
+                  Handling of client communiation
+                </TableCell>
+                <TableCell align="center">
+                  <FormControl fullWidth >
+                    <Select
+                      sx={{ height: "50px", width: "150px" }}
+                      value={formValues.customer_orientation_3}
+                      name='customer_orientation_3'
+                      onChange={handleFormValues}
+                    >
+                      <MenuItem value={"Trailing"}>Trailing</MenuItem>
+                      <MenuItem value={"Reasonable"}>Reasonable</MenuItem>
+                      <MenuItem value={"Achiever"}>Achiever</MenuItem>
+                      <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
+                      <MenuItem value={"Star"}>Star</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+            <TableBody>
+              <TableRow>
+                <TableCell align="center">Operational Excellence </TableCell>
+                <TableCell align="center">
+                  Maintaining the defined FTR,EV & SV during the excution of the projects
+                </TableCell>
+                <TableCell align="center">
+                  <FormControl fullWidth >
+                    <Select
+                      sx={{ height: "50px", width: "150px" }}
+                      value={formValues.operational_excellence_1}
+                      name='operational_excellence_1'
+                      onChange={handleFormValues}
+                    >
+                      <MenuItem value={"Trailing"}>Trailing</MenuItem>
+                      <MenuItem value={"Reasonable"}>Reasonable</MenuItem>
+                      <MenuItem value={"Achiever"}>Achiever</MenuItem>
+                      <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
+                      <MenuItem value={"Star"}>Star</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            </TableBody>
 
-      <Box
-        sx={{
-          padding: "20px",
-          margin: "20px",
-          paddingLeft: "50px",
-          backgroundColor: "#f5f5f5",
-          borderRadius: "15px",
-        }}
+            <TableBody>
+              <TableRow>
+                <TableCell align="center">Operational Excellence </TableCell>
+                <TableCell align="center">
+                  Maintaining 95% productivity
+                </TableCell>
+                <TableCell align="center">
+                  <FormControl fullWidth >
+                    <Select
+                      sx={{ height: "50px", width: "150px" }}
+                      value={formValues.operational_excellence_2}
+                      name='operational_excellence_2'
+                      onChange={handleFormValues}
+                    >
+                      <MenuItem value={"Trailing"}>Trailing</MenuItem>
+                      <MenuItem value={"Reasonable"}>Reasonable</MenuItem>
+                      <MenuItem value={"Achiever"}>Achiever</MenuItem>
+                      <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
+                      <MenuItem value={"Star"}>Star</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+            <TableBody>
+              <TableRow>
+                <TableCell align="center">Self Development</TableCell>
+                <TableCell align="center">
+                  Ability to work independently and suggest process improvements
+                </TableCell>
+                <TableCell align="center">
+                  <FormControl fullWidth >
+                    <Select
+                      sx={{ height: "50px", width: "150px" }}
+                      value={formValues.self_development_1}
+                      name='self_development_1'
+                      onChange={handleFormValues}
+                    >
+                      <MenuItem value={"Trailing"}>Trailing</MenuItem>
+                      <MenuItem value={"Reasonable"}>Reasonable</MenuItem>
+                      <MenuItem value={"Achiever"}>Achiever</MenuItem>
+                      <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
+                      <MenuItem value={"Star"}>Star</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+            <TableBody>
+              <TableRow>
+                <TableCell align="center">Self Development</TableCell>
+                <TableCell align="center">
+                  Learning one additional CANDIDATE tool for gain exposure in a domain
+                </TableCell>
+                <TableCell align="center">
+                  <FormControl fullWidth >
+                    <Select
+                      sx={{ height: "50px", width: "150px" }}
+                      value={formValues.self_development_2}
+                      name='self_development_2'
+                      onChange={handleFormValues}
+                    >
+                      <MenuItem value={"Trailing"}>Trailing</MenuItem>
+                      <MenuItem value={"Reasonable"}>Reasonable</MenuItem>
+                      <MenuItem value={"Achiever"}>Achiever</MenuItem>
+                      <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
+                      <MenuItem value={"Star"}>Star</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+            <TableBody>
+              <TableRow>
+                <TableCell align="center">People Management</TableCell>
+                <TableCell align="center">
+                  Maintaining cardial working relation among the team
+                </TableCell>
+                <TableCell align="center">
+                  <FormControl fullWidth >
+                    <Select
+                      sx={{ height: "50px", width: "150px" }}
+                      value={formValues.people_management_1}
+                      name='people_management_1'
+                      onChange={handleFormValues}
+                    >
+                      <MenuItem value={"Trailing"}>Trailing</MenuItem>
+                      <MenuItem value={"Reasonable"}>Reasonable</MenuItem>
+                      <MenuItem value={"Achiever"}>Achiever</MenuItem>
+                      <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
+                      <MenuItem value={"Star"}>Star</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+            <TableBody>
+              <TableRow>
+                <TableCell align="center">People Management</TableCell>
+                <TableCell align="center">
+                  Guiding,Supervising & Helping others at work
+                </TableCell>
+                <TableCell align="center">
+                  <FormControl fullWidth >
+                    <Select
+                      sx={{ height: "50px", width: "150px" }}
+                      value={formValues.people_management_2}
+                      name='people_management_2'
+                      onChange={handleFormValues}
+                    >
+                      <MenuItem value={"Trailing"}>Trailing</MenuItem>
+                      <MenuItem value={"Reasonable"}>Reasonable</MenuItem>
+                      <MenuItem value={"Achiever"}>Achiever</MenuItem>
+                      <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
+                      <MenuItem value={"Star"}>Star</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Grid>
+
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
       >
-        <Grid container spacing={1}>
-          <Grid item xs={2.5}>
-            <FormControl fullWidth>
-              <InputLabel
-                sx={{ marginBottom: "15px" }}
-                id="demo-simple-select-label"
-              >
-                Recomended For
-              </InputLabel>
+        <Paper sx={{ width: "300px", padding: 3 }}>
+          <Grid
+            container
+            direction="row"
+            justifyContent="center"
+            alignItems="center"
+          >
+            <Grid>
+                <FormControl sx={{ width: "260px", mt: 1 }}>
+              <InputLabel>Recommended For</InputLabel>
               <Select
-                labelId="demo-simple-select-label"
-                sx={{ width: "250px", height: "55px" }}
-                id="demo-simple-select"
-                value={age}
-                label="Recomended For"
-                onChange={handleChange}
+                label="Recommended For"
+                sx={{ width: "260px" }}
+                value={recommended}
+                onChange={(e) => setRecommended(e.target.value)}
+                MenuProps={MenuProps}
               >
-                <MenuItem value={10}>Ten</MenuItem>
-                <MenuItem value={20}>Twenty</MenuItem>
-                <MenuItem value={30}>Thirty</MenuItem>
+                {options.reason_for_recomendation.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
-          </Grid>
+            </Grid>
 
-          <Grid item xs={2.5}>
-            {/* <InputLabel sx={{ color: "#000000" }} id="demo-simple-select-label"> Reason For Recomendation</InputLabel> */}
-            <TextField
-              id="outlined-multiline-static"
-              multiline
-              rows={2}
-              sx={{ width: "250px" }}
-              // id="outlined-basic"
-              label="Reason For Recomendation"
-              variant="outlined"
-            />
-          </Grid>
+            <Grid sx={{ mt: 2 }}>
+              <TextField  multiline style={{ width: 220 }} 
+                value={formValues.reason}
+                name='reason'
+                onChange={handleFormValues}></TextField>
+            </Grid>
 
-          <Grid item xs={2}>
-            <Button
-              sx={{ marginTop: "25px" }}
-              variant="contained"
-              size="small"
-              onClick={onSubmitHandle}
+            <Grid
+              container
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
             >
-              Submit
-            </Button>
+              <Button
+                sx={{ mt: 1 }}
+                variant="contained"
+                size="small"
+                onClick={onSubmitHandle}
+              >
+                Submit
+              </Button>
+            </Grid>
           </Grid>
-        </Grid>
-      </Box>
-    </div>
+        </Paper>
+      </Grid>
+    </div >
   );
 }
+export default React.memo(EmployeeConfirmation)

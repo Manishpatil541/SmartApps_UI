@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import Box from "@mui/material/Box";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -208,6 +208,7 @@ function TimeSheetTable({ user }) {
       .catch((err) => console.error(err));
   }, []);
 
+
   React.useEffect(() => {
     user &&
       leaveService
@@ -379,6 +380,7 @@ function TimeSheetTable({ user }) {
       {
         if (
           dayName === "Monday" &&
+          Leavedetail.leave === "Fullday_Leave" &&
           Leavedetail.leave_status === "Approved" &&
           Leavedetail.from_date === mondayDt
         ) {
@@ -386,6 +388,7 @@ function TimeSheetTable({ user }) {
         }
         if (
           dayName === "Monday" &&
+          Leavedetail.leave === "Fullday_Leave" &&
           Leavedetail.leave_status === "Requested" &&
           Leavedetail.from_date === mondayDt
         ) {
@@ -428,6 +431,7 @@ function TimeSheetTable({ user }) {
 
       if (
         dayName === "Tuesday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Approved" &&
         Leavedetail.from_date === tuesdayDt
       ) {
@@ -435,6 +439,7 @@ function TimeSheetTable({ user }) {
       }
       if (
         dayName === "Tuesday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Requested" &&
         Leavedetail.from_date === tuesdayDt
       ) {
@@ -481,6 +486,7 @@ function TimeSheetTable({ user }) {
 
       if (
         dayName === "Wednesday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Approved" &&
         Leavedetail.from_date === wednesdayDt
       ) {
@@ -488,6 +494,7 @@ function TimeSheetTable({ user }) {
       }
       if (
         dayName === "Wednesday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Requested" &&
         Leavedetail.from_date === wednesdayDt
       ) {
@@ -531,6 +538,7 @@ function TimeSheetTable({ user }) {
 
       if (
         dayName === "Thursday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Approved" &&
         Leavedetail.from_date === thursdayDt
       ) {
@@ -538,6 +546,7 @@ function TimeSheetTable({ user }) {
       }
       if (
         dayName === "Thursday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Requested" &&
         Leavedetail.from_date === thursdayDt
       ) {
@@ -582,6 +591,7 @@ function TimeSheetTable({ user }) {
 
       if (
         dayName === "Friday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Approved" &&
         Leavedetail.from_date === fridayDt
       ) {
@@ -589,6 +599,7 @@ function TimeSheetTable({ user }) {
       }
       if (
         dayName === "Friday" &&
+        Leavedetail.leave === "Fullday_Leave" &&
         Leavedetail.leave_status === "Requested" &&
         Leavedetail.from_date === fridayDt
       ) {
@@ -664,7 +675,7 @@ function TimeSheetTable({ user }) {
           .putTimesheet(data.id, data)
           .then((res) => {
             getTimesheet();
-            toast.showSuccess("TimeSheet Applied   Succssfully !!!!");
+            toast.showSuccess("TimeSheet Saved  Succssfully !!!!");
           })
           .catch((err) => {
             console.error(err);
@@ -675,7 +686,7 @@ function TimeSheetTable({ user }) {
           .then((res) => {
             getTimesheet();
             setTimeSheetData(res);
-            toast.showSuccess("TimeSheet Applied   Succssfully !!!!");
+            toast.showSuccess("TimeSheet Saved  Succssfully !!!!");
           })
           .catch((err) => {
             console.error(err);
@@ -724,7 +735,7 @@ function TimeSheetTable({ user }) {
 
 
   return (
-    <Box style={{ width: "100%" }}>
+    <Box sx={{ width: "98%" }}>
       <div>
         {GetListOfWeeks().map((week) => (
           <Button
@@ -843,7 +854,7 @@ function TimeSheetTable({ user }) {
                   fontSize: "15px",
                 }}
               >
-                Friday {fridayDt}
+                Friday<br/> {fridayDt}
               </TableCell>
               <TableCell
                 align="center"
@@ -1527,6 +1538,7 @@ function TimeSheetTable({ user }) {
                         onClick={() => removeFormFields(index)}
                         href="#text-buttons"
                         color="error"
+                        hidden={index == 0}
                       >
                         <HighlightOffRoundedIcon />
                       </Button>

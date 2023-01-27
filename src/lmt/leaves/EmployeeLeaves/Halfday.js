@@ -23,6 +23,7 @@ import LeaveService from "../leaveservice";
 import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
+import { connect } from "react-redux";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -68,7 +69,7 @@ const removeTimezoneOffset = (date) => {
 };
 
 const leaveService = new LeaveService();
-export default function HalfDay({ refresh }) {
+function HalfDay({ refresh, user }) {
   const [open, setOpen] = React.useState(false);
   const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
   const toast = useContext(ToastContext);
@@ -144,17 +145,14 @@ export default function HalfDay({ refresh }) {
     getOptions();
   }, []);
 
-  const holidayDate = holiday.map((holiday) => {
+
+  const holidayDate = holiday.map(holiday => {
     return holiday.date;
   });
 
   function disableWeekends(date) {
-    let formatedDate = moment(date).format("YYYY-MM-DD");
-    return (
-      date.getDay() === 0 ||
-      date.getDay() === 6 ||
-      holidayDate.some((d) => formatedDate === d)
-    );
+    let formatedDate = moment(date).format("YYYY-MM-DD")
+    return date.getDay() === 0 || date.getDay() === 6 || holidayDate.some(d => formatedDate === d);
   }
 
   const handleSubmit = () => {
@@ -175,9 +173,28 @@ export default function HalfDay({ refresh }) {
     setOpen(false);
   };
 
-  const filterdLocation = options.leave_type.choices.filter(
-    (location) => location.display_name !== "LOP"
-  );
+  const date = new Date(user && user.date_of_joining);
+  const date_of_joining = moment(date).format("YYYY-MM-DD");
+  const today = new Date();
+  const newDates = moment(today).format("YYYY-MM-DD");
+
+  let total = (new Date(newDates) - new Date(date_of_joining)) / (3600 * 24 * 1000) + 1;
+
+  let filterdLocation;
+  if (user && user.employee_type === "Trainee" && total < 90) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "")
+  }
+  if (user && user.employee_type === "Trainee" && total >= 90) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave" && location.display_name !== "LOP")
+  }
+  if (user && user.employee_type === "Permanent" && total >= 90) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Optional Leave")
+  }
+  if (user && user.employee_type === "Permanent" && total < 90) {
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "")
+  }
+
+
   return (
     <div>
       <Button
@@ -237,15 +254,14 @@ export default function HalfDay({ refresh }) {
               onChange={formik.handleChange}
               required
             >
-              {filterdLocation.map((name) => (
+              {user && filterdLocation.map((name) => (
                 <MenuItem key={name.value} value={name.value}>
                   {name.display_name}
                 </MenuItem>
               ))}
             </Select>
-            {formik.touched.type && formik.errors.type ? (
-              <p style={{ color: "red" }}>{formik.errors.type}</p>
-            ) : null}
+            {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
+              {formik.errors.type}</p> : null}
 
             <Typography>From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -263,13 +279,15 @@ export default function HalfDay({ refresh }) {
                     target: { name: "fromDate", value: value },
                   })
                 }
-                renderInput={(params) => <TextField size="small" {...params} />}
+
+                renderInput={(params) => (
+                  <TextField size="small" {...params} />
+                )}
                 required
               />
             </LocalizationProvider>
-            {formik.touched.fromDate && formik.errors.fromDate ? (
-              <p style={{ color: "red" }}>{formik.errors.fromDate}</p>
-            ) : null}
+            {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
+              {formik.errors.fromDate}</p> : null}
 
             <Typography>Comment</Typography>
             <TextareaAutosize
@@ -281,9 +299,8 @@ export default function HalfDay({ refresh }) {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
             />
-            {formik.touched.comment && formik.errors.comment ? (
-              <p style={{ color: "red" }}>{formik.errors.comment}</p>
-            ) : null}
+            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+              {formik.errors.comment}</p> : null}
           </Box>
 
           <Button
@@ -293,8 +310,8 @@ export default function HalfDay({ refresh }) {
               backgroundColor: "#20ad96",
               color: "white",
               width: "90px",
-              margin: "0 auto",
-              display: "flex",
+              margin: '0 auto',
+              display: "flex"
             }}
           >
             Apply
@@ -306,8 +323,8 @@ export default function HalfDay({ refresh }) {
             style={{
               backgroundColor: "#20ad96",
               color: "white",
-              margin: "10px  auto",
-              display: "flex",
+              margin: '10px  auto',
+              display: "flex"
             }}
           >
             Cancel
@@ -318,3 +335,10 @@ export default function HalfDay({ refresh }) {
     </div>
   );
 }
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+
+export default connect(mapStateToProps)(HalfDay);

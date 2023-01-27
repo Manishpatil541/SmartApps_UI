@@ -5,19 +5,35 @@ import Box from "@mui/material/Box";
 import { LeaveContext } from "./LeaveProvider";
 import classes from '../../home/Home.module.css'
 import { connect } from "react-redux";
+import moment from "moment";
 
 const leaveService = new LeaveService();
 
 function LeaveAvailability({ user }) {
   const [Leavedetails, setLeaveDetails] = useState([]);
 
+  const date = new Date(user && user.date_of_joining);
+  const date_of_joining = moment(date).format("YYYY-MM-DD");
+  const today = new Date();
+  const newDates = moment(today).format("YYYY-MM-DD");
+
+  let total = (new Date(newDates) - new Date(date_of_joining)) / (3600 * 24 * 1000) + 1;
+  
   useEffect(() => {
-    user && leaveService
+    if (total < 90) {
+      user && leaveService
+      .getLeaveDetails("")
+      .then((res) => setLeaveDetails(res))
+      .catch((err) => console.error(err));
+    }
+    if(total>=90)
+    {
+      user && leaveService
       .getLeaveDetails(`api/leave_application/leave-availability/?employee_name=${user.id}`)
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
-  }, []);
-
+    }
+     }, []);
 
   const columns = [
 

@@ -20,6 +20,7 @@ import { Link } from "react-router-dom";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Card from "@mui/material/Card";
+import moment from "moment";
 
 const projectService = new ProjectService();
 
@@ -120,7 +121,7 @@ function ProjectApproval() {
             variant="h5"
             id="tableTitle"
             padding="5px"
-            marginLeft="1%"
+            marginLeft="38%"
           >
             Projects waiting for approval
           </Typography>
@@ -178,7 +179,7 @@ function ProjectApproval() {
                   {projectDetail.project_type}
                 </TableCell>
                 <TableCell sx={{ fontSize: "15px" }}>
-                  {projectDetail.start_date}
+                  {moment(projectDetail.start_date).format("YYYY-MM-DD")} 
                 </TableCell>
                 <TableCell sx={{ fontSize: "16px" }}>
                   {projectDetail.estimated_hours}

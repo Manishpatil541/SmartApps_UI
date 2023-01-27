@@ -46,9 +46,9 @@ function Header({ logout, isAuthenticated, user }) {
   useEffect(() => {
     FrontpageServicess.getAnniversary("/api/anniversary/")
       .then((res) => setAnniversary(res))
-      .catch((err) => console.log(err))
-  }, [])
-  console.log(anniversary, 's');
+      .catch((err) => console.log(err));
+  }, []);
+  console.log(anniversary, "s");
   const getProfile = useCallback(() => {
     if (user) {
       policyservice
@@ -145,7 +145,6 @@ function Header({ logout, isAuthenticated, user }) {
       {
         label: "Leave Management System",
         command: () => navigate("/lmt/createLeaves"),
-
       },
       {
         label: "Miscellaneous Tools",
@@ -333,7 +332,11 @@ function Header({ logout, isAuthenticated, user }) {
                         <p>{birday.username}</p>
                       </div>
                       <div class="flip-card-back">
-                        <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
+                        <p>
+                          I hope your special day will bring you lots of
+                          happiness, love, and fun. You deserve them a lot.
+                          Enjoy!
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -349,15 +352,25 @@ function Header({ logout, isAuthenticated, user }) {
           </h3>
           <Newjoinees />
         </Paper>
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Work Anniversary Wishes  </h3>
-          <Grid containerdirection="row" justifyContent="center" alignItems="center">
-
+        <Paper sx={{ overflowY: "scroll", backgroundColor: "#eeeeee" }}>
+          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
+            Work Anniversary Wishes{" "}
+          </h3>
+          <Grid
+            containerdirection="row"
+            justifyContent="center"
+            alignItems="center"
+          >
             {anniversary.map((person, index) => (
-              <div style={{}}>
-                <p style={{ textAlign: "center" }}> <b>{person.username} </b> have made this year an absolute success with your hard work and dedication. Thank you! &#127775; </p>
-              <p style={{textAlign:"center"}}>___________________</p>
-              </div>
+              <marquee direction="up">
+                <p style={{ textAlign: "center" }}>
+                  {" "}
+                  <b>{person.username} </b> have made this year an absolute
+                  success with your hard work and dedication. Thank you!
+                  &#127775;{" "}
+                </p>
+                <p style={{ textAlign: "center" }}>___________________</p>
+              </marquee>
             ))}
           </Grid>
         </Paper>
@@ -390,8 +403,10 @@ function Header({ logout, isAuthenticated, user }) {
             <div
               className="slide"
               key={index}
-            // style={{ backgroundColor }}
-            ><img src={backgroundColor.image} width='400px' height='300px' /></div>
+              // style={{ backgroundColor }}
+            >
+              <img src={backgroundColor.image} width="400px" height="300px" />
+            </div>
           ))}
         </div>
 
