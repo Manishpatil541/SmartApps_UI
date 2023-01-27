@@ -82,19 +82,22 @@ function CreateProjectCode() {
       comments: ""
     },
     onSubmit: ( values) => {
+      console.log("dd")
       const data = {
         project_name: formik.values.project_name,
         project_code: formik.values.project_code,
         comments: formik.values.comments
       };
+
       projectService
-        .postRoleDetails(data)
+        .postCodeDetails(data)
         .then((_) => {
           setProjectName("")
           setProjectCode("");
           setText("");
           formik.resetForm();
           toast.showSuccess("Data Added  Succssfully !!!!");
+          getData();
         })
         .catch((err) => {
           console.error(err);
@@ -261,7 +264,7 @@ function CreateProjectCode() {
                   {data.id}
                 </TableCell>
                 <TableCell sx={{ fontSize: "16px" }}>
-                  {data.project_name}
+                  {data.projectname}
                 </TableCell>
                 <TableCell sx={{ fontSize: "16px" }}>
                   {data.project_code}

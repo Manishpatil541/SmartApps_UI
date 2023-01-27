@@ -36,12 +36,12 @@ const projectService = new ProjectService();
 
 function EditProject() {
 
-  const [projectName, setProjectName] = useState('');
+  // const [projectName, setProjectName] = useState('');
   const [projectData, setProjectData] = useState('');
-  const [location, setLocation] = useState('');
-  const [role, setRole] = useState('');
-  const [employeeName, setEmployeeName] = useState('');
-  const [department, setDepartment] = useState('');
+  // const [location, setLocation] = useState('');
+  // const [role, setRole] = useState('');
+  // const [employeeName, setEmployeeName] = useState('');
+  // const [department, setDepartment] = useState('');
   const [addRole, setAddRole] = useState('');
   const [roleDept, setRoleDept] = useState('');
   const [addDept, setAddDept] = useState('');
@@ -56,7 +56,6 @@ function EditProject() {
     department: { choices: [] },
     project_name: { choices: [] },
   });
-  console.log(roleOptions)
   const [open, setOpen] = React.useState(false);
   const [open1, setOpen1] = React.useState(false);
 
@@ -161,6 +160,7 @@ function EditProject() {
 
 
   const formik = useFormik({
+
     initialValues: {
       department: "",
       employee: "",
@@ -168,22 +168,18 @@ function EditProject() {
       working_location: "",
       project_name: ""
     },
-    onSubmit: ( ) => {
+
+    onSubmit: (values) => {
       const data = {
-        department: formik.values.department,
-        employee: formik.values.employee,
-        role: formik.values.role,
+        project_name: formik.values.project_name,
         working_location: formik.values.working_location,
-        project_name: formik.values.project_name
+        department: formik.values.department,
+        employeename: formik.values.employee,
+        role: formik.values.role,
       };
       projectService
         .postRoleDetails(data)
         .then((_) => {
-          setDepartment("")
-          setEmployeeName("");
-          setRole("");
-          setLocation("");
-          setProjectName("");
           toast.showSuccess("Data Added  Succssfully !!!!");
         })
         .catch((err) => {
@@ -200,9 +196,10 @@ function EditProject() {
     }),
   });
 
-  const onSubmitHandle = () => {
-    formik.handleSubmit()
-  };
+  const SubmitHandle = () => {
+    formik.handleSubmit();
+  }
+
 
   const deleteActivity = (id) => {
     projectService
@@ -214,56 +211,60 @@ function EditProject() {
 
   };
 
+  console.log(formik.values.project_name)
   return (
     <div>
-       <div>
-      <Typography style={{ padding: 10 }} gutterbottom =" true" variant="h5" align="center">
-        Assign Roles
-      </Typography>
-      <Grid>
-        <Card style={{ maxWidth: 600, backgroundColor:"#f5f5f5", padding: "20px", margin: "0 auto" }}>
-          <CardContent>
-            <form>
-              <Grid container spacing={1}>
-                <Grid xs={12} sm={6} item>
-                  <Typography gutterbottom =" true" variant="h7" align="left">
-                    Project Name
-                  </Typography>
-                  <FormControl sx={{ m: 1, minWidth: 220 }}>
-                    <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
-                    <Select
-                      labelId="demo-simple-select-label"
-                      id="demo-simple-select"
-                      label="Project Name"
-                      required
-                      sx={{ width: "220px" }}
-                      value={projectName}
-                      onChange={(e) => setProjectName(e.target.value)}
-                      input={<OutlinedInput label="Location" />}
-                      MenuProps={MenuProps}
-                    >
-                      {roleOptions && roleOptions.project_name.choices.map((name) => (
-                        <MenuItem
-                          key={name.value}
-                          value={name.value}
-                        >
-                          {name.display_name}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                </Grid>
-                <Grid xs={12} sm={6} style={{ paddingTop: 12 }} item>
-                  <Typography style={{ paddingTop: 12 }} gutterbottom =" true" variant="h7" align="left">
-                    Working location
-                  </Typography>
-                  <TextField
-                   sx={{ m: 1 }}
-                    placeholder="Working location"
-                    label=" Working location"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    variant="outlined"
+      <div>
+        <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
+          Assign Roles
+        </Typography>
+        <Grid>
+          <Card style={{ maxWidth: 600, backgroundColor: "#f5f5f5", padding: "20px", margin: "0 auto" }}>
+            <CardContent>
+              <form>
+                <Grid container spacing={1}>
+                  <Grid xs={12} sm={6} item>
+                    <Typography gutterbottom=" true" variant="h7" align="left">
+                      Project Name
+                    </Typography>
+                    <FormControl sx={{ m: 1, minWidth: 220 }}>
+                      <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-label"
+                        id="demo-simple-select"
+                        label="Project Name"
+                        required
+                        name="project_name"
+                        value={formik.values.project_name}
+                        onChange={formik.handleChange}
+                        input={<OutlinedInput label="Project Name" />}
+                        MenuProps={MenuProps}
+                      >
+                        {roleOptions && roleOptions.project_name.choices.map((name) => (
+                          <MenuItem
+                            key={name.value}
+                            value={name.value}
+                          >
+                            {name.display_name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                    {formik.touched.project_name && formik.errors.project_name ? <p style={{ color: "red" }}>
+                      {formik.errors.project_name}</p> : null}
+                  </Grid>
+                  <Grid xs={12} sm={6} style={{ paddingTop: 12 }} item>
+                    <Typography style={{ paddingTop: 12 }} gutterbottom=" true" variant="h7" align="left">
+                      Working location
+                    </Typography>
+                    <TextField
+                      sx={{ m: 1 }}
+                      placeholder="Working location"
+                      label=" Working location"
+                      name="working_location"
+                      value={formik.values.working_location}
+                      onChange={formik.handleChange}
+                      variant="outlined"
                     />
                     {formik.touched.working_location && formik.errors.working_location ? <p style={{ color: "red" }}>
                       {formik.errors.working_location}</p> : null}
@@ -367,14 +368,23 @@ function EditProject() {
                       sx={{ marginTop: "20px" }}
                     />
                   </Grid>
-                  <Grid item xs={12}>
+                  {/* <Grid item xs={12}>
                     <Button
                       // type="submit"
                       align="left"
                       variant="outlined"
                       color="primary"
-                      onClick={onSubmitHandle}
-                    >Add</Button>
+                      onClick={SubmitHandle}
+                    >Addd</Button>
+                  </Grid> */}
+                  <Grid item xs={12}>
+                    <Button
+                      align="left"
+                      variant="outlined"
+                      color="primary"
+                      onClick={SubmitHandle}>
+                      Add
+                    </Button>
                   </Grid>
                 </Grid>
               </form>

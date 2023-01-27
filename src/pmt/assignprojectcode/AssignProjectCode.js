@@ -161,7 +161,7 @@ function AssignProjectCode() {
         comments: formik.values.comments,
       };
       projectService
-        .postRoleDetails(data)
+        .postProjectCode(data)
         .then((_) => {
           setProjectName("")
           setEmployeeName("")
@@ -172,6 +172,7 @@ function AssignProjectCode() {
           setStartDate("")
           setComments("")
           toast.showSuccess("Data Added  Succssfully !!!!");
+          getData();
         })
         .catch((err) => {
           console.error(err);
@@ -196,38 +197,7 @@ function AssignProjectCode() {
   const end_date = formik.values.end_date ? convertDate(formik.values.end_date) :""  ;
   const start_date = formik.values.end_date ? convertDate(formik.values.start_date) : "" ;
 
-  // const onSubmitHandle = () => {
-  //   convertDate()
-  //   const data = {
-  //     project_name: projectName,
-  //     project_code: projectCode,
-  //     dept: projectCode,
-  //     part_no: partNumber,
-  //     estimated_hours: estimatedHre,
-  //     end_date: endDate ? convertDate(endDate) : "",
-  //     start_date: startDate ? convertDate(startDate) : "",
-  //     comments: comments,
-  //   };
-  //   projectService
-  //     .postAssignProjectCode(data)
-  //     .then((_) => {
-  //       setProjectName("")
-  //       setEmployeeName("")
-  //       setProjectCode("")
-  //       setPartNumber("")
-  //       setEstimatedHrs("")
-  //       setEndDate("")
-  //       setStartDate("")
-  //       setComments("")
-  //       // convertDate1()
-  //       convertDate()
-  //       toast.showSuccess("Data Added  Succssfully !!!!");
-  //     })
-  //     .catch((err) => {
-  //       console.error(err);
-  //     });
-  // }
-
+   
   const deleteActivity = (id) => {
     projectService
       .deleteAssignProjectCode(id)
@@ -264,7 +234,7 @@ function AssignProjectCode() {
                         name="project_name"
                         value={formik.values.project_name}
                         onChange={formik.handleChange}
-                        input={<OutlinedInput label="Location" />}
+                        input={<OutlinedInput label="Project Name" />}
                         MenuProps={MenuProps}
                       >
                         {options.project_name.choices.map((name) => (
@@ -370,12 +340,13 @@ function AssignProjectCode() {
                     <FormControl sx={{ m: 1, minWidth: 200 }}>
                       <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DatePicker
-                          label="."
-                          // value={startDate}
-                          // onChange={(e) => setStartDate(e.target.value)} 
-                          name="start_date"
+                          label="Start Date"
                           value={formik.values.start_date}
-                          onChange={formik.handleChange}
+                          onChange={(value) =>
+                            formik.handleChange({
+                              target: { name: "start_date", value: value },
+                            })
+                          }
                           renderInput={(params) => <TextField {...params} />}
                         />
                       </LocalizationProvider>
@@ -390,14 +361,13 @@ function AssignProjectCode() {
                     <FormControl sx={{ m: 1, minWidth: 200 }}>
                       <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DatePicker sx={{ height: "30px" }}
-                          label="."
-                          // value={endDate}
-                          // onChange={(newValue) => {
-                          //   setEndDate(newValue);
-                          // }}
-                          name="end_date"
+                          label="End Date"
                           value={formik.values.end_date}
-                          onChange={formik.handleChange}
+                          onChange={(value) =>
+                            formik.handleChange({
+                              target: { name: "end_date", value: value },
+                            })
+                          }
                           format="YYYY-MM-DD"
                           renderInput={(params) => <TextField {...params} />}
                         />
@@ -418,9 +388,10 @@ function AssignProjectCode() {
                         id="demo-simple-select"
                         label="Select"
                         sx={{ width: "220px" }}
-                        value={employeeName}
-                        onChange={(e) => setEmployeeName(e.target.value)}
-                        input={<OutlinedInput label="Location" />}
+                        name="team_member"
+                        value={formik.values.team_member}
+                        onChange={formik.handleChange}
+                        input={<OutlinedInput label="Team Members" />}
                         MenuProps={MenuProps}
                       >
                         {options.team_member.choices.map((name) => (
