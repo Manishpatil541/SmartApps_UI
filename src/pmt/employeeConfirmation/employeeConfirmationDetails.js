@@ -29,10 +29,10 @@ function EmployeeConfirmationDetails() {
     const [comment, setComment] = useState('')
     const [visible, setVisible] = useState(false);
 
-    const [selectedUri, setSelectedUri] = useState("");
-    const [viewPolicy, setViewPolicy] = useState(false);
-    const ViewHandleOpen = () => setViewPolicy(true);
-    const ViewHandleClose = () => setViewPolicy(false);
+    // const [selectedUri, setSelectedUri] = useState("");
+    // const [viewPolicy, setViewPolicy] = useState(false);
+    // const ViewHandleOpen = () => setViewPolicy(true);
+    // const ViewHandleClose = () => setViewPolicy(false);
 
     const [options, setOptions] = useState({
         status: { choices: [] },
@@ -51,8 +51,6 @@ function EmployeeConfirmationDetails() {
         getList();
     }, [status])
 
-    // console.log(status, 'statsu')
-    // console.log(employeeDetails, 'employeeDetails')
     const getOptions = () => {
         projectService
             .getEmployeeStatusOptions()
@@ -101,19 +99,18 @@ function EmployeeConfirmationDetails() {
     };
 
     useEffect(() => {
-        // getList();
         getOptions();
     }, [])
 
 
     let dt = employeeDetails.filter((value) => value.employee_id === visible);
-    // console.log("dt", dt)
-    const handleViewDoc = (confirmation_letter) => {
-        setSelectedUri(confirmation_letter);
-        ViewHandleOpen();
-    };
-    const docs = [{ uri: selectedUri }];
-    console.log(selectedUri)
+
+    // const handleViewDoc = (confirmation_letter) => {
+    //     setSelectedUri(confirmation_letter);
+    //     ViewHandleOpen();
+    // };
+    // const docs = [{ uri: selectedUri }];
+    // console.log(selectedUri)
     return (
         <>
             <Grid
@@ -170,7 +167,6 @@ function EmployeeConfirmationDetails() {
                                                         onChange={(e) => setComment(e.target.value)} /> : <p style={{ position: 'relative', top: '8px' }}>{details.comment}</p>}</TableCell>
                                                 <TableCell align="center">{details.status === 'PENDING' ? <><Button
                                                     onClick={() => patchLeaveManagerApprove(details.id)}
-                                                    // value={confirmed}
                                                     variant="contained"
                                                     color="success"
                                                     size="small"
@@ -179,7 +175,6 @@ function EmployeeConfirmationDetails() {
                                                 </Button>
                                                     <Button sx={{ position: 'relative', left: "10px" }}
                                                         onClick={() => patchLeaveManagerNotconfirm(details.id)}
-                                                        // value={notconfirmed}
                                                         variant="contained"
                                                         color="error"
                                                         size="small"
@@ -195,7 +190,7 @@ function EmployeeConfirmationDetails() {
                                                         variant="outlined"
                                                         sx={{ border: "1px solid red", color: "red" }}
                                                     /> : ''}</TableCell>
-                                                <TableCell align="center"><Button variant='contained' onClick={() =>handleViewDoc(details.confirmation_letter)}>Confirmation Letter</Button></TableCell>
+                                                <TableCell align="center"><Button variant='contained' onClick={() => window.open(details.confirmation_letter)}>Confirmation Letter</Button></TableCell>
                                             </TableRow>
                                         </>
                                     )
@@ -209,44 +204,43 @@ function EmployeeConfirmationDetails() {
             </Grid>
 
             {visible &&
-                // <hr />
                 <div >
 
                     <Grid sx={{ mt: 2 }}
                         container
-                        // direction="coloumn"
                         justifyContent="center"
                         alignItems="center"
                     >
 
                         {dt.map((data) => {
                             return (<>
-                                <Grid 
+                                <Grid
                                     container
                                     direction="row"
                                     justifyContent="center"
                                     alignItems="center"
                                 >
-                                <Chip
-                                    label={data.employee_name_user}
-                                    variant="outlined"
-                                    sx={{ border: "2px solid black", fontSize: '24px', width: '350px' }}
-                                /></Grid>
-                                <Grid sx={{mt:2}}
+                                    <Chip
+                                        label={data.employee_name_user}
+                                        variant="outlined"
+                                        sx={{ border: "2px solid black", fontSize: '24px', width: '350px' }}
+                                    /></Grid>
+                                    <Paper elevation={2} sx={{ width: '400px', mt: 3, padding: 1 }}>
+                                <Grid sx={{ mt: 2 }}
                                     container
                                     direction="column"
                                     justifyContent="center"
                                     alignItems="center"
                                 >
-                                    <TextField sx={{mt: 1, }} value={data.employee_name_user} label='Employee'>{data.employee_name_user}</TextField>
-                                    <TextField sx={{mt: 1 }} value={data.doj} label='DOJ'>{data.doj}</TextField>
-                                    <TextField sx={{mt: 1 }} value={data.employee_grade} label='Grade'>{data.employee_grade}</TextField>
-                                    <TextField sx={{mt: 1 }} value={data.period_on_probation} label='Period on Probation'>{data.period_on_probation}</TextField>
-                                    <TextField sx={{mt: 1 }} value={data.confirmation_due_date} label='Due date'>{data.confirmation_due_date}</TextField>
-                                    <TextField sx={{mt: 1 }} value={data.location} label='Location'>{data.location}</TextField>
-                                    <TextField sx={{mt: 1 }} value={data.adherence_to_office_hour} label='Employee'>{data.adherence_to_office_hour}</TextField>
-                                    <TextField sx={{mt: 1 }} value={data.overall_health} label='Overall Health'>{data.overall_health}</TextField>
-                                </Grid>
+                                    <TextField sx={{ mt: 1, }} value={data.employee_name_user} label='Employee Name'>{data.employee_name_user}</TextField>
+                                    <TextField sx={{ mt: 1 }} value={data.doj} label='DOJ'>{data.doj}</TextField>
+                                    <TextField sx={{ mt: 1 }} value={data.employee_grade} label='Grade'>{data.employee_grade}</TextField>
+                                    <TextField sx={{ mt: 1 }} value={data.period_on_probation} label='Period on Probation'>{data.period_on_probation}</TextField>
+                                    <TextField sx={{ mt: 1 }} value={data.confirmation_due_date} label='Due date'>{data.confirmation_due_date}</TextField>
+                                    <TextField sx={{ mt: 1 }} value={data.location} label='Location'>{data.location}</TextField>
+                                    <TextField sx={{ mt: 1 }} value={data.adherence_to_office_hour} label='Employee'>{data.adherence_to_office_hour}</TextField>
+                                    <TextField sx={{ mt: 1 }} value={data.overall_health} label='Overall Health'>{data.overall_health}</TextField>
+                                    </Grid></Paper>
                             </>
                             )
                         })}
@@ -268,8 +262,6 @@ function EmployeeConfirmationDetails() {
                                     <TableContainer
                                         sx={{
                                             width: "70%",
-                                            // marginRight: "50px",
-                                            // marginLeft: "80px",
                                             padding: "20px",
                                             overflow: "inherit",
                                         }}
@@ -390,7 +382,7 @@ function EmployeeConfirmationDetails() {
                                             </TableBody>
                                         </Table>
                                     </TableContainer>
-                                    <Card
+                                    {/* <Card
                                         sx={{
                                             boxShadow: "5px 10px 18px #888888",
                                             width: "40%",
@@ -424,7 +416,7 @@ function EmployeeConfirmationDetails() {
                                                 />
                                             </Box>
                                         </Modal>
-                                    </Card>
+                                    </Card> */}
                                 </>
                             )
                         })}
