@@ -206,19 +206,43 @@ export default class ProjectService {
   }
 
   postConfirmationData = (data) => {
-    return axios.post("api/activity/confirm/", data)
+    return axios.post("/api/activity/confirm_request/", data)
       .then((res) => {
         return res.data
       });
-
   }
 
-  getConfirmationDataDetails = () => {
-    return axios.get("/api/activity/confirm_request/").then((res) => res);
+  getConfirmationDataDetails = (params) => {
+    return axios.get(`${params}`).then((res) => res);
   };
+
+  // getConfirmationDetails = (params) => {
+  //   return axios.get(`${params}`).then((res) => res.data);
+  // };
 
   getProjectDetailData = () => {
     return axios.get("api/timesheet/Project_report/").then((res) => res);
+  };
+
+  patchManagerConfirmationcomment = (id, data, actions = "") => {
+    return axios
+      .patch(
+        `api/activity/confirm/${id}/${actions ? actions + "/" : ""
+        }`,
+        data
+      )
+      .then((res) => {
+        return res.data;
+      });
+  };
+
+  getEmployeeStatusOptions = () => {
+    return axios.options("/api/activity/confirm/").then((response) => {
+      return {
+        options: response.data.actions.POST,
+        default: response.data.default,
+      };
+    });
   };
 }
 

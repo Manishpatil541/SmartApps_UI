@@ -70,7 +70,6 @@ function EmployeeConfirmation() {
     adherence_to_office_hour: { choices: [] },
     overall_health: { choices: [] },
     kra_employee_name: { choices: [] },
-
   });
 
   const handleFormValues = (e) => {
@@ -107,7 +106,6 @@ function EmployeeConfirmation() {
     setconfirmationduedate(newValue);
   };
 
-
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
   const MenuProps = {
@@ -138,6 +136,8 @@ function EmployeeConfirmation() {
       adherence_to_office_hour: adherence,
       period_on_probation: probationPeriod,
       overall_health: overallhealth,
+      reason_for_recomendation: formValues.reason,
+      recomended_for:recommended,
       kra_employee_name: {
         customer_orientation_1: formValues.customer_orientation_1,
         customer_orientation_2: formValues.customer_orientation_2,
@@ -148,7 +148,6 @@ function EmployeeConfirmation() {
         self_development_2: formValues.self_development_2,
         people_management_1: formValues.people_management_1,
         people_management_2: formValues.people_management_2,
-        reason_for_recomendation: formValues.reason
       }
     };
     projectService
@@ -622,10 +621,11 @@ function EmployeeConfirmation() {
             </Grid>
 
             <Grid sx={{ mt: 2 }}>
-              <TextareaAutosize label='Reason for Recommendation' style={{ width: 220, height: '60px', }}
+            {/* <InputLabel>Reason for Recommendation</InputLabel> */}
+              <TextField label='Reason for Recommendation' multiline style={{ width: 220 }} 
                 value={formValues.reason}
                 name='reason'
-                onChange={handleFormValues}></TextareaAutosize>
+                onChange={handleFormValues}></TextField>
             </Grid>
 
             <Grid

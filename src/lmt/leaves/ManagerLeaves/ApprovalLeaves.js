@@ -97,7 +97,7 @@ function Approvalleave({ user }) {
   }, []);
 
 
-  const a = profileDetails.filter(  (d) =>    d.username === formValues.employee);
+  const a = profileDetails.filter(  (d) =>d.username === formValues.employee);
   const id = a.map((d) => {
     return d.id;
   });
@@ -156,7 +156,7 @@ function Approvalleave({ user }) {
         .then((_) => {
           setcomment("");
           getList();
-          toast.showSuccess("Approved Succssfull");
+          toast.showSuccess("Approved Successfull");
         });
     };
   };
@@ -338,6 +338,8 @@ function Approvalleave({ user }) {
       renderCell: (cellvalues) => {
         const value = cellvalues.row.leave_status;
         const id = cellvalues.row.id;
+
+        console.log('iddddd',id)
         if (value === "Requested") {
           return (
             <>
