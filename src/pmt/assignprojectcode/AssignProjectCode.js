@@ -31,7 +31,8 @@ import {
 import { Table } from "react-bootstrap";
 import { TableContainer } from "@mui/material";
 import Paper from "@mui/material/Paper";
-
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 const projectService = new ProjectService();
 
@@ -136,46 +137,105 @@ function AssignProjectCode() {
     setOpen1(false);
   };
 
+
+  const formik = useFormik({
+    initialValues: {
+      project_name: "",
+      project_code: "",
+      part_no: "",
+      estimated_hours: "",
+      end_date: null,
+      start_date: null,
+      team_member:"",
+      comments: ""
+    },
+    onSubmit: () => {
+      const data = {
+        project_name: formik.values.project_name,
+        project_code: formik.values.project_code,
+        part_no: formik.values.part_no,
+        estimated_hours: formik.values.estimated_hours,
+        end_date: end_date,
+        start_date:start_date,
+        team_member: formik.values.team_member,
+        comments: formik.values.comments,
+      };
+      projectService
+        .postRoleDetails(data)
+        .then((_) => {
+          setProjectName("")
+          setEmployeeName("")
+          setProjectCode("")
+          setPartNumber("")
+          setEstimatedHrs("")
+          setEndDate("")
+          setStartDate("")
+          setComments("")
+          toast.showSuccess("Data Added  Succssfully !!!!");
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    },
+    validationSchema: Yup.object({
+      project_name: Yup.string().required("Project name is required"),
+      project_code: Yup.string().required("Project Code is required"),
+      part_no: Yup.string().required("Part No is required"),
+      estimated_hours: Yup.string().required("Est Hrs are required"),
+      end_date: Yup.string().required("End Date is required").nullable(true),
+      start_date: Yup.string().required("Start Date is required").nullable(true),
+      team_member: Yup.string().required("Team member is required") ,
+      comments: Yup.string().required("comments are required")
+    }),
+  });
+
   const onSubmitHandle = () => {
-    convertDate()
-    const data = {
-      project_name: projectName,
-      project_code: projectCode,
-      dept: projectCode,
-      part_no: partNumber,
-      estimated_hours: estimatedHre,
-      end_date: endDate ? convertDate(endDate) : "",
-      start_date: startDate ? convertDate(startDate) : "",
-      comments: comments,
-    };
-    projectService
-      .postAssignProjectCode(data)
-      .then((_) => {
-        setProjectName("")
-        setEmployeeName("")
-        setProjectCode("")
-        setPartNumber("")
-        setEstimatedHrs("")
-        setEndDate("")
-        setStartDate("")
-        setComments("")
-        // convertDate1()
-        convertDate()
-        toast.showSuccess("Data Added  Succssfully !!!!");
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  }
+    formik.handleSubmit()
+  };
+
+  const end_date = formik.values.end_date ? convertDate(formik.values.end_date) :""  ;
+  const start_date = formik.values.end_date ? convertDate(formik.values.start_date) : "" ;
+
+  // const onSubmitHandle = () => {
+  //   convertDate()
+  //   const data = {
+  //     project_name: projectName,
+  //     project_code: projectCode,
+  //     dept: projectCode,
+  //     part_no: partNumber,
+  //     estimated_hours: estimatedHre,
+  //     end_date: endDate ? convertDate(endDate) : "",
+  //     start_date: startDate ? convertDate(startDate) : "",
+  //     comments: comments,
+  //   };
+  //   projectService
+  //     .postAssignProjectCode(data)
+  //     .then((_) => {
+  //       setProjectName("")
+  //       setEmployeeName("")
+  //       setProjectCode("")
+  //       setPartNumber("")
+  //       setEstimatedHrs("")
+  //       setEndDate("")
+  //       setStartDate("")
+  //       setComments("")
+  //       // convertDate1()
+  //       convertDate()
+  //       toast.showSuccess("Data Added  Succssfully !!!!");
+  //     })
+  //     .catch((err) => {
+  //       console.error(err);
+  //     });
+  // }
 
   const deleteActivity = (id) => {
     projectService
-    .deleteAssignProjectCode(id)
-    .then(( ) => {
-      toast.showError("Activity Deleted  Succssfully !!!!");
-      getData();
-    })
-   
+      .deleteAssignProjectCode(id)
+      .then(() => {
+        toast.showError("Activity Deleted  Succssfully !!!!");
+        getData();
+      })
+
   };
 
   return (
@@ -201,8 +261,9 @@ function AssignProjectCode() {
                         id="demo-simple-select"
                         label="Project Name"
                         sx={{ width: "220px" }}
-                        value={projectName}
-                        onChange={(e) => setProjectName(e.target.value)}
+                        name="project_name"
+                        value={formik.values.project_name}
+                        onChange={formik.handleChange}
                         input={<OutlinedInput label="Location" />}
                         MenuProps={MenuProps}
                       >
@@ -215,6 +276,8 @@ function AssignProjectCode() {
                           </MenuItem>
                         ))}
                       </Select>
+                      {formik.touched.project_name && formik.errors.project_name ? <p style={{ color: "red" }}>
+                        {formik.errors.project_name}</p> : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
@@ -228,12 +291,10 @@ function AssignProjectCode() {
                         id="demo-simple-select"
                         label="Project Code"
                         sx={{ width: "220px" }}
-                        value={projectCode}
-                        onChange={(e) =>
-                          setProjectCode(e.target.value)
-                          // console.log(e)
-                        }
-                        input={<OutlinedInput label="Location" />}
+                        name="project_code"
+                        value={formik.values.project_code}
+                        onChange={formik.handleChange}
+                        input={<OutlinedInput label="Project Code" />}
                         MenuProps={MenuProps}
                       >
                         {options.project_code.choices.map((name) => (
@@ -245,6 +306,8 @@ function AssignProjectCode() {
                           </MenuItem>
                         ))}
                       </Select>
+                      {formik.touched.project_code && formik.errors.project_code ? <p style={{ color: "red" }}>
+                        {formik.errors.project_code}</p> : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
@@ -258,9 +321,10 @@ function AssignProjectCode() {
                         id="demo-simple-select"
                         label="Part Number"
                         sx={{ width: "220px" }}
-                        value={partNumber}
-                        onChange={(e) => setPartNumber(e.target.value)}
-                        input={<OutlinedInput label="Location" />}
+                        name="part_no"
+                        value={formik.values.part_no}
+                        onChange={formik.handleChange}
+                        input={<OutlinedInput label="Part Number" />}
                         MenuProps={MenuProps}
                       >
                         {options.part_no.choices.map((name) => (
@@ -272,6 +336,8 @@ function AssignProjectCode() {
                           </MenuItem>
                         ))}
                       </Select>
+                      {formik.touched.part_no && formik.errors.part_no ? <p style={{ color: "red" }}>
+                        {formik.errors.part_no}</p> : null}
                     </FormControl>
                     <AddCircleOutlineRoundedIcon
                       onClick={handleClickOpen1}
@@ -287,13 +353,15 @@ function AssignProjectCode() {
                       <TextField
                         sx={{ minWidth: 150 }}
                         placeholder="Estimated Hours"
-                        onChange={(e) => setEstimatedHrs(e.target.value)}
-                        value={estimatedHre}
+                        name="estimated_hours"
+                        value={formik.values.estimated_hours}
+                        onChange={formik.handleChange}
                         label="Estimated Hours"
                         variant="outlined"
                         fullWidth required />
+                      {formik.touched.estimated_hours && formik.errors.estimated_hours ? <p style={{ color: "red" }}>
+                        {formik.errors.estimated_hours}</p> : null}
                     </FormControl>
-
                   </Grid>
                   <Grid xs={12} sm={6} item>
                     <Typography gutterbottom=" true" variant="h7" align="left">
@@ -303,12 +371,16 @@ function AssignProjectCode() {
                       <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DatePicker
                           label="."
-                          value={startDate}
+                          // value={startDate}
                           // onChange={(e) => setStartDate(e.target.value)} 
-                          onChange={handleChange1}
+                          name="start_date"
+                          value={formik.values.start_date}
+                          onChange={formik.handleChange}
                           renderInput={(params) => <TextField {...params} />}
                         />
                       </LocalizationProvider>
+                      {formik.touched.start_date && formik.errors.start_date ? <p style={{ color: "red" }}>
+                        {formik.errors.start_date}</p> : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
@@ -319,14 +391,19 @@ function AssignProjectCode() {
                       <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DatePicker sx={{ height: "30px" }}
                           label="."
-                          value={endDate}
-                          onChange={(newValue) => {
-                            setEndDate(newValue);
-                          }}
+                          // value={endDate}
+                          // onChange={(newValue) => {
+                          //   setEndDate(newValue);
+                          // }}
+                          name="end_date"
+                          value={formik.values.end_date}
+                          onChange={formik.handleChange}
                           format="YYYY-MM-DD"
                           renderInput={(params) => <TextField {...params} />}
                         />
                       </LocalizationProvider>
+                      {formik.touched.end_date && formik.errors.end_date ? <p style={{ color: "red" }}>
+                        {formik.errors.end_date}</p> : null}
                     </FormControl>
                   </Grid>
 
@@ -355,6 +432,8 @@ function AssignProjectCode() {
                           </MenuItem>
                         ))}
                       </Select>
+                      {formik.touched.project_name && formik.errors.project_name ? <p style={{ color: "red" }}>
+                        {formik.errors.project_name}</p> : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
@@ -365,11 +444,14 @@ function AssignProjectCode() {
                       <TextField
                         sx={{ minWidth: 150 }}
                         placeholder="Comments"
-                        onChange={(e) => setComments(e.target.value)}
-                        value={comments}
+                        name="comments"
+                        value={formik.values.comments}
+                        onChange={formik.handleChange}
                         label="Comments"
                         variant="outlined"
                         fullWidth required />
+                        {formik.touched.comments && formik.errors.comments ? <p style={{ color: "red" }}>
+                        {formik.errors.comments}</p> : null}
                     </FormControl>
                   </Grid>
                   <Button
