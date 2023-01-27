@@ -20,20 +20,25 @@ import { ToastContext } from '../../providers/ToastProvider';
 import { data } from 'jquery';
 import DocViewer, { DocViewerRenderers } from "@cyntler/react-doc-viewer";
 import Modal from "@mui/material/Modal";
+import { CSVLink } from "react-csv";
+
 const projectService = new ProjectService();
 function EmployeeConfirmationDetails() {
     const [status, setStatus] = useState('');
     const [employeeDetails, setEmployeeDetails] = useState([]);
     const [comment, setComment] = useState('')
     const [visible, setVisible] = useState(false);
-    const toast = React.useContext(ToastContext);
+
     const [selectedUri, setSelectedUri] = useState("");
     const [viewPolicy, setViewPolicy] = useState(false);
     const ViewHandleOpen = () => setViewPolicy(true);
     const ViewHandleClose = () => setViewPolicy(false);
+
     const [options, setOptions] = useState({
         status: { choices: [] },
     });
+
+    const toast = React.useContext(ToastContext);
 
     function getList() {
         projectService
@@ -46,8 +51,8 @@ function EmployeeConfirmationDetails() {
         getList();
     }, [status])
 
-    console.log(status, 'statsu')
-    console.log(employeeDetails, 'employeeDetails')
+    // console.log(status, 'statsu')
+    // console.log(employeeDetails, 'employeeDetails')
     const getOptions = () => {
         projectService
             .getEmployeeStatusOptions()
@@ -103,14 +108,12 @@ function EmployeeConfirmationDetails() {
 
     let dt = employeeDetails.filter((value) => value.employee_id === visible);
     // console.log("dt", dt)
-    const handleViewDoc = (filepath) => {
-        setSelectedUri(filepath);
-        
+    const handleViewDoc = (confirmation_letter) => {
+        setSelectedUri(confirmation_letter);
         ViewHandleOpen();
     };
     const docs = [{ uri: selectedUri }];
-    console.log(selectedUri,'url')
-    console.log(docs,'docs')
+    console.log(selectedUri)
     return (
         <>
             <Grid
@@ -192,7 +195,7 @@ function EmployeeConfirmationDetails() {
                                                         variant="outlined"
                                                         sx={{ border: "1px solid red", color: "red" }}
                                                     /> : ''}</TableCell>
-                                                <TableCell align="center"><Button variant='contained' onClick={() => handleViewDoc(details.confirmation_letter)} >Confirmation Letter</Button></TableCell>
+                                                <TableCell align="center"><Button variant='contained' onClick={() =>handleViewDoc(details.confirmation_letter)}>Confirmation Letter</Button></TableCell>
                                             </TableRow>
                                         </>
                                     )
@@ -218,26 +221,31 @@ function EmployeeConfirmationDetails() {
 
                         {dt.map((data) => {
                             return (<>
-
-                                <Chip
-                                    label={data.employee_name_user}
-                                    variant="outlined"
-                                    sx={{ border: "2px solid black", fontSize: '24px', width: '300px' }}
-                                />
-                                <Grid sx={{ mr: 20 }}
+                                <Grid 
                                     container
-                                    direction="coloumn"
+                                    direction="row"
                                     justifyContent="center"
                                     alignItems="center"
                                 >
-                                    <TextField sx={{ ml: 20, mt: 4, }} value={data.employee_name_user} label='Employee'>{data.employee_name_user}</TextField>
-                                    <TextField sx={{ ml: 20, mt: 4 }} value={data.doj} label='DOJ'>{data.doj}</TextField>
-                                    <TextField sx={{ ml: 20, mt: 4 }} value={data.employee_grade} label='Grade'>{data.employee_grade}</TextField>
-                                    <TextField sx={{ ml: 20, mt: 4 }} value={data.period_on_probation} label='Period on Probation'>{data.period_on_probation}</TextField>
-                                    <TextField sx={{ ml: 20, mt: 4 }} value={data.confirmation_due_date} label='Due date'>{data.confirmation_due_date}</TextField>
-                                    <TextField sx={{ ml: 20, mt: 4 }} value={data.location} label='Location'>{data.location}</TextField>
-                                    <TextField sx={{ ml: 20, mt: 4 }} value={data.adherence_to_office_hour} label='Employee'>{data.adherence_to_office_hour}</TextField>
-                                    <TextField sx={{ ml: 20, mt: 4 }} value={data.overall_health} label='Overall Health'>{data.overall_health}</TextField>
+                                <Chip
+                                    label={data.employee_name_user}
+                                    variant="outlined"
+                                    sx={{ border: "2px solid black", fontSize: '24px', width: '350px' }}
+                                /></Grid>
+                                <Grid sx={{mt:2}}
+                                    container
+                                    direction="column"
+                                    justifyContent="center"
+                                    alignItems="center"
+                                >
+                                    <TextField sx={{mt: 1, }} value={data.employee_name_user} label='Employee'>{data.employee_name_user}</TextField>
+                                    <TextField sx={{mt: 1 }} value={data.doj} label='DOJ'>{data.doj}</TextField>
+                                    <TextField sx={{mt: 1 }} value={data.employee_grade} label='Grade'>{data.employee_grade}</TextField>
+                                    <TextField sx={{mt: 1 }} value={data.period_on_probation} label='Period on Probation'>{data.period_on_probation}</TextField>
+                                    <TextField sx={{mt: 1 }} value={data.confirmation_due_date} label='Due date'>{data.confirmation_due_date}</TextField>
+                                    <TextField sx={{mt: 1 }} value={data.location} label='Location'>{data.location}</TextField>
+                                    <TextField sx={{mt: 1 }} value={data.adherence_to_office_hour} label='Employee'>{data.adherence_to_office_hour}</TextField>
+                                    <TextField sx={{mt: 1 }} value={data.overall_health} label='Overall Health'>{data.overall_health}</TextField>
                                 </Grid>
                             </>
                             )
@@ -422,6 +430,35 @@ function EmployeeConfirmationDetails() {
                         })}
                     </Grid>
                 </div>}
+            {visible &&
+                <>
+                    <Grid
+                        container
+                        direction="row"
+                        justifyContent="center"
+                        alignItems="center"
+                    >
+                        {dt.map((data1) => {
+                            return (
+                                <>
+
+                                    <Paper sx={{ width: "300px", padding: 3 }}>
+                                        <Grid
+                                            container
+                                            direction="row"
+                                            justifyContent="center"
+                                            alignItems="center"
+                                        >
+                                            <Grid>
+                                                <TextField multiline style={{ width: 220 }} value={data1.reason_for_recomendation}>{data1.reason_for_recomendation}</TextField>
+                                            </Grid>
+
+                                            <Grid sx={{ mt: 2 }}>
+                                                <TextField multiline style={{ width: 220 }} value={data1.recomended_for}>{data1.recomended_for}</TextField>
+                                            </Grid></Grid></Paper>
+                                </>
+                            )
+                        })} </Grid></>}
         </>
     )
 
