@@ -297,7 +297,7 @@ function Header({ logout, isAuthenticated, user }) {
     return () => { };
   }, [index1]);
 
-
+ 
   return (
     <div style={{ width: "100%" }} className="nav-bar"   >
       <Menubar model={items} start={start} />

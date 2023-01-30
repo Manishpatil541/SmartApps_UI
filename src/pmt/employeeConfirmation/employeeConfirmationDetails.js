@@ -20,14 +20,16 @@ import { ToastContext } from '../../providers/ToastProvider';
 import { data } from 'jquery';
 import DocViewer, { DocViewerRenderers } from "@cyntler/react-doc-viewer";
 import Modal from "@mui/material/Modal";
-
+import { useCallback } from 'react';
+import { connect } from "react-redux";
 
 const projectService = new ProjectService();
-function EmployeeConfirmationDetails() {
+function EmployeeConfirmationDetails({ user }) {
     const [status, setStatus] = useState('');
     const [employeeDetails, setEmployeeDetails] = useState([]);
     const [comment, setComment] = useState('')
     const [visible, setVisible] = useState(false);
+    const [profileDetail, setProfileDetail] = useState({});
 
     // const [selectedUri, setSelectedUri] = useState("");
     // const [viewPolicy, setViewPolicy] = useState(false);
@@ -102,6 +104,20 @@ function EmployeeConfirmationDetails() {
         getOptions();
     }, [])
 
+    const getProfile = useCallback(() => {
+        if (user) {
+            projectService
+                .getProfileDetails(user)
+                .then((response) => setProfileDetail(response))
+                .catch((err) => console.error(err));
+        }
+    }, [user]);
+
+    let userRole = profileDetail.role;
+    console.log('userRole', userRole)
+    useEffect(() => {
+        getProfile();
+    }, [getProfile]);
 
     let dt = employeeDetails.filter((value) => value.employee_id === visible);
 
@@ -150,8 +166,10 @@ function EmployeeConfirmationDetails() {
                                     <TableCell align="center" sx={{ fontWeight: 600, fontSize: "15px", }}>Employee Name</TableCell>
                                     <TableCell align="center" sx={{ fontWeight: 600, fontSize: "15px", }}>Status</TableCell>
                                     <TableCell align="center" sx={{ fontWeight: 600, fontSize: "15px", }}>Comment</TableCell>
+                                    <TableCell align="center" sx={{ fontWeight: 600, fontSize: "15px", }}>Approve/Rejected By</TableCell>
                                     <TableCell align="center" sx={{ fontWeight: 600, fontSize: "15px", }}>Actions</TableCell>
-                                    <TableCell align="center" sx={{ fontWeight: 600, fontSize: "15px", }}>View</TableCell>
+                                    {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                                        <TableCell align="center" sx={{ fontWeight: 600, fontSize: "15px", }}>View</TableCell> : ''}
                                 </TableRow>
                             </TableHead>
                             <TableBody>
@@ -165,6 +183,7 @@ function EmployeeConfirmationDetails() {
                                                 <TableCell align="center">{details.status === 'PENDING' ?
                                                     <TextField
                                                         onChange={(e) => setComment(e.target.value)} /> : <p style={{ position: 'relative', top: '8px' }}>{details.comment}</p>}</TableCell>
+                                                <TableCell align="center">{details.level_3_approved_by}</TableCell>
                                                 <TableCell align="center">{details.status === 'PENDING' ? <><Button
                                                     onClick={() => patchLeaveManagerApprove(details.id)}
                                                     variant="contained"
@@ -181,16 +200,18 @@ function EmployeeConfirmationDetails() {
                                                     >
                                                         NOt Confirm
                                                     </Button></> : ''}
-                                                    {details.status === 'CONFIRMED' ? <Chip
+
+                                                    {details.status === 'CONFIRMED' && <Chip
                                                         label="CONFIRMED "
                                                         variant="outlined"
                                                         sx={{ border: "1px solid green", color: "green" }}
-                                                    /> : ''} {details.status === 'NOT_CONFIRMED' ? <Chip
+                                                    />} {details.status === 'NOT_CONFIRMED' && <Chip
                                                         label="NOT CONFIRMED "
                                                         variant="outlined"
                                                         sx={{ border: "1px solid red", color: "red" }}
-                                                    /> : ''}</TableCell>
-                                                <TableCell align="center"><Button variant='contained' onClick={() => window.open(details.confirmation_letter)}>Confirmation Letter</Button></TableCell>
+                                                    />}</TableCell>
+                                                {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
+                                                    <TableCell align="center"><Button variant='contained' onClick={() => window.open(details.confirmation_letter)}>Confirmation Letter</Button></TableCell> : ''}
                                             </TableRow>
                                         </>
                                     )
@@ -205,7 +226,7 @@ function EmployeeConfirmationDetails() {
 
             {visible &&
                 <div >
-
+                    <hr />
                     <Grid sx={{ mt: 2 }}
                         container
                         justifyContent="center"
@@ -223,20 +244,20 @@ function EmployeeConfirmationDetails() {
                                     <Chip
                                         label={data.employee_name_user}
                                         variant="outlined"
-                                        sx={{ border: "2px solid black", fontSize: '24px', width: '350px' }}
+                                        sx={{ border: "2px solid black", fontSize: '20px', width: '300px',backgroundColor: "#57C4BE" }}
                                     /></Grid>
-                                <Paper elevation={2} sx={{ width: '400px', mt: 3, padding: 1 }}>
+                                <Paper elevation={2} sx={{ width: '350px', mt: 3, padding: 1 }}>
                                     <Grid sx={{ mt: 2 }}
                                         container
                                         direction="column"
                                         justifyContent="center"
                                         alignItems="center"
                                     >
+ 
                                         <TextField sx={{ mt: 1 }} value={data.employee_name_user} label='Employee Name'>{data.employee_name_user}</TextField>
-                                        <TextField sx={{ mt: 1 }} value={data.doj} label='DOJ'>{data.doj}</TextField>
-                                        <TextField sx={{ mt: 1 }} value={data.employee_grade} label='Grade'>{data.employee_grade}</TextField>
+ 
+                                        <TextField sx={{ mt: 1, }} value={data.employee_name_user} label='Employee Name'>{data.employee_name_user}</TextField>
                                         <TextField sx={{ mt: 1 }} value={data.period_on_probation} label='Period on Probation'>{data.period_on_probation}</TextField>
-                                        <TextField sx={{ mt: 1 }} value={data.confirmation_due_date} label='Due date'>{data.confirmation_due_date}</TextField>
                                         <TextField sx={{ mt: 1 }} value={data.location} label='Location'>{data.location}</TextField>
                                         <TextField sx={{ mt: 1 }} value={data.adherence_to_office_hour} label='Employee'>{data.adherence_to_office_hour}</TextField>
                                         <TextField sx={{ mt: 1 }} value={data.overall_health} label='Overall Health'>{data.overall_health}</TextField>
@@ -382,41 +403,6 @@ function EmployeeConfirmationDetails() {
                                             </TableBody>
                                         </Table>
                                     </TableContainer>
-                                    {/* <Card
-                                        sx={{
-                                            boxShadow: "5px 10px 18px #888888",
-                                            width: "40%",
-                                            position: "absolute",
-                                            left: "450px",
-                                            top: "10%",
-                                        }}
-                                    >
-                                        <Modal
-                                            open={viewPolicy}
-                                            onClose={ViewHandleClose}
-                                            aria-labelledby="modal-modal-title"
-                                            aria-describedby="modal-modal-description"
-                                        >
-                                            <Box
-                                                sx={{
-                                                    width: "90%",
-                                                    height: "98%",
-                                                    maxWidth: 1000,
-                                                    display: "flex",
-                                                    justifyContent: "center",
-                                                    margin: "auto",
-                                                    top: "10px",
-                                                    bottom: "10px",
-                                                    boxShadow: "5px 10px 18px #888888",
-                                                }}
-                                            >
-                                                <DocViewer
-                                                    documents={docs}
-                                                    pluginRenderers={DocViewerRenderers}
-                                                />
-                                            </Box>
-                                        </Modal>
-                                    </Card> */}
                                 </>
                             )
                         })}
@@ -442,11 +428,11 @@ function EmployeeConfirmationDetails() {
                                             alignItems="center"
                                         >
                                             <Grid>
-                                                <TextField multiline style={{ width: 220 }} value={data1.reason_for_recomendation}>{data1.reason_for_recomendation}</TextField>
+                                                <TextField label="Recommended For" multiline style={{ width: 220 }} value={data1.reason_for_recomendation}>{data1.reason_for_recomendation}</TextField>
                                             </Grid>
 
                                             <Grid sx={{ mt: 2 }}>
-                                                <TextField multiline style={{ width: 220 }} value={data1.recomended_for}>{data1.recomended_for}</TextField>
+                                                <TextField label="Reason for Recommendation" multiline style={{ width: 220 }} value={data1.recomended_for}>{data1.recomended_for}</TextField>
                                             </Grid></Grid></Paper>
                                 </>
                             )
@@ -455,5 +441,11 @@ function EmployeeConfirmationDetails() {
     )
 
 }
+const mapStateToProps = (state) => {
+    return {
+        user: state.user,
+    };
+};
+export default connect(mapStateToProps)(EmployeeConfirmationDetails);
 
-export default EmployeeConfirmationDetails;
+// export default EmployeeConfirmationDetails;

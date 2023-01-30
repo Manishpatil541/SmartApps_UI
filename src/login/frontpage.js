@@ -11,5 +11,6 @@ const FrontPage = () => {
     </div>
   );
 };
+
  
-export default  FrontPage;
+export default FrontPage;
