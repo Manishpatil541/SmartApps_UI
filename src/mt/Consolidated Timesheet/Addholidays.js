@@ -400,7 +400,6 @@ let columns;
               {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
                 {formik.errors.location}</p> : null}<br />
 
-
               <FormGroup>
                 <FormControlLabel control={<Checkbox onClick={handleChange1} />}
                   label="Select to view clients" sx={{ color: 'black', position: 'relative', top: '20px' }} />

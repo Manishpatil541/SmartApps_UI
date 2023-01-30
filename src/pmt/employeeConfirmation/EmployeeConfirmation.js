@@ -173,7 +173,7 @@ function EmployeeConfirmation() {
   }
 
   return (
-    <div>
+    <div >
       <Grid
         container
         direction="column"
@@ -627,9 +627,10 @@ function EmployeeConfirmation() {
             </Grid>
 
             <Grid sx={{ mt: 2 }}>
-              <TextField  multiline style={{ width: 220 }} 
+              <TextField  multiline style={{ width: 260 }} 
                 value={formValues.reason}
                 name='reason'
+                label="Reason for Recommendation"
                 onChange={handleFormValues}></TextField>
             </Grid>
 

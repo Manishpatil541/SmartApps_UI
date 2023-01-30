@@ -1,11 +1,26 @@
 import { Card, Grid, Paper } from "@mui/material";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { useState } from "react";
 import FrontpageService from "./frontpageservice";
 
 const frontpageservice = new FrontpageService();
 function Newjoinees() {
   const [name, setName] = useState([]);
+  const [isHovered, setIsHovered] = useState(false);
+  const marqueeRef = useRef(null);
+  const marqueeRef1 = useRef(null);
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    marqueeRef.current.stop();
+    marqueeRef1.current.stop();
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    marqueeRef.current.start();
+    marqueeRef1.current.start();
+  };
 
   const getList = () => {
     frontpageservice
@@ -30,7 +45,7 @@ function Newjoinees() {
           designation_name,
         } = person;
         return (
-          <div style={{}}>
+          <div>
             <Grid
               container
               direction="row"
@@ -38,7 +53,12 @@ function Newjoinees() {
               alignItems="center"
             >
               {index % 2 !== 0 && (
-                <marquee direction="left">
+                <marquee
+                  direction="left"
+                  ref={marqueeRef}
+                  onMouseEnter={handleMouseEnter}
+                  onMouseLeave={handleMouseLeave}
+                >
                   <Paper
                     sx={{
                       width: "auto",
@@ -73,7 +93,12 @@ function Newjoinees() {
               alignItems="center"
             >
               {index % 2 == 0 && (
-                <marquee direction="right">
+                <marquee
+                  direction="right"
+                  ref={marqueeRef1}
+                  onMouseEnter={handleMouseEnter}
+                  onMouseLeave={handleMouseLeave}
+                >
                   <Paper
                     sx={{
                       width: "auto",

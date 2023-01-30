@@ -1,0 +1,55 @@
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Tab from '@mui/material/Tab';
+import TabContext from '@mui/lab/TabContext';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
+import TimeSheetPage from './TimeSheetPage';
+import { connect } from "react-redux";
+import ProjectTable from './ProjectTable';
+
+function TimeSheet({user}) {
+  const [value, setValue] = React.useState('1');
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+  
+  let username = user ?  user.first_name : "";
+
+  let name = " 'TimeSheet  "
+
+  const UserName = () => {
+    if(user){
+        return user.first_name
+    } else {
+        return ""
+    }
+  }
+
+
+  return (
+    <Box sx={{ width: '100%', typography: 'body1' }}>
+      <TabContext value={value}>
+        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <TabList onChange={handleChange} aria-label="lab API tabs example">
+            <Tab label={username + `${name}` }  value="1" />
+            <Tab label="Project Details" value="2" />
+          </TabList>
+        </Box>
+        <TabPanel value="1"><TimeSheetPage/></TabPanel>
+        <TabPanel value="2"> <ProjectTable/></TabPanel>
+      </TabContext>
+    </Box>
+  );
+}
+
+
+const mapStateToProps = (state) => {
+    return {
+      user: state.user,
+    };
+  };
+  
+export default connect(mapStateToProps)(TimeSheet);
+  
