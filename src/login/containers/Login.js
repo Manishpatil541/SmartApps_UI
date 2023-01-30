@@ -15,6 +15,7 @@ import logo7 from "../../assets/5.jpg"
 import logo8 from "../../assets/6.jpg"
 import logo9 from "../../assets/7.JPG"
 import logo10 from "../../assets/8.JPG"
+import { Grid } from "@mui/material";
 export const UserContext = React.createContext();
 const Login = ({ login, isAuthenticated }) => {
     const [formData, setFormData] = useState({
@@ -65,9 +66,8 @@ const Login = ({ login, isAuthenticated }) => {
         setTimeout(change, 4000);
     }
 
-    document.body.style.overflow = "hidden"
+    // document.body.style.overflow = "hidden"
     return (
-
 
         <div className="page">
             {/* <img className="slides" src={logo9} />
@@ -88,6 +88,7 @@ const Login = ({ login, isAuthenticated }) => {
                 </div>
             </div>
 
+           
             <form
                 onSubmit={(e) => onSubmit(e)}
                 style={{ maxWidth: "800px", marginLeft: "9rem" }}
@@ -118,6 +119,7 @@ const Login = ({ login, isAuthenticated }) => {
                     </div>
                 </div>
             </form>
+
         </div>
     );
 };

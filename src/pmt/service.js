@@ -244,5 +244,9 @@ export default class ProjectService {
       };
     });
   };
+
+  getProfileDetails = (user) => {
+    return axios.get(`api/profile/${user.id}/`).then((res) => res.data);
+  }
 }
 

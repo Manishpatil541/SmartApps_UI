@@ -284,7 +284,7 @@ function Header({ logout, isAuthenticated, user }) {
     return () => { };
   }, [index1]);
 
-  console.log(anniversary);
+ 
   return (
     <div style={{ width: "100%" }} className="nav-bar"   >
       <Menubar model={items} start={start} />

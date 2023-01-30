@@ -4,11 +4,12 @@ import { Menubar } from "primereact/menubar";
 import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import { logout } from "../../../login/actions/auth";
+import { connect } from "react-redux";
 
 import "./Header.css";
 import logo from "../../../assets/smartenovations.png";
 
-const Header = ({ }) => {
+const Header = ({ logout} ) => {
   const navigate = useNavigate();
 
   const items = [
@@ -135,4 +136,9 @@ const Header = ({ }) => {
   );
 };
 
-export default Header;
+const mapStateToProps = (state) => ({
+  isAuthenticated: state.isAuthenticated,
+  user: state.user,
+});
+
+export default connect(mapStateToProps, { logout })(Header);
