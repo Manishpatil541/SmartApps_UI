@@ -53,6 +53,7 @@ import { connect } from "react-redux";
 import { LMT } from "../userRoles";
 import RolePermissionLayout from "../RolePermissionLayout";
 import BirthdayList from "./EmployeeSearch/BirthdayList";
+import TimeSheet from "./Timesheet/EmployeeTimesheet/TimeSheet";
 
 const payslipservice = new PolicyService();
 
@@ -90,7 +91,7 @@ function LmtApp({ user }) {
           <Route path="createleaves" element={<CreateLeaves />} />
           <Route path="compoff" element={<ManiCompoff />} />
           <Route path="holiday" element={<Holiday />} />
-          <Route path="timesheet" element={<TimeSheetPage />} />
+          <Route path="timesheet" element={<TimeSheet />} />
           <Route path="Swipe" element={<Swipe />} />
           <Route path="empolyeeSearch" element={<EmpolyeeSearch />} />
 
@@ -175,7 +176,7 @@ function LmtApp({ user }) {
               </RolePermissionLayout>
             }
           />
-          
+
           <Route path="leaveHistory" element={<LeaveHistory />} />
         </Route>
       </Routes>

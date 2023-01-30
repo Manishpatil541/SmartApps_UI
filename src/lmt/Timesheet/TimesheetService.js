@@ -5,6 +5,10 @@ export default class LeaveService {
     return axios.get(`${params}`).then((res) => res.data);
   };
 
+  getProjectData = () => {
+    return axios.get(`api/project_create/project-create/` ).then((res) => res.data);
+  };
+
   getTimesheet = (params) => {
     return axios.get(`${params}`).then((res) => {
       return res.data;
