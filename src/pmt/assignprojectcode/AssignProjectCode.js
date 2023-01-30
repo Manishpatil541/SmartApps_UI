@@ -391,7 +391,7 @@ function AssignProjectCode() {
                         name="team_member"
                         value={formik.values.team_member}
                         onChange={formik.handleChange}
-                        input={<OutlinedInput label="Team Members" />}
+                        input={<OutlinedInput label="Team Member" />}
                         MenuProps={MenuProps}
                       >
                         {options.team_member.choices.map((name) => (
@@ -403,8 +403,8 @@ function AssignProjectCode() {
                           </MenuItem>
                         ))}
                       </Select>
-                      {formik.touched.project_name && formik.errors.project_name ? <p style={{ color: "red" }}>
-                        {formik.errors.project_name}</p> : null}
+                      {formik.touched.team_member && formik.errors.team_member ? <p style={{ color: "red" }}>
+                        {formik.errors.team_member}</p> : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
