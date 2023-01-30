@@ -561,7 +561,7 @@ table22 tr::before {
 
 .slideshow {
   margin: 0 auto;
-  overflow: hidden;
+  /* overflow: hidden; */
   max-width: 800px;
 }
 
@@ -605,3 +605,4 @@ table22 tr::before {
 .slideshowDot.active {
   background-color: #6a0dad;
 }
+ 

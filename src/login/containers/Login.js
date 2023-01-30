@@ -26,6 +26,7 @@ const Login = ({ login, isAuthenticated }) => {
     const { email, password } = formData;
 
     useEffect(() => {
+        //  document.body.style.overflow = "hidden"
         change();
     }, [])
     const onChange = (e) =>
@@ -65,19 +66,15 @@ const Login = ({ login, isAuthenticated }) => {
         setTimeout(change, 4000);
     }
 
-    document.body.style.overflow = "hidden"
+
     return (
-
-
-        <div className="page">
-            {/* <img className="slides" src={logo9} />
-            <img className="slides" src={logo10} /> */}
-            <img className="slides" src={logo3} />
-            <img className="slides" src={logo4} />
-            <img className="slides" src={logo5} />
-            <img className="slides" src={logo6} />
-            <img className="slides" src={logo7} />
-            <img className="slides" src={logo8} />
+        <div className="page" style={{ width: "100%" }}>
+            <img className="slides" src={logo3} style={{ width: "100%" }} />
+            <img className="slides" src={logo4} style={{ width: "100%" }} />
+            <img className="slides" src={logo5} style={{ width: "100%" }} />
+            <img className="slides" src={logo6} style={{ width: "100%" }} />
+            <img className="slides" src={logo7} style={{ width: "100%" }} />
+            <img className="slides" src={logo8} style={{ width: "100%" }} />
 
             <div class="form_LoginPage">
                 <div style={{ display: "flex", justifyContent: "center", marginTop: "10px", height: 100, paddingLeft: 10, paddingTop: 10 }}>
@@ -95,7 +92,7 @@ const Login = ({ login, isAuthenticated }) => {
                 <div class="form-box">
                     <input
                         type="email"
-                                   placeholder="Email"
+                        placeholder="Email"
                         name="email"
                         onChange={(e) => onChange(e)}
                         required
