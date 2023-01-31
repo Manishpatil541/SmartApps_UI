@@ -208,7 +208,7 @@ function EmployeeConfirmation() {
                 Employee Name
               </InputLabel>
               <Select
-                label="Employee"
+                label="Employee Name"
                 sx={{ width: "260px" }}
                 value={employeeName}
                 onChange={(e) => setEmployeeName(e.target.value)}
