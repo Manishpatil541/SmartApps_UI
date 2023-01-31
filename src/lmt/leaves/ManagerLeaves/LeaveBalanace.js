@@ -54,14 +54,14 @@ function Leavebalance({ user }) {
 
     let from_date = " ", todate = " ";
 
-    console.log(from_date)
-    if (d.leave_type_leave === "Earned leave" || d.leave_type_leave === "Casual leave") {
+ 
+    if (d.leave_type_leave === "Earned Leave" || d.leave_type_leave === "Casual Leave") {
        from_date = d.financial_year_year;
       from_date = from_date.substr(0, 10)
       todate = d.financial_year_year;
       todate = todate.substr(13, 20)
     }
-    if (d.leave_type_leave === "optional leave") {
+    if (d.leave_type_leave === "optional Leave") {
       from_date = d.financial_year_year;
       from_date = from_date.substr(0, 10)
       todate = d.financial_year_year;

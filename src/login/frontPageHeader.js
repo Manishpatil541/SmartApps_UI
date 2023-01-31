@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Menubar } from "primereact/menubar";
 import { Avatar } from "primereact/avatar";
 import { Button } from "primereact/button";
@@ -34,6 +34,19 @@ function Header({ logout, isAuthenticated, user }) {
   const [birthdaydate, setBirthdayDate] = useState([]);
   const [index1, setIndex] = React.useState(0);
   const [anniversary, setAnniversary] = useState([]);
+  const [isHovered, setIsHovered] = useState(false);
+  const marqueeRef = useRef(null);
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    marqueeRef.current.stop();
+
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    marqueeRef.current.start();
+
+  };
   useEffect(() => {
     if (user) {
       axios
@@ -48,7 +61,7 @@ function Header({ logout, isAuthenticated, user }) {
       .then((res) => setAnniversary(res))
       .catch((err) => console.log(err))
   }, [])
-  console.log(anniversary, 's');
+
   const getProfile = useCallback(() => {
     if (user) {
       policyservice
@@ -345,12 +358,14 @@ function Header({ logout, isAuthenticated, user }) {
           <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Work Anniversary Wishes  </h3>
           <Grid containerdirection="row" justifyContent="center" alignItems="center">
 
-            {anniversary.map((person, index) => (
-              <div style={{}}>
-                <p style={{ textAlign: "center" }}> <b>{person.username} </b> have made this year an absolute success with your hard work and dedication. Thank you! &#127775; </p>
-              <p style={{textAlign:"center"}}>___________________</p>
-              </div>
-            ))}
+            {anniversary.map((person, index) => (<>
+
+              <marquee  direction="up" ref={marqueeRef} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} scrollamount ="2">
+                <p style={{ textAlign: "center" }}> <b>{person.username} </b> have made this year an absolute success with your hard work and dedication. Thank you! &#127775;  </p>
+                <p style={{ textAlign: "center" }}>___________________</p>
+              </marquee>  
+               
+           </> ))}
           </Grid>
         </Paper>
 
@@ -396,9 +411,9 @@ function Header({ logout, isAuthenticated, user }) {
 }
 
 const mapStateToProps = (state) => ({
-  
+
   isAuthenticated: state.isAuthenticated,
   user: state.user,
 });
 
-export default connect(mapStateToProps ,{ logout })(Header);
+export default connect(mapStateToProps, { logout })(Header);

@@ -253,11 +253,11 @@ function EmployeeConfirmationDetails({ user }) {
                                         justifyContent="center"
                                         alignItems="center"
                                     >
+ 
+                                        <TextField sx={{ mt: 1 }} value={data.employee_name_user} label='Employee Name'>{data.employee_name_user}</TextField>
+ 
                                         <TextField sx={{ mt: 1, }} value={data.employee_name_user} label='Employee Name'>{data.employee_name_user}</TextField>
-                                        <TextField sx={{ mt: 1 }} value={data.doj} label='DOJ'>{data.doj}</TextField>
-                                        <TextField sx={{ mt: 1 }} value={data.employee_grade} label='Grade'>{data.employee_grade}</TextField>
                                         <TextField sx={{ mt: 1 }} value={data.period_on_probation} label='Period on Probation'>{data.period_on_probation}</TextField>
-                                        <TextField sx={{ mt: 1 }} value={data.confirmation_due_date} label='Due date'>{data.confirmation_due_date}</TextField>
                                         <TextField sx={{ mt: 1 }} value={data.location} label='Location'>{data.location}</TextField>
                                         <TextField sx={{ mt: 1 }} value={data.adherence_to_office_hour} label='Employee'>{data.adherence_to_office_hour}</TextField>
                                         <TextField sx={{ mt: 1 }} value={data.overall_health} label='Overall Health'>{data.overall_health}</TextField>

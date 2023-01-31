@@ -27,6 +27,7 @@ const Login = ({ login, isAuthenticated }) => {
     const { email, password } = formData;
 
     useEffect(() => {
+        //  document.body.style.overflow = "hidden"
         change();
     }, [])
     const onChange = (e) =>
@@ -66,7 +67,7 @@ const Login = ({ login, isAuthenticated }) => {
         setTimeout(change, 4000);
     }
 
-    // document.body.style.overflow = "hidden"
+   
     return (
 
         <div className="page">
@@ -96,7 +97,7 @@ const Login = ({ login, isAuthenticated }) => {
                 <div class="form-box">
                     <input
                         type="email"
-                                   placeholder="Email"
+                        placeholder="Email"
                         name="email"
                         onChange={(e) => onChange(e)}
                         required
