@@ -31,10 +31,10 @@ function EmployeeConfirmationDetails({ user }) {
     const [visible, setVisible] = useState(false);
     const [profileDetail, setProfileDetail] = useState({});
 
-    // const [selectedUri, setSelectedUri] = useState("");
-    // const [viewPolicy, setViewPolicy] = useState(false);
-    // const ViewHandleOpen = () => setViewPolicy(true);
-    // const ViewHandleClose = () => setViewPolicy(false);
+    const [selectedUri, setSelectedUri] = useState("");
+    const [viewPolicy, setViewPolicy] = useState(false);
+    const ViewHandleOpen = () => setViewPolicy(true);
+    const ViewHandleClose = () => setViewPolicy(false);
 
     const [options, setOptions] = useState({
         status: { choices: [] },

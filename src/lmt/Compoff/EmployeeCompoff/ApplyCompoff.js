@@ -22,6 +22,7 @@ import { useFormik } from "formik";
 import { connect } from "react-redux";
 import * as Yup from "yup";
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import CircularProgress from '@mui/material/CircularProgress';
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -69,6 +70,7 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
   const toast = useContext(ToastContext);
   const [holidays, setHolidays] = useState([]);
   const [compOffDetailss, setCompoffDetails] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   function getList() {
     user && compoffservice
@@ -89,6 +91,7 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
       comment: ""
     },
     onSubmit: (values) => {
+      setLoading(false)
       const isAlreadyApplied = compOffDetailss.some((date) => date.from_date == fromdate_fromat && date.to_date == todate_format)
       if (isAlreadyApplied) {
         displayErrorfromdate();
@@ -103,6 +106,7 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
         compoffservice
           .postCompoff(data)
           .then(_ => {
+            setLoading(true)
             setOpen("");
             toast.showSuccess("CompOff Applied   Succssfully !!!!");
             refreshTableData();
@@ -283,7 +287,10 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
             >
               Cancel
             </Button>
+            
           </DialogActions>
+          {!loading && <>  <CircularProgress disableShrink sx={{ position: "relative", left: "270px", bottom: "30px" }} /><p style={{ position: "relative", left: "260px",bottom: "30px" }} >Loading ...</p>  </>}
+
         </Card>
       </BootstrapDialog>
     </div>
