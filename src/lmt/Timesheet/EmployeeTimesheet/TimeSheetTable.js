@@ -915,15 +915,15 @@ function TimeSheetTable({ user }) {
                     <TableCell component="th" scope="row">
                       <Box sx={{ minWidth: 120 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             Project
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
                             label=" Project"
                             name="project_id"
-                            sx={{ width: "140px" }}
+                            sx={{ width: "140px",'& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             value={element.project_id}
                             onChange={(e) =>
                               handleTimesheetWeekChange(index, e)
@@ -943,12 +943,13 @@ function TimeSheetTable({ user }) {
                     <TableCell align="left">
                       <Box sx={{ minWidth: 80 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             Code
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
+                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             label="Code"
                             name="project_code_assign_id"
                             value={element.project_code_assign_id}
@@ -972,14 +973,15 @@ function TimeSheetTable({ user }) {
                     <TableCell align="left">
                       <Box sx={{ minWidth: 80 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             Part No
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
                             label="Part No"
                             name="project_part_id"
+                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             value={element.project_part_id}
                             onChange={(e) =>
                               handleTimesheetWeekChange(index, e)
@@ -999,13 +1001,14 @@ function TimeSheetTable({ user }) {
                     <TableCell align="left">
                       <Box sx={{ minWidth: 80 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             {" "}
                             Activity
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
+                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             label="Activity"
                             name="activity"
                             value={element.activity}
@@ -1098,13 +1101,14 @@ function TimeSheetTable({ user }) {
                     <TableCell component="th" scope="row">
                       <Box sx={{ minWidth: 90 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             Status
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
                             label=" Status"
+                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             name="status"
                             value={element.status}
                             onChange={(e) =>

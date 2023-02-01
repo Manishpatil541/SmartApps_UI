@@ -7,7 +7,6 @@ import { FormControl } from "@mui/material";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import ProjectService from "../service";
-import DataTableCrudDemo from "./ExcelReport";
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
 import Paper from "@mui/material/Paper";
@@ -285,68 +284,7 @@ function ProjectReport() {
       >
         Project Report
       </Typography>
-      {/* <Box
-        sx={{
-          flexGrow: 1,
-          padding: "20px",
-          marginBottom: "30px",
-          backgroundColor: "#f5f5f5",
-        }}
-      >
-        <Grid container spacing={6}>
-          <Grid item xs={2}>
-            <FormControl fullWidth size="small">
-             
-              <TextField
-                sx={{ width: "230px", height: "35px" }}
-                size="small"
-                id="outlined-basic"
-                value={query}
-                onChange={hadleOnSearch}
-                label="Search Project Name"
-                variant="outlined"
-              />
-            </FormControl> 
-          </Grid>
-          <Grid item xs={2}>
-            <FormControl fullWidth size="small">
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DatePicker
-                  label="Filter Start Date "
-                  value={startDate}
-                  onChange={(newValue) => {
-                    setStartDate(newValue);
-                  }}
-                  renderInput={(params) => (
-                    <TextField size="small" {...params} />
-                  )}
-                />
-              </LocalizationProvider>
-            </FormControl>
-          </Grid>
-
-          <Grid item xs={2}>
-            <FormControl fullWidth size="small">
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <DatePicker
-                  label="Filetr To Date "
-                  value={toDate}
-                  onChange={(newValue) => {
-                    setToDate(newValue);
-                  }}
-                  renderInput={(params) => (
-                    <TextField size="small" {...params} />
-                  )}
-                />
-              </LocalizationProvider>
-            </FormControl>
-          </Grid>
-
-          <Grid item xs={2}>
-           
-          </Grid>
-        </Grid>
-      </Box> */}
+     
 
       <Grid
         sx={{ marginLeft: "20px", marginRight: "20px", marginBottom: "20px" }}
