@@ -120,13 +120,15 @@ function EmployeeConfirmationDetails({ user }) {
     }, [getProfile]);
 
     let dt = employeeDetails.filter((value) => value.employee_id === visible);
+    // console.log("dt", dt)
+    const handleViewDoc = (filepath) => {
+        setSelectedUri(filepath);
 
-    // const handleViewDoc = (confirmation_letter) => {
-    //     setSelectedUri(confirmation_letter);
-    //     ViewHandleOpen();
-    // };
-    // const docs = [{ uri: selectedUri }];
-    
+        ViewHandleOpen();
+    };
+    const docs = [{ uri: selectedUri }];
+    console.log(selectedUri, 'url')
+    console.log(docs, 'docs')
     return (
         <>
             <Grid
