@@ -51,20 +51,20 @@ function AddUser() {
   const handleChange = (e) => {
     setAvatar(e.target.files[0]);
   };
-  console.log(avatar);
+   
 
   const handleOnSubmit = (e) => {
     e.preventDefault();
     let formData = new FormData();
 
-    console.log(userDetails);
+    
 
     Object.entries(userDetails).forEach(([k, v]) => {
       // iterate through edited details to add in form data
       formData.append(k, v);
     });
     formData.append("avatar", avatar);
-    console.log(formData);
+    
 
     userservice
       .addUser(formData)
@@ -75,7 +75,7 @@ function AddUser() {
       .catch((err) => console.error(err));
   };
 
-  console.log(userDetails.id);
+ 
 
   return (
     <>

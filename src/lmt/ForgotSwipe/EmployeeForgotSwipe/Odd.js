@@ -11,6 +11,8 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import styles from "../ManagerForgotswipe.module.css"
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import CircularProgress from '@mui/material/CircularProgress';
+
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -55,6 +57,7 @@ export default function ODD({ refresh }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("ODD");
   const toast = useContext(ToastContext);
+  const [loading, setLoading] = useState(true);
   const formik = useFormik({
     initialValues: {
       intime: null,
@@ -62,6 +65,7 @@ export default function ODD({ refresh }) {
       comment: ""
     },
     onSubmit: (values) => {
+      setLoading(false)
       const data = {
         intime: formik.values.intime,
         outtime: formik.values.outtime,
@@ -71,6 +75,7 @@ export default function ODD({ refresh }) {
       forgotSwipeSevice
         .postOdd(data)
         .then(_ => {
+          setLoading(true)
           setOpen("");
           formik.resetForm()
           refresh();
@@ -187,6 +192,8 @@ export default function ODD({ refresh }) {
             >
               Cancel
             </Button>
+            {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "200px", top: "20px" }} /><p style={{ position: "relative", left: "200px" }} >Loading ...</p>  </>}
+
           </Box>
         </Card>
       </BootstrapDialog>

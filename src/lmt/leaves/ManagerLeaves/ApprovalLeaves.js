@@ -340,7 +340,7 @@ function Approvalleave({ user }) {
         const value = cellvalues.row.leave_status;
         const id = cellvalues.row.id;
 
-        console.log('iddddd',id)
+         
         if (value === "Requested") {
           return (
             <>

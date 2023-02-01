@@ -72,43 +72,46 @@ const HeaderMT = ({ logout, user }) => {
         command: () => navigate("/mt/addholiday"),
       },
       {
-        label: "Convert Employee",
+        label: "ConvertEmployee",
         command: () => navigate("/mt/convetEmployee/"),
       },
       {
-        label: "Leaves Details",
+        label: "LeavesDetails",
         items: [
           {
-            label: "Leave Balance Details ",
+            label: "LeaveBalanceDetails ",
             command: () => navigate("/mt/leavebalancereport"),
           },
           {
-            label: "Assign leave ",
+            label: "Assignleave ",
             command: () => navigate("/mt/assignleave"),
           },
         ],
       },
       {
-        label: "Confirm Trainee ",
+        label: "ConfirmTrainee ",
         command: () => navigate("/mt/confirmTrainee"),
       },
       {
         label: "Pay Slip",
         command: () => navigate("/mt/payslip"),
       },
-      {
-        label: "PaySlip UploadTemplate",
-        command: () => navigate("/mt/import"),
-      },
-
+      // {
+      //   label: "PaySlipUploadTemplate",
+      //   command: () => navigate("/mt/import"),
+      // },
       {
         label: "Policy",
         command: () => navigate("/mt/policy"),
       },
 
       {
-        label: "Add User",
+        label: "AddUser",
         command: () => navigate("/mt/users"),
+      },
+      {
+        label: "Discussions",
+        command: () => navigate("/mt/hrd"),
       },
       // {
       //   label: "BirthDay List",

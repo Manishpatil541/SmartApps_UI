@@ -1,19 +1,6 @@
 import { Page, Document, StyleSheet, View, Text } from "@react-pdf/renderer";
 import { Image } from "@react-pdf/renderer";
 import { AmountToWords, CountryCodes } from "amount-in-words";
-
-
-// const atw = new AmountToWords();
-
-
-// const getNumber = (amount) => {
-//   let amt = atw.toWords(parseInt(amount), CountryCodes.USD);
-//   // console.log(amt)
-//   const [amountInWords, _] = amt.split("Rupees");
-//   return amountInWords;
-// };
-
-
 const styles = StyleSheet.create({
   page: {
     backgroundColor: "#fff",

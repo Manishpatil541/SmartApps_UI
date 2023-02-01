@@ -52,7 +52,7 @@ function TimeSheetTable({ user }) {
       .getBlockTimesheet()
       .then((data) => setStatus(data[0]?.block_enblock));
   };
-  // console.log(status[0]?.block_enblock);
+  
 
   React.useEffect(() => {
     getBlockTimesheetData();
@@ -69,7 +69,6 @@ function TimeSheetTable({ user }) {
   let mon = new Date(weeks);
   let CurrentDate = new Date();
   let currDate = moment(CurrentDate).format("YYYY-MM-DD");
-
 
   function getMondayOfCurrentWeek() {
     const today = new Date();
@@ -250,13 +249,11 @@ function TimeSheetTable({ user }) {
     getTimesheet();
   }, [mondayDte]);
 
-
   let handleTimesheetWeekChange = (i, e) => {
     let newFormValues = [...formValues];
     newFormValues[i][e.target.name] = e.target.value;
     setFormValues(newFormValues);
   };
-
 
   let addFormFields = () => {
     setFormValues([
@@ -325,7 +322,10 @@ function TimeSheetTable({ user }) {
 
 
   const disableSendForApproval = React.useMemo(() => {
-    return formValues.some((d) => d.approval_status === "Requested" || d.approval_status === "Approved");
+    return formValues.some(
+      (d) =>
+        d.approval_status === "Requested" || d.approval_status === "Approved"
+    );
   }, [formValues]);
 
 
@@ -638,7 +638,7 @@ function TimeSheetTable({ user }) {
   let len = formValues.map((dt) => dt.timesheet_data.length);
   let listlen = list.reduce((a, b) => a + b, 0);
   let sum = listlen + len[0];
-  // console.log(sum, "kk")
+ 
 
   const handleSendForApproval = () => {
     formValues.map((data) => {
@@ -908,21 +908,22 @@ function TimeSheetTable({ user }) {
             <TableBody>
               {formValues.map((element, index) => {
                 return (
-                  <TableRow key={element.id}
+                  <TableRow
+                    key={element.id}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
                     <TableCell component="th" scope="row">
                       <Box sx={{ minWidth: 120 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             Project
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
                             label=" Project"
                             name="project_id"
-                            sx={{ width: "140px" }}
+                            sx={{ width: "140px",'& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             value={element.project_id}
                             onChange={(e) =>
                               handleTimesheetWeekChange(index, e)
@@ -942,12 +943,13 @@ function TimeSheetTable({ user }) {
                     <TableCell align="left">
                       <Box sx={{ minWidth: 80 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             Code
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
+                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             label="Code"
                             name="project_code_assign_id"
                             value={element.project_code_assign_id}
@@ -971,14 +973,15 @@ function TimeSheetTable({ user }) {
                     <TableCell align="left">
                       <Box sx={{ minWidth: 80 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             Part No
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
                             label="Part No"
                             name="project_part_id"
+                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             value={element.project_part_id}
                             onChange={(e) =>
                               handleTimesheetWeekChange(index, e)
@@ -998,13 +1001,14 @@ function TimeSheetTable({ user }) {
                     <TableCell align="left">
                       <Box sx={{ minWidth: 80 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             {" "}
                             Activity
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
+                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             label="Activity"
                             name="activity"
                             value={element.activity}
@@ -1060,8 +1064,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.startdate
                               ? new Date(element.startdate)
-                                .toISOString()
-                                .split(".")[0]
+                                  .toISOString()
+                                  .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1086,8 +1090,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.enddate
                               ? new Date(element.enddate)
-                                .toISOString()
-                                .split(".")[0]
+                                  .toISOString()
+                                  .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1097,13 +1101,14 @@ function TimeSheetTable({ user }) {
                     <TableCell component="th" scope="row">
                       <Box sx={{ minWidth: 90 }}>
                         <FormControl size="small" fullWidth>
-                          <InputLabel id="demo-simple-select-label">
+                          {/* <InputLabel id="demo-simple-select-label">
                             Status
-                          </InputLabel>
+                          </InputLabel> */}
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
                             label=" Status"
+                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
                             name="status"
                             value={element.status}
                             onChange={(e) =>
@@ -1127,7 +1132,9 @@ function TimeSheetTable({ user }) {
                         placeholder="0"
                         inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
                         size="small"
-                        disabled={mondayColor ? "#7e57c2" : "" || mondayDt > currDate}
+                        disabled={
+                          mondayColor ? "#7e57c2" : "" || mondayDt > currDate
+                        }
                         sx={{
                           width: "50px",
                           backgroundColor: mondayColor,
@@ -1151,7 +1158,9 @@ function TimeSheetTable({ user }) {
                         }
                       />
                       <TextField
-                        disabled={mondayColor ? "#7e57c2" : "" || mondayDt > currDate}
+                        disabled={
+                          mondayColor ? "#7e57c2" : "" || mondayDt > currDate
+                        }
                         multiline
                         maxRows={2}
                         sx={{
@@ -1206,7 +1215,9 @@ function TimeSheetTable({ user }) {
                         }}
                       />
                       <TextField
-                        disabled={tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate}
+                        disabled={
+                          tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate
+                        }
                         multiline
                         maxRows={2}
                         value={
@@ -1263,7 +1274,11 @@ function TimeSheetTable({ user }) {
                       <TextField
                         multiline
                         maxRows={2}
-                        disabled={wednesdayColor ? "#7e57c2" : "" || wednesdayDt > currDate}
+                        disabled={
+                          wednesdayColor
+                            ? "#7e57c2"
+                            : "" || wednesdayDt > currDate
+                        }
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1318,7 +1333,11 @@ function TimeSheetTable({ user }) {
                       <TextField
                         multiline
                         maxRows={2}
-                        disabled={thursdayColor ? "#7e57c2" : "" || thursdayDt > currDate}
+                        disabled={
+                          thursdayColor
+                            ? "#7e57c2"
+                            : "" || thursdayDt > currDate
+                        }
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1373,7 +1392,9 @@ function TimeSheetTable({ user }) {
                       <TextField
                         multiline
                         maxRows={2}
-                        disabled={fridayColor ? "#7e57c2" : "" || fridayDt > currDate}
+                        disabled={
+                          fridayColor ? "#7e57c2" : "" || fridayDt > currDate
+                        }
                         value={
                           getDataOrNull(
                             element.timesheet_data,

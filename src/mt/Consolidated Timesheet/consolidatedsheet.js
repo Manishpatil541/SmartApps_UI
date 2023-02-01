@@ -34,7 +34,7 @@ function Consolidated() {
   const date = moment(formValues.fromdate).format("YYYY-MM-DD");
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
-  console.log('sheet', sheet)
+  
 
   const handleFormValues = (e) => {
     setFormvalues({
@@ -74,7 +74,7 @@ function Consolidated() {
     ];
     const from_Day = new Date(item);
     const fromdateDay = days[from_Day.getDay()];
-    // console.log('fromdateDay', fromdateDay)
+    
 
     return {
       width: 100,
@@ -230,9 +230,7 @@ function Consolidated() {
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Total hours"}</strong>
       ),
-      renderCell: (d) => {
-        // console.log('value',d.row) 
-      }
+      
     },
   ];
 

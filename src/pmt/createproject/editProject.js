@@ -15,8 +15,7 @@ const projectService = new ProjectService();
 function EditProject() {
   const { projectId } = useParams();
   const [projectDetails, setProjectDetails] = React.useState({})
-  console.log(projectId)
-  console.log(projectDetails)
+ 
   
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
@@ -98,7 +97,7 @@ function EditProject() {
                 </Grid>
                 <Grid xs={12} item>
                   <Typography gutterbottom =" true" variant="h7" align="left">
-                    Project Scop
+                    Project Scope
                   </Typography>
                   <TextField
                     name="scope_of_project"

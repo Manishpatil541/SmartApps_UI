@@ -16,7 +16,7 @@ function RejectedProjects() {
     const [page, setPage] = React.useState(0)
     const [rowsPerPage, setRowsPerPage] = React.useState(5)
     const [users, setUsers] = React.useState([])
-    // console.log(projectDetails);
+   
 
     React.useEffect(() => {
         projectService
@@ -45,7 +45,7 @@ function RejectedProjects() {
                     <TableRow style={{ backgroundColor: "#e0e0e0", fontWeight: "bold" }}>
                         <TableCell sx={{ fontWeight: "600" }}>Project Name</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Project ID</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Project Scop</TableCell>
+                        <TableCell sx={{ fontWeight: "600" }}>Project Scope</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>HardWare Requirement</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Resource type</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Location</TableCell>

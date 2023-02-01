@@ -29,7 +29,7 @@ function ProjectApproval() {
   const [projectDetails, setProjectDetails] = React.useState([]);
   const [projectStatus, setProjectStatus] = React.useState("");
 
-  console.log(projectDetails);
+ 
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
   });
@@ -140,7 +140,7 @@ function ProjectApproval() {
             >
               <TableCell sx={{ fontSize: "14px" }}>Project Name</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Project ID</TableCell>
-              <TableCell sx={{ fontSize: "14px" }}>Project Scop</TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Project Scope</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>
                 HardWare Requirement
               </TableCell>

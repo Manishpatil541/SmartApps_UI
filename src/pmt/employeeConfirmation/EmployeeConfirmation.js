@@ -50,6 +50,7 @@ function EmployeeConfirmation() {
     people_management_1: "",
     people_management_2: "",
     reason: '',
+    reason_for_recomendation: ""
   }
 
   const [employeeName, setEmployeeName] = React.useState("");

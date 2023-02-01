@@ -14,7 +14,7 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import styles from "../Consolidated.module.css";
 import { CSVLink } from "react-csv";
-import Grid from '@mui/material/Grid';
+import Grid from "@mui/material/Grid";
 import { data } from "jquery";
 
 const leavebalanceELService = new LeaveBalanceELService();
@@ -43,27 +43,31 @@ export default function LeaveBalanceEL() {
 
   function getList() {
     leavebalanceELService
-      .getLeaveReportEL(`api/leave_application/leave-report/EL/?work_zone=${location}&employee_type=${employeetype}&employee_name01__leave_type=1`)
+      .getLeaveReportEL(
+        `api/leave_application/leave-report/EL/?work_zone=${location}&employee_type=${employeetype}&employee_name01__leave_type=1`
+      )
       .then((res) => setLeaveDates(res))
       .catch((err) => console.log(err));
   }
   useEffect(() => {
-    getList()
-  }, [location, employeetype,]);
+    getList();
+  }, [location, employeetype]);
 
   useEffect(() => {
     leavebalanceELService
-      .getLeaveReportEL(`api/leave_application/leave-report/EL/?work_zone=&employee_type=&employee_name01__leave_type=1`)
+      .getLeaveReportEL(
+        `api/leave_application/leave-report/EL/?work_zone=&employee_type=&employee_name01__leave_type=1`
+      )
       .then((res) => setLeaveBalane(res))
       .catch((err) => console.log(err));
-  }, [])
+  }, []);
 
   const unique = leaveBalance.filter((obj, index) => {
-    return index === leaveBalance.findIndex(o => obj.id === o.id);
+    return index === leaveBalance.findIndex((o) => obj.id === o.id);
   });
   // let leaves = leavedates.filter((data, i) => i === 0)
   const leaves = leavedates.filter((obj, index) => {
-    return index === leavedates.findIndex(o => obj.id === o.id);
+    return index === leavedates.findIndex((o) => obj.id === o.id);
   });
 
   const headers = [
@@ -98,7 +102,7 @@ export default function LeaveBalanceEL() {
   const csvReport = {
     data: unique,
     headers: headers,
-    filename: 'LeaveBalanceEL.csv'
+    filename: "LeaveBalanceEL.csv",
   };
 
   let d = new Date();
@@ -165,10 +169,10 @@ export default function LeaveBalanceEL() {
         justifyContent="center"
         alignItems="center"
       >
-        <CSVLink {...csvReport}><Button
-          sx={{ mt: 2 }}
-          variant="contained"
-          color="primary">Export</Button>
+        <CSVLink {...csvReport}>
+          <Button sx={{ mt: 2 }} variant="contained" color="primary">
+            Export
+          </Button>
         </CSVLink>
       </Grid>
 
@@ -178,175 +182,425 @@ export default function LeaveBalanceEL() {
         justifyContent="center"
         alignItems="center"
       >
-        <Box sx={{ mt: 1, width: "80%", }}>
+        <Box sx={{ mt: 1, width: "80%" }}>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 750 }} aria-label="simple table">
-              <TableHead >
+              <TableHead>
                 <TableRow sx={{ backgroundColor: "orange" }}>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     S.NO
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Employee Id
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Employee Name
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Designation
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Gender
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     DOJ
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     CF
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Apr-{currentyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     May-{currentyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Jun-{currentyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Jul-{currentyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Aug-{currentyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Sep-{currentyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Oct-{currentyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Nov-{currentyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Dec-{currentyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Jan-{comingyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Feb-{comingyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Mar-{comingyear}
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     EL Total
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Qtr 1
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Qtr 2
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Qtr 3
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     Qtr 4
                   </TableCell>
-                  <TableCell className={styles.vertical} align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    className={styles.vertical}
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     EL+EL CF
                   </TableCell>
-                  <TableCell align="center"
-                    sx={{ fontWeight: "600", color: "black", fontSize: "15px", padding: 0, borderLeft: '1px solid black' }}
+                  <TableCell
+                    align="center"
+                    sx={{
+                      fontWeight: "600",
+                      color: "black",
+                      fontSize: "15px",
+                      padding: 0,
+                      borderLeft: "1px solid black",
+                    }}
                   >
                     EL bal
                   </TableCell>
-
                 </TableRow>
               </TableHead>
               <TableBody>
-
                 {leaves.map((balancereport, index) => {
                   return (
-                    <TableRow >
-                      <TableCell align="center" className={styles.tablecell}>{index + 1}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.id}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.username}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.designation}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.gender}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.doj}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.carry_forword_leave}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.April ? balancereport.April : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.May ? balancereport.May : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.June ? balancereport.June : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.July ? balancereport.July : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.August ? balancereport.August : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.September ? balancereport.September : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.October ? balancereport.October : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.November ? balancereport.November : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.December ? balancereport.December : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.January ? balancereport.January : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.February ? balancereport.February : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.March ? balancereport.March : 0}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.EL_total}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.Quarter_1}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.Quarter_2}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.Quarter_3}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.Quarter_4}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.El_EL_CF}</TableCell>
-                      <TableCell align="center" className={styles.tablecell}>{balancereport.available_leave}</TableCell>
+                    <TableRow>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {index + 1}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.id}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.username}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.designation}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.gender}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.doj}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.carry_forword_leave}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.April ? balancereport.April : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.May ? balancereport.May : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.June ? balancereport.June : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.July ? balancereport.July : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.August ? balancereport.August : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.September ? balancereport.September : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.October ? balancereport.October : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.November ? balancereport.November : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.December ? balancereport.December : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.January ? balancereport.January : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.February ? balancereport.February : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.March ? balancereport.March : 0}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.EL_total}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.Quarter_1}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.Quarter_2}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.Quarter_3}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.Quarter_4}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.El_EL_CF}
+                      </TableCell>
+                      <TableCell align="center" className={styles.tablecell}>
+                        {balancereport.available_leave}
+                      </TableCell>
                     </TableRow>
                   );
                 })}
@@ -358,4 +612,3 @@ export default function LeaveBalanceEL() {
     </div>
   );
 }
-

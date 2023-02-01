@@ -62,6 +62,8 @@ function AssignProjectCode() {
     part_no: { choices: [] },
   });
 
+  console.log(options)
+  
   function convertDate(endDate) {
     let date = new Date(endDate),
       month = ("0" + (date.getMonth() + 1)).slice(-2),
@@ -146,7 +148,7 @@ function AssignProjectCode() {
       estimated_hours: "",
       end_date: null,
       start_date: null,
-      team_member:"",
+      team_member: "",
       comments: ""
     },
     onSubmit: () => {
@@ -156,7 +158,7 @@ function AssignProjectCode() {
         part_no: formik.values.part_no,
         estimated_hours: formik.values.estimated_hours,
         end_date: end_date,
-        start_date:start_date,
+        start_date: start_date,
         team_member: formik.values.team_member,
         comments: formik.values.comments,
       };
@@ -185,7 +187,7 @@ function AssignProjectCode() {
       estimated_hours: Yup.string().required("Est Hrs are required"),
       end_date: Yup.string().required("End Date is required").nullable(true),
       start_date: Yup.string().required("Start Date is required").nullable(true),
-      team_member: Yup.string().required("Team member is required") ,
+      team_member: Yup.string().required("Team member is required"),
       comments: Yup.string().required("comments are required")
     }),
   });
@@ -194,10 +196,10 @@ function AssignProjectCode() {
     formik.handleSubmit()
   };
 
-  const end_date = formik.values.end_date ? convertDate(formik.values.end_date) :""  ;
-  const start_date = formik.values.end_date ? convertDate(formik.values.start_date) : "" ;
+  const end_date = formik.values.end_date ? convertDate(formik.values.end_date) : "";
+  const start_date = formik.values.end_date ? convertDate(formik.values.start_date) : "";
 
-   
+
   const deleteActivity = (id) => {
     projectService
       .deleteAssignProjectCode(id)
@@ -421,7 +423,7 @@ function AssignProjectCode() {
                         label="Comments"
                         variant="outlined"
                         fullWidth required />
-                        {formik.touched.comments && formik.errors.comments ? <p style={{ color: "red" }}>
+                      {formik.touched.comments && formik.errors.comments ? <p style={{ color: "red" }}>
                         {formik.errors.comments}</p> : null}
                     </FormControl>
                   </Grid>
@@ -499,7 +501,7 @@ function AssignProjectCode() {
                 value={partProjectCode}
                 onChange={(e) =>
                   setPartProjectCode(e.target.value)
-                  // console.log(e)
+                  
                 }
 
                 input={<OutlinedInput label="Location" />}

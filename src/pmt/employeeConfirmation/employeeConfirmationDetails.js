@@ -122,13 +122,11 @@ function EmployeeConfirmationDetails({ user }) {
     }, [user]);
 
     let userRole = profileDetail.role;
-
     useEffect(() => {
         getProfile();
     }, [getProfile]);
 
     let dt = employeeDetails.filter((value) => value.employee_id === visible);
-
 
     const patchConfirm = (id) => {
 
@@ -481,16 +479,13 @@ function EmployeeConfirmationDetails({ user }) {
                                 </>
                             )
                         })} </Grid></>}
-
         </>
     )
-
 }
+
 const mapStateToProps = (state) => {
     return {
         user: state.user,
     };
 };
 export default connect(mapStateToProps)(EmployeeConfirmationDetails);
-
-// export default EmployeeConfirmationDetails;

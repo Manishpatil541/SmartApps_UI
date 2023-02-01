@@ -28,7 +28,7 @@ export default function PayslipImport() {
     };
     axios.post(url, formData, config)
       .then((response) => {
-        console.log(response.data);
+         
         toast.showSuccess("File Uploaded Succssfully!");
       })
       .catch((err) => {
