@@ -69,7 +69,7 @@ function ProjectTable() {
                     <TableRow style={{ backgroundColor: "#e0e0e0", fontWeight: "bold" }}>
                         <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project Name</TableCell>
                         <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project ID</TableCell>
-                        <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project Scop</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project Scope</TableCell>
                         <TableCell sx={{ fontWeight: "550" , fontSize:"16px", fontFamily:"inherit"}}>HardWare Requirement</TableCell>
                         <TableCell sx={{ fontWeight: "550",fontSize:"16px", fontFamily:"inherit" }}>Resource type</TableCell>
                         <TableCell sx={{ fontWeight: "550" , fontSize:"16px", fontFamily:"inherit"}}>Location</TableCell>

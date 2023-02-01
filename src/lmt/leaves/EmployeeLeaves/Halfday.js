@@ -68,10 +68,6 @@ const removeTimezoneOffset = (date) => {
   return new Date(date.getTime() + userTimezoneOffset);
 };
 
-
-
-
-
 const leaveService = new LeaveService();
 function HalfDay({ refresh, user }) {
   const [open, setOpen] = React.useState(false);
@@ -82,9 +78,7 @@ function HalfDay({ refresh, user }) {
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
-  const { getLeaveDetails: refreshLeaveDetails } =
-    useContext(LeaveContext);
-
+  const { getLeaveDetails: refreshLeaveDetails } = useContext(LeaveContext);
 
   const formik = useFormik({
     initialValues: {
@@ -115,8 +109,7 @@ function HalfDay({ refresh, user }) {
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
       fromDate: Yup.string().required("From Date is required").nullable(true),
-      comment: Yup.string()
-        .required("Comment is required"),
+      comment: Yup.string().required("Comment is required"),
     }),
   });
 
@@ -340,7 +333,6 @@ function HalfDay({ refresh, user }) {
         </Card>
       </BootstrapDialog>
     </div>
-
   );
 }
 const mapStateToProps = (state) => {
