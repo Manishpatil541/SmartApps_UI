@@ -140,7 +140,7 @@ function ProjectApproval() {
             >
               <TableCell sx={{ fontSize: "14px" }}>Project Name</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Project ID</TableCell>
-              <TableCell sx={{ fontSize: "14px" }}>Project Scop</TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Project Scope</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>
                 HardWare Requirement
               </TableCell>

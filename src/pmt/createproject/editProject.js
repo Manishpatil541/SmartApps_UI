@@ -98,7 +98,7 @@ function EditProject() {
                 </Grid>
                 <Grid xs={12} item>
                   <Typography gutterbottom =" true" variant="h7" align="left">
-                    Project Scop
+                    Project Scope
                   </Typography>
                   <TextField
                     name="scope_of_project"

@@ -56,7 +56,7 @@ function ClosedProjects() {
                     <TableRow style={{backgroundColor:"#e0e0e0", fontWeight: "bold"}}>
                         <TableCell sx={{ fontWeight: "600" }}>Project Name</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Project ID</TableCell>
-                        <TableCell sx={{ fontWeight: "600" }}>Project Scop</TableCell>
+                        <TableCell sx={{ fontWeight: "600" }}>Project Scope</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>HardWare Requirement</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Resource type</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Location</TableCell>

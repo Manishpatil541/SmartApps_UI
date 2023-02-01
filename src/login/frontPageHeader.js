@@ -8,20 +8,20 @@ import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 
 import { logout } from "./actions/auth";
-import "./frontPageHeader.css"
+import "./frontPageHeader.css";
 
 import axios from "../axiosInstance";
 import logo from "../assets/smartenovations.png";
 import PolicyService from "../mt/policy/policyservice";
-import { styled } from '@mui/material/styles';
-import Grid from '@mui/material/Grid';
-import Paper from '@mui/material/Paper';
-import Box from '@mui/material/Box';
+import { styled } from "@mui/material/styles";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import Box from "@mui/material/Box";
 // import { InputText } from "primereact/inputtext";
-import Newjoinees from './newjoinees'
-import imgs from '../assets/7.JPG'
-import imgs1 from '../assets/8.JPG'
-import people from '../lmt/EmployeeSearch/data'
+import Newjoinees from "./newjoinees";
+import imgs from "../assets/7.JPG";
+import imgs1 from "../assets/8.JPG";
+import people from "../lmt/EmployeeSearch/data";
 import { Chip } from "@mui/material";
 import FrontpageService from "./frontpageservice";
 
@@ -39,13 +39,11 @@ function Header({ logout, isAuthenticated, user }) {
   const handleMouseEnter = () => {
     setIsHovered(true);
     marqueeRef.current.stop();
-
   };
 
   const handleMouseLeave = () => {
     setIsHovered(false);
     marqueeRef.current.start();
-
   };
   useEffect(() => {
     if (user) {
@@ -59,8 +57,8 @@ function Header({ logout, isAuthenticated, user }) {
   useEffect(() => {
     FrontpageServicess.getAnniversary("/api/anniversary/")
       .then((res) => setAnniversary(res))
-      .catch((err) => console.log(err))
-  }, [])
+      .catch((err) => console.log(err));
+  }, []);
 
   const getProfile = useCallback(() => {
     if (user) {
@@ -74,28 +72,28 @@ function Header({ logout, isAuthenticated, user }) {
   function getList() {
     policyservice
       .getbirthday(`/api/birthday/`)
-      .then(res => setBirthdayDate(res))
-      .catch(err => console.log(err))
+      .then((res) => setBirthdayDate(res))
+      .catch((err) => console.log(err));
   }
   useEffect(() => {
     getList();
-  }, [])
+  }, []);
 
   useEffect(() => {
     getProfile();
   }, [getProfile]);
 
-
-
   let userRole = profileDetail.role;
 
   let items;
-  if (userRole === "CEO" ||
+  if (
+    userRole === "CEO" ||
     userRole === "BDE" ||
     userRole === "Admin" ||
     userRole === "HR Admin" ||
     userRole === "Finance" ||
-    userRole === "Program Manager") {
+    userRole === "Program Manager"
+  ) {
     items = [
       {
         label: "Customer Relationship Management System",
@@ -125,7 +123,6 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-
           {
             label: "Profile",
             icon: "pi pi-user",
@@ -141,17 +138,16 @@ function Header({ logout, isAuthenticated, user }) {
             icon: "pi pi-power-off",
             command: () => logout(),
           },
-
         ],
       },
-
-    ]
-  }
-  else if (userRole === "CEO" ||
+    ];
+  } else if (
+    userRole === "CEO" ||
     userRole === "Admin" ||
     userRole === "HR Admin" ||
     userRole === "Technical Manager" ||
-    userRole === "Program Manager") {
+    userRole === "Program Manager"
+  ) {
     items = [
       {
         label: "Project Management System",
@@ -160,7 +156,6 @@ function Header({ logout, isAuthenticated, user }) {
       {
         label: "Leave Management System",
         command: () => navigate("/lmt/createLeaves"),
-
       },
       {
         label: "Miscellaneous Tools",
@@ -177,7 +172,6 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-
           {
             label: "Profile",
             icon: "pi pi-user",
@@ -193,13 +187,10 @@ function Header({ logout, isAuthenticated, user }) {
             icon: "pi pi-power-off",
             command: () => logout(),
           },
-
         ],
       },
-    ]
-  }
-
-  else {
+    ];
+  } else {
     items = [
       {
         label: "Leave Management System",
@@ -221,7 +212,6 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-
           {
             label: "Profile",
             icon: "pi pi-user",
@@ -237,15 +227,14 @@ function Header({ logout, isAuthenticated, user }) {
             icon: "pi pi-power-off",
             command: () => logout(),
           },
-
         ],
       },
-    ]
+    ];
   }
 
   const start = (
     <>
-      <div style={{ width: 400, }}>
+      <div style={{ width: 400 }}>
         <img
           alt="logo"
           src={logo}
@@ -255,22 +244,21 @@ function Header({ logout, isAuthenticated, user }) {
           className="mr-2"
         ></img>
         <Link
-          className="nav-bar-link" style={{ textDecoration: 'none' }} to="/">
+          className="nav-bar-link"
+          style={{ textDecoration: "none" }}
+          to="/"
+        >
           Smart Enovations
         </Link>
-
       </div>
     </>
   );
 
-
   useEffect(() => {
     change();
-
-  }, [])
+  }, []);
   let index = 0;
   function change() {
-
     let x = document.getElementsByClassName("slides");
     for (let i = 0; i < x.length; i++) {
       x[i].style.display = "none";
@@ -282,7 +270,6 @@ function Header({ logout, isAuthenticated, user }) {
     x[index - 1].style.display = "block";
     setTimeout(change, 4000);
   }
-
   const delay = 1500;
 
   useEffect(() => {
@@ -294,12 +281,11 @@ function Header({ logout, isAuthenticated, user }) {
       delay
     );
 
-    return () => { };
+    return () => {};
   }, [index1]);
 
- 
   return (
-    <div style={{ width: "100%" }} className="nav-bar"   >
+    <div style={{ width: "100%" }} className="nav-bar">
       <Menubar model={items} start={start} />
       <Grid
         container
@@ -308,78 +294,125 @@ function Header({ logout, isAuthenticated, user }) {
         alignItems="center"
       >
         <div className="page">
-
-          <img className="slides" src={imgs1} width='1500px' height='500px' />
-          <img className="slides" src={imgs} width='1500px' height='500px' />
+          <img className="slides" src={imgs1} width="1500px" height="500px" />
+          <img className="slides" src={imgs} width="1500px" height="500px" />
         </div>
       </Grid>
       <Box
         sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          '& > :not(style)': {
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          "& > :not(style)": {
             m: 2,
             width: 400,
             height: 268,
           },
         }}
       >
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '', }}>
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Birthday</h3>
+        <Paper sx={{ overflowY: "scroll", backgroundColor: "" }}>
+          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
+            Birthday
+          </h3>
           <div>
-            {birthdaydate.length === 0 && <p style={{ textAlign: "center", color: "red", fontSize: "20px", marginTop: "30px" }}>No Birthday Dates For Today</p>}
+            {birthdaydate.length === 0 && (
+              <p
+                style={{
+                  textAlign: "center",
+                  color: "red",
+                  fontSize: "20px",
+                  marginTop: "30px",
+                }}
+              >
+                No Birthday Dates For Today
+              </p>
+            )}
             {birthdaydate.map((birday) => {
               return (
                 <>
-
                   <div class="flip-card">
                     <div class="flip-card-inner">
                       <div class="flip-card-front">
-                        <img src={birday.avatar} alt="" width="100px" height="100px" />
+                        <img
+                          src={birday.avatar}
+                          alt=""
+                          width="100px"
+                          height="100px"
+                        />
                         <p>{birday.username}</p>
                       </div>
                       <div class="flip-card-back">
-                        <p>I hope your special day will bring you lots of happiness, love, and fun. You deserve them a lot. Enjoy!</p>
+                        <p>
+                          I hope your special day will bring you lots of
+                          happiness, love, and fun. You deserve them a lot.
+                          Enjoy!
+                        </p>
                       </div>
                     </div>
                   </div>
                   <hr />
                 </>
-              )
+              );
             })}
           </div>
         </Paper>
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '' }} >
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>New Joinees </h3>
+        <Paper sx={{ overflowY: "scroll", backgroundColor: "" }}>
+          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
+            New Joinees{" "}
+          </h3>
           <Newjoinees />
         </Paper>
-        <Paper sx={{ overflowY: 'scroll', backgroundColor: '#eeeeee' }}>
-          <h3 style={{ textAlign: 'center', backgroundColor: '#64B7E9' }}>Work Anniversary Wishes  </h3>
-          <Grid containerdirection="row" justifyContent="center" alignItems="center">
-
-            {anniversary.map((person, index) => (<>
-
-              <marquee  direction="up" ref={marqueeRef} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} scrollamount ="2">
-                <p style={{ textAlign: "center" }}> <b>{person.username} </b> have made this year an absolute success with your hard work and dedication. Thank you! &#127775;  </p>
-                <p style={{ textAlign: "center" }}>___________________</p>
-              </marquee>  
-               
-           </> ))}
+        <Paper sx={{ overflowY: "scroll", backgroundColor: "#eeeeee" }}>
+          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
+            Work Anniversary Wishes{" "}
+          </h3>
+          <Grid
+            containerdirection="row"
+            justifyContent="center"
+            alignItems="center"
+          >
+            {anniversary.map((person, index) => (
+              <>
+                <marquee
+                  direction="up"
+                  ref={marqueeRef}
+                  onMouseEnter={handleMouseEnter}
+                  onMouseLeave={handleMouseLeave}
+                  scrollamount="2"
+                >
+                  <p style={{ textAlign: "center" }}>
+                    {" "}
+                    <b>{person.username} </b> have made this year an absolute
+                    success with your hard work and dedication. Thank you!
+                    &#127775;{" "}
+                  </p>
+                  <p style={{ textAlign: "center" }}>___________________</p>
+                </marquee>
+              </>
+            ))}
           </Grid>
         </Paper>
-
       </Box>
-      <Grid container direction="row" justifyContent="center" alignItems="center">
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
         <Chip
-          sx={{ fontSize: '20px', width: '340px', fontWeight: "600", backgroundColor: "#64B7E9", color: 'black' }}
-          label="Events"
+          sx={{
+            fontSize: "20px",
+            width: "340px",
+            fontWeight: "600",
+            backgroundColor: "#64B7E9",
+            color: "black",
+          }}
+          label="Company Events"
           variant="outlined"
         />
       </Grid>
 
       <div className="slideshow">
-
         <div
           className="slideshowSlider"
           style={{ transform: `translate3d(${-index1 * 100}%, 0, 0)` }}
@@ -388,8 +421,10 @@ function Header({ logout, isAuthenticated, user }) {
             <div
               className="slide"
               key={index}
-            // style={{ backgroundColor }}
-            ><img src={backgroundColor.image} width='400px' height='300px' /></div>
+              // style={{ backgroundColor }}
+            >
+              <img src={backgroundColor.image} width="400px" height="300px" />
+            </div>
           ))}
         </div>
 
@@ -405,13 +440,11 @@ function Header({ logout, isAuthenticated, user }) {
           ))}
         </div>
       </div>
-
     </div>
   );
 }
 
 const mapStateToProps = (state) => ({
-
   isAuthenticated: state.isAuthenticated,
   user: state.user,
 });

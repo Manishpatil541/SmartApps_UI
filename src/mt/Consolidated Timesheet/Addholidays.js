@@ -1,7 +1,14 @@
 import React, { useCallback, useContext, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
-import { Card, FormControl, InputLabel, Select, TextField, Typography } from "@mui/material";
+import {
+  Card,
+  FormControl,
+  InputLabel,
+  Select,
+  TextField,
+  Typography,
+} from "@mui/material";
 import MenuItem from "@mui/material/MenuItem";
 import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -22,16 +29,16 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import Grid from "@mui/material/Grid";
 import style from "../Consolidated.module.css";
-import Modal from '@mui/material/Modal';
+import Modal from "@mui/material/Modal";
 import Holiday from "../../lmt/holidays/holiday";
 import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { ToastContext } from '../../providers/ToastProvider';
-import Alert from '@mui/material/Alert';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
+import { ToastContext } from "../../providers/ToastProvider";
+import Alert from "@mui/material/Alert";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import FormGroup from "@mui/material/FormGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Checkbox from "@mui/material/Checkbox";
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -58,7 +65,7 @@ function Addholiday({ user }) {
   }, [user]);
 
   let userRole = profileDetail.role;
-  console.log('userRole', userRole)
+
   useEffect(() => {
     getProfile();
   }, [getProfile]);
@@ -84,15 +91,14 @@ function Addholiday({ user }) {
       const data = {
         date: newDate,
         holiday: formik.values.holiday,
-        location: formik.values.location ? formik.values.location : 0
+        location: formik.values.location ? formik.values.location : 0,
         // comment: comment,
       };
-
       addholidayservice
         .postHolidayDetails(data)
         .then((_) => {
           getList();
-          handleClose(true)
+          handleClose(true);
           formik.resetForm();
           toast.showSuccess("Holiday Added Successfully!!");
         })
@@ -109,14 +115,12 @@ function Addholiday({ user }) {
     }),
   });
   let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
-
   const [options, setOptions] = useState({
     location: { choices: [] },
   });
 
   const onSubmitHandle = () => {
     formik.handleSubmit();
-
   };
 
   const getOptions = () => {
@@ -141,12 +145,12 @@ function Addholiday({ user }) {
   };
 
   const style = {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
+    position: "absolute",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
     width: 600,
-    bgcolor: 'background.paper',
+    bgcolor: "background.paper",
     // border: '2px solid #000',
     // boxShadow: 24,
     p: 4,
@@ -173,9 +177,7 @@ let columns;
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>
-          {'Sl.No '}
-        </strong>
+        <strong className={classes.tablehead}>{"Sl.No "}</strong>
       ),
     },
     {
@@ -185,9 +187,7 @@ let columns;
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>
-          {'Holiday Name '}
-        </strong>
+        <strong className={classes.tablehead}>{"Holiday Name "}</strong>
       ),
     },
     {
@@ -197,9 +197,7 @@ let columns;
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>
-          {'Date'}
-        </strong>
+        <strong className={classes.tablehead}>{"Date"}</strong>
       ),
     },
     {
@@ -209,9 +207,7 @@ let columns;
       align: "center",
       headerClassName: "super-app-theme--header",
       renderHeader: (params) => (
-        <strong className={classes.tablehead}>
-          {'Location'}
-        </strong>
+        <strong className={classes.tablehead}>{"Location"}</strong>
       ),
     },
     {
@@ -292,22 +288,28 @@ let columns;
 
   return (
     <div>
-      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ?
-        <Grid sx={{ mt: 4 }}
+      {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ? (
+        <Grid
+          sx={{ mt: 4 }}
           container
           direction="row"
           justifyContent="center"
           alignItems="center"
         >
-          <Button variant="contained" onClick={handleOpen}>Add Holiday</Button>
-        </Grid> : ''}
+          <Button variant="contained" onClick={handleOpen}>
+            Add Holiday
+          </Button>
+        </Grid>
+      ) : (
+        ""
+      )}
       <Modal
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
-      // maxWidth="sm"
-      // fullWidth
+        // maxWidth="sm"
+        // fullWidth
       >
         <Box sx={style}>
           <Typography id="modal-modal-title" variant="h6" component="h2">
@@ -328,7 +330,13 @@ let columns;
                 alignItems="center"
               >
                 <Chip
-                  sx={{ fontSize: '20px', width: '340px', fontWeight: "600", backgroundColor: "#20ad96", color: 'white' }}
+                  sx={{
+                    fontSize: "20px",
+                    width: "340px",
+                    fontWeight: "600",
+                    backgroundColor: "#20ad96",
+                    color: "white",
+                  }}
                   label="Add holidays"
                   variant="outlined"
                 />
@@ -349,12 +357,15 @@ let columns;
                     })
                   }
                   onBlur={formik.handleBlur}
-                  renderInput={(params) => <TextField size="small" {...params} />}
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
                   required
                 />
               </LocalizationProvider>
-              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
-                {formik.errors.fromDate}</p> : null}
+              {formik.touched.fromDate && formik.errors.fromDate ? (
+                <p style={{ color: "red" }}>{formik.errors.fromDate}</p>
+              ) : null}
 
               <TextField
                 label="Holiday"
@@ -363,13 +374,11 @@ let columns;
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
               />
-              {formik.touched.holiday && formik.errors.holiday ? <p style={{ color: "red" }}>
-                {formik.errors.holiday}</p> : null}
+              {formik.touched.holiday && formik.errors.holiday ? (
+                <p style={{ color: "red" }}>{formik.errors.holiday}</p>
+              ) : null}
 
-              <FormControl
-                sx={{ minWidth: 170 }}
-                size="small"
-              >
+              <FormControl sx={{ minWidth: 170 }} size="small">
                 <InputLabel id="demo-simple-select-label">Location</InputLabel>
                 <Select
                   sx={{ fullWidth: true }}

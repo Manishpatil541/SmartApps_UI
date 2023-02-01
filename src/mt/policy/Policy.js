@@ -96,16 +96,15 @@ function Policy({ user }) {
     formData.append("status", status);
     formData.append("created_by", createdby);
 
-    policyservice.addPolicy(formData).then((_) => {
-      toast.showSuccess("saved");
-      setPolicyName("");
-      setFilePath("");
-      setUserType("");
-      setStatus("");
-      setCreatedBy("");
-      handleClose();
-      getPolicyList();
-    });
+    policyservice
+      .addPolicy(formData)
+      .then((_) => {
+        toast.showSuccess("saved");
+      })
+      .catch((err) => console.error(err));
+    e.target.reset();
+    handleClose();
+    getPolicyList();
   };
 
   const style = {
@@ -128,8 +127,11 @@ function Policy({ user }) {
   const deletePolicy = (id) => {
     policyservice
       .deletePolicy(id)
-      .then(() => getPolicyList())
-      .catch((err) => console.error(err));
+      .then((_) => {
+        toast.showSuccess("Deleted");
+      })
+      .catch((err) => console.error(err))
+      .then(() => getPolicyList());
   };
 
   useEffect(() => {

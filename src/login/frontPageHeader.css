@@ -190,7 +190,7 @@ span a {
   height:168px;
   perspective: 1000px;
   position: relative;
-  left: 200px;
+  left: 40px;
 }
 
 .flip-card-inner {
@@ -209,6 +209,7 @@ span a {
 
 .flip-card-front, .flip-card-back {
   position: absolute;
+  padding-top: 25px;
   width: 100%;
   height: 100%;
   -webkit-backface-visibility: hidden;
