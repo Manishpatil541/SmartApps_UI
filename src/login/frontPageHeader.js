@@ -83,7 +83,7 @@ function Header({ logout, isAuthenticated, user }) {
 
   useEffect(() => {
     getProfile();
-  }, [getProfile]);
+  }, [ ]);
 
 
 

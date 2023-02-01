@@ -30,8 +30,24 @@ function ConvertEmpindia() {
             joining_date: null,
             employeeType: "",
         },
-        onSubmit: (values) => {
-            console.log(values)
+        onSubmit: ( ) => {
+            const data = {
+                work_zone: formik.values.branch,
+                username: selectedEmployee.label,
+                date_of_joining_other_location: joiningdate,
+                employee_type: formik.values.employeeType
+            }
+            convertempservice
+                .patchConfirmEmployee(data, selectedEmployee.id)
+                .then((_) => {
+                    setSeletedEmployee('');
+                    formik.resetForm();
+                    // setEmpolyeNames("");
+                    toast.showSuccess("Succssfully");
+                })
+                .catch((err) => {
+                    console.error(err);
+                });
         },
         validationSchema: Yup.object({
             joining_date: Yup.string().required("joining date is required!").nullable(true),
@@ -67,23 +83,7 @@ function ConvertEmpindia() {
 
     const handleSubmit = () => {
         formik.handleSubmit();
-        const data = {
-            work_zone: formik.values.branch,
-            username: selectedEmployee.label,
-            date_of_joining_other_location: joiningdate,
-            employee_type: formik.values.employeeType
-        }
-        convertempservice
-            .patchConfirmEmployee(data, selectedEmployee.id)
-            .then((_) => {
-                setSeletedEmployee('');
-                formik.resetForm();
-                // setEmpolyeNames("");
-                toast.showSuccess("Succssfully");
-            })
-            .catch((err) => {
-                console.error(err);
-            });
+         
     }
 
     const filterdLocation = options.work_zone.choices.filter((location) => location.value !== "India")

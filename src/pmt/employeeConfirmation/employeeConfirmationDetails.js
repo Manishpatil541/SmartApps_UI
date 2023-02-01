@@ -114,7 +114,7 @@ function EmployeeConfirmationDetails({ user }) {
     }, [user]);
 
     let userRole = profileDetail.role;
-    console.log('userRole', userRole)
+    
     useEffect(() => {
         getProfile();
     }, [getProfile]);
@@ -126,7 +126,7 @@ function EmployeeConfirmationDetails({ user }) {
     //     ViewHandleOpen();
     // };
     // const docs = [{ uri: selectedUri }];
-    // console.log(selectedUri)
+    
     return (
         <>
             <Grid

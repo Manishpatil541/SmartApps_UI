@@ -223,11 +223,11 @@ const leaveService = new LeaveService();
           params.indexRelativeToCurrentPage % 2 === 0 ? "even" : "odd"
         }
         onStateChange={(state) => {
-          console.log(state)
+          
           const visibleRows = state.filter.visibleRowsLookup;
           let visibleItems = [];
           for (const [id, value] of Object.entries(visibleRows)) {
-            console.log(id, value)
+            
              
             if (value === true) {
               visibleItems.push(Number(id));

@@ -65,8 +65,7 @@ export default function Table3(projectName, toDate, startDate) {
   const [filteredData, setfilteredData] = React.useState([]);
 
 
-  console.log(filteredData);
-  // console.log(projectDetailsData);
+ 
 
 
   const handleFilterDate = () => {

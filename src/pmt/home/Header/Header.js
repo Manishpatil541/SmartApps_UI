@@ -85,6 +85,10 @@ const Header = ({ logout} ) => {
           label: "View Employee Confirmation Details",
           command: () => navigate("/pmt/employeeconfirmationdetails"),
         },
+        {
+          label: "PDF",
+          command: () => navigate("/pmt/pdf"),
+        },
       ],
       
     },

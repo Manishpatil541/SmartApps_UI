@@ -31,7 +31,7 @@ function CreateProjectCode() {
   const [projectName, setProjectName] = React.useState('');
   const [projectCode, setProjectCode] = React.useState('');
   const [projectData, setProjectData] = useState('');
-  console.log(projectData)
+ 
   const [text, setText] = React.useState('');
   const toast = useContext(ToastContext);
 
@@ -82,7 +82,7 @@ function CreateProjectCode() {
       comments: ""
     },
     onSubmit: ( values) => {
-      console.log("dd")
+      
       const data = {
         project_name: formik.values.project_name,
         project_code: formik.values.project_code,

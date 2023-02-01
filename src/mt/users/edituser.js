@@ -54,7 +54,7 @@ function EditUser() {
         getUserProfile();
     }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-    console.log(profileDetails?.username)
+   
 
     const handleOnChange = (e) => {
         setEditedProfile({

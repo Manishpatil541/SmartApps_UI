@@ -86,11 +86,13 @@ function AssignLeave() {
     const getDisabledDates = assginLeave.map(data => {
         return data.from_date
     })
+    
 
     const isFromDateApplied = getDisabledDates.some((date) => date === fromdateConvert)
 
     const formSubmit = () => {
-        const leave_type_pk = options.leave_type.choices.find(o => o.display_name === formValues.leaveType).value
+        // const leave_type_pk = options.leave_type.choices.find(o => o.display_name === formValues.leaveType).value
+
 
         if (isFromDateApplied) {
             toast.showError(`Already Applied on ${fromdateConvert} date`)
@@ -102,7 +104,7 @@ function AssignLeave() {
                 to_date: todateConvert,
                 manager_comment: formValues.comment,
                 employee_name: selectedEmployee,
-                leave_type: leave_type_pk,
+                leave_type: formValues.leaveType,
             }
             console.log(data)
             HRServices
@@ -211,7 +213,7 @@ function AssignLeave() {
                         direction="row"
                         justifyContent="center"
                         alignItems="center">
-                        <TextField name="comment" value={formValues.comment} onChange={handleFormValues} sx={{ minWidth: 300 }}  placeholder="comment"   />
+                        <TextField name="comment" value={formValues.comment} onChange={handleFormValues} sx={{ minWidth: 300 }} placeholder="comment" />
                     </Grid>
                     <Grid item sx={{ mt: 2 }}
                         container

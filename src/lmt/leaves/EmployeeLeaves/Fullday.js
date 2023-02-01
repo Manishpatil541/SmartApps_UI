@@ -150,9 +150,6 @@ function Fullday({ refresh, user }) {
         .catch((err) => console.error(err));
   }, []);
 
-
-
-
   const getOptions = () => {
     leaveService
       .getLeaveOptions()

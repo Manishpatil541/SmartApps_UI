@@ -38,7 +38,7 @@ export default function Blog() {
       •
     </Box>
   );
-  // console.log(stockData[0].title)
+   
 
 
   
@@ -52,7 +52,7 @@ function dictionary(n){
   
   }
 
-  console.log(dictionary(4))
+  
 
 
 

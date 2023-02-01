@@ -79,13 +79,8 @@ function EmployeeConfirmation() {
       [e.target.name]: e.target.value,
     });
   }
-  let names = [];
-  names = options.employee_name.choices
-  names.map((d) => {
-    let a = d.display_name;
-    console.log(a.replace("@smartenovations.com", ""))
-  })
-  console.log(names)
+   
+  
   const getOptions = () => {
     projectService
       .getConfirmationOptions()

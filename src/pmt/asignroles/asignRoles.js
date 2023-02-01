@@ -211,7 +211,7 @@ function EditProject() {
 
   };
 
-  console.log(formik.values.project_name)
+  
   return (
     <div>
       <div>

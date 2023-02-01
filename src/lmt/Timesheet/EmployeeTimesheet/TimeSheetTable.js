@@ -52,7 +52,7 @@ function TimeSheetTable({ user }) {
       .getBlockTimesheet()
       .then((data) => setStatus(data[0]?.block_enblock));
   };
-  // console.log(status[0]?.block_enblock);
+  
 
   React.useEffect(() => {
     getBlockTimesheetData();
@@ -638,7 +638,7 @@ function TimeSheetTable({ user }) {
   let len = formValues.map((dt) => dt.timesheet_data.length);
   let listlen = list.reduce((a, b) => a + b, 0);
   let sum = listlen + len[0];
-  // console.log(sum, "kk")
+ 
 
   const handleSendForApproval = () => {
     formValues.map((data) => {
