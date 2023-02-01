@@ -21,7 +21,7 @@ import styles from "../ManagerForgotswipe.module.css"
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import moment from "moment";
-
+import CircularProgress from '@mui/material/CircularProgress';
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -66,6 +66,8 @@ export default function InTime({ refresh }) {
   const [swipe_type, setswipe_type] = useState("In Time");
   const toast = useContext(ToastContext);
   const [forgotSwipe, setForgotswipe] = useState([]);
+  const [loading, setLoading] = useState(true);
+
 
   const formik = useFormik({
     initialValues: {
@@ -73,6 +75,7 @@ export default function InTime({ refresh }) {
       comment: ""
     },
     onSubmit: (values) => {
+      setLoading(false)
       if (isAlreadyApplied) {
         toast.showError("Already applied on this date")
       }
@@ -85,6 +88,7 @@ export default function InTime({ refresh }) {
         forgotSwipeSevice
           .postIntime(data)
           .then(_ => {
+            setLoading(true)
             setOpen("");
             refresh();
             formik.resetForm();
@@ -132,6 +136,7 @@ export default function InTime({ refresh }) {
   }
   return (
     <div>
+
       <Button onClick={handleClickOpen} variant="contained" style={{ whiteSpace: "nowrap", width: "120px" }}>IN-TIME</Button>
       <BootstrapDialog
         onClose={handleClose}
@@ -178,6 +183,7 @@ export default function InTime({ refresh }) {
             />
             {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
               {formik.errors.comment}</p> : null}
+
             <Button
               style={{
                 color: "white",
@@ -200,9 +206,13 @@ export default function InTime({ refresh }) {
             >
               Cancel
             </Button>
+            {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "200px", top: "20px" }} /><p style={{ position: "relative", left: "200px" }} >Loading ...</p>  </>}
           </Box>
+
         </Card>
+
       </BootstrapDialog>
+
     </div>
   );
 }
