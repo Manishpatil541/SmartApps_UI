@@ -17,15 +17,7 @@ function TimeSheet({user}) {
   
   let username = user ?  user.first_name : "";
 
-  let name = " 'TimeSheet  "
-
-  const UserName = () => {
-    if(user){
-        return user.first_name
-    } else {
-        return ""
-    }
-  }
+  let name = " 's TimeSheet  "
 
 
   return (

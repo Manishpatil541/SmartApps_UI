@@ -62,6 +62,8 @@ function AssignProjectCode() {
     part_no: { choices: [] },
   });
 
+  console.log(options)
+  
   function convertDate(endDate) {
     let date = new Date(endDate),
       month = ("0" + (date.getMonth() + 1)).slice(-2),
