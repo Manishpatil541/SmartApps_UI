@@ -96,11 +96,10 @@ const HeaderMT = ({ logout, user }) => {
         label: "Pay Slip",
         command: () => navigate("/mt/payslip"),
       },
-      {
-        label: "PaySlipUploadTemplate",
-        command: () => navigate("/mt/import"),
-      },
-
+      // {
+      //   label: "PaySlipUploadTemplate",
+      //   command: () => navigate("/mt/import"),
+      // },
       {
         label: "Policy",
         command: () => navigate("/mt/policy"),
