@@ -104,7 +104,7 @@ function Addholiday({ user }) {
       fromDate: Yup.string().required("From Date is required").nullable(true),
       location: Yup.string().required("Location is required"),
       holiday: Yup.string()
-        .max(15, "must be 15 characters")
+        .min(5, "minimum 5 characters")
         .required("holiday is required"),
     }),
   });

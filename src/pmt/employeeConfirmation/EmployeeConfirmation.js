@@ -83,9 +83,7 @@ function EmployeeConfirmation() {
   names = options.employee_name.choices
   names.map((d) => {
     let a = d.display_name;
-    console.log(a.replace("@smartenovations.com", ""))
   })
-  console.log(names)
   const getOptions = () => {
     projectService
       .getConfirmationOptions()
@@ -212,7 +210,6 @@ function EmployeeConfirmation() {
                 sx={{ width: "260px" }}
                 value={employeeName}
                 onChange={(e) => setEmployeeName(e.target.value)}
-                input={<OutlinedInput label="Location" />}
                 MenuProps={MenuProps}
               >
                 {options.employee_name.choices.map((name) => (
@@ -243,7 +240,7 @@ function EmployeeConfirmation() {
               sx={{ width: "260px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setGrade(e.target.value)}
-              label="Grade"
+              label="Employee Grade"
               variant="outlined"
             />
 
@@ -261,7 +258,7 @@ function EmployeeConfirmation() {
             <FormControl sx={{ width: "260px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
-                  label="Due date"
+                  label="Confirmation Due date"
                   value={confirmationduedate}
                   onChange={handleChange2}
                   renderInput={(params) => (
@@ -284,13 +281,12 @@ function EmployeeConfirmation() {
 
 
             <FormControl sx={{ width: "260px", mt: 1 }}>
-              <InputLabel>Adherence</InputLabel>
+              <InputLabel>Adherence to office hours</InputLabel>
               <Select
-                label=" Adherence"
+                label=" Adherence to office hours"
                 sx={{ width: "260px" }}
                 value={adherence}
                 onChange={(e) => setAdherence(e.target.value)}
-                input={<OutlinedInput label="Adherence" />}
                 MenuProps={MenuProps}
               >
                 {options.adherence_to_office_hour.choices.map((name) => (
@@ -310,7 +306,6 @@ function EmployeeConfirmation() {
                 sx={{ width: "260px" }}
                 value={overallhealth}
                 onChange={(e) => setOverallHealth(e.target.value)}
-                input={<OutlinedInput label="Overall Health " />}
                 MenuProps={MenuProps}
               >
                 {options.overall_health.choices.map((name) => (

@@ -74,8 +74,6 @@ function Fullday({ refresh, user }) {
     leave_type: { choices: [] },
   });
 
-
-
   const formik = useFormik({
     initialValues: {
       fromDate: null,
