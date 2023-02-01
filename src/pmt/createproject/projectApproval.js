@@ -29,7 +29,7 @@ function ProjectApproval() {
   const [projectDetails, setProjectDetails] = React.useState([]);
   const [projectStatus, setProjectStatus] = React.useState("");
 
-  console.log(projectDetails);
+ 
   const [options, setOptions] = React.useState({
     project_status: { choices: [] },
   });

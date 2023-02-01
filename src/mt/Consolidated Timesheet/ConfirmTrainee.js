@@ -79,7 +79,7 @@ function ConfirmTrainee() {
             designation_name: formValues.desig,
             date_of_confirmation: dateConvert
         }
-        console.log(data)
+        
         hrservice
             .postConfrimTrainee(data, idss)
             .then(_ => {

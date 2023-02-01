@@ -81,7 +81,7 @@ function Header({ logout, isAuthenticated, user }) {
 
   useEffect(() => {
     getProfile();
-  }, [getProfile]);
+  }, [ ]);
 
   let userRole = profileDetail.role;
 

@@ -44,7 +44,7 @@ function User() {
             .catch((err) => console.error(err));
     }
 
-    console.log(userDetails);
+   
 
     const getOptions = () => {
         userservice

@@ -65,7 +65,6 @@ function Addholiday({ user }) {
   }, [user]);
 
   let userRole = profileDetail.role;
-
   useEffect(() => {
     getProfile();
   }, [getProfile]);

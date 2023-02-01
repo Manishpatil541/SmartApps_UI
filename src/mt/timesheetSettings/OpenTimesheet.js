@@ -32,10 +32,10 @@ export default function OpenTimesheet() {
   const toast = useContext(ToastContext);
 
   let date = moment(weeks).format("YYYY-MM-DD");
-  console.log(timeSheetData[0]);
+   
 
   // let filteredData = timeSheetData.filter((dt) => dt.week_startd_date == date);
-  // console.log(filteredData);
+  
 
   function getMondayOfCurrentWeek() {
     const today = new Date();
@@ -62,8 +62,7 @@ export default function OpenTimesheet() {
   );
 
   let filterDate = listOfWeeks.filter((dt) => new Date(dt) >= new Date(weeks));
-  console.log(filterDate)
-  console.log(new Date(weeks))
+  
 
   const getTimesheet = () => {
     timesheetService.getTimesheet().then((data) => setTimeSheetData(data));

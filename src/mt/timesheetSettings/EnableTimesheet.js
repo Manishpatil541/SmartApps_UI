@@ -26,12 +26,10 @@ export default function EnableTimeSheet() {
   // const toast = useContext(ToastContext);
 
   let date = moment(weeks).format("YYYY-MM-DD");
-  console.log(weeks);
-  console.log(timeSheetData);
+  
 
   let filteredData = timeSheetData.filter((dt) => dt.week_startd_date == date)
-  console.log(filteredData);
-
+ 
   function getMondayOfCurrentWeek() {
     const today = new Date();
     const first = today.getDate() - today.getDay() + 1;
@@ -84,7 +82,7 @@ export default function EnableTimeSheet() {
 
   const handleSubmit = () => {
     let dt = timeSheetData.filter((d) => d.isChecked == true);
-    console.log(dt, "dt");
+    
     dt.map((data, index) => {
       data = {
         ...data,

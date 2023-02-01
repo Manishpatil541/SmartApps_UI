@@ -24,6 +24,7 @@ import moment from "moment";
 import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import { connect } from "react-redux";
+import CircularProgress from '@mui/material/CircularProgress';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -75,6 +76,7 @@ function HalfDay({ refresh, user }) {
   const toast = useContext(ToastContext);
   const [leaveHistory, setLeaveHistory] = React.useState([]);
   const [holiday, setHoliday] = React.useState([]);
+  const [loading, setLoading] = useState(true);
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
@@ -87,6 +89,7 @@ function HalfDay({ refresh, user }) {
       comment: "",
     },
     onSubmit: (values) => {
+      setLoading(false)
       const data = {
         leave_type: formik.values.type,
         from_date: newDate,
@@ -97,6 +100,7 @@ function HalfDay({ refresh, user }) {
       leaveService
         .postLeaveDetails(data)
         .then((_) => {
+          setLoading(true)
           setOpen("");
           refresh();
           formik.resetForm();
@@ -330,6 +334,8 @@ function HalfDay({ refresh, user }) {
             Cancel
           </Button>
           <Toast ref={toast} />
+          {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} /><CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} /><p style={{ position: "relative", left: "260px",top:"10px" }} >Loading ...</p>  </>}
+
         </Card>
       </BootstrapDialog>
     </div>

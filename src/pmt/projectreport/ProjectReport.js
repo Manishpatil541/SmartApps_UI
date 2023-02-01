@@ -24,6 +24,7 @@ import {
   useGridApiContext,
   useGridSelector,
 } from "@mui/x-data-grid";
+ 
 
 const projectService = new ProjectService();
 
@@ -365,6 +366,7 @@ function ProjectReport() {
            */}
         </Box>
       </Grid>
+    
     </div>
   );
 }

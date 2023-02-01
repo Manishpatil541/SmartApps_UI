@@ -38,7 +38,7 @@ export default function User() {
       •
     </Box>
   );
-  console.log(stockData[0].title)
+ 
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;

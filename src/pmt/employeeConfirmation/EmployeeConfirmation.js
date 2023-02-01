@@ -50,6 +50,7 @@ function EmployeeConfirmation() {
     people_management_1: "",
     people_management_2: "",
     reason: '',
+    reason_for_recomendation: ""
   }
 
   const [employeeName, setEmployeeName] = React.useState("");
@@ -70,7 +71,11 @@ function EmployeeConfirmation() {
     adherence_to_office_hour: { choices: [] },
     overall_health: { choices: [] },
     kra_employee_name: { choices: [] },
+<<<<<<< Updated upstream
     reason_for_recomendation:{ choices: [] },
+=======
+    reason_for_recomendation: { choices: [] },
+>>>>>>> Stashed changes
   });
 
   const handleFormValues = (e) => {
@@ -79,13 +84,8 @@ function EmployeeConfirmation() {
       [e.target.name]: e.target.value,
     });
   }
-  let names = [];
-  names = options.employee_name.choices
-  names.map((d) => {
-    let a = d.display_name;
-    console.log(a.replace("@smartenovations.com", ""))
-  })
-  console.log(names)
+   
+  
   const getOptions = () => {
     projectService
       .getConfirmationOptions()
@@ -137,9 +137,14 @@ function EmployeeConfirmation() {
       adherence_to_office_hour: adherence,
       period_on_probation: probationPeriod,
       overall_health: overallhealth,
+<<<<<<< Updated upstream
       reason_for_recomendation:recommended,
       recomended_for: formValues.reason,
       
+=======
+      reason_for_recomendation: formValues.reason_for_recomendation,
+      recomended_for: formValues.reason,
+>>>>>>> Stashed changes
       kra_employee_name: {
         customer_orientation_1: formValues.customer_orientation_1,
         customer_orientation_2: formValues.customer_orientation_2,
@@ -608,6 +613,7 @@ function EmployeeConfirmation() {
             alignItems="center"
           >
             <Grid>
+<<<<<<< Updated upstream
                 <FormControl sx={{ width: "260px", mt: 1 }}>
               <InputLabel>Recommended For</InputLabel>
               <Select
@@ -628,6 +634,25 @@ function EmployeeConfirmation() {
 
             <Grid sx={{ mt: 2 }}>
               <TextField  multiline style={{ width: 260 }} 
+=======
+              <FormControl fullWidth >
+                <Select
+                  sx={{ height: "50px", width: "150px" }}
+                  value={formValues.reason_for_recomendation}
+                  name='reason_for_recomendation'
+                  onChange={handleFormValues}
+                >
+                  <MenuItem value={"Confifrmation"}>Confifrmation</MenuItem>
+                  <MenuItem value={"Extension of Probation"}>Extension of Probation</MenuItem>
+                  <MenuItem value={"Termination"}>Termination</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid sx={{ mt: 2 }}>
+              {/* <InputLabel>Reason for Recommendation</InputLabel> */}
+              <TextField label='Reason for Recommendation' multiline style={{ width: 220 }}
+>>>>>>> Stashed changes
                 value={formValues.reason}
                 name='reason'
                 label="Reason for Recommendation"
