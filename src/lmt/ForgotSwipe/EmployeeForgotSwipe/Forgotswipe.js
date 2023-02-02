@@ -83,7 +83,7 @@ function Swipe({ user }) {
 
     {
       field: "swipe_type",
-      width: 140,
+      width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -94,7 +94,7 @@ function Swipe({ user }) {
 
     {
       field: "indate",
-      width: 140,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -104,7 +104,7 @@ function Swipe({ user }) {
     },
     {
       field: "intime",
-      width: 140,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -114,7 +114,7 @@ function Swipe({ user }) {
     },
     {
       field: "outdate",
-      width: 140,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -124,7 +124,7 @@ function Swipe({ user }) {
     },
     {
       field: "outime",
-      width: 140,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -134,7 +134,7 @@ function Swipe({ user }) {
     },
     {
       field: "user_comment",
-      width: 160,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -154,7 +154,7 @@ function Swipe({ user }) {
     },
     {
       field: "manager_comment",
-      width: 200,
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -164,7 +164,7 @@ function Swipe({ user }) {
     },
     {
       field: "Action",
-      width: 178,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -243,13 +243,18 @@ function Swipe({ user }) {
         </Grid>
       </Grid>
 
+      <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+        >
       <Box
         sx={{
           height: 540,
           width: "90%",
           position: "relative",
           top: "90px",
-          left: "80px",
           "& .super-app-theme--header": {
             backgroundColor: "#20ad96",
           },
@@ -266,6 +271,7 @@ function Swipe({ user }) {
 
         />
       </Box>
+      </Grid>
     </div>
   );
 }
