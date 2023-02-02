@@ -373,9 +373,9 @@ function Approvalleave({ user }) {
               variant="outlined"
               sx={{ border: "1px solid green", color: "green" }}
             />
-
           );
         }
+
         if (value === "Rejected") {
           return (
             <Chip
@@ -397,8 +397,6 @@ function Approvalleave({ user }) {
       },
     },
   ];
-
-
 
   return (
     <div>
