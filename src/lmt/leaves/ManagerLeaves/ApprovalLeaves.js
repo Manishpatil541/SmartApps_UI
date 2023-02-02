@@ -60,7 +60,7 @@ function Approvalleave({ user }) {
     toDateConvert = "";
   }
 
- 
+
   function getList() {
     if (user.role === "HR Admin" || user.role === "CEO") {
       user &&
@@ -108,7 +108,7 @@ function Approvalleave({ user }) {
     getList();
   }, [formValues]);
 
- 
+
   useEffect(() => {
     if (user.role === "CEO" || user.role === "HR Admin") {
       user &&
@@ -167,6 +167,8 @@ function Approvalleave({ user }) {
   };
 
   const patchLeaveApprovalRejecet = (id) => {
+    setLoading(false)
+
     if (!manager_comment) {
       toast.showError("Please Enter the comment")
     }
@@ -178,6 +180,7 @@ function Approvalleave({ user }) {
       leaveService
         .patchManagerLeavecomment(id, data, "reject_leave")
         .then((_) => {
+          setLoading(false)
           setcomment("");
           getList();
           toast.showError("Rejeted Succssfull");
@@ -344,7 +347,7 @@ function Approvalleave({ user }) {
         const value = cellvalues.row.leave_status;
         const id = cellvalues.row.id;
 
-         
+
         if (value === "Requested") {
           return (
             <>
@@ -399,9 +402,9 @@ function Approvalleave({ user }) {
           );
         }
       },
-      
+
     },
-    
+
   ];
 
 
@@ -484,7 +487,7 @@ function Approvalleave({ user }) {
           </FormControl>
         </Grid>
       </Grid>
-      {!loading && <> <CircularProgress disableShrink sx={{position: "relative",  left: "760px",top:"10px"  }} /> <p style={{position: "relative",  left: "760px",top:"10px" }}>Loading ...</p>  </>}
+      {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "760px", top: "10px" }} /> <p style={{ position: "relative", left: "760px", top: "10px" }}>Loading ...</p>  </>}
 
       <Box
         sx={{
@@ -506,7 +509,7 @@ function Approvalleave({ user }) {
           disableDensitySelector
         />
       </Box>
-       
+
     </div>
   );
 }
