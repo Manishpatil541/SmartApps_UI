@@ -82,7 +82,7 @@ function Applycompoffhistory({ user }) {
 
     {
       field: "leave_type",
-      width: 150,
+      width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -92,7 +92,7 @@ function Applycompoffhistory({ user }) {
     },
     {
       field: "total_leaves",
-      width: 160,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -102,7 +102,7 @@ function Applycompoffhistory({ user }) {
     },
     {
       field: "level1_approve_or_reject_by",
-      width: 210,
+      width: 230,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -112,7 +112,7 @@ function Applycompoffhistory({ user }) {
     },
     {
       field: "level1_compoffc_status",
-      width: 180,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -134,7 +134,7 @@ function Applycompoffhistory({ user }) {
     },
     {
       field: "date_of_expiry",
-      width: 180,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -144,7 +144,7 @@ function Applycompoffhistory({ user }) {
     },
     {
       field: "leave_collapsed",
-      width: 180,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -169,7 +169,7 @@ function Applycompoffhistory({ user }) {
 
     {
       field: "comment",
-      width: 150,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -180,7 +180,7 @@ function Applycompoffhistory({ user }) {
 
     {
       field: "Action",
-      width: 120,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -243,10 +243,16 @@ function Applycompoffhistory({ user }) {
         compOffDetails={compOffDetails}
         refreshTableData={getList}
       />
+      <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+        >
       <Box
         sx={{
           height: 560,
-          width: "100%",
+          width: "95%",
           position: "relative",
           top: "40px",
           "& .super-app-theme--header": {
@@ -265,6 +271,7 @@ function Applycompoffhistory({ user }) {
 
         />
       </Box>
+      </Grid>
     </>
   );
 }

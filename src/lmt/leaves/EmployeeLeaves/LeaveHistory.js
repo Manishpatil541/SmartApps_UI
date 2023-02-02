@@ -9,7 +9,7 @@ import HalfDay from "./Halfday";
 import { LeaveContext } from "./LeaveProvider";
 import { ToastContext } from "../../../providers/ToastProvider";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
-import { Chip } from "@mui/material";
+import { Chip, Grid } from "@mui/material";
 import classes from "../../home/Home.module.css"
 import { connect } from "react-redux";
 import moment from "moment";
@@ -59,7 +59,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "leave",
-      width: 240,
+      width: 210,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -69,7 +69,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "leave_type_name",
-      width: 240,
+      width: 210,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -79,7 +79,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "total_leaves",
-      width: 230,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -99,7 +99,7 @@ function LeaveHistory({ user }) {
     },
     {
       field: "leave_status",
-      width: 240,
+      width: 220,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -201,10 +201,16 @@ function LeaveHistory({ user }) {
       <div style={{ position: "relative", left: "190px", bottom: "37px ", display: "inline-block" }}>
         <HalfDay refresh={getList} />
       </div>
+      <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+        >
       <Box
         sx={{
           height: 500,
-          width: "100%",
+          width: "97%",
           position: "relative",
           top: "60px",
           "& .super-app-theme--header": {
@@ -216,11 +222,12 @@ function LeaveHistory({ user }) {
           rows={data}
           columns={columns}
           pageSize={10}
-          rowsPerPageOptions={[10]}
+          rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
           disableDensitySelector
         />
       </Box>
+      </Grid>
     </>
   );
 }

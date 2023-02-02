@@ -71,7 +71,7 @@ function EmployeeConfirmation() {
     adherence_to_office_hour: { choices: [] },
     overall_health: { choices: [] },
     kra_employee_name: { choices: [] },
-    reason_for_recomendation: { choices: [] },
+    reason_for_recomendation:{ choices: [] },
   });
 
   const handleFormValues = (e) => {
@@ -80,8 +80,11 @@ function EmployeeConfirmation() {
       [e.target.name]: e.target.value,
     });
   }
-   
-  
+  let names = [];
+  names = options.employee_name.choices
+  names.map((d) => {
+    let a = d.display_name;
+  })
   const getOptions = () => {
     projectService
       .getConfirmationOptions()
@@ -133,8 +136,9 @@ function EmployeeConfirmation() {
       adherence_to_office_hour: adherence,
       period_on_probation: probationPeriod,
       overall_health: overallhealth,
-      reason_for_recomendation: formValues.reason_for_recomendation,
+      reason_for_recomendation:recommended,
       recomended_for: formValues.reason,
+      
       kra_employee_name: {
         customer_orientation_1: formValues.customer_orientation_1,
         customer_orientation_2: formValues.customer_orientation_2,
@@ -203,11 +207,10 @@ function EmployeeConfirmation() {
                 Employee Name
               </InputLabel>
               <Select
-                label="Employee"
+                label="Employee Name"
                 sx={{ width: "260px" }}
                 value={employeeName}
                 onChange={(e) => setEmployeeName(e.target.value)}
-                input={<OutlinedInput label="Location" />}
                 MenuProps={MenuProps}
               >
                 {options.employee_name.choices.map((name) => (
@@ -238,7 +241,7 @@ function EmployeeConfirmation() {
               sx={{ width: "260px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setGrade(e.target.value)}
-              label="Grade"
+              label="Employee Grade"
               variant="outlined"
             />
 
@@ -256,7 +259,7 @@ function EmployeeConfirmation() {
             <FormControl sx={{ width: "260px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
-                  label="Due date"
+                  label="Confirmation Due date"
                   value={confirmationduedate}
                   onChange={handleChange2}
                   renderInput={(params) => (
@@ -279,13 +282,12 @@ function EmployeeConfirmation() {
 
 
             <FormControl sx={{ width: "260px", mt: 1 }}>
-              <InputLabel>Adherence</InputLabel>
+              <InputLabel>Adherence to office hours</InputLabel>
               <Select
-                label=" Adherence"
+                label=" Adherence to office hours"
                 sx={{ width: "260px" }}
                 value={adherence}
                 onChange={(e) => setAdherence(e.target.value)}
-                input={<OutlinedInput label="Adherence" />}
                 MenuProps={MenuProps}
               >
                 {options.adherence_to_office_hour.choices.map((name) => (
@@ -305,7 +307,6 @@ function EmployeeConfirmation() {
                 sx={{ width: "260px" }}
                 value={overallhealth}
                 onChange={(e) => setOverallHealth(e.target.value)}
-                input={<OutlinedInput label="Overall Health " />}
                 MenuProps={MenuProps}
               >
                 {options.overall_health.choices.map((name) => (
@@ -603,23 +604,26 @@ function EmployeeConfirmation() {
             alignItems="center"
           >
             <Grid>
-              <FormControl fullWidth >
-                <Select
-                  sx={{ height: "50px", width: "150px" }}
-                  value={formValues.reason_for_recomendation}
-                  name='reason_for_recomendation'
-                  onChange={handleFormValues}
-                >
-                  <MenuItem value={"Confifrmation"}>Confifrmation</MenuItem>
-                  <MenuItem value={"Extension of Probation"}>Extension of Probation</MenuItem>
-                  <MenuItem value={"Termination"}>Termination</MenuItem>
-                </Select>
-              </FormControl>
+                <FormControl sx={{ width: "260px", mt: 1 }}>
+              <InputLabel>Recommended For</InputLabel>
+              <Select
+                label="Recommended For"
+                sx={{ width: "260px" }}
+                value={recommended}
+                onChange={(e) => setRecommended(e.target.value)}
+                MenuProps={MenuProps}
+              >
+                {options.reason_for_recomendation.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
             </Grid>
 
             <Grid sx={{ mt: 2 }}>
-              {/* <InputLabel>Reason for Recommendation</InputLabel> */}
-              <TextField label='Reason for Recommendation' multiline style={{ width: 220 }}
+              <TextField  multiline style={{ width: 260 }} 
                 value={formValues.reason}
                 name='reason'
                 label="Reason for Recommendation"

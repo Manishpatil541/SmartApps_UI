@@ -334,7 +334,8 @@ function HalfDay({ refresh, user }) {
             Cancel
           </Button>
           <Toast ref={toast} />
-          {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} /> <p style={{ position: "relative", left: "260px",top:"10px" }} >Loading ...</p>  </>}
+          {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} />
+          <p style={{ position: "relative", left: "260px",top:"10px" }} >Loading ...</p>  </>}
 
         </Card>
       </BootstrapDialog>
