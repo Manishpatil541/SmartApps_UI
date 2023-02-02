@@ -11,6 +11,7 @@ import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import moment from "moment";
+import CircularProgress from '@mui/material/CircularProgress';
 
 const initialValues = {
   leaveType: "",
@@ -29,6 +30,7 @@ function Approvalleave({ user }) {
   const [Leavedetails, setLeaveDetails] = useState([]);
   const [profileDetails, setProfileDetails] = useState([]);
   const [formValues, setFormValues] = useState(initialValues);
+  const [loading, setLoading] = useState(true);
   let leavess;
 
   const [options, setOptions] = useState({
@@ -58,7 +60,7 @@ function Approvalleave({ user }) {
     toDateConvert = "";
   }
 
-
+ 
   function getList() {
     if (user.role === "HR Admin" || user.role === "CEO") {
       user &&
@@ -143,6 +145,7 @@ function Approvalleave({ user }) {
     });
   };
   const patchLeaveApprovalApprove = (id) => {
+    setLoading(false)
 
     if (!manager_comment) {
       toast.showError("Please Enter the comment")
@@ -155,6 +158,7 @@ function Approvalleave({ user }) {
       leaveService
         .patchManagerLeavecomment(id, data, "approve_leave")
         .then((_) => {
+          setLoading(true)
           setcomment("");
           getList();
           toast.showSuccess("Approved Successfull");
@@ -395,7 +399,9 @@ function Approvalleave({ user }) {
           );
         }
       },
+      
     },
+    
   ];
 
   return (
@@ -476,6 +482,8 @@ function Approvalleave({ user }) {
           </FormControl>
         </Grid>
       </Grid>
+      {!loading && <> <CircularProgress disableShrink sx={{position: "relative",  left: "760px",top:"10px"  }} /> <p style={{position: "relative",  left: "760px",top:"10px" }}>Loading ...</p>  </>}
+
       <Box
         sx={{
           height: "500px",
@@ -496,6 +504,7 @@ function Approvalleave({ user }) {
           disableDensitySelector
         />
       </Box>
+       
     </div>
   );
 }
