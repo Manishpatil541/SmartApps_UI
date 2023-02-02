@@ -431,7 +431,7 @@ function Wisetimesheet({ user }) {
     <div>
       <TableContainer
         component={Paper}
-        style={{ marginTop: "80px" }}
+        style={{ marginTop: "40px" }}
       >
         <Table>
           <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
