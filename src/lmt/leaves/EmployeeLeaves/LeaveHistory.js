@@ -202,31 +202,31 @@ function LeaveHistory({ user }) {
         <HalfDay refresh={getList} />
       </div>
       <Grid
-          container
-          direction="row"
-          justifyContent="center"
-          alignItems="center"
-        >
-      <Box
-        sx={{
-          height: 500,
-          width: "97%",
-          position: "relative",
-          top: "60px",
-          "& .super-app-theme--header": {
-            backgroundColor: "#20ad96",
-          },
-        }}
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
       >
-        <DataGrid
-          rows={data}
-          columns={columns}
-          pageSize={10}
-          rowsPerPageOptions={[5]}
-          components={{ Toolbar: GridToolbar }}
-          disableDensitySelector
-        />
-      </Box>
+        <Box
+          sx={{
+            height: 500,
+            width: "97%",
+            position: "relative",
+            top: "60px",
+            "& .super-app-theme--header": {
+              backgroundColor: "#20ad96",
+            },
+          }}
+        >
+          <DataGrid
+            rows={data}
+            columns={columns}
+            pageSize={10}
+            rowsPerPageOptions={[5]}
+            components={{ Toolbar: GridToolbar }}
+            disableDensitySelector
+          />
+        </Box>
       </Grid>
     </>
   );
