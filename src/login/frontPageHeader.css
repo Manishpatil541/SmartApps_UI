@@ -226,10 +226,7 @@ span a {
   color: white;
   transform: rotateY(180deg);
 }
-.stop:hover {
-  animation-play-state: paused;
-  
-}
+ 
  
  
  

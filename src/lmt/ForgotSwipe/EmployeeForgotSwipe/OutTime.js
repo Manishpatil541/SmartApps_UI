@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext,useEffect } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
@@ -12,6 +12,7 @@ import styles from "../ManagerForgotswipe.module.css"
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import CircularProgress from '@mui/material/CircularProgress';
+import moment from "moment";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -57,7 +58,18 @@ export default function Outtime({ refresh }) {
   const [swipe_type, setswipe_type] = useState("Out time");
   const [loading, setLoading] = useState(true);
   const toast = useContext(ToastContext);
+  const [forgotSwipe, setForgotswipe] = useState([]);
 
+  useEffect(() => {
+    getList();
+  }, []);
+
+  function getList() {
+    forgotSwipeSevice
+      .getfotgotswipe("api/forget_swipe/Forget_swipe/")
+      .then(res => setForgotswipe(res))
+      .catch(err => console.error(err));
+  }
   const formik = useFormik({
     initialValues: {
       outtime: null,
@@ -65,6 +77,11 @@ export default function Outtime({ refresh }) {
     },
     onSubmit: (values) => {
       setLoading(false)
+      if (isAlreadyApplied) {
+        displayError();
+
+      }
+      else{
       const data = {
         outtime: formik.values.outtime,
         swipe_type: swipe_type,
@@ -82,7 +99,7 @@ export default function Outtime({ refresh }) {
         .catch(err => {
           console.error(err);
         });
-
+      }
     },
     validationSchema: Yup.object({
       outtime: Yup.string().required("Out Time   is required").nullable(true),
@@ -104,6 +121,16 @@ export default function Outtime({ refresh }) {
   const handleClickClose = () => {
     setOpen(false);
   };
+  const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
+  const isAlreadyApplied = forgotSwipe.some(date => date.intime.substr(0, 10) === dateConvert)
+ 
+  const displayError = () => {
+    toast.current.show({
+      severity: "error",
+      summary: "Already applied on this date"
+    });
+  };
+
 
   return (
     <div>

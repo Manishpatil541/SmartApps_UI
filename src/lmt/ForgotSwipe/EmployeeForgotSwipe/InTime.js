@@ -22,6 +22,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import moment from "moment";
 import CircularProgress from '@mui/material/CircularProgress';
+import { Toast } from "primereact/toast";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -77,7 +78,8 @@ export default function InTime({ refresh }) {
     onSubmit: (values) => {
       setLoading(false)
       if (isAlreadyApplied) {
-        toast.showError("Already applied on this date")
+        displayError();
+
       }
       else {
         const data = {
@@ -126,7 +128,14 @@ export default function InTime({ refresh }) {
   };
 
   const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
-  const isAlreadyApplied = forgotSwipe.some(date => date.intime === dateConvert)
+  const isAlreadyApplied = forgotSwipe.some(date => date.intime.substr(0, 10) === dateConvert)
+ 
+  const displayError = () => {
+    toast.current.show({
+      severity: "error",
+      summary: "Already applied on this date"
+    });
+  };
 
   const onSubmitHandle = () => {
     formik.handleSubmit();
@@ -183,7 +192,7 @@ export default function InTime({ refresh }) {
             />
             {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
               {formik.errors.comment}</p> : null}
-
+              <Toast ref={toast} />
             <Button
               style={{
                 color: "white",

@@ -17,10 +17,8 @@ import { styled } from "@mui/material/styles";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
 import Box from "@mui/material/Box";
-// import { InputText } from "primereact/inputtext";
 import Newjoinees from "./newjoinees";
 import imgs from "../assets/7.JPG";
-import imgs1 from "../assets/8.JPG";
 import people from "../lmt/EmployeeSearch/data";
 import { Chip } from "@mui/material";
 import FrontpageService from "./frontpageservice";
@@ -29,8 +27,6 @@ const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
 function Header({ logout, isAuthenticated, user }) {
   const navigate = useNavigate();
-  const [profileImage, setProfileImage] = useState(null);
-  const [profileDetail, setProfileDetail] = useState({});
   const [birthdaydate, setBirthdayDate] = useState([]);
   const [index1, setIndex] = React.useState(0);
   const [anniversary, setAnniversary] = useState([]);
@@ -45,29 +41,12 @@ function Header({ logout, isAuthenticated, user }) {
     setIsHovered(false);
     marqueeRef.current.start();
   };
-  useEffect(() => {
-    if (user) {
-      axios
-        .get(`/api/profile/${user.id}/`)
-        .then((res) => setProfileImage(res.data.avatar))
-        .catch((err) => console.error(err));
-    }
-  }, [user]);
 
   useEffect(() => {
     FrontpageServicess.getAnniversary("/api/anniversary/")
       .then((res) => setAnniversary(res))
       .catch((err) => console.log(err));
   }, []);
-
-  const getProfile = useCallback(() => {
-    if (user) {
-      policyservice
-        .getProfileDetails(user)
-        .then((response) => setProfileDetail(response))
-        .catch((err) => console.error(err));
-    }
-  }, [user]);
 
   function getList() {
     policyservice
@@ -79,11 +58,7 @@ function Header({ logout, isAuthenticated, user }) {
     getList();
   }, []);
 
-  useEffect(() => {
-    getProfile();
-  }, [ ]);
-
-  let userRole = profileDetail.role;
+  let userRole = user ? user.role : "";
 
   let items;
   if (
@@ -113,8 +88,8 @@ function Header({ logout, isAuthenticated, user }) {
       },
 
       {
-        label: profileImage ? (
-          <Avatar image={profileImage} shape="circle" />
+        label: user ? (
+          <Avatar image={user ? user.avatar : ""} shape="circle" />
         ) : (
           <Avatar
             icon="pi pi-user"
@@ -123,16 +98,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
+           
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -162,8 +128,8 @@ function Header({ logout, isAuthenticated, user }) {
         command: () => navigate("/mt/addholiday"),
       },
       {
-        label: profileImage ? (
-          <Avatar image={profileImage} shape="circle" />
+        label: user ? (
+          <Avatar image={user ? user.avatar : ""} shape="circle" />
         ) : (
           <Avatar
             icon="pi pi-user"
@@ -172,16 +138,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
+          
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -202,8 +159,8 @@ function Header({ logout, isAuthenticated, user }) {
       },
 
       {
-        label: profileImage ? (
-          <Avatar image={profileImage} shape="circle" />
+        label: user ? (
+          <Avatar image={user ? user.avatar : ""} shape="circle" />
         ) : (
           <Avatar
             icon="pi pi-user"
@@ -212,16 +169,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
+         
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -253,23 +201,7 @@ function Header({ logout, isAuthenticated, user }) {
       </div>
     </>
   );
-
-  useEffect(() => {
-    change();
-  }, []);
-  let index = 0;
-  function change() {
-    let x = document.getElementsByClassName("slides");
-    for (let i = 0; i < x.length; i++) {
-      x[i].style.display = "none";
-    }
-    index++;
-    if (index > x.length) {
-      index = 1;
-    }
-    x[index - 1].style.display = "block";
-    setTimeout(change, 4000);
-  }
+ 
   const delay = 1500;
 
   useEffect(() => {
@@ -281,7 +213,7 @@ function Header({ logout, isAuthenticated, user }) {
       delay
     );
 
-    return () => {};
+    return () => { };
   }, [index1]);
 
   return (
@@ -294,7 +226,7 @@ function Header({ logout, isAuthenticated, user }) {
         alignItems="center"
       >
         <div className="page">
-          <img className="slides" src={imgs1} width="1500px" height="500px" />
+          {/* <img className="slides" src={imgs1} width="1500px" height="500px" /> */}
           <img className="slides" src={imgs} width="1500px" height="500px" />
         </div>
       </Grid>
@@ -421,7 +353,7 @@ function Header({ logout, isAuthenticated, user }) {
             <div
               className="slide"
               key={index}
-              // style={{ backgroundColor }}
+            // style={{ backgroundColor }}
             >
               <img src={backgroundColor.image} width="400px" height="300px" />
             </div>
