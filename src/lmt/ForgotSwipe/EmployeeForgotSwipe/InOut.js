@@ -126,7 +126,7 @@ export default function InOuttime({ refresh }) {
     setOpen(false);
   };
   const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
-  const isAlreadyApplied = forgotSwipe.some(date => date.intime.substr(0, 10) === dateConvert)
+  const isAlreadyApplied = forgotSwipe.some(date => date.intime  === dateConvert)
  
   const displayError = () => {
     toast.current.show({
