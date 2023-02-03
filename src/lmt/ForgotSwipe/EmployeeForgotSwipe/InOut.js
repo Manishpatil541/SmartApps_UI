@@ -53,7 +53,7 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function InOuttime({ refresh }) {
+export default function InOuttime({ refresh,indatess }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("In and Out");
   const toast = useContext(ToastContext);
@@ -78,11 +78,11 @@ export default function InOuttime({ refresh }) {
     },
     onSubmit: (values) => {
       setLoading(false)
-      if (isAlreadyApplied) {
+      if (dateExists === true) {
         displayError();
 
       }
-      else{
+      if (dateExists === false) {
       const data = {
         intime: formik.values.intime,
         outtime: formik.values.intime,
@@ -119,19 +119,18 @@ export default function InOuttime({ refresh }) {
 
   const onSubmitHandle = () => {
     formik.handleSubmit()
-
-
   };
   const handleClickClose = () => {
     setOpen(false);
   };
+  
   const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
-  const isAlreadyApplied = forgotSwipe.some(date => date.intime.substr(0, 10) === dateConvert)
- 
+  const dates = indatess;
+  const dateExists = dates.some(date => date === dateConvert);
   const displayError = () => {
     toast.current.show({
       severity: "error",
-      summary: "Already applied on this date"
+      summary: `Already applied on this ${dateConvert} date`
     });
   };
 

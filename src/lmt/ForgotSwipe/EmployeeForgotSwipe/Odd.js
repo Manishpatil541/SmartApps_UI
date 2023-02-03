@@ -1,4 +1,4 @@
-import React, { useState, useContext ,useEffect} from "react";
+import React, { useState, useContext, useEffect } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
@@ -54,7 +54,7 @@ BootstrapDialogTitle.propTypes = {
 
 
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function ODD({ refresh }) {
+export default function ODD({ refresh, indatess }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("ODD");
   const toast = useContext(ToastContext);
@@ -79,30 +79,30 @@ export default function ODD({ refresh }) {
     },
     onSubmit: (values) => {
       setLoading(false)
-      if (isAlreadyApplied) {
+      if (dateExists === true) {
         displayError();
 
       }
-      else{
-      const data = {
-        intime: formik.values.intime,
-        outtime: formik.values.outtime,
-        swipe_type: swipe_type,
-        user_comment: formik.values.comment
-      };
-      forgotSwipeSevice
-        .postOdd(data)
-        .then(_ => {
-          setLoading(true)
-          setOpen("");
-          formik.resetForm()
-          refresh();
-          toast.showSuccess("ODD Applied Succssfully");
-        })
+      if (dateExists === false) {
+        const data = {
+          intime: formik.values.intime,
+          outtime: formik.values.outtime,
+          swipe_type: swipe_type,
+          user_comment: formik.values.comment
+        };
+        forgotSwipeSevice
+          .postOdd(data)
+          .then(_ => {
+            setLoading(true)
+            setOpen("");
+            formik.resetForm()
+            refresh();
+            toast.showSuccess("ODD Applied Succssfully");
+          })
 
-        .catch(err => {
-          console.error(err);
-        });
+          .catch(err => {
+            console.error(err);
+          });
       }
     },
     validationSchema: Yup.object({
@@ -127,13 +127,14 @@ export default function ODD({ refresh }) {
   const handleClickClose = () => {
     setOpen(false);
   };
+
   const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
-  const isAlreadyApplied = forgotSwipe.some(date => date.intime.substr(0, 10) === dateConvert)
- 
+  const dates = indatess;
+  const dateExists = dates.some(date => date === dateConvert);
   const displayError = () => {
     toast.current.show({
       severity: "error",
-      summary: "Already applied on this date"
+      summary: `Already applied on this ${dateConvert} date`
     });
   };
 

@@ -62,7 +62,7 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function InTime({ refresh }) {
+export default function InTime({ refresh, indatess }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("In Time");
   const toast = useContext(ToastContext);
@@ -77,11 +77,11 @@ export default function InTime({ refresh }) {
     },
     onSubmit: (values) => {
       setLoading(false)
-      if (isAlreadyApplied) {
+      if (dateExists === true) {
         displayError();
 
       }
-      else {
+      if (dateExists === false) {
         const data = {
           intime: formik.values.intime,
           swipe_type: swipe_type,
@@ -128,21 +128,19 @@ export default function InTime({ refresh }) {
   };
 
   const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
-  const isAlreadyApplied = forgotSwipe.some(date => date.intime.substr(0, 10) === dateConvert)
- 
+  const dates = indatess;
+  const dateExists = dates.some(date => date === dateConvert);
   const displayError = () => {
     toast.current.show({
       severity: "error",
-      summary: "Already applied on this date"
+      summary: `Already applied on this ${dateConvert} date`
     });
   };
 
   const onSubmitHandle = () => {
     formik.handleSubmit();
   }
-  function disableWeekends(date) {
-    return date.getDay() === 0 || date.getDay() === 6;
-  }
+
   return (
     <div>
 
@@ -192,7 +190,7 @@ export default function InTime({ refresh }) {
             />
             {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
               {formik.errors.comment}</p> : null}
-              <Toast ref={toast} />
+            <Toast ref={toast} />
             <Button
               style={{
                 color: "white",

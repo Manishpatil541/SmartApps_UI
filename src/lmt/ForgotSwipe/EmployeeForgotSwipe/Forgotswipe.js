@@ -32,8 +32,13 @@ function Swipe({ user }) {
       .then(res => setForgotswipe(res))
       .catch(err => console.error(err));
   }
-
+  let indatess;
+  indatess = forgotSwipe.map((d) => {
+    return d.intime.substr(0, 10)
+  })
   const data = forgotSwipe.map(forgotswipe => {
+
+
     if (forgotswipe.intime === null) {
       intime = forgotswipe.intime;
     } else {
@@ -62,6 +67,7 @@ function Swipe({ user }) {
       }
     }
     return {
+
       ...forgotswipe,
       intime: intime,
       indate: indate,
@@ -230,47 +236,47 @@ function Swipe({ user }) {
 
       >
         <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <Intime refresh={getList} />
+          <Intime refresh={getList} indatess={indatess} />
         </Grid>
         <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <Outtime refresh={getList} />
+          <Outtime refresh={getList} indatess={indatess} />
         </Grid>
         <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <InOuttime refresh={getList} />
+          <InOuttime refresh={getList} indatess={indatess} />
         </Grid>
         <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <ODD refresh={getList} />
+          <ODD refresh={getList} indatess={indatess} />
         </Grid>
       </Grid>
 
       <Grid
-          container
-          direction="row"
-          justifyContent="center"
-          alignItems="center"
-        >
-      <Box
-        sx={{
-          height: 540,
-          width: "90%",
-          position: "relative",
-          top: "90px",
-          "& .super-app-theme--header": {
-            backgroundColor: "#20ad96",
-          },
-
-        }}
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
       >
-        <DataGrid
-          rows={data}
-          columns={columns}
-          pageSize={6}
-          rowsPerPageOptions={[1]}
-          components={{ Toolbar: GridToolbar }}
-          disableDensitySelector
+        <Box
+          sx={{
+            height: 540,
+            width: "90%",
+            position: "relative",
+            top: "90px",
+            "& .super-app-theme--header": {
+              backgroundColor: "#20ad96",
+            },
 
-        />
-      </Box>
+          }}
+        >
+          <DataGrid
+            rows={data}
+            columns={columns}
+            pageSize={6}
+            rowsPerPageOptions={[1]}
+            components={{ Toolbar: GridToolbar }}
+            disableDensitySelector
+
+          />
+        </Box>
       </Grid>
     </div>
   );
