@@ -19,7 +19,7 @@ import Paper from "@mui/material/Paper";
 import Box from "@mui/material/Box";
 import Newjoinees from "./newjoinees";
 import imgs from "../assets/7.JPG";
-import people from "../lmt/EmployeeSearch/data";
+import people from './data'
 import { Chip } from "@mui/material";
 import FrontpageService from "./frontpageservice";
 

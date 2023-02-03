@@ -62,7 +62,7 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function InTime({ refresh }) {
+export default function InTime({ refresh, combineDates }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("In Time");
   const toast = useContext(ToastContext);
@@ -75,10 +75,12 @@ export default function InTime({ refresh }) {
       comment: "",
     },
     onSubmit: (values) => {
-      setLoading(false);
-      if (isAlreadyApplied) {
+      setLoading(false)
+      if (dateExists === true) {
         displayError();
-      } else {
+
+      }
+      if (dateExists === false) {
         const data = {
           intime: formik.values.intime,
           swipe_type: swipe_type,
@@ -123,23 +125,20 @@ export default function InTime({ refresh }) {
     setOpen(false);
   };
 
-  const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD");
-   
-  const isAlreadyApplied = forgotSwipe.some((date) => date.intime === dateConvert);
-
+  const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
+  const dates = combineDates;
+  const dateExists = dates.some(date => date === dateConvert);
   const displayError = () => {
     toast.current.show({
       severity: "error",
-      summary: "Already applied on this date",
+      summary: `Already applied on this ${dateConvert} date`
     });
   };
 
   const onSubmitHandle = () => {
     formik.handleSubmit();
-  };
-  function disableWeekends(date) {
-    return date.getDay() === 0 || date.getDay() === 6;
   }
+
   return (
     <div>
       <Button
@@ -193,9 +192,8 @@ export default function InTime({ refresh }) {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
             />
-            {formik.touched.comment && formik.errors.comment ? (
-              <p style={{ color: "red" }}>{formik.errors.comment}</p>
-            ) : null}
+            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+              {formik.errors.comment}</p> : null}
             <Toast ref={toast} />
             <Button
               style={{

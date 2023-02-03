@@ -13,6 +13,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import CircularProgress from '@mui/material/CircularProgress';
 import moment from "moment";
+import { Toast } from "primereact/toast";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -53,7 +54,7 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function InOuttime({ refresh }) {
+export default function InOuttime({ refresh,combineDates }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("In and Out");
   const toast = useContext(ToastContext);
@@ -78,11 +79,11 @@ export default function InOuttime({ refresh }) {
     },
     onSubmit: (values) => {
       setLoading(false)
-      if (isAlreadyApplied) {
+      if (dateExists === true) {
         displayError();
 
       }
-      else{
+      if (dateExists === false) {
       const data = {
         intime: formik.values.intime,
         outtime: formik.values.intime,
@@ -119,19 +120,19 @@ export default function InOuttime({ refresh }) {
 
   const onSubmitHandle = () => {
     formik.handleSubmit()
-
-
   };
   const handleClickClose = () => {
     setOpen(false);
   };
+  
   const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
-  const isAlreadyApplied = forgotSwipe.some(date => date.intime  === dateConvert)
- 
+  const dateConvert1 = moment(formik.values.outtime).format("YYYY-MM-DD")
+  const dates = combineDates;
+  const dateExists = dates.some(date => date === dateConvert || date === dateConvert1);
   const displayError = () => {
     toast.current.show({
       severity: "error",
-      summary: "Already applied on this date"
+      summary: `Already applied on this ${dateConvert} date`
     });
   };
 
@@ -197,6 +198,7 @@ export default function InOuttime({ refresh }) {
             />
             {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
               {formik.errors.comment}</p> : null}
+              <Toast ref={toast} />
             <Button
               style={{
                 color: "white",

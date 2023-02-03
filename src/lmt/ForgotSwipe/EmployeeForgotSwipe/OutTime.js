@@ -1,4 +1,4 @@
-import React, { useState, useContext,useEffect } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
@@ -13,6 +13,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import CircularProgress from '@mui/material/CircularProgress';
 import moment from "moment";
+import { Toast } from "primereact/toast";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2)
@@ -53,7 +54,7 @@ BootstrapDialogTitle.propTypes = {
 
 
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function Outtime({ refresh }) {
+export default function Outtime({ refresh, combineDates }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("Out time");
   const [loading, setLoading] = useState(true);
@@ -77,28 +78,28 @@ export default function Outtime({ refresh }) {
     },
     onSubmit: (values) => {
       setLoading(false)
-      if (isAlreadyApplied) {
+      if (dateExists === true) {
         displayError();
 
       }
-      else{
-      const data = {
-        outtime: formik.values.outtime,
-        swipe_type: swipe_type,
-        user_comment: formik.values.comment
-      };
-      forgotSwipeSevice
-        .postOuttime(data)
-        .then(_ => {
-          setLoading(true)
-          setOpen("");
-          refresh();
-          formik.resetForm()
-          toast.showSuccess("Out Time Applied Succssfully");
-        })
-        .catch(err => {
-          console.error(err);
-        });
+      if (dateExists === false) {
+        const data = {
+          outtime: formik.values.outtime,
+          swipe_type: swipe_type,
+          user_comment: formik.values.comment
+        };
+        forgotSwipeSevice
+          .postOuttime(data)
+          .then(_ => {
+            setLoading(true)
+            setOpen("");
+            refresh();
+            formik.resetForm()
+            toast.showSuccess("Out Time Applied Succssfully");
+          })
+          .catch(err => {
+            console.error(err);
+          });
       }
     },
     validationSchema: Yup.object({
@@ -114,24 +115,26 @@ export default function Outtime({ refresh }) {
     setOpen(false);
   };
 
-  const onSubmitHandle = () => {
-    formik.handleSubmit()
-
-  };
+   
   const handleClickClose = () => {
     setOpen(false);
   };
-  const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
-  const isAlreadyApplied = forgotSwipe.some(date => date.intime  === dateConvert)
- 
+
+  const dateConvert = moment(formik.values.outtime).format("YYYY-MM-DD")
+  const dates = combineDates;
+  const dateExists = dates.some(date => date === dateConvert);
   const displayError = () => {
     toast.current.show({
       severity: "error",
-      summary: "Already applied on this date"
+      summary: `Already applied on this ${dateConvert} date`
     });
   };
 
+  const onSubmitHandle = () => {
+    formik.handleSubmit();
 
+  }
+ 
   return (
     <div>
       <Button size="large" variant="contained" onClick={handleClickOpen} style={{ whiteSpace: "nowrap", width: "120px" }}>OUT-TIME</Button>
@@ -179,7 +182,7 @@ export default function Outtime({ refresh }) {
             />
             {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
               {formik.errors.comment}</p> : null}
-
+              <Toast ref={toast} />
             <Button
               style={{
                 color: "white",
@@ -197,8 +200,8 @@ export default function Outtime({ refresh }) {
             >
               Cancel
             </Button>
-            {!loading && <> <CircularProgress disableShrink sx={{position:"relative",left:"200px",top:"20px"}} /><p  style={{position:"relative",left:"200px"}} >Loading ...</p>  </> }
-      
+            {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "200px", top: "20px" }} /><p style={{ position: "relative", left: "200px" }} >Loading ...</p>  </>}
+
           </Box>
         </Card>
       </BootstrapDialog>
