@@ -173,6 +173,8 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
           width: "190px",
           backgroundColor: "#57C4BE",
           color: "white",
+          position:"relative",
+          left:"40px"
 
         }}
         startIcon={<AddBoxIcon />}
