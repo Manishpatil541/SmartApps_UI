@@ -169,7 +169,6 @@ function Fullday({ refresh, user }) {
 
   const handleSubmit = () => {
     formik.handleSubmit();
-
   }
   useEffect(() => {
     leaveService

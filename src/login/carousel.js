@@ -23,7 +23,7 @@ const Carousel = ({ children }) => {
 
     setActiveIndex(newIndex);
   };
-  console.log(activeIndex)
+   
 
   useEffect(() => {
     const interval = setInterval(() => {

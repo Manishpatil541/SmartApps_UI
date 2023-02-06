@@ -236,7 +236,7 @@ function Header({ logout, isAuthenticated, user }) {
           },
         }}
       >
-        <Paper sx={{ overflowY: "scroll", backgroundColor: "" }}>
+        <Paper sx={{ overflowY: "scroll" }}>
           <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
             Birthday
           </h3>
@@ -261,7 +261,7 @@ function Header({ logout, isAuthenticated, user }) {
                       <div class="flip-card-front">
                         <img
                           src={birday.avatar}
-                          alt=""
+                          alt="Not Found"
                           width="100px"
                           height="100px"
                         />
@@ -282,7 +282,7 @@ function Header({ logout, isAuthenticated, user }) {
             })}
           </div>
         </Paper>
-        <Paper sx={{ overflowY: "scroll", backgroundColor: "" }}>
+        <Paper sx={{ overflowY: "scroll"}}>
           <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
             New Joinees{" "}
           </h3>
