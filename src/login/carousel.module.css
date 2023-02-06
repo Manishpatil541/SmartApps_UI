@@ -1,0 +1,33 @@
+.carousel {
+  overflow: hidden;
+}
+
+.inner {
+  white-space: nowrap;
+  transition: transform 0.3s;
+}
+
+.carouselitem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  /* background-color: green; */
+  color: #120c05;
+}
+
+.indicators {
+  display: flex;
+  justify-content: center;
+  /* position: relative; */
+  /* top: 150px; */
+}
+
+.indicators > button {
+  margin: 5px;
+}
+
+.indicators > button.active {
+  background-color: green;
+  color: #fff;
+}

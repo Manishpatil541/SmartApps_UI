@@ -35,7 +35,7 @@ function Consolidated() {
   const date1 = moment(formValues.todate).format("YYYY-MM-DD");
 
   
-
+console.log(date1)
   const handleFormValues = (e) => {
     setFormvalues({
       ...formValues,
