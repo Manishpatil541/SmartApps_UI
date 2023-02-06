@@ -192,7 +192,7 @@ function HalfDay({ refresh, user }) {
     filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave" && location.display_name !== "LOP")
   }
   if (user && user.employee_type === "Permanent" && total >= 90) {
-    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Optional Leave")
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
   }
   if (user && user.employee_type === "Permanent" && total < 90) {
     filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "")
@@ -335,7 +335,7 @@ function HalfDay({ refresh, user }) {
           </Button>
           <Toast ref={toast} />
           {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} />
-          <p style={{ position: "relative", left: "260px",top:"10px" }} >Loading ...</p>  </>}
+            <p style={{ position: "relative", left: "260px", top: "10px" }} >Loading ...</p>  </>}
 
         </Card>
       </BootstrapDialog>
