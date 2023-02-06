@@ -175,6 +175,7 @@ function HalfDay({ refresh, user }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
 
   const date = new Date(user && user.date_of_joining);

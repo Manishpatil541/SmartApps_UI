@@ -190,6 +190,8 @@ function Fullday({ refresh, user }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
+    
   };
 
   function disableWeekends(date) {

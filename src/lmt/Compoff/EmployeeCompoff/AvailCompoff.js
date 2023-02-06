@@ -158,6 +158,7 @@ export default function Availcompoff({ refreshTableData }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
 
   const [options, setOptions] = useState({

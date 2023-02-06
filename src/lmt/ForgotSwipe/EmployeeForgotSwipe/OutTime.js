@@ -118,6 +118,7 @@ export default function Outtime({ refresh, combineDates }) {
    
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
 
   const dateConvert = moment(formik.values.outtime).format("YYYY-MM-DD")
