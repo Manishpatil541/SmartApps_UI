@@ -339,13 +339,13 @@ function Header({ logout, isAuthenticated, user }) {
       </Grid>
       <div >
         <Carousel>
-        <CarouselItem><img src={img1} width='400px' style={{position:'relative',top:"50px"}}/>
-        <img src={img2} width='400px'height='280px' style={{position:'relative',top:"70px",left:'80px'}}/>
-        <img src={img3} width='400px'height='240px' style={{position:'relative',top:"58px",left:'160px'}}/></CarouselItem>
-        <CarouselItem><img src={img4} width='400px' height='280px' style={{position:'relative',top:"70px"}}/>
-        <img src={img5} width='400px' height='280px' style={{position:'relative',top:"70px",left:'80px'}}/>
-        <img src={img7} width='400px' height='280px' style={{position:'relative',top:"70px",left:'160px'}}/></CarouselItem>
-        <CarouselItem>Item </CarouselItem>
+        <CarouselItem><img src={img1} width='400px' style={{position:'relative',top:"20px",right:'60px'}}/>
+        <img src={img2} width='400px'height='280px' style={{position:'relative',top:"37px",left:'20px'}}/>
+        <img src={img3} width='400px'height='240px' style={{position:'relative',top:"23px",left:'100px'}}/></CarouselItem>
+        <CarouselItem><img src={img4} width='400px' height='250px' style={{position:'relative',top:"35px",right:'60px'}}/>
+        <img src={img5} width='400px' height='250px' style={{position:'relative',top:"35px",left:'30px'}}/>
+        <img src={img7} width='400px' height='250px' style={{position:'relative',top:"35px",left:'125px'}}/></CarouselItem>
+        {/* <CarouselItem>Item </CarouselItem> */}
         </Carousel>
       </div>
     </div>

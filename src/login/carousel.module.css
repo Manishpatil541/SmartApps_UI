@@ -19,8 +19,8 @@
 .indicators {
   display: flex;
   justify-content: center;
-  /* position: relative; */
-  /* top: 150px; */
+  position: relative;
+  top: 150px;
 }
 
 .indicators > button {
