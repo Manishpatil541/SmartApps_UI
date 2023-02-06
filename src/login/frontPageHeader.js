@@ -22,6 +22,14 @@ import imgs from "../assets/7.JPG";
 import people from './data'
 import { Chip } from "@mui/material";
 import FrontpageService from "./frontpageservice";
+import Carousel, { CarouselItem } from "./carousel";
+import img1 from '../assets/8.JPG'
+import img2 from '../assets/11.jpg'
+import img3 from '../assets/21.JPG'
+import img4 from '../assets/31.jpg'
+import img5 from '../assets/41.jpg'
+import img6 from '../assets/51.JPG'
+import img7 from '../assets/61.jpg'
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
@@ -201,20 +209,6 @@ function Header({ logout, isAuthenticated, user }) {
       </div>
     </>
   );
- 
-  const delay = 1500;
-
-  useEffect(() => {
-    setTimeout(
-      () =>
-        setIndex((prevIndex) =>
-          prevIndex === people.length - 1 ? 0 : prevIndex + 1
-        ),
-      delay
-    );
-
-    return () => { };
-  }, [index1]);
 
   return (
     <div style={{ width: "100%" }} className="nav-bar">
@@ -343,34 +337,16 @@ function Header({ logout, isAuthenticated, user }) {
           variant="outlined"
         />
       </Grid>
-
-      <div className="slideshow">
-        <div
-          className="slideshowSlider"
-          style={{ transform: `translate3d(${-index1 * 100}%, 0, 0)` }}
-        >
-          {people.map((backgroundColor, index) => (
-            <div
-              className="slide"
-              key={index}
-            // style={{ backgroundColor }}
-            >
-              <img src={backgroundColor.image} width="400px" height="300px" />
-            </div>
-          ))}
-        </div>
-
-        <div className="slideshowDots">
-          {people.map((_, idx) => (
-            <div
-              key={idx}
-              className={`slideshowDot${index1 === idx ? " active" : ""}`}
-              onClick={() => {
-                setIndex(idx);
-              }}
-            ></div>
-          ))}
-        </div>
+      <div >
+        <Carousel>
+        <CarouselItem><img src={img1} width='400px' style={{position:'relative',top:"50px"}}/>
+        <img src={img2} width='400px'height='280px' style={{position:'relative',top:"70px",left:'80px'}}/>
+        <img src={img3} width='400px'height='240px' style={{position:'relative',top:"58px",left:'160px'}}/></CarouselItem>
+        <CarouselItem><img src={img4} width='400px' height='280px' style={{position:'relative',top:"70px"}}/>
+        <img src={img5} width='400px' height='280px' style={{position:'relative',top:"70px",left:'80px'}}/>
+        <img src={img7} width='400px' height='280px' style={{position:'relative',top:"70px",left:'160px'}}/></CarouselItem>
+        <CarouselItem>Item </CarouselItem>
+        </Carousel>
       </div>
     </div>
   );
