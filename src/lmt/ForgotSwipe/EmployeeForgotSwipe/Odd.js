@@ -126,6 +126,7 @@ export default function ODD({ refresh, combineDates }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
 
   const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")

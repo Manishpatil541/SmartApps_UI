@@ -4,10 +4,6 @@ export const url =  window.location.hostname === 'localhost:3000'
   ? "http://127.0.0.1:8000/"
   : "http://127.0.0.1:8000/"
 
- 
-
-// "http://" + window.location.hostname + ":8000" + '/'
-
 const defaultOptions = {
   baseURL: url,
   headers: {

@@ -138,6 +138,7 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
   };
   const handleOnCancel = () => {
     setOpen(false);
+    formik.resetForm();
   };
 
   const displayErrorfromdate = () => {

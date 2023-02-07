@@ -101,6 +101,7 @@ export default function Availcompoff({ refreshTableData }) {
     leavesavailable =
       compOffDetail.available_compoff - compOffDetail.requested_compoff;
   });
+
   const formik = useFormik({
     initialValues: {
       from_date: null,
@@ -116,12 +117,12 @@ export default function Availcompoff({ refreshTableData }) {
       if (compoff) {
         displayErrorCompoff();
         isValid = false;
-      } else if (leavesavailable >= 1 || leavesavailable <= total_leavess) {
+      } else if (leavesavailable <= 0) {
         displayErrorCompoffAvailable();
         isValid = false;
       }
 
-      if (isValid) {
+      if (leavesavailable >= 1 || total_leavess <= leavesavailable) {
         const data = {
           leave_type: formik.values.type,
           to_date: todate_format,
@@ -158,6 +159,7 @@ export default function Availcompoff({ refreshTableData }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
 
   const [options, setOptions] = useState({
@@ -191,7 +193,8 @@ export default function Availcompoff({ refreshTableData }) {
 
   }, []);
 
-
+  console.log(leavesavailable, 'leavesavailable');
+  console.log(total_leavess, 'total_leavess');
   function getListAvaliedCompof() {
     compoffservice
       .getCompoffavaliedlDetails("api/comp_off/avail_compoff/")
@@ -277,8 +280,8 @@ export default function Availcompoff({ refreshTableData }) {
           width: "190px",
           backgroundColor: "#57C4BE",
           color: "white",
-          position:"relative",
-          left:"80px"
+          position: "relative",
+          left: "80px"
         }}
         startIcon={<AddBoxIcon />}
       >

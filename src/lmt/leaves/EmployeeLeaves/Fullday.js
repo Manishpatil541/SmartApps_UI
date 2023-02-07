@@ -169,7 +169,6 @@ function Fullday({ refresh, user }) {
 
   const handleSubmit = () => {
     formik.handleSubmit();
-
   }
   useEffect(() => {
     leaveService
@@ -190,6 +189,8 @@ function Fullday({ refresh, user }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
+    
   };
 
   function disableWeekends(date) {

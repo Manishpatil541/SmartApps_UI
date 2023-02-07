@@ -52,7 +52,7 @@ function TimeSheetTable({ user }) {
       .getBlockTimesheet()
       .then((data) => setStatus(data[0]?.block_enblock));
   };
-  
+
 
   React.useEffect(() => {
     getBlockTimesheetData();
@@ -404,7 +404,7 @@ function TimeSheetTable({ user }) {
           Leavedetail.level1_compoffc_status == "Approved" &&
           dayName === "Monday"
         ) {
-          mondayColor = "#64ffda";
+          mondayColor = "#f48fb1";
         } else if (
           Leavedetail.leave == "Halfday_Leave" &&
           dayName === "Monday" &&
@@ -638,7 +638,7 @@ function TimeSheetTable({ user }) {
   let len = formValues.map((dt) => dt.timesheet_data.length);
   let listlen = list.reduce((a, b) => a + b, 0);
   let sum = listlen + len[0];
- 
+
 
   const handleSendForApproval = () => {
     formValues.map((data) => {
@@ -854,7 +854,7 @@ function TimeSheetTable({ user }) {
                   fontSize: "15px",
                 }}
               >
-                Friday<br/> {fridayDt}
+                Friday<br /> {fridayDt}
               </TableCell>
               <TableCell
                 align="center"
@@ -923,7 +923,7 @@ function TimeSheetTable({ user }) {
                             id="demo-simple-select"
                             label=" Project"
                             name="project_id"
-                            sx={{ width: "140px",'& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{ width: "140px", '& legend': { display: 'none' }, '& fieldset': { top: 0 } }}
                             value={element.project_id}
                             onChange={(e) =>
                               handleTimesheetWeekChange(index, e)
@@ -949,7 +949,7 @@ function TimeSheetTable({ user }) {
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
-                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{ '& legend': { display: 'none' }, '& fieldset': { top: 0 } }}
                             label="Code"
                             name="project_code_assign_id"
                             value={element.project_code_assign_id}
@@ -981,7 +981,7 @@ function TimeSheetTable({ user }) {
                             id="demo-simple-select"
                             label="Part No"
                             name="project_part_id"
-                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{ '& legend': { display: 'none' }, '& fieldset': { top: 0 } }}
                             value={element.project_part_id}
                             onChange={(e) =>
                               handleTimesheetWeekChange(index, e)
@@ -1008,7 +1008,7 @@ function TimeSheetTable({ user }) {
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
-                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{ '& legend': { display: 'none' }, '& fieldset': { top: 0 } }}
                             label="Activity"
                             name="activity"
                             value={element.activity}
@@ -1064,8 +1064,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.startdate
                               ? new Date(element.startdate)
-                                  .toISOString()
-                                  .split(".")[0]
+                                .toISOString()
+                                .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1090,8 +1090,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.enddate
                               ? new Date(element.enddate)
-                                  .toISOString()
-                                  .split(".")[0]
+                                .toISOString()
+                                .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1108,7 +1108,7 @@ function TimeSheetTable({ user }) {
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
                             label=" Status"
-                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{ '& legend': { display: 'none' }, '& fieldset': { top: 0 } }}
                             name="status"
                             value={element.status}
                             onChange={(e) =>
@@ -1159,7 +1159,7 @@ function TimeSheetTable({ user }) {
                       />
                       <TextField
                         disabled={
-                          mondayColor ? "#7e57c2" : "" || mondayDt > currDate
+                          mondayColor !== "#64b5f6" || mondayDt > currDate
                         }
                         multiline
                         maxRows={2}

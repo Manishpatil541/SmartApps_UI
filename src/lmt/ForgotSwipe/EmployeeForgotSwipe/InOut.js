@@ -123,6 +123,7 @@ export default function InOuttime({ refresh,combineDates }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
   
   const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")

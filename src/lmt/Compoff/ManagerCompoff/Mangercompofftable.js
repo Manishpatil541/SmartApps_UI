@@ -448,7 +448,7 @@ function Mangercompofftable({ user }) {
 
       <Box
         sx={{
-          height: 400, width: "100%", position: "relative", top: "78px", left: "40px", "& .super-app-theme--header": {
+          height: 400, width: "100%", position: "relative", top: "20px", left: "40px", "& .super-app-theme--header": {
             backgroundColor: "#20ad96",
           },
         }}
