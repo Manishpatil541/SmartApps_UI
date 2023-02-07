@@ -214,7 +214,6 @@ function EmployeeConfirmation() {
                 MenuProps={MenuProps}
               >
                 {options.employee_name.choices.map((name) => (
-
                   <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
@@ -330,7 +329,7 @@ function EmployeeConfirmation() {
 
         <TableContainer
           sx={{
-            width: "70%",
+            width: "90%",
             // marginRight: "50px",
             // marginLeft: "80px",
             padding: "20px",
@@ -375,7 +374,6 @@ function EmployeeConfirmation() {
                   Adaptability to work in new project,processes and domains
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth>
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.customer_orientation_1}
@@ -388,7 +386,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -400,7 +397,6 @@ function EmployeeConfirmation() {
                   Appreciations from the client
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.customer_orientation_2}
@@ -413,7 +409,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -424,7 +419,6 @@ function EmployeeConfirmation() {
                   Handling of client communiation
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.customer_orientation_3}
@@ -437,7 +431,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -448,7 +441,6 @@ function EmployeeConfirmation() {
                   Maintaining the defined FTR,EV & SV during the excution of the projects
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.operational_excellence_1}
@@ -461,7 +453,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -473,7 +464,6 @@ function EmployeeConfirmation() {
                   Maintaining 95% productivity
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.operational_excellence_2}
@@ -486,7 +476,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -497,7 +486,6 @@ function EmployeeConfirmation() {
                   Ability to work independently and suggest process improvements
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.self_development_1}
@@ -510,7 +498,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -521,7 +508,6 @@ function EmployeeConfirmation() {
                   Learning one additional CANDIDATE tool for gain exposure in a domain
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.self_development_2}
@@ -534,7 +520,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -545,7 +530,6 @@ function EmployeeConfirmation() {
                   Maintaining cardial working relation among the team
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.people_management_1}
@@ -558,7 +542,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -569,7 +552,6 @@ function EmployeeConfirmation() {
                   Guiding,Supervising & Helping others at work
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.people_management_2}
@@ -582,7 +564,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>

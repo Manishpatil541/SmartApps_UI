@@ -359,14 +359,14 @@ function EmployeeConfirmationDetails({ user }) {
                       sx={{
                         border: "2px solid black",
                         fontSize: "20px",
-                        width: "300px",
+                        width: "280px",
                         backgroundColor: "#57C4BE",
                       }}
                     />
                   </Grid>
                   <Paper
                     elevation={2}
-                    sx={{ width: "350px", mt: 3, padding: 1 }}
+                    sx={{ width: "450px", mt: 3, padding: 1 }}
                   >
                     <Grid
                       sx={{ mt: 2 }}
@@ -376,52 +376,52 @@ function EmployeeConfirmationDetails({ user }) {
                       alignItems="center"
                     >
                       <TextField
-                        sx={{ mt: 1 }}
+                        sx={{ mt: 1 ,width:'300px'}}
                         value={data.employee_name_user}
                         label="Employee Name"
                       >
                         {data.employee_name_user}
                       </TextField>
-                      <TextField sx={{ mt: 1 }} value={data.doj} label="DOJ">
+                      <TextField sx={{ mt: 1 ,width:'300px'}} value={data.doj} label="DOJ">
                         {data.doj}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 }}
+                        sx={{ mt: 1 ,width:'300px'}}
                         value={data.employee_grade}
                         label="Employee Grade"
                       >
                         {data.employee_grade}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 }}
+                        sx={{ mt: 1 ,width:'300px'}}
                         value={data.period_on_probation}
                         label="Period on Probation"
                       >
                         {data.period_on_probation}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 }}
+                        sx={{ mt: 1,width:'300px' }}
                         value={data.confirmation_due_date}
                         label="Confirmation Due date"
                       >
                         {data.confirmation_due_date}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 }}
+                        sx={{ mt: 1 ,width:'300px'}}
                         value={data.location}
                         label="Location"
                       >
                         {data.location}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 }}
+                        sx={{ mt: 1 ,width:'300px'}}
                         value={data.adherence_to_office_hour}
                         label="Adherence to office hour"
                       >
                         {data.adherence_to_office_hour}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 }}
+                        sx={{ mt: 1 ,width:'300px'}}
                         value={data.overall_health}
                         label="Overall Health"
                       >
@@ -449,7 +449,7 @@ function EmployeeConfirmationDetails({ user }) {
                 <>
                   <TableContainer
                     sx={{
-                      width: "70%",
+                      width: "90%",
                       padding: "20px",
                       overflow: "inherit",
                     }}
