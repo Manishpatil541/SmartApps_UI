@@ -71,17 +71,27 @@ const removeTimezoneOffset = (date) => {
 
 const leaveService = new LeaveService();
 function HalfDay({ refresh, user }) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
   const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
   const toast = useContext(ToastContext);
-  const [leaveHistory, setLeaveHistory] = React.useState([]);
-  const [holiday, setHoliday] = React.useState([]);
+  const [leaveHistory, setLeaveHistory] = useState([]);
+  const [holiday, setHoliday] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [leavedetails, setLeaveDetails] = useState([]);
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
   const { getLeaveDetails: refreshLeaveDetails } = useContext(LeaveContext);
 
+  
+
+  useEffect(() => {
+    user &&
+      leaveService
+        .getLeaveDetails(`api/leave_application/leave-availability/?employee_name=${user.id}`)
+        .then((res) => setLeaveDetails(res))
+        .catch((err) => console.error(err));
+  }, []);
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -90,25 +100,35 @@ function HalfDay({ refresh, user }) {
     },
     onSubmit: (values) => {
       setLoading(false)
-      const data = {
-        leave_type: formik.values.type,
-        from_date: newDate,
-        to_date: newDate,
-        comment: formik.values.comment,
-        leave: HalfLeave,
-      };
-      leaveService
-        .postLeaveDetails(data)
-        .then((_) => {
-          setLoading(true)
-          setOpen("");
-          refresh();
-          formik.resetForm();
-          toast.showSuccess("Halfday Leave Applied Succssfully");
-        })
-        .catch((err) => {
-          console.error(err);
-        });
+      const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate)
+
+      if (isAlreadyApplied) {
+        displayErrorAlreadyApplied();
+      }
+      if (available >= 1) {
+        const data = {
+          leave_type: formik.values.type,
+          from_date: newDate,
+          to_date: newDate,
+          comment: formik.values.comment,
+          leave: HalfLeave,
+        };
+        leaveService
+          .postLeaveDetails(data)
+          .then((_) => {
+            setLoading(true)
+            setOpen("");
+            refresh();
+            formik.resetForm();
+            toast.showSuccess("Halfday Leave Applied Succssfully");
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      }
+      else {
+        displayError();
+      }
     },
     validationSchema: Yup.object({
       type: Yup.string().required("select type is required"),
@@ -117,7 +137,14 @@ function HalfDay({ refresh, user }) {
     }),
   });
 
-  let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
+  const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
+  const leave = leavedetails.filter((data) => data.leave_type === formik.values.type)
+  const available = leave.map((data) => {
+    return data.available_leaves;
+  });
+  const displayError = () => {
+    toast.current.show({ severity: 'error', summary: 'No leave balance' });
+  }
 
   function getList() {
     leaveService
@@ -128,6 +155,9 @@ function HalfDay({ refresh, user }) {
   useEffect(() => {
     getList();
   }, []);
+  const displayErrorAlreadyApplied = () => {
+    toast.current.show({ severity: 'error', summary: 'Already applied leave on these dates' });
+  }
 
   useEffect(() => {
     leaveService
