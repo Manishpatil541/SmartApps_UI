@@ -22,6 +22,7 @@ import { OutlinedInput } from "@mui/material";
 import { ToastContext } from "../../../providers/ToastProvider";
 import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
 import { connect } from "react-redux";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const leaveService = new LeaveService();
 
@@ -38,6 +39,7 @@ function TimeSheetTable({ user }) {
   const [OpenTimeSheetData, setOpenTimeSheetData] = React.useState([]);
   const [status, setStatus] = React.useState(" ");
   const [selected, setSelected] = React.useState(0);
+  const [loading, setLoading] = useState(true);
 
   const getDay = () => {
     let d = new Date();
@@ -52,7 +54,6 @@ function TimeSheetTable({ user }) {
       .getBlockTimesheet()
       .then((data) => setStatus(data[0]?.block_enblock));
   };
-  
 
   React.useEffect(() => {
     getBlockTimesheetData();
@@ -87,11 +88,11 @@ function TimeSheetTable({ user }) {
   }
 
   var d = new Date();
-  let dd = d.toString().slice(3, 16)
+  let dd = d.toString().slice(3, 16);
   var n = d.getMonth() + 1;
-  let CurrentYear = new Date().getFullYear()
+  let CurrentYear = new Date().getFullYear();
 
-  let lastDateofTheMonth = new Date(CurrentYear, n, 0)
+  let lastDateofTheMonth = new Date(CurrentYear, n, 0);
 
   let lastDaysOfMonth = [0, 1, 2, 3, 4, 5, 6].map((t) =>
     getPreviousDay(lastDateofTheMonth, t).toString().slice(3, 16)
@@ -106,21 +107,20 @@ function TimeSheetTable({ user }) {
   );
 
   const findDay = React.useMemo(() => {
-    return lastDaysOfMonth.some((d) => d === dd)
-  })
+    return lastDaysOfMonth.some((d) => d === dd);
+  });
 
-  let weeksList = findDay ? "false" : CurrentWeek
+  let weeksList = findDay ? "false" : CurrentWeek;
 
   const GetListOfWeeks = () => {
     let list;
     if (findDay == true) {
-      list = listOfWeeks
+      list = listOfWeeks;
     } else {
-      list = CurrentWeek
+      list = CurrentWeek;
     }
-    return list
-  }
-
+    return list;
+  };
 
   let CurrWeek = OpenTimeSheetData[0]?.modified_week;
 
@@ -169,7 +169,6 @@ function TimeSheetTable({ user }) {
     setSelected(name);
   };
 
-
   const [options, setOptions] = useState({
     project_id: { choices: [] },
     project_code_assign_id: { choices: [] },
@@ -207,7 +206,6 @@ function TimeSheetTable({ user }) {
       .then((res) => setHolidaysData(res))
       .catch((err) => console.error(err));
   }, []);
-
 
   React.useEffect(() => {
     user &&
@@ -320,15 +318,12 @@ function TimeSheetTable({ user }) {
     return 0;
   };
 
-
   const disableSendForApproval = React.useMemo(() => {
     return formValues.some(
       (d) =>
         d.approval_status === "Requested" || d.approval_status === "Approved"
     );
   }, [formValues]);
-
-
 
   const getDataOrNull = (data = [], searchKey, searchValue, getKey) => {
     let found = data.find((d) => d[searchKey] === searchValue);
@@ -337,7 +332,6 @@ function TimeSheetTable({ user }) {
     }
     return null;
   };
-
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -352,14 +346,19 @@ function TimeSheetTable({ user }) {
 
   let lent = formValues.map((dt) => dt.timesheet_data.length);
 
-
   let mondayColor,
     tuesdayColor,
     wednesdayColor,
     thursdayColor,
     fridayColor,
     saturdayColor,
-    sundayColor;
+    sundayColor,
+    disabledate,
+    disabledate1,
+    disabledate2,
+    disabledate3,
+    disabledate4,
+    disabledate5;
 
   let newData = Leavedetails.concat(holidaysData, compoffdetails);
 
@@ -385,6 +384,7 @@ function TimeSheetTable({ user }) {
           Leavedetail.from_date === mondayDt
         ) {
           mondayColor = "#ffee58";
+          disabledate1 = true
         }
         if (
           dayName === "Monday" &&
@@ -393,28 +393,45 @@ function TimeSheetTable({ user }) {
           Leavedetail.from_date === mondayDt
         ) {
           mondayColor = "#ffb74d";
+          disabledate1 = true
         } else if (Leavedetail.date === mondayDt) {
           mondayColor = "#7e57c2";
+          disabledate1 = true
         } else if (
           Leavedetail.level1_compoffc_status === "Requested" &&
           dayName === "Monday"
         ) {
           mondayColor = "#f48fb1";
+          disabledate1 = true
         } else if (
           Leavedetail.level1_compoffc_status == "Approved" &&
           dayName === "Monday"
         ) {
           mondayColor = "#64ffda";
-        } else if (
+          disabledate1 = true
+        } 
+         if (
           Leavedetail.leave == "Halfday_Leave" &&
           dayName === "Monday" &&
-          Leavedetail.leave_status === "Approved"
+          Leavedetail.leave_status === "Approved" &&
+          Leavedetail.from_date === mondayDt
         ) {
           mondayColor = "#64b5f6";
+          disabledate1 = false
+        }
+        if (
+          Leavedetail.leave == "Halfday_Leave" &&
+          dayName === "Monday" &&
+          Leavedetail.leave_status === "Requested" &&
+          Leavedetail.from_date === mondayDt
+        ) {
+          mondayColor = "#64b5f6";
+          disabledate1 = false
         }
       }
     });
   }
+  
   {
     newData.map((Leavedetail) => {
       var days = [
@@ -428,7 +445,7 @@ function TimeSheetTable({ user }) {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-
+      
       if (
         dayName === "Tuesday" &&
         Leavedetail.leave === "Fullday_Leave" &&
@@ -436,6 +453,7 @@ function TimeSheetTable({ user }) {
         Leavedetail.from_date === tuesdayDt
       ) {
         tuesdayColor = "#ffee58";
+        disabledate2 = true
       }
       if (
         dayName === "Tuesday" &&
@@ -444,6 +462,7 @@ function TimeSheetTable({ user }) {
         Leavedetail.from_date === tuesdayDt
       ) {
         tuesdayColor = "#ffb74d";
+        disabledate2 = true
       } else if (Leavedetail.date === tuesdayDt) {
         tuesdayColor = "#7e57c2";
       }
@@ -453,6 +472,7 @@ function TimeSheetTable({ user }) {
         dayName === "Tuesday"
       ) {
         tuesdayColor = "#f48fb1";
+        disabledate2 = true
       }
       if (
         Leavedetail.level1_compoffc_status == "Approved" &&
@@ -460,13 +480,25 @@ function TimeSheetTable({ user }) {
         dayName === "Tuesday"
       ) {
         tuesdayColor = "#64ffda";
+        disabledate2 = true
       }
       if (
         Leavedetail.leave == "Halfday_Leave" &&
         dayName === "Tuesday" &&
-        Leavedetail.leave_status === "Approved"
+        Leavedetail.leave_status === "Approved" &&
+        Leavedetail.from_date === tuesdayDt
       ) {
         tuesdayColor = "#64b5f6";
+        disabledate2 = false
+      }
+      if (
+        Leavedetail.leave == "Halfday_Leave" &&
+        dayName === "Tuesday" &&
+        Leavedetail.leave_status === "Requested" &&
+        Leavedetail.from_date === tuesdayDt
+      ) {
+        tuesdayColor = "#64b5f6";
+        disabledate2 = false
       }
     });
   }
@@ -491,6 +523,7 @@ function TimeSheetTable({ user }) {
         Leavedetail.from_date === wednesdayDt
       ) {
         wednesdayColor = "#ffee58";
+        disabledate3 = true
       }
       if (
         dayName === "Wednesday" &&
@@ -499,26 +532,43 @@ function TimeSheetTable({ user }) {
         Leavedetail.from_date === wednesdayDt
       ) {
         wednesdayColor = "#ffb74d";
+        disabledate3 = true
       } else if (Leavedetail.date === wednesdayDt) {
         wednesdayColor = "#7e57c2";
+        disabledate3 = true
       } else if (
         Leavedetail.level1_compoffc_status === "Requested" &&
         Leavedetail.from_date === wednesdayDt &&
         dayName === "Wednesday"
+        
       ) {
         wednesdayColor = "#f48fb1";
+        disabledate3 = true
       } else if (
         Leavedetail.level1_compoffc_status == "Approved" &&
         Leavedetail.from_date === wednesdayDt &&
         dayName === "Wednesday"
       ) {
         wednesdayColor = "#64ffda";
-      } else if (
+        disabledate3 = true
+      } 
+       if (
         Leavedetail.leave == "Halfday_Leave" &&
         dayName === "Wednesday" &&
-        Leavedetail.leave_status === "Approved"
+        Leavedetail.leave_status === "Approved" &&
+        Leavedetail.from_date === wednesdayDt
       ) {
         wednesdayColor = "#64b5f6";
+        disabledate3 = false
+      }
+      if (
+        Leavedetail.leave == "Halfday_Leave" &&
+        dayName === "Wednesday" &&
+        Leavedetail.leave_status === "Requested" &&
+        Leavedetail.from_date === wednesdayDt
+      ) {
+        wednesdayColor = "#64b5f6";
+        disabledate3 = false
       }
     });
   }
@@ -543,6 +593,7 @@ function TimeSheetTable({ user }) {
         Leavedetail.from_date === thursdayDt
       ) {
         thursdayColor = "#ffee58";
+        disabledate4 = true
       }
       if (
         dayName === "Thursday" &&
@@ -551,6 +602,7 @@ function TimeSheetTable({ user }) {
         Leavedetail.from_date === thursdayDt
       ) {
         thursdayColor = "#ffb74d";
+        disabledate4 = true
       } else if (Leavedetail.date === thursdayDt) {
         thursdayColor = "#7e57c2";
       } else if (
@@ -559,18 +611,32 @@ function TimeSheetTable({ user }) {
         dayName === "Thursday"
       ) {
         thursdayColor = "#f48fb1";
+        disabledate4 = true
       } else if (
         Leavedetail.level1_compoffc_status == "Approved" &&
         Leavedetail.from_date === thursdayDt &&
         dayName === "Thursday"
       ) {
         thursdayColor = "#64ffda";
-      } else if (
+        disabledate4 = true
+      } 
+      if (
         Leavedetail.leave == "Halfday_Leave" &&
         dayName === "Thursday" &&
-        Leavedetail.leave_status === "Approved"
+        Leavedetail.leave_status === "Approved" &&
+        Leavedetail.from_date === thursdayDt
       ) {
         thursdayColor = "#64b5f6";
+        disabledate4 = false
+      }
+      if (
+        Leavedetail.leave == "Halfday_Leave" &&
+        dayName === "Thursday" &&
+        Leavedetail.leave_status === "Requested" &&
+        Leavedetail.from_date === thursdayDt
+      ) {
+        thursdayColor = "#64b5f6";
+        disabledate4 = false
       }
     });
   }
@@ -596,6 +662,7 @@ function TimeSheetTable({ user }) {
         Leavedetail.from_date === fridayDt
       ) {
         fridayColor = "#ffee58";
+        disabledate = true
       }
       if (
         dayName === "Friday" &&
@@ -604,26 +671,42 @@ function TimeSheetTable({ user }) {
         Leavedetail.from_date === fridayDt
       ) {
         fridayColor = "#ffb74d";
+        disabledate = true
       } else if (Leavedetail.date === fridayDt) {
         fridayColor = "#7e57c2";
+        disabledate = true
       } else if (
         Leavedetail.level1_compoffc_status === "Requested" &&
         Leavedetail.from_date === fridayDt &&
         dayName === "Friday"
       ) {
         fridayColor = "#f48fb1";
+        disabledate5 = true
       } else if (
         Leavedetail.level1_compoffc_status == "Approved" &&
         Leavedetail.from_date === fridayDt &&
         dayName === "Friday"
       ) {
         fridayColor = "#64ffda";
-      } else if (
-        Leavedetail.leave === "Halfday_Leave" &&
+        disabledate5 = true
+      }  
+       if (
+        Leavedetail.leave == "Halfday_Leave" &&
         dayName === "Friday" &&
-        Leavedetail.leave_status === "Approved"
+        Leavedetail.leave_status === "Approved" &&
+        Leavedetail.from_date === fridayDt
       ) {
         fridayColor = "#64b5f6";
+        disabledate5 = false
+      }
+      if (
+        Leavedetail.leave == "Halfday_Leave" &&
+        dayName === "Friday" &&
+        Leavedetail.leave_status === "Requested" &&
+        Leavedetail.from_date === fridayDt
+      ) {
+        fridayColor = "#64b5f6";
+        disabledate5 = false
       }
     });
   }
@@ -638,7 +721,6 @@ function TimeSheetTable({ user }) {
   let len = formValues.map((dt) => dt.timesheet_data.length);
   let listlen = list.reduce((a, b) => a + b, 0);
   let sum = listlen + len[0];
- 
 
   const handleSendForApproval = () => {
     formValues.map((data) => {
@@ -661,19 +743,22 @@ function TimeSheetTable({ user }) {
   };
 
   const handleSubmit = (isSendForApproval = false) => {
+    setLoading(false);
     formValues.map((data) => {
       // if (isSendForApproval) {
       //   data = { ...data, approval_status: "Requested" };
       // }
       data = {
-        ...data, week_startd_date: mondayDt,
+        ...data,
+        week_startd_date: mondayDt,
         week_end_date: sundayDt,
-      }
+      };
 
       if (data.id) {
         leaveService
           .putTimesheet(data.id, data)
           .then((res) => {
+            setLoading(true);
             getTimesheet();
             toast.showSuccess("TimeSheet Saved  Succssfully !!!!");
           })
@@ -732,7 +817,6 @@ function TimeSheetTable({ user }) {
     });
     return dt.reduce((a, b) => a + b, 0);
   };
-
 
   return (
     <Box sx={{ width: "98%" }}>
@@ -854,7 +938,8 @@ function TimeSheetTable({ user }) {
                   fontSize: "15px",
                 }}
               >
-                Friday<br/> {fridayDt}
+                Friday
+                <br /> {fridayDt}
               </TableCell>
               <TableCell
                 align="center"
@@ -923,7 +1008,11 @@ function TimeSheetTable({ user }) {
                             id="demo-simple-select"
                             label=" Project"
                             name="project_id"
-                            sx={{ width: "140px",'& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{
+                              width: "140px",
+                              "& legend": { display: "none" },
+                              "& fieldset": { top: 0 },
+                            }}
                             value={element.project_id}
                             onChange={(e) =>
                               handleTimesheetWeekChange(index, e)
@@ -949,7 +1038,10 @@ function TimeSheetTable({ user }) {
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
-                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{
+                              "& legend": { display: "none" },
+                              "& fieldset": { top: 0 },
+                            }}
                             label="Code"
                             name="project_code_assign_id"
                             value={element.project_code_assign_id}
@@ -981,7 +1073,10 @@ function TimeSheetTable({ user }) {
                             id="demo-simple-select"
                             label="Part No"
                             name="project_part_id"
-                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{
+                              "& legend": { display: "none" },
+                              "& fieldset": { top: 0 },
+                            }}
                             value={element.project_part_id}
                             onChange={(e) =>
                               handleTimesheetWeekChange(index, e)
@@ -1008,7 +1103,10 @@ function TimeSheetTable({ user }) {
                           <Select
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
-                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{
+                              "& legend": { display: "none" },
+                              "& fieldset": { top: 0 },
+                            }}
                             label="Activity"
                             name="activity"
                             value={element.activity}
@@ -1108,7 +1206,10 @@ function TimeSheetTable({ user }) {
                             labelId="demo-simple-select-label"
                             id="demo-simple-select"
                             label=" Status"
-                            sx={{  '& legend': { display: 'none' }, '& fieldset': { top: 0 }  }}
+                            sx={{
+                              "& legend": { display: "none" },
+                              "& fieldset": { top: 0 },
+                            }}
                             name="status"
                             value={element.status}
                             onChange={(e) =>
@@ -1130,10 +1231,14 @@ function TimeSheetTable({ user }) {
                       <TextField
                         // label=" Hrs "
                         placeholder="0"
-                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={
+                          lent > 0
+                            ? { style: { color: "green" } }
+                            : { style: { color: "red" } }
+                        }
                         size="small"
                         disabled={
-                          mondayColor ? "#7e57c2" : "" || mondayDt > currDate
+                          disabledate1 ? true : ""  || mondayDt > currDate
                         }
                         sx={{
                           width: "50px",
@@ -1159,7 +1264,7 @@ function TimeSheetTable({ user }) {
                       />
                       <TextField
                         disabled={
-                          mondayColor ? "#7e57c2" : "" || mondayDt > currDate
+                          disabledate1  ? true : "" || mondayDt > currDate
                         }
                         multiline
                         maxRows={2}
@@ -1189,10 +1294,16 @@ function TimeSheetTable({ user }) {
                     <TableCell component="th" scope="row" align="center">
                       <TextField
                         size="small"
-                        disabled={tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate}
+                        disabled={
+                          disabledate2  ? true : "" || tuesdayDt > currDate
+                        }
                         // label="hrs"
                         placeholder="0"
-                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={
+                          lent > 0
+                            ? { style: { color: "green" } }
+                            : { style: { color: "red" } }
+                        }
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1216,7 +1327,7 @@ function TimeSheetTable({ user }) {
                       />
                       <TextField
                         disabled={
-                          tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate
+                          disabledate2  ? true : "" || tuesdayDt > currDate
                         }
                         multiline
                         maxRows={2}
@@ -1248,8 +1359,14 @@ function TimeSheetTable({ user }) {
                         size="small"
                         // label="hrs"
                         placeholder="0"
-                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
-                        disabled={wednesdayColor ? "#7e57c2" : "" || wednesdayDt > currDate}
+                        inputProps={
+                          lent > 0
+                            ? { style: { color: "green" } }
+                            : { style: { color: "red" } }
+                        }
+                        disabled={
+                          disabledate3 ? true  : ""  || wednesdayDt > currDate
+                        }
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1275,9 +1392,7 @@ function TimeSheetTable({ user }) {
                         multiline
                         maxRows={2}
                         disabled={
-                          wednesdayColor
-                            ? "#7e57c2"
-                            : "" || wednesdayDt > currDate
+                          disabledate3 ? true  : ""  || wednesdayDt > currDate
                         }
                         value={
                           getDataOrNull(
@@ -1321,10 +1436,16 @@ function TimeSheetTable({ user }) {
                           )
                         }
                         size="small"
-                        disabled={thursdayColor ? "#7e57c2" : "" || thursdayDt > currDate}
+                        disabled={
+                          disabledate4 ? true : ""  || thursdayDt > currDate
+                        }
                         // label="hrs"
                         placeholder="0"
-                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={
+                          lent > 0
+                            ? { style: { color: "green" } }
+                            : { style: { color: "red" } }
+                        }
                         sx={{
                           width: "50px",
                           backgroundColor: thursdayColor,
@@ -1334,9 +1455,7 @@ function TimeSheetTable({ user }) {
                         multiline
                         maxRows={2}
                         disabled={
-                          thursdayColor
-                            ? "#7e57c2"
-                            : "" || thursdayDt > currDate
+                          disabledate4 ? true : ""  || thursdayDt > currDate
                         }
                         value={
                           getDataOrNull(
@@ -1364,10 +1483,16 @@ function TimeSheetTable({ user }) {
                     <TableCell component="th" scope="row" align="center">
                       <TextField
                         size="small"
-                        disabled={fridayColor ? "#7e57c2" : "" || fridayDt > currDate}
+                        disabled={
+                          disabledate5 ? true : ""  || fridayDt > currDate
+                        }
                         // label="hrs"
                         placeholder="0"
-                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={
+                          lent > 0
+                            ? { style: { color: "green" } }
+                            : { style: { color: "red" } }
+                        }
                         value={
                           getDataOrNull(
                             element.timesheet_data,
@@ -1393,7 +1518,7 @@ function TimeSheetTable({ user }) {
                         multiline
                         maxRows={2}
                         disabled={
-                          fridayColor ? "#7e57c2" : "" || fridayDt > currDate
+                          disabledate5 ? true : ""  || fridayDt > currDate
                         }
                         value={
                           getDataOrNull(
@@ -1423,7 +1548,11 @@ function TimeSheetTable({ user }) {
                         size="small"
                         // label="hrs"
                         placeholder="0"
-                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={
+                          lent > 0
+                            ? { style: { color: "green" } }
+                            : { style: { color: "red" } }
+                        }
                         disabled={saturdayDt > currDate}
                         value={
                           getDataOrNull(
@@ -1477,7 +1606,11 @@ function TimeSheetTable({ user }) {
                         size="small"
                         // label="hrs"
                         placeholder="0"
-                        inputProps={lent > 0 ? { style: { color: "green" } } : { style: { color: "red" } }}
+                        inputProps={
+                          lent > 0
+                            ? { style: { color: "green" } }
+                            : { style: { color: "red" } }
+                        }
                         disabled={sundayDt > currDate}
                         value={
                           getDataOrNull(
@@ -1668,6 +1801,16 @@ function TimeSheetTable({ user }) {
           </TableHead>
         </Table>
       </TableContainer>
+      {!loading && (
+        <>
+          {" "}
+          <CircularProgress
+            disableShrink
+            sx={{ position: "relative", left: "800px", top: "10px" }}
+          />
+          <p style={{ position: "relative", left: "800px" }}>Loading ...</p>{" "}
+        </>
+      )}
       <div
         style={{
           display: "flex",

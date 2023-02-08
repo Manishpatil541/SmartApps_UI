@@ -23,6 +23,7 @@ import { TableContainer } from "@mui/material";
 import Paper from "@mui/material/Paper";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import CircularProgress from '@mui/material/CircularProgress';
 
 const projectService = new ProjectService();
 
@@ -31,6 +32,8 @@ function CreateProjectCode() {
   const [projectName, setProjectName] = React.useState('');
   const [projectCode, setProjectCode] = React.useState('');
   const [projectData, setProjectData] = useState('');
+  const [loading, setLoading] = useState(true);
+
  
   const [text, setText] = React.useState('');
   const toast = useContext(ToastContext);
@@ -231,6 +234,7 @@ function CreateProjectCode() {
                     </Button>
                   </Grid>
                 </Grid>
+                {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "800px", top: "10px" }} /><p style={{ position: "relative", left: "800px" }} >Loading ...</p>  </>}
               </form>
             </CardContent>
           </Card>

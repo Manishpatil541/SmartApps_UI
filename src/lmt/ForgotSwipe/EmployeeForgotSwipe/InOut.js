@@ -86,7 +86,7 @@ export default function InOuttime({ refresh }) {
         });
     },
     validationSchema: Yup.object({
-      intime: Yup.string().required("InTime   is required").nullable(true),
+      intime: Yup.string().required("InTime is required").nullable(true),
       outtime: Yup.string().required("OutTime is required").nullable(true),
       comment: Yup.string()
         .required("Comment is required"),
