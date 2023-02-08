@@ -1216,7 +1216,7 @@ function TimeSheetTable({ user }) {
                       />
                       <TextField
                         disabled={
-                          tuesdayColor ? "#7e57c2" : "" || tuesdayDt > currDate
+                          tuesdayColor !== "#64b5f6" || tuesdayDt > currDate
                         }
                         multiline
                         maxRows={2}
