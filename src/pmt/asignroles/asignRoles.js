@@ -30,11 +30,12 @@ import Paper from "@mui/material/Paper";
 import { Table } from "react-bootstrap";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import CircularProgress from '@mui/material/CircularProgress';
 
 
 const projectService = new ProjectService();
 
-function EditProject() {
+function AsignRoles() {
 
   // const [projectName, setProjectName] = useState('');
   const [projectData, setProjectData] = useState('');
@@ -46,6 +47,7 @@ function EditProject() {
   const [roleDept, setRoleDept] = useState('');
   const [addDept, setAddDept] = useState('');
   const toast = useContext(ToastContext);
+  const [loading, setLoading] = useState(true);
 
   const [options, setOptions] = useState({
     user: { choices: [] },
@@ -170,6 +172,7 @@ function EditProject() {
     },
 
     onSubmit: (values) => {
+      setLoading(false)
       const data = {
         project_name: formik.values.project_name,
         working_location: formik.values.working_location,
@@ -180,6 +183,8 @@ function EditProject() {
       projectService
         .postRoleDetails(data)
         .then((_) => {
+          setLoading(true)
+          getData()
           toast.showSuccess("Data Added  Succssfully !!!!");
         })
         .catch((err) => {
@@ -390,6 +395,7 @@ function EditProject() {
               </form>
             </CardContent>
           </Card>
+          {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "800px", top: "10px" }} /><p style={{ position: "relative", left: "800px" }} >Loading ...</p>  </>}
         </Grid>
 
         {/* ------------------------------------------------------------ */}
@@ -514,9 +520,11 @@ function EditProject() {
           </TableBody>
         </Table>
       </TableContainer>
+      
+
     </div>
 
   );
 }
 
-export default EditProject;
+export default AsignRoles;
