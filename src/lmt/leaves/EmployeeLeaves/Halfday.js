@@ -278,7 +278,7 @@ function HalfDay({ refresh, user }) {
               />
             </Grid>
 
-            <Typography>Select Type</Typography>
+            <Typography>* Select Type</Typography>
             <Select
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -298,7 +298,7 @@ function HalfDay({ refresh, user }) {
             {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
               {formik.errors.type}</p> : null}
 
-            <Typography>From Date</Typography>
+            <Typography>* From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 shouldDisableDate={disableWeekends}
@@ -324,7 +324,7 @@ function HalfDay({ refresh, user }) {
             {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
               {formik.errors.fromDate}</p> : null}
 
-            <Typography>Comment</Typography>
+            <Typography>* Comment</Typography>
             <TextareaAutosize
               label="Hardware Requirement"
               aria-label="minimum height"

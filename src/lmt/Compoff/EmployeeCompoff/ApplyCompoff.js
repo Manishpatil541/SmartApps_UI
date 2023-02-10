@@ -214,7 +214,7 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
               }}
             />
 
-            <Typography>From Date</Typography>
+            <Typography>* From Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -235,7 +235,7 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
             </LocalizationProvider>
             {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
               {formik.errors.fromDate}</p> : null}
-            <Typography>To Date</Typography>
+            <Typography>* To Date</Typography>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -256,7 +256,7 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
             </LocalizationProvider>
             {formik.touched.toDate && formik.errors.toDate ? <p style={{ color: "red" }}>
               {formik.errors.toDate}</p> : null}
-            <Typography>Comment</Typography>
+            <Typography>* Comment</Typography>
             <TextareaAutosize
               label="Comment"
               aria-label="minimum height"

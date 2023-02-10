@@ -320,7 +320,7 @@ export default function Availcompoff({ refreshTableData }) {
                 }}
               />
 
-              <Typography>Select Type</Typography>
+              <Typography>* Select Type</Typography>
               <Select
                 sx={{ fullWidth: true }}
                 variant="outlined"
@@ -340,6 +340,7 @@ export default function Availcompoff({ refreshTableData }) {
                 <p style={{ color: "red" }}>{formik.errors.type}</p>
               ) : null}
 
+              <Typography>* From Date</Typography>
               <Typography>From Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
@@ -364,7 +365,7 @@ export default function Availcompoff({ refreshTableData }) {
               {formik.touched.from_date && formik.errors.from_date ? (
                 <p style={{ color: "red" }}>{formik.errors.from_date}</p>
               ) : null}
-              <Typography>To Date</Typography>
+              <Typography> * To Date</Typography>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
@@ -390,7 +391,7 @@ export default function Availcompoff({ refreshTableData }) {
                 <p style={{ color: "red" }}>{formik.errors.to_date}</p>
               ) : null}
 
-              <Typography>Comment</Typography>
+              <Typography>* Comment</Typography>
               <TextareaAutosize
                 minRows={3}
                 style={{ width: "96%" }}

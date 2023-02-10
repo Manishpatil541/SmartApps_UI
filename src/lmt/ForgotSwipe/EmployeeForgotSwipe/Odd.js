@@ -161,7 +161,7 @@ export default function ODD({ refresh, combineDates }) {
             }}
           >
             <Chip label="ODD" className="chip" sx={{ fontSize: "20px" }} />
-            <Typography>IN-TIME</Typography>
+            <Typography>* IN-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -175,7 +175,7 @@ export default function ODD({ refresh, combineDates }) {
             />
             {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
               {formik.errors.intime}</p> : null}
-            <Typography>OUT-TIME</Typography>
+            <Typography> * OUT-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -189,7 +189,7 @@ export default function ODD({ refresh, combineDates }) {
             />
             {formik.touched.outtime && formik.errors.outtime ? <p style={{ color: "red" }}>
               {formik.errors.outtime}</p> : null}
-            <Typography>COMMENT</Typography>
+            <Typography>* COMMENT</Typography>
             <TextareaAutosize
               minRows={3}
               style={{ width: "96%" }}
