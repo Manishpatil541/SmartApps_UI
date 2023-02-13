@@ -142,6 +142,7 @@ function LeaveAvailability({ user }) {
           pageSize={10}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
+          disableDensitySelector
         />
       </Box>
     </>
