@@ -208,7 +208,7 @@ function EmployeeConfirmation() {
               </InputLabel>
               <Select
                 label="Employee Name"
-                sx={{ width: "320px" }}
+                sx={{ width: "350px" }}
                 value={employeeName}
                 onChange={(e) => setEmployeeName(e.target.value)}
                 MenuProps={MenuProps}
@@ -221,7 +221,7 @@ function EmployeeConfirmation() {
               </Select>
             </FormControl>
 
-            <FormControl fullWidth sx={{ width: "320px", mt: 1 }}>
+            <FormControl fullWidth sx={{ width: "350px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="DOJ"
@@ -237,7 +237,7 @@ function EmployeeConfirmation() {
             <TextField
               size="small"
               value={grade}
-              sx={{ width: "320px", mt: 1 }}
+              sx={{ width: "350px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setGrade(e.target.value)}
               label="Employee Grade"
@@ -248,14 +248,14 @@ function EmployeeConfirmation() {
               size="small"
               // disabled
               value={probationPeriod}
-              sx={{ width: "320px", mt: 1 }}
+              sx={{ width: "350px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setProbationPeriod(e.target.value)}
               label="Period on Probation"
               variant="outlined"
             />
 
-            <FormControl sx={{ width: "320px", mt: 1 }}>
+            <FormControl sx={{ width: "350px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="Confirmation Due date"
@@ -270,7 +270,7 @@ function EmployeeConfirmation() {
 
             <TextField
               size="small"
-              sx={{ width: "320px", mt: 1 }}
+              sx={{ width: "350px", mt: 1 }}
               id="outlined-basic"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
@@ -284,7 +284,7 @@ function EmployeeConfirmation() {
               <InputLabel>Adherence to office hours</InputLabel>
               <Select
                 label=" Adherence to office hours"
-                sx={{ width: "320px" }}
+                sx={{ width: "350px" }}
                 value={adherence}
                 onChange={(e) => setAdherence(e.target.value)}
                 MenuProps={MenuProps}
@@ -303,7 +303,7 @@ function EmployeeConfirmation() {
               </InputLabel>
               <Select
                 label="Overall Health "
-                sx={{ width: "320px" }}
+                sx={{ width: "350px" }}
                 value={overallhealth}
                 onChange={(e) => setOverallHealth(e.target.value)}
                 MenuProps={MenuProps}
@@ -611,9 +611,13 @@ function EmployeeConfirmation() {
                 onChange={handleFormValues}></TextField>
             </Grid> 
 
-            <Grid>
+            <Grid  
+            container
+            direction="row"
+            justifyContent="center"
+            alignItems="center">
               <Button
-                sx={{ mt: 1,ml:2}}
+                sx={{ mt: 3,ml:2}}
                 variant="contained"
                 size="small"
                 onClick={onSubmitHandle}
