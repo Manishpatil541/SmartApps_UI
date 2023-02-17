@@ -22,15 +22,6 @@ import { connect } from "react-redux";
 
 const projectService = new ProjectService();
 function EmployeeConfirmationDetails({ user }) {
-  // const initialValues = {
-  //     employee_name_user: "",
-  //     doj: " ",
-  //     period_on_probation: " ",
-  //     location: "",
-  //     adherence_to_office_hour: "",
-  //     overall_health: "",
-
-  // }
   const [status, setStatus] = useState("");
   const [employeeDetails, setEmployeeDetails] = useState([]);
   const [comment, setComment] = useState("");
@@ -41,7 +32,8 @@ function EmployeeConfirmationDetails({ user }) {
   const [recommended, setRecommended] = React.useState("");
 
   const [options, setOptions] = useState({
-    status: { choices: [] },
+    PHstatus: { choices: [] },
+    HRstatus: { choices: [] },
     reason_for_recomendation: { choices: [] },
   });
 
@@ -49,15 +41,21 @@ function EmployeeConfirmationDetails({ user }) {
 
   function getList() {
     projectService
-      .getConfirmationDataDetails(
-        `/api/activity/confirm_request/?status=${status}`
-      )
+      .getConfirmationDataDetails(`/api/activity/confirm/?PHstatus=${status}`)
+      .then((res) => setEmployeeDetails(res.data))
+      .catch((err) => console.error(err));
+  }
+
+  function getConfirm() {
+    projectService
+      .getConfirmationDataDetails(`/api/activity/confirm/?HRstatus=${status} `)
       .then((res) => setEmployeeDetails(res.data))
       .catch((err) => console.error(err));
   }
 
   useEffect(() => {
     getList();
+    getConfirm();
   }, [status]);
 
   const getOptions = () => {
@@ -74,7 +72,43 @@ function EmployeeConfirmationDetails({ user }) {
       toast.showError("Please Enter the comment");
     } else {
       const data = {
-        comment: comment,
+        phcomment: comment,
+      };
+
+      projectService
+        .patchManagerConfirmationcomment(id, data, "confirm_approve_employee")
+        .then((_) => {
+          setComment("");
+          getList();
+          toast.showSuccess("Approved Successfully");
+        });
+    }
+  };
+
+  const patchLeaveManagerReject = (id) => {
+    if (!comment) {
+      toast.showError("Please Enter the comment");
+    } else {
+      const data = {
+        phcomment: comment,
+      };
+
+      projectService
+        .patchManagerConfirmationcomment(id, data, "confirm_reject_employee")
+        .then((_) => {
+          setComment("");
+          getList();
+          toast.showError("Rejected Successfully");
+        });
+    }
+  };
+
+  const patchLeaveManagerConfirm = (id) => {
+    if (!comment) {
+      toast.showError("Please Enter the comment");
+    } else {
+      const data = {
+        hrcomment: comment,
       };
 
       projectService
@@ -82,25 +116,25 @@ function EmployeeConfirmationDetails({ user }) {
         .then((_) => {
           setComment("");
           getList();
-          toast.showSuccess("Confirm Successfully");
+          toast.showSuccess("Confirmed");
         });
     }
   };
 
-  const patchLeaveManagerNotconfirm = (id) => {
+  const patchLeaveManagerExtend = (id) => {
     if (!comment) {
       toast.showError("Please Enter the comment");
     } else {
       const data = {
-        comment: comment,
+        hrcomment: comment,
       };
 
       projectService
-        .patchManagerConfirmationcomment(id, data, "not_confirm_employee")
+        .patchManagerConfirmationcomment(id, data, "extension_employee")
         .then((_) => {
           setComment("");
           getList();
-          toast.showSuccess("Not Confirmed");
+          toast.showSuccess("Confirmed");
         });
     }
   };
@@ -140,27 +174,53 @@ function EmployeeConfirmationDetails({ user }) {
 
   return (
     <>
-      <Grid
-        container
-        direction="row"
-        justifyContent="center"
-        alignItems="center"
-      >
-        <FormControl fullWidth size="small" sx={{ width: "200px", mt: 5 }}>
-          <InputLabel id="demo-simple-select-label">Status</InputLabel>
-          <Select
-            value={status}
-            label="status"
-            onChange={(e) => setStatus(e.target.value)}
-          >
-            {options.status.choices.map((name) => (
-              <MenuItem key={name.value} value={name.value}>
-                {name.display_name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-      </Grid>
+      {userRole === "Program Manager" && (
+        <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+        >
+          <FormControl fullWidth size="small" sx={{ width: "200px", mt: 5 }}>
+            <InputLabel id="demo-simple-select-label">Status</InputLabel>
+            <Select
+              value={status}
+              label="status"
+              onChange={(e) => setStatus(e.target.value)}
+            >
+              {options.PHstatus.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+      )}
+
+      {userRole === "HR Admin" && (
+        <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+        >
+          <FormControl fullWidth size="small" sx={{ width: "220px", mt: 5 }}>
+            <InputLabel id="demo-simple-select-label">Status</InputLabel>
+            <Select
+              value={status}
+              label="status"
+              onChange={(e) => setStatus(e.target.value)}
+            >
+              {options.HRstatus.choices.map((name) => (
+                <MenuItem key={name.value} value={name.value}>
+                  {name.display_name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Grid>
+      )}
 
       <Grid
         container
@@ -239,66 +299,182 @@ function EmployeeConfirmationDetails({ user }) {
                         <TableCell align="center">
                           {details.employee_name_user}
                         </TableCell>
-                        <TableCell align="center">{details.status}</TableCell>
-                        <TableCell align="center">
-                          {details.status === "PENDING" ? (
-                            <TextField
-                              onChange={(e) => setComment(e.target.value)}
-                            />
-                          ) : (
-                            <p style={{ position: "relative", top: "8px" }}>
-                              {details.comment}
-                            </p>
-                          )}
-                        </TableCell>
-                        <TableCell align="center">
-                          {details.level_3_approved_by}
-                        </TableCell>
-                        <TableCell align="center">
-                          {details.status === "PENDING" ? (
-                            <>
-                              <Button
-                                sx={{ width: "117px" }}
-                                onClick={() =>
-                                  patchLeaveManagerApprove(details.id)
-                                }
-                                variant="contained"
-                                color="success"
-                                size="small"
-                              >
-                                Confirm
-                              </Button>
-                              <br />
-                              <Button
-                                sx={{ mt: 1 }}
-                                onClick={() =>
-                                  patchLeaveManagerNotconfirm(details.id)
-                                }
-                                variant="contained"
-                                color="error"
-                                size="small"
-                              >
-                                NOt Confirm
-                              </Button>
-                            </>
-                          ) : (
-                            ""
-                          )}
-                          {details.status === "CONFIRMED" && (
-                            <Chip
-                              label="CONFIRMED "
-                              variant="outlined"
-                              sx={{ border: "1px solid green", color: "green" }}
-                            />
-                          )}{" "}
-                          {details.status === "NOT_CONFIRMED" && (
-                            <Chip
-                              label="NOT CONFIRMED "
-                              variant="outlined"
-                              sx={{ border: "1px solid red", color: "red" }}
-                            />
-                          )}
-                        </TableCell>
+                        {userRole === "Program Manager" && (
+                          <TableCell align="center">
+                            {details.PHstatus}
+                          </TableCell>
+                        )}
+
+                        {userRole === "HR Admin" &&
+                        details.HRstatus === null ? (
+                          <TableCell align="center">
+                            {details.PHstatus}
+                          </TableCell>
+                        ) : (
+                          ""
+                        )}
+
+                        {userRole === "HR Admin" &&
+                        details.HRstatus === "CONFIRMED" ? (
+                          <TableCell align="center">
+                            {details.HRstatus}
+                          </TableCell>
+                        ) : (
+                          ""
+                        )}
+
+                        {userRole === "HR Admin" &&
+                        details.HRstatus === "EXTENSION OF PROBATION" ? (
+                          <TableCell align="center">
+                            {details.HRstatus}
+                          </TableCell>
+                        ) : (
+                          ""
+                        )}
+
+                        {userRole === "Program Manager" && (
+                          <TableCell align="center">
+                            {details.PHstatus === null ? (
+                              <TextField
+                                onChange={(e) => setComment(e.target.value)}
+                              />
+                            ) : (
+                              <p style={{ position: "relative", top: "8px" }}>
+                                {details.phcomment}
+                              </p>
+                            )}
+                          </TableCell>
+                        )}
+
+                        {userRole === "HR Admin" && (
+                          <TableCell align="center">
+                            {details.HRstatus === null ? (
+                              <TextField
+                                onChange={(e) => setComment(e.target.value)}
+                              />
+                            ) : (
+                              <p style={{ position: "relative", top: "8px" }}>
+                                {details.hrcomment}
+                              </p>
+                            )}
+                          </TableCell>
+                        )}
+
+                        {userRole === "Program Manager" && (
+                          <TableCell align="center">
+                            {details.level_2_approved_by}
+                          </TableCell>
+                        )}
+
+                        {userRole === "HR Admin" && (
+                          <TableCell align="center">
+                            {details.level_3_approved_by}
+                          </TableCell>
+                        )}
+
+                        {userRole === "Program Manager" && (
+                          <TableCell align="center">
+                            {details.PHstatus == null ? (
+                              <>
+                                <Button
+                                  sx={{}}
+                                  onClick={() =>
+                                    patchLeaveManagerApprove(details.id)
+                                  }
+                                  variant="contained"
+                                  color="success"
+                                  size="small"
+                                >
+                                  Approve
+                                </Button>
+                                <br />
+                                <Button
+                                  sx={{ mt: 1, width: "89px" }}
+                                  onClick={() =>
+                                    patchLeaveManagerReject(details.id)
+                                  }
+                                  variant="contained"
+                                  color="error"
+                                  size="small"
+                                >
+                                  Reject
+                                </Button>
+                              </>
+                            ) : (
+                              ""
+                            )}
+                            {details.PHstatus === "APPROVE" && (
+                              <Chip
+                                label="Approved "
+                                variant="outlined"
+                                sx={{
+                                  border: "1px solid green",
+                                  color: "green",
+                                }}
+                              />
+                            )}{" "}
+                            {details.PHstatus === "REJECT" && (
+                              <Chip
+                                label="Rejected"
+                                variant="outlined"
+                                sx={{ border: "1px solid red", color: "red" }}
+                              />
+                            )}
+                          </TableCell>
+                        )}
+
+                        {userRole === "HR Admin" && (
+                          <TableCell align="center">
+                            {details.HRstatus == null ? (
+                              <>
+                                <Button
+                                  sx={{ width: "90px" }}
+                                  onClick={() =>
+                                    patchLeaveManagerConfirm(details.id)
+                                  }
+                                  variant="contained"
+                                  color="success"
+                                  size="small"
+                                >
+                                  Confirm
+                                </Button>
+                                <br />
+                                <Button
+                                  sx={{ mt: 1, width: "90px" }}
+                                  onClick={() =>
+                                    patchLeaveManagerExtend(details.id)
+                                  }
+                                  variant="contained"
+                                  color="success"
+                                  size="small"
+                                >
+                                  Extend
+                                </Button>
+                                <br />
+                              </>
+                            ) : (
+                              ""
+                            )}
+                            {details.HRstatus === "CONFIRMED" && (
+                              <Chip
+                                label="Confirmed "
+                                variant="outlined"
+                                sx={{
+                                  border: "1px solid green",
+                                  color: "green",
+                                }}
+                              />
+                            )}{" "}
+                            {details.HRstatus === "EXTENSION OF PROBATION" && (
+                              <Chip
+                                label="Extension of probation"
+                                variant="outlined"
+                                sx={{ border: "1px solid red", color: "red" }}
+                              />
+                            )}
+                          </TableCell>
+                        )}
+
                         {userRole === "CEO" ||
                         userRole === "HR Admin" ||
                         userRole === "Admin" ? (
@@ -359,14 +535,13 @@ function EmployeeConfirmationDetails({ user }) {
                       sx={{
                         border: "2px solid black",
                         fontSize: "20px",
-                        width: "280px",
                         backgroundColor: "#57C4BE",
                       }}
                     />
                   </Grid>
                   <Paper
                     elevation={2}
-                    sx={{ width: "450px", mt: 3, padding: 1 }}
+                    sx={{ width: "400px", mt: 3, padding: 1 }}
                   >
                     <Grid
                       sx={{ mt: 2 }}
@@ -376,52 +551,56 @@ function EmployeeConfirmationDetails({ user }) {
                       alignItems="center"
                     >
                       <TextField
-                        sx={{ mt: 1 ,width:'300px'}}
+                        sx={{ mt: 1, width: "320px" }}
                         value={data.employee_name_user}
                         label="Employee Name"
                       >
                         {data.employee_name_user}
                       </TextField>
-                      <TextField sx={{ mt: 1 ,width:'300px'}} value={data.doj} label="DOJ">
+                      <TextField
+                        sx={{ mt: 1, width: "320px" }}
+                        value={data.doj}
+                        label="DOJ"
+                      >
                         {data.doj}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 ,width:'300px'}}
+                        sx={{ mt: 1, width: "320px" }}
                         value={data.employee_grade}
                         label="Employee Grade"
                       >
                         {data.employee_grade}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 ,width:'300px'}}
+                        sx={{ mt: 1, width: "320px" }}
                         value={data.period_on_probation}
                         label="Period on Probation"
                       >
                         {data.period_on_probation}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1,width:'300px' }}
+                        sx={{ mt: 1, width: "320px" }}
                         value={data.confirmation_due_date}
                         label="Confirmation Due date"
                       >
                         {data.confirmation_due_date}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 ,width:'300px'}}
+                        sx={{ mt: 1, width: "320px" }}
                         value={data.location}
                         label="Location"
                       >
                         {data.location}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 ,width:'300px'}}
+                        sx={{ mt: 1, width: "320px" }}
                         value={data.adherence_to_office_hour}
                         label="Adherence to office hour"
                       >
                         {data.adherence_to_office_hour}
                       </TextField>
                       <TextField
-                        sx={{ mt: 1 ,width:'300px'}}
+                        sx={{ mt: 1, width: "320px" }}
                         value={data.overall_health}
                         label="Overall Health"
                       >
@@ -625,82 +804,79 @@ function EmployeeConfirmationDetails({ user }) {
       )}
       {visible && (
         <>
-          <Grid
+          {/* <Grid sx={{paddingBottom:4}}
             container
             direction="row"
             justifyContent="center"
             alignItems="center"
-          >
-            {dt.map((data1) => {
-              return (
-                <>
-                  <Paper sx={{ width: "300px", padding: 3 }}>
-                    <Grid
-                      container
-                      direction="row"
-                      justifyContent="center"
-                      alignItems="center"
-                    >
-                      <Grid>
-                        <FormControl sx={{ width: "260px", mt: 1 }}>
-                          {/* <InputLabel>Recommended For</InputLabel> */}
-                          <label
-                            style={{
-                              position: "relative",
-                              top: "13px",
-                              fontSize: "13px",
-                            }}
-                          >
-                            Recommended For
-                          </label>
-                          <NativeSelect
-                            defaultValue={data1.reason_for_recomendation}
-                            sx={{ width: "260px" }}
-                            value={recommended}
-                            onChange={(e) => setRecommended(e.target.value)}
-                          >
-                            {options.reason_for_recomendation.choices.map(
-                              (name) => (
-                                <option key={name.value} value={name.value}>
-                                  {" "}
-                                  {name.display_name}
-                                </option>
-                              )
-                            )}
-                          </NativeSelect>
-                        </FormControl>
-                      </Grid>
-
-                      <Grid sx={{ mt: 3 }}>
-                        <TextField
-                          label="Reason for Recommendation"
-                          multiline
-                          style={{ width: 260 }}
-                          value={data1.recomended_for}
-                        >
-                          {data1.recomended_for}
-                        </TextField>
-                      </Grid>
-                    </Grid>
-                    <Grid
-                      sx={{ mt: 2 }}
-                      container
-                      direction="row"
-                      justifyContent="center"
-                      alignItems="center"
-                    >
-                      <Button
-                        variant="contained"
-                        onClick={() => patchConfirm(data1.id)}
+          > */}
+          {dt.map((data1) => {
+            return (
+              <>
+                {/* <Paper sx={{ width: "300px", padding: 3 }}> */}
+                <Grid
+                  sx={{ paddingBottom: 9 }}
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                >
+                  <Grid>
+                    <FormControl sx={{ width: "260px", mt: 1 }}>
+                      {/* <InputLabel>Recommended For</InputLabel> */}
+                      <label
+                        style={{
+                          position: "relative",
+                          top: "13px",
+                          fontSize: "13px",
+                        }}
                       >
-                        save
-                      </Button>
-                    </Grid>
-                  </Paper>
-                </>
-              );
-            })}{" "}
-          </Grid>
+                        Recommended For
+                      </label>
+                      <NativeSelect
+                        defaultValue={data1.reason_for_recomendation}
+                        sx={{ width: "260px" }}
+                        value={recommended}
+                        onChange={(e) => setRecommended(e.target.value)}
+                      >
+                        {options.reason_for_recomendation.choices.map(
+                          (name) => (
+                            <option key={name.value} value={name.value}>
+                              {" "}
+                              {name.display_name}
+                            </option>
+                          )
+                        )}
+                      </NativeSelect>
+                    </FormControl>
+                  </Grid>
+
+                  <Grid sx={{ mt: 3, ml: 3 }}>
+                    <TextField
+                      label="Reason for Recommendation"
+                      multiline
+                      style={{ width: 260 }}
+                      value={data1.recomended_for}
+                    >
+                      {data1.recomended_for}
+                    </TextField>
+                  </Grid>
+
+                  <Grid>
+                    <Button
+                      sx={{ ml: 3, mt: 2 }}
+                      variant="contained"
+                      onClick={() => patchConfirm(data1.id)}
+                    >
+                      save
+                    </Button>
+                  </Grid>
+                </Grid>
+                {/* </Paper> */}
+              </>
+            );
+          })}{" "}
+          {/* </Grid> */}
         </>
       )}
     </>
