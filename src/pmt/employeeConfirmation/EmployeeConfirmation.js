@@ -187,7 +187,7 @@ function EmployeeConfirmation() {
             alignItems="center"
           >
             <Chip
-              sx={{ fontSize: '20px', width: '340px', fontWeight: "600", backgroundColor: "#57C4BE", }}
+              sx={{ fontSize: '20px', fontWeight: "600", backgroundColor: "#57C4BE", }}
               label="Employee Confirmation"
               variant="outlined"
             />
@@ -208,7 +208,7 @@ function EmployeeConfirmation() {
               </InputLabel>
               <Select
                 label="Employee Name"
-                sx={{ width: "260px" }}
+                sx={{ width: "320px" }}
                 value={employeeName}
                 onChange={(e) => setEmployeeName(e.target.value)}
                 MenuProps={MenuProps}
@@ -221,7 +221,7 @@ function EmployeeConfirmation() {
               </Select>
             </FormControl>
 
-            <FormControl fullWidth sx={{ width: "260px", mt: 1 }}>
+            <FormControl fullWidth sx={{ width: "320px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="DOJ"
@@ -237,7 +237,7 @@ function EmployeeConfirmation() {
             <TextField
               size="small"
               value={grade}
-              sx={{ width: "260px", mt: 1 }}
+              sx={{ width: "320px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setGrade(e.target.value)}
               label="Employee Grade"
@@ -248,14 +248,14 @@ function EmployeeConfirmation() {
               size="small"
               // disabled
               value={probationPeriod}
-              sx={{ width: "260px", mt: 1 }}
+              sx={{ width: "320px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setProbationPeriod(e.target.value)}
               label="Period on Probation"
               variant="outlined"
             />
 
-            <FormControl sx={{ width: "260px", mt: 1 }}>
+            <FormControl sx={{ width: "320px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="Confirmation Due date"
@@ -270,7 +270,7 @@ function EmployeeConfirmation() {
 
             <TextField
               size="small"
-              sx={{ width: "260px", mt: 1 }}
+              sx={{ width: "320px", mt: 1 }}
               id="outlined-basic"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
@@ -280,11 +280,11 @@ function EmployeeConfirmation() {
             {/* </Grid> */}
 
 
-            <FormControl sx={{ width: "260px", mt: 1 }}>
+            <FormControl sx={{  mt: 1 }}>
               <InputLabel>Adherence to office hours</InputLabel>
               <Select
                 label=" Adherence to office hours"
-                sx={{ width: "260px" }}
+                sx={{ width: "320px" }}
                 value={adherence}
                 onChange={(e) => setAdherence(e.target.value)}
                 MenuProps={MenuProps}
@@ -297,13 +297,13 @@ function EmployeeConfirmation() {
               </Select>
             </FormControl>
 
-            <FormControl sx={{ width: "260px", mt: 1 }}>
+            <FormControl sx={{  mt: 1 }}>
               <InputLabel>
                 Overall Health
               </InputLabel>
               <Select
                 label="Overall Health "
-                sx={{ width: "260px" }}
+                sx={{ width: "320px" }}
                 value={overallhealth}
                 onChange={(e) => setOverallHealth(e.target.value)}
                 MenuProps={MenuProps}
@@ -571,14 +571,14 @@ function EmployeeConfirmation() {
         </TableContainer>
       </Grid>
 
-      <Grid
+      {/* <Grid
         container
-        direction="row"
+        direction="column"
         justifyContent="center"
         alignItems="center"
-      >
-        <Paper sx={{ width: "300px", padding: 3 }}>
-          <Grid
+      > */}
+        {/* <Paper sx={{ width: "300px", padding: 3 }}> */}
+          <Grid sx={{paddingBottom:6}}
             container
             direction="row"
             justifyContent="center"
@@ -603,22 +603,17 @@ function EmployeeConfirmation() {
             </FormControl>
             </Grid>
 
-            <Grid sx={{ mt: 2 }}>
+            <Grid sx={{ mt: 1,ml:2 }}>
               <TextField  multiline style={{ width: 260 }} 
                 value={formValues.reason}
                 name='reason'
                 label="Reason for Recommendation"
                 onChange={handleFormValues}></TextField>
-            </Grid>
+            </Grid> 
 
-            <Grid
-              container
-              direction="row"
-              justifyContent="center"
-              alignItems="center"
-            >
+            <Grid>
               <Button
-                sx={{ mt: 1 }}
+                sx={{ mt: 1,ml:2}}
                 variant="contained"
                 size="small"
                 onClick={onSubmitHandle}
@@ -627,8 +622,8 @@ function EmployeeConfirmation() {
               </Button>
             </Grid>
           </Grid>
-        </Paper>
-      </Grid>
+        {/* </Paper> */}
+      {/* </Grid> */}
     </div >
   );
 }
