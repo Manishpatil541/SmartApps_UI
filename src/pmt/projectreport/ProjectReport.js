@@ -1,23 +1,12 @@
 import React from "react";
-import TextField from "@mui/material/TextField";
 import Grid from "@mui/material/Grid";
-import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { FormControl } from "@mui/material";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import ProjectService from "../service";
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
-import Paper from "@mui/material/Paper";
-import dayjs from "dayjs";
-import Fuse from "fuse.js";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import Pagination from "@mui/material/Pagination";
 import PaginationItem from "@mui/material/PaginationItem";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { alpha } from "@mui/material/styles";
-import InputBase from "@mui/material/InputBase";
 import {
   gridPageCountSelector,
   gridPageSelector,
@@ -29,15 +18,8 @@ import {
 const projectService = new ProjectService();
 
 function ProjectReport() {
-  const [age, setAddData] = React.useState("");
-  const [projectName, setProjectName] = React.useState("");
-  const [employeeName, setEmployeeName] = React.useState("");
-  const [startDate, setStartDate] = React.useState(null);
-  const [toDate, setToDate] = React.useState(null);
   const [projectDetails, setProjectDetails] = React.useState([]);
   const [projectDetailsData, setProjectDetailsData] = React.useState([]);
-  const [filteredData, setfilteredData] = React.useState([]);
-  const [query, setQuery] = React.useState("");
   
   React.useEffect(() => {
     projectService
@@ -46,15 +28,7 @@ function ProjectReport() {
       .catch((err) => console.error(err));
   }, []);
 
-  const SearchIconWrapper = styled("div")(({ theme }) => ({
-    padding: theme.spacing(0, 2),
-    height: "90%",
-    position: "absolute",
-    pointerEvents: "none",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  }));
+   
 
   React.useEffect(() => {
     projectService
@@ -122,47 +96,7 @@ function ProjectReport() {
     project_code: { choices: [] },
   });
 
-  function convertDate(endDate) {
-    let date = new Date(endDate),
-      month = ("0" + (date.getMonth() + 1)).slice(-2),
-      day = ("0" + date.getDate()).slice(-2);
-    return [date.getFullYear(), month, day].join("-");
-  }
-
-  const handleFilterDate = () => {
-    let _filteredData = projectDetailsData;
-    if (startDate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.entry_date).isAfter(dayjs(startDate))
-      );
-    }
-    if (toDate) {
-      _filteredData = _filteredData.filter((item) =>
-        dayjs(item.entry_date).isBefore(dayjs(toDate) + 1)
-      );
-    }
-    setfilteredData(_filteredData);
-  };
-
-  React.useEffect(() => {
-    handleFilterDate();
-  }, [projectDetailsData, startDate,toDate ]);
-  
-
-  const fuse = new Fuse(filteredData,   {
-    keys: ["timesheet_row_id.project_name", "timesheet_row_id.project_id"],
-  });
-
-  const results = fuse.search(query);
-  const characherResults = query
-    ? results.map((character) => character.item)
-    : filteredData;
-
-  function hadleOnSearch({ currentTarget }) {
-    setQuery(currentTarget.value);
-  }
-
-
+ 
   const getPartNoOptions = () => {
     projectService
       .getAssignCodeOptions()
@@ -176,9 +110,7 @@ function ProjectReport() {
     getPartNoOptions();
   }, []);
 
-  const handleChange = ( ) => {
-    setfilteredData(projectDetailsData)
-  };
+   
 
   const getroleOptions = () => {
     projectService
@@ -217,29 +149,7 @@ function ProjectReport() {
     },
   };
 
-  const StyledInputBase = styled(InputBase)(({ theme }) => ({
-    color: "inherit",
-    "& .MuiInputBase-input": {
-      padding: theme.spacing(1, 1, 1, 0),
-      // vertical padding + font size from searchIcon
-      paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-      transition: theme.transitions.create("width"),
-      width: "90%",
-      [theme.breakpoints.up("sm")]: {
-        width: "10ch",
-        "&:focus": {
-          width: "15ch",
-        },
-      },
-    },
-  }));
-  const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-    ...theme.typography.body2,
-    padding: theme.spacing(1),
-    textalign: "center",
-    color: theme.palette.text.secondary,
-  }));
+   
   function CustomPagination() {
     const apiRef = useGridApiContext();
     const page = useGridSelector(apiRef, gridPageSelector);
@@ -259,20 +169,7 @@ function ProjectReport() {
     );
   }
 
-  const Search = styled("div")(({ theme }) => ({
-    position: "relative",
-    borderRadius: theme.shape.borderRadius,
-    backgroundColor: alpha(theme.palette.common.white, 0.15),
-    "&:hover": {
-      backgroundColor: alpha(theme.palette.common.white, 0.25),
-    },
-    marginLeft: 0,
-    width: "100%",
-    [theme.breakpoints.up("sm")]: {
-      marginLeft: theme.spacing(1),
-      width: "auto",
-    },
-  }));
+    
 
   return (
     <div>
@@ -356,7 +253,7 @@ function ProjectReport() {
 
               { field: "entry_hour", headerName: " Entry Hour", width: 100 },
             ]}
-            rows={characherResults}
+            rows={projectDetailsData}
             components={{ Toolbar: GridToolbar, Pagination: CustomPagination }}
             // components={{Pagination: CustomPagination, }}
             pageSize={6}
