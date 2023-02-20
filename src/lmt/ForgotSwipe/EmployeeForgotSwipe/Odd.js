@@ -160,7 +160,7 @@ export default function ODD({ refresh, combineDates }) {
               }
             }}
           >
-            <Chip label="ODD" className="chip" sx={{ fontSize: "20px" }} />
+            <Chip label="ODD"  sx={{ fontSize: "20px", maxWidth:"120px", position:"relative",left:"130px"  }} />
             <Typography>* IN-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}

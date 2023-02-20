@@ -166,7 +166,7 @@ export default function InTime({ refresh, combineDates }) {
               },
             }}
           >
-            <Chip label="IN-TIME" className="chip" sx={{ fontSize: "20px" }} />
+            <Chip label="IN-TIME"   sx={{ fontSize: "20px", maxWidth:"120px", position:"relative",left:"130px" }} />
             <Typography>* IN-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}

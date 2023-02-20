@@ -156,7 +156,7 @@ export default function Outtime({ refresh, combineDates }) {
               }
             }}
           >
-            <Chip label="OUT-TIME" className="chip" sx={{ fontSize: "20px" }} />
+            <Chip label="OUT-TIME"   sx={{ fontSize: "20px" ,maxWidth:"120px", position:"relative",left:"130px"  }} />
             <Typography> * OUT-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}

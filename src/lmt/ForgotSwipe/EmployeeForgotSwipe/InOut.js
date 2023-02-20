@@ -157,7 +157,7 @@ export default function InOuttime({ refresh,combineDates }) {
               }
             }}
           >
-            <Chip label="IN-OUT TIME" className="chip" sx={{ fontSize: "20px" }} />
+            <Chip label="IN-OUT TIME"  sx={{ fontSize: "20px" , maxWidth:"140px", position:"relative",left:"120px" }} />
             <Typography>* IN-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}
