@@ -132,6 +132,7 @@ function Mangercompofftable({ user }) {
     setLoading(false)
     if (!manager_comments) {
       toast.showError("Please Enter the comment")
+      setLoading(true)
     }
     else {
       const data = {
@@ -152,6 +153,7 @@ function Mangercompofftable({ user }) {
     setLoading(false)
     if (!manager_comments) {
       toast.showError("Please Enter the comment")
+      setLoading(true)
     }
     else {
       const data = {
