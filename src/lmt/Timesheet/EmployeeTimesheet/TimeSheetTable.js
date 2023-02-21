@@ -723,6 +723,7 @@ function TimeSheetTable({ user }) {
   let sum = listlen + len[0];
 
   const handleSendForApproval = () => {
+    setLoading(false);
     formValues.map((data) => {
       data = { ...data, approval_status: "Requested" };
 
@@ -730,6 +731,7 @@ function TimeSheetTable({ user }) {
         leaveService
           .putTimesheet(data.id, data)
           .then((res) => {
+            setLoading(true);
             toast.showSuccess("TimeSheet Sent for Approval !!!!");
             getTimesheet();
           })
@@ -770,6 +772,7 @@ function TimeSheetTable({ user }) {
           .postTimesheet(data)
           .then((res) => {
             getTimesheet();
+            setLoading(true);
             setTimeSheetData(res);
             toast.showSuccess("TimeSheet Saved  Succssfully !!!!");
           })
@@ -1801,9 +1804,8 @@ function TimeSheetTable({ user }) {
           </TableHead>
         </Table>
       </TableContainer>
-      {!loading && (
+      {!loading  && (
         <>
-          {" "}
           <CircularProgress
             disableShrink
             sx={{ position: "relative", left: "800px", top: "10px" }}

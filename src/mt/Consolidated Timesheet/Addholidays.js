@@ -341,12 +341,12 @@ function CustomToolbars()
                 <Chip
                   sx={{
                     fontSize: "20px",
-                    width: "340px",
+                    // width: "340px",
                     fontWeight: "600",
                     backgroundColor: "#20ad96",
                     color: "white",
                   }}
-                  label="Add holidays"
+                  label="Add Holidays"
                   variant="outlined"
                 />
               </Grid>
