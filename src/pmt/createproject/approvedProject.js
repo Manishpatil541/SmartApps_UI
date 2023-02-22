@@ -66,7 +66,7 @@ function ProjectTable() {
             />
             <Table>
                 <TableHead>
-                    <TableRow style={{ backgroundColor: "#e0e0e0", fontWeight: "bold" }}>
+                    <TableRow style={{ backgroundColor: "#57C4BE", fontWeight: "bold" }}>
                         <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project Name</TableCell>
                         <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project ID</TableCell>
                         <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project Scope</TableCell>

@@ -25,6 +25,8 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import { connect } from "react-redux";
 import CircularProgress from '@mui/material/CircularProgress';
+import FormControl from '@mui/material/FormControl'
+import InputLabel from '@mui/material/InputLabel';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -83,7 +85,7 @@ function HalfDay({ refresh, user }) {
   });
   const { getLeaveDetails: refreshLeaveDetails } = useContext(LeaveContext);
 
-  
+
 
   useEffect(() => {
     user &&
@@ -131,7 +133,7 @@ function HalfDay({ refresh, user }) {
       }
     },
     validationSchema: Yup.object({
-      type: Yup.string().required("select type is required"),
+      type: Yup.string().required("Select Type is required"),
       fromDate: Yup.string().required("From Date is required").nullable(true),
       comment: Yup.string().required("Comment is required"),
     }),
@@ -227,8 +229,8 @@ function HalfDay({ refresh, user }) {
   }
   if (user && user.employee_type === "Permanent" && total < 90) {
     filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "")
-  }
-
+  } 
+ 
 
   return (
     <div>
@@ -278,64 +280,66 @@ function HalfDay({ refresh, user }) {
               />
             </Grid>
 
-            <Typography>Select Type</Typography>
-            <Select
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              name="type"
-              label="Select Type"
-              value={formik.values.type}
-              onChange={formik.handleChange}
-              required
-            >
-              {user && filterdLocation.map((name) => (
-                <MenuItem key={name.value} value={name.value}>
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
-            {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
-              {formik.errors.type}</p> : null}
-
-            <Typography>From Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                shouldDisableDate={disableWeekends}
+            <FormControl fullWidth>
+              <InputLabel id="demo-simple-select-label">*Select Type</InputLabel>
+              <Select
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="From Date"
-                name="fromDate"
-                value={formik.values.fromDate}
-                onBlur={formik.handleBlur}
-                onChange={(value) =>
-                  formik.handleChange({
-                    target: { name: "fromDate", value: value },
-                  })
-                }
-
-                renderInput={(params) => (
-                  <TextField size="small" {...params} />
-                )}
+                name="type"
+                label="Select Type"
+                value={formik.values.type}
+                onChange={formik.handleChange}
                 required
-              />
-            </LocalizationProvider>
-            {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
-              {formik.errors.fromDate}</p> : null}
+              >
+                {user && filterdLocation.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+              </FormControl>
+              {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
+                {formik.errors.type}</p> : null}
 
-            <Typography>Comment</Typography>
-            <TextareaAutosize
-              label="Hardware Requirement"
-              aria-label="minimum height"
-              minRows={3}
-              name="comment"
-              value={formik.values.comment}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-            />
-            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
-              {formik.errors.comment}</p> : null}
+
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  shouldDisableDate={disableWeekends}
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="* From Date"
+                  name="fromDate"
+                  value={formik.values.fromDate}
+                  onBlur={formik.handleBlur}
+                  onChange={(value) =>
+                    formik.handleChange({
+                      target: { name: "fromDate", value: value },
+                    })
+                  }
+
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
+                  required
+                />
+              </LocalizationProvider>
+              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
+                {formik.errors.fromDate}</p> : null}
+
+
+              <TextareaAutosize
+                placeholder="* Comment"
+                aria-label="minimum height"
+                minRows={3}
+                name="comment"
+                value={formik.values.comment}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+                {formik.errors.comment}</p> : null}
           </Box>
 
           <Button
@@ -379,4 +383,4 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default connect(mapStateToProps)(HalfDay);
+export  default connect(mapStateToProps)(HalfDay);

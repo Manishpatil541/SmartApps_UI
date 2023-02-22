@@ -136,7 +136,7 @@ function ProjectApproval() {
                   fontWeight: 600,
                 },
               }}
-              style={{ backgroundColor: "#e0e0e0" }}
+              style={{ backgroundColor: "#57C4BE" }}
             >
               <TableCell sx={{ fontSize: "14px" }}>Project Name</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Project ID</TableCell>

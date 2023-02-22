@@ -120,10 +120,15 @@ function ManagerLeaveApproval({ user }) {
 
   const postManagercompoffcommentApprove = id => {
     setLoading(false)
-    const data = {
-      manager_comment: manager_comments
-    };
-
+    if (!manager_comments) {
+      toast.showError("Please Enter the comment")
+      setLoading(true)
+    }
+    else {
+      const data = {
+        manager_comment: manager_comments
+      };
+    }
     compoffservice
       .patchManagercompoffcommentAvali(id, data, "approve_availed_compoff")
       .then(_ => {
@@ -137,9 +142,15 @@ function ManagerLeaveApproval({ user }) {
 
   const postManagercompoffcommentReject = id => {
     setLoading(false)
-    const data = {
-      manager_comment: manager_comments
-    };
+    if (!manager_comments) {
+      toast.showError("Please Enter the comment")
+      setLoading(true)
+    }
+    else {
+      const data = {
+        manager_comment: manager_comments
+      };
+    }
 
     compoffservice
       .patchManagercompoffcommentAvali(id, data, "reject_availed_compoff")

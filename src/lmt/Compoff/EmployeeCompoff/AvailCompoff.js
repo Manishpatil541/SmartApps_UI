@@ -5,6 +5,7 @@ import LeaveService from "../../holidays/holidayservice";
 import { Toast } from "primereact/toast";
 import { ToastContext } from "../../../providers/ToastProvider";
 // import CloseIcon from "@mui/icons-material";
+import InputLabel from '@mui/material/InputLabel';
 import {
   IconButton,
   Card,
@@ -36,6 +37,7 @@ import moment from "moment";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import CircularProgress from '@mui/material/CircularProgress';
+import FormControl from '@mui/material/FormControl'
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -148,7 +150,7 @@ export default function Availcompoff({ refreshTableData }) {
       }
     },
     validationSchema: Yup.object({
-      type: Yup.string().required("select type is required"),
+      type: Yup.string().required("Select Type is required"),
       from_date: Yup.string().required("From Date is required").nullable(true),
       to_date: Yup.string().required("To Date is required").nullable(true),
       comments: Yup.string().required("Comment is required"),
@@ -320,13 +322,14 @@ export default function Availcompoff({ refreshTableData }) {
                 }}
               />
 
-              <Typography>Select Type</Typography>
+              <FormControl fullWidth> 
+              <InputLabel id="demo-simple-select-label">* Select Type</InputLabel>
               <Select
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
                 name="type"
-                label="Select Type"
+                label="* Select Type"
                 value={formik.values.type}
                 onChange={formik.handleChange}
                 required
@@ -336,18 +339,19 @@ export default function Availcompoff({ refreshTableData }) {
                     <MenuItem value={name.value}>{name.display_name}</MenuItem>
                   ))}
               </Select>
+              </FormControl>
               {formik.touched.type && formik.errors.type ? (
                 <p style={{ color: "red" }}>{formik.errors.type}</p>
               ) : null}
 
-              <Typography>From Date</Typography>
+
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
                   shouldDisableDate={disableWeekends}
                   variant="outlined"
                   size="small"
-                  label="From Date"
+                  label="* From Date"
                   value={formik.values.from_date}
                   onBlur={formik.handleBlur}
                   onChange={(value) =>
@@ -364,14 +368,14 @@ export default function Availcompoff({ refreshTableData }) {
               {formik.touched.from_date && formik.errors.from_date ? (
                 <p style={{ color: "red" }}>{formik.errors.from_date}</p>
               ) : null}
-              <Typography>To Date</Typography>
+
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
                   shouldDisableDate={disableWeekends}
                   variant="outlined"
                   size="small"
-                  label="To Date"
+                  label="* To Date"
                   onBlur={formik.handleBlur}
                   value={formik.values.to_date}
                   onChange={(value) =>
@@ -390,8 +394,9 @@ export default function Availcompoff({ refreshTableData }) {
                 <p style={{ color: "red" }}>{formik.errors.to_date}</p>
               ) : null}
 
-              <Typography>Comment</Typography>
+
               <TextareaAutosize
+                placeholder="* Comment"
                 minRows={3}
                 style={{ width: "96%" }}
                 variant="outlined"

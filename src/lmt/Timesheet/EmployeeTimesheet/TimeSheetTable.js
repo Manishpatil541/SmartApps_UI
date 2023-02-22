@@ -409,8 +409,8 @@ function TimeSheetTable({ user }) {
         ) {
           mondayColor = "#64ffda";
           disabledate1 = true
-        } 
-         if (
+        }
+        if (
           Leavedetail.leave == "Halfday_Leave" &&
           dayName === "Monday" &&
           Leavedetail.leave_status === "Approved" &&
@@ -431,7 +431,7 @@ function TimeSheetTable({ user }) {
       }
     });
   }
-  
+
   {
     newData.map((Leavedetail) => {
       var days = [
@@ -445,7 +445,7 @@ function TimeSheetTable({ user }) {
       ];
       var d = new Date(Leavedetail.from_date);
       var dayName = days[d.getDay()];
-      
+
       if (
         dayName === "Tuesday" &&
         Leavedetail.leave === "Fullday_Leave" &&
@@ -540,7 +540,7 @@ function TimeSheetTable({ user }) {
         Leavedetail.level1_compoffc_status === "Requested" &&
         Leavedetail.from_date === wednesdayDt &&
         dayName === "Wednesday"
-        
+
       ) {
         wednesdayColor = "#f48fb1";
         disabledate3 = true
@@ -551,8 +551,8 @@ function TimeSheetTable({ user }) {
       ) {
         wednesdayColor = "#64ffda";
         disabledate3 = true
-      } 
-       if (
+      }
+      if (
         Leavedetail.leave == "Halfday_Leave" &&
         dayName === "Wednesday" &&
         Leavedetail.leave_status === "Approved" &&
@@ -619,7 +619,7 @@ function TimeSheetTable({ user }) {
       ) {
         thursdayColor = "#64ffda";
         disabledate4 = true
-      } 
+      }
       if (
         Leavedetail.leave == "Halfday_Leave" &&
         dayName === "Thursday" &&
@@ -689,8 +689,8 @@ function TimeSheetTable({ user }) {
       ) {
         fridayColor = "#64ffda";
         disabledate5 = true
-      }  
-       if (
+      }
+      if (
         Leavedetail.leave == "Halfday_Leave" &&
         dayName === "Friday" &&
         Leavedetail.leave_status === "Approved" &&
@@ -1234,14 +1234,18 @@ function TimeSheetTable({ user }) {
                       <TextField
                         // label=" Hrs "
                         placeholder="0"
+
                         inputProps={
+
                           lent > 0
                             ? { style: { color: "green" } }
                             : { style: { color: "red" } }
+
+
                         }
                         size="small"
                         disabled={
-                          disabledate1 ? true : ""  || mondayDt > currDate
+                          disabledate1 ? true : "" || mondayDt > currDate
                         }
                         sx={{
                           width: "50px",
@@ -1263,11 +1267,12 @@ function TimeSheetTable({ user }) {
                             index,
                             mondayDt
                           )
+                    
                         }
                       />
                       <TextField
                         disabled={
-                          disabledate1  ? true : "" || mondayDt > currDate
+                          disabledate1 ? true : "" || mondayDt > currDate
                         }
                         multiline
                         maxRows={2}
@@ -1298,7 +1303,7 @@ function TimeSheetTable({ user }) {
                       <TextField
                         size="small"
                         disabled={
-                          disabledate2  ? true : "" || tuesdayDt > currDate
+                          disabledate2 ? true : "" || tuesdayDt > currDate
                         }
                         // label="hrs"
                         placeholder="0"
@@ -1330,7 +1335,7 @@ function TimeSheetTable({ user }) {
                       />
                       <TextField
                         disabled={
-                          disabledate2  ? true : "" || tuesdayDt > currDate
+                          disabledate2 ? true : "" || tuesdayDt > currDate
                         }
                         multiline
                         maxRows={2}
@@ -1368,7 +1373,7 @@ function TimeSheetTable({ user }) {
                             : { style: { color: "red" } }
                         }
                         disabled={
-                          disabledate3 ? true  : ""  || wednesdayDt > currDate
+                          disabledate3 ? true : "" || wednesdayDt > currDate
                         }
                         value={
                           getDataOrNull(
@@ -1395,7 +1400,7 @@ function TimeSheetTable({ user }) {
                         multiline
                         maxRows={2}
                         disabled={
-                          disabledate3 ? true  : ""  || wednesdayDt > currDate
+                          disabledate3 ? true : "" || wednesdayDt > currDate
                         }
                         value={
                           getDataOrNull(
@@ -1440,7 +1445,7 @@ function TimeSheetTable({ user }) {
                         }
                         size="small"
                         disabled={
-                          disabledate4 ? true : ""  || thursdayDt > currDate
+                          disabledate4 ? true : "" || thursdayDt > currDate
                         }
                         // label="hrs"
                         placeholder="0"
@@ -1458,7 +1463,7 @@ function TimeSheetTable({ user }) {
                         multiline
                         maxRows={2}
                         disabled={
-                          disabledate4 ? true : ""  || thursdayDt > currDate
+                          disabledate4 ? true : "" || thursdayDt > currDate
                         }
                         value={
                           getDataOrNull(
@@ -1487,7 +1492,7 @@ function TimeSheetTable({ user }) {
                       <TextField
                         size="small"
                         disabled={
-                          disabledate5 ? true : ""  || fridayDt > currDate
+                          disabledate5 ? true : "" || fridayDt > currDate
                         }
                         // label="hrs"
                         placeholder="0"
@@ -1521,7 +1526,7 @@ function TimeSheetTable({ user }) {
                         multiline
                         maxRows={2}
                         disabled={
-                          disabledate5 ? true : ""  || fridayDt > currDate
+                          disabledate5 ? true : "" || fridayDt > currDate
                         }
                         value={
                           getDataOrNull(

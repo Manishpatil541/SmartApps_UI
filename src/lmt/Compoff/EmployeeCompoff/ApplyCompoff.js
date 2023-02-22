@@ -83,7 +83,7 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
     getList();
   }, []);
 
-  
+
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -154,7 +154,7 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
   });
 
   const onSubmitHandle = () => {
-   formik.handleSubmit()
+    formik.handleSubmit()
 
   };
 
@@ -174,8 +174,8 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
           width: "190px",
           backgroundColor: "#57C4BE",
           color: "white",
-          position:"relative",
-          left:"40px"
+          position: "relative",
+          left: "40px"
 
         }}
         startIcon={<AddBoxIcon />}
@@ -214,14 +214,14 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
               }}
             />
 
-            <Typography>From Date</Typography>
+
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 shouldDisableDate={disableWeekdays}
                 variant="outlined"
                 size="small"
-                label="From Date"
+                label="* From Date"
                 value={formik.values.fromDate}
                 onBlur={formik.handleBlur}
                 onChange={(value) =>
@@ -235,14 +235,14 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
             </LocalizationProvider>
             {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
               {formik.errors.fromDate}</p> : null}
-            <Typography>To Date</Typography>
+
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
                 shouldDisableDate={disableWeekdays}
                 variant="outlined"
                 size="small"
-                label="TO Date"
+                label="* TO Date"
                 value={formik.values.toDate}
                 onBlur={formik.handleBlur}
                 onChange={(value) =>
@@ -256,9 +256,9 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
             </LocalizationProvider>
             {formik.touched.toDate && formik.errors.toDate ? <p style={{ color: "red" }}>
               {formik.errors.toDate}</p> : null}
-            <Typography>Comment</Typography>
+
             <TextareaAutosize
-              label="Comment"
+              placeholder="* Comment"
               aria-label="minimum height"
               minRows={3}
               name="comment"
@@ -290,9 +290,9 @@ function Compoffapply({ compOffDetails, refreshTableData, user }) {
             >
               Cancel
             </Button>
-            
+
           </DialogActions>
-          {!loading && <>  <CircularProgress disableShrink sx={{ position: "relative", left: "270px", bottom: "30px" }} /><p style={{ position: "relative", left: "260px",bottom: "30px" }} >Loading ...</p>  </>}
+          {!loading && <>  <CircularProgress disableShrink sx={{ position: "relative", left: "270px", bottom: "30px" }} /><p style={{ position: "relative", left: "260px", bottom: "30px" }} >Loading ...</p>  </>}
 
         </Card>
       </BootstrapDialog>

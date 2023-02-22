@@ -42,7 +42,7 @@ function RejectedProjects() {
 
             <Table>
                 <TableHead>
-                    <TableRow style={{ backgroundColor: "#e0e0e0", fontWeight: "bold" }}>
+                    <TableRow style={{ backgroundColor: "#57C4BE", fontWeight: "bold" }}>
                         <TableCell sx={{ fontWeight: "600" }}>Project Name</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Project ID</TableCell>
                         <TableCell sx={{ fontWeight: "600" }}>Project Scope</TableCell>

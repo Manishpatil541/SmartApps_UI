@@ -166,8 +166,8 @@ export default function InTime({ refresh, combineDates }) {
               },
             }}
           >
-            <Chip label="IN-TIME" className="chip" sx={{ fontSize: "20px" }} />
-            <Typography>IN-TIME</Typography>
+            <Chip label="IN-TIME"   sx={{ fontSize: "20px", maxWidth:"120px", position:"relative",left:"130px" }} />
+            <Typography>* IN-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -183,7 +183,7 @@ export default function InTime({ refresh, combineDates }) {
             {formik.touched.intime && formik.errors.intime ? (
               <p style={{ color: "red" }}>{formik.errors.intime}</p>
             ) : null}
-            <Typography>COMMENT</Typography>
+            <Typography>* COMMENT</Typography>
             <TextareaAutosize
               minRows={3}
               style={{ width: "96%" }}
