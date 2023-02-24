@@ -20,16 +20,13 @@ import Box from "@mui/material/Box";
 import Newjoinees from "./newjoinees";
 import imgs from "../assets/7.JPG";
 import people from './data'
-import { Chip } from "@mui/material";
+import { Chip, Tooltip } from "@mui/material";
 import FrontpageService from "./frontpageservice";
 import Carousel, { CarouselItem } from "./carousel";
-import img1 from '../assets/8.JPG'
-import img2 from '../assets/11.jpg'
-import img3 from '../assets/21.JPG'
-import img4 from '../assets/31.jpg'
-import img5 from '../assets/41.jpg'
-import img6 from '../assets/51.JPG'
-import img7 from '../assets/61.jpg'
+import logo1 from '../assets/logo.png'
+import electronics from '../assets/electronics.png'
+import SwipeableTextMobileStepper from "./FrontpageCarousel";
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
@@ -67,7 +64,7 @@ function Header({ logout, isAuthenticated, user }) {
   }, []);
 
   let userRole = user ? user.role : "";
-
+  let userAvatar = user ? user.avatar : "";
   let items;
   if (
     userRole === "CEO" ||
@@ -106,7 +103,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-           
+
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -146,7 +143,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-          
+
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -177,7 +174,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-         
+
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -211,142 +208,35 @@ function Header({ logout, isAuthenticated, user }) {
   );
 
   return (
-    <div style={{ width: "100%" }} className="nav-bar">
-      <Menubar model={items} start={start} />
-      <Grid
-        container
-        direction="row"
-        justifyContent="center"
-        alignItems="center"
-      >
-        <div className="page">
-          {/* <img className="slides" src={imgs1} width="1500px" height="500px" /> */}
-          <img className="slides" src={imgs} width="1500px" height="500px" />
+    <div style={{ width: "100%" }} >
+      {/* <Menubar model={items} start={start} /> */}
+      <div className="main-nav">
+        <ul>
+          <li><img src={logo1} height="40" className="d-inline-block align-center" alt="SE_logo" /></li>
+        </ul>
+        <ul style={{ position: "relative", left: "140px" }}>
+
+          <li><a onClick={() => navigate("/crm/")} style={{ color: "black" }} className="dropbtn">Customer Realtionship Management System</a></li>
+          <li><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
+          <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
+          <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
+
+        </ul>
+        <Tooltip title="Logout">
+          <img src={userAvatar} onClick={() => logout()} style={{ position: "relative", left: "200px", bottom: "10px", cursor: "pointer", height:"50px" ,width:"120px"  }} />
+        </Tooltip>
+      </div>
+      <SwipeableTextMobileStepper />
+
+      <div class="containers" style={{ position: "relative", left: "360px", top: "20px", opacity: 1 }}>
+        <div class="box box2" style={{ backgroundImage: `url(${electronics})` }}>
+          <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Welcome to Smart Enovations</b></p>
+            <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Smart Enovations is an ISO 9001:2015 certified engineering solutions and services organisation working in the <br />
+            field of product design and validation and information technology. The organisation is founded by the  <br />
+            technocrats having considerable experience in design and development of components and systems for various  <br />
+            high tech applications. </b></p>
+
         </div>
-      </Grid>
-      <Box
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          "& > :not(style)": {
-            m: 2,
-            width: 400,
-            height: 268,
-          },
-        }}
-      >
-        <Paper sx={{ overflowY: "scroll" }}>
-          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
-            Birthday
-          </h3>
-          <div>
-            {birthdaydate.length === 0 && (
-              <p
-                style={{
-                  textAlign: "center",
-                  color: "red",
-                  fontSize: "20px",
-                  marginTop: "30px",
-                }}
-              >
-                No Birthday Dates For Today
-              </p>
-            )}
-            {birthdaydate.map((birday) => {
-              return (
-                <>
-                  <div class="flip-card">
-                    <div class="flip-card-inner">
-                      <div class="flip-card-front">
-                        <img
-                          src={birday.avatar}
-                          alt="Not Found"
-                          width="100px"
-                          height="100px"
-                        />
-                        <p>{birday.username}</p>
-                      </div>
-                      <div class="flip-card-back">
-                        <p>
-                          I hope your special day will bring you lots of
-                          happiness, love, and fun. You deserve them a lot.
-                          Enjoy!
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <hr />
-                </>
-              );
-            })}
-          </div>
-        </Paper>
-        <Paper sx={{ overflowY: "scroll"}}>
-          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
-            New Joinees{" "}
-          </h3>
-          <Newjoinees />
-        </Paper>
-        <Paper sx={{ overflowY: "scroll", backgroundColor: "#eeeeee" }}>
-          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
-            Work Anniversary Wishes{" "}
-          </h3>
-          <Grid
-            containerdirection="row"
-            justifyContent="center"
-            alignItems="center"
-          >
-            {anniversary.map((person, index) => (
-              <>
-                <marquee
-                  direction="up"
-                  ref={marqueeRef}
-                  onMouseEnter={handleMouseEnter}
-                  onMouseLeave={handleMouseLeave}
-                  scrollamount="2"
-                >
-                  <p style={{ textAlign: "center" }}>
-                    {" "}
-                    <b>{person.username} </b> have made this year an absolute
-                    success with your hard work and dedication. Thank you!
-                    &#127775;{" "}
-                  </p>
-                  <p style={{ textAlign: "center" }}>___________________</p>
-                </marquee>
-              </>
-            ))}
-          </Grid>
-        </Paper>
-      </Box>
-      <Grid
-        container
-        direction="row"
-        justifyContent="center"
-        alignItems="center"
-      >
-        <Chip
-          sx={{
-            fontSize: "20px",
-            width: "340px",
-            fontWeight: "600",
-            backgroundColor: "#64B7E9",
-            color: "black",
-          }}
-          label="Company Events"
-          variant="outlined"
-        />
-      </Grid>
-      <div >
-        <Carousel>
-        <CarouselItem><img src={img1} width='400px' style={{position:'relative',top:"20px",right:'60px'}}/>
-        <img src={img2} width='400px'height='280px' style={{position:'relative',top:"37px",left:'20px'}}/>
-        <img src={img3} width='400px'height='240px' style={{position:'relative',top:"23px",left:'100px'}}/></CarouselItem>
-        <CarouselItem><img src={img4} width='400px' height='250px' style={{position:'relative',top:"35px",right:'60px'}}/>
-        <img src={img5} width='400px' height='250px' style={{position:'relative',top:"35px",left:'30px'}}/>
-        <img src={img7} width='400px' height='250px' style={{position:'relative',top:"35px",left:'125px'}}/></CarouselItem>
-        {/* <CarouselItem>Item </CarouselItem> */}
-        </Carousel>
       </div>
     </div>
   );

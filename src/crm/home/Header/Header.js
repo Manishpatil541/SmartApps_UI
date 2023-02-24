@@ -221,7 +221,8 @@ function Header({ logout, isAuthenticated, user }) {
 
   return (
     <div className="nav-bar">
-      <Menubar model={items} start={start} end={isAuthenticated && end} />
+      {/* <Menubar model={items} start={start} end={isAuthenticated && end} /> */}
+      <Menubar model={items} start={start} />
       <NotificationPanel
         show={showNotification}
         onClose={() => setShowNotification(false)}

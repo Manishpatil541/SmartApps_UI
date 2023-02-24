@@ -8,6 +8,7 @@ import { Provider } from "react-redux";
 import React, { useState, useEffect, useCallback } from "react";
 
 import "bootstrap/dist/css/bootstrap.min.css";
+ 
 import "./App.css";
 import "./index.css";
 
@@ -117,7 +118,7 @@ function App({ user }) {
       </ToastProvider>
       {/* </Provider> */}
 
-     
+
     </>
   );
 }
