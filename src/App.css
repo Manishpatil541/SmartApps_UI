@@ -624,6 +624,11 @@ table22 tr::before {
   overflow: visible;
   background-color: #fff;
 }
+.main-nav ul li:hover{
+  
+  transform: scale(1.1); 
+  cursor: pointer;
+}
 .main-nav ul.float-right {
   float: right;
 }
@@ -722,3 +727,93 @@ justify-content: space-between;
   background-position: bottom;
 }
  
+
+.main-navLMT {
+  background-color: #f5f5f5;
+  display: block;
+  height: fit-content;
+  width: 100%;
+  position: fixed;
+  z-index: 110;
+  padding: 10px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+.main-navLMT ul {
+  display: inline-block;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  /* background-color: #fff; */
+}
+.main-navLMT ul li:hover{
+  
+  transform: scale(1.1); 
+  cursor: pointer;
+}
+.main-navLMT ul.float-right {
+  float: right;
+}
+.main-navLMT li {
+  float: left;
+}
+.main-navLMT li button,
+.main-navLMT li i {
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+  color: #f25116;
+}
+.main-navLMT li button:hover,
+.main-navLMT li i:hover {
+  transform: scale(1.1);
+}
+.main-navLMT li.search-container {
+  height: 37;
+}
+.main-navLMT li.search-container input[type="text"] {
+  padding-left: 10px;
+  width: 100px;
+  border: solid 2px #034c8c;
+  border-radius: 20px;
+  transition: 0.2s ease-out all;
+}
+ 
+.main-navLMT li a,
+.main-navLMT .dropbtn {
+  display: inline-block;
+  color: black;
+  text-align: center;
+  padding: 10px 12px;
+  text-decoration: none;
+  font-size: 20px;
+}
+.main-navLMT li a:hover,
+.main-navLMT .dropdown:hover .dropbtn {
+  color: white;
+  background-color: #9F9D9C;
+}
+.main-navLMT li.dropdown {
+  display: block;
+}
+.main-navLMT .dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+.main-navLMT .dropdown-content a {
+  color: black;
+  padding: 5px 7px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+.main-navLMT .dropdown:hover .dropdown-content {
+  display: block;
+}
+.main-navLMT .brand-title {
+  background-color: white !important;
+}

@@ -9,7 +9,12 @@ import Header from "../../login/frontPageHeader";
 import { logout } from "../../login/actions/auth";
 import { connect } from "react-redux";
 import PolicyService from "../../mt/policy/policyservice";
-
+import logo1 from "../../assets/logo.png"
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import FormControl from '@mui/material/FormControl';
+import Select, { SelectChangeEvent } from '@mui/material/Select';
+import { Box } from "@mui/material";
 const payslipservice = new PolicyService();
 
 const HeaderLMT = ({ logout, isAuthenticated, user }) => {
@@ -17,7 +22,9 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
   const users = useContext(UserContext);
 
   const [profileDetail, setProfileDetail] = useState({});
+  const [age, setAge] = React.useState(0);
 
+  console.log(age)
   const getProfile = React.useCallback(() => {
     if (user) {
       payslipservice
@@ -443,7 +450,43 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
   );
   return (
     <div>
-      <Menubar model={items} start={start} />
+      {/* <Menubar model={items} start={start} /> */}
+      <div className="main-navLMT">
+
+        <ul>
+          <li><img src={logo1} onClick={() => navigate("/")} height="40" className="d-inline-block align-center" alt="SE_logo" /></li>
+        </ul>
+        <ul style={{ position: "relative", left: "140px" }}>
+
+          <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }} className="dropbtn">Leaves</a></li>
+          <li><a onClick={() => navigate("/lmt/compoff")} style={{ color: "black" }} >Compoff</a></li>
+          <li><a onClick={() => navigate("/lmt/Swipe")} style={{ color: "black" }}>Forgot Swipe</a></li>
+          <li><a onClick={() => navigate("/lmt/timesheet")} style={{ color: "black" }}>TimeSheet</a></li>
+          <li><a onClick={() => navigate("/lmt/holiday")} style={{ color: "black" }}>Holidays</a></li>
+          <li><a onClick={() => navigate("/lmt/empolyeeSearch")} style={{ color: "black" }}>Employee  Search</a></li>
+
+
+          <FormControl sx={{ width: "220px", ml: 6 }} >
+            <InputLabel id="demo-simple-select-label">Employee Reports</InputLabel>
+            <Select
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              name="type"
+              label="Employee Reports"
+              value={age}
+              onChange={(e) => setAge(e.target.value)}
+            >
+
+              <MenuItem value={10} onClick={() => navigate("/lmt/leaveapproval")} > Employee Leaves</MenuItem>
+              <MenuItem value={20} onClick={() => navigate("/lmt/ManagerCompoff")}> Employee compoff </MenuItem>
+              <MenuItem value={30} onClick={() => navigate("/lmt/Employeetimesheet")}> Employee Timesheet</MenuItem>
+              <MenuItem value={40} onClick={() => navigate("/lmt/ManagerForgotSwipe")}> Employee swipe data</MenuItem>
+            </Select>
+          </FormControl>
+
+        </ul>
+      </div>
     </div>
   );
 };

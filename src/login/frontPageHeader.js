@@ -217,11 +217,14 @@ function Header({ logout, isAuthenticated, user }) {
     </>
   );
 
+  let names = birthdaydate.map((data) => {
+    return data.username;
+  })
 
 
   return (
-    <  >
-      {/* <Menubar model={items} start={start} /> */}
+    <>
+ 
       <div className="main-nav">
         <ul>
           <li><img src={logo1} height="40" className="d-inline-block align-center" alt="SE_logo" /></li>
@@ -256,6 +259,8 @@ function Header({ logout, isAuthenticated, user }) {
           textAlign: "center",
           backgroundColor: "rgb(242 81 22)",
           color: "white",
+          marginLeft:"20px",
+          marginRight:"20px"
         }}
       >
         Meet Our Team
@@ -359,6 +364,8 @@ function Header({ logout, isAuthenticated, user }) {
           textAlign: "center",
           backgroundColor: "rgb(242 81 22)",
           color: "white",
+          marginLeft:"20px",
+          marginRight:"20px"
         }}
       >
         Our Success Stories
@@ -384,42 +391,34 @@ function Header({ logout, isAuthenticated, user }) {
 
       </Grid>
 
+      {/* {names.map((name, i) => {
+        return (<>
 
-      <Box
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          "& > :not(style)": {
-            m: 2,
-            width: 400,
-            height: 300,
-          },
-        }}
-      >
-        <Card>
-          {birthdaydate.map((birday, i) => {
-            return (
-              <>
-                {i == 0 &&
-                  <marquee width="60%" direction="up"  scrolldelay="500"  >
-                    <p style={{ color: "black" }}>{birday.username}</p>
-                  </marquee>
 
-                }
-                 {i == 1&&
-                  <marquee width="60%" direction="up" height="300px" scrolldelay="500"   >
-                    <p style={{ color: "black" }}>{birday.username}</p>
-                  </marquee>
 
-                }
-              </>
-            );
-          })}
-        </Card>
-      </Box>
+
+          <marquee direction="right"     >
+
+            
+            <span style={{ color: "black" }}>{` Happy Birthday ${name} `} </span>
+          </marquee>
+
+
+
+
+        </>
+
+
+        )
+      })} */}
+      <marquee direction="up">
+        {names.length > 0 && <span style={{ color: "black" }}>{` Happy Birthday  To ${names[0]} `} </span>}<br />
+        {names.length > 0 && <span style={{ color: "black" }}>{` Happy Birthday  To ${names[1]} `} </span>}<br />
+        {names.length > 0 && <span style={{ color: "black" }}>{` Happy Birthday  To ${names[2]} `} </span>}
+      </marquee>
+
       <div style={{ border: "1px solid black", backgroundColor: "rgb(3,76,140)", marginTop: "20px" }}>
-        <p style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>Designed and Developed  by Smart Enovations   ©  {dates}</p>
+        <p style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>Designed and Developed by<span style={{color:"rgb(242, 81, 22)" ,position:"relative",left:"8px"}}>Smart Enovations</span> <span style={{ position:"relative",left:"14px"}}>| ©  {dates}</span>     </p>
       </div>
 
     </ >

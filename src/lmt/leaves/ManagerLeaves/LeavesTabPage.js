@@ -62,7 +62,7 @@ export default function Leaveapproval() {
   };
 
   return (
-    <Box sx={{ width: "100%" }}>
+    <Box sx={{ width: "100%",position:"relative",top:"120px" }}>
       <Box
         sx={{
           borderBottom: 1,
@@ -70,6 +70,7 @@ export default function Leaveapproval() {
           display: "flex",
           justifyContent: "center",
           alignItems: "center"
+          
         }}
         // className="tab"
       >
