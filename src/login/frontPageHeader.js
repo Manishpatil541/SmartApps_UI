@@ -214,15 +214,6 @@ function Header({ logout, isAuthenticated, user }) {
     </>
   );
 
-  // const bday = (birthdaydate) => birthdaydate.map(item => {
-  //   let day
-  //   day.join(item.username)
-  //   return day
-  // })
-
-  // console.log(bday(birthdaydate))
-  // console.log('birthdaydate',birthdaydate)
-
   return (
     <div style={{ width: "100%" }} className="nav-bar">
       <Menubar model={items} start={start} />
