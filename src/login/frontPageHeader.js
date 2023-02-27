@@ -20,13 +20,21 @@ import Box from "@mui/material/Box";
 import Newjoinees from "./newjoinees";
 import imgs from "../assets/7.JPG";
 import people from './data'
-import { Chip, Tooltip } from "@mui/material";
+import { Chip, Tooltip, Card } from "@mui/material";
 import FrontpageService from "./frontpageservice";
 import Carousel, { CarouselItem } from "./carousel";
 import logo1 from '../assets/logo.png'
 import electronics from '../assets/electronics.png'
 import SwipeableTextMobileStepper from "./FrontpageCarousel";
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import Bonde_Sir from "../assets/Bonde_Sir.jpg";
+import Ravi from "../assets/Ravi.jpg";
+import Reddy from "../assets/reddy.jpg";
+import silicon from "../assets/silicon_review.jpg";
+import insight from "../assets/innsight.jpg";
+import content from "../assets/contents(2).jpg";
+import { DateRangeSharp } from "@mui/icons-material";
+
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
@@ -36,6 +44,11 @@ function Header({ logout, isAuthenticated, user }) {
   const [index1, setIndex] = React.useState(0);
   const [anniversary, setAnniversary] = useState([]);
   const [isHovered, setIsHovered] = useState(false);
+  const [newJoinee, setNewJoinee] = useState([])
+
+  let dates = new Date()
+  dates = dates.getFullYear();
+
   const marqueeRef = useRef(null);
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -103,7 +116,6 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -143,7 +155,6 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -174,7 +185,6 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -207,8 +217,10 @@ function Header({ logout, isAuthenticated, user }) {
     </>
   );
 
+
+
   return (
-    <div style={{ width: "100%" }} >
+    <  >
       {/* <Menubar model={items} start={start} /> */}
       <div className="main-nav">
         <ul>
@@ -223,7 +235,7 @@ function Header({ logout, isAuthenticated, user }) {
 
         </ul>
         <Tooltip title="Logout">
-          <img src={userAvatar} onClick={() => logout()} style={{ position: "relative", left: "200px", bottom: "10px", cursor: "pointer", height:"50px" ,width:"120px"  }} />
+          <img src={userAvatar} onClick={() => logout()} style={{ position: "relative", left: "200px", bottom: "10px", cursor: "pointer", height: "50px", width: "120px" }} />
         </Tooltip>
       </div>
       <SwipeableTextMobileStepper />
@@ -231,14 +243,186 @@ function Header({ logout, isAuthenticated, user }) {
       <div class="containers" style={{ position: "relative", left: "360px", top: "20px", opacity: 1 }}>
         <div class="box box2" style={{ backgroundImage: `url(${electronics})` }}>
           <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Welcome to Smart Enovations</b></p>
-            <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Smart Enovations is an ISO 9001:2015 certified engineering solutions and services organisation working in the <br />
+          <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Smart Enovations is an ISO 9001:2015 certified engineering solutions and services organisation working in the <br />
             field of product design and validation and information technology. The organisation is founded by the  <br />
             technocrats having considerable experience in design and development of components and systems for various  <br />
             high tech applications. </b></p>
 
         </div>
       </div>
-    </div>
+      <br /><br />
+      <h2
+        style={{
+          textAlign: "center",
+          backgroundColor: "rgb(242 81 22)",
+          color: "white",
+        }}
+      >
+        Meet Our Team
+      </h2>
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
+        <div>
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img
+                  style={{ borderRadius: "50%" }}
+                  src={Bonde_Sir}
+                  alt="Not Found"
+                  width="200px"
+                  height="200px"
+                />
+                <h3>DR DILIP.H BONDE</h3>
+                <p>DIRECTOR</p>
+              </div>
+              <div class="flip-card-back">
+                <p>
+                  Former Project Director at ISRO. Has over 35 years of
+                  experience in Dept of Space with specialization in the areas
+                  of Aero Structural Design. Co-Founder of Plexion Technologies
+                  and Head of Engineering division of DSQ Software Ltd. He is a
+                  visionary who attributes his success to the teamwork,
+                  entrepreneurial skills and the aptitude to leverage the
+                  opportunities in the industry. Is passionate about innovations
+                  in Engineering.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img
+                  style={{ borderRadius: "50%" }}
+                  src={Ravi}
+                  alt="Not Found"
+                  width="200px"
+                  height="200px"
+                />
+                <h3>MR.RAVI VENU GOPAL</h3>
+                <p>CEO</p>
+              </div>
+              <div class="flip-card-back">
+                <p>
+                  Former Project Director at ISRO. Has over 35 years of
+                  experience in Dept of Space with specialization in the areas
+                  of Aero Structural Design. Co-Founder of Plexion Technologies
+                  and Head of Engineering division of DSQ Software Ltd. He is a
+                  visionary who attributes his success to the teamwork,
+                  entrepreneurial skills and the aptitude to leverage the
+                  opportunities in the industry. Is passionate about innovations
+                  in Engineering.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img
+                  style={{ borderRadius: "50%" }}
+                  src={Reddy}
+                  alt="Not Found"
+                  width="200px"
+                  height="200px"
+                />
+                <h3>DR. C. V. R. REDDY</h3>
+                <p>DIRECTOR</p>
+              </div>
+              <div class="flip-card-back">
+                <p>
+                  Former Project Director at ISRO. Has over 35 years of
+                  experience in Dept of Space with specialization in the areas
+                  of Aero Structural Design. Co-Founder of Plexion Technologies
+                  and Head of Engineering division of DSQ Software Ltd. He is a
+                  visionary who attributes his success to the teamwork,
+                  entrepreneurial skills and the aptitude to leverage the
+                  opportunities in the industry. Is passionate about innovations
+                  in Engineering.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Grid>
+      <h2
+        style={{
+          textAlign: "center",
+          backgroundColor: "rgb(242 81 22)",
+          color: "white",
+        }}
+      >
+        Our Success Stories
+      </h2>
+      <Grid
+        container
+        direction="row"
+        justifyContent="space-evenly"
+        alignItems="center"
+      >
+
+        <a href="https://thesiliconreview.net/2019/profile/harnessing-cutting-edge-innovation-to-deliver-market">
+          <img src={silicon} alt="silicon" height="300px" width="300px" />
+        </a>
+
+        <a href="https://www.insightssuccess.in/ravi-venugopal-gunti-passionate-technocrat/">
+          <img src={insight} alt="innsight" height="300px" width="300px" />
+        </a>
+
+        <a href="http://magazines.insightssuccess.in/The-10-Most-Creative-ceos-To-Watch-in-2019-February2019/#page=33">
+          <img src={content} alt="content" height="300px" width="300px" />
+        </a>
+
+      </Grid>
+
+
+      <Box
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          "& > :not(style)": {
+            m: 2,
+            width: 400,
+            height: 300,
+          },
+        }}
+      >
+        <Card>
+          {birthdaydate.map((birday, i) => {
+            return (
+              <>
+                {i == 0 &&
+                  <marquee width="60%" direction="up"  scrolldelay="500"  >
+                    <p style={{ color: "black" }}>{birday.username}</p>
+                  </marquee>
+
+                }
+                 {i == 1&&
+                  <marquee width="60%" direction="up" height="300px" scrolldelay="500"   >
+                    <p style={{ color: "black" }}>{birday.username}</p>
+                  </marquee>
+
+                }
+              </>
+            );
+          })}
+        </Card>
+      </Box>
+      <div style={{ border: "1px solid black", backgroundColor: "rgb(3,76,140)", marginTop: "20px" }}>
+        <p style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>Designed and Developed  by Smart Enovations   ©  {dates}</p>
+      </div>
+
+    </ >
   );
 }
 
