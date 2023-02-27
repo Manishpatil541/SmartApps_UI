@@ -19,17 +19,23 @@ import Paper from "@mui/material/Paper";
 import Box from "@mui/material/Box";
 import Newjoinees from "./newjoinees";
 import imgs from "../assets/7.JPG";
-import people from './data'
-import { Chip } from "@mui/material";
+import people from "./data";
+import { Card, Chip } from "@mui/material";
 import FrontpageService from "./frontpageservice";
 import Carousel, { CarouselItem } from "./carousel";
-import img1 from '../assets/8.JPG'
-import img2 from '../assets/11.jpg'
-import img3 from '../assets/21.JPG'
-import img4 from '../assets/31.jpg'
-import img5 from '../assets/41.jpg'
-import img6 from '../assets/51.JPG'
-import img7 from '../assets/61.jpg'
+import img1 from "../assets/8.JPG";
+import img2 from "../assets/11.jpg";
+import img3 from "../assets/21.JPG";
+import img4 from "../assets/31.jpg";
+import img5 from "../assets/41.jpg";
+import img6 from "../assets/51.JPG";
+import img7 from "../assets/61.jpg";
+import Bonde_Sir from "../assets/Bonde_Sir.jpg";
+import Ravi from "../assets/Ravi.jpg";
+import Reddy from "../assets/reddy.jpg";
+import silicon from "../assets/silicon_review.jpg";
+import insight from "../assets/innsight.jpg";
+import content from "../assets/contents(2).jpg";
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
@@ -39,6 +45,7 @@ function Header({ logout, isAuthenticated, user }) {
   const [index1, setIndex] = React.useState(0);
   const [anniversary, setAnniversary] = useState([]);
   const [isHovered, setIsHovered] = useState(false);
+  const [newJoinee,setNewJoinee]=useState([])
   const marqueeRef = useRef(null);
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -106,7 +113,6 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-           
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -146,7 +152,6 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-          
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -177,7 +182,6 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-         
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -210,6 +214,15 @@ function Header({ logout, isAuthenticated, user }) {
     </>
   );
 
+  // const bday = (birthdaydate) => birthdaydate.map(item => {
+  //   let day
+  //   day.join(item.username)
+  //   return day
+  // })
+
+  // console.log(bday(birthdaydate))
+  // console.log('birthdaydate',birthdaydate)
+
   return (
     <div style={{ width: "100%" }} className="nav-bar">
       <Menubar model={items} start={start} />
@@ -224,6 +237,141 @@ function Header({ logout, isAuthenticated, user }) {
           <img className="slides" src={imgs} width="1500px" height="500px" />
         </div>
       </Grid>
+      <br />
+
+      <h2
+        style={{
+          textAlign: "center",
+          backgroundColor: "rgb(242 81 22)",
+          color: "white",
+        }}
+      >
+        Meet Our Team
+      </h2>
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
+      >
+        <div>
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img
+                  style={{ borderRadius: "50%" }}
+                  src={Bonde_Sir}
+                  alt="Not Found"
+                  width="200px"
+                  height="200px"
+                />
+                <h3>DR DILIP.H BONDE</h3>
+                <p>DIRECTOR</p>
+              </div>
+              <div class="flip-card-back">
+                <p>
+                  Former Project Director at ISRO. Has over 35 years of
+                  experience in Dept of Space with specialization in the areas
+                  of Aero Structural Design. Co-Founder of Plexion Technologies
+                  and Head of Engineering division of DSQ Software Ltd. He is a
+                  visionary who attributes his success to the teamwork,
+                  entrepreneurial skills and the aptitude to leverage the
+                  opportunities in the industry. Is passionate about innovations
+                  in Engineering.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img
+                  style={{ borderRadius: "50%" }}
+                  src={Ravi}
+                  alt="Not Found"
+                  width="200px"
+                  height="200px"
+                />
+                <h3>MR.RAVI VENU GOPAL</h3>
+                <p>CEO</p>
+              </div>
+              <div class="flip-card-back">
+                <p>
+                  Former Project Director at ISRO. Has over 35 years of
+                  experience in Dept of Space with specialization in the areas
+                  of Aero Structural Design. Co-Founder of Plexion Technologies
+                  and Head of Engineering division of DSQ Software Ltd. He is a
+                  visionary who attributes his success to the teamwork,
+                  entrepreneurial skills and the aptitude to leverage the
+                  opportunities in the industry. Is passionate about innovations
+                  in Engineering.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img
+                  style={{ borderRadius: "50%" }}
+                  src={Reddy}
+                  alt="Not Found"
+                  width="200px"
+                  height="200px"
+                />
+                <h3>DR. C. V. R. REDDY</h3>
+                <p>DIRECTOR</p>
+              </div>
+              <div class="flip-card-back">
+                <p>
+                  Former Project Director at ISRO. Has over 35 years of
+                  experience in Dept of Space with specialization in the areas
+                  of Aero Structural Design. Co-Founder of Plexion Technologies
+                  and Head of Engineering division of DSQ Software Ltd. He is a
+                  visionary who attributes his success to the teamwork,
+                  entrepreneurial skills and the aptitude to leverage the
+                  opportunities in the industry. Is passionate about innovations
+                  in Engineering.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Grid>
+      <h2
+        style={{
+          textAlign: "center",
+          backgroundColor: "rgb(242 81 22)",
+          color: "white",
+        }}
+      >
+        Our Success Stories
+      </h2>
+      <Grid
+        container
+        direction="row"
+        justifyContent="space-evenly"
+        alignItems="center"
+      >
+        {/* <div style={{margin:'25px'}}> */}
+        <a href="https://thesiliconreview.net/2019/profile/harnessing-cutting-edge-innovation-to-deliver-market">
+          <img src={silicon} alt="silicon" height="300px" width="300px" />
+        </a>
+
+        <a href="https://www.insightssuccess.in/ravi-venugopal-gunti-passionate-technocrat/">
+          <img src={insight} alt="innsight" height="300px" width="300px" />
+        </a>
+
+        <a href="http://magazines.insightssuccess.in/The-10-Most-Creative-ceos-To-Watch-in-2019-February2019/#page=33">
+          <img src={content} alt="content" height="300px" width="300px" />
+        </a>
+        {/* </div> */}
+      </Grid>
+
       <Box
         sx={{
           display: "flex",
@@ -232,122 +380,26 @@ function Header({ logout, isAuthenticated, user }) {
           "& > :not(style)": {
             m: 2,
             width: 400,
-            height: 268,
+            height: 300,
           },
         }}
       >
-        <Paper sx={{ overflowY: "scroll" }}>
-          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
-            Birthday
-          </h3>
-          <div>
-            {birthdaydate.length === 0 && (
-              <p
-                style={{
-                  textAlign: "center",
-                  color: "red",
-                  fontSize: "20px",
-                  marginTop: "30px",
-                }}
-              >
-                No Birthday Dates For Today
-              </p>
-            )}
-            {birthdaydate.map((birday) => {
-              return (
-                <>
-                  <div class="flip-card">
-                    <div class="flip-card-inner">
-                      <div class="flip-card-front">
-                        <img
-                          src={birday.avatar}
-                          alt="Not Found"
-                          width="100px"
-                          height="100px"
-                        />
-                        <p>{birday.username}</p>
-                      </div>
-                      <div class="flip-card-back">
-                        <p>
-                          I hope your special day will bring you lots of
-                          happiness, love, and fun. You deserve them a lot.
-                          Enjoy!
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <hr />
-                </>
-              );
-            })}
-          </div>
-        </Paper>
-        <Paper sx={{ overflowY: "scroll"}}>
-          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
-            New Joinees{" "}
-          </h3>
-          <Newjoinees />
-        </Paper>
-        <Paper sx={{ overflowY: "scroll", backgroundColor: "#eeeeee" }}>
-          <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
-            Work Anniversary Wishes{" "}
-          </h3>
-          <Grid
-            containerdirection="row"
-            justifyContent="center"
-            alignItems="center"
-          >
-            {anniversary.map((person, index) => (
+        <Card>
+          {birthdaydate.map((birday, i) => {
+            return (
               <>
-                <marquee
-                  direction="up"
-                  ref={marqueeRef}
-                  onMouseEnter={handleMouseEnter}
-                  onMouseLeave={handleMouseLeave}
-                  scrollamount="2"
-                >
-                  <p style={{ textAlign: "center" }}>
-                    {" "}
-                    <b>{person.username} </b> have made this year an absolute
-                    success with your hard work and dedication. Thank you!
-                    &#127775;{" "}
-                  </p>
-                  <p style={{ textAlign: "center" }}>___________________</p>
-                </marquee>
+                {/* {i%2 == 0 && ( */}
+                  <marquee width="60%" direction="up" height="100px" >
+                    <p style={{ color: "black" }}>{birday.username}</p>
+                  </marquee>
+                {/* )} */}
+               
               </>
-            ))}
-          </Grid>
-        </Paper>
+            );
+          })}
+        </Card>
       </Box>
-      <Grid
-        container
-        direction="row"
-        justifyContent="center"
-        alignItems="center"
-      >
-        <Chip
-          sx={{
-            fontSize: "20px",
-            width: "340px",
-            fontWeight: "600",
-            backgroundColor: "#64B7E9",
-            color: "black",
-          }}
-          label="Company Events"
-          variant="outlined"
-        />
-      </Grid>
-      <div >
-        <Carousel>
-        <CarouselItem><img src={img1} width='400px' style={{position:'relative',top:"20px",right:'60px'}}/>
-        <img src={img2} width='400px'height='280px' style={{position:'relative',top:"37px",left:'20px'}}/>
-        <img src={img3} width='400px'height='240px' style={{position:'relative',top:"23px",left:'100px'}}/></CarouselItem>
-        <CarouselItem><img src={img4} width='400px' height='250px' style={{position:'relative',top:"35px",right:'60px'}}/>
-        <img src={img5} width='400px' height='250px' style={{position:'relative',top:"35px",left:'30px'}}/>
-        <img src={img7} width='400px' height='250px' style={{position:'relative',top:"35px",left:'125px'}}/></CarouselItem>
-        {/* <CarouselItem>Item </CarouselItem> */}
-        </Carousel>
-      </div>
+   
     </div>
   );
 }
