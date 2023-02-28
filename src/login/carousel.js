@@ -1,96 +1,143 @@
-import React, { useEffect, useState } from "react";
-import { useSwipeable } from "react-swipeable";
-import styles from './carousel.module.css'
+import * as React from 'react';
+import { useTheme } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import MobileStepper from '@mui/material/MobileStepper';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import KeyboardArrowLeft from '@mui/icons-material/KeyboardArrowLeft';
+import KeyboardArrowRight from '@mui/icons-material/KeyboardArrowRight';
+import SwipeableViews from 'react-swipeable-views';
+import { autoPlay } from 'react-swipeable-views-utils';
+import img1 from "../assets/8.JPG";
+import img2 from "../assets/11.jpg";
+import img3 from "../assets/21.JPG";
+import img4 from "../assets/31.jpg";
+import img5 from "../assets/41.jpg";
+import img6 from "../assets/Ayudh-pooja-2.jpg";
+import img7 from "../assets/61.jpg";
 
-export const CarouselItem = ({ children, width }) => {
-  return (
-    <div className={styles.carouselitem} style={{ width: width }}>
-      {children}
-    </div>
-  );
-};
+const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
-const Carousel = ({ children }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+const images = [
+  {
+    label: 'Abbi valley Resort',
+    imgPath:img1,
+  },
+  {
+    label: 'Womens Day Celebration in Office',
+    imgPath:img2,
+  },
+  {
+    label: 'God Mahalakshmi',
+    imgPath:img3,
+  },
+  {
+    label: 'Company Outing',
+    imgPath:img4,
+  },
+  {
+    label: 'Company Outing',
+    imgPath:img5,
+  },
+  {
+    label: 'Dussehra & Ayudha Pooja Celebration in office',
+    imgPath:img6,
+  },
+  {
+    label: 'Vara Mahalakshmi pooja in office',
+    imgPath:img7,
+  },
+];
 
-  const updateIndex = (newIndex) => {
-    if (newIndex < 0) {
-      newIndex = React.Children.count(children) - 1;
-    } else if (newIndex >= React.Children.count(children)) {
-      newIndex = 0;
-    }
+function SwipeableTextMobileStepper() {
+  const theme = useTheme();
+  const [activeStep, setActiveStep] = React.useState(0);
+  const maxSteps = images.length;
 
-    setActiveIndex(newIndex);
+  const handleNext = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!paused) {
-        updateIndex(activeIndex + 1);
-      }
-    }, 3000);
+  const handleBack = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  };
 
-    return () => {
-      if (interval) {
-        clearInterval(interval);
-      }
-    };
-  });
-
-  const handlers = useSwipeable({
-    onSwipedLeft: () => updateIndex(activeIndex + 1),
-    onSwipedRight: () => updateIndex(activeIndex - 1)
-  });
+  const handleStepChange = (step) => {
+    setActiveStep(step);
+  };
 
   return (
-    <div
-      {...handlers}
-      className={styles.carousel}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <div
-        className={styles.inner}
-        style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+    <Box sx={{ maxWidth: 400, flexGrow: 1 }}>
+      <Paper
+        square
+        elevation={0}
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          height: 50,
+          pl: 2,
+          bgcolor: 'background.default',
+        }}
       >
-        {React.Children.map(children, (child, index) => {
-          return React.cloneElement(child, { width: "100%" });
-        })}
-      </div>
-      <div className={styles.indicators}>
-        <button
-          onClick={() => {
-            updateIndex(activeIndex - 1);
-          }}
-        >
-          Prev
-        </button>
-        {React.Children.map(children, (child, index) => {
-             
-          return (
-            <button
-              className={`${index === activeIndex ? `${styles.active}` : ""}`}
-              onClick={() => {
-                updateIndex(index);
-              }}
-            >
-              {index + 1}
-            </button>
-          );
-        })}
-        <button
-          onClick={() => {
-            updateIndex(activeIndex + 1);
-          }}
-        >
-          Next
-        </button>
-      </div>
-    </div>
+        <Typography>{images[activeStep].label}</Typography>
+      </Paper>
+      <AutoPlaySwipeableViews
+        axis={theme.direction === 'rtl' ? 'x-reverse' : 'x'}
+        index={activeStep}
+        onChangeIndex={handleStepChange}
+        enableMouseEvents
+      >
+        {images.map((step, index) => (
+          <div key={step.label}>
+            {Math.abs(activeStep - index) <= 2 ? (
+              <Box
+                component="img"
+                sx={{
+                  height: 255,
+                  display: 'block',
+                  maxWidth: 400,
+                  overflow: 'hidden',
+                  width: '100%',
+                }}
+                src={step.imgPath}
+                alt={step.label}
+              />
+            ) : null}
+          </div>
+        ))}
+      </AutoPlaySwipeableViews>
+      {/* <MobileStepper
+        steps={maxSteps}
+        position="static"
+        activeStep={activeStep}
+        nextButton={
+          <Button
+            size="small"
+            onClick={handleNext}
+            disabled={activeStep === maxSteps - 1}
+          >
+            Next
+            {theme.direction === 'rtl' ? (
+              <KeyboardArrowLeft />
+            ) : (
+              <KeyboardArrowRight />
+            )}
+          </Button>
+        }
+        backButton={
+          <Button size="small" onClick={handleBack} disabled={activeStep === 0}>
+            {theme.direction === 'rtl' ? (
+              <KeyboardArrowRight />
+            ) : (
+              <KeyboardArrowLeft />
+            )}
+            Back
+          </Button>
+        }
+      /> */}
+    </Box>
   );
-};
+}
 
-export default Carousel;
-
-
+export default SwipeableTextMobileStepper;

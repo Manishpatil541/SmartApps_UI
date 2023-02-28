@@ -33,6 +33,10 @@ export default class PolicyService {
     return axios.delete(`/api/policy/${id}/`)
   }
 
+  getNewEmployees = (params) => {
+    return axios.get(`${params}`).then((res) => res.data);
+  };
+
 
 
 }

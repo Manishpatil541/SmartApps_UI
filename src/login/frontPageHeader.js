@@ -13,13 +13,30 @@ import FrontpageService from "./frontpageservice";
 import logo1 from '../assets/logo.png'
 import electronics from '../assets/electronics.png'
 import SwipeableTextMobileStepper from "./FrontpageCarousel";
+import Carousel, { CarouselItem } from "./carousel";
 import Bonde_Sir from "../assets/Bonde_Sir.jpg";
 import Ravi from "../assets/Ravi.jpg";
 import Reddy from "../assets/reddy.jpg";
 import silicon from "../assets/silicon_review.jpg";
 import insight from "../assets/innsight.jpg";
 import content from "../assets/contents(2).jpg";
-
+import { useTheme } from "@mui/material/styles";
+import MobileStepper from "@mui/material/MobileStepper";
+import Typography from "@mui/material/Typography";
+import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
+import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
+import SwipeableViews from "react-swipeable-views";
+import { autoPlay } from "react-swipeable-views-utils";
+ import CardContent from "@mui/material/CardContent";
+import CardMedia from "@mui/material/CardMedia";
+import IconButton from "@mui/material/IconButton";
+import SkipPreviousIcon from "@mui/icons-material/SkipPrevious";
+import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import SkipNextIcon from "@mui/icons-material/SkipNext";
+import { Box, Card } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import Paper from "@mui/material/Paper"
+import SwipeableTextMobileSteppers from "./carousel";
 
 
 const policyservice = new PolicyService();
@@ -41,6 +58,8 @@ function Header({ logout, isAuthenticated, user }) {
     marqueeRef.current.stop();
   };
 
+   
+ 
   const handleMouseLeave = () => {
     setIsHovered(false);
     marqueeRef.current.start();
@@ -62,6 +81,17 @@ function Header({ logout, isAuthenticated, user }) {
     getList();
   }, []);
 
+  const getNewJoinee = () => {
+    policyservice
+      .getNewEmployees(`/api/new_hires/`)
+      .then((res) => setNewJoinee(res))
+      .catch((err) => console.log(err));
+  };
+
+  useEffect(() => {
+    getNewJoinee();
+  }, []);
+
   let userRole = user ? user.role : "";
   let userAvatar = user ? user.avatar : "";
   
@@ -80,7 +110,7 @@ function Header({ logout, isAuthenticated, user }) {
             userRole === "Admin" ||
             userRole === "HR Admin" ||
             userRole === "Finance" ||
-            userRole === "Program Manager" ? (<> <li><a onClick={() => navigate("/crm/")} style={{ color: "black" }} className="dropbtn">Customer Realtionship Management System</a></li>
+            userRole === "Program Manager" ? (<> <li><a    onClick={() => navigate("/crm/")} style={{ color: "black" }} className="dropbtn">Customer Realtionship Management System</a></li>
               <li><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
               <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
               <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
@@ -223,6 +253,7 @@ function Header({ logout, isAuthenticated, user }) {
           </div>
         </div>
       </Grid>
+
       <h2
         style={{
           textAlign: "center",
@@ -240,7 +271,7 @@ function Header({ logout, isAuthenticated, user }) {
         justifyContent="space-evenly"
         alignItems="center"
       >
-
+        {/* <div style={{margin:'25px'}}>  */}
         <a href="https://thesiliconreview.net/2019/profile/harnessing-cutting-edge-innovation-to-deliver-market">
           <img src={silicon} alt="silicon" height="300px" width="300px" />
         </a>
@@ -254,12 +285,136 @@ function Header({ logout, isAuthenticated, user }) {
         </a>
 
       </Grid>
+      <br />
 
-      <div style={{ border: "1px solid black", backgroundColor: "rgb(3,76,140)", marginTop: "20px" }}>
-        <p style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>Designed and Developed by<span style={{ color: "rgb(242, 81, 22)", position: "relative", left: "8px" }}>Smart Enovations</span> <span style={{ position: "relative", left: "14px" }}>| ©  {dates}</span>     </p>
-      </div>
+      
 
-    </ >
+      <Grid
+        container
+        direction="row"
+        justifyContent="space-evenly"
+        alignItems="center"
+      >
+        {" "}
+        {birthdaydate.length > 0 && (
+          <Box
+            sx={{
+              "& > :not(style)": {
+                m: 2,
+                width: 400,
+                height: 300,
+              },
+            }}
+          >
+            <Card sx={{}} >
+              <marquee
+                direction="up"
+                scrolldelay="200"
+                onmouseover="this.stop()" 
+                onmouseout="this.start()"
+                height="100%"
+                style={{ textAlign: "center" }}
+              >
+                {birthdaydate.map((res, i) => {
+                  return (
+                    <>
+                      <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'  }}>
+                        <Box sx={{ display: "flex", flexDirection: "column" }}>
+                          <CardContent sx={{ flex: "1 0 auto" }}>
+                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit'}}>
+                              Happy birthday <br />
+                              {res.username} 🎂
+                            </Typography>
+                          </CardContent>
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              pl: 1,
+                              pb: 1,
+                            }}
+                          ></Box>
+                        </Box>
+                        <CardMedia
+                          component="img"
+                          sx={{ width: 115 }}
+                          image={res.avatar}
+                          alt="Live from space album cover"
+                        />
+                      </Card>
+                    </>
+                  );
+                })}
+
+                {newJoinee.map((join, i) => {
+                  return (
+                    <>
+                      <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'   }}>
+                        <Box sx={{ display: "flex", flexDirection: "column" }}>
+                          <CardContent sx={{ flex: "1 0 auto" }}>
+                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit'}}>
+                              Welcome to SE <br />
+                              {join.username} 
+                            </Typography>
+                          </CardContent>
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              pl: 1,
+                              pb: 1,
+                            }}
+                          ></Box>
+                        </Box>
+                        <CardMedia
+                          component="img"
+                          sx={{ width: 115 }}
+                          image={join.avatar}
+                          alt="Live from space album cover"
+                        />
+                      </Card>
+                    </>
+                  );
+                })}
+
+                {anniversary.map((person, i) => {
+                  return <>
+                  <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'   }}>
+                        <Box sx={{ display: "flex", flexDirection: "column" }}>
+                          <CardContent sx={{ flex: "1 0 auto" }}>
+                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit',fontSize:'20px'}}>
+                              Happy Work Anniversary <br />
+                              {person.username} 
+                            </Typography>
+                          </CardContent>
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              pl: 1,
+                              pb: 1,
+                            }}
+                          ></Box>
+                        </Box>
+                        <CardMedia
+                          component="img"
+                          sx={{ width: 115 }}
+                          image={person.avatar}
+                          alt="Live from space album cover"
+                        />
+                      </Card></>;
+                })}
+              </marquee>
+            </Card>
+          </Box>
+        )}
+        {/* </Grid> */}
+        {/* </Grid> */}
+        <SwipeableTextMobileSteppers />
+      </Grid>
+    
+    </>
+  
   );
 }
 
