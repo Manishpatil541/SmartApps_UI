@@ -1,41 +1,24 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Avatar } from "primereact/avatar";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import { logout } from "./actions/auth";
 import "./frontPageHeader.css";
-import axios from "../axiosInstance";
-import logo from "../assets/smartenovations.png";
 import PolicyService from "../mt/policy/policyservice";
 import Grid from "@mui/material/Grid";
 import FrontpageService from "./frontpageservice";
 import logo1 from '../assets/logo.png'
 import electronics from '../assets/electronics.png'
 import SwipeableTextMobileStepper from "./FrontpageCarousel";
-import Carousel, { CarouselItem } from "./carousel";
 import Bonde_Sir from "../assets/Bonde_Sir.jpg";
 import Ravi from "../assets/Ravi.jpg";
 import Reddy from "../assets/reddy.jpg";
 import silicon from "../assets/silicon_review.jpg";
 import insight from "../assets/innsight.jpg";
 import content from "../assets/contents(2).jpg";
-import { useTheme } from "@mui/material/styles";
-import MobileStepper from "@mui/material/MobileStepper";
 import Typography from "@mui/material/Typography";
-import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
-import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
-import SwipeableViews from "react-swipeable-views";
-import { autoPlay } from "react-swipeable-views-utils";
- import CardContent from "@mui/material/CardContent";
+import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
-import IconButton from "@mui/material/IconButton";
-import SkipPreviousIcon from "@mui/icons-material/SkipPrevious";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
-import SkipNextIcon from "@mui/icons-material/SkipNext";
 import { Box, Card } from "@mui/material";
-import { styled } from "@mui/material/styles";
-import Paper from "@mui/material/Paper"
 import SwipeableTextMobileSteppers from "./carousel";
 
 
@@ -44,26 +27,13 @@ const FrontpageServicess = new FrontpageService();
 function Header({ logout, isAuthenticated, user }) {
   const navigate = useNavigate();
   const [birthdaydate, setBirthdayDate] = useState([]);
-  const [index1, setIndex] = React.useState(0);
   const [anniversary, setAnniversary] = useState([]);
-  const [isHovered, setIsHovered] = useState(false);
   const [newJoinee, setNewJoinee] = useState([])
 
   let dates = new Date()
   dates = dates.getFullYear();
 
-  const marqueeRef = useRef(null);
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-    marqueeRef.current.stop();
-  };
 
-   
- 
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    marqueeRef.current.start();
-  };
 
   useEffect(() => {
     FrontpageServicess.getAnniversary("/api/anniversary/")
@@ -94,8 +64,8 @@ function Header({ logout, isAuthenticated, user }) {
 
   let userRole = user ? user.role : "";
   let userAvatar = user ? user.avatar : "";
-  
- 
+
+
   return (
     <>
       <div className="main-nav">
@@ -110,7 +80,7 @@ function Header({ logout, isAuthenticated, user }) {
             userRole === "Admin" ||
             userRole === "HR Admin" ||
             userRole === "Finance" ||
-            userRole === "Program Manager" ? (<> <li><a    onClick={() => navigate("/crm/")} style={{ color: "black" }} className="dropbtn">Customer Realtionship Management System</a></li>
+            userRole === "Program Manager" ? (<> <li><a onClick={() => navigate("/crm/")} style={{ color: "black" }} className="dropbtn">Customer Realtionship Management System</a></li>
               <li><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
               <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
               <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
@@ -124,7 +94,7 @@ function Header({ logout, isAuthenticated, user }) {
             <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li></>)}
 
         </ul>
-        <div class="dropdown1" style={{ position: "fixed", left: "1640px",top:"10px" }}>
+        <div class="dropdown1" style={{ position: "fixed", left: "1640px", top: "10px" }}>
           <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: " 40px", bottom: "10px", cursor: "pointer", height: "60px", width: "120px" }} />
 
           <div class="dropdown1-content1">
@@ -287,7 +257,7 @@ function Header({ logout, isAuthenticated, user }) {
       </Grid>
       <br />
 
-      
+
 
       <Grid
         container
@@ -310,7 +280,7 @@ function Header({ logout, isAuthenticated, user }) {
               <marquee
                 direction="up"
                 scrolldelay="200"
-                onmouseover="this.stop()" 
+                onmouseover="this.stop()"
                 onmouseout="this.start()"
                 height="100%"
                 style={{ textAlign: "center" }}
@@ -318,10 +288,10 @@ function Header({ logout, isAuthenticated, user }) {
                 {birthdaydate.map((res, i) => {
                   return (
                     <>
-                      <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'  }}>
+                      <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit'}}>
+                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit' }}>
                               Happy birthday <br />
                               {res.username} 🎂
                             </Typography>
@@ -349,12 +319,12 @@ function Header({ logout, isAuthenticated, user }) {
                 {newJoinee.map((join, i) => {
                   return (
                     <>
-                      <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'   }}>
+                      <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit'}}>
+                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit' }}>
                               Welcome to SE <br />
-                              {join.username} 
+                              {join.username}
                             </Typography>
                           </CardContent>
                           <Box
@@ -379,30 +349,30 @@ function Header({ logout, isAuthenticated, user }) {
 
                 {anniversary.map((person, i) => {
                   return <>
-                  <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'   }}>
-                        <Box sx={{ display: "flex", flexDirection: "column" }}>
-                          <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit',fontSize:'20px'}}>
-                              Happy Work Anniversary <br />
-                              {person.username} 
-                            </Typography>
-                          </CardContent>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              alignItems: "center",
-                              pl: 1,
-                              pb: 1,
-                            }}
-                          ></Box>
-                        </Box>
-                        <CardMedia
-                          component="img"
-                          sx={{ width: 115 }}
-                          image={person.avatar}
-                          alt="Live from space album cover"
-                        />
-                      </Card></>;
+                    <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
+                      <Box sx={{ display: "flex", flexDirection: "column" }}>
+                        <CardContent sx={{ flex: "1 0 auto" }}>
+                          <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', fontSize: '20px' }}>
+                            Happy Work Anniversary <br />
+                            {person.username}
+                          </Typography>
+                        </CardContent>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            pl: 1,
+                            pb: 1,
+                          }}
+                        ></Box>
+                      </Box>
+                      <CardMedia
+                        component="img"
+                        sx={{ width: 115 }}
+                        image={person.avatar}
+                        alt="Live from space album cover"
+                      />
+                    </Card></>;
                 })}
               </marquee>
             </Card>
@@ -412,9 +382,9 @@ function Header({ logout, isAuthenticated, user }) {
         {/* </Grid> */}
         <SwipeableTextMobileSteppers />
       </Grid>
-    
+
     </>
-  
+
   );
 }
 
