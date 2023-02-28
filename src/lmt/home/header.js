@@ -1,30 +1,29 @@
-import React, { useContext, useState, useEffect, useCallback } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menubar } from "primereact/menubar";
-import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import logo from "../../assets/smartenovations.png";
 import { UserContext } from "../../providers/UserProvider";
-import Header from "../../login/frontPageHeader";
 import { logout } from "../../login/actions/auth";
 import { connect } from "react-redux";
 import PolicyService from "../../mt/policy/policyservice";
 import logo1 from "../../assets/logo.png"
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
-import { Box } from "@mui/material";
+
 const payslipservice = new PolicyService();
 
-const HeaderLMT = ({ logout, isAuthenticated, user }) => {
+const HeaderLMT = ({ logout, isAuthenticated, user, data }) => {
   const navigate = useNavigate();
   const users = useContext(UserContext);
 
   const [profileDetail, setProfileDetail] = useState({});
   const [age, setAge] = React.useState(0);
-
-  console.log(age)
+  const [age1, setAge1] = React.useState(0);
+  const [color, setColor] = React.useState('orange');
+  const [color1, setColor1] = React.useState('');
+  const [color2, setColor2] = React.useState('');
+  const [color3, setColor3] = React.useState('');
+  const [color4, setColor4] = React.useState('');
+  const [color5, setColor5] = React.useState('');
+  const [color6, setColor6] = React.useState('');
   const getProfile = React.useCallback(() => {
     if (user) {
       payslipservice
@@ -448,45 +447,121 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
       </Link>
     </div>
   );
+
+  const setColors = () => {
+    setColor("orange")
+    setColor1(" ")
+    setColor2(" ")
+    setColor3(" ")
+    setColor4(" ")
+    setColor5(" ")
+    setColor6("")
+  }
+  const setColors1 = () => {
+    setColor1("orange")
+    setColor("")
+    setColor2(" ")
+    setColor3(" ")
+    setColor4(" ")
+    setColor5(" ")
+    setColor6("")
+  }
+  const setColors2 = () => {
+    setColor2("orange")
+    setColor("")
+    setColor1(" ")
+    setColor3(" ")
+    setColor4(" ")
+    setColor5(" ")
+    setColor6("")
+  }
+  const setColors3 = () => {
+    setColor3("orange")
+    setColor("")
+    setColor1(" ")
+    setColor2(" ")
+    setColor4(" ")
+    setColor5(" ")
+    setColor6("")
+  }
+  const setColors4 = () => {
+    setColor4("orange")
+    setColor("")
+    setColor1(" ")
+    setColor2(" ")
+    setColor3(" ")
+    setColor5(" ")
+    setColor6("")
+  }
+  const setColors5 = () => {
+    setColor5("orange")
+    setColor("")
+    setColor1(" ")
+    setColor2(" ")
+    setColor3(" ")
+    setColor4(" ")
+    setColor6("")
+  }
+  const setColors6 = () => {
+    setColor6("orange")
+    setColor("")
+    setColor1(" ")
+    setColor2(" ")
+    setColor3(" ")
+    setColor4(" ")
+    setColor5(" ")
+  }
+
   return (
     <div>
-      {/* <Menubar model={items} start={start} /> */}
       <div className="main-navLMT">
 
         <ul>
-          <li><img src={logo1} onClick={() => navigate("/")} height="40" className="d-inline-block align-center" alt="SE_logo" /></li>
+          <li><img src={logo1} style={{ position: "relative", top: "10px " }} onClick={() => navigate("/")} height="40" alt="SE_logo" /></li>
         </ul>
-        <ul style={{ position: "relative", left: "140px" }}>
+        <ul style={{ position: "relative", left: "140px", top: "10px" }}>
 
-          <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }} className="dropbtn">Leaves</a></li>
-          <li><a onClick={() => navigate("/lmt/compoff")} style={{ color: "black" }} >Compoff</a></li>
-          <li><a onClick={() => navigate("/lmt/Swipe")} style={{ color: "black" }}>Forgot Swipe</a></li>
-          <li><a onClick={() => navigate("/lmt/timesheet")} style={{ color: "black" }}>TimeSheet</a></li>
-          <li><a onClick={() => navigate("/lmt/holiday")} style={{ color: "black" }}>Holidays</a></li>
-          <li><a onClick={() => navigate("/lmt/empolyeeSearch")} style={{ color: "black" }}>Employee  Search</a></li>
+          <li onClick={setColors} style={{ backgroundColor: `${color}`, borderRadius: "20px 20px" }}><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }} className="dropbtn">Leaves</a></li>
+          <li onClick={setColors1} style={{ backgroundColor: `${color1}`, borderRadius: "20px 20px" }}><a onClick={() => navigate("/lmt/compoff")} style={{ color: "black" }}>Compoff</a></li>
+          <li onClick={setColors2} style={{ backgroundColor: `${color2}`, borderRadius: "20px 20px" }}><a onClick={() => navigate("/lmt/Swipe")} style={{ color: "black" }}>Forgot Swipe</a></li>
+          <li onClick={setColors3} style={{ backgroundColor: `${color3}`, borderRadius: "20px 20px" }}><a onClick={() => navigate("/lmt/timesheet")} style={{ color: "black" }}>TimeSheet</a></li>
+          <li onClick={setColors4} style={{ backgroundColor: `${color4}`, borderRadius: "20px 20px" }}><a onClick={() => navigate("/lmt/holiday")} style={{ color: "black" }}>Holidays</a></li>
+          <li onClick={setColors5} style={{ backgroundColor: `${color5}`, borderRadius: "20px 20px" }}><a onClick={() => navigate("/lmt/empolyeeSearch")} style={{ color: "black" }}>Employee  Search</a></li>
+
+          {
+            userRole === "HR Admin" ||
+              userRole === "Admin" ||
+              userRole === "CEO" ||
+              userRole === "Technical Manager" ? (
 
 
-          <FormControl sx={{ width: "220px", ml: 6 }} >
-            <InputLabel id="demo-simple-select-label">Employee Reports</InputLabel>
-            <Select
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              name="type"
-              label="Employee Reports"
-              value={age}
-              onChange={(e) => setAge(e.target.value)}
-            >
+              <div class="dropdown" style={{ position: "relative", left: "30px", bottom: "10px" }}>
+                <button class="dropbtn1" onClick={setColors6} style={{ backgroundColor: `${color6}` }}>Employee Reports</button>
+                <div class="dropdown-content">
+                  <a onClick={() => navigate("/lmt/leaveapproval")}>Employee Leaves</a>
+                  <a onClick={() => navigate("/lmt/ManagerCompoff")}> Employee compoff</a>
+                  <a onClick={() => navigate("/lmt/Employeetimesheet")}>Employee Timesheet</a>
+                  <a onClick={() => navigate("/lmt/ManagerForgotSwipe")}> Employee swipe data</a>
 
-              <MenuItem value={10} onClick={() => navigate("/lmt/leaveapproval")} > Employee Leaves</MenuItem>
-              <MenuItem value={20} onClick={() => navigate("/lmt/ManagerCompoff")}> Employee compoff </MenuItem>
-              <MenuItem value={30} onClick={() => navigate("/lmt/Employeetimesheet")}> Employee Timesheet</MenuItem>
-              <MenuItem value={40} onClick={() => navigate("/lmt/ManagerForgotSwipe")}> Employee swipe data</MenuItem>
-            </Select>
-          </FormControl>
+                </div>
+              </div>
+
+            ) : ""}
+
+          <div class="dropdown" style={{ position: "relative", left: "30px", bottom: "10px" }}  >
+            <button class="dropbtn1">Profile</button>
+            <div class="dropdown-content">
+              <a onClick={() => navigate("/user-profile/*")}>Profile</a>
+              <a onClick={() => navigate("/change_password")}>Change Password</a>
+              <a onClick={() => navigate(logout())}>Logout</a>
+
+            </div>
+          </div>
 
         </ul>
+
       </div>
+
     </div>
   );
 };

@@ -1,39 +1,25 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Menubar } from "primereact/menubar";
 import { Avatar } from "primereact/avatar";
-import { Button } from "primereact/button";
-
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
-
 import { logout } from "./actions/auth";
 import "./frontPageHeader.css";
-
 import axios from "../axiosInstance";
 import logo from "../assets/smartenovations.png";
 import PolicyService from "../mt/policy/policyservice";
-import { styled } from "@mui/material/styles";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
-import Box from "@mui/material/Box";
-import Newjoinees from "./newjoinees";
-import imgs from "../assets/7.JPG";
-import people from './data'
-import { Chip, Tooltip, Card } from "@mui/material";
 import FrontpageService from "./frontpageservice";
-import Carousel, { CarouselItem } from "./carousel";
 import logo1 from '../assets/logo.png'
 import electronics from '../assets/electronics.png'
 import SwipeableTextMobileStepper from "./FrontpageCarousel";
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import Bonde_Sir from "../assets/Bonde_Sir.jpg";
 import Ravi from "../assets/Ravi.jpg";
 import Reddy from "../assets/reddy.jpg";
 import silicon from "../assets/silicon_review.jpg";
 import insight from "../assets/innsight.jpg";
 import content from "../assets/contents(2).jpg";
-import { DateRangeSharp } from "@mui/icons-material";
+
 
 
 const policyservice = new PolicyService();
@@ -78,168 +64,46 @@ function Header({ logout, isAuthenticated, user }) {
 
   let userRole = user ? user.role : "";
   let userAvatar = user ? user.avatar : "";
-  let items;
-  if (
-    userRole === "CEO" ||
-    userRole === "BDE" ||
-    userRole === "Admin" ||
-    userRole === "HR Admin" ||
-    userRole === "Finance" ||
-    userRole === "Program Manager"
-  ) {
-    items = [
-      {
-        label: "Customer Relationship Management System",
-        command: () => navigate("/crm/"),
-      },
-      {
-        label: "Project Management System",
-        command: () => navigate("/pmt/projecreate"),
-      },
-      {
-        label: "Leave Management System",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Miscellaneous Tools",
-        command: () => navigate("/mt/addholiday"),
-      },
-
-      {
-        label: user ? (
-          <Avatar image={user ? user.avatar : ""} shape="circle" />
-        ) : (
-          <Avatar
-            icon="pi pi-user"
-            style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
-            shape="circle"
-          />
-        ),
-        items: [
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout(),
-          },
-        ],
-      },
-    ];
-  } else if (
-    userRole === "CEO" ||
-    userRole === "Admin" ||
-    userRole === "HR Admin" ||
-    userRole === "Technical Manager" ||
-    userRole === "Program Manager"
-  ) {
-    items = [
-      {
-        label: "Project Management System",
-        command: () => navigate("/pmt/projecreate"),
-      },
-      {
-        label: "Leave Management System",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Miscellaneous Tools",
-        command: () => navigate("/mt/addholiday"),
-      },
-      {
-        label: user ? (
-          <Avatar image={user ? user.avatar : ""} shape="circle" />
-        ) : (
-          <Avatar
-            icon="pi pi-user"
-            style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
-            shape="circle"
-          />
-        ),
-        items: [
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout(),
-          },
-        ],
-      },
-    ];
-  } else {
-    items = [
-      {
-        label: "Leave Management System",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Miscellaneous Tools",
-        command: () => navigate("/mt/addholiday"),
-      },
-
-      {
-        label: user ? (
-          <Avatar image={user ? user.avatar : ""} shape="circle" />
-        ) : (
-          <Avatar
-            icon="pi pi-user"
-            style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
-            shape="circle"
-          />
-        ),
-        items: [
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout(),
-          },
-        ],
-      },
-    ];
-  }
-
-  const start = (
-    <>
-      <div style={{ width: 400 }}>
-        <img
-          alt="logo"
-          src={logo}
-          height="40"
-          width="70"
-          id="header-logo"
-          className="mr-2"
-        ></img>
-        <Link
-          className="nav-bar-link"
-          style={{ textDecoration: "none" }}
-          to="/"
-        >
-          Smart Enovations
-        </Link>
-      </div>
-    </>
-  );
-
-  let names = birthdaydate.map((data) => {
-    return data.username;
-  })
-
-
+  
+ 
   return (
     <>
- 
       <div className="main-nav">
         <ul>
           <li><img src={logo1} height="40" className="d-inline-block align-center" alt="SE_logo" /></li>
         </ul>
-        <ul style={{ position: "relative", left: "140px" }}>
 
-          <li><a onClick={() => navigate("/crm/")} style={{ color: "black" }} className="dropbtn">Customer Realtionship Management System</a></li>
-          <li><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
-          <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
-          <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
+        <ul style={{ position: "fixed", left: "500px", top: "10px" }}>
+
+          {userRole === "CEO" ||
+            userRole === "BDE" ||
+            userRole === "Admin" ||
+            userRole === "HR Admin" ||
+            userRole === "Finance" ||
+            userRole === "Program Manager" ? (<> <li><a onClick={() => navigate("/crm/")} style={{ color: "black" }} className="dropbtn">Customer Realtionship Management System</a></li>
+              <li><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
+              <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
+              <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
+            </>) : ""}
+          {userRole === "Technical Manager" ? (<>
+            <li><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
+            <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
+            <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
+          </>) : ""}
+          {userRole === "Employee" && (<>       <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
+            <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li></>)}
 
         </ul>
-        <Tooltip title="Logout">
-          <img src={userAvatar} onClick={() => logout()} style={{ position: "relative", left: "200px", bottom: "10px", cursor: "pointer", height: "50px", width: "120px" }} />
-        </Tooltip>
+        <div class="dropdown1" style={{ position: "fixed", left: "1640px",top:"10px" }}>
+          <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: " 40px", bottom: "10px", cursor: "pointer", height: "60px", width: "120px" }} />
+
+          <div class="dropdown1-content1">
+            <a onClick={() => navigate("/user-profile/*")}>Profile</a>
+            <a onClick={() => navigate("/change_password")}>Change Password</a>
+            <a onClick={() => navigate(logout())}>Logout</a>
+
+          </div>
+        </div>
       </div>
       <SwipeableTextMobileStepper />
 
@@ -259,8 +123,8 @@ function Header({ logout, isAuthenticated, user }) {
           textAlign: "center",
           backgroundColor: "rgb(242 81 22)",
           color: "white",
-          marginLeft:"20px",
-          marginRight:"20px"
+          marginLeft: "20px",
+          marginRight: "20px"
         }}
       >
         Meet Our Team
@@ -364,8 +228,8 @@ function Header({ logout, isAuthenticated, user }) {
           textAlign: "center",
           backgroundColor: "rgb(242 81 22)",
           color: "white",
-          marginLeft:"20px",
-          marginRight:"20px"
+          marginLeft: "20px",
+          marginRight: "20px"
         }}
       >
         Our Success Stories
@@ -391,34 +255,8 @@ function Header({ logout, isAuthenticated, user }) {
 
       </Grid>
 
-      {/* {names.map((name, i) => {
-        return (<>
-
-
-
-
-          <marquee direction="right"     >
-
-            
-            <span style={{ color: "black" }}>{` Happy Birthday ${name} `} </span>
-          </marquee>
-
-
-
-
-        </>
-
-
-        )
-      })} */}
-      <marquee direction="up">
-        {names.length > 0 && <span style={{ color: "black" }}>{` Happy Birthday  To ${names[0]} `} </span>}<br />
-        {names.length > 0 && <span style={{ color: "black" }}>{` Happy Birthday  To ${names[1]} `} </span>}<br />
-        {names.length > 0 && <span style={{ color: "black" }}>{` Happy Birthday  To ${names[2]} `} </span>}
-      </marquee>
-
       <div style={{ border: "1px solid black", backgroundColor: "rgb(3,76,140)", marginTop: "20px" }}>
-        <p style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>Designed and Developed by<span style={{color:"rgb(242, 81, 22)" ,position:"relative",left:"8px"}}>Smart Enovations</span> <span style={{ position:"relative",left:"14px"}}>| ©  {dates}</span>     </p>
+        <p style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>Designed and Developed by<span style={{ color: "rgb(242, 81, 22)", position: "relative", left: "8px" }}>Smart Enovations</span> <span style={{ position: "relative", left: "14px" }}>| ©  {dates}</span>     </p>
       </div>
 
     </ >

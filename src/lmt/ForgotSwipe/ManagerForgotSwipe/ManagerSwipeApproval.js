@@ -12,7 +12,7 @@ function MForgotSwipe() {
           width: "240px",
           bottom: "40px",
           left: "40%",
-          top: "120px",
+          top: "90px",
           fontSize: "20px",
           fontWeight: "600",
 
