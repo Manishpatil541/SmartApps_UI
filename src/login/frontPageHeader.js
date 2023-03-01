@@ -65,7 +65,7 @@ function Header({ logout, isAuthenticated, user }) {
   let userRole = user ? user.role : "";
   let userAvatar = user ? user.avatar : "";
 
-
+ 
   return (
     <>
       <div className="main-nav">
@@ -86,16 +86,16 @@ function Header({ logout, isAuthenticated, user }) {
               <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
             </>) : ""}
           {userRole === "Technical Manager" ? (<>
-            <li><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
-            <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
-            <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
+            <li style={{ position: "relative", left: "140px" }}><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
+            <li style={{ position: "relative", left: "140px" }}><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
+            <li style={{ position: "relative", left: "140px" }}><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
           </>) : ""}
-          {userRole === "Employee" && (<>       <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
-            <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li></>)}
+          {userRole === "Employee" && (<><li style={{ position: "relative", left: "240px" }} ><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
+            <li style={{ position: "relative", left: "240px" }}> <a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li></>)}
 
         </ul>
         <div class="dropdown1" style={{ position: "fixed", left: "1640px", top: "10px" }}>
-          <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: " 40px", bottom: "10px", cursor: "pointer", height: "60px", width: "120px" }} />
+          <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: " 40px", bottom: "10px", cursor: "pointer", height: "80px", width: "120px" }} />
 
           <div class="dropdown1-content1">
             <a onClick={() => navigate("/user-profile/*")}>Profile</a>
@@ -378,10 +378,14 @@ function Header({ logout, isAuthenticated, user }) {
             </Card>
           </Box>
         )}
-        {/* </Grid> */}
-        {/* </Grid> */}
+
+
         <SwipeableTextMobileSteppers />
       </Grid>
+      <div style={{ backgroundColor: "rgb(3,76,140)", marginTop: "8px", padding: "1px" }}>
+        <p style={{ textAlign: "center" }}>Designed and Developed by  <span style={{ color: "orange" }}>Smart Enovations </span> | © {dates}</p>
+      </div>
+
 
     </>
 
