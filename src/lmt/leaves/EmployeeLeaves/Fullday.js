@@ -229,7 +229,7 @@ function Fullday({ refresh, user }) {
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
-        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" }}
+        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" ,marginTop:"40px"}}
       >
         Full day
       </Button>

@@ -1,22 +1,26 @@
-import React, { useContext, useState, useEffect, useCallback } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menubar } from "primereact/menubar";
-import { InputText } from "primereact/inputtext";
 import { Link } from "react-router-dom";
 import logo from "../../assets/smartenovations.png";
 import { UserContext } from "../../providers/UserProvider";
-import Header from "../../login/frontPageHeader";
 import { logout } from "../../login/actions/auth";
 import { connect } from "react-redux";
 import PolicyService from "../../mt/policy/policyservice";
+import logo1 from "../../assets/logo.png"
 
 const payslipservice = new PolicyService();
 
-const HeaderLMT = ({ logout, isAuthenticated, user }) => {
+const HeaderLMT = ({ logout, isAuthenticated, user, data }) => {
   const navigate = useNavigate();
   const users = useContext(UserContext);
 
   const [profileDetail, setProfileDetail] = useState({});
+  const [color, setColor] = React.useState('orange');
+  const [color1, setColor1] = React.useState('#f5f5f5 ');
+  const [color2, setColor2] = React.useState('#f5f5f5 ');
+  const [color3, setColor3] = React.useState('#f5f5f5 ');
+  const [color4, setColor4] = React.useState('#f5f5f5 ');
+  const [color5, setColor5] = React.useState('#f5f5f5 ');
 
   const getProfile = React.useCallback(() => {
     if (user) {
@@ -32,418 +36,117 @@ const HeaderLMT = ({ logout, isAuthenticated, user }) => {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
+  let userAvatar = user ? user.avatar : "";
 
-  let items;
-  if (
-    userRole === "HR Admin" ||
-    userRole === "Admin" ||
-    userRole === "CEO" ||
-    userRole === "Program Manager"
-  ) {
-    items = [
-      {
-        icon: "pi pi-th-large",
-        items: [
-          {
-            label: "Smart CRM",
-            command: () => navigate("/crm"),
-          },
-          {
-            label: "Smart PMT",
-            command: () => navigate("/pmt/projecreate"),
-          },
-          {
-            label: "Miscellaneous Tools",
-            command: () => navigate("/mt/addholiday"),
-          },
-        ],
-      },
 
-      {
-        label: "Leaves",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Compoff",
-        command: () => navigate("/lmt/compoff"),
-      },
-      {
-        label: "Forgot Swipe",
-        command: () => navigate("/lmt/Swipe"),
-      },
 
-      {
-        label: "TimeSheet",
-        command: () => navigate("/lmt/timesheet"),
-      },
-      {
-        label: "Holidays",
-        command: () => navigate("/lmt/holiday"),
-      },
-      {
-        label: "Employee  Search",
-        command: () => navigate("/lmt/empolyeeSearch"),
-      },
-      {
-        label: "Employee Reports",
-        items: [
-          {
-            label: "Employee Leaves",
+  const setColors = () => {
+    setColor("orange")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor3("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor5("#f5f5f5 ")
 
-            command: () => navigate("/lmt/leaveapproval"),
-          },
-          {
-            label: "Employee compoff",
+  }
+  const setColors1 = () => {
+    setColor1("orange")
+    setColor("#f5f5f5")
+    setColor2(" #f5f5f5")
+    setColor3("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor5("#f5f5f5 ")
 
-            command: () => navigate("/lmt/ManagerCompoff"),
-          },
+  }
+  const setColors2 = () => {
+    setColor2("orange")
+    setColor("#f5f5f5")
+    setColor1(" #f5f5f5")
+    setColor3(" #f5f5f5")
+    setColor4("#f5f5f5 ")
+    setColor5("#f5f5f5 ")
 
-          {
-            label: "Employee Timesheet",
+  }
+  const setColors3 = () => {
+    setColor3("orange")
+    setColor("#f5f5f5")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor5("#f5f5f5 ")
 
-            command: () => navigate("/lmt/Employeetimesheet"),
-          },
-          {
-            label: "Employee swipe data",
+  }
+  const setColors4 = () => {
+    setColor4("orange")
+    setColor("#f5f5f5")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor3("#f5f5f5 ")
+    setColor5(" #f5f5f5")
 
-            command: () => navigate("/lmt/ManagerForgotSwipe"),
-          },
-        ],
-      },
-      {
-        label: "Profile",
-        items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-unlock",
-            command: () => navigate("/change_password"),
-          },
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout("/login"),
-          },
-        ],
-      },
-    ];
-  } else if (userRole === "Technical Manager") {
-    items = [
-      {
-        icon: "pi pi-th-large",
-        items: [
-          {
-            label: "Smart PMT",
-            command: () => navigate("/pmt/projecreate"),
-          },
-          {
-            label: "Miscellaneous Tools",
-            command: () => navigate("/mt/addholiday"),
-          },
-        ],
-      },
-      {
-        label: "Leaves",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Compoff",
-        command: () => navigate("/lmt/compoff"),
-      },
-      {
-        label: "Forgot Swipe",
-        command: () => navigate("/lmt/Swipe"),
-      },
+  }
+  const setColors5 = () => {
+    setColor5("orange")
+    setColor("#f5f5f5")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor3("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
 
-      {
-        label: "TimeSheet",
-        command: () => navigate("/lmt/timesheet"),
-      },
-      {
-        label: "Holidays",
-        command: () => navigate("/lmt/holiday"),
-      },
-      {
-        label: "Employee  Search",
-        command: () => navigate("/lmt/empolyeeSearch"),
-      },
-      {
-        label: "Employee Reports",
-        items: [
-          {
-            label: "Employee Leaves",
-
-            command: () => navigate("/lmt/leaveapproval"),
-          },
-          {
-            label: "Employee compoff",
-
-            command: () => navigate("/lmt/ManagerCompoff"),
-          },
-
-          {
-            label: "Employee Timesheet",
-
-            command: () => navigate("/lmt/Employeetimesheet"),
-          },
-          {
-            label: "Employee swipe data",
-
-            command: () => navigate("/lmt/ManagerForgotSwipe"),
-          },
-        ],
-      },
-      {
-        label: "Profile",
-        items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout("/login"),
-          },
-        ],
-      },
-    ];
-  } else if (userRole === "BDE Manager") {
-    items = [
-      {
-        icon: "pi pi-th-large",
-        items: [
-          {
-            label: "Smart CRM",
-            command: () => navigate("/crm"),
-          },
-          {
-            label: "Miscellaneous Tools",
-            command: () => navigate("/mt/addholiday"),
-          },
-        ],
-      },
-      {
-        label: "Leaves",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Compoff",
-        command: () => navigate("/lmt/compoff"),
-      },
-      {
-        label: "Forgot Swipe",
-        command: () => navigate("/lmt/Swipe"),
-      },
-
-      {
-        label: "TimeSheet",
-        command: () => navigate("/lmt/timesheet"),
-      },
-      {
-        label: "Holidays",
-        command: () => navigate("/lmt/holiday"),
-      },
-      {
-        label: "Employee  Search",
-        command: () => navigate("/lmt/empolyeeSearch"),
-      },
-      {
-        label: "Employee Reports",
-        items: [
-          {
-            label: "Employee Leaves",
-
-            command: () => navigate("/lmt/leaveapproval"),
-          },
-          {
-            label: "Employee compoff",
-
-            command: () => navigate("/lmt/ManagerCompoff"),
-          },
-
-          {
-            label: "Employee Timesheet",
-
-            command: () => navigate("/lmt/Employeetimesheet"),
-          },
-          {
-            label: "Employee swipe data",
-
-            command: () => navigate("/lmt/ManagerForgotSwipe"),
-          },
-        ],
-      },
-      {
-        label: "Profile",
-        items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout("/login"),
-          },
-        ],
-      },
-    ];
-  } else if (userRole === "Employee" || userRole === "HR") {
-    items = [
-      {
-        icon: "pi pi-th-large",
-        items: [
-          {
-            label: "Miscellaneous Tools",
-
-            command: () => navigate("/mt/addholiday"),
-          },
-        ],
-      },
-      {
-        label: "Leaves",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Compoff",
-        command: () => navigate("/lmt/compoff"),
-      },
-      {
-        label: "Forgot Swipe",
-        command: () => navigate("/lmt/Swipe"),
-      },
-
-      {
-        label: "TimeSheet",
-        command: () => navigate("/lmt/timesheet"),
-      },
-      {
-        label: "Holidays",
-        command: () => navigate("/lmt/holiday"),
-      },
-      {
-        label: "Employee  Search",
-        command: () => navigate("/lmt/empolyeeSearch"),
-      },
-      {
-        label: "Profile",
-
-        items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout("/login"),
-          },
-        ],
-      },
-    ];
-  } else if (userRole === "BDE" || userRole === "Finance") {
-    items = [
-      {
-        icon: "pi pi-th-large",
-        items: [
-          {
-            label: "Smart CRM",
-            command: () => navigate("/crm"),
-          },
-          {
-            label: "Miscellaneous Tools",
-            command: () => navigate("/mt/addholiday"),
-          },
-        ],
-      },
-      {
-        label: "Leaves",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Compoff",
-        command: () => navigate("/lmt/compoff"),
-      },
-      {
-        label: "Forgot Swipe",
-        command: () => navigate("/lmt/Swipe"),
-      },
-
-      {
-        label: "TimeSheet",
-        command: () => navigate("/lmt/timesheet"),
-      },
-      {
-        label: "Holidays",
-        command: () => navigate("/lmt/holiday"),
-      },
-      {
-        label: "Employee  Search",
-        command: () => navigate("/lmt/empolyeeSearch"),
-      },
-      {
-        label: "Profile",
-        items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout("/login"),
-          },
-        ],
-      },
-    ];
   }
 
-  const start = (
-    <div>
-      <img
-        alt="logo"
-        src={logo}
-        height="40"
-        id="header-logo"
-        className="mr-2"
-      ></img>
-      <Link className="nav-bar-link" to="/">
-        SMART LMT
-      </Link>
-    </div>
-  );
+
   return (
     <div>
-      <Menubar model={items} start={start} />
+      <div className="main-navLMT">
+
+        <ul>
+          <li><img src={logo1} style={{ position: "relative", top: "10px " }} onClick={() => navigate("/")} height="40" alt="SE_logo" /></li>
+        </ul>
+        <ul style={{ position: "relative", left: "140px", top: "10px" }}>
+
+          <li onClick={setColors} style={{ border: `2px solid ${color}` }}><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }} className="dropbtn">Leaves</a></li>
+          <li onClick={setColors1} style={{ border: `2px solid ${color1}` }}><a onClick={() => navigate("/lmt/compoff")} style={{ color: "black" }}>Compoff</a></li>
+          <li onClick={setColors2} style={{ border: `2px solid ${color2}` }}><a onClick={() => navigate("/lmt/Swipe")} style={{ color: "black" }}>Forgot Swipe</a></li>
+          <li onClick={setColors3} style={{ border: `2px solid ${color3}` }}><a onClick={() => navigate("/lmt/timesheet")} style={{ color: "black" }}>TimeSheet</a></li>
+          <li onClick={setColors4} style={{ border: `2px solid ${color4}` }}><a onClick={() => navigate("/lmt/holiday")} style={{ color: "black" }}>Holidays</a></li>
+          <li onClick={setColors5} style={{ border: `2px solid ${color5}` }}><a onClick={() => navigate("/lmt/empolyeeSearch")} style={{ color: "black" }}>Employee  Search</a></li>
+
+          {
+            userRole === "HR Admin" ||
+              userRole === "Admin" ||
+              userRole === "CEO" ||
+              userRole === "Technical Manager" ? (
+
+
+              <div class="dropdown" style={{ position: "relative", left: "30px", bottom: "10px" }}>
+                <button class="dropbtn1">Employee Reports</button>
+                <div class="dropdown-content">
+                  <a onClick={() => navigate("/lmt/leaveapproval")}>Employee Leaves</a>
+                  <a onClick={() => navigate("/lmt/ManagerCompoff")}> Employee compoff</a>
+                  <a onClick={() => navigate("/lmt/Employeetimesheet")}>Employee Timesheet</a>
+                  <a onClick={() => navigate("/lmt/ManagerForgotSwipe")}> Employee swipe data</a>
+
+                </div>
+              </div>
+
+            ) : ""}
+
+          <div class="dropdown" style={{ position: "relative", left: "30px", bottom: "10px" }}  >
+            <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px", borderRadius: "60%" }} />
+
+            <div class="dropdown-content">
+              <a onClick={() => navigate("/user-profile/*")}>Profile</a>
+              <a onClick={() => navigate("/change_password")}>Change Password</a>
+              <a onClick={() => navigate(logout())}>Logout</a>
+
+            </div>
+          </div>
+
+        </ul>
+
+      </div>
+
     </div>
   );
 };

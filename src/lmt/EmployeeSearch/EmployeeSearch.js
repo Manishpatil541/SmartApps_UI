@@ -46,7 +46,7 @@ function EmpolyeeSearch() {
           disablePortal
           options={names}
           onChange={(event, value) => setSearchField(value)}
-          sx={{ width: 300, position: "relative", top: "20px" }}
+          sx={{ width: 300, position: "relative", top: "120px" }}
           renderInput={(params) => (
             <TextField
               autoFocus={true}

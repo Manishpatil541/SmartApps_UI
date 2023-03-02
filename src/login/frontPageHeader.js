@@ -1,36 +1,20 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Menubar } from "primereact/menubar";
-import { Avatar } from "primereact/avatar";
-import { Button } from "primereact/button";
-
-import { Link } from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
-
 import { logout } from "./actions/auth";
 import "./frontPageHeader.css";
-
-import axios from "../axiosInstance";
-import logo from "../assets/smartenovations.png";
 import PolicyService from "../mt/policy/policyservice";
-import { styled } from "@mui/material/styles";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
-import Box from "@mui/material/Box";
-import Newjoinees from "./newjoinees";
-import imgs from "../assets/7.JPG";
-import people from "./data";
-import { Card, Chip } from "@mui/material";
 import FrontpageService from "./frontpageservice";
-import Carousel, { CarouselItem } from "./carousel";
+import logo1 from '../assets/logo.png'
+import electronics from '../assets/electronics.png'
+import SwipeableTextMobileStepper from "./FrontpageCarousel";
 import Bonde_Sir from "../assets/Bonde_Sir.jpg";
 import Ravi from "../assets/Ravi.jpg";
 import Reddy from "../assets/reddy.jpg";
 import silicon from "../assets/silicon_review.jpg";
 import insight from "../assets/innsight.jpg";
 import content from "../assets/contents(2).jpg";
-import { useTheme } from "@mui/material/styles";
-import MobileStepper from "@mui/material/MobileStepper";
 import Typography from "@mui/material/Typography";
 import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
@@ -43,13 +27,13 @@ import SkipPreviousIcon from "@mui/icons-material/SkipPrevious";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import SkipNextIcon from "@mui/icons-material/SkipNext";
 import Images from "./carousel";
+import { Box, Card } from "@mui/material";
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
 function Header({ logout, isAuthenticated, user }) {
   const navigate = useNavigate();
   const [birthdaydate, setBirthdayDate] = useState([]);
-  const [index1, setIndex] = React.useState(0);
   const [anniversary, setAnniversary] = useState([]);
   const [isHovered, setIsHovered] = useState(false);
   const [newJoinee, setNewJoinee] = useState([]);
@@ -58,7 +42,7 @@ function Header({ logout, isAuthenticated, user }) {
     setIsHovered(true);
     marqueeRef.current.stop();
   };
- 
+
   const handleMouseOut = () => {
     setIsHovered(false);
     marqueeRef.current.start();
@@ -90,176 +74,78 @@ function Header({ logout, isAuthenticated, user }) {
   useEffect(() => {
     getNewJoinee();
   }, []);
- 
-   
 
-  let userRole = user ? user.role : "";
-
-  let items;
-  if (
-    userRole === "CEO" ||
-    userRole === "BDE" ||
-    userRole === "Admin" ||
-    userRole === "HR Admin" ||
-    userRole === "Finance" ||
-    userRole === "Program Manager"
-  ) {
-    items = [
-      {
-        label: "Customer Relationship Management System",
-        command: () => navigate("/crm/"),
-      },
-      {
-        label: "Project Management System",
-        command: () => navigate("/pmt/projecreate"),
-      },
-      {
-        label: "Leave Management System",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Miscellaneous Tools",
-        command: () => navigate("/mt/addholiday"),
-      },
-
-      {
-        label: user ? (
-          <Avatar image={user ? user.avatar : ""} shape="circle" />
-        ) : (
-          <Avatar
-            icon="pi pi-user"
-            style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
-            shape="circle"
-          />
-        ),
-        items: [
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout(),
-          },
-        ],
-      },
-    ];
-  } else if (
-    userRole === "CEO" ||
-    userRole === "Admin" ||
-    userRole === "HR Admin" ||
-    userRole === "Technical Manager" ||
-    userRole === "Program Manager"
-  ) {
-    items = [
-      {
-        label: "Project Management System",
-        command: () => navigate("/pmt/projecreate"),
-      },
-      {
-        label: "Leave Management System",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Miscellaneous Tools",
-        command: () => navigate("/mt/addholiday"),
-      },
-      {
-        label: user ? (
-          <Avatar image={user ? user.avatar : ""} shape="circle" />
-        ) : (
-          <Avatar
-            icon="pi pi-user"
-            style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
-            shape="circle"
-          />
-        ),
-        items: [
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout(),
-          },
-        ],
-      },
-    ];
-  } else {
-    items = [
-      {
-        label: "Leave Management System",
-        command: () => navigate("/lmt/createLeaves"),
-      },
-      {
-        label: "Miscellaneous Tools",
-        command: () => navigate("/mt/addholiday"),
-      },
-
-      {
-        label: user ? (
-          <Avatar image={user ? user.avatar : ""} shape="circle" />
-        ) : (
-          <Avatar
-            icon="pi pi-user"
-            style={{ backgroundColor: "#9c27b0", color: "#ffffff" }}
-            shape="circle"
-          />
-        ),
-        items: [
-          {
-            label: "Log Out",
-            icon: "pi pi-power-off",
-            command: () => logout(),
-          },
-        ],
-      },
-    ];
-  }
+  let dates = new Date()
+  dates = dates.getFullYear();
 
   let name,birday,anniv;
   name=newJoinee.length > 0;
   birday=birthdaydate.length > 0;
   anniv=anniversary.length > 0;
 
-  const start = (
-    <>
-      <div style={{ width: 400 }}>
-        <img
-          alt="logo"
-          src={logo}
-          height="40"
-          width="70"
-          id="header-logo"
-          className="mr-2"
-        ></img>
-        <Link
-          className="nav-bar-link"
-          style={{ textDecoration: "none" }}
-          to="/"
-        >
-          Smart Enovations
-        </Link>
-      </div>
-    </>
-  );
+  let userRole = user ? user.role : "";
+  let userAvatar = user ? user.avatar : "";
+
 
   return (
-    <div style={{ width: "100%" }} className="nav-bar">
-      <Menubar model={items} start={start} />
-      <Grid
-        container
-        direction="row"
-        justifyContent="center"
-        alignItems="center"
-      >
-        <div className="page">
-          {/* <img className="slides" src={imgs1} width="1500px" height="500px" /> */}
-          <img className="slides" src={imgs} width="1500px" height="500px" />
-        </div>
-      </Grid>
-      <br />
+    <>
+      <div className="main-nav">
+        <ul>
+          <li><img src={logo1} height="40" className="d-inline-block align-center" alt="SE_logo" /></li>
+        </ul>
 
+        <ul style={{ position: "fixed", left: "500px", top: "10px" }}>
+
+          {userRole === "CEO" ||
+            userRole === "BDE" ||
+            userRole === "Admin" ||
+            userRole === "HR Admin" ||
+            userRole === "Finance" ||
+            userRole === "Program Manager" ? (<> <li><a onClick={() => navigate("/crm/")} style={{ color: "black" }} className="dropbtn">Customer Realtionship Management System</a></li>
+              <li><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
+              <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
+              <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
+            </>) : ""}
+          {userRole === "Technical Manager" ? (<>
+            <li style={{ position: "relative", left: "140px" }}><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
+            <li style={{ position: "relative", left: "140px" }}><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
+            <li style={{ position: "relative", left: "140px" }}><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
+          </>) : ""}
+          {userRole === "Employee" && (<><li style={{ position: "relative", left: "240px" }} ><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
+            <li style={{ position: "relative", left: "240px" }}> <a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li></>)}
+
+        </ul>
+        <div class="dropdown1" style={{ position: "fixed", left: "1640px", top: "10px" }}>
+          <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: " 40px", bottom: "16px", cursor: "pointer", height: "80px", borderRadius: "60%" }} />
+
+          <div class="dropdown1-content1">
+            <a onClick={() => navigate("/user-profile/*")}>Profile</a>
+            <a onClick={() => navigate("/change_password")}>Change Password</a>
+            <a onClick={() => navigate(logout())}>Logout</a>
+
+          </div>
+        </div>
+      </div>
+      <SwipeableTextMobileStepper />
+
+      <div class="containers" style={{ position: "relative", left: "360px", top: "20px", opacity: 1 }}>
+        <div class="box box2" style={{ backgroundImage: `url(${electronics})` }}>
+          <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Welcome to Smart Enovations</b></p>
+          <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Smart Enovations is an ISO 9001:2015 certified engineering solutions and services organisation working in the <br />
+            field of product design and validation and information technology. The organisation is founded by the  <br />
+            technocrats having considerable experience in design and development of components and systems for various  <br />
+            high tech applications. </b></p>
+
+        </div>
+      </div>
+      <br /><br />
       <h2
         style={{
           textAlign: "center",
           backgroundColor: "rgb(242 81 22)",
           color: "white",
+          marginLeft: "20px",
+          marginRight: "20px"
         }}
       >
         Meet Our Team
@@ -269,7 +155,7 @@ function Header({ logout, isAuthenticated, user }) {
         direction="row"
         justifyContent="center"
         alignItems="center"
-        // sx={{backgroundColor:"#e0f7fa"}}
+      // sx={{backgroundColor:"#e0f7fa"}}
       >
         <div>
           <div class="flip-card">
@@ -365,6 +251,8 @@ function Header({ logout, isAuthenticated, user }) {
           textAlign: "center",
           backgroundColor: "rgb(242 81 22)",
           color: "white",
+          marginLeft: "20px",
+          marginRight: "20px"
         }}
       >
         Our Success Stories
@@ -374,7 +262,7 @@ function Header({ logout, isAuthenticated, user }) {
         direction="row"
         justifyContent="space-evenly"
         alignItems="center"
-        // sx={{backgroundColor:"#e0f7fa"}}
+      // sx={{backgroundColor:"#e0f7fa"}}
       >
         {/* <div style={{margin:'25px'}}>  */}
         <a href="https://thesiliconreview.net/2019/profile/harnessing-cutting-edge-innovation-to-deliver-market">
@@ -388,22 +276,19 @@ function Header({ logout, isAuthenticated, user }) {
         <a href="http://magazines.insightssuccess.in/The-10-Most-Creative-ceos-To-Watch-in-2019-February2019/#page=33">
           <img src={content} alt="content" height="300px" width="300px" />
         </a>
-        {/* </div> */}
+
       </Grid>
       <br />
-
-      {/* <Grid container spacing={2}> */}
-      {/* <Grid item xs={8}> */}
 
       <Grid
         container
         direction="row"
         justifyContent="space-evenly"
         alignItems="center"
-        // sx={{backgroundColor:"#e0f7fa"}}
+      // sx={{backgroundColor:"#e0f7fa"}}
       >
         {" "}
-        {name  || birday || anniv ?
+        {name || birday || anniv ?
           <Box
             sx={{
               "& > :not(style)": {
@@ -414,12 +299,12 @@ function Header({ logout, isAuthenticated, user }) {
             }}
           >
             <Card>
-              <h3 style={{textAlign:'center',backgroundColor:"rgb(242 81 22)",color:'white'}}>Notifications</h3>
+              <h3 style={{ textAlign: 'center', backgroundColor: "rgb(242 81 22)", color: 'white' }}>Notifications</h3>
               <marquee
                 direction="up"
                 scrolldelay="200"
                 ref={marqueeRef}
-                onMouseEnter={handleMouseOver} 
+                onMouseEnter={handleMouseOver}
                 onMouseOut={handleMouseOut}
                 height="100%"
                 style={{ textAlign: "center" }}
@@ -427,10 +312,10 @@ function Header({ logout, isAuthenticated, user }) {
                 {birthdaydate.map((res, i) => {
                   return (
                     <>
-                      <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'  }}>
+                      <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit',}}>
+                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', }}>
                               Happy birthday <br />
                               {res.username} 🎂
                             </Typography>
@@ -446,7 +331,7 @@ function Header({ logout, isAuthenticated, user }) {
                         </Box>
                         <CardMedia
                           component="img"
-                          sx={{ width: 115 ,ml:20}}
+                          sx={{ width: 115, ml: 20 }}
                           image={res.avatar}
                           alt="Live from space album cover"
                         />
@@ -458,12 +343,12 @@ function Header({ logout, isAuthenticated, user }) {
                 {newJoinee.map((join, i) => {
                   return (
                     <>
-                      <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'   }}>
+                      <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit'}}>
+                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit' }}>
                               Welcome to SE <br />
-                              {join.username} 
+                              {join.username}
                             </Typography>
                           </CardContent>
                           <Box
@@ -477,7 +362,7 @@ function Header({ logout, isAuthenticated, user }) {
                         </Box>
                         <CardMedia
                           component="img"
-                          sx={{ width: 115,ml:20 }}
+                          sx={{ width: 115, ml: 20 }}
                           image={join.avatar}
                           alt="Live from space album cover"
                         />
@@ -488,40 +373,47 @@ function Header({ logout, isAuthenticated, user }) {
 
                 {anniversary.map((person, i) => {
                   return <>
-                  <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'  }}>
-                        <Box sx={{ display: "flex", flexDirection: "column" }}>
-                          <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit',fontSize:'21px' }}>
-                              Happy Work Anniversary <br />
-                              {person.username} 
-                            </Typography>
-                          </CardContent>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              alignItems: "center",
-                              pl: 1,
-                              pb: 1,
-                            }}
-                          ></Box>
-                        </Box>
-                        <CardMedia
-                          component="img"
-                          sx={{ width: 115 ,ml:11}}
-                          image={person.avatar}
-                          alt="Live from space album cover"
-                        />
-                      </Card></>;
+                    <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
+                      <Box sx={{ display: "flex", flexDirection: "column" }}>
+                        <CardContent sx={{ flex: "1 0 auto" }}>
+                          <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', fontSize: '20px' }}>
+                            Happy Work Anniversary <br />
+                            {person.username}
+                          </Typography>
+                        </CardContent>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            pl: 1,
+                            pb: 1,
+                          }}
+                        ></Box>
+                      </Box>
+                      <CardMedia
+                        component="img"
+                        sx={{ width: 115, ml: 12 }}
+                        image={person.avatar}
+                        alt="Live from space album cover"
+                      />
+                    </Card></>;
                 })}
               </marquee>
             </Card>
           </Box>
-        :''}
-        {/* </Grid> */}
-        {/* </Grid> */}
-        <Images/>
+          : ''}
+      
+        <Images />
       </Grid>
-    </div>
+
+
+      <div style={{ backgroundColor: "rgb(3,76,140)", marginTop: "8px", padding: "1px" }}>
+        <p style={{ textAlign: "center" }}>Designed and Developed by  <span style={{ color: "orange" }}>Smart Enovations </span> | © {dates}</p>
+      </div>
+
+
+    </>
+
   );
 }
 

@@ -8,6 +8,7 @@ import { Provider } from "react-redux";
 import React, { useState, useEffect, useCallback } from "react";
 
 import "bootstrap/dist/css/bootstrap.min.css";
+ 
 import "./App.css";
 import "./index.css";
 
@@ -54,7 +55,7 @@ const LazyMtApp = React.lazy(() => import("./mt/mtapp"))
 
 const payslipservice = new PolicyService();
 
-function App({ user }) {
+function App({ user,  }) {
   const [profileDetail, setProfileDetail] = useState({});
 
   const getProfile = React.useCallback(() => {
@@ -71,7 +72,7 @@ function App({ user }) {
   }, [getProfile]);
 
   let userRole = profileDetail.role;
-
+ 
   return (
     <>
       {/* <Provider store={store}> */}
@@ -117,7 +118,7 @@ function App({ user }) {
       </ToastProvider>
       {/* </Provider> */}
 
-     
+
     </>
   );
 }
