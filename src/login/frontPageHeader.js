@@ -36,13 +36,13 @@ import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
 import SwipeableViews from "react-swipeable-views";
 import { autoPlay } from "react-swipeable-views-utils";
-import SwipeableTextMobileStepper from "./carousel";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import IconButton from "@mui/material/IconButton";
 import SkipPreviousIcon from "@mui/icons-material/SkipPrevious";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import SkipNextIcon from "@mui/icons-material/SkipNext";
+import Images from "./carousel";
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
@@ -54,20 +54,12 @@ function Header({ logout, isAuthenticated, user }) {
   const [isHovered, setIsHovered] = useState(false);
   const [newJoinee, setNewJoinee] = useState([]);
   const marqueeRef = useRef(null);
-  const handleMouseEnter = () => {
+  const handleMouseOver = () => {
     setIsHovered(true);
     marqueeRef.current.stop();
   };
-
-  const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-    ...theme.typography.body2,
-    padding: theme.spacing(1),
-    textAlign: "center",
-    color: theme.palette.text.secondary,
-  }));
-  const theme = useTheme();
-  const handleMouseLeave = () => {
+ 
+  const handleMouseOut = () => {
     setIsHovered(false);
     marqueeRef.current.start();
   };
@@ -98,6 +90,8 @@ function Header({ logout, isAuthenticated, user }) {
   useEffect(() => {
     getNewJoinee();
   }, []);
+ 
+   
 
   let userRole = user ? user.role : "";
 
@@ -218,22 +212,10 @@ function Header({ logout, isAuthenticated, user }) {
     ];
   }
 
-  let joinees, birday, result;
-  joinees = newJoinee.map((value) => {
-    return {
-      ...value,
-    };
-  });
-
-  birday = birthdaydate.map((d) => {
-    return {
-      ...d,
-      name: d.username,
-    };
-  });
-
-  result = [...joinees, ...birday];
-  console.log("result", result);
+  let name,birday,anniv;
+  name=newJoinee.length > 0;
+  birday=birthdaydate.length > 0;
+  anniv=anniversary.length > 0;
 
   const start = (
     <>
@@ -287,6 +269,7 @@ function Header({ logout, isAuthenticated, user }) {
         direction="row"
         justifyContent="center"
         alignItems="center"
+        // sx={{backgroundColor:"#e0f7fa"}}
       >
         <div>
           <div class="flip-card">
@@ -391,6 +374,7 @@ function Header({ logout, isAuthenticated, user }) {
         direction="row"
         justifyContent="space-evenly"
         alignItems="center"
+        // sx={{backgroundColor:"#e0f7fa"}}
       >
         {/* <div style={{margin:'25px'}}>  */}
         <a href="https://thesiliconreview.net/2019/profile/harnessing-cutting-edge-innovation-to-deliver-market">
@@ -416,24 +400,27 @@ function Header({ logout, isAuthenticated, user }) {
         direction="row"
         justifyContent="space-evenly"
         alignItems="center"
+        // sx={{backgroundColor:"#e0f7fa"}}
       >
         {" "}
-        {birthdaydate.length > 0 && (
+        {name  || birday || anniv ?
           <Box
             sx={{
               "& > :not(style)": {
                 m: 2,
-                width: 400,
+                width: 500,
                 height: 300,
               },
             }}
           >
-            <Card sx={{}} >
+            <Card>
+              <h3 style={{textAlign:'center',backgroundColor:"rgb(242 81 22)",color:'white'}}>Notifications</h3>
               <marquee
                 direction="up"
                 scrolldelay="200"
-                onmouseover="this.stop()" 
-                onmouseout="this.start()"
+                ref={marqueeRef}
+                onMouseEnter={handleMouseOver} 
+                onMouseOut={handleMouseOut}
                 height="100%"
                 style={{ textAlign: "center" }}
               >
@@ -443,7 +430,7 @@ function Header({ logout, isAuthenticated, user }) {
                       <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'  }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit'}}>
+                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit',}}>
                               Happy birthday <br />
                               {res.username} 🎂
                             </Typography>
@@ -459,7 +446,7 @@ function Header({ logout, isAuthenticated, user }) {
                         </Box>
                         <CardMedia
                           component="img"
-                          sx={{ width: 115 }}
+                          sx={{ width: 115 ,ml:20}}
                           image={res.avatar}
                           alt="Live from space album cover"
                         />
@@ -490,7 +477,7 @@ function Header({ logout, isAuthenticated, user }) {
                         </Box>
                         <CardMedia
                           component="img"
-                          sx={{ width: 115 }}
+                          sx={{ width: 115,ml:20 }}
                           image={join.avatar}
                           alt="Live from space album cover"
                         />
@@ -501,10 +488,10 @@ function Header({ logout, isAuthenticated, user }) {
 
                 {anniversary.map((person, i) => {
                   return <>
-                  <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'   }}>
+                  <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'  }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit',fontSize:'20px'}}>
+                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit',fontSize:'20px' }}>
                               Happy Work Anniversary <br />
                               {person.username} 
                             </Typography>
@@ -520,7 +507,7 @@ function Header({ logout, isAuthenticated, user }) {
                         </Box>
                         <CardMedia
                           component="img"
-                          sx={{ width: 115 }}
+                          sx={{ width: 115 ,ml:12}}
                           image={person.avatar}
                           alt="Live from space album cover"
                         />
@@ -529,10 +516,10 @@ function Header({ logout, isAuthenticated, user }) {
               </marquee>
             </Card>
           </Box>
-        )}
+        :''}
         {/* </Grid> */}
         {/* </Grid> */}
-        <SwipeableTextMobileStepper />
+        <Images/>
       </Grid>
     </div>
   );
@@ -544,3 +531,6 @@ const mapStateToProps = (state) => ({
 });
 
 export default connect(mapStateToProps, { logout })(Header);
+
+
+
