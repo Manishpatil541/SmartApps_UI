@@ -491,7 +491,7 @@ function Header({ logout, isAuthenticated, user }) {
                   <Card sx={{ display: "flex", margin:"12px",backgroundColor:'#fafafa'  }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit',fontSize:'20px' }}>
+                            <Typography component="div" variant="h5" sx={{fontFamily:'inherit',fontSize:'21px' }}>
                               Happy Work Anniversary <br />
                               {person.username} 
                             </Typography>
@@ -507,7 +507,7 @@ function Header({ logout, isAuthenticated, user }) {
                         </Box>
                         <CardMedia
                           component="img"
-                          sx={{ width: 115 ,ml:12}}
+                          sx={{ width: 115 ,ml:11}}
                           image={person.avatar}
                           alt="Live from space album cover"
                         />
