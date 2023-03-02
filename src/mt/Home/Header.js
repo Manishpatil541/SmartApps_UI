@@ -36,7 +36,7 @@ const HeaderMT = ({ logout, user }) => {
     <div>
 
 
-      <div className="main-navLMT">
+      <div className="main-navMT">
 
         <ul>
           <li><img src={logo1} style={{ position: "relative", top: "10px " }} onClick={() => navigate("/")} height="40" alt="SE_logo" /></li>
