@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import { logout } from "./actions/auth";
@@ -16,11 +16,18 @@ import silicon from "../assets/silicon_review.jpg";
 import insight from "../assets/innsight.jpg";
 import content from "../assets/contents(2).jpg";
 import Typography from "@mui/material/Typography";
+import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
+import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
+import SwipeableViews from "react-swipeable-views";
+import { autoPlay } from "react-swipeable-views-utils";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
+import IconButton from "@mui/material/IconButton";
+import SkipPreviousIcon from "@mui/icons-material/SkipPrevious";
+import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import SkipNextIcon from "@mui/icons-material/SkipNext";
+import Images from "./carousel";
 import { Box, Card } from "@mui/material";
-import SwipeableTextMobileSteppers from "./carousel";
-
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
@@ -28,12 +35,18 @@ function Header({ logout, isAuthenticated, user }) {
   const navigate = useNavigate();
   const [birthdaydate, setBirthdayDate] = useState([]);
   const [anniversary, setAnniversary] = useState([]);
-  const [newJoinee, setNewJoinee] = useState([])
+  const [isHovered, setIsHovered] = useState(false);
+  const [newJoinee, setNewJoinee] = useState([]);
+  const marqueeRef = useRef(null);
+  const handleMouseOver = () => {
+    setIsHovered(true);
+    marqueeRef.current.stop();
+  };
 
-  let dates = new Date()
-  dates = dates.getFullYear();
-
-
+  const handleMouseOut = () => {
+    setIsHovered(false);
+    marqueeRef.current.start();
+  };
 
   useEffect(() => {
     FrontpageServicess.getAnniversary("/api/anniversary/")
@@ -62,10 +75,18 @@ function Header({ logout, isAuthenticated, user }) {
     getNewJoinee();
   }, []);
 
+  let dates = new Date()
+  dates = dates.getFullYear();
+
+  let name,birday,anniv;
+  name=newJoinee.length > 0;
+  birday=birthdaydate.length > 0;
+  anniv=anniversary.length > 0;
+
   let userRole = user ? user.role : "";
   let userAvatar = user ? user.avatar : "";
 
- 
+
   return (
     <>
       <div className="main-nav">
@@ -134,6 +155,7 @@ function Header({ logout, isAuthenticated, user }) {
         direction="row"
         justifyContent="center"
         alignItems="center"
+      // sx={{backgroundColor:"#e0f7fa"}}
       >
         <div>
           <div class="flip-card">
@@ -240,6 +262,7 @@ function Header({ logout, isAuthenticated, user }) {
         direction="row"
         justifyContent="space-evenly"
         alignItems="center"
+      // sx={{backgroundColor:"#e0f7fa"}}
       >
         {/* <div style={{margin:'25px'}}>  */}
         <a href="https://thesiliconreview.net/2019/profile/harnessing-cutting-edge-innovation-to-deliver-market">
@@ -257,31 +280,32 @@ function Header({ logout, isAuthenticated, user }) {
       </Grid>
       <br />
 
-
-
       <Grid
         container
         direction="row"
         justifyContent="space-evenly"
         alignItems="center"
+      // sx={{backgroundColor:"#e0f7fa"}}
       >
         {" "}
-        {birthdaydate.length > 0 && (
+        {name || birday || anniv ?
           <Box
             sx={{
               "& > :not(style)": {
                 m: 2,
-                width: 400,
+                width: 500,
                 height: 300,
               },
             }}
           >
-            <Card sx={{}} >
+            <Card>
+              <h3 style={{ textAlign: 'center', backgroundColor: "rgb(242 81 22)", color: 'white' }}>Notifications</h3>
               <marquee
                 direction="up"
                 scrolldelay="200"
-                onmouseover="this.stop()"
-                onmouseout="this.start()"
+                ref={marqueeRef}
+                onMouseEnter={handleMouseOver}
+                onMouseOut={handleMouseOut}
                 height="100%"
                 style={{ textAlign: "center" }}
               >
@@ -291,7 +315,7 @@ function Header({ logout, isAuthenticated, user }) {
                       <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit' }}>
+                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', }}>
                               Happy birthday <br />
                               {res.username} 🎂
                             </Typography>
@@ -307,7 +331,7 @@ function Header({ logout, isAuthenticated, user }) {
                         </Box>
                         <CardMedia
                           component="img"
-                          sx={{ width: 115 }}
+                          sx={{ width: 115, ml: 20 }}
                           image={res.avatar}
                           alt="Live from space album cover"
                         />
@@ -338,7 +362,7 @@ function Header({ logout, isAuthenticated, user }) {
                         </Box>
                         <CardMedia
                           component="img"
-                          sx={{ width: 115 }}
+                          sx={{ width: 115, ml: 20 }}
                           image={join.avatar}
                           alt="Live from space album cover"
                         />
@@ -368,7 +392,7 @@ function Header({ logout, isAuthenticated, user }) {
                       </Box>
                       <CardMedia
                         component="img"
-                        sx={{ width: 115 }}
+                        sx={{ width: 115, ml: 12 }}
                         image={person.avatar}
                         alt="Live from space album cover"
                       />
@@ -377,11 +401,12 @@ function Header({ logout, isAuthenticated, user }) {
               </marquee>
             </Card>
           </Box>
-        )}
-
-
-        <SwipeableTextMobileSteppers />
+          : ''}
+      
+        <Images />
       </Grid>
+
+
       <div style={{ backgroundColor: "rgb(3,76,140)", marginTop: "8px", padding: "1px" }}>
         <p style={{ textAlign: "center" }}>Designed and Developed by  <span style={{ color: "orange" }}>Smart Enovations </span> | © {dates}</p>
       </div>
@@ -398,3 +423,6 @@ const mapStateToProps = (state) => ({
 });
 
 export default connect(mapStateToProps, { logout })(Header);
+
+
+
