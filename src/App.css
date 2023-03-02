@@ -768,6 +768,7 @@ table22 tr::before {
   margin: 0;
   padding: 0;
   overflow: visible;
+  
 
 }
 
@@ -912,3 +913,5 @@ table22 tr::before {
   border-radius: 60px;
   z-index: 1000;
 }
+ 
+ 
