@@ -101,7 +101,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user, data }) => {
       <div className="main-navLMT">
 
         <ul>
-          <li><img src={logo1} style={{ position: "relative", top: "10px " }} onClick={() => navigate("/")} height="40" alt="SE_logo" /></li>
+          <li><img src={logo1} style={{ position: "relative", top: "10px" ,left:"20px"}} onClick={() => navigate("/")} height="40" alt="SE_logo" /></li>
         </ul>
         <ul style={{ position: "relative", left: "140px", top: "10px" }}>
 

@@ -13,14 +13,14 @@ import {
   useGridApiContext,
   useGridSelector,
 } from "@mui/x-data-grid";
- 
+
 
 const projectService = new ProjectService();
 
 function ProjectReport() {
   const [projectDetails, setProjectDetails] = React.useState([]);
   const [projectDetailsData, setProjectDetailsData] = React.useState([]);
-  
+
   React.useEffect(() => {
     projectService
       .getProjectDetails("/api/project_create/project-create/")
@@ -28,7 +28,7 @@ function ProjectReport() {
       .catch((err) => console.error(err));
   }, []);
 
-   
+
 
   React.useEffect(() => {
     projectService
@@ -62,14 +62,12 @@ function ProjectReport() {
       display: "none",
     },
     "& .MuiDataGrid-columnHeader, .MuiDataGrid-cell": {
-      borderRight: `0.2px solid ${
-        theme.palette.mode === "light" ? "#e0e0e0" : "#303030"
-      }`,
+      borderRight: `0.2px solid ${theme.palette.mode === "light" ? "#e0e0e0" : "#303030"
+        }`,
     },
     "& .MuiDataGrid-columnsContainer, .MuiDataGrid-cell": {
-      borderBottom: `0.2px solid ${
-        theme.palette.mode === "light" ? "#9e9e9e" : "#303030"
-      }`,
+      borderBottom: `0.2px solid ${theme.palette.mode === "light" ? "#9e9e9e" : "#303030"
+        }`,
     },
     "& .MuiDataGrid-cell": {
       color:
@@ -96,7 +94,7 @@ function ProjectReport() {
     project_code: { choices: [] },
   });
 
- 
+
   const getPartNoOptions = () => {
     projectService
       .getAssignCodeOptions()
@@ -110,7 +108,7 @@ function ProjectReport() {
     getPartNoOptions();
   }, []);
 
-   
+
 
   const getroleOptions = () => {
     projectService
@@ -149,7 +147,7 @@ function ProjectReport() {
     },
   };
 
-   
+
   function CustomPagination() {
     const apiRef = useGridApiContext();
     const page = useGridSelector(apiRef, gridPageSelector);
@@ -169,19 +167,19 @@ function ProjectReport() {
     );
   }
 
-    
+
 
   return (
-    <div>
+    <div style={{ position: "relative", top: "120px" }}>
       <Typography
-        style={{  margin: 20 }}
+
         gutterbottom=" true"
         variant="h5"
         align="center"
       >
         Project Report
       </Typography>
-     
+
 
       <Grid
         sx={{ marginLeft: "20px", marginRight: "20px", marginBottom: "20px" }}
@@ -193,20 +191,20 @@ function ProjectReport() {
             height: 450,
             width: "98%",
             "& .super-app-theme--header": {
-               backgroundColor: "#20ad96"
+              backgroundColor: "#20ad96"
             }
           }}
         >
           <StyledDataGrid
             columns={[
-              { field: "entry_date", headerName: "Date", width: 150,headerClassName: "super-app-theme--header", },
-              { field: "entry_day", headerName: "Entry Day", width: 150 ,headerClassName: "super-app-theme--header"},
+              { field: "entry_date", headerName: "Date", width: 150, headerClassName: "super-app-theme--header", },
+              { field: "entry_day", headerName: "Entry Day", width: 150, headerClassName: "super-app-theme--header" },
               {
                 field: "project_id", headerName: "Project ID",
                 valueGetter: (params) => {
                   return params.row.timesheet_row_id?.project_id;
                 },
-                width: 100,headerClassName: "super-app-theme--header"
+                width: 100, headerClassName: "super-app-theme--header"
               },
               {
                 field: "project_name",
@@ -241,17 +239,17 @@ function ProjectReport() {
                 headerName: "Employee",
                 width: 200, headerClassName: "super-app-theme--header"
               },
-              { field: "entry_description", headerName: "Entry Description", width: 300 ,headerClassName: "super-app-theme--header" },
+              { field: "entry_description", headerName: "Entry Description", width: 300, headerClassName: "super-app-theme--header" },
               {
                 field: "activity_name",
                 valueGetter: (params) => {
                   return params.row.timesheet_row_id?.activity_name;
                 },
                 headerName: "Activity",
-                width: 150,headerClassName: "super-app-theme--header"
+                width: 150, headerClassName: "super-app-theme--header"
               },
 
-              { field: "entry_hour", headerName: " Entry Hour", width: 100,headerClassName: "super-app-theme--header" },
+              { field: "entry_hour", headerName: " Entry Hour", width: 100, headerClassName: "super-app-theme--header" },
             ]}
             rows={projectDetailsData}
             components={{ Toolbar: GridToolbar, Pagination: CustomPagination }}
@@ -259,10 +257,10 @@ function ProjectReport() {
             pageSize={6}
             rowsPerPageOptions={[6]}
           />
-        
+
         </Box>
       </Grid>
-    
+
     </div>
   );
 }

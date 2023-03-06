@@ -157,6 +157,7 @@ function EmployeeConfirmationDetails({ user }) {
   }, [user]);
 
   let userRole = profileDetail.role;
+  
   useEffect(() => {
     getProfile();
   }, [getProfile]);
@@ -184,8 +185,9 @@ function EmployeeConfirmationDetails({ user }) {
         direction="row"
         justifyContent="center"
         alignItems="center"
+         
       >
-        <FormControl fullWidth size="small" sx={{ width: "200px", mt: 5 }}>
+        <FormControl fullWidth size="small" sx={{ width: "200px", mt: 5, position: "relative", top: "40px" }}  >
           <InputLabel id="demo-simple-select-label">Status</InputLabel>
           <Select
             value={status}
@@ -207,8 +209,11 @@ function EmployeeConfirmationDetails({ user }) {
         direction="row"
         justifyContent="center"
         alignItems="center"
+        
+      
       >
-        <FormControl fullWidth size="small" sx={{ width: "220px", mt: 5 }}>
+        <div             style={{ position: "relative", top: "40px" }}> 
+        <FormControl fullWidth size="small" sx={{ width: "220px", mt: 10 }}>
           <InputLabel id="demo-simple-select-label">Status</InputLabel>
           <Select
             value={status}
@@ -222,6 +227,7 @@ function EmployeeConfirmationDetails({ user }) {
             ))}
           </Select>
         </FormControl>
+        </div>
       </Grid>}
 
       <Grid
@@ -230,7 +236,7 @@ function EmployeeConfirmationDetails({ user }) {
         justifyContent="center"
         alignItems="center"
       >
-        <Box sx={{ mt: 5, width: "80%" }}>
+        <Box sx={{ mt: 5, width: "80%", position: "relative", top: "40px" }}>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead>

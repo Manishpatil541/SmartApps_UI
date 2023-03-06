@@ -7,6 +7,7 @@ import Table from '@mui/material/Table';
 import TableRow from '@mui/material/TableRow';
 import TableBody from '@mui/material/TableBody';
 import moment from "moment";
+import { Link } from "react-router-dom";
 
 
 const projectService = new ProjectService();
@@ -57,7 +58,11 @@ function RejectedProjects() {
                 <TableBody>
                     {projectDetails.map((projectDetail) => (
                         <TableRow>
-                            <TableCell>{projectDetail.project_name}</TableCell>
+                           <TableCell>
+                                <Link to={`/pmt/editProject/${projectDetail.id}`}>
+                                    {projectDetail.project_name}
+                                </Link>
+                            </TableCell>
                             <TableCell>{projectDetail.project_id}</TableCell>
                             <TableCell>{projectDetail.scope_of_project}</TableCell>
                             <TableCell>{projectDetail.hardware_requirements}</TableCell>

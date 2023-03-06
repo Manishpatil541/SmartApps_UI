@@ -7,12 +7,13 @@ import Table from '@mui/material/Table';
 import TableRow from '@mui/material/TableRow';
 import TableBody from '@mui/material/TableBody';
 // import { ApproveRejectPoButton } from "../ApprovalRejectProject";
-import Link from '@mui/material/Link';
+ 
 import DialogueForm from "./Dialog";
 import DataTable from "./Table";
 import CustomizedTables from "./Table2"
 import "./approvedProject.css"
 import moment from "moment";
+import { Link } from "react-router-dom";
 
 const projectService = new ProjectService();
 
@@ -41,23 +42,23 @@ function ProjectTable() {
     };
     return (
         <TableContainer component={Paper}>
-             <div className="float" style={{ display: "flex", height: "fitContent" }}>
-                <Button 
-                onClick={handleClickOpen} 
-                variant="contained"
-                    style={{ height: "40px", marginBottom:"10px" }} color="success">
+            <div className="float" style={{ display: "flex", height: "fitContent" }}>
+                <Button
+                    onClick={handleClickOpen}
+                    variant="contained"
+                    style={{ height: "40px", marginBottom: "10px" }} color="success">
                     Add New
                 </Button>
                 <Typography
                     variant="h5"
                     id="tableTitle"
                     padding="5px"
-                    marginLeft="38%"    
+                    marginLeft="38%"
                     // backgroundColor="aliceblue"
-                     
+
                     borderRadius={"25px"}
                 >
-                   Approved Projects 
+                    Approved Projects
                 </Typography>
             </div>
             <DialogueForm
@@ -67,30 +68,35 @@ function ProjectTable() {
             <Table>
                 <TableHead>
                     <TableRow style={{ backgroundColor: "#57C4BE", fontWeight: "bold" }}>
-                        <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project Name</TableCell>
-                        <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project ID</TableCell>
-                        <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Project Scope</TableCell>
-                        <TableCell sx={{ fontWeight: "550" , fontSize:"16px", fontFamily:"inherit"}}>HardWare Requirement</TableCell>
-                        <TableCell sx={{ fontWeight: "550",fontSize:"16px", fontFamily:"inherit" }}>Resource type</TableCell>
-                        <TableCell sx={{ fontWeight: "550" , fontSize:"16px", fontFamily:"inherit"}}>Location</TableCell>
-                        <TableCell sx={{ fontWeight: "550", fontSize:"16px" , fontFamily:"inherit"}}>Type of project</TableCell>
-                        <TableCell sx={{ fontWeight: "550", fontSize:"16px", fontFamily:"inherit" }}>Start date</TableCell>
-                        <TableCell sx={{ fontWeight: "550", fontSize:"16px" , fontFamily:"inherit"}}>Estimated hours</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize: "16px", fontFamily: "inherit" }}>Project Name</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize: "16px", fontFamily: "inherit" }}>Project ID</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize: "16px", fontFamily: "inherit" }}>Project Scope</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize: "16px", fontFamily: "inherit" }}>HardWare Requirement</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize: "16px", fontFamily: "inherit" }}>Resource type</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize: "16px", fontFamily: "inherit" }}>Location</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize: "16px", fontFamily: "inherit" }}>Type of project</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize: "16px", fontFamily: "inherit" }}>Start date</TableCell>
+                        <TableCell sx={{ fontWeight: "550", fontSize: "16px", fontFamily: "inherit" }}>Estimated hours</TableCell>
 
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     {projectDetails.map((projectDetail) => (
                         <TableRow>
-                            <TableCell sx={{ fontSize:"16px"}} > {projectDetail.project_name}</TableCell>
-                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.project_id}</TableCell>
-                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.scope_of_project}</TableCell>
-                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.hardware_requirements}</TableCell>
-                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.resource_type}</TableCell>
-                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.working_loc}</TableCell>
-                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.project_type}</TableCell>
-                            <TableCell sx={{ fontSize:"15px" }}> {moment(projectDetail.start_date).format("YYYY-MM-DD")} </TableCell>
-                            <TableCell sx={{ fontSize:"16px" }}>{projectDetail.estimated_hours}</TableCell>
+                            <TableCell>
+                                <Link to={`/pmt/editProject/${projectDetail.id}`}>
+                                    {projectDetail.project_name}
+                                </Link>
+                            </TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{projectDetail.project_id}
+                            </TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{projectDetail.scope_of_project}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{projectDetail.hardware_requirements}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{projectDetail.resource_type}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{projectDetail.working_loc}</TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{projectDetail.project_type}</TableCell>
+                            <TableCell sx={{ fontSize: "15px" }}> {moment(projectDetail.start_date).format("YYYY-MM-DD")} </TableCell>
+                            <TableCell sx={{ fontSize: "16px" }}>{projectDetail.estimated_hours}</TableCell>
 
                         </TableRow>
                     ))}

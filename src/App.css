@@ -758,7 +758,8 @@ table22 tr::before {
   width: 100%;
   position: fixed;
   z-index: 110;
-  padding: 4px;
+  /* padding: 4px; */
+  height: 72px;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
@@ -768,7 +769,7 @@ table22 tr::before {
   margin: 0;
   padding: 0;
   overflow: visible;
-  
+
 
 }
 
@@ -865,6 +866,7 @@ table22 tr::before {
   border: none;
   cursor: pointer;
 }
+
 .dropdown1 {
   position: relative;
   display: inline-block;
@@ -886,7 +888,7 @@ table22 tr::before {
   display: block;
 }
 
- 
+
 
 .dropdown1-content1 a:hover {
   /* background-color: #f1f1f1; */
@@ -897,6 +899,7 @@ table22 tr::before {
 .dropdown1:hover .dropdown1-content1 {
   display: block;
 }
+
 #scroll {
   position: fixed;
   right: 20px;
@@ -913,7 +916,7 @@ table22 tr::before {
   border-radius: 60px;
   z-index: 1000;
 }
- 
+
 .main-navMT {
   background-color: #f5f5f5;
   display: block;
@@ -923,6 +926,7 @@ table22 tr::before {
   z-index: 110;
   padding: 4px;
   top: 2px;
+  height: 72px;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
@@ -932,7 +936,7 @@ table22 tr::before {
   margin: 0;
   padding: 0;
   overflow: visible;
-  
+
 
 }
 

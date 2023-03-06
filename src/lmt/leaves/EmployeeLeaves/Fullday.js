@@ -77,6 +77,7 @@ function Fullday({ refresh, user }) {
     leave_type: { choices: [] },
   });
 
+ 
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -91,7 +92,7 @@ function Fullday({ refresh, user }) {
       if (isAlreadyApplied) {
         displayErrorAlreadyApplied();
       }
-      else if (available >= 1 || formik.values.type === 4) {
+      else if (available >= 1 || formik.values.type === 3) {
         const data = {
           leave_type: formik.values.type,
           from_date: newDate,
@@ -126,7 +127,7 @@ function Fullday({ refresh, user }) {
         .required("Comment is required"),
     }),
   });
-
+  console.log(formik.values.type,'formik.values.type')
   const leave = leavedetails.filter((data) => data.leave_type === formik.values.type)
 
   const available = leave.map((data) => {

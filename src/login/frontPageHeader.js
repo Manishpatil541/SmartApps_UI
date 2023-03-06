@@ -78,10 +78,10 @@ function Header({ logout, isAuthenticated, user }) {
   let dates = new Date()
   dates = dates.getFullYear();
 
-  let name,birday,anniv;
-  name=newJoinee.length > 0;
-  birday=birthdaydate.length > 0;
-  anniv=anniversary.length > 0;
+  let name, birday, anniv;
+  name = newJoinee.length > 0;
+  birday = birthdaydate.length > 0;
+  anniv = anniversary.length > 0;
 
   let userRole = user ? user.role : "";
   let userAvatar = user ? user.avatar : "";
@@ -402,7 +402,7 @@ function Header({ logout, isAuthenticated, user }) {
             </Card>
           </Box>
           : ''}
-      
+
         <Images />
       </Grid>
 

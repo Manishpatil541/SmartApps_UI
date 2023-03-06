@@ -219,7 +219,7 @@ function AsignRoles() {
   
   return (
     <div>
-      <div>
+      <div style={{position:"relative",top:"120px"}}>
         <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
           Assign Roles
         </Typography>
@@ -473,7 +473,7 @@ function AsignRoles() {
 
       </div>
 
-      <TableContainer sx={{ padding: "50px" }} component={Paper}>
+      <TableContainer sx={{ padding: "50px" }} component={Paper} style={{position:"relative",top:"120px"}}>
         <Table>
           <TableHead>
             <TableRow

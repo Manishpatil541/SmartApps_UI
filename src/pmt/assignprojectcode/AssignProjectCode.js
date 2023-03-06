@@ -212,7 +212,7 @@ function AssignProjectCode() {
 
   return (
     <div>
-      <div>
+      <div style={{ position: "relative", top: "120px" }}>
         <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
           Assign Project Code
         </Typography>
@@ -525,7 +525,7 @@ function AssignProjectCode() {
           </DialogActions>
         </Dialog>
       </div>
-      <TableContainer sx={{ padding: "50px" }} component={Paper}>
+      <TableContainer sx={{ padding: "50px" }} component={Paper} style={{ position: "relative", top: "120px" }}>
         <Table>
           <TableHead>
             <TableRow

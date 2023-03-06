@@ -18,19 +18,18 @@ const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
 const images = [
     {
-        label: 'San Francisco – Oakland Bay Bridge, United States',
+
         imgPath: img2,
     },
     {
-        label: 'Bird',
+
         imgPath: img3,
     },
     {
-        label: 'Bali, Indonesia',
+
         imgPath: img4,
     },
     {
-        label: 'Goč, Serbia',
         imgPath: img5,
 
     },
@@ -52,7 +51,7 @@ function SwipeableTextMobileStepper() {
     const handleStepChange = (step: number) => {
         setActiveStep(step);
     };
- 
+
 
     return (
         <Box sx={{ maxWidth: "100%", flexGrow: 1, overflowY: "hidden" }}>
@@ -90,7 +89,7 @@ function SwipeableTextMobileStepper() {
 
                                 }}
                                 src={step.imgPath}
-                                alt={step.label}
+
                             />
                         ) : null}
                     </div>

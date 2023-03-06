@@ -1,5 +1,5 @@
 
-import  React, {useContext} from "react";
+import React, { useContext } from "react";
 import { styled } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
@@ -38,7 +38,7 @@ export default function TimeSheetActivity() {
   const [options, setOptions] = React.useState({
     user_type: { choices: [] },
   });
-  
+
   const getData = () => {
     projectService
       .getTimeSheetActivityData()
@@ -61,14 +61,14 @@ export default function TimeSheetActivity() {
         setActivity("");
         setUser("");
         toast.showSuccess("Activity Added  Succssfully !!!!");
-       getData();
+        getData();
       })
       .catch((err) => {
         console.error(err);
       });
   };
 
- 
+
 
   const getOptions = () => {
     projectService
@@ -96,16 +96,16 @@ export default function TimeSheetActivity() {
 
   const deleteActivity = (id) => {
     projectService
-    .deleteActivityRow(id)
-    .then(( ) => {
-      toast.showError("Activity Deleted  Succssfully !!!!");
-      getData();
-    })
-   
+      .deleteActivityRow(id)
+      .then(() => {
+        toast.showError("Activity Deleted  Succssfully !!!!");
+        getData();
+      })
+
   };
 
   return (
-    <div>
+    <div style={{ position: "relative", top: "120px" }}>
       <Card style={{ padding: "0px ", margin: "0 auto" }}>
         <CardContent>
           <form>
@@ -217,7 +217,7 @@ export default function TimeSheetActivity() {
         </Grid>
       </Grid> */}
 
-      <div className="float" style={{ display: "flex", height: "fitContent" }}>
+      <div className="float" style={{ display: "flex", height: "fitContent" , position: "relative", top: "120px" }}>
         <Typography
           variant="h5"
           // marginLeft="100px"
@@ -231,7 +231,7 @@ export default function TimeSheetActivity() {
         </Typography>
       </div>
 
-      <TableContainer sx={{ padding: "50px" }} component={Paper}>
+      <TableContainer sx={{ padding: "50px" }} component={Paper} style={{ position: "relative", top: "120px" }}>
         <Table>
           <TableHead>
             <TableRow
