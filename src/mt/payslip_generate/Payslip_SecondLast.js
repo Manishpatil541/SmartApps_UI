@@ -45,7 +45,7 @@ export default function Payslip_Secondlastyear() {
   };
 
   return (
-    <>
+    <div >
       <Grid
         container
         direction="column"
@@ -91,6 +91,6 @@ export default function Payslip_Secondlastyear() {
           </Table>
         </TableContainer>
       </Grid>
-    </>
+    </div>
   );
 }

@@ -177,7 +177,7 @@ function User() {
 
     return (
         <>
-            <Grid
+            <Grid 
                 container
                 direction="row"
                 justifyContent="center"
@@ -185,7 +185,7 @@ function User() {
                 paddingTop={5}
                 paddingBottom={5}
             >
-                <Button
+                <Button sx={{mt:8}}
                     variant="contained"
                     onClick={(_) => {
                         navigate(`/mt/adduser`);

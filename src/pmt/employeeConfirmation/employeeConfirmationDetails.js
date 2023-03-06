@@ -27,7 +27,6 @@ function EmployeeConfirmationDetails({ user }) {
   const [comment, setComment] = useState("");
   const [visible, setVisible] = useState(false);
   const [profileDetail, setProfileDetail] = useState({});
-  // const [formValues, setFormvalues] = useState(initialValues);
   const [employeeName, setEmployeeName] = useState("");
   const [recommended, setRecommended] = React.useState("");
 

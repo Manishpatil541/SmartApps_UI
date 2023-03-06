@@ -26,14 +26,14 @@ export default function Detailpage() {
   }, []); //eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <>
+    <div style={{position:'relative',top:'90px'}}>
       <CardHeader
-        style={{ display: "Flex", textAlign: "center" }}
+        style={{ display: "Flex", textAlign: "center"}}
         title={
           <h3 style={{ color: "Blue" }}>Employer & Employee Discussions</h3>
         }
       ></CardHeader>
-      <Card style={{ marginLeft: "30%", marginRight: "30%" }}>
+      <Card style={{ marginLeft: "30%", marginRight: "30%", }}>
         <form>
           <FormControl style={{ margin: 10 }}>
             <label htmlFor="discussion_topic">Discussion Topic</label>
@@ -69,6 +69,6 @@ export default function Detailpage() {
           </FormControl>
         </form>
       </Card>
-    </>
+    </div>
   );
 }

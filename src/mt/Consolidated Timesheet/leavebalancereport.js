@@ -49,7 +49,7 @@ export default function LeaveBalanceReport() {
   };
 
   return (
-    <Box sx={{ width: '100%' }}>
+    <Box sx={{ width: '100%',position:'relative',top:'90px'}}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}
       style={{
         display: "flex",

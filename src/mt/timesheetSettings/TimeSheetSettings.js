@@ -25,7 +25,7 @@ export default function TimeSheetSettings() {
         justifyContent="center"
         alignItems="center"
       >
-        <Box sx={{ width: '100%', typography: 'body1' }}>
+        <Box sx={{ width: '100%', typography: 'body1',mt:12 }}>
           <TabContext value={value}>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
               <TabList onChange={handleChange} aria-label="lab API tabs example" centered>

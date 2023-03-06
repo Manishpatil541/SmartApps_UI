@@ -12,6 +12,15 @@ const policyservice = new PolicyService();
 const HeaderMT = ({ logout, user }) => {
   const navigate = useNavigate();
   const [profileDetail, setProfileDetail] = React.useState({});
+  const [color, setColor] = React.useState('orange');
+  const [color1, setColor1] = React.useState('#f5f5f5 ');
+  const [color2, setColor2] = React.useState('#f5f5f5 ');
+  const [color3, setColor3] = React.useState('#f5f5f5 ');
+  const [color4, setColor4] = React.useState('#f5f5f5 ');
+  const [color5, setColor5] = React.useState('#f5f5f5 ');
+  const [color6, setColor6] = React.useState('#f5f5f5 ');
+  const [color7, setColor7] = React.useState('#f5f5f5 ');
+  const [color8, setColor8] = React.useState('#f5f5f5 ');
 
   const getProfile = React.useCallback(() => {
     if (user) {
@@ -29,8 +38,113 @@ const HeaderMT = ({ logout, user }) => {
   let userRole = profileDetail.role;
   let userAvatar = user ? user.avatar : "";
 
+  const setColors = () => {
+    setColor("orange")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor3("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor5("#f5f5f5 ")
+    setColor6("#f5f5f5 ")
+    setColor7("#f5f5f5 ")
+    setColor8("#f5f5f5 ")
+  }
 
+  const setColors1 = () => {
+    setColor1("orange")
+    setColor("#f5f5f5")
+    setColor2(" #f5f5f5")
+    setColor3("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor5("#f5f5f5 ")
+    setColor6("#f5f5f5 ")
+    setColor7("#f5f5f5 ")
+    setColor8("#f5f5f5 ")
+  }
 
+  const setColors2 = () => {
+    setColor2("orange")
+    setColor("#f5f5f5")
+    setColor1(" #f5f5f5")
+    setColor3(" #f5f5f5")
+    setColor4("#f5f5f5 ")
+    setColor5("#f5f5f5 ")
+    setColor6("#f5f5f5 ")
+    setColor7("#f5f5f5 ")
+    setColor8("#f5f5f5 ")
+  }
+
+  const setColors3 = () => {
+    setColor3("orange")
+    setColor("#f5f5f5")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor5("#f5f5f5 ")
+    setColor6("#f5f5f5 ")
+    setColor7("#f5f5f5 ")
+    setColor8("#f5f5f5 ")
+  }
+
+  const setColors4 = () => {
+    setColor4("orange")
+    setColor("#f5f5f5")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor3("#f5f5f5 ")
+    setColor5(" #f5f5f5")
+    setColor6("#f5f5f5 ")
+    setColor7("#f5f5f5 ")
+    setColor8("#f5f5f5 ")
+  }
+
+  const setColors5 = () => {
+    setColor5("orange")
+    setColor("#f5f5f5")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor3("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor6("#f5f5f5 ")
+    setColor7("#f5f5f5 ")
+    setColor8("#f5f5f5 ")
+  }
+
+  const setColors6 = () => {
+    setColor6("orange")
+    setColor("#f5f5f5")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor3("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor5(" #f5f5f5")
+    setColor7("#f5f5f5")
+    setColor8("#f5f5f5 ")
+  }
+  
+  const setColors7 = () => {
+    setColor7("orange")
+    setColor("#f5f5f5")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor3("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor5(" #f5f5f5")
+    setColor6(" #f5f5f5")
+    setColor8(" #f5f5f5")
+  }
+
+  const setColors8 = () => {
+    setColor8("orange")
+    setColor("#f5f5f5")
+    setColor1("#f5f5f5 ")
+    setColor2("#f5f5f5 ")
+    setColor3("#f5f5f5 ")
+    setColor4("#f5f5f5 ")
+    setColor5(" #f5f5f5")
+    setColor6(" #f5f5f5")
+    setColor7(" #f5f5f5")
+  }
 
   return (
     <div>
@@ -46,10 +160,9 @@ const HeaderMT = ({ logout, user }) => {
           {
             userRole === "Employee" || userRole === "BDE Manager" || userRole === "BDE" || userRole === "Finance" ? (<>
 
-
-              <li  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
-              <li ><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
-              <li  ><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
+              <li onClick={setColors} style={{ border: `2px solid ${color}` }}  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
+              <li onClick={setColors1} style={{ border: `2px solid ${color1}` }}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
+              <li  onClick={setColors2} style={{ border: `2px solid ${color2}` }}><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
 
 
             </>) : ""}
@@ -57,20 +170,17 @@ const HeaderMT = ({ logout, user }) => {
           {
             userRole === "HR" ? (<>
 
-              <li  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
-              <li ><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
-              <li  ><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
-              <li  ><a onClick={() => navigate("/mt/users")} style={{ color: "black" }}>AddUser</a></li>
-
-
-
+              <li onClick={setColors} style={{ border: `2px solid ${color}` }}  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
+              <li onClick={setColors1} style={{ border: `2px solid ${color1}` }}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
+              <li onClick={setColors2} style={{ border: `2px solid ${color2}` }} ><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
+              <li onClick={setColors5}  style={{ border: `2px solid ${color5}` }} ><a onClick={() => navigate("/mt/users")} style={{ color: "black" }}>AddUser</a></li>
             </>) : ""}
 
           {
             userRole === "HR Admin" || userRole === "CEO" || userRole === "Admin" || userRole === "Program Manager" ? (<>
 
               <div class="dropdown" style={{ position: "relative", bottom: "10px" }}>
-                <button class="dropbtn1">Time Sheet</button>
+                <button class="dropbtn1" onClick={setColors7}  style={{ border: `2px solid ${color7}`}}>Time Sheet</button>
                 <div class="dropdown-content">
                   <a onClick={() => navigate("/mt/consolidated")}>Consolidated Timesheet </a>
                   <a onClick={() => navigate("/mt/timesheetsettings")}> TimeSheet Settings </a>
@@ -79,30 +189,26 @@ const HeaderMT = ({ logout, user }) => {
                 </div>
               </div>
               <div class="dropdown" style={{ position: "relative", bottom: "10px" }}>
-                <button class="dropbtn1">Leaves Details</button>
+                <button class="dropbtn1" onClick={setColors8}  style={{ border: `2px solid ${color8}`}}>Leaves Details</button>
                 <div class="dropdown-content">
                   <a onClick={() => navigate("/mt/leavebalancereport")}>LeaveBalanceDetails </a>
                   <a onClick={() => navigate("/mt/assignleave")}> Assignleave</a>
-
-
                 </div>
               </div>
 
-              <li  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
-              <li ><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
-              <li  ><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
-              <li  ><a onClick={() => navigate("/mt/users")} style={{ color: "black" }}>AddUser</a></li>
-              <li  ><a onClick={() => navigate("/mt/convetEmployee/")} style={{ color: "black" }}>ConvertEmployee</a></li>
-              <li  ><a onClick={() => navigate("/mt/confirmTrainee")} style={{ color: "black" }}>ConfirmTrainee</a></li>
-              <li  ><a onClick={() => navigate("/mt/users")} style={{ color: "black" }}>AddUser</a></li>
-              <li ><a onClick={() => navigate("/mt/hrd")} style={{ color: "black" }}>Discussions</a></li>
-
+              <li onClick={setColors} style={{ border: `2px solid ${color}` }} ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
+              <li onClick={setColors1} style={{ border: `2px solid ${color1}` }}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
+              <li onClick={setColors2} style={{ border: `2px solid ${color2}` }} ><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
+              <li onClick={setColors3} style={{ border: `2px solid ${color3}` }} ><a onClick={() => navigate("/mt/convetEmployee/")} style={{ color: "black" }}>ConvertEmployee</a></li>
+              <li  onClick={setColors4} style={{ border: `2px solid ${color4}` }}><a onClick={() => navigate("/mt/confirmTrainee")} style={{ color: "black" }}>ConfirmTrainee</a></li>
+              <li onClick={setColors5}  style={{ border: `2px solid ${color5}` }}> <a onClick={() => navigate("/mt/users")} style={{ color: "black" }}>AddUser</a></li>
+              <li onClick={setColors6}  style={{ border: `2px solid ${color6}` }}><a onClick={() => navigate("/mt/hrd")} style={{ color: "black" }}>Discussions</a></li>
 
             </>) : ""}
 
 
           {userRole === "Technical Manager" ? (<>
-            <li  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
+            <li  onClick={setColors} style={{ border: `2px solid ${color}` }} ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
             <li ><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
             <li  ><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
             <li  ><a onClick={() => navigate("/mt/confirmTrainee")} style={{ color: "black" }}>ConfirmTrainee</a></li>
