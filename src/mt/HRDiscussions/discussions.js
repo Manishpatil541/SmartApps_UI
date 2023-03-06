@@ -144,7 +144,7 @@ function HRDiscussion() {
 
   return (
     <>
-      <Grid
+      <Grid 
         container
         direction="row"
         justifyContent="center"
@@ -152,7 +152,7 @@ function HRDiscussion() {
         paddingTop={5}
         paddingBottom={5}
       >
-        <Button
+        <Button sx={{mt:8}}
           variant="contained"
           onClick={(_) => {
             navigate(`/mt/add-hrd`);

@@ -28,6 +28,7 @@ import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import SkipNextIcon from "@mui/icons-material/SkipNext";
 import Images from "./carousel";
 import { Box, Card } from "@mui/material";
+import Paper from '@mui/material/Paper';
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
@@ -295,10 +296,12 @@ function Header({ logout, isAuthenticated, user }) {
                 m: 2,
                 width: 500,
                 height: 300,
+                // backgroundColor:'#F9F9F9',
+                // boxShadow:'2px 2px 2px 2px'
               },
             }}
           >
-            <Card>
+            <Card component={Paper}>
               <h3 style={{ textAlign: 'center', backgroundColor: "rgb(242 81 22)", color: 'white' }}>Notifications</h3>
               <marquee
                 direction="up"
@@ -315,7 +318,7 @@ function Header({ logout, isAuthenticated, user }) {
                       <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', }}>
+                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit',position:'relative',left:'55px' }}>
                               Happy birthday <br />
                               {res.username} 🎂
                             </Typography>
@@ -346,7 +349,7 @@ function Header({ logout, isAuthenticated, user }) {
                       <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit' }}>
+                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit',position:'relative',left:'55px' }}>
                               Welcome to SE <br />
                               {join.username}
                             </Typography>
@@ -376,7 +379,7 @@ function Header({ logout, isAuthenticated, user }) {
                     <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                       <Box sx={{ display: "flex", flexDirection: "column" }}>
                         <CardContent sx={{ flex: "1 0 auto" }}>
-                          <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', fontSize: '20px' }}>
+                          <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', fontSize: '21px',position:'relative',left:'45px' }}>
                             Happy Work Anniversary <br />
                             {person.username}
                           </Typography>
@@ -410,10 +413,7 @@ function Header({ logout, isAuthenticated, user }) {
       <div style={{ backgroundColor: "rgb(3,76,140)", marginTop: "8px", padding: "1px" }}>
         <p style={{ textAlign: "center" }}>Designed and Developed by  <span style={{ color: "orange" }}>Smart Enovations </span> | © {dates}</p>
       </div>
-
-
     </>
-
   );
 }
 

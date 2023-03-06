@@ -22,12 +22,12 @@ function PaySlip({ data, user }) {
   let userRole = user.role;
 
   return (
-    <Box sx={{ width: "100%", typography: "body1" }}>
+    <Box sx={{ width: "100%", typography: "body1",position:'relative',top:'100px'}}>
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ? (
         <div>
           <Button
             variant="contained"
-            sx={{ position: "fixed", top: 70, right: 30, zIndex: 2000 }}
+            sx={{ position: "fixed", top: 108, right: 30, zIndex: 2000 }}
             onClick={(_) => {
               navigate(`/mt/import`);
             }}
@@ -39,7 +39,7 @@ function PaySlip({ data, user }) {
         ""
       )}
       <TabContext value={value}>
-        <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+        <Box sx={{ borderBottom: 1, borderColor: "divider", }}>
           <TabList onChange={handleChange} aria-label="Pay slip" centered>
             <Tab label={new Date().getFullYear()} value="1" />
             <Tab label={new Date().getFullYear() - 1} value="2" />

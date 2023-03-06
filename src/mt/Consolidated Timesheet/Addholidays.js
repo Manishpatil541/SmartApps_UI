@@ -296,16 +296,15 @@ function CustomToolbars()
   </GridToolbarContainer>);
  }
   return (
-    <div>
+    <div style={{position:'relative',top:'98px'}}>
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ? (
         <Grid
-          sx={{ mt: 4 }}
           container
           direction="row"
           justifyContent="center"
           alignItems="center"
         >
-          <Button variant="contained" onClick={handleOpen}>
+          <Button  variant="contained" onClick={handleOpen}>
             Add Holiday
           </Button>
         </Grid>

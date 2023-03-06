@@ -71,7 +71,7 @@ function Images() {
     <Box sx={{ maxWidth: 500, flexGrow: 1 }}>
       <Paper
         square
-        elevation={0}
+        elevation={7}
         sx={{
           display: 'flex',
           alignItems: 'center',

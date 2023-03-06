@@ -28,8 +28,7 @@ export default function PayslipImport() {
     };
     axios.post(url, formData, config)
       .then((response) => {
-         
-        toast.showSuccess("File Uploaded Succssfully!");
+        toast.showSuccess("File Uploaded Successfully!");
       })
       .catch((err) => {
         console.log(err)
@@ -39,7 +38,7 @@ export default function PayslipImport() {
   }
 
   return (
-    <div className="App">
+    <div className="App" style={{position:'relative',top:'90px'}}>
       <Grid
         container
         direction="row"

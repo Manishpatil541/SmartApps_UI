@@ -147,8 +147,8 @@ function Policy({ user }) {
   const docs = [{ uri: selectedUri }];
 
   return (
-    <div>
-      <Grid
+    <div style={{position:'relative',top:'60px'}}>
+      <Grid 
         container
         direction="row"
         justifyContent="center"
@@ -186,14 +186,14 @@ function Policy({ user }) {
             component="form" //#f3e5f5
             sx={{
               "& > :not(style)": {
-                m: 0,
+                mt: 0,
                 width: "96%",
                 marginLeft: "2.5ch",
                 marginTop: "2ch",
               },
             }}
           >
-            <Grid
+            <Grid 
               container
               direction="row"
               justifyContent="center"
@@ -207,7 +207,7 @@ function Policy({ user }) {
                   color: "white",
                   width: "340px",
                   fontSize: "20px",
-                  fontWeight: "600",
+                  fontWeight: "600"
                 }}
               />
             </Grid>

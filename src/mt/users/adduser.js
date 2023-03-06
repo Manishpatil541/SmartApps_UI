@@ -75,11 +75,9 @@ function AddUser() {
       .catch((err) => console.error(err));
   };
 
- 
-
   return (
-    <>
-      <Grid
+    <div style={{position:'relative',top:'90px'}}>
+      <Grid 
         container
         direction="row"
         justifyContent="center"
@@ -375,7 +373,7 @@ function AddUser() {
           </Button>
         </Grid>
       </Box>
-    </>
+    </div>
   );
 }
 

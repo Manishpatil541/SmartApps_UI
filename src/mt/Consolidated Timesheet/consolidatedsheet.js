@@ -331,8 +331,8 @@ console.log(date1)
   }, [sheet])
 
   return (
-    <>
-      <Grid sx={{ mt: 2 }}
+    <div style={{position:'relative',top:'100px'}}>
+      <Grid 
         container
         direction="row"
         justifyContent="center"
@@ -392,7 +392,7 @@ console.log(date1)
           />
         </Box>
       </Grid>
-    </>
+    </div>
   );
 }
 export default Consolidated;

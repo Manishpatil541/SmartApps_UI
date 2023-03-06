@@ -514,8 +514,6 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
     width: 100%;
     height: 100%;
   }
-
-
 }
 
 @media only screen and (max-width: 600px) {
@@ -634,7 +632,6 @@ table22 tr::before {
 }
 
 .main-nav ul li:hover {
-
   /* transform: scale(1.1); */
   cursor: pointer;
 }
@@ -685,7 +682,7 @@ table22 tr::before {
 .main-nav li a:hover,
 .main-nav .dropdown:hover .dropbtn {
   color: white;
-  background-color: #9F9D9C;
+  background-color: #9f9d9c;
 }
 
 .main-nav li.dropdown {
@@ -750,7 +747,6 @@ table22 tr::before {
   background-position: bottom;
 }
 
-
 .main-navLMT {
   background-color: #f5f5f5;
   display: block;
@@ -768,12 +764,9 @@ table22 tr::before {
   margin: 0;
   padding: 0;
   overflow: visible;
-  
-
 }
 
 .main-navLMT ul li:hover {
-
   /* transform: scale(1.1); */
   cursor: pointer;
 }
@@ -790,8 +783,6 @@ table22 tr::before {
 .main-navLMT li i:hover {
   transform: scale(1.1);
 }
-
-
 
 .main-navLMT li a,
 .main-navLMT .dropbtn {
@@ -816,7 +807,6 @@ table22 tr::before {
 .main-navLMT .brand-title {
   background-color: white !important;
 }
-
 
 .dropbtn1 {
   padding: 16px;
@@ -853,7 +843,6 @@ table22 tr::before {
 .dropdown-content a:hover {
   background-color: #f1f1f1;
   cursor: pointer;
-
 }
 
 .dropdown:hover .dropdown-content {
@@ -886,12 +875,9 @@ table22 tr::before {
   display: block;
 }
 
- 
-
 .dropdown1-content1 a:hover {
   /* background-color: #f1f1f1; */
   cursor: pointer;
-
 }
 
 .dropdown1:hover .dropdown1-content1 {
@@ -913,7 +899,7 @@ table22 tr::before {
   border-radius: 60px;
   z-index: 1000;
 }
- 
+
 .main-navMT {
   background-color: #f5f5f5;
   display: block;
@@ -921,8 +907,8 @@ table22 tr::before {
   width: 100%;
   position: fixed;
   z-index: 110;
-  padding: 4px;
-  top: 2px;
+  /* padding: 4px; */
+  height: 70px;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
@@ -932,12 +918,9 @@ table22 tr::before {
   margin: 0;
   padding: 0;
   overflow: visible;
-  
-
 }
 
 .main-navMT ul li:hover {
-
   /* transform: scale(1.1); */
   cursor: pointer;
 }
@@ -954,8 +937,6 @@ table22 tr::before {
 .main-navMT li i:hover {
   transform: scale(1.1);
 }
-
-
 
 .main-navMT li a,
 .main-navMT .dropbtn {
