@@ -116,8 +116,6 @@ function App({ user }) {
         </UserProvider>
       </ToastProvider>
       {/* </Provider> */}
-
-     
     </>
   );
 }

@@ -148,8 +148,6 @@ function CreateProjectCode() {
 
   return (
     <div>
-
-
       <div>
         <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
           Create Project Code
