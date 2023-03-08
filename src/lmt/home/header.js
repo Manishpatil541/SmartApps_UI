@@ -133,7 +133,7 @@ const HeaderLMT = ({ logout, isAuthenticated, user, data }) => {
             ) : ""}
 
           <div class="dropdown" style={{ position: "relative", left: "30px", bottom: "10px" }}  >
-            <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px", borderRadius: "60%" }} />
+            <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px", width:"90px",borderRadius: "50%" }} />
 
             <div class="dropdown-content">
               <a onClick={() => navigate("/user-profile/*")}>Profile</a>

@@ -117,7 +117,7 @@ function Header({ logout, isAuthenticated, user }) {
 
         </ul>
         <div class="dropdown1" style={{ position: "fixed", left: "1640px", top: "10px" }}>
-          <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: " 40px", bottom: "16px", cursor: "pointer", height: "80px", borderRadius: "60%" }} />
+          <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: " 40px", bottom: "16px", cursor: "pointer", height: "80px", width:"90px", borderRadius: "50%" }} />
 
           <div class="dropdown1-content1">
             <a onClick={() => navigate("/user-profile/*")}>Profile</a>
