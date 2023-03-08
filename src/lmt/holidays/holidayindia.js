@@ -112,9 +112,7 @@ function Holiday({ user }) {
             alignItems="center"
           >
             {/* className={style.table} */}
-            <Box
-              sx={{ mt: 1, width: "40%", boxShadow: "5px 10px 18px #888888" }}
-            >
+            <Paper elevation={5} sx={{width:'40%',mt:1}}>
               <TabPanel value="1">
                 <TableContainer>
                   <Table sx={{ minWidth: 550 }} aria-label="simple table">
@@ -178,12 +176,12 @@ function Holiday({ user }) {
                   </Table>
                 </TableContainer>
               </TabPanel>
-            </Box>
+            </Paper>
           </Grid>
 
-          <Box sx={{ mt: 1, width: "40%", boxShadow: "5px 10px 18px #888888" }}>
+          <Paper elevation={5} sx={{width:'40%',mt:1}}>
             <TabPanel value="2">
-              <TableContainer component={Paper}>
+              <TableContainer>
                 <Table sx={{ minWidth: 550 }} aria-label="simple table">
                   <TableHead>
                     <TableRow sx={{ backgroundColor: "#eceff1" }}>
@@ -252,7 +250,7 @@ function Holiday({ user }) {
                 </Table>
               </TableContainer>
             </TabPanel>
-          </Box>
+          </Paper>
         </TabContext>
         {/* </Box> */}
       </Grid>

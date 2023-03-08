@@ -157,9 +157,9 @@ const HeaderMT = ({ logout, user }) => {
           {
             userRole === "Employee" || userRole === "BDE Manager" || userRole === "BDE" || userRole === "Finance" ? (<>
 
-              <li onClick={setColors} style={{ border: `2px solid ${color}` }}  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
-              <li onClick={setColors1} style={{ border: `2px solid ${color1}` }}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
-              <li onClick={setColors2} style={{ border: `2px solid ${color2}` }}><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
+              <li onClick={setColors} style={{ border: `2px solid ${color}`,position: "relative", left: "240px"}}  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
+              <li onClick={setColors1} style={{ border: `2px solid ${color1}`,position: "relative", left: "240px"}}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
+              <li onClick={setColors2} style={{ border: `2px solid ${color2}`,position: "relative", left: "240px"}}><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
 
 
             </>) : ""}
@@ -203,12 +203,11 @@ const HeaderMT = ({ logout, user }) => {
 
             </>) : ""}
 
-
           {userRole === "Technical Manager" ? (<>
-            <li onClick={setColors} style={{ border: `2px solid ${color}` }} ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
-            <li ><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
-            <li  ><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
-            <li  ><a onClick={() => navigate("/mt/confirmTrainee")} style={{ color: "black" }}>ConfirmTrainee</a></li>
+            <li onClick={setColors} style={{ border: `2px solid ${color}` ,position: "relative", left: "240px" }} ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
+            <li ><a onClick={() => navigate("/mt/payslip")} style={{ color: "black",position: "relative", left: "240px"  }}>Pay Slip</a></li>
+            <li  ><a onClick={() => navigate("/mt/policy")} style={{ color: "black",position: "relative", left: "240px"  }}>Policy</a></li>
+            <li  ><a onClick={() => navigate("/mt/confirmTrainee")} style={{ color: "black",position: "relative", left: "240px"  }}>ConfirmTrainee</a></li>
 
           </>) : ""}
           <div class="dropdown" style={{ position: "fixed", left: "1700px", bottom: "880px" }} >
