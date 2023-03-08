@@ -211,7 +211,7 @@ const HeaderMT = ({ logout, user }) => {
 
           </>) : ""}
           <div class="dropdown" style={{ position: "fixed", left: "1700px", bottom: "880px" }} >
-            <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px", borderRadius: "60%" }} />
+            <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px",width:"90px", borderRadius: "50%" }} />
 
             <div class="dropdown-content">
               <a onClick={() => navigate("/user-profile/*")}>Profile</a>

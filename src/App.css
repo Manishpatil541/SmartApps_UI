@@ -683,7 +683,7 @@ table22 tr::before {
 .main-nav li a:hover,
 .main-nav .dropdown:hover .dropbtn {
   color: white;
-  /* background-color: #9f9d9c; */
+  background-color: #9f9d9c;
 }
 
 .main-nav li.dropdown {
@@ -798,8 +798,8 @@ table22 tr::before {
 
 .main-navLMT li a:hover,
 .main-navLMT .dropdown:hover .dropbtn {
-  /* color: white; */
-  /* background-color: #9F9D9C; */
+  color: white;
+  background-color: #9F9D9C;
 }
 
 .main-navLMT li.dropdown {
