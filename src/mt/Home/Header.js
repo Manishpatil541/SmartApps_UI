@@ -157,9 +157,9 @@ const HeaderMT = ({ logout, user }) => {
           {
             userRole === "Employee" || userRole === "BDE Manager" || userRole === "BDE" || userRole === "Finance" ? (<>
 
-              <li onClick={setColors} style={{ border: `2px solid ${color}`,position: "relative", left: "240px"}}  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
-              <li onClick={setColors1} style={{ border: `2px solid ${color1}`,position: "relative", left: "240px"}}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
-              <li onClick={setColors2} style={{ border: `2px solid ${color2}`,position: "relative", left: "240px"}}><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
+              <li onClick={setColors} style={{ border: `2px solid ${color}`,position: "relative", left: "320px"}}  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
+              <li onClick={setColors1} style={{ border: `2px solid ${color1}`,position: "relative", left: "320px"}}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
+              <li onClick={setColors2} style={{ border: `2px solid ${color2}`,position: "relative", left: "320px"}}><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
 
 
             </>) : ""}
