@@ -254,6 +254,28 @@ span a {
   animation-play-state: paused;
 }
 
+.image-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.caption {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 5px;
+  text-align: center;
+}
+
+.image-container:hover .caption {
+  display: block;
+}
+
  
  
  

@@ -306,9 +306,9 @@ function Header({ logout, isAuthenticated, user }) {
               <marquee
                 direction="up"
                 scrolldelay="200"
-                ref={marqueeRef}
-                onMouseEnter={handleMouseOver}
-                onMouseOut={handleMouseOut}
+                // ref={marqueeRef}
+                // onMouseEnter={handleMouseOver}
+                // onMouseOut={handleMouseOut}
                 height="100%"
                 style={{ textAlign: "center" }}
               >
@@ -408,8 +408,7 @@ function Header({ logout, isAuthenticated, user }) {
 
         <Images />
       </Grid>
-
-
+            
       <div style={{ backgroundColor: "rgb(3,76,140)", marginTop: "8px", padding: "1px" }}>
         <p style={{ textAlign: "center" }}>Designed and Developed by  <span style={{ color: "orange" }}>Smart Enovations </span> | © {dates}</p>
       </div>

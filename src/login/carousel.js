@@ -16,6 +16,7 @@ import img4 from "../assets/31.jpg";
 import img5 from "../assets/41.jpg";
 import img6 from "../assets/Ayudh-pooja-2.jpg";
 import img7 from "../assets/61.jpg";
+import "./frontPageHeader.css";
 
 const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
@@ -73,14 +74,16 @@ function Images() {
         square
         elevation={7}
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          height: 50,
-          pl: 2,
-          bgcolor: 'background.default',
+          // display: 'flex',
+          // alignItems: 'center',
+          height: 35,
+          // pl: 10,
+          backgroundColor: "rgb(242 81 22)",
+          color:'white'
+          
         }}
       >
-        <Typography>{images[activeStep].label}</Typography>
+        <h3 style={{textAlign:'center'}}>Events</h3>
       </Paper>
       
       <AutoPlaySwipeableViews
@@ -90,7 +93,7 @@ function Images() {
         enableMouseEvents
       >
         {images.map((step, index) => (
-          <div key={step.label}>
+          <div key={step.label} class="image-container">
             {Math.abs(activeStep - index) <= 2 ? (
               <Box
                 component="img"
@@ -106,7 +109,9 @@ function Images() {
               />
               
             ) : null}
+            <div class="caption">{step.label}</div>
           </div>
+          
         ))}
       </AutoPlaySwipeableViews>
     </Box>
