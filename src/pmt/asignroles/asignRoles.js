@@ -1,51 +1,43 @@
-
-import React, { useContext } from 'react';
-import { useState } from 'react';
-import TextField from '@mui/material/TextField';
+import React, { useContext } from "react";
+import { useState } from "react";
+import TextField from "@mui/material/TextField";
 import { OutlinedInput } from "@mui/material";
-import Grid from '@mui/material/Grid';
-import Button from '@mui/material/Button'
-import Card from '@mui/material/Card';
-import Typography from '@mui/material/Typography';
-import CardContent from '@mui/material/CardContent';
-import Select from '@mui/material/Select';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
-import ProjectService from '../service';
-import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogTitle from '@mui/material/DialogTitle';
+import Grid from "@mui/material/Grid";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import Typography from "@mui/material/Typography";
+import CardContent from "@mui/material/CardContent";
+import Select from "@mui/material/Select";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import ProjectService from "../service";
+import AddCircleOutlineRoundedIcon from "@mui/icons-material/AddCircleOutlineRounded";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
 import { ToastContext } from "../../providers/ToastProvider";
-import {
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "@mui/material";
+import { TableBody, TableCell, TableHead, TableRow } from "@mui/material";
 import { TableContainer } from "@mui/material";
 import Paper from "@mui/material/Paper";
 import { Table } from "react-bootstrap";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import CircularProgress from '@mui/material/CircularProgress';
-
+import CircularProgress from "@mui/material/CircularProgress";
 
 const projectService = new ProjectService();
 
 function AsignRoles() {
-
   // const [projectName, setProjectName] = useState('');
-  const [projectData, setProjectData] = useState('');
+  const [projectData, setProjectData] = useState("");
   // const [location, setLocation] = useState('');
   // const [role, setRole] = useState('');
   // const [employeeName, setEmployeeName] = useState('');
   // const [department, setDepartment] = useState('');
-  const [addRole, setAddRole] = useState('');
-  const [roleDept, setRoleDept] = useState('');
-  const [addDept, setAddDept] = useState('');
+  const [addRole, setAddRole] = useState("");
+  const [roleDept, setRoleDept] = useState("");
+  const [addDept, setAddDept] = useState("");
   const toast = useContext(ToastContext);
   const [loading, setLoading] = useState(true);
 
@@ -60,7 +52,6 @@ function AsignRoles() {
   });
   const [open, setOpen] = React.useState(false);
   const [open1, setOpen1] = React.useState(false);
-
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -77,7 +68,6 @@ function AsignRoles() {
     setOpen1(false);
   };
 
-
   const submit = () => {
     const data = {
       dept: addDept,
@@ -88,12 +78,11 @@ function AsignRoles() {
         setAddDept("");
         handleClose("");
         getroleOptions();
-
       })
       .catch((err) => {
         console.error(err);
       });
-  }
+  };
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -113,14 +102,13 @@ function AsignRoles() {
       .catch((err) => console.error(err));
   };
 
-
   const getOptions = () => {
     projectService
       .getProjectOptions()
       .then((data) => {
         setOptions(data.options);
       })
-      .catch((_) => ("There was an error fetching data"));
+      .catch((_) => "There was an error fetching data");
   };
 
   React.useEffect(() => {
@@ -134,7 +122,7 @@ function AsignRoles() {
       .then((data) => {
         setRoleOptions(data.options);
       })
-      .catch((_) => ("There was an error fetching data"));
+      .catch((_) => "There was an error fetching data");
   };
 
   React.useEffect(() => {
@@ -144,35 +132,32 @@ function AsignRoles() {
   const onSubmitHandle1 = () => {
     const data = {
       department: roleDept,
-      role: addRole
+      role: addRole,
     };
     projectService
       .postRole(data)
       .then((_) => {
-        setRoleDept("")
-        setAddRole("")
-        handleClose1("")
+        setRoleDept("");
+        setAddRole("");
+        handleClose1("");
         getroleOptions();
-
       })
       .catch((err) => {
         console.error(err);
       });
-  }
-
+  };
 
   const formik = useFormik({
-
     initialValues: {
       department: "",
-      employee: "",
+      employee: [],
       role: "",
       working_location: "",
-      project_name: ""
+      project_name: "",
     },
 
     onSubmit: (values) => {
-      setLoading(false)
+      setLoading(false);
       const data = {
         project_name: formik.values.project_name,
         working_location: formik.values.working_location,
@@ -183,8 +168,8 @@ function AsignRoles() {
       projectService
         .postRoleDetails(data)
         .then((_) => {
-          setLoading(true)
-          getData()
+          setLoading(true);
+          getData();
           toast.showSuccess("Data Added  Succssfully !!!!");
         })
         .catch((err) => {
@@ -196,27 +181,21 @@ function AsignRoles() {
       working_location: Yup.string().required("Work Location is required"),
       role: Yup.string().required("Role is required"),
       department: Yup.string().required("Department is required"),
-      employee: Yup.string().required("Employee is required")
-
+      employee: Yup.array().required("Employee is required"),
     }),
   });
 
   const SubmitHandle = () => {
     formik.handleSubmit();
-  }
-
-
-  const deleteActivity = (id) => {
-    projectService
-      .deleteAssignRole(id)
-      .then(() => {
-        toast.showError("Activity Deleted  Succssfully !!!!");
-        getData();
-      })
-
   };
 
-  
+  const deleteActivity = (id) => {
+    projectService.deleteAssignRole(id).then(() => {
+      toast.showError("Activity Deleted  Succssfully !!!!");
+      getData();
+    });
+  };
+
   return (
     <div>
       <div style={{position:"relative",top:"120px"}}>
@@ -224,7 +203,14 @@ function AsignRoles() {
           Assign Roles
         </Typography>
         <Grid>
-          <Card style={{ maxWidth: 600, backgroundColor: "#f5f5f5", padding: "20px", margin: "0 auto" }}>
+          <Card
+            style={{
+              maxWidth: 600,
+              backgroundColor: "#f5f5f5",
+              padding: "20px",
+              margin: "0 auto",
+            }}
+          >
             <CardContent>
               <form>
                 <Grid container spacing={1}>
@@ -233,7 +219,9 @@ function AsignRoles() {
                       Project Name
                     </Typography>
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
+                      <InputLabel id="demo-simple-select-helper-label">
+                        Project Name
+                      </InputLabel>
                       <Select
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
@@ -245,21 +233,28 @@ function AsignRoles() {
                         input={<OutlinedInput label="Project Name" />}
                         MenuProps={MenuProps}
                       >
-                        {roleOptions && roleOptions.project_name.choices.map((name) => (
-                          <MenuItem
-                            key={name.value}
-                            value={name.value}
-                          >
-                            {name.display_name}
-                          </MenuItem>
-                        ))}
+                        {roleOptions &&
+                          roleOptions.project_name.choices.map((name) => (
+                            <MenuItem key={name.value} value={name.value}>
+                              {name.display_name}
+                            </MenuItem>
+                          ))}
                       </Select>
                     </FormControl>
-                    {formik.touched.project_name && formik.errors.project_name ? <p style={{ color: "red" }}>
-                      {formik.errors.project_name}</p> : null}
+                    {formik.touched.project_name &&
+                    formik.errors.project_name ? (
+                      <p style={{ color: "red" }}>
+                        {formik.errors.project_name}
+                      </p>
+                    ) : null}
                   </Grid>
                   <Grid xs={12} sm={6} style={{ paddingTop: 12 }} item>
-                    <Typography style={{ paddingTop: 12 }} gutterbottom=" true" variant="h7" align="left">
+                    <Typography
+                      style={{ paddingTop: 12 }}
+                      gutterbottom=" true"
+                      variant="h7"
+                      align="left"
+                    >
                       Working location
                     </Typography>
                     <TextField
@@ -271,16 +266,23 @@ function AsignRoles() {
                       onChange={formik.handleChange}
                       variant="outlined"
                     />
-                    {formik.touched.working_location && formik.errors.working_location ? <p style={{ color: "red" }}>
-                      {formik.errors.working_location}</p> : null}
+                    {formik.touched.working_location &&
+                    formik.errors.working_location ? (
+                      <p style={{ color: "red" }}>
+                        {formik.errors.working_location}
+                      </p>
+                    ) : null}
                   </Grid>
                   <Grid xs={12} sm={6} item>
                     <Typography gutterbottom=" true" variant="h7" align="left">
                       Select Employee:
                     </Typography>
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label">Select</InputLabel>
+                      <InputLabel id="demo-simple-select-helper-label">
+                        Select
+                      </InputLabel>
                       <Select
+                        multiple={true}
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label="Select Employee"
@@ -292,24 +294,24 @@ function AsignRoles() {
                         MenuProps={MenuProps}
                       >
                         {options.user.choices.map((name) => (
-                          <MenuItem
-                            key={name.value}
-                            value={name.value}
-                          >
+                          <MenuItem key={name.value} value={name.value}>
                             {name.display_name}
                           </MenuItem>
                         ))}
                       </Select>
                     </FormControl>
-                    {formik.touched.employee && formik.errors.employee ? <p style={{ color: "red" }}>
-                      {formik.errors.employee}</p> : null}
+                    {formik.touched.employee && formik.errors.employee ? (
+                      <p style={{ color: "red" }}>{formik.errors.employee}</p>
+                    ) : null}
                   </Grid>
                   <Grid xs={12} sm={6} item>
                     <Typography gutterbottom=" true" variant="h7" align="left">
                       Department
                     </Typography>
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label">Department:</InputLabel>
+                      <InputLabel id="demo-simple-select-helper-label">
+                        Department:
+                      </InputLabel>
                       <Select
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
@@ -321,29 +323,27 @@ function AsignRoles() {
                         input={<OutlinedInput label="Department" />}
                         MenuProps={MenuProps}
                       >
-                        {roleOptions && roleOptions.department.choices.map((name) => (
-                          <MenuItem
-                            key={name.value}
-                            value={name.value}
-                          >
-                            {name.display_name}
-                          </MenuItem>
-                        ))}
+                        {roleOptions &&
+                          roleOptions.department.choices.map((name) => (
+                            <MenuItem key={name.value} value={name.value}>
+                              {name.display_name}
+                            </MenuItem>
+                          ))}
                       </Select>
-
                     </FormControl>
-                    {formik.touched.department && formik.errors.department ? <p style={{ color: "red" }}>
-                      {formik.errors.department}</p> : null}
-                    <AddCircleOutlineRoundedIcon
-                      onClick={handleClickOpen}
-                    />
+                    {formik.touched.department && formik.errors.department ? (
+                      <p style={{ color: "red" }}>{formik.errors.department}</p>
+                    ) : null}
+                    <AddCircleOutlineRoundedIcon onClick={handleClickOpen} />
                   </Grid>
                   <Grid xs={12} sm={6} item>
                     <Typography gutterbottom=" true" variant="h7" align="left">
                       Employee Role
                     </Typography>
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label">Select Role</InputLabel>
+                      <InputLabel id="demo-simple-select-helper-label">
+                        Select Role
+                      </InputLabel>
                       <Select
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
@@ -355,19 +355,17 @@ function AsignRoles() {
                         input={<OutlinedInput label="Select Role" />}
                         MenuProps={MenuProps}
                       >
-                        {roleOptions && roleOptions.role.choices.map((name) => (
-                          <MenuItem
-                            key={name.value}
-                            value={name.value}
-                          >
-                            {name.display_name}
-                          </MenuItem>
-                        ))}
+                        {roleOptions &&
+                          roleOptions.role.choices.map((name) => (
+                            <MenuItem key={name.value} value={name.value}>
+                              {name.display_name}
+                            </MenuItem>
+                          ))}
                       </Select>
-
                     </FormControl>
-                    {formik.touched.role && formik.errors.role ? <p style={{ color: "red" }}>
-                      {formik.errors.role}</p> : null}
+                    {formik.touched.role && formik.errors.role ? (
+                      <p style={{ color: "red" }}>{formik.errors.role}</p>
+                    ) : null}
                     <AddCircleOutlineRoundedIcon
                       onClick={handleClickOpen1}
                       sx={{ marginTop: "20px" }}
@@ -387,7 +385,8 @@ function AsignRoles() {
                       align="left"
                       variant="outlined"
                       color="primary"
-                      onClick={SubmitHandle}>
+                      onClick={SubmitHandle}
+                    >
                       Add
                     </Button>
                   </Grid>
@@ -395,7 +394,16 @@ function AsignRoles() {
               </form>
             </CardContent>
           </Card>
-          {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "800px", top: "10px" }} /><p style={{ position: "relative", left: "800px" }} >Loading ...</p>  </>}
+          {!loading && (
+            <>
+              {" "}
+              <CircularProgress
+                disableShrink
+                sx={{ position: "relative", left: "800px", top: "10px" }}
+              />
+              <p style={{ position: "relative", left: "800px" }}>Loading ...</p>{" "}
+            </>
+          )}
         </Grid>
 
         {/* ------------------------------------------------------------ */}
@@ -404,8 +412,12 @@ function AsignRoles() {
           <DialogTitle>Add Department</DialogTitle>
           <DialogContent dividers>
             <FormControl sx={{ m: 1, minWidth: 320 }}>
-              <Typography style={{ paddingTop: 12 }}
-                gutterbottom=" true" variant="h7" align="left">
+              <Typography
+                style={{ paddingTop: 12 }}
+                gutterbottom=" true"
+                variant="h7"
+                align="left"
+              >
                 Add Department
               </Typography>
               <TextField
@@ -414,7 +426,9 @@ function AsignRoles() {
                 value={addDept}
                 onChange={(e) => setAddDept(e.target.value)}
                 variant="outlined"
-                fullWidth required />
+                fullWidth
+                required
+              />
             </FormControl>
           </DialogContent>
           <DialogActions>
@@ -427,8 +441,12 @@ function AsignRoles() {
           <DialogTitle>Add Role</DialogTitle>
           <DialogContent dividers>
             <FormControl sx={{ m: 1, minWidth: 220 }}>
-              <Typography style={{ paddingTop: 12 }}
-                gutterbottom=" true" variant="h7" align="left">
+              <Typography
+                style={{ paddingTop: 12 }}
+                gutterbottom=" true"
+                variant="h7"
+                align="left"
+              >
                 Employee Role
               </Typography>
               <TextField
@@ -437,11 +455,17 @@ function AsignRoles() {
                 value={addRole}
                 onChange={(e) => setAddRole(e.target.value)}
                 variant="outlined"
-                fullWidth required />
+                fullWidth
+                required
+              />
             </FormControl>
             <FormControl sx={{ m: 1, minWidth: 220 }}>
-              <Typography style={{ paddingTop: 12 }}
-                gutterbottom=" true" variant="h7" align="left">
+              <Typography
+                style={{ paddingTop: 12 }}
+                gutterbottom=" true"
+                variant="h7"
+                align="left"
+              >
                 Department
               </Typography>
               <Select
@@ -455,10 +479,7 @@ function AsignRoles() {
                 MenuProps={MenuProps}
               >
                 {roleOptions.department.choices.map((name) => (
-                  <MenuItem
-                    key={name.value}
-                    value={name.display_name}
-                  >
+                  <MenuItem key={name.value} value={name.display_name}>
                     {name.display_name}
                   </MenuItem>
                 ))}
@@ -470,7 +491,6 @@ function AsignRoles() {
             <Button onClick={onSubmitHandle1}>Add</Button>
           </DialogActions>
         </Dialog>
-
       </div>
 
       <TableContainer sx={{ padding: "50px" }} component={Paper} style={{position:"relative",top:"120px"}}>
@@ -485,45 +505,42 @@ function AsignRoles() {
               style={{ backgroundColor: "#57C4BE" }}
             >
               <TableCell sx={{ fontSize: "14px" }}> Sl.no</TableCell>
-              <TableCell sx={{ fontSize: "14px" }}>
-                Employee Name
-              </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Employee Name</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Employee Role </TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Created By</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Action</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {projectData && projectData.map((data) => (
-              <TableRow>
-                <TableCell sx={{ fontSize: "16px" }}>
-                  {data.id}
-                </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>
-                  {data.employeename}
-                </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>
-                  {data.userrole}
-                </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>   {data.created_by_name}</TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>
-                  <Button
-                    onClick={() => deleteActivity(data.id)}
-                    variant="outlined"
-                    color="error"
-                  >
-                    Delete
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
+            {projectData &&
+              projectData.map((data) => (
+                <TableRow>
+                  <TableCell sx={{ fontSize: "16px" }}>{data.id}</TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.employeename}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.userrole}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {" "}
+                    {data.created_by_name}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    <Button
+                      onClick={() => deleteActivity(data.id)}
+                      variant="outlined"
+                      color="error"
+                    >
+                      Delete
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
           </TableBody>
         </Table>
       </TableContainer>
-      
-
     </div>
-
   );
 }
 
