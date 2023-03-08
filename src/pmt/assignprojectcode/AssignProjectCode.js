@@ -1,33 +1,28 @@
-import React, { useContext, useState } from 'react';
-import TextField from '@mui/material/TextField';
+import React, { useContext, useState } from "react";
+import TextField from "@mui/material/TextField";
 import { OutlinedInput } from "@mui/material";
-import Grid from '@mui/material/Grid';
-import Button from '@mui/material/Button'
-import Card from '@mui/material/Card';
-import Typography from '@mui/material/Typography';
-import CardContent from '@mui/material/CardContent';
-import Select from '@mui/material/Select';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
-import ProjectService from '../service';
+import Grid from "@mui/material/Grid";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import Typography from "@mui/material/Typography";
+import CardContent from "@mui/material/CardContent";
+import Select from "@mui/material/Select";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import ProjectService from "../service";
 
-import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogTitle from '@mui/material/DialogTitle';
+import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { DesktopDatePicker } from "@mui/x-date-pickers/DesktopDatePicker";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import AddCircleOutlineRoundedIcon from "@mui/icons-material/AddCircleOutlineRounded";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
 import { ToastContext } from "../../providers/ToastProvider";
-import {
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "@mui/material";
+import { TableBody, TableCell, TableHead, TableRow } from "@mui/material";
 import { Table } from "react-bootstrap";
 import { TableContainer } from "@mui/material";
 import Paper from "@mui/material/Paper";
@@ -37,23 +32,21 @@ import * as Yup from "yup";
 const projectService = new ProjectService();
 
 function AssignProjectCode() {
-
-  const [employeeName, setEmployeeName] = useState('');
-  const [projectName, setProjectName] = useState('');
-  const [projectCode, setProjectCode] = useState('');
-  const [partNumber, setPartNumber] = useState('');
-  const [estimatedHre, setEstimatedHrs] = useState('');
+  const [employeeName, setEmployeeName] = useState("");
+  const [projectName, setProjectName] = useState("");
+  const [projectCode, setProjectCode] = useState("");
+  const [partNumber, setPartNumber] = useState("");
+  const [estimatedHre, setEstimatedHrs] = useState("");
   const [endDate, setEndDate] = useState(null);
   const [open1, setOpen1] = useState(false);
   const [startDate, setStartDate] = useState(null);
-  const [comments, setComments] = useState('');
+  const [comments, setComments] = useState("");
 
-  const [addPartNo, setAddPartNo] = useState('');
-  const [partProjectName, setPartProjectName] = useState('');
-  const [partProjectCode, setPartProjectCode] = useState('');
+  const [addPartNo, setAddPartNo] = useState("");
+  const [partProjectName, setPartProjectName] = useState("");
+  const [partProjectCode, setPartProjectCode] = useState("");
   const toast = useContext(ToastContext);
-  const [projectData, setProjectData] = useState('');
-
+  const [projectData, setProjectData] = useState("");
 
   const [options, setOptions] = useState({
     project_name: { choices: [] },
@@ -62,14 +55,13 @@ function AssignProjectCode() {
     part_no: { choices: [] },
   });
 
-  console.log(options)
-  
+  console.log(options);
+
   function convertDate(endDate) {
     let date = new Date(endDate),
       month = ("0" + (date.getMonth() + 1)).slice(-2),
       day = ("0" + date.getDate()).slice(-2);
     return [date.getFullYear(), month, day].join("-");
-
   }
 
   const getData = () => {
@@ -89,7 +81,7 @@ function AssignProjectCode() {
       .then((data) => {
         setOptions(data.options);
       })
-      .catch((_) => ("There was an error fetching data"));
+      .catch((_) => "There was an error fetching data");
   };
 
   React.useEffect(() => {
@@ -105,16 +97,16 @@ function AssignProjectCode() {
     projectService
       .postPartNumber(data)
       .then((_) => {
-        setAddPartNo("")
-        setPartProjectName("")
-        setPartProjectCode("")
-        handleClose1()
+        setAddPartNo("");
+        setPartProjectName("");
+        setPartProjectCode("");
+        handleClose1();
         getOptions();
       })
       .catch((err) => {
         console.error(err);
       });
-  }
+  };
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -139,7 +131,6 @@ function AssignProjectCode() {
     setOpen1(false);
   };
 
-
   const formik = useFormik({
     initialValues: {
       project_name: "",
@@ -148,8 +139,8 @@ function AssignProjectCode() {
       estimated_hours: "",
       end_date: null,
       start_date: null,
-      team_member: "",
-      comments: ""
+      team_member: [],
+      comments: "",
     },
     onSubmit: () => {
       const data = {
@@ -165,14 +156,14 @@ function AssignProjectCode() {
       projectService
         .postProjectCode(data)
         .then((_) => {
-          setProjectName("")
-          setEmployeeName("")
-          setProjectCode("")
-          setPartNumber("")
-          setEstimatedHrs("")
-          setEndDate("")
-          setStartDate("")
-          setComments("")
+          setProjectName("");
+          setEmployeeName("");
+          setProjectCode("");
+          setPartNumber("");
+          setEstimatedHrs("");
+          setEndDate("");
+          setStartDate("");
+          setComments("");
           toast.showSuccess("Data Added  Succssfully !!!!");
           getData();
         })
@@ -186,28 +177,30 @@ function AssignProjectCode() {
       part_no: Yup.string().required("Part No is required"),
       estimated_hours: Yup.string().required("Est Hrs are required"),
       end_date: Yup.string().required("End Date is required").nullable(true),
-      start_date: Yup.string().required("Start Date is required").nullable(true),
-      team_member: Yup.string().required("Team member is required"),
-      comments: Yup.string().required("comments are required")
+      start_date: Yup.string()
+        .required("Start Date is required")
+        .nullable(true),
+      team_member: Yup.array().required("Team member is required"),
+      comments: Yup.string().required("comments are required"),
     }),
   });
 
   const onSubmitHandle = () => {
-    formik.handleSubmit()
+    formik.handleSubmit();
   };
 
-  const end_date = formik.values.end_date ? convertDate(formik.values.end_date) : "";
-  const start_date = formik.values.end_date ? convertDate(formik.values.start_date) : "";
-
+  const end_date = formik.values.end_date
+    ? convertDate(formik.values.end_date)
+    : "";
+  const start_date = formik.values.end_date
+    ? convertDate(formik.values.start_date)
+    : "";
 
   const deleteActivity = (id) => {
-    projectService
-      .deleteAssignProjectCode(id)
-      .then(() => {
-        toast.showError("Activity Deleted  Succssfully !!!!");
-        getData();
-      })
-
+    projectService.deleteAssignProjectCode(id).then(() => {
+      toast.showError("Activity Deleted  Succssfully !!!!");
+      getData();
+    });
   };
 
   return (
@@ -218,7 +211,14 @@ function AssignProjectCode() {
         </Typography>
 
         <Grid>
-          <Card style={{ maxWidth: 600, padding: "20px ", backgroundColor: "#f5f5f5", margin: "0 auto" }}>
+          <Card
+            style={{
+              maxWidth: 600,
+              padding: "20px ",
+              backgroundColor: "#f5f5f5",
+              margin: "0 auto",
+            }}
+          >
             <CardContent>
               <form>
                 <Grid container spacing={1}>
@@ -227,7 +227,9 @@ function AssignProjectCode() {
                       Project Name
                     </Typography>
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label">Project Name</InputLabel>
+                      <InputLabel id="demo-simple-select-helper-label">
+                        Project Name
+                      </InputLabel>
                       <Select
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
@@ -240,16 +242,17 @@ function AssignProjectCode() {
                         MenuProps={MenuProps}
                       >
                         {options.project_name.choices.map((name) => (
-                          <MenuItem
-                            key={name.value}
-                            value={name.value}
-                          >
+                          <MenuItem key={name.value} value={name.value}>
                             {name.display_name}
                           </MenuItem>
                         ))}
                       </Select>
-                      {formik.touched.project_name && formik.errors.project_name ? <p style={{ color: "red" }}>
-                        {formik.errors.project_name}</p> : null}
+                      {formik.touched.project_name &&
+                      formik.errors.project_name ? (
+                        <p style={{ color: "red" }}>
+                          {formik.errors.project_name}
+                        </p>
+                      ) : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
@@ -257,7 +260,9 @@ function AssignProjectCode() {
                       Project Code
                     </Typography>
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label">Project Code</InputLabel>
+                      <InputLabel id="demo-simple-select-helper-label">
+                        Project Code
+                      </InputLabel>
                       <Select
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
@@ -270,16 +275,17 @@ function AssignProjectCode() {
                         MenuProps={MenuProps}
                       >
                         {options.project_code.choices.map((name) => (
-                          <MenuItem
-                            key={name.value}
-                            value={name.value}
-                          >
+                          <MenuItem key={name.value} value={name.value}>
                             {name.display_name}
                           </MenuItem>
                         ))}
                       </Select>
-                      {formik.touched.project_code && formik.errors.project_code ? <p style={{ color: "red" }}>
-                        {formik.errors.project_code}</p> : null}
+                      {formik.touched.project_code &&
+                      formik.errors.project_code ? (
+                        <p style={{ color: "red" }}>
+                          {formik.errors.project_code}
+                        </p>
+                      ) : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
@@ -287,7 +293,10 @@ function AssignProjectCode() {
                       Part Number
                     </Typography>
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label"> Part Number</InputLabel>
+                      <InputLabel id="demo-simple-select-helper-label">
+                        {" "}
+                        Part Number
+                      </InputLabel>
                       <Select
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
@@ -300,16 +309,14 @@ function AssignProjectCode() {
                         MenuProps={MenuProps}
                       >
                         {options.part_no.choices.map((name) => (
-                          <MenuItem
-                            key={name.value}
-                            value={name.value}
-                          >
+                          <MenuItem key={name.value} value={name.value}>
                             {name.display_name}
                           </MenuItem>
                         ))}
                       </Select>
-                      {formik.touched.part_no && formik.errors.part_no ? <p style={{ color: "red" }}>
-                        {formik.errors.part_no}</p> : null}
+                      {formik.touched.part_no && formik.errors.part_no ? (
+                        <p style={{ color: "red" }}>{formik.errors.part_no}</p>
+                      ) : null}
                     </FormControl>
                     <AddCircleOutlineRoundedIcon
                       onClick={handleClickOpen1}
@@ -317,8 +324,12 @@ function AssignProjectCode() {
                     />
                   </Grid>
                   <Grid xs={12} sm={6} item>
-                    <Typography sx={{ marginBottom: "15px" }}
-                      gutterbottom=" true" variant="h7" align="left">
+                    <Typography
+                      sx={{ marginBottom: "15px" }}
+                      gutterbottom=" true"
+                      variant="h7"
+                      align="left"
+                    >
                       Estimated Hours
                     </Typography>
                     <FormControl sx={{ minWidth: 220 }}>
@@ -330,9 +341,15 @@ function AssignProjectCode() {
                         onChange={formik.handleChange}
                         label="Estimated Hours"
                         variant="outlined"
-                        fullWidth required />
-                      {formik.touched.estimated_hours && formik.errors.estimated_hours ? <p style={{ color: "red" }}>
-                        {formik.errors.estimated_hours}</p> : null}
+                        fullWidth
+                        required
+                      />
+                      {formik.touched.estimated_hours &&
+                      formik.errors.estimated_hours ? (
+                        <p style={{ color: "red" }}>
+                          {formik.errors.estimated_hours}
+                        </p>
+                      ) : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
@@ -352,8 +369,11 @@ function AssignProjectCode() {
                           renderInput={(params) => <TextField {...params} />}
                         />
                       </LocalizationProvider>
-                      {formik.touched.start_date && formik.errors.start_date ? <p style={{ color: "red" }}>
-                        {formik.errors.start_date}</p> : null}
+                      {formik.touched.start_date && formik.errors.start_date ? (
+                        <p style={{ color: "red" }}>
+                          {formik.errors.start_date}
+                        </p>
+                      ) : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
@@ -362,7 +382,8 @@ function AssignProjectCode() {
                     </Typography>
                     <FormControl sx={{ m: 1, minWidth: 200 }}>
                       <LocalizationProvider dateAdapter={AdapterDateFns}>
-                        <DatePicker sx={{ height: "30px" }}
+                        <DatePicker
+                          sx={{ height: "30px" }}
                           label="End Date"
                           value={formik.values.end_date}
                           onChange={(value) =>
@@ -374,8 +395,9 @@ function AssignProjectCode() {
                           renderInput={(params) => <TextField {...params} />}
                         />
                       </LocalizationProvider>
-                      {formik.touched.end_date && formik.errors.end_date ? <p style={{ color: "red" }}>
-                        {formik.errors.end_date}</p> : null}
+                      {formik.touched.end_date && formik.errors.end_date ? (
+                        <p style={{ color: "red" }}>{formik.errors.end_date}</p>
+                      ) : null}
                     </FormControl>
                   </Grid>
 
@@ -384,8 +406,11 @@ function AssignProjectCode() {
                       Team Members
                     </Typography>
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label">Team Members</InputLabel>
+                      <InputLabel id="demo-simple-select-helper-label">
+                        Team Members
+                      </InputLabel>
                       <Select
+                        multiple={true}
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label="Select"
@@ -397,16 +422,17 @@ function AssignProjectCode() {
                         MenuProps={MenuProps}
                       >
                         {options.team_member.choices.map((name) => (
-                          <MenuItem
-                            key={name.value}
-                            value={name.value}
-                          >
+                          <MenuItem key={name.value} value={name.display_name}>
                             {name.display_name}
                           </MenuItem>
                         ))}
                       </Select>
-                      {formik.touched.team_member && formik.errors.team_member ? <p style={{ color: "red" }}>
-                        {formik.errors.team_member}</p> : null}
+                      {formik.touched.team_member &&
+                      formik.errors.team_member ? (
+                        <p style={{ color: "red" }}>
+                          {formik.errors.team_member}
+                        </p>
+                      ) : null}
                     </FormControl>
                   </Grid>
                   <Grid xs={12} sm={6} item>
@@ -422,9 +448,12 @@ function AssignProjectCode() {
                         onChange={formik.handleChange}
                         label="Comments"
                         variant="outlined"
-                        fullWidth required />
-                      {formik.touched.comments && formik.errors.comments ? <p style={{ color: "red" }}>
-                        {formik.errors.comments}</p> : null}
+                        fullWidth
+                        required
+                      />
+                      {formik.touched.comments && formik.errors.comments ? (
+                        <p style={{ color: "red" }}>{formik.errors.comments}</p>
+                      ) : null}
                     </FormControl>
                   </Grid>
                   <Button
@@ -432,10 +461,10 @@ function AssignProjectCode() {
                     align="left"
                     variant="outlined"
                     color="primary"
-                    onClick={onSubmitHandle}>
+                    onClick={onSubmitHandle}
+                  >
                     Add
                   </Button>
-
                 </Grid>
               </form>
             </CardContent>
@@ -444,15 +473,19 @@ function AssignProjectCode() {
 
         <Dialog open={open1} onClose={handleClose1}>
           {/* <DialogTitle>Add Part No</DialogTitle> */}
-          <DialogActions >
+          <DialogActions>
             <Typography sx={{ marginRight: "70%", fontWeight: "bold" }}>
               Add Part Number
             </Typography>
           </DialogActions>
           <DialogContent dividers>
             <FormControl sx={{ minWidth: 220 }}>
-              <Typography style={{ paddingTop: 1 }}
-                gutterbottom=" true" variant="h7" align="left">
+              <Typography
+                style={{ paddingTop: 1 }}
+                gutterbottom=" true"
+                variant="h7"
+                align="left"
+              >
                 Add Part Number
               </Typography>
               <TextField
@@ -461,11 +494,17 @@ function AssignProjectCode() {
                 value={addPartNo}
                 onChange={(e) => setAddPartNo(e.target.value)}
                 variant="outlined"
-                fullWidth required />
+                fullWidth
+                required
+              />
             </FormControl>
             <FormControl sx={{ minWidth: 240, marginLeft: "20px" }}>
-              <Typography style={{ paddingTop: 1 }}
-                gutterbottom=" true" variant="h7" align="left">
+              <Typography
+                style={{ paddingTop: 1 }}
+                gutterbottom=" true"
+                variant="h7"
+                align="left"
+              >
                 Project Name
               </Typography>
               <Select
@@ -479,18 +518,19 @@ function AssignProjectCode() {
                 MenuProps={MenuProps}
               >
                 {options.project_name.choices.map((name) => (
-                  <MenuItem
-                    key={name.value}
-                    value={name.value}
-                  >
+                  <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
                 ))}
               </Select>
             </FormControl>
             <FormControl sx={{ m: 1, minWidth: 240 }}>
-              <Typography style={{ paddingTop: 1 }}
-                gutterbottom=" true" variant="h7" align="left">
+              <Typography
+                style={{ paddingTop: 1 }}
+                gutterbottom=" true"
+                variant="h7"
+                align="left"
+              >
                 Project Code
               </Typography>
               <Select
@@ -499,25 +539,17 @@ function AssignProjectCode() {
                 label="Project Code"
                 sx={{ width: "220px" }}
                 value={partProjectCode}
-                onChange={(e) =>
-                  setPartProjectCode(e.target.value)
-                  
-                }
-
+                onChange={(e) => setPartProjectCode(e.target.value)}
                 input={<OutlinedInput label="Location" />}
                 MenuProps={MenuProps}
               >
                 {options.project_code.choices.map((name) => (
-                  <MenuItem
-                    key={name.value}
-                    value={name.value}
-                  >
+                  <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
                 ))}
               </Select>
             </FormControl>
-
           </DialogContent>
           <DialogActions>
             <Button onClick={handleClose1}>Cancel</Button>
@@ -537,9 +569,7 @@ function AssignProjectCode() {
               style={{ backgroundColor: "#57C4BE" }}
             >
               <TableCell sx={{ fontSize: "14px" }}> Sl.no</TableCell>
-              <TableCell sx={{ fontSize: "14px" }}>
-                Project Name
-              </TableCell>
+              <TableCell sx={{ fontSize: "14px" }}>Project Name</TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Project Code </TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Part No </TableCell>
               <TableCell sx={{ fontSize: "14px" }}>Assigned To </TableCell>
@@ -552,35 +582,48 @@ function AssignProjectCode() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {projectData && projectData.map((data) => (
-              <TableRow>
-                <TableCell sx={{ fontSize: "16px" }}>
-                  {data.id}
-                </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>
-                  {data.project}
-                </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>
-                  {data.project_code}
-                </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{data.part_no} </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{data.teammember} </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{data.created_by_name}  </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{data.start_date} </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{data.end_date} </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{data.estimated_hours} </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>{data.comments} </TableCell>
-                <TableCell sx={{ fontSize: "16px" }}>
-                  <Button
-                    onClick={() => deleteActivity(data.id)}
-                    variant="outlined"
-                    color="error"
-                  >
-                    Delete
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
+            {projectData &&
+              projectData.map((data) => (
+                <TableRow>
+                  <TableCell sx={{ fontSize: "16px" }}>{data.id}</TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.project}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.project_code}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.part_no}{" "}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.teammember}{" "}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.created_by_name}{" "}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.start_date}{" "}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.end_date}{" "}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.estimated_hours}{" "}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    {data.comments}{" "}
+                  </TableCell>
+                  <TableCell sx={{ fontSize: "16px" }}>
+                    <Button
+                      onClick={() => deleteActivity(data.id)}
+                      variant="outlined"
+                      color="error"
+                    >
+                      Delete
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
           </TableBody>
         </Table>
       </TableContainer>

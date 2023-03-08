@@ -150,7 +150,7 @@ const HeaderMT = ({ logout, user }) => {
       <div className="main-navMT">
 
         <ul>
-          <li><img src={logo1} style={{ position: "relative", top: "10px ", left: "20px" }} onClick={() => navigate("/")} height="40" alt="SE_logo" /></li>
+          <li><img src={logo1} style={{ position: "relative", top: "  ", left: "20px" }} onClick={() => navigate("/")} height="40" alt="SE_logo" /></li>
         </ul>
         <ul style={{ position: "relative", left: "140px", top: "10px" }}>
 
@@ -211,7 +211,7 @@ const HeaderMT = ({ logout, user }) => {
             <li  ><a onClick={() => navigate("/mt/confirmTrainee")} style={{ color: "black" }}>ConfirmTrainee</a></li>
 
           </>) : ""}
-          <div class="dropdown" style={{ position: "relative", left: "30px", bottom: "10px" }}  >
+          <div class="dropdown" style={{ position: "fixed", left: "1700px", bottom: "880px" }} >
             <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px", borderRadius: "60%" }} />
 
             <div class="dropdown-content">
