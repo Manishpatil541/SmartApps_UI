@@ -425,27 +425,6 @@ function ResponsiveAppBar({ user ,logout}) {
         {/* <img src={logo1} onClick={() => navigate("/")} height="30" alt="SE_logo" width='250px'/> */}
 
         <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
-        {userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO" ?
-        <Button
-              // key={page}
-              onClick={handleCloseNavMenu}
-              sx={{ my: 2, display: "block" }}
-            >
-           <a variant="h6" onClick={handleClick} style={{color:'black'}}>
-            Timesheet Settings
-          </a>
-          <Menu
-            anchorEl={anchorEl}
-            keepMounted
-            open={Boolean(anchorEl)}
-            onClose={handleClose}
-          >
-            {pages1.map((detail)=>(
-              <MenuItem onClick={handleClose}><a onClick={() => navigate(`${detail.link}`)}>{detail.name}</a></MenuItem>
-            ))}
-            
-          </Menu>
-          </Button>:''}
           {pages.map((page) => (
             <Button
               // key={page}
@@ -461,6 +440,28 @@ function ResponsiveAppBar({ user ,logout}) {
             </Button>
           ))}
           
+          {userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO" ?
+        <Button
+              // key={page}
+              onClick={handleCloseNavMenu}
+              sx={{ my: 2, display: "block" }}
+            >
+           <a variant="h6" onClick={handleClick} style={{color:'black'}}>
+            Timesheets
+          </a>
+          <Menu
+            anchorEl={anchorEl}
+            keepMounted
+            open={Boolean(anchorEl)}
+            onClose={handleClose}
+          >
+            {pages1.map((detail)=>(
+              <MenuItem onClick={handleClose}><a onClick={() => navigate(`${detail.link}`)}>{detail.name}</a></MenuItem>
+            ))}
+            
+          </Menu>
+          </Button>:''}
+
           {userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO" ?
           <Button
               // key={page}
