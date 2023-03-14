@@ -335,9 +335,8 @@ datatable cell overflow wrap  .p-datatable-tbody > tr > td {
 }
 
 /* 
-@media (max-width:600px)
-{
-  .tab
+
+.tab
   {
     position: relative;
     right: 430px;
@@ -682,8 +681,8 @@ table22 tr::before {
 
 .main-nav li a:hover,
 .main-nav .dropdown:hover .dropbtn {
-  color: white;
-  background-color: #9f9d9c;
+  /* color: white; */
+  background-color: yellow;
 }
 
 .main-nav li.dropdown {
@@ -693,7 +692,7 @@ table22 tr::before {
 .main-nav .dropdown-content {
   display: none;
   position: absolute;
-  background-color: #f9f9f9;
+  background-color: yellow;
   min-width: 160px;
   box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
   z-index: 100;
@@ -860,6 +859,7 @@ table22 tr::before {
 .dropdown1 {
   position: relative;
   display: inline-block;
+  right: 10px;
 }
 
 .dropdown1-content1 {
@@ -869,6 +869,7 @@ table22 tr::before {
   min-width: 160px;
   box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
   z-index: 1;
+  right: 0px;
 }
 
 .dropdown1-content1 a {
@@ -883,6 +884,7 @@ table22 tr::before {
 .dropdown1-content1 a:hover {
   /* background-color: #f1f1f1; */
   cursor: pointer;
+
 }
 
 .dropdown1:hover .dropdown1-content1 {
@@ -959,7 +961,7 @@ table22 tr::before {
 .main-navMT li a:hover,
 .main-navMT .dropdown:hover .dropbtn {
   color: white;
-  /* background-color: #9F9D9C; */
+  background-color: #9F9D9C;
 }
 
 .main-navMT li.dropdown {
@@ -968,4 +970,78 @@ table22 tr::before {
 
 .main-navMT .brand-title {
   background-color: white !important;
+}
+
+
+@media only screen and (max-width: 480px) {
+  .img1 {
+    width: 'auto';
+    position: relative;
+    right: 10px;
+    height: 'auto';
+  }
+
+
+  .forgotswipe1 {
+ 
+    position: relative;
+    
+    
+  }
+  .forgotswipe2 {
+ 
+    position: relative;
+    top:10px;
+    
+  }.forgotswipe3 {
+ 
+    position: relative;
+    top:20px;
+    
+  }
+  .forgotswipe4 {
+ 
+    position: relative;
+    top:30px;
+    
+  }
+
+
+  header .nav-btn {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  header nav {
+    position: fixed;
+    top: -100vh;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background-color: var(--mainColor);
+    transition: 1s;
+  }
+
+  header .responsive_nav {
+    transform: translateY(100vh);
+  }
+
+  nav .nav-close-btn {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+  }
+
+  nav a {
+    font-size: 1.5rem;
+  }
+}
+.lmtheader:hover
+{
+ background-color: #127acf;
 }

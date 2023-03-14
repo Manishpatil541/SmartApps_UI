@@ -14,6 +14,7 @@ import {
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import classes from "./Employee.module.css";
 import Grid from "@mui/material/Grid";
+import BirthdayList from "./BirthdayList";
 
 const EmployeeSearchservice = new EmployeeSearchService();
 function EmpolyeeSearch() {
@@ -150,6 +151,7 @@ function EmpolyeeSearch() {
           </div>
         )}
       </Grid>
+      
     </>
   );
 }

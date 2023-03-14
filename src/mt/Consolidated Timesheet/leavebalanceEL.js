@@ -44,7 +44,7 @@ export default function LeaveBalanceEL() {
   function getList() {
     leavebalanceELService
       .getLeaveReportEL(
-        `api/leave_application/leave-report/EL/?work_zone=${location}&employee_type=${employeetype}&employee_name01__leave_type=1`
+        `api/leave_application/leave-report/EL/?work_zone=${location}&employee_type=${employeetype}&employee_name01__leave_type=Earned Leave`
       )
       .then((res) => setLeaveDates(res))
       .catch((err) => console.log(err));
@@ -56,7 +56,7 @@ export default function LeaveBalanceEL() {
   useEffect(() => {
     leavebalanceELService
       .getLeaveReportEL(
-        `api/leave_application/leave-report/EL/?work_zone=&employee_type=&employee_name01__leave_type=1`
+        `api/leave_application/leave-report/EL/?work_zone=&employee_type=&employee_name01__leave_type=Earned Leave`
       )
       .then((res) => setLeaveBalane(res))
       .catch((err) => console.log(err));

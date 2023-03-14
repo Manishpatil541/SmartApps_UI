@@ -57,7 +57,7 @@ function LeavebalanceCL() {
 
       useEffect(() => {
           leavebalanceCLService
-          .getLeaveReportCL(`api/leave_application/leave-report/EL/?work_zone=${formvalues.location}&employee_type=${formvalues.employeetype}&employee_name01__leave_type=2`)
+          .getLeaveReportCL(`api/leave_application/leave-report/EL/?work_zone=${formvalues.location}&employee_type=${formvalues.employeetype}&employee_name01__leave_type=Casual Leave`)
           .then((res) => setLeaveDates(res))
           .catch((err) => console.log(err));
       }, [formvalues.location,formvalues.employeetype]);

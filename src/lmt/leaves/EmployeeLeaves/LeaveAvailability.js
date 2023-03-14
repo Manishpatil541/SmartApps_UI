@@ -31,7 +31,7 @@ function LeaveAvailability({ user }) {
   const columns = [
 
     {
-      field: "leave_type_leave",
+      field: "leave_type",
       width: 220,
       headerAlign: "center",
       align: "center",

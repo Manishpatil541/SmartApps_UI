@@ -21,25 +21,19 @@ import CardMedia from "@mui/material/CardMedia";
 import Images from "./carousel";
 import { Box, Card } from "@mui/material";
 import Paper from '@mui/material/Paper';
+import Avatar from '@mui/material/Avatar';
+import NewHeader from "./NewHeader";
+import Navbar from "./NewHeader";
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
+
 function Header({ logout, isAuthenticated, user }) {
   const navigate = useNavigate();
   const [birthdaydate, setBirthdayDate] = useState([]);
   const [anniversary, setAnniversary] = useState([]);
-  const [isHovered, setIsHovered] = useState(false);
   const [newJoinee, setNewJoinee] = useState([]);
-  const marqueeRef = useRef(null);
-  const handleMouseOver = () => {
-    setIsHovered(true);
-    marqueeRef.current.stop();
-  };
 
-  const handleMouseOut = () => {
-    setIsHovered(false);
-    marqueeRef.current.start();
-  };
 
   useEffect(() => {
     FrontpageServicess.getAnniversary("/api/anniversary/")
@@ -82,55 +76,22 @@ function Header({ logout, isAuthenticated, user }) {
 
   return (
     <>
-      <div className="main-nav">
-        <ul>
-          <li><img src={logo1} height="40" className="d-inline-block align-center" alt="SE_logo" /></li>
-        </ul>
+      <Navbar />
+      <SwipeableTextMobileStepper />
 
-        <ul style={{ position: "fixed", left: "500px", top: "10px" }}>
-
-          {userRole === "CEO" ||
-            userRole === "BDE" ||
-            userRole === "Admin" ||
-            userRole === "HR Admin" ||
-            userRole === "Finance" ||
-            userRole === "Program Manager" ? (<> <li><a onClick={() => navigate("/crm/")} style={{ color: "black" }} className="dropbtn">Customer Realtionship Management System</a></li>
-              <li><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
-              <li><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
-              <li><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
-            </>) : ""}
-          {userRole === "Technical Manager" ? (<>
-            <li style={{ position: "relative", left: "140px" }}><a onClick={() => navigate("/pmt/projecreate")} style={{ color: "black" }} >Project  Management System</a></li>
-            <li style={{ position: "relative", left: "140px" }}><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
-            <li style={{ position: "relative", left: "140px" }}><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li>
-          </>) : ""}
-          {userRole === "Employee" && (<><li style={{ position: "relative", left: "240px" }} ><a onClick={() => navigate("/lmt/createLeaves")} style={{ color: "black" }}>Leave Management System</a></li>
-            <li style={{ position: "relative", left: "240px" }}> <a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Miscellaneous Tools</a></li></>)}
-
-        </ul>
-        <div class="dropdown1" style={{ position: "fixed", left: "1640px", top: "10px" }}>
-          <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: " 40px", bottom: "16px", cursor: "pointer", height: "80px", width:"90px", borderRadius: "50%" }} />
-
-          <div class="dropdown1-content1">
-            <a onClick={() => navigate("/user-profile/*")}>Profile</a>
-            <a onClick={() => navigate("/change_password")}>Change Password</a>
-            <a onClick={() => navigate(logout())}>Logout</a>
+      {/* <div className="div1">
+        <div class="containers" style={{ position: "relative", left: "360px", top: "20px", opacity: 1 }}>
+          <div class="box box2" style={{ backgroundImage: `url(${electronics})` }}>
+            <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Welcome to Smart Enovations</b></p>
+            <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Smart Enovations is an ISO 9001:2015 certified engineering solutions and services organisation working in the <br />
+              field of product design and validation and information technology. The organisation is founded by the  <br />
+              technocrats having considerable experience in design and development of components and systems for various  <br />
+              high tech applications. </b></p>
 
           </div>
         </div>
-      </div>
-      <SwipeableTextMobileStepper />
+      </div> */}
 
-      <div class="containers" style={{ position: "relative", left: "360px", top: "20px", opacity: 1 }}>
-        <div class="box box2" style={{ backgroundImage: `url(${electronics})` }}>
-          <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Welcome to Smart Enovations</b></p>
-          <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Smart Enovations is an ISO 9001:2015 certified engineering solutions and services organisation working in the <br />
-            field of product design and validation and information technology. The organisation is founded by the  <br />
-            technocrats having considerable experience in design and development of components and systems for various  <br />
-            high tech applications. </b></p>
-
-        </div>
-      </div>
       <br /><br />
       <h2
         style={{
@@ -266,7 +227,7 @@ function Header({ logout, isAuthenticated, user }) {
           <img src={insight} alt="innsight" height="300px" width="300px" />
         </a>
 
-        <a href="http://magazines.insightssuccess.in/The-10-Most-Creative-ceos-To-Watch-in-2019-February2019/#page=33">
+        <a href="http://magazines.insightssuccess.in/The-10-Most-Creative-ceos-To-Watch-in-2019-February2019/#page=33" className="Stories">
           <img src={content} alt="content" height="300px" width="300px" />
         </a>
 
@@ -310,7 +271,7 @@ function Header({ logout, isAuthenticated, user }) {
                       <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit',position:'relative',left:'55px' }}>
+                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', position: 'relative', left: '55px' }}>
                               Happy birthday <br />
                               {res.username} 🎂
                             </Typography>
@@ -341,7 +302,7 @@ function Header({ logout, isAuthenticated, user }) {
                       <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                         <Box sx={{ display: "flex", flexDirection: "column" }}>
                           <CardContent sx={{ flex: "1 0 auto" }}>
-                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit',position:'relative',left:'55px' }}>
+                            <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', position: 'relative', left: '55px' }}>
                               Welcome to SE <br />
                               {join.username}
                             </Typography>
@@ -371,7 +332,7 @@ function Header({ logout, isAuthenticated, user }) {
                     <Card sx={{ display: "flex", margin: "12px", backgroundColor: '#fafafa' }}>
                       <Box sx={{ display: "flex", flexDirection: "column" }}>
                         <CardContent sx={{ flex: "1 0 auto" }}>
-                          <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', fontSize: '21px',position:'relative',left:'45px' }}>
+                          <Typography component="div" variant="h5" sx={{ fontFamily: 'inherit', fontSize: '21px', position: 'relative', left: '45px' }}>
                             Happy Work Anniversary <br />
                             {person.username}
                           </Typography>
@@ -400,7 +361,7 @@ function Header({ logout, isAuthenticated, user }) {
 
         <Images />
       </Grid>
-            
+
       <div style={{ backgroundColor: "rgb(3,76,140)", marginTop: "8px", padding: "1px" }}>
         <p style={{ textAlign: "center" }}>Designed and Developed by  <span style={{ color: "orange" }}>Smart Enovations </span> | © {dates}</p>
       </div>

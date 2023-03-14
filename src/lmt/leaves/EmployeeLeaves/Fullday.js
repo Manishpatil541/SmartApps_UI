@@ -92,7 +92,7 @@ function Fullday({ refresh, user }) {
       if (isAlreadyApplied) {
         displayErrorAlreadyApplied();
       }
-      else if (available >= 1 || formik.values.type === 3) {
+      else if (available >= 1 || formik.values.type === "LOP") {
         const data = {
           leave_type: formik.values.type,
           from_date: newDate,

@@ -97,6 +97,7 @@ function Compoffavailability({ refreshCompoffavailability, user }) {
             columns={columns}
             components={{ Toolbar: GridToolbar }}
             rowsPerPageOptions={[]}
+            disableDensitySelector
           />
         </Box>
       </Grid>

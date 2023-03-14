@@ -46,7 +46,7 @@ function Swipe({ user }) {
   });
 
   const combineDates = indatess.concat(outdatess);
-  console.log(combineDates, "combineDates");
+ 
   const data = forgotSwipe.map((forgotswipe) => {
     if (forgotswipe.intime === null) {
       intime = forgotswipe.intime;
@@ -222,12 +222,14 @@ function Swipe({ user }) {
         direction="row"
         justifyContent="center"
         alignItems="center"
+        
       >
         <Grid
           container
           direction="row"
           justifyContent="center"
           alignItems="center"
+          className="forgotswipe1"
           item
           xs={12}
           sm={12}
@@ -235,13 +237,14 @@ function Swipe({ user }) {
           lg={2}
           xl={0}
         >
-          <Intime refresh={getList} combineDates={combineDates} />
+          <Intime refresh={getList} combineDates={combineDates}         />
         </Grid>
         <Grid
           container
           direction="row"
           justifyContent="center"
           alignItems="center"
+          className="forgotswipe2"
           item
           xs={12}
           sm={12}
@@ -249,13 +252,15 @@ function Swipe({ user }) {
           lg={2}
           xl={0}
         >
-          <Outtime refresh={getList} combineDates={combineDates} />
+          <Outtime refresh={getList} combineDates={combineDates}       />
         </Grid>
         <Grid
           container
           direction="row"
           justifyContent="center"
           alignItems="center"
+          className="forgotswipe3"
+    
           item
           xs={12}
           sm={12}
@@ -263,13 +268,14 @@ function Swipe({ user }) {
           lg={2}
           xl={0}
         >
-          <InOuttime refresh={getList} combineDates={combineDates} />
+          <InOuttime refresh={getList} combineDates={combineDates}  />
         </Grid>
         <Grid
           container
           direction="row"
           justifyContent="center"
           alignItems="center"
+          className="forgotswipe4"
           item
           xs={12}
           sm={12}
@@ -277,7 +283,7 @@ function Swipe({ user }) {
           lg={2}
           xl={0}
         >
-          <ODD refresh={getList} combineDates={combineDates} />
+          <ODD refresh={getList} combineDates={combineDates}        />
         </Grid>
       </Grid>
 

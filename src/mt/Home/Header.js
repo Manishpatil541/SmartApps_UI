@@ -150,18 +150,27 @@ const HeaderMT = ({ logout, user }) => {
       <div className="main-navMT">
 
         <ul>
-          <li><img src={logo1} style={{ position: "relative", top: "  ", left: "20px" }} onClick={() => navigate("/")} height="40" alt="SE_logo" /></li>
+          <li><img src={logo1} style={{ position: "relative", top: " 10px ", left: "20px" }} onClick={() => navigate("/")} height="40" alt="SE_logo" /></li>
         </ul>
         <ul style={{ position: "relative", left: "140px", top: "10px" }}>
 
           {
             userRole === "Employee" || userRole === "BDE Manager" || userRole === "BDE" || userRole === "Finance" ? (<>
 
-              <li onClick={setColors} style={{ border: `2px solid ${color}`,position: "relative", left: "240px"}}  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
-              <li onClick={setColors1} style={{ border: `2px solid ${color1}`,position: "relative", left: "240px"}}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
-              <li onClick={setColors2} style={{ border: `2px solid ${color2}`,position: "relative", left: "240px"}}><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
+              <li onClick={setColors} style={{ border: `2px solid ${color}`, position: "relative", left: "240px" }}  ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
+              <li onClick={setColors1} style={{ border: `2px solid ${color1}`, position: "relative", left: "240px" }}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
+              <li onClick={setColors2} style={{ border: `2px solid ${color2}`, position: "relative", left: "240px" }}><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
 
+              <div class="dropdown" style={{ position: "relative", left: " 900px", bottom: "10px " }} >
+                <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px", width: "90px", borderRadius: "50%" }} />
 
+                <div class="dropdown-content">
+                  <a onClick={() => navigate("/user-profile/*")}>Profile</a>
+                  <a onClick={() => navigate("/change_password")}>Change Password</a>
+                  <a onClick={() => navigate(logout())}>Logout</a>
+
+                </div>
+              </div>
             </>) : ""}
 
           {
@@ -171,6 +180,17 @@ const HeaderMT = ({ logout, user }) => {
               <li onClick={setColors1} style={{ border: `2px solid ${color1}` }}><a onClick={() => navigate("/mt/payslip")} style={{ color: "black" }}>Pay Slip</a></li>
               <li onClick={setColors2} style={{ border: `2px solid ${color2}` }} ><a onClick={() => navigate("/mt/policy")} style={{ color: "black" }}>Policy</a></li>
               <li onClick={setColors5} style={{ border: `2px solid ${color5}` }} ><a onClick={() => navigate("/mt/users")} style={{ color: "black" }}>AddUser</a></li>
+            
+              <div class="dropdown" style={{ position: "relative", left: " 800px", bottom: "20px " }} >
+              <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px", width: "90px", borderRadius: "50%" }} />
+
+              <div class="dropdown-content">
+                <a onClick={() => navigate("/user-profile/*")}>Profile</a>
+                <a onClick={() => navigate("/change_password")}>Change Password</a>
+                <a onClick={() => navigate(logout())}>Logout</a>
+
+              </div>
+            </div>
             </>) : ""}
 
           {
@@ -201,25 +221,39 @@ const HeaderMT = ({ logout, user }) => {
               <li onClick={setColors5} style={{ border: `2px solid ${color5}` }}> <a onClick={() => navigate("/mt/users")} style={{ color: "black" }}>AddUser</a></li>
               <li onClick={setColors6} style={{ border: `2px solid ${color6}` }}><a onClick={() => navigate("/mt/hrd")} style={{ color: "black" }}>Discussions</a></li>
 
+
+              <div class="dropdown" style={{ position: "relative", left: "20px", bottom: "10px " }} >
+                <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px", width: "90px", borderRadius: "50%" }} />
+
+                <div class="dropdown-content">
+                  <a onClick={() => navigate("/user-profile/*")}>Profile</a>
+                  <a onClick={() => navigate("/change_password")}>Change Password</a>
+                  <a onClick={() => navigate(logout())}>Logout</a>
+
+                </div>
+              </div>
+
             </>) : ""}
 
           {userRole === "Technical Manager" ? (<>
-            <li onClick={setColors} style={{ border: `2px solid ${color}` ,position: "relative", left: "240px" }} ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
-            <li ><a onClick={() => navigate("/mt/payslip")} style={{ color: "black",position: "relative", left: "240px"  }}>Pay Slip</a></li>
-            <li  ><a onClick={() => navigate("/mt/policy")} style={{ color: "black",position: "relative", left: "240px"  }}>Policy</a></li>
-            <li  ><a onClick={() => navigate("/mt/confirmTrainee")} style={{ color: "black",position: "relative", left: "240px"  }}>ConfirmTrainee</a></li>
+            <li onClick={setColors} style={{ border: `2px solid ${color}`, position: "relative", left: "240px" }} ><a onClick={() => navigate("/mt/addholiday")} style={{ color: "black" }}>Holidays</a></li>
+            <li ><a onClick={() => navigate("/mt/payslip")} style={{ color: "black", position: "relative", left: "240px" }}>Pay Slip</a></li>
+            <li  ><a onClick={() => navigate("/mt/policy")} style={{ color: "black", position: "relative", left: "240px" }}>Policy</a></li>
+            <li  ><a onClick={() => navigate("/mt/confirmTrainee")} style={{ color: "black", position: "relative", left: "240px" }}>ConfirmTrainee</a></li>
 
-          </>) : ""}
-          <div class="dropdown" style={{ position: "fixed", left: "1700px", bottom: "880px" }} >
-            <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px",width:"90px", borderRadius: "50%" }} />
 
-            <div class="dropdown-content">
-              <a onClick={() => navigate("/user-profile/*")}>Profile</a>
-              <a onClick={() => navigate("/change_password")}>Change Password</a>
-              <a onClick={() => navigate(logout())}>Logout</a>
+            <div class="dropdown" style={{ position: "relative", left: " 800px", bottom: "10px " }} >
+              <img class="dropbtn1Image" src={userAvatar} style={{ position: "relative", left: "40px", cursor: "pointer", height: "80px", width: "90px", borderRadius: "50%" }} />
 
+              <div class="dropdown-content">
+                <a onClick={() => navigate("/user-profile/*")}>Profile</a>
+                <a onClick={() => navigate("/change_password")}>Change Password</a>
+                <a onClick={() => navigate(logout())}>Logout</a>
+
+              </div>
             </div>
-          </div>
+          </>) : ""}
+
 
         </ul>
 

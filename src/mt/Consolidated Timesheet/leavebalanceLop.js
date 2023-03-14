@@ -64,14 +64,14 @@ function LeavebalanceLOP() {
 
       useEffect(() => {
         leavebalancecompoffservice
-          .getLeaveReportLOP(`api/leave_application/leave-report/EL/?work_zone=${formvalues.location}&employee_type=${formvalues.employeetype}&employee_name01__leave_type=4`)
+          .getLeaveReportLOP(`api/leave_application/leave-report/EL/?work_zone=${formvalues.location}&employee_type=${formvalues.employeetype}&employee_name01__leave_type=LOP`)
           .then((res) => setLeaveDates(res))
           .catch((err) => console.log(err));
       }, [formvalues.location,formvalues.employeetype]);
 
       useEffect(() => {
         leavebalancecompoffservice
-          .getLeaveReportLOP(`api/leave_application/leave-report/EL/?work_zone=&employee_type=&employee_name01__leave_type=4`)
+          .getLeaveReportLOP(`api/leave_application/leave-report/EL/?work_zone=&employee_type=&employee_name01__leave_type=LOP`)
           .then((res) => setLeaveBalane(res))
           .catch((err) => console.log(err));
       }, [])
