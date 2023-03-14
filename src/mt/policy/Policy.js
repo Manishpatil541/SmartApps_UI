@@ -147,7 +147,7 @@ function Policy({ user }) {
   const docs = [{ uri: selectedUri }];
 
   return (
-    <div style={{position:'relative',top:'60px'}}>
+    <div style={{position:'relative',top:'4px'}}>
       <Grid 
         container
         direction="row"

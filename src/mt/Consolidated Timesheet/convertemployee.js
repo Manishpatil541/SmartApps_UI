@@ -23,7 +23,7 @@ export default function ConvertEmployee() {
         justifyContent="center"
         alignItems="center"
       >
-        <Box sx={{ width: '100%',mt:12 }}>
+        <Box sx={{ width: '100%',mt:2 }}>
           <TabContext value={value}>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
               <TabList onChange={handleChange} aria-label="lab API tabs example" centered >

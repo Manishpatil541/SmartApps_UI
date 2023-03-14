@@ -296,7 +296,7 @@ function CustomToolbars()
   </GridToolbarContainer>);
  }
   return (
-    <div style={{position:'relative',top:'98px'}}>
+    <div style={{position:'relative',top:'18px'}}>
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ? (
         <Grid
           container

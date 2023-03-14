@@ -331,7 +331,7 @@ console.log(date1)
   }, [sheet])
 
   return (
-    <div style={{position:'relative',top:'100px'}}>
+    <div style={{position:'relative',top:'30px'}}>
       <Grid 
         container
         direction="row"

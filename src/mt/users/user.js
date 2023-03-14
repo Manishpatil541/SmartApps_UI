@@ -185,7 +185,7 @@ function User() {
                 paddingTop={5}
                 paddingBottom={5}
             >
-                <Button sx={{mt:8}}
+                <Button sx={{}}
                     variant="contained"
                     onClick={(_) => {
                         navigate(`/mt/adduser`);
