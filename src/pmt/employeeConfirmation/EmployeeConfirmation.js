@@ -50,7 +50,8 @@ function EmployeeConfirmation() {
     people_management_1: "",
     people_management_2: "",
     reason: '',
-    reason_for_recomendation: ""
+    reason_for_recomendation: "",
+    activity:'',
   }
 
   const [employeeName, setEmployeeName] = React.useState("");
@@ -138,6 +139,7 @@ function EmployeeConfirmation() {
       overall_health: overallhealth,
       reason_for_recomendation:recommended,
       recomended_for: formValues.reason,
+      extra_activity:formValues.activity,
       
       kra_employee_name: {
         customer_orientation_1: formValues.customer_orientation_1,
@@ -172,7 +174,7 @@ function EmployeeConfirmation() {
   }
 
   return (
-    <div style={{ position: "relative", top: "80px" }}>
+    <div style={{ position: "relative", }}>
       <Grid
         container
         direction="column"
@@ -571,13 +573,20 @@ function EmployeeConfirmation() {
         </TableContainer>
       </Grid>
 
-      {/* <Grid
+
+        <Grid
         container
         direction="column"
         justifyContent="center"
         alignItems="center"
-      > */}
-        {/* <Paper sx={{ width: "300px", padding: 3 }}> */}
+      > 
+        <TextField  multiline style={{ width: 800,}} 
+                value={formValues.activity}
+                name='activity'
+                label="Extra Activity"
+                onChange={handleFormValues}></TextField>
+                </Grid>
+
           <Grid sx={{paddingBottom:6}}
             container
             direction="row"

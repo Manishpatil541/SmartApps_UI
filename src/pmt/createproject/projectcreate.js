@@ -51,7 +51,7 @@ export default function ProjectCreate() {
   };
 
   return (
-    <Box sx={{ width: '100%',padding:"10px", position: "relative", top: "100px"  }}>
+    <Box sx={{ width: '100%',padding:"10px",   }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider'}}>
         <Tabs  TabIndicatorProps={{ sx: { display: 'none' } }}
          sx={{

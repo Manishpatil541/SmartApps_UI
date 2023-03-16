@@ -205,7 +205,7 @@ function AssignProjectCode() {
 
   return (
     <div>
-      <div style={{ position: "relative", top: "120px" }}>
+      <div style={{ position: "relative", top: "10px" }}>
         <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
           Assign Project Code
         </Typography>

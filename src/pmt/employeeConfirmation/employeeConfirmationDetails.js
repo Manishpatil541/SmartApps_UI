@@ -211,8 +211,8 @@ function EmployeeConfirmationDetails({ user }) {
         
       
       >
-        <div             style={{ position: "relative", top: "40px" }}> 
-        <FormControl fullWidth size="small" sx={{ width: "220px", mt: 10 }}>
+        <div style={{ position: "relative", top: "40px" }}> 
+        <FormControl fullWidth size="small" sx={{ width: "220px", }}>
           <InputLabel id="demo-simple-select-label">Status</InputLabel>
           <Select
             value={status}

@@ -252,14 +252,14 @@ import PolicyService from "../policy/policyservice";
 import logo1 from "../../assets/logo.png";
 const policyservice = new PolicyService();
 
-function ResponsiveAppBar({ user ,logout}) {
+function ResponsiveAppBar({ user, logout }) {
   const navigate = useNavigate();
-  const [anchorElNav, setAnchorElNav] =useState(null);
-  const [anchorElUser, setAnchorElUser] =useState(null);
-  const [anchorEl, setAnchorEl] =useState(null);
-  const [anchorEc, setAnchorEc] =useState(null);
+  const [anchorElNav, setAnchorElNav] = useState(null);
+  const [anchorElUser, setAnchorElUser] = useState(null);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [anchorEc, setAnchorEc] = useState(null);
 
-  const handleClick = event => {
+  const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -267,7 +267,7 @@ function ResponsiveAppBar({ user ,logout}) {
     setAnchorEl(null);
   };
 
-  const handleClick1 = event => {
+  const handleClick1 = (event) => {
     setAnchorEc(event.currentTarget);
   };
 
@@ -293,16 +293,16 @@ function ResponsiveAppBar({ user ,logout}) {
   let responsive = [];
   let userRole = user ? user.role : "";
   let userAvatar = user ? user.avatar : "";
-  
+
   const pages1 = [
     { id: 2, name: "Consolidated Timesheet", link: "/mt/consolidated" },
     { id: 3, name: "Timesheet Settings", link: "/mt/timesheetsettings" },
-  ]
+  ];
 
   const pages2 = [
     { id: 8, name: "Leave Balance Details", link: "/mt/leavebalancereport" },
-      { id: 9, name: "Assign Leave", link: "/mt/assignleave" },
-  ]
+    { id: 9, name: "Assign Leave", link: "/mt/assignleave" },
+  ];
   if (userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO") {
     pages = [
       { id: 1, name: "Holidays", link: "/mt/addholiday" },
@@ -349,17 +349,20 @@ function ResponsiveAppBar({ user ,logout}) {
   const settings = [
     { id: 1, name: "Profile", link: "/user-profile/*" },
     { id: 2, name: "Change password", link: "/change_password" },
-    { id: 3, name: "Logout",},
+    { id: 3, name: "Logout", link: "Logout" },
   ];
 
+  let lg = settings.filter((d) => d.name !== "Logout");
+  const log = () => {
+    logout();
+  };
   return (
-    <AppBar position="static" sx={{backgroundColor:'white'}}>
+    <AppBar position="static" sx={{ backgroundColor: "white" }}>
       <Toolbar disableGutters>
         <Typography
           variant="h6"
           noWrap
           component="a"
-          href="/"
           sx={{
             mr: 7,
             ml: 1,
@@ -381,7 +384,8 @@ function ResponsiveAppBar({ user ,logout}) {
         </Typography>
 
         <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
-          <IconButton sx={{color:'#197FE6 '}}
+          <IconButton
+            sx={{ color: "#197FE6 " }}
             size="large"
             aria-label="account of current user"
             aria-controls="menu-appbar"
@@ -391,7 +395,7 @@ function ResponsiveAppBar({ user ,logout}) {
           >
             <MenuIcon />
           </IconButton>
-          <Menu 
+          <Menu
             id="menu-appbar"
             anchorEl={anchorElNav}
             anchorOrigin={{
@@ -405,7 +409,7 @@ function ResponsiveAppBar({ user ,logout}) {
             }}
             open={Boolean(anchorElNav)}
             onClose={handleCloseNavMenu}
-            sx={{display: { xs: "block", md: "none" },}}
+            sx={{ display: { xs: "block", md: "none" } }}
           >
             {responsive.map((page) => (
               <MenuItem onClick={handleCloseNavMenu}>
@@ -420,9 +424,7 @@ function ResponsiveAppBar({ user ,logout}) {
               </MenuItem>
             ))}
           </Menu>
-          
         </Box>
-        {/* <img src={logo1} onClick={() => navigate("/")} height="30" alt="SE_logo" width='250px'/> */}
 
         <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
           {pages.map((page) => (
@@ -432,59 +434,91 @@ function ResponsiveAppBar({ user ,logout}) {
               sx={{ my: 2, color: "white", display: "block" }}
             >
               <a
-                style={{ color: "black", textDecoration: "none" }}
+                style={{
+                  color: "black",
+                  textDecoration: "none",
+                  cursor: "pointer",
+                  fontSize: "15px",
+                }}
                 onClick={() => navigate(`${page.link}`)}
               >
                 {page.name}
               </a>
             </Button>
           ))}
-          
-          {userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO" ?
-        <Button
-              // key={page}
-              onClick={handleCloseNavMenu}
-              sx={{ my: 2, display: "block" }}
-            >
-           <a variant="h6" onClick={handleClick} style={{color:'black'}}>
-            Timesheets
-          </a>
-          <Menu
-            anchorEl={anchorEl}
-            keepMounted
-            open={Boolean(anchorEl)}
-            onClose={handleClose}
-          >
-            {pages1.map((detail)=>(
-              <MenuItem onClick={handleClose}><a onClick={() => navigate(`${detail.link}`)}>{detail.name}</a></MenuItem>
-            ))}
-            
-          </Menu>
-          </Button>:''}
 
-          {userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO" ?
-          <Button
+          {userRole === "HR Admin" ||
+          userRole === "Admin" ||
+          userRole === "CEO" ? (
+            <Button
               // key={page}
               onClick={handleCloseNavMenu}
               sx={{ my: 2, display: "block" }}
             >
-           <a variant="h6" onClick={handleClick1} style={{color:'black'}}>
-            Leave Details
-          </a>
-          <Menu
-            anchorEl={anchorEc}
-            keepMounted
-            open={Boolean(anchorEc)}
-            onClose={handleClose1}
-          >
-            {pages2.map((detail)=>(
-              <MenuItem onClick={handleClose1}><a onClick={() => navigate(`${detail.link}`)}>{detail.name}</a></MenuItem>
-            ))}
-            
-          </Menu>
-          </Button>:''}
+              <a
+                variant="h6"
+                onClick={handleClick}
+                style={{ color: "black", fontSize: "15px" }}
+              >
+                Timesheets
+              </a>
+              <Menu
+                anchorEl={anchorEl}
+                keepMounted
+                open={Boolean(anchorEl)}
+                onClose={handleClose}
+              >
+                {pages1.map((detail) => (
+                  <MenuItem onClick={handleClose}>
+                    <a
+                      onClick={() => navigate(`${detail.link}`)}
+                      style={{ cursor: "pointer" }}
+                    >
+                      {detail.name}
+                    </a>
+                  </MenuItem>
+                ))}
+              </Menu>
+            </Button>
+          ) : (
+            ""
+          )}
+
+          {userRole === "HR Admin" ||
+          userRole === "Admin" ||
+          userRole === "CEO" ? (
+            <Button
+              // key={page}
+              onClick={handleCloseNavMenu}
+              sx={{ my: 2, display: "block" }}
+            >
+              <a
+                variant="h6"
+                onClick={handleClick1}
+                style={{ color: "black", fontSize: "15px" }}
+              >
+                Leave Details
+              </a>
+              <Menu
+                anchorEl={anchorEc}
+                keepMounted
+                open={Boolean(anchorEc)}
+                onClose={handleClose1}
+              >
+                {pages2.map((detail) => (
+                  <MenuItem onClick={handleClose1}>
+                    <a onClick={() => navigate(`${detail.link}`)}>
+                      {detail.name}
+                    </a>
+                  </MenuItem>
+                ))}
+              </Menu>
+            </Button>
+          ) : (
+            ""
+          )}
         </Box>
-      
+
         <Typography
           variant="h5"
           noWrap
@@ -511,8 +545,8 @@ function ResponsiveAppBar({ user ,logout}) {
         </Typography>
         <Box sx={{ flexGrow: 0 }}>
           <Tooltip title="Open settings">
-            <IconButton onClick={handleOpenUserMenu} sx={{ paddingRight: 2 }}>
-              <Avatar alt="Remy Sharp" src={userAvatar}/>
+            <IconButton onClick={handleOpenUserMenu} sx={{ paddingRight: 4 }}>
+              <Avatar alt="Remy Sharp" src={userAvatar} />
             </IconButton>
           </Tooltip>
           <Menu
@@ -531,16 +565,23 @@ function ResponsiveAppBar({ user ,logout}) {
             open={Boolean(anchorElUser)}
             onClose={handleCloseUserMenu}
           >
-            {settings.map((setting) => (
+            {lg.map((setting) => (
               <MenuItem key={setting} onClick={handleCloseUserMenu}>
                 <a
                   style={{ textDecoration: "none", color: "black" }}
                   onClick={() => navigate(`${setting.link}`)}
                 >
                   <Typography textAlign="center">{setting.name}</Typography>
-                </a>
+                </a>{" "}
+                <br />
               </MenuItem>
             ))}
+            <a
+              style={{ position: "relative", left: "20px", cursor: "pointer" }}
+              onClick={log}
+            >
+              <Typography>Logout</Typography>
+            </a>
           </Menu>
         </Box>
       </Toolbar>
