@@ -34,12 +34,15 @@ function Navbar({ user, logout }) {
 
     const handleCloseNavMenu = () => {
         setAnchorElNav(null);
+
     };
+
 
 
     const handleCloseUserMenu = () => {
         setAnchorElUser(null);
     };
+
 
 
     let pages = [];
@@ -151,7 +154,7 @@ function Navbar({ user, logout }) {
                 <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
 
                     {pages.map((page) => (
-                        <Button onClick={handleCloseNavMenu} sx={{ my: 2, color: "white", display: "block" }}>
+                        <Button onClick={handleCloseNavMenu} sx={{ my: 2, color: "white", display: "block" }} id="myAnchor" >
 
                             <a style={{ color: "black", textDecoration: "none" }} onClick={() => navigate(`${page.link}`)}>{page.name} </a>
                         </Button>
@@ -162,7 +165,7 @@ function Navbar({ user, logout }) {
 
                 </Typography>
 
-                <Box sx={{ flexGrow: 0, display:"flex",float:"right" }}>
+                <Box sx={{ flexGrow: 0, display: "flex", float: "right" }}>
                     <Tooltip title="Open settings">
                         <IconButton onClick={handleOpenUserMenu} sx={{ paddingRight: 4 }} >
 

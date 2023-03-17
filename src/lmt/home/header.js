@@ -221,6 +221,7 @@ function HeaderLMT({ user, logout }) {
 
   let pages = [];
   let responsive = [];
+ 
   let pages1 = [
 
     { id: 1, name: "Employee Leaves", link: "/lmt/leaveapproval" },
@@ -252,7 +253,9 @@ function HeaderLMT({ user, logout }) {
       { id: 7, name: "Employee Leaves", link: "/lmt/leaveapproval" },
       { id: 8, name: "Employee compoff", link: "/lmt/ManagerCompoff" },
       { id: 9, name: "Employee Timesheet", link: "/lmt/Employeetimesheet" },
-      { id: 10, name: " Employee swipe data", link: "/lmt/ManagerForgotSwipe" }
+      { id: 10, name: " Employee swipe data", link: "/lmt/ManagerForgotSwipe" },
+      
+
     ];
   }
 
@@ -279,7 +282,7 @@ function HeaderLMT({ user, logout }) {
   ];
   const lg = settings.filter((d) => d.name !== "Logout")
 
-  const  log= ()=>{
+  const log = () => {
     logout()
   }
   return (
@@ -350,6 +353,9 @@ function HeaderLMT({ user, logout }) {
                 </Typography>
               </MenuItem>
             ))}
+
+
+         
           </Menu>
 
         </Box>
@@ -358,8 +364,8 @@ function HeaderLMT({ user, logout }) {
 
         <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
           {pages.map((page) => (
-            <Button onClick={handleCloseNavMenu} sx={{ color: "white", display: "block" }} >
-              <a className="lmtheader" style={{ color: "black", textDecoration: "none", position: "relative", right: "200px" }} onClick={() => navigate(`${page.link}`)}>  {page.name}</a>
+            <Button onClick={handleCloseNavMenu} sx={{ color: "white", display: "block", }} >
+              <a  style={{ color: "black", textDecoration: "none", position: "relative", right: "200px" }} onClick={() => navigate(`${page.link}`)}>  {page.name}</a>
             </Button>
 
           ))}
