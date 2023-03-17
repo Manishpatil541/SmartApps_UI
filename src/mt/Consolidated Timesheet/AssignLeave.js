@@ -128,7 +128,7 @@ function AssignLeave() {
                 justifyContent="center"
                 alignItems="center"
             >
-                <Card sx={{ mt: 15, boxShadow: '5px 10px 18px #888888', padding: 4 }}>
+                <Card sx={{ mt: 5, boxShadow: '5px 10px 18px #888888', padding: 4 }}>
                     <Grid item sx={{}}
                         container
                         direction="row"

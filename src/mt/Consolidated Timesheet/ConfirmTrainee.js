@@ -96,7 +96,7 @@ function ConfirmTrainee() {
         <div>
 
             <Grid container direction="row" justifyContent="center" alignItems="center">
-                <Card sx={{ mt: 14, boxShadow: '5px 10px 18px #888888', padding: 4, width: 400 }}>
+                <Card sx={{ mt: 7, boxShadow: '5px 10px 18px #888888', padding: 4, width: 400 }}>
                     <Chip sx={{ backgroundColor: "#1976d2", color: "white", fontSize: '20px', width: '240px', marginLeft: "50px" }} label="Confirm Trainee" />
                     <Grid container direction="row" justifyContent="center" alignItems="center" sx={{ mt: 2 }}>
                         <FormControl fullWidth>

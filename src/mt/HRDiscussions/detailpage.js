@@ -26,7 +26,7 @@ export default function Detailpage() {
   }, []); //eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div style={{position:'relative',top:'90px'}}>
+    <div style={{position:'relative',top:'9px'}}>
       <CardHeader
         style={{ display: "Flex", textAlign: "center"}}
         title={

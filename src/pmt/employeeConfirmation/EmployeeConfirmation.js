@@ -1,42 +1,21 @@
 import * as React from "react";
-import { styled } from "@mui/material/styles";
-import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Grid from "@mui/material/Grid";
 import TableCell from "@mui/material/TableCell";
 import Table from "@mui/material/Table";
 import TableRow from "@mui/material/TableRow";
 import TableBody from "@mui/material/TableBody";
-import { Chip, OutlinedInput, TextareaAutosize } from "@mui/material";
+import { Chip } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import {LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import {
-  Container,
-  Typography,
-  TableContainer,
-  TableHead,
-  Button,
-  FormControl,
-} from "@mui/material";
+import {TableContainer,TableHead,Button,FormControl,} from "@mui/material";
 import { InputLabel, MenuItem, Select, TextField } from "@mui/material";
-import Checkbox from "@mui/material/Checkbox";
-import Divider from "@mui/material/Divider";
 import "./empConfirmation.css";
-import { PDFDownloadLink, PDFViewer } from "@react-pdf/renderer";
-import IndiaTemplate from "./Templet";
 import ProjectService from "../service";
 import { ToastContext } from '../../providers/ToastProvider';
 
 const projectService = new ProjectService();
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textalign: "center",
-  color: theme.palette.text.secondary,
-}));
 
 function EmployeeConfirmation() {
   const initialValues = {
@@ -50,7 +29,8 @@ function EmployeeConfirmation() {
     people_management_1: "",
     people_management_2: "",
     reason: '',
-    reason_for_recomendation: ""
+    reason_for_recomendation: "",
+    activity:'',
   }
 
   const [employeeName, setEmployeeName] = React.useState("");
@@ -138,6 +118,7 @@ function EmployeeConfirmation() {
       overall_health: overallhealth,
       reason_for_recomendation:recommended,
       recomended_for: formValues.reason,
+      extra_activity:formValues.activity,
       
       kra_employee_name: {
         customer_orientation_1: formValues.customer_orientation_1,
@@ -172,7 +153,7 @@ function EmployeeConfirmation() {
   }
 
   return (
-    <div style={{ position: "relative", top: "80px" }}>
+    <div style={{ position: "relative", }}>
       <Grid
         container
         direction="column"
@@ -277,8 +258,6 @@ function EmployeeConfirmation() {
               label="Location"
               variant="outlined"
             />
-            {/* </Grid> */}
-
 
             <FormControl sx={{  mt: 1 }}>
               <InputLabel>Adherence to office hours</InputLabel>
@@ -351,7 +330,7 @@ function EmployeeConfirmation() {
                   fontWeight: "bold",
                 }}
               >
-                <TableCell align="center" sx={{ fontWeight: "600", fontSize: "0.8rem" }}>
+                <TableCell align="center" sx={{ fontWeight:"600", fontSize:"0.8rem" }}>
                   KRA Parameter
                 </TableCell>
                 <TableCell align="center"
@@ -362,7 +341,7 @@ function EmployeeConfirmation() {
                 >
                   KRA Description
                 </TableCell>
-                <TableCell align="center" sx={{ fontWeight: "600", fontSize: "0.8rem", position: 'relative' }}>
+                <TableCell align="center" sx={{ fontWeight:"600", fontSize:"0.8rem", position:'relative' }}>
                   Action
                 </TableCell>
               </TableRow>
@@ -571,13 +550,20 @@ function EmployeeConfirmation() {
         </TableContainer>
       </Grid>
 
-      {/* <Grid
+
+        <Grid
         container
         direction="column"
         justifyContent="center"
         alignItems="center"
-      > */}
-        {/* <Paper sx={{ width: "300px", padding: 3 }}> */}
+      > 
+        <TextField  multiline style={{ width: 800,}} 
+                value={formValues.activity}
+                name='activity'
+                label="Extra Activity"
+                onChange={handleFormValues}></TextField>
+                </Grid>
+
           <Grid sx={{paddingBottom:6}}
             container
             direction="row"
@@ -626,8 +612,6 @@ function EmployeeConfirmation() {
               </Button>
             </Grid>
           </Grid>
-        {/* </Paper> */}
-      {/* </Grid> */}
     </div >
   );
 }

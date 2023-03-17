@@ -113,7 +113,7 @@ function EditUser() {
   };
 
   return (
-    <div className="header" style={{position:'relative',top:'70px'}}>
+    <div className="header" style={{position:'relative'}}>
       <div className="row">
         <h3 className="col mb-4">
           <strong> User Information</strong>

@@ -76,7 +76,7 @@ function AddUser() {
   };
 
   return (
-    <div style={{position:'relative',top:'90px'}}>
+    <div >
       <Grid 
         container
         direction="row"

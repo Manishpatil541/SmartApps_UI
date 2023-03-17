@@ -10,6 +10,7 @@ import PayslipLastyear from "./Payslip_Lastyear";
 import PayslipSecondlastyear from "./Payslip_SecondLast";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router";
+import { Grid } from "@mui/material";
 
 function PaySlip({ data, user }) {
   const [value, setValue] = React.useState("1");
@@ -22,24 +23,38 @@ function PaySlip({ data, user }) {
   let userRole = user.role;
 
   return (
-    <Box sx={{ width: "100%", typography: "body1",position:'relative',top:'100px'}}>
+    <Box
+      sx={{
+        width: "100%",
+        typography: "body1",
+        position: "relative",
+        top: "20px",
+      }}
+    >
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ? (
         <div>
-          <Button
-            variant="contained"
-            sx={{ position: "fixed", top: 108, right: 30, zIndex: 2000 }}
-            onClick={(_) => {
-              navigate(`/mt/import`);
-            }}
+          <Grid
+            container
+            direction="row"
+            justifyContent="flex-end"
+            alignItems="center"
           >
-            Payslip Template
-          </Button>
+            <Button
+              variant="contained"
+              sx={{ position: "fixed", top: 90, zIndex: 2000 }}
+              onClick={(_) => {
+                navigate(`/mt/import`);
+              }}
+            >
+              Payslip Template
+            </Button>
+          </Grid>
         </div>
       ) : (
         ""
       )}
       <TabContext value={value}>
-        <Box sx={{ borderBottom: 1, borderColor: "divider", }}>
+        <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
           <TabList onChange={handleChange} aria-label="Pay slip" centered>
             <Tab label={new Date().getFullYear()} value="1" />
             <Tab label={new Date().getFullYear() - 1} value="2" />
