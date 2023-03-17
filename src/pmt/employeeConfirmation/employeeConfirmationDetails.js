@@ -486,9 +486,8 @@ function EmployeeConfirmationDetails({ user }) {
 
       {visible && (
         <div>
-          <hr />
           <Grid
-            sx={{ mt: 2 }}
+            sx={{ mt: 8 }}
             container
             justifyContent="center"
             alignItems="center"

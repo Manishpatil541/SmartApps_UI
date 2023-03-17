@@ -220,43 +220,26 @@ function ResponsiveAppBar({ user, logout }) {
     { id: 8, name: "Employee Confirmation", link: "/pmt/employeeconfirmation" },
     { id: 9, name: "Employee Confirmation Details", link: "/pmt/employeeconfirmationdetails"},
   ];
-  if (userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO") {
+ 
     pages = [
       { id: 1, name: "Project Create", link: "/pmt/projecreate" },
       { id: 4, name: "Assign Roles", link: "/pmt/asignroles" },
       { id: 5, name: "Project Report", link: "/pmt/projectreport" },
       { id: 6, name: "TimeSheet Activities", link: "/pmt/timesheetactivity" },
     ];
-  }
+ 
 
-  if (userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO") {
     responsive = [
-      { id: 1, name: "Project Create", link: "/pmt/projecreate" },
-      { id: 4, name: "Assign Roles", link: "/pmt/asignroles" },
-      { id: 5, name: "Project Report", link: "/pmt/projectreport" },
-      { id: 6, name: "TimeSheet Activities", link: "/pmt/timesheetactivity" },
-      { id: 2, name: "Create Project Code", link: "/pmt/createprojectcode" },
+    { id: 1, name: "Project Create", link: "/pmt/projecreate" },
+    { id: 4, name: "Assign Roles", link: "/pmt/asignroles" },
+    { id: 5, name: "Project Report", link: "/pmt/projectreport" },
+    { id: 6, name: "TimeSheet Activities", link: "/pmt/timesheetactivity" },
+    { id: 2, name: "Create Project Code", link: "/pmt/createprojectcode" },
     { id: 3, name: "Assign Project Code", link: "/pmt/assignprojectcode" },
     { id: 8, name: "Employee Confirmation", link: "/pmt/employeeconfirmation" },
     { id: 9, name: "Employee Confirmation Details", link: "/pmt/employeeconfirmationdetails"},
     ];
-  }
-  if (userRole === "Employee") {
-    pages = [
-      { id: 1, name: "Holidays", link: "/mt/addholiday" },
-      { id: 6, name: "Payslip", link: "/mt/payslip" },
-      { id: 7, name: "Policy", link: "/mt/policy" },
-    ];
-  }
-  if (userRole === "Program Manager" || userRole === "Technical Manager") {
-    pages = [
-      { id: 1, name: "Holidays", link: "/mt/addholiday" },
-      { id: 6, name: "Payslip", link: "/mt/payslip" },
-      { id: 7, name: "Policy", link: "/mt/policy" },
-      { id: 4, name: "Confirm Trainee", link: "/mt/confirmTrainee" },
-    ];
-  }
-
+ 
   const settings = [
     { id: 1, name: "Profile", link: "/user-profile/*" },
     { id: 2, name: "Change password", link: "/change_password" },
@@ -353,9 +336,7 @@ function ResponsiveAppBar({ user, logout }) {
             </Button>
           ))}
 
-          {userRole === "HR Admin" ||
-          userRole === "Admin" ||
-          userRole === "CEO" ? (
+        
             <Button
               // key={page}
               onClick={handleCloseNavMenu}
@@ -379,13 +360,8 @@ function ResponsiveAppBar({ user, logout }) {
                 ))}
               </Menu>
             </Button>
-          ) : (
-            ""
-          )}
+        
 
-          {userRole === "HR Admin" ||
-          userRole === "Admin" ||
-          userRole === "CEO" ? (
             <Button
               // key={page}
               onClick={handleCloseNavMenu}
@@ -409,9 +385,7 @@ function ResponsiveAppBar({ user, logout }) {
                 ))}
               </Menu>
             </Button>
-          ) : (
-            ""
-          )}
+         
         </Box>
 
         <Typography
