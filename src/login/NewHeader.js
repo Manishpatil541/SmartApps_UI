@@ -78,10 +78,7 @@ function Navbar({ user, logout }) {
             { id: 3, name: "Miscellaneous Tools", link: "/mt/addholiday" },
         ];
 
-
-
     }
-
 
     const settings = [
 
@@ -101,6 +98,8 @@ function Navbar({ user, logout }) {
             <Toolbar disableGutters>
                 <Typography
                     sx={{
+                        mr: 7,
+                        ml: 1,
                         display: { xs: "none", md: "flex" },
                         fontFamily: "monospace",
                         fontWeight: 700,
@@ -163,15 +162,11 @@ function Navbar({ user, logout }) {
 
                 </Typography>
 
-                <Box sx={{
-                    flexGrow: 0,  
-                     
-                }}>
-
+                <Box sx={{ flexGrow: 0, display:"flex",float:"right" }}>
                     <Tooltip title="Open settings">
-                        <IconButton onClick={handleOpenUserMenu} >
+                        <IconButton onClick={handleOpenUserMenu} sx={{ paddingRight: 4 }} >
 
-                            <Avatar alt="Remy Sharp" src={userAvatar} sx={{ width: 54, height: 54, }} />
+                            <Avatar alt="Remy Sharp" src={userAvatar} />
                         </IconButton>
                     </Tooltip>
                     <Menu sx={{ mt: "45px" }} id="menu-appbar" anchorEl={anchorElUser}

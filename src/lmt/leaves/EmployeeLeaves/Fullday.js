@@ -77,7 +77,7 @@ function Fullday({ refresh, user }) {
     leave_type: { choices: [] },
   });
 
- 
+
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -127,7 +127,6 @@ function Fullday({ refresh, user }) {
         .required("Comment is required"),
     }),
   });
-  console.log(formik.values.type,'formik.values.type')
   const leave = leavedetails.filter((data) => data.leave_type === formik.values.type)
 
   const available = leave.map((data) => {
@@ -230,7 +229,7 @@ function Fullday({ refresh, user }) {
         variant="outlined"
         onClick={handleClickOpen}
         startIcon={<AddBoxIcon />}
-        style={{ width: "160px", backgroundColor: "#20ad96", color: "white" ,marginTop:"40px"}}
+        style={{ width: "160px", backgroundColor: "#20ad96", color: "white", marginTop: "40px" }}
       >
         Full day
       </Button>

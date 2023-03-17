@@ -21,7 +21,7 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Card from "@mui/material/Card";
 import moment from "moment";
-
+import {  useSelector } from "react-redux";
 const projectService = new ProjectService();
 
 function ProjectApproval() {
@@ -108,7 +108,7 @@ function ProjectApproval() {
         console.log(err);
       });
   };
-
+  let userRole = useSelector(state => state.user.role)
   return (
     <Card>
       <TableContainer component={Paper}>
@@ -185,6 +185,7 @@ function ProjectApproval() {
                   {projectDetail.estimated_hours}
                 </TableCell>
                 <TableCell>
+                  {userRole==="Program Manager" || userRole==="Technical Manager"?
                   <Select
                     labelId="demo-simple-select-label"
                     id="demo-simple-select"
@@ -200,7 +201,7 @@ function ProjectApproval() {
                         {name.display_name}
                       </MenuItem>
                     ))}
-                  </Select>
+                  </Select>:""}
                 </TableCell>
               </TableRow>
             ))}

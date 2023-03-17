@@ -36,7 +36,7 @@ export default function MetricWidget () {
   }, [])
 
   return (
-    <div style={{ margin: '1rem' }}>
+    <div style={{ margin: '6rem' }}>
       <div className='grid p-fluid dashboard'>
         <div className='col-12 lg:col-4'>
           <div className='card summary'>

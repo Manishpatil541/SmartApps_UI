@@ -77,7 +77,7 @@ function SwipeableTextMobileStepper() {
 
             >
                 {images.map((step, index) => (
-                    <div key={step.label} style={{ marginTop: "40px" }}>
+                    <div key={step.label} style={{marginTop:"40px"  }}>
                         {Math.abs(activeStep - index) <= 2 ? (
                             <img className='img1'
                                 // component="img"

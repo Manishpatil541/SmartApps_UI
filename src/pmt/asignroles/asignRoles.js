@@ -233,12 +233,12 @@ function AsignRoles() {
                         input={<OutlinedInput label="Project Name" />}
                         MenuProps={MenuProps}
                       >
-                        {roleOptions &&
+                        {/* {roleOptions &&
                           roleOptions.project_name.choices.map((name) => (
                             <MenuItem key={name.value} value={name.value}>
                               {name.display_name}
                             </MenuItem>
-                          ))}
+                          ))} */}
                       </Select>
                     </FormControl>
                     {formik.touched.project_name &&
@@ -293,18 +293,18 @@ function AsignRoles() {
                         input={<OutlinedInput label="Select Employee" />}
                         MenuProps={MenuProps}
                       >
-                        {options.user.choices.map((name) => (
+                        {/* {options.user.choices.map((name) => (
                           <MenuItem key={name.value} value={name.value}>
                             {name.display_name}
                           </MenuItem>
-                        ))}
+                        ))} */}
                       </Select>
                     </FormControl>
                     {formik.touched.employee && formik.errors.employee ? (
                       <p style={{ color: "red" }}>{formik.errors.employee}</p>
                     ) : null}
                   </Grid>
-                  <Grid xs={12} sm={6} item>
+                  {/* <Grid xs={12} sm={6} item>
                     <Typography gutterbottom=" true" variant="h7" align="left">
                       Department
                     </Typography>
@@ -335,7 +335,7 @@ function AsignRoles() {
                       <p style={{ color: "red" }}>{formik.errors.department}</p>
                     ) : null}
                     <AddCircleOutlineRoundedIcon onClick={handleClickOpen} />
-                  </Grid>
+                  </Grid> */}
                   <Grid xs={12} sm={6} item>
                     <Typography gutterbottom=" true" variant="h7" align="left">
                       Employee Role
@@ -355,12 +355,12 @@ function AsignRoles() {
                         input={<OutlinedInput label="Select Role" />}
                         MenuProps={MenuProps}
                       >
-                        {roleOptions &&
+                        {/* {roleOptions &&
                           roleOptions.role.choices.map((name) => (
                             <MenuItem key={name.value} value={name.value}>
                               {name.display_name}
                             </MenuItem>
-                          ))}
+                          ))} */}
                       </Select>
                     </FormControl>
                     {formik.touched.role && formik.errors.role ? (
@@ -459,7 +459,7 @@ function AsignRoles() {
                 required
               />
             </FormControl>
-            <FormControl sx={{ m: 1, minWidth: 220 }}>
+            {/* <FormControl sx={{ m: 1, minWidth: 220 }}>
               <Typography
                 style={{ paddingTop: 12 }}
                 gutterbottom=" true"
@@ -484,7 +484,7 @@ function AsignRoles() {
                   </MenuItem>
                 ))}
               </Select>
-            </FormControl>
+            </FormControl> */}
           </DialogContent>
           <DialogActions>
             <Button onClick={handleClose1}>Close</Button>

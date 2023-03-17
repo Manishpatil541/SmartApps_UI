@@ -265,7 +265,7 @@ function Leavereports({ user }) {
             </Select>
           </FormControl>
         </Grid>
-        <Grid item xs={6} xl={1.5}>
+        <Grid item xs={6} xl={2}>
           <FormControl sx={{ ml: 1.6, minWidth: 170, }}   >
             <InputLabel>Status</InputLabel>
             <Select name="leaveType" value={formValues.leaveType} onChange={handleFormValues} label="Status" sx={{ height: "56px", position: "relative", bottom: "4px", }}>
@@ -277,8 +277,8 @@ function Leavereports({ user }) {
             </Select>
           </FormControl>
         </Grid>
-        <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ mt: 1, ml: 2, minWidth: 170, }}   >
+        <Grid item xs={6} xl={2}>
+          <FormControl sx={{ mt: 1,   minWidth: 170, }}   >
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}
@@ -297,8 +297,8 @@ function Leavereports({ user }) {
             </LocalizationProvider>
           </FormControl>
         </Grid>
-        <Grid item xs={6} xl={1.5}>
-          <FormControl sx={{ mt: 1, ml: 3, minWidth: 170, }}   >
+        <Grid item xs={6} xl={2}>
+          <FormControl sx={{ mt: 1, ml: 1, minWidth: 170, }}   >
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}

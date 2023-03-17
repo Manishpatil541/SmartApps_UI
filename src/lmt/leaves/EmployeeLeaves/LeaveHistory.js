@@ -56,6 +56,20 @@ function LeaveHistory({ user }) {
       renderHeader: (params) => (
         <strong className={classes.tablehead}>{"Date"}</strong>
       ),
+
+      renderCell: (params) => {
+        const leaveType = params.row.leave;
+        let dates = "";
+        dates = params.row.from_date;
+        const time = params.row.from_time;
+        if (leaveType === "Halfday_Leave") {
+          dates = dates.concat('(', time, ')')
+          return(
+            <p style={{position:"relative",top:"10px"}}>{dates}</p>
+          )
+        }
+          
+      },
     },
     {
       field: "leave",

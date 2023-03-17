@@ -39,7 +39,8 @@ function CustomerListPage() {
 
   return (
     <>
-      <TabView>
+    <div style={{position:"relative",top:"100px"}}> 
+      <TabView  >
         <TabPanel header="Customer List">
           <ListCustomer />
         </TabPanel>
@@ -50,6 +51,7 @@ function CustomerListPage() {
           <ListRejectedCustomer />
         </TabPanel>
       </TabView>
+      </div>
     </>
   );
 }

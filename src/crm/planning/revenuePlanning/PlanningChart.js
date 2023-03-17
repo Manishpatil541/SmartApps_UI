@@ -282,11 +282,11 @@ function PlanningChart() {
           
           </div>
         </div>
-        <div className="col-11.5">
+        <div className="col-11.5" >
           <h5 className="text-center" style={{ margin: 25 }}>
 
           </h5>
-          <div>
+          <div  >
             {selectedGraph?.name === "Department" ?
               <StackedGraph />
               :

@@ -3,6 +3,7 @@ import PanelItem from "./PanelItem";
 
 export default function PlanAheadPanel({ header, value }) {
   return (
+    <div style={{position:"relative",top:"40px"}}> 
     <Panel header={header}>
       <div className="block">
         {value !== undefined && value.length !== 0
@@ -10,5 +11,6 @@ export default function PlanAheadPanel({ header, value }) {
           : "No Plan To Show"}
       </div>
     </Panel>
+    </div>
   );
 }

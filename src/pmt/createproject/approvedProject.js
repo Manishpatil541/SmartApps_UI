@@ -21,6 +21,7 @@ import DataTable from "./Table";
 import CustomizedTables from "./Table2";
 import "./approvedProject.css";
 import moment from "moment";
+import { useSelector } from "react-redux";
  
 
 const projectService = new ProjectService();
@@ -48,6 +49,9 @@ function ProjectTable() {
   const handleClickClose = () => {
     setOpenInputForm(false);
   };
+
+  let userRole = useSelector(state => state.user.role)
+ 
   return (
     <TableContainer component={Paper}>
       <div className="float" style={{ display: "flex", height: "fitContent" }}>
@@ -165,9 +169,12 @@ function ProjectTable() {
           {projectDetails.map((projectDetail) => (
             <TableRow>
               <TableCell>
-                <Link to={`/pmt/editProject/${projectDetail.id}`}>
+                {userRole === "Program Manager" ? <Link to={`/pmt/editProject/${projectDetail.id}`}>
                   {projectDetail.project_name}
-                </Link>
+                </Link> :
+                   projectDetail.project_name 
+                }
+
               </TableCell>
               <TableCell sx={{ fontSize: "16px" }}>
                 {projectDetail.project_id}
@@ -209,4 +216,6 @@ function ProjectTable() {
   );
 }
 
+
 export default ProjectTable;
+

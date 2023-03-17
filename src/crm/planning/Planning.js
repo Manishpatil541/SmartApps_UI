@@ -49,7 +49,7 @@ const Planning = () => {
 
   return (
     <div className="tabview-demo">
-      <div className="card">
+      <div className="card" style={{position:"relative",top:"100px"}}>
       {/* <DetailPlanning  /> */}
         <TabView>
           <TabPanel header="Pre-Planning">

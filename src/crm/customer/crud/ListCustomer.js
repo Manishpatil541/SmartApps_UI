@@ -19,6 +19,7 @@ const tableHeaderStyle = {
   alignItem: "center",
   justifyContent: "space-between",
   flexWrap: "wrap",
+  
 };
 
 function useQuery() {

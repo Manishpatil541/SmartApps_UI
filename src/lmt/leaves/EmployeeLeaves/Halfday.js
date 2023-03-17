@@ -114,6 +114,7 @@ function HalfDay({ refresh, user }) {
           to_date: newDate,
           comment: formik.values.comment,
           leave: HalfLeave,
+          from_time: newDateTiime
         };
         leaveService
           .postLeaveDetails(data)
@@ -140,6 +141,7 @@ function HalfDay({ refresh, user }) {
   });
 
   const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
+  const newDateTiime = moment(formik.values.fromDate).format("HH:MM:SS");
   const leave = leavedetails.filter((data) => data.leave_type === formik.values.type)
   const available = leave.map((data) => {
     return data.available_leaves;
@@ -222,14 +224,15 @@ function HalfDay({ refresh, user }) {
     filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "")
   }
   if (user && user.employee_type === "Trainee" && total >= 90) {
-    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave" && location.display_name !== "LOP")
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave" && location.display_name !== "Lop")
   }
   if (user && user.employee_type === "Permanent" && total >= 90) {
-    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Lop")
   }
   if (user && user.employee_type === "Permanent" && total < 90) {
     filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "")
-  } 
+  }
+
  
 
   return (
@@ -298,11 +301,11 @@ function HalfDay({ refresh, user }) {
                   </MenuItem>
                 ))}
               </Select>
-              </FormControl>
-              {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
-                {formik.errors.type}</p> : null}
+            </FormControl>
+            {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
+              {formik.errors.type}</p> : null}
 
-
+            {/* 
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   shouldDisableDate={disableWeekends}
@@ -324,22 +327,34 @@ function HalfDay({ refresh, user }) {
                   )}
                   required
                 />
-              </LocalizationProvider>
-              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
-                {formik.errors.fromDate}</p> : null}
+              </LocalizationProvider> */}
+
+            <TextField
+              sx={{ fullWidth: true }}
+              variant="outlined"
+              size="small"
+              label=""
+              type="datetime-local"
+              name="fromDate"
+              onBlur={formik.handleBlur}
+              value={formik.values.fromDate}
+              onChange={formik.handleChange}
+            />
+            {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
+              {formik.errors.fromDate}</p> : null}
 
 
-              <TextareaAutosize
-                placeholder="* Comment"
-                aria-label="minimum height"
-                minRows={3}
-                name="comment"
-                value={formik.values.comment}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
-                {formik.errors.comment}</p> : null}
+            <TextareaAutosize
+              placeholder="* Comment"
+              aria-label="minimum height"
+              minRows={3}
+              name="comment"
+              value={formik.values.comment}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
+            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+              {formik.errors.comment}</p> : null}
           </Box>
 
           <Button
@@ -383,4 +398,4 @@ const mapStateToProps = (state) => {
   };
 };
 
-export  default connect(mapStateToProps)(HalfDay);
+export default connect(mapStateToProps)(HalfDay);
