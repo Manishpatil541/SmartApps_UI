@@ -88,9 +88,7 @@ function Header({ logout, isAuthenticated, user }) {
   };
 
   let userRole = user ? user.role : "";
-
   let userAvatar = user ? user.avatar : "";
-
 
   let pages = [];
   let responsive = [];
@@ -100,9 +98,7 @@ function Header({ logout, isAuthenticated, user }) {
     { id: 2, name: "Additional Contact", link: "/crm/customer/contacts" },
 
   ]
-
   let Events = [
-
     { id: 1, name: "Events", link: "/crm/event" },
     { id: 2, name: "Plan Ahead", link: "/crm/event/plan-ahead" },
     { id: 2, name: "Calendar View", link: "/crm/event/calendar" },
@@ -110,18 +106,14 @@ function Header({ logout, isAuthenticated, user }) {
   ]
 
   let CustomerPo = [
-
     { id: 1, name: "PO", link: "/crm/customerpo" },
     { id: 2, name: "Invoice", link: "/crm/invoice" },
 
   ]
   let Report = [
-
     { id: 1, name: "Reports", link: "/crm/report" },
     { id: 2, name: "Export", link: "/crm/report/generate" },
-
   ]
-
 
   if (userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO" || userRole === "Program Manager") {
     pages = [
@@ -138,12 +130,11 @@ function Header({ logout, isAuthenticated, user }) {
       { id: 4, name: "Invoice", link: "/crm/invoice" },
       { id: 5, name: "Reports", link: "/crm/report" },
       { id: 6, name: "Export", link: "/crm/report/generate" },
-      { id: 7, name: "Planning", link: "/lmt/leaveapproval" },
-      { id: 8, name: "Events", link: "/crm/event" },
-      { id: 9, name: "Plan Ahead", link: "/crm/event/plan-ahead" },
-      { id: 10, name: "Calendar View", link: "/crm/event/calendar" },
-      { id: 11, name: "Customers", link: "/crm/customer" },
-      { id: 12, name: "Additional Contact", link: "/crm/customer/contacts" },
+      { id: 7, name: "Events", link: "/crm/event" },
+      { id: 8, name: "Plan Ahead", link: "/crm/event/plan-ahead" },
+      { id: 9, name: "Calendar View", link: "/crm/event/calendar" },
+      { id: 10, name: "Customers", link: "/crm/customer" },
+      { id: 11, name: "Additional Contact", link: "/crm/customer/contacts" },
 
     ];
   }
