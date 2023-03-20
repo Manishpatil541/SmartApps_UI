@@ -126,8 +126,8 @@ export default class HRService {
       return res.data;
     });
   };
-  postConfrimTrainee = (data) => {
-    return axios.post(`/api/Trainee_confirm/`, data).then((res) => {
+  postConfrimTrainee = (data, id) => {
+    return axios.put(`/api/Trainee_confirm/${id}/`, data).then((res) => {
       return res.data;
     });
   };

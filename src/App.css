@@ -1,684 +1,218 @@
-/* .App ul {
-     list-style: none;
- }
- 
- .text_center {
-     text-align: center;
- }
- 
- .th,
- button {
-     border: 0;
-     background-color: inherit;
- }
- 
- .th,
- button:active,
- .th,
- button:focus {
-     border: 0;
-     outline: none;
- }
- 
- 
-
- 
- th,
- button.descending::after {
-     content: " \2193";
- }
- 
- 
- .p-filter-column .p-inputtext {
+ @media only screen and (max-width: 600px) {
+   .mforgot {
      width: 100%;
- }
- 
- 
- 
- .p-tabview-nav {
+
+     display: flex;
+     flex-direction: column;
+     align-items: center;
      justify-content: center;
- }
- 
- .p-tabview-nav-link {
-     color: white !important;
-     background-color: rgb(134, 134, 134) !important;
- }
- 
- .p-tabview-selected>.p-tabview-nav-link {
-     color: rgb(255, 255, 255) !important;
-     background-color: rgb(6, 92, 253) !important;
- }
- 
- span .p-badge {
-     line-height: 1rem;
-     height: 1rem;
-     font-size: 1rem;
-     min-width: 1rem;
- }
- 
- 
- 
- .a:hover {
-     background-color: #e0e0e0;
- }
- 
-  
- 
- 
- 
- .ab {
+   }
+
+   .reschip {
+     width: 100%;
      position: relative;
-     left: 760px;
-     text-decoration: none;
-     color: white;
-     font-size: 30px;
-     font-family: "Raleway Regular";
- }
- 
- .leave1 {
+     left: 60px;
+   }
+
+   .forgotswipe {
+     width: 100%;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
      position: relative;
-     left: 238px;
+     top: 40px;
+     right: 196px;
+   }
+
+
+   .chipcompoff {
+     position: relative;
+     right: 40px;
+   }
+
+   .img {
+     width: 100%;
+     height: 100%;
+     position: relative;
+     /* right: 10px; */
+   }
+
+   .box {
+     position: relative;
+     right: 10px;
+   }
+
+ }
+
+ @media only screen and (max-width: 600px) {
+   .git {
+     width: 100%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     flex-direction: column;
+     position: relative;
+     right: 20px;
+   }
+ }
+
+ .table22 {
+   counter-reset: rowNumber;
+ }
+
+ table22 tr::before {
+   display: table-cell;
+   counter-increment: rowNumber;
+   content: counter(rowNumber) ".";
+   padding-right: 0.3em;
+   text-align: right;
+ }
+
+ #header-logo {
+   background-color: white;
+   padding: 2px;
+ }
+
+ .image {
+   margin-right: 10px;
+ }
+
+ .top_menu {
+   position: absolute;
+   top: 40%;
+   left: 50%;
+   width: 400px;
+   padding: 40px;
+   transform: translate(-50%, -50%);
+   background: #f5f5f5;
+   box-sizing: border-box;
+   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+   border-radius: 10px;
+ }
+
+
+
+ .slideshow {
+   margin: 0 auto;
+   overflow: hidden;
+   max-width: 800px;
+ }
+
+ .slideshowSlider {
+   white-space: nowrap;
+   transition: ease 2000ms;
+ }
+
+ .slide {
+   display: inline-block;
+
+   height: 400px;
+   width: 80%;
+   border-radius: 40px;
+   position: relative;
+   top: 20px;
+ }
+
+
+
+ .slideshowDots {
+   text-align: center;
+   position: relative;
+   top: 20px;
+ }
+
+ .slideshowDot {
+   display: inline-block;
+   height: 20px;
+   width: 20px;
+   border-radius: 50%;
+
+   cursor: pointer;
+   margin: 15px 7px 0px;
+
+   background-color: #c4c4c4;
+   position: relative;
+   bottom: 100px;
+ }
+
+ .slideshowDot.active {
+   background-color: #6a0dad;
+ }
+
+
+
+ @media only screen and (max-width: 480px) {
+   .img1 {
+     width: 'auto';
+     position: relative;
+     right: 10px;
+     height: 'auto';
+   }
+
+
+   .forgotswipe1 {
+
+     position: relative;
+
+
+   }
+
+   .forgotswipe2 {
+
+     position: relative;
+     top: 10px;
+
+   }
+
+   .forgotswipe3 {
+
+     position: relative;
+     top: 20px;
+
+   }
+
+   .forgotswipe4 {
+
+     position: relative;
+     top: 30px;
+
+   }
+
+
+   header .nav-btn {
+     visibility: visible;
+     opacity: 1;
+   }
+
+   header nav {
      position: fixed;
- }
- 
- * {
-     margin: 0;
-     padding: 0;
-     box-sizing: border-box;
- }
- 
- .example2 {
-     border: 1px;
-     padding: 5px;
-     box-shadow: 5px 10px 18px #888888;
+     top: -100vh;
+     left: 0;
+     height: 100%;
+     width: 100%;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     gap: 1.5rem;
+     background-color: var(--mainColor);
+     transition: 1s;
+   }
+
+   header .responsive_nav {
+     transform: translateY(100vh);
+   }
+
+   nav .nav-close-btn {
      position: absolute;
-     left: 60%;
-     top: 40%;
-     transform: translate(-60%, -50%);
-     padding: 10px;
+     top: 2rem;
+     right: 2rem;
+   }
+
+   nav a {
+     font-size: 1.5rem;
+   }
+
+
  }
- 
- .fullday {
-     position: absolute;
-     left: 54%;
-     top: 60%;
-     transform: translate(-20%, -50%);
-     padding: 10px;
- }
- 
- .side:hover {
-     color: #241d19;
- }
- 
- .cs:hover {
-     color: #e07941;
-     text-decoration: none;
- }
- 
- .center {
-     position: relative;
-     left: 40px;
-     top: 320px;
- }
- 
- .MforgotSwipe {
-     position: absolute;
-     left: 6%;
-     top: 60%;
- }
- 
- .compoffhistory {
-     position: absolute;
-     left: 66%;
-     top: 100%;
-     transform: translate(-60%, -50%);
-     padding: 10px;
- }
- .css-1juszqy {
-    margin-left: 446px;
-    position: relative;
-    top: 119px;
- }
- @media (max-width: 600px) {
-     .flex-container {
-          position: relative;
-            /* top:140px;  */
-/* left:60px;
-        
-       
-       
-     }
- } */
-/* @media (max-width: 600px)  and (max-width:960px) {
-    .flex-container1 {
-        position: relative;
-         left: 80px;
-        width:100%;
-      
-    }
-    .chip
-    {
-        position: relative;
-        right:60px;
-        width:100%
-
-  
-  list-style: none;
-}
-
-.text_center {
-  text-align: center;
-}
-
-.th,
-button {
-  border: 0;
-  background-color: inherit;
-}
-.th,
-button:active,
-.th,
-button:focus {
-  border: 0;
-  outline: none;
-}
-
-th,
-button.ascending::after {
-  content: " \2191";
-}
- 
- 
-.mcompoffbtn
-{
-    position: relative;
-    left:20px;
-}
- 
-.Ecompofftab {
-    width: 100%;
-    position:fixed;
-    right: 16px;
-    top: 50px;
-    font-size: 4px;
-}
-/*for tab fontsize */
-/* .css-eikysn-MuiButtonBase-root-MuiTab-root.Mui-selected 
-{  font-size: 10px;
- 
-}
- 
-/* .css-1gsv261 {
-  position: relative;
-  top: 43px;
-  right: 37px;
-  width: 394px;
-} */
-/* .css-mhc70k-MuiGrid-root>.MuiGrid-item {
-  padding-Top: 88px;
-  position: relative;
-  top: 35px;
-  left: 82px;
-}
- .tabmove
- {
-position: relative;
-right: 40px;
- }
-  
- 
-
-th,
-button.descending::after {
-  content: " \2193";
-}  */
-
-/* Set filter input in data table to take 100% width */
-/* .p-filter-column .p-inputtext {
-  width: 100%;
-}
-
-datatable cell overflow wrap  .p-datatable-tbody > tr > td {
-  overflow-wrap: break-word;
-} 
-
- .p-tabview-nav {
-  justify-content: center;
-}
-.p-tabview-nav-link {
-  color: white !important;
-  background-color: rgb(134, 134, 134) !important;
-}
-
- 
-
-/* span .p-badge {
-  line-height: 1rem;
-  height: 1rem;
-  font-size: 1rem;
-  min-width: 1rem;
-}  
-  
- .a:hover{
-   background-color: #e0e0e0;
- }
-  
-
- 
-.ab
-{
-  position: relative;
-  left:760px;
-  text-decoration: none;
-  color: white;
-  font-size: 30px;
-  font-family: "Raleway Regular";
-}
-.leave1
-{
-  position: relative;
-  left:238px;
-  position: fixed;
-}
-
- 
-
-.example2 {
-  border: 1px  ;
-  padding: 5px;
-  box-shadow: 5px 10px 18px #888888;
-  position: absolute;
-  left: 60%;
-  top: 40%;
-  transform: translate(-60%, -50%);
-  padding: 10px;
-  
-}
- 
- 
- 
-
-  */
-
-/* .center
-{
-  position: absolute;
-  left: 50%;
-  top: 30%;
-  transform: translate(-60%, -50%);
-  padding: 10px;
-}
-.MforgotSwipe
-{
-  position: absolute;
-  left: 6%;
-  top: 60%;
- 
-}
- 
-  */
-
-/* .compoffhistory
-{
-  position: absolute;
-  left: 66%;
-  top: 100%;
-  transform: translate(-60%, -50%);
-  padding: 10px; */
-
-.SimpleMediaQuery {
-  position: absolute;
-  left: 4%;
-  top: 30%;
-
-  padding: 10px;
-}
-
-/* 
-
-.tab
-  {
-    position: relative;
-    right: 430px;
-
-  }
-  .tab1
-  {
-    position: relative;
-    right: 450px;
-
-  }
-  .app{
-    position: relative;
-    right: 70px;
-  }
-  .css-gn961e-MuiButtonBase-root-MuiTab-root.Mui-selected {
-    font-size: 10px;
-}
-.css-gn961e-MuiButtonBase-root-MuiTab-root {
-  
-  font-size: 10px;
-
-}
-  .lv{
-    width: 10px;
-    font-size: 10px;
-  }
-  
-  .chip{
-    position: relative;
-    right: 100px;
-  
-  }
-
-  .text
-  {
-    position: relative;
-    left: 35px;
-  }
-  .text1
-  {
-    position: relative;
-    left: 40px;
-  }
-  
-  
-  .table
-  {
-    position: relative;
-    right: 20px; 
-     /* width: 300px; */
-/* }
-
-   .table1 
-  {
-    position: relative;
-    right: 230px;
-  } 
-  .table2{
-    width: 330px;
-  }
-  .table3{
-    position: relative;
-    right: 50px;
-    /* width: 100px; */
-/* }
-  .jv{
-    width: 20px;
-  }
-  .jv1{
-    width: 10px;
-  }
-  .paper{
-    position: relative;
-    right: 30px;
-    width: 350px;
-  }
-  .req{
-    position: relative;
-    left: 25px;
-    
-  }
-  .req2{
-    width: 250px;
-  } */
-
-/* .req1{
-    width: 50px;
-  } */
-/* .search{
-    position: relative;
-    left: 70px;
-  }
-  .search1{
-    position: relative;
-    left: 110px;
-  }
-  .search2{
-    position: relative;
-    left: 120px;
-  }
-  .css-1h9z7r5-MuiButtonBase-root-MuiTab-root.Mui-selected {
-  
-    font-size: 10px;
-}
-.grid{
-  width: 200px;
-  position: relative;
-  left: 50px;
-}
-.button{
-  position:relative;
-  left: 50px;
-}
-.full{
-  position: relative;
-  right: 30px;
-}
-}
-
- /* @media (max-width:1600px){
-  .select{
-    position: relative;
-    left: 40px;
-  }
-} 
- }    */
-
-/*17-08-2022*/
-/*for responsive page*/
-@media only screen and (max-width: 600px) {
-  .mforgot {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .reschip {
-    width: 100%;
-    position: relative;
-    left: 60px;
-  }
-
-  .forgotswipe {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    top: 40px;
-    right: 196px;
-  }
-
-  /* .applycompoff {
-		 width: 100%;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		position: relative;
-		 right: 10px; 
-		 font-size: 80px; 
-	} */
-  .chipcompoff {
-    position: relative;
-    right: 40px;
-  }
-
-  .img {
-    width: 100%;
-    height: 100%;
-  }
-}
-
-@media only screen and (max-width: 600px) {
-  .git {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    position: relative;
-    right: 20px;
-  }
-}
-
-.table22 {
-  counter-reset: rowNumber;
-}
-
-table22 tr::before {
-  display: table-cell;
-  counter-increment: rowNumber;
-  content: counter(rowNumber) ".";
-  padding-right: 0.3em;
-  text-align: right;
-}
-
-#header-logo {
-  background-color: white;
-  padding: 2px;
-}
-
-.image {
-  margin-right: 10px;
-}
-
-.top_menu {
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  width: 400px;
-  padding: 40px;
-  transform: translate(-50%, -50%);
-  background: #f5f5f5;
-  box-sizing: border-box;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
-  border-radius: 10px;
-}
-
- 
-
-.slideshow {
-  margin: 0 auto;
-  overflow: hidden;
-  max-width: 800px;
-}
-
-.slideshowSlider {
-  white-space: nowrap;
-  transition: ease 2000ms;
-}
-
-.slide {
-  display: inline-block;
-
-  height: 400px;
-  width: 80%;
-  border-radius: 40px;
-  position: relative;
-  top: 20px;
-}
-
- 
-
-.slideshowDots {
-  text-align: center;
-  position: relative;
-  top: 20px;
-}
-
-.slideshowDot {
-  display: inline-block;
-  height: 20px;
-  width: 20px;
-  border-radius: 50%;
-
-  cursor: pointer;
-  margin: 15px 7px 0px;
-
-  background-color: #c4c4c4;
-  position: relative;
-  bottom: 100px;
-}
-
-.slideshowDot.active {
-  background-color: #6a0dad;
-}
-
- 
-
-@media only screen and (max-width: 480px) {
-  .img1 {
-    width: 'auto';
-    position: relative;
-    right: 10px;
-    height: 'auto';
-  }
-
-
-  .forgotswipe1 {
- 
-    position: relative;
-    
-    
-  }
-  .forgotswipe2 {
- 
-    position: relative;
-    top:10px;
-    
-  }.forgotswipe3 {
- 
-    position: relative;
-    top:20px;
-    
-  }
-  .forgotswipe4 {
- 
-    position: relative;
-    top:30px;
-    
-  }
-
-
-  header .nav-btn {
-    visibility: visible;
-    opacity: 1;
-  }
-
-  header nav {
-    position: fixed;
-    top: -100vh;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    background-color: var(--mainColor);
-    transition: 1s;
-  }
-
-  header .responsive_nav {
-    transform: translateY(100vh);
-  }
-
-  nav .nav-close-btn {
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
-  }
-
-  nav a {
-    font-size: 1.5rem;
-  }
-}
- 
- 

@@ -24,7 +24,7 @@ export default function Holiday({refresh}) {
   },[refresh])
 
   return (
-    <Box sx={{ width: '100%', typography: 'body1' ,position:"relative",top:"120px"}}>
+    <Box sx={{ width: '100%', typography: 'body1' ,position:"relative",top:"0px"}}>
       <TabContext value={value}>
         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
           <TabList onChange={handleChange} aria-label="lab API tabs example" centered>

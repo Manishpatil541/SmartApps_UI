@@ -15,9 +15,8 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../login/actions/auth";
 import { connect } from "react-redux";
-import PolicyService from "../policy/policyservice";
 import logo1 from "../../assets/logo.png";
-const policyservice = new PolicyService();
+
 
 function ResponsiveAppBar({ user, logout }) {
   const navigate = useNavigate();
@@ -141,7 +140,7 @@ function ResponsiveAppBar({ user, logout }) {
             textDecoration: "none",
           }}
         >
-          <img
+          <img style={{ cursor: 'pointer' }}
             src={logo1}
             onClick={() => navigate("/")}
             height="30"
@@ -215,8 +214,8 @@ function ResponsiveAppBar({ user, logout }) {
           ))}
 
           {userRole === "HR Admin" ||
-          userRole === "Admin" ||
-          userRole === "CEO" ? (
+            userRole === "Admin" ||
+            userRole === "CEO" ? (
             <Button
               // key={page}
               onClick={handleCloseNavMenu}
@@ -252,8 +251,8 @@ function ResponsiveAppBar({ user, logout }) {
           )}
 
           {userRole === "HR Admin" ||
-          userRole === "Admin" ||
-          userRole === "CEO" ? (
+            userRole === "Admin" ||
+            userRole === "CEO" ? (
             <Button
               // key={page}
               onClick={handleCloseNavMenu}

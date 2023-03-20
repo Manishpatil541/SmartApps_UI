@@ -46,9 +46,13 @@ function ConfirmTrainee() {
     const dateConvert = moment(formValues.date).format("YYYY-MM-DD")
     const result = confirmTrainee.filter((d) => d.employee_id.includes("T"))
     const filterData = result.filter((data) => data.username === formValues.employeeName)
-    let idss;
-    const id = filterData.map((d) => {
-        idss = d.id;
+
+    const id = filterData.filter((d) => {
+        return d.username == formValues.employeeName
+    })
+    let empid;
+    const idss = id.filter((d) => {
+        return empid = d.id;
     })
 
     const getOptions = () => {
@@ -77,11 +81,13 @@ function ConfirmTrainee() {
             work_zone: formValues.location,
             username: formValues.employeeName,
             designation_name: formValues.desig,
-            date_of_confirmation: dateConvert
+            date_of_confirmation: dateConvert,
+            id: empid
+
         }
-        
+
         hrservice
-            .postConfrimTrainee(data, idss)
+            .postConfrimTrainee(data, empid)
             .then(_ => {
                 setFormValues(initialValues)
                 toast.showSuccess("Confirmed")

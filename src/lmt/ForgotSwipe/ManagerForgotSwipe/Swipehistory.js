@@ -374,7 +374,7 @@ function MforgotSwipehistory({ user }) {
 
 
   return (
-    <div style={{position:"relative",top:"120px"}}>
+    <div style={{position:"relative",top:"0px"}}>
       <Grid container direction="row" justifyContent="center" alignItems="center" sx={{ marginTop: "44px" }} >
         <Grid item xs={6} xl={1.5}>
           <FormControl sx={{ m: 0.5, minWidth: 180, }}   >

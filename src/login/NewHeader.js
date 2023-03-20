@@ -101,16 +101,15 @@ function Navbar({ user, logout }) {
             <Toolbar disableGutters>
                 <Typography
                     sx={{
-                        mr: 7,
-                        ml: 1,
+                        position: "fixed",
+                        left: "1px",
                         display: { xs: "none", md: "flex" },
                         fontFamily: "monospace",
                         fontWeight: 700,
                         letterSpacing: ".3rem",
                         color: "inherit",
                         textDecoration: "none",
-                        position: "fixed",
-                        left: "10px"
+
                     }}
                 >
                     <img
@@ -124,7 +123,7 @@ function Navbar({ user, logout }) {
 
                 </Typography>
 
-                <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
+                <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }} className="box">
 
                     <IconButton size="large" aria-label="account of current user" aria-controls="menu-appbar" aria-haspopup="true" onClick={handleOpenNavMenu} color="black">
                         <MenuIcon />
@@ -136,10 +135,7 @@ function Navbar({ user, logout }) {
                         onClose={handleCloseNavMenu}
                         sx={{ display: { xs: "block", md: "none" }, }}
                     >
-
-
                         {pages.map((page) => (
-
                             <MenuItem onClick={handleCloseNavMenu}>
                                 <Typography textAlign="center">
                                     <a style={{ textDecoration: "none", color: "black" }} onClick={() => navigate(`${page.link}`)} > {page.name} </a>
@@ -151,7 +147,7 @@ function Navbar({ user, logout }) {
 
                     </Menu>
                 </Box>
-                <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
+                <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }} >
 
                     {pages.map((page) => (
                         <Button onClick={handleCloseNavMenu} sx={{ my: 2, color: "white", display: "block" }} id="myAnchor" >
@@ -160,15 +156,34 @@ function Navbar({ user, logout }) {
                         </Button>
                     ))}
                 </Box>
-                <Typography variant="h5" component="a" sx={{ mr: 2, display: { xs: "flex", md: "none" }, flexGrow: 1, fontFamily: "monospace", fontWeight: 700, letterSpacing: ".3rem", color: "inherit", textDecoration: "none", }} >
-                    <img src={logo1} onClick={() => navigate("/")} height="30" alt="SE_logo" width="260px" />
-
+                <Typography
+                    variant="h5"
+                    noWrap
+                    component="a"
+                    href=""
+                    sx={{
+                        mr: 10,
+                        display: { xs: "flex", md: "none" },
+                        flexGrow: 1,
+                        fontFamily: "monospace",
+                        fontWeight: 700,
+                        letterSpacing: ".3rem",
+                        color: "inherit",
+                        textDecoration: "none",
+                    }}
+                >
+                    <img
+                        src={logo1}
+                        onClick={() => navigate("/")}
+                        height="30"
+                        alt="SE_logo"
+                        width="230px"
+                    />
                 </Typography>
 
-                <Box sx={{ flexGrow: 0, display: "flex", float: "right" }}>
+                <Box sx={{ flexGrow: 0 }}>
                     <Tooltip title="Open settings">
-                        <IconButton onClick={handleOpenUserMenu} sx={{ paddingRight: 4 }} >
-
+                        <IconButton onClick={handleOpenUserMenu} sx={{ paddingRight: 4, position: "fixed", right: "1px", }} >
                             <Avatar alt="Remy Sharp" src={userAvatar} />
                         </IconButton>
                     </Tooltip>

@@ -47,7 +47,7 @@ function EmpolyeeSearch() {
           disablePortal
           options={names}
           onChange={(event, value) => setSearchField(value)}
-          sx={{ width: 300, position: "relative", top: "120px" }}
+          sx={{ width: 300, position: "relative", top: "20px" }}
           renderInput={(params) => (
             <TextField
               autoFocus={true}
@@ -115,7 +115,7 @@ function EmpolyeeSearch() {
                         </span>{" "}
                       </p>
                       <p style={{ display: "block", whiteSpace: "nowrap" }}>
-                        Employee Email
+                          Email
                         <span
                           className={classes.content}
                           style={{ marginLeft: "170px", textAlign: "center" }}
@@ -139,8 +139,8 @@ function EmpolyeeSearch() {
                     src={re.avatar}
                     style={{
                       position: "relative",
-                      left: "500px",
-                      bottom: "260px",
+                      left: "200px",
+                      bottom: "420px",
                     }}
                     width="120"
                     height="120"

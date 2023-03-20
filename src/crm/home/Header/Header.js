@@ -369,12 +369,10 @@ function Header({ logout, isAuthenticated, user }) {
 
     <AppBar position="fixed" sx={{ backgroundColor: '#f5f5f5' }}>
       <Toolbar disableGutters>
-
         <Typography
-
           sx={{
-            position: "relative",
-            right: "400px",
+            position: "fixed",
+            left: "1px",
             display: { xs: "none", md: "flex" },
             fontFamily: "monospace",
             fontWeight: 700,
@@ -383,7 +381,7 @@ function Header({ logout, isAuthenticated, user }) {
             textDecoration: "none",
           }}
         >
-
+ 
           <img
             src={logo1}
             onClick={() => navigate("/")}
@@ -394,7 +392,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
 
         </Typography>
-        <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
+        <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }} className="box">
           <IconButton sx={{ color: '#197FE6 ' }}
             size="large"
             aria-label="account of current user"
@@ -436,11 +434,7 @@ function Header({ logout, isAuthenticated, user }) {
           </Menu>
 
         </Box>
-
-
-
         <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
-
           {userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO" ? (<>
             <Button
               // key={page}
@@ -551,23 +545,37 @@ function Header({ logout, isAuthenticated, user }) {
               />
             </Tooltip>
           </>) : ''}
-
-
-
-
         </Box>
-
-
-        <Typography variant="h5" noWrap component="a" href="" sx={{ mr: 2, display: { xs: "flex", md: "none" }, flexGrow: 1, fontFamily: "monospace", fontWeight: 700, letterSpacing: ".3rem", color: "inherit", textDecoration: "none" }}>
-
-          <img src={logo1} onClick={() => navigate("/")} height="30" alt="SE_logo" width="260px" />
-
+        <Typography
+          variant="h5"
+          noWrap
+          component="a"
+          sx={{
+            mr: 40,
+            display: { xs: "flex", md: "none" },
+            flexGrow: 1,
+            fontFamily: "monospace",
+            fontWeight: 700,
+            letterSpacing: ".3rem",
+            color: "inherit",
+            textDecoration: "none",
+          }}
+        >
+          <img
+            src={logo1}
+            onClick={() => navigate("/")}
+            height="30"
+            alt="SE_logo"
+            width="230px"
+          />
         </Typography>
-
         <Box sx={{ flexGrow: 0 }}>
           <Tooltip title="Open settings">
-            <IconButton onClick={handleOpenUserMenu} >
-              <Avatar alt="Remy Sharp" src={userAvatar} sx={{ width: 54, height: 54, }} />
+            <IconButton className="box" onClick={handleOpenUserMenu} sx={{
+              paddingRight: 4, position: "fixed",
+              right: "1px",
+            }}>
+              <Avatar alt="Remy Sharp" src={userAvatar} />
             </IconButton>
           </Tooltip>
 

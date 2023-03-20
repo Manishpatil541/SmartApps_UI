@@ -62,7 +62,7 @@ export default function Leaveapproval() {
   };
 
   return (
-    <Box sx={{ width: "100%",position:"relative",top:"90px" }}>
+    <Box sx={{ width: "100%",position:"relative",top:"0px" }}>
       <Box
         sx={{
           borderBottom: 1,
