@@ -15,7 +15,10 @@ export default function EditInquirySideBar({ inquiry }) {
     country: { choices: [] },
     types: { choices: [] },
     region: { choices: [] },
+    inquery_status: { choices: [] },
+    Reasons: { choices: [] },
   });
+
   const [inquiryDetails, , handleOnChange] = useFormData(inquiry);
   const [editing, setEditing] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -267,6 +270,69 @@ export default function EditInquirySideBar({ inquiry }) {
             id="briefinquirydescription"
             name="briefinquirydescription"
             value={inquiryDetails.briefinquirydescription}
+            onChange={handleOnChange}
+            type="text"
+            required
+          />
+        </div>
+      </div>
+      <div className="p-fluid formgrid grid">
+        <div className="field col-12">
+          <label htmlFor="region">Status*</label>
+          <Dropdown
+            id="inquery_status"
+            name="inquery_status"
+            value={inquiryDetails.inquery_status}
+            onChange={handleOnChange}
+            options={options.inquery_status.choices}
+            optionLabel="display_name"
+            optionValue="value"
+            // filter
+            showClear
+            // filterBy="display_name"
+            placeholder="inquery status"
+            className={
+              !inquiryDetails.inquery_status && submitted ? "p-invalid" : ""
+            }
+            valueTemplate={selectedCountryTemplate}
+            itemTemplate={countryOptionTemplate}
+            required
+          />
+        </div>
+      </div>
+      <div className="p-fluid formgrid grid">
+        <div className="field col-12">
+          <label htmlFor="Reasons">Reason for Loss *</label>
+          <Dropdown
+            id="Reasons"
+            name="Reasons"
+            value={inquiryDetails.Reasons}
+            onChange={handleOnChange}
+            options={options.Reasons.choices}
+            optionLabel="display_name"
+            optionValue="value"
+            // filter
+            showClear
+            // filterBy="display_name"
+            placeholder="Select reason"
+            className={
+              !inquiryDetails.Reasons && submitted ? "p-invalid" : ""
+            }
+            valueTemplate={selectedCountryTemplate}
+            itemTemplate={countryOptionTemplate}
+            required
+          />
+        </div>
+      </div>
+      <div className="p-fluid formgrid grid">
+        <div className="field col-12">
+          <label htmlFor="description_for_loss">
+          Reason/Comments *
+          </label>
+          <InputTextarea
+            id="description_for_loss"
+            name="description_for_loss"
+            value={inquiryDetails.description_for_loss}
             onChange={handleOnChange}
             type="text"
             required

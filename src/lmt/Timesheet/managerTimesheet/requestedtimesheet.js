@@ -394,7 +394,7 @@ function Requestedtimesheet({ user }) {
                         // component="span"
                         sx={{
                           border: "2px solid green ",
-                          height: 90,
+                          height: 130,
                           width: 60,
                         }}
                       >
@@ -437,13 +437,36 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
+                         <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Mon",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                            input: { color: colour },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Mon",
+                              addDays(data.week_startd_date, 0)
+                            ),
+                          }}
+                        />
                       </Box>
                     </TableCell>
                     <TableCell align="center">
                       <Box
                         sx={{
                           border: "2px solid green ",
-                          height: 90,
+                          height: 130,
                           width: 60,
                         }}
                       >
@@ -486,13 +509,36 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
+                         <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Tue",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                            input: { color: colour },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Tue",
+                              addDays(data.week_startd_date, 1)
+                            ),
+                          }}
+                        />
                       </Box>
                     </TableCell>
                     <TableCell align="center">
                       <Box
                         sx={{
                           border: "2px solid green ",
-                          height: 90,
+                          height: 130,
                           width: 60,
                         }}
                       >
@@ -535,13 +581,36 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
+                         <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Wed",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                            input: { color: colour },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Wed",
+                              addDays(data.week_startd_date, 2)
+                            ),
+                          }}
+                        />
                       </Box>
                     </TableCell>
                     <TableCell align="center">
                       <Box
                         sx={{
                           border: "2px solid green ",
-                          height: 90,
+                          height: 130,
                           width: 60,
                         }}
                       >
@@ -584,13 +653,36 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
+                         <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Thu",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                            input: { color: colour },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Thu",
+                              addDays(data.week_startd_date, 3)
+                            ),
+                          }}
+                        />
                       </Box>
                     </TableCell>
                     <TableCell align="center">
                       <Box
                         sx={{
                           border: "2px solid green ",
-                          height: 90,
+                          height: 130,
                           width: 60,
                         }}
                       >
@@ -633,13 +725,36 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
+                        <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Fri",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                            input: { color: colour },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Fri",
+                              addDays(data.week_startd_date, 4)
+                            ),
+                          }}
+                        />
                       </Box>
                     </TableCell>
                     <TableCell align="center">
                       <Box
                         sx={{
                           border: "2px solid green ",
-                          height: 90,
+                          height: 130,
                           width: 60,
                         }}
                       >
@@ -682,13 +797,36 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
+                         <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Sat",
+                              "entry_hour"
+                            ) || ""
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                            input: { color: colour },
+                            backgroundColor: getColor(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Sat",
+                              addDays(data.week_startd_date, 5)
+                            ),
+                          }}
+                        />
                       </Box>
                     </TableCell>
                     <TableCell align="center">
                       <Box
                         sx={{
                           border: "2px solid green ",
-                          height: 90,
+                          height: 130,
                           width: 60,
                         }}
                       >
@@ -709,6 +847,24 @@ function Requestedtimesheet({ user }) {
                           }}
                         />
                         <TextField
+                          size="small"
+                          value={
+                            getDataOrNull(
+                              data.timesheet_data,
+                              "entry_date",
+                              "Sun",
+                              "entry_hour"
+                            ) || " "
+                          }
+                          sx={{
+                            width: "45px",
+                            "& legend": { display: "none" },
+                            "& fieldset": { top: 0 },
+                            input: { color: colour },
+                            backgroundColor: "#bdbdbd",
+                          }}
+                        />
+                         <TextField
                           size="small"
                           value={
                             getDataOrNull(

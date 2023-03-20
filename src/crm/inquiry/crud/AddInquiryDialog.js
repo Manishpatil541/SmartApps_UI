@@ -16,7 +16,11 @@ export default function AddInquiryDialog({ isVisible, hideDialog }) {
   const [options, setOptions] = useState({
     region: { choices: [] },
     types: { choices: [] },
+    inquery_status: { choices: [] },
+    Reasons: { choices: [] },
   });
+
+  console.log(options.inquery_status.choices);
   const [inquiryDetails, , handleOnChange] = useFormData({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -265,6 +269,69 @@ export default function AddInquiryDialog({ isVisible, hideDialog }) {
             required
           />
         </div>
+        <div className="field">
+          <label htmlFor="region">Status *</label>
+          <Dropdown
+            id="inquery_status"
+            name="inquery_status"
+            value={inquiryDetails.inquery_status}
+            onChange={handleOnChange}
+            options={options.inquery_status.choices}
+            optionLabel="display_name"
+            optionValue="value"
+            // filter
+            showClear
+            // filterBy="display_name"
+            placeholder="Select Status"
+            className={
+              !inquiryDetails.inquery_status && submitted ? "p-invalid" : ""
+            }
+            valueTemplate={selectedCountryTemplate}
+            itemTemplate={countryOptionTemplate}
+            required
+          />
+        </div>
+        {inquiryDetails.inquery_status === "Loss" ? (
+          <div className="field">
+            <label htmlFor="region">Reason for Loss *</label>
+            <Dropdown
+              id="Reasons"
+              name="Reasons"
+              value={inquiryDetails.Reasons}
+              onChange={handleOnChange}
+              options={options.Reasons.choices}
+              optionLabel="display_name"
+              optionValue="value"
+              // filter
+              showClear
+              // filterBy="display_name"
+              placeholder="Select reason"
+              className={
+                !inquiryDetails.Reasons && submitted ? "p-invalid" : ""
+              }
+              valueTemplate={selectedCountryTemplate}
+              itemTemplate={countryOptionTemplate}
+              required
+            />
+          </div>
+        ) : (
+          " "
+        )}
+        {inquiryDetails.Reasons === "Others" ? (
+          <div className="field">
+            <label htmlFor="description_for_loss">Reason/Comments *</label>
+            <InputTextarea
+              id="description_for_loss"
+              name="description_for_loss"
+              value={inquiryDetails.description_for_loss}
+              onChange={handleOnChange}
+              type="text"
+              required
+            />
+          </div>
+        ) : (
+          " "
+        )}
       </div>
     </>
   );
