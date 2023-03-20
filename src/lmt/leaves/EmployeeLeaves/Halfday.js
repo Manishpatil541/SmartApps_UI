@@ -25,6 +25,8 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import { connect } from "react-redux";
 import CircularProgress from '@mui/material/CircularProgress';
+import FormControl from '@mui/material/FormControl'
+import InputLabel from '@mui/material/InputLabel';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -71,17 +73,27 @@ const removeTimezoneOffset = (date) => {
 
 const leaveService = new LeaveService();
 function HalfDay({ refresh, user }) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
   const [HalfLeave, setHalfLeave] = useState("Halfday_Leave");
   const toast = useContext(ToastContext);
-  const [leaveHistory, setLeaveHistory] = React.useState([]);
-  const [holiday, setHoliday] = React.useState([]);
+  const [leaveHistory, setLeaveHistory] = useState([]);
+  const [holiday, setHoliday] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [leavedetails, setLeaveDetails] = useState([]);
   const [options, setOptions] = useState({
     leave_type: { choices: [] },
   });
   const { getLeaveDetails: refreshLeaveDetails } = useContext(LeaveContext);
 
+
+
+  useEffect(() => {
+    user &&
+      leaveService
+        .getLeaveDetails(`api/leave_application/leave-availability/?employee_name=${user.id}`)
+        .then((res) => setLeaveDetails(res))
+        .catch((err) => console.error(err));
+  }, []);
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -90,34 +102,51 @@ function HalfDay({ refresh, user }) {
     },
     onSubmit: (values) => {
       setLoading(false)
-      const data = {
-        leave_type: formik.values.type,
-        from_date: newDate,
-        to_date: newDate,
-        comment: formik.values.comment,
-        leave: HalfLeave,
-      };
-      leaveService
-        .postLeaveDetails(data)
-        .then((_) => {
-          setLoading(true)
-          setOpen("");
-          refresh();
-          formik.resetForm();
-          toast.showSuccess("Halfday Leave Applied Succssfully");
-        })
-        .catch((err) => {
-          console.error(err);
-        });
+      const isAlreadyApplied = leaveHistory.some((date) => date.from_date == newDate)
+
+      if (isAlreadyApplied) {
+        displayErrorAlreadyApplied();
+      }
+      if (available >= 1) {
+        const data = {
+          leave_type: formik.values.type,
+          from_date: newDate,
+          to_date: newDate,
+          comment: formik.values.comment,
+          leave: HalfLeave,
+        };
+        leaveService
+          .postLeaveDetails(data)
+          .then((_) => {
+            setLoading(true)
+            setOpen("");
+            refresh();
+            formik.resetForm();
+            toast.showSuccess("Halfday Leave Applied Succssfully");
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      }
+      else {
+        displayError();
+      }
     },
     validationSchema: Yup.object({
-      type: Yup.string().required("select type is required"),
+      type: Yup.string().required("Select Type is required"),
       fromDate: Yup.string().required("From Date is required").nullable(true),
       comment: Yup.string().required("Comment is required"),
     }),
   });
 
-  let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
+  const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
+  const leave = leavedetails.filter((data) => data.leave_type === formik.values.type)
+  const available = leave.map((data) => {
+    return data.available_leaves;
+  });
+  const displayError = () => {
+    toast.current.show({ severity: 'error', summary: 'No leave balance' });
+  }
 
   function getList() {
     leaveService
@@ -128,6 +157,9 @@ function HalfDay({ refresh, user }) {
   useEffect(() => {
     getList();
   }, []);
+  const displayErrorAlreadyApplied = () => {
+    toast.current.show({ severity: 'error', summary: 'Already applied leave on these dates' });
+  }
 
   useEffect(() => {
     leaveService
@@ -175,6 +207,7 @@ function HalfDay({ refresh, user }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
 
   const date = new Date(user && user.date_of_joining);
@@ -192,12 +225,12 @@ function HalfDay({ refresh, user }) {
     filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Casual Leave" && location.display_name !== "LOP")
   }
   if (user && user.employee_type === "Permanent" && total >= 90) {
-    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "Optional Leave")
+    filterdLocation = options.leave_type.choices.filter((location) => location.display_name !== "LOP")
   }
   if (user && user.employee_type === "Permanent" && total < 90) {
     filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "")
-  }
-
+  } 
+ 
 
   return (
     <div>
@@ -247,64 +280,66 @@ function HalfDay({ refresh, user }) {
               />
             </Grid>
 
-            <Typography>Select Type</Typography>
-            <Select
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              name="type"
-              label="Select Type"
-              value={formik.values.type}
-              onChange={formik.handleChange}
-              required
-            >
-              {user && filterdLocation.map((name) => (
-                <MenuItem key={name.value} value={name.value}>
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
-            {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
-              {formik.errors.type}</p> : null}
-
-            <Typography>From Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                shouldDisableDate={disableWeekends}
+            <FormControl fullWidth>
+              <InputLabel id="demo-simple-select-label">*Select Type</InputLabel>
+              <Select
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="From Date"
-                name="fromDate"
-                value={formik.values.fromDate}
-                onBlur={formik.handleBlur}
-                onChange={(value) =>
-                  formik.handleChange({
-                    target: { name: "fromDate", value: value },
-                  })
-                }
-
-                renderInput={(params) => (
-                  <TextField size="small" {...params} />
-                )}
+                name="type"
+                label="Select Type"
+                value={formik.values.type}
+                onChange={formik.handleChange}
                 required
-              />
-            </LocalizationProvider>
-            {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
-              {formik.errors.fromDate}</p> : null}
+              >
+                {user && filterdLocation.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+              </FormControl>
+              {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
+                {formik.errors.type}</p> : null}
 
-            <Typography>Comment</Typography>
-            <TextareaAutosize
-              label="Hardware Requirement"
-              aria-label="minimum height"
-              minRows={3}
-              name="comment"
-              value={formik.values.comment}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-            />
-            {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
-              {formik.errors.comment}</p> : null}
+
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DesktopDatePicker
+                  shouldDisableDate={disableWeekends}
+                  sx={{ fullWidth: true }}
+                  variant="outlined"
+                  size="small"
+                  label="* From Date"
+                  name="fromDate"
+                  value={formik.values.fromDate}
+                  onBlur={formik.handleBlur}
+                  onChange={(value) =>
+                    formik.handleChange({
+                      target: { name: "fromDate", value: value },
+                    })
+                  }
+
+                  renderInput={(params) => (
+                    <TextField size="small" {...params} />
+                  )}
+                  required
+                />
+              </LocalizationProvider>
+              {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
+                {formik.errors.fromDate}</p> : null}
+
+
+              <TextareaAutosize
+                placeholder="* Comment"
+                aria-label="minimum height"
+                minRows={3}
+                name="comment"
+                value={formik.values.comment}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
+                {formik.errors.comment}</p> : null}
           </Box>
 
           <Button
@@ -334,7 +369,8 @@ function HalfDay({ refresh, user }) {
             Cancel
           </Button>
           <Toast ref={toast} />
-          {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} /><CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} /><p style={{ position: "relative", left: "260px",top:"10px" }} >Loading ...</p>  </>}
+          {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} />
+            <p style={{ position: "relative", left: "260px", top: "10px" }} >Loading ...</p>  </>}
 
         </Card>
       </BootstrapDialog>
@@ -347,4 +383,4 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default connect(mapStateToProps)(HalfDay);
+export  default connect(mapStateToProps)(HalfDay);

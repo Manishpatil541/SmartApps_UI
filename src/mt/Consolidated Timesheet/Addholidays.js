@@ -32,13 +32,14 @@ import style from "../Consolidated.module.css";
 import Modal from "@mui/material/Modal";
 import Holiday from "../../lmt/holidays/holiday";
 import classes from "../../lmt/home/Home.module.css";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { DataGrid, GridToolbar, GridToolbarContainer, GridToolbarFilterButton } from "@mui/x-data-grid";
 import { ToastContext } from "../../providers/ToastProvider";
 import Alert from "@mui/material/Alert";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import FormGroup from "@mui/material/FormGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
+import { GridToolbarColumnsButton } from "@mui/x-data-grid";
 
 const addholidayservice = new HRService();
 function Addholiday({ user }) {
@@ -65,6 +66,7 @@ function Addholiday({ user }) {
   }, [user]);
 
   let userRole = profileDetail.role;
+ 
   useEffect(() => {
     getProfile();
   }, [getProfile]);
@@ -109,8 +111,8 @@ function Addholiday({ user }) {
       fromDate: Yup.string().required("From Date is required").nullable(true),
       location: Yup.string().required("Location is required"),
       holiday: Yup.string()
-        .max(15, "must be 15 characters")
-        .required("holiday is required"),
+        .min(5, "minimum 5 characters")
+        .required("Holiday is required"),
     }),
   });
   let newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
@@ -285,6 +287,14 @@ let columns;
   ]
  }
 
+function CustomToolbars()
+ {
+  return (
+  <GridToolbarContainer>
+    <GridToolbarColumnsButton/>
+    <GridToolbarFilterButton/>
+  </GridToolbarContainer>);
+ }
   return (
     <div>
       {userRole === "CEO" || userRole === "HR Admin" || userRole === "Admin" ? (
@@ -468,9 +478,8 @@ let columns;
             columns={columns}
             pageSize={10}
             rowsPerPageOptions={[10]}
-            components={{ Toolbar: GridToolbar }}
-            disableDensitySelector
-
+            components={{ Toolbar: CustomToolbars }}
+             
           />
         </Box>
       </Grid>

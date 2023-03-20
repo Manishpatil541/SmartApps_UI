@@ -11,6 +11,7 @@ import { gridClasses } from "@mui/x-data-grid";
 import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import CircularProgress from '@mui/material/CircularProgress';
 const initialValues =
 {
   leaveType: '',
@@ -29,6 +30,7 @@ function ManagerLeaveApproval({ user }) {
   const [formValues, setFormValues] = useState(initialValues);
   const [searchField, setSearchField] = useState("");
   const [profileDetails, setProfileDetails] = useState([]);
+  const [loading, setLoading] = useState(true);
   const toast = useContext(ToastContext);
 
 
@@ -117,27 +119,43 @@ function ManagerLeaveApproval({ user }) {
 
 
   const postManagercompoffcommentApprove = id => {
-    const data = {
-      manager_comment: manager_comments
-    };
-
+    setLoading(false)
+    if (!manager_comments) {
+      toast.showError("Please Enter the comment")
+      setLoading(true)
+    }
+    else {
+      const data = {
+        manager_comment: manager_comments
+      };
+    }
     compoffservice
       .patchManagercompoffcommentAvali(id, data, "approve_availed_compoff")
       .then(_ => {
+        setLoading(true)
         setcomment("");
         getList();
         toast.showSuccess("Approved Succssfull");
       });
+
   };
 
   const postManagercompoffcommentReject = id => {
-    const data = {
-      manager_comment: manager_comments
-    };
+    setLoading(false)
+    if (!manager_comments) {
+      toast.showError("Please Enter the comment")
+      setLoading(true)
+    }
+    else {
+      const data = {
+        manager_comment: manager_comments
+      };
+    }
 
     compoffservice
       .patchManagercompoffcommentAvali(id, data, "reject_availed_compoff")
       .then(_ => {
+        setLoading(true)
         setcomment("");
         getList();
         toast.showError("Rejeted Succssfull");
@@ -373,6 +391,9 @@ function ManagerLeaveApproval({ user }) {
           </FormControl>
         </Grid>
       </Grid>
+      {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "760px", top: "10px" }} /> <p style={{ position: "relative", left: "760px", top: "10px" }}>Loading ...</p>  </>}
+
+
       <Box sx={{
         height: 400, width: "100%", position: "relative", top: "78px", left: "40px", "& .super-app-theme--header": {
           backgroundColor: "#20ad96",

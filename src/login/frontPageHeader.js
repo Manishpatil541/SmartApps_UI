@@ -17,20 +17,24 @@ import { styled } from "@mui/material/styles";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
 import Box from "@mui/material/Box";
-// import { InputText } from "primereact/inputtext";
 import Newjoinees from "./newjoinees";
 import imgs from "../assets/7.JPG";
-import imgs1 from "../assets/8.JPG";
-import people from "../lmt/EmployeeSearch/data";
+import people from './data'
 import { Chip } from "@mui/material";
 import FrontpageService from "./frontpageservice";
+import Carousel, { CarouselItem } from "./carousel";
+import img1 from '../assets/8.JPG'
+import img2 from '../assets/11.jpg'
+import img3 from '../assets/21.JPG'
+import img4 from '../assets/31.jpg'
+import img5 from '../assets/41.jpg'
+import img6 from '../assets/51.JPG'
+import img7 from '../assets/61.jpg'
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
 function Header({ logout, isAuthenticated, user }) {
   const navigate = useNavigate();
-  const [profileImage, setProfileImage] = useState(null);
-  const [profileDetail, setProfileDetail] = useState({});
   const [birthdaydate, setBirthdayDate] = useState([]);
   const [index1, setIndex] = React.useState(0);
   const [anniversary, setAnniversary] = useState([]);
@@ -45,29 +49,12 @@ function Header({ logout, isAuthenticated, user }) {
     setIsHovered(false);
     marqueeRef.current.start();
   };
-  useEffect(() => {
-    if (user) {
-      axios
-        .get(`/api/profile/${user.id}/`)
-        .then((res) => setProfileImage(res.data.avatar))
-        .catch((err) => console.error(err));
-    }
-  }, [user]);
 
   useEffect(() => {
     FrontpageServicess.getAnniversary("/api/anniversary/")
       .then((res) => setAnniversary(res))
       .catch((err) => console.log(err));
   }, []);
-
-  const getProfile = useCallback(() => {
-    if (user) {
-      policyservice
-        .getProfileDetails(user)
-        .then((response) => setProfileDetail(response))
-        .catch((err) => console.error(err));
-    }
-  }, [user]);
 
   function getList() {
     policyservice
@@ -79,11 +66,7 @@ function Header({ logout, isAuthenticated, user }) {
     getList();
   }, []);
 
-  useEffect(() => {
-    getProfile();
-  }, [ ]);
-
-  let userRole = profileDetail.role;
+  let userRole = user ? user.role : "";
 
   let items;
   if (
@@ -113,8 +96,8 @@ function Header({ logout, isAuthenticated, user }) {
       },
 
       {
-        label: profileImage ? (
-          <Avatar image={profileImage} shape="circle" />
+        label: user ? (
+          <Avatar image={user ? user.avatar : ""} shape="circle" />
         ) : (
           <Avatar
             icon="pi pi-user"
@@ -123,16 +106,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
+           
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -162,8 +136,8 @@ function Header({ logout, isAuthenticated, user }) {
         command: () => navigate("/mt/addholiday"),
       },
       {
-        label: profileImage ? (
-          <Avatar image={profileImage} shape="circle" />
+        label: user ? (
+          <Avatar image={user ? user.avatar : ""} shape="circle" />
         ) : (
           <Avatar
             icon="pi pi-user"
@@ -172,16 +146,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
+          
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -202,8 +167,8 @@ function Header({ logout, isAuthenticated, user }) {
       },
 
       {
-        label: profileImage ? (
-          <Avatar image={profileImage} shape="circle" />
+        label: user ? (
+          <Avatar image={user ? user.avatar : ""} shape="circle" />
         ) : (
           <Avatar
             icon="pi pi-user"
@@ -212,16 +177,7 @@ function Header({ logout, isAuthenticated, user }) {
           />
         ),
         items: [
-          {
-            label: "Profile",
-            icon: "pi pi-user",
-            command: () => navigate("/user-profile/*"),
-          },
-          {
-            label: "Change Password",
-            icon: "pi pi-key",
-            command: () => navigate("/change_password"),
-          },
+         
           {
             label: "Log Out",
             icon: "pi pi-power-off",
@@ -254,36 +210,6 @@ function Header({ logout, isAuthenticated, user }) {
     </>
   );
 
-  useEffect(() => {
-    change();
-  }, []);
-  let index = 0;
-  function change() {
-    let x = document.getElementsByClassName("slides");
-    for (let i = 0; i < x.length; i++) {
-      x[i].style.display = "none";
-    }
-    index++;
-    if (index > x.length) {
-      index = 1;
-    }
-    x[index - 1].style.display = "block";
-    setTimeout(change, 4000);
-  }
-  const delay = 1500;
-
-  useEffect(() => {
-    setTimeout(
-      () =>
-        setIndex((prevIndex) =>
-          prevIndex === people.length - 1 ? 0 : prevIndex + 1
-        ),
-      delay
-    );
-
-    return () => {};
-  }, [index1]);
-
   return (
     <div style={{ width: "100%" }} className="nav-bar">
       <Menubar model={items} start={start} />
@@ -294,7 +220,7 @@ function Header({ logout, isAuthenticated, user }) {
         alignItems="center"
       >
         <div className="page">
-          <img className="slides" src={imgs1} width="1500px" height="500px" />
+          {/* <img className="slides" src={imgs1} width="1500px" height="500px" /> */}
           <img className="slides" src={imgs} width="1500px" height="500px" />
         </div>
       </Grid>
@@ -310,7 +236,7 @@ function Header({ logout, isAuthenticated, user }) {
           },
         }}
       >
-        <Paper sx={{ overflowY: "scroll", backgroundColor: "" }}>
+        <Paper sx={{ overflowY: "scroll" }}>
           <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
             Birthday
           </h3>
@@ -335,7 +261,7 @@ function Header({ logout, isAuthenticated, user }) {
                       <div class="flip-card-front">
                         <img
                           src={birday.avatar}
-                          alt=""
+                          alt="Not Found"
                           width="100px"
                           height="100px"
                         />
@@ -356,7 +282,7 @@ function Header({ logout, isAuthenticated, user }) {
             })}
           </div>
         </Paper>
-        <Paper sx={{ overflowY: "scroll", backgroundColor: "" }}>
+        <Paper sx={{ overflowY: "scroll"}}>
           <h3 style={{ textAlign: "center", backgroundColor: "#64B7E9" }}>
             New Joinees{" "}
           </h3>
@@ -411,34 +337,16 @@ function Header({ logout, isAuthenticated, user }) {
           variant="outlined"
         />
       </Grid>
-
-      <div className="slideshow">
-        <div
-          className="slideshowSlider"
-          style={{ transform: `translate3d(${-index1 * 100}%, 0, 0)` }}
-        >
-          {people.map((backgroundColor, index) => (
-            <div
-              className="slide"
-              key={index}
-              // style={{ backgroundColor }}
-            >
-              <img src={backgroundColor.image} width="400px" height="300px" />
-            </div>
-          ))}
-        </div>
-
-        <div className="slideshowDots">
-          {people.map((_, idx) => (
-            <div
-              key={idx}
-              className={`slideshowDot${index1 === idx ? " active" : ""}`}
-              onClick={() => {
-                setIndex(idx);
-              }}
-            ></div>
-          ))}
-        </div>
+      <div >
+        <Carousel>
+        <CarouselItem><img src={img1} width='400px' style={{position:'relative',top:"20px",right:'60px'}}/>
+        <img src={img2} width='400px'height='280px' style={{position:'relative',top:"37px",left:'20px'}}/>
+        <img src={img3} width='400px'height='240px' style={{position:'relative',top:"23px",left:'100px'}}/></CarouselItem>
+        <CarouselItem><img src={img4} width='400px' height='250px' style={{position:'relative',top:"35px",right:'60px'}}/>
+        <img src={img5} width='400px' height='250px' style={{position:'relative',top:"35px",left:'30px'}}/>
+        <img src={img7} width='400px' height='250px' style={{position:'relative',top:"35px",left:'125px'}}/></CarouselItem>
+        {/* <CarouselItem>Item </CarouselItem> */}
+        </Carousel>
       </div>
     </div>
   );

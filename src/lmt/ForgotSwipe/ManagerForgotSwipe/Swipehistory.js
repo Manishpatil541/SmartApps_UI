@@ -8,6 +8,7 @@ import { connect } from "react-redux";
 import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import moment from "moment";
+import CircularProgress from '@mui/material/CircularProgress';
 
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 const initialValues =
@@ -24,6 +25,7 @@ function MforgotSwipehistory({ user }) {
   const [manager_comments, setcomment] = useState("");
   const [formValues, setFormValues] = useState(initialValues);
   const [profileDetails, setProfileDetails] = useState([]);
+  const [loading, setLoading] = useState(true);
   const toast = useContext(ToastContext);
   const [options, setOptions] = useState({
     swipe_type: { choices: [] },
@@ -139,20 +141,21 @@ function MforgotSwipehistory({ user }) {
   });
 
   const postManagercomment = id => {
-    const data = {
+       const data = {
       status: "Canceled"
     };
 
-
     ForgotSwipeSevices.patchCancelForgotSwipe(id, data).then(_ => {
-      return alert("Canceled");
+        return alert("Canceled");
     });
   };
 
 
   const postManageForgotSwipecommentApprove = id => {
+    setLoading(false)
     if (!manager_comments) {
       toast.showError("Please Enter the comment")
+      setLoading(true)
     }
     else {
       const data = {
@@ -164,6 +167,7 @@ function MforgotSwipehistory({ user }) {
         data,
         "approve_missed_swipe"
       ).then(_ => {
+        setLoading(true)
         toast.showSuccess("Approved Succssfull");
         getList();
       });
@@ -171,8 +175,10 @@ function MforgotSwipehistory({ user }) {
   };
 
   const postManageForgotSwipecommentReject = id => {
+    setLoading(false)
     if (!manager_comments) {
       toast.showError("Please Enter the comment")
+      setLoading(true)
     }
     else {
       const data = {
@@ -184,6 +190,7 @@ function MforgotSwipehistory({ user }) {
         data,
         "reject_missed_swipe"
       ).then(_ => {
+        setLoading(true)
         toast.showError("Rejected Succssfull");
         getList();
       });
@@ -432,7 +439,8 @@ function MforgotSwipehistory({ user }) {
           </FormControl>
         </Grid>
       </Grid>
-
+      {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "760px", top: "10px" }} /> <p style={{ position: "relative", left: "760px", top: "10px" }}>Loading ...</p>  </>}
+       
       <Box
         sx={{
           height: 500, width: "98%", position: "relative", top: " 40px",

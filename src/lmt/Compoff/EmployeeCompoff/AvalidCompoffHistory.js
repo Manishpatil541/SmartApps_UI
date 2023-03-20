@@ -9,6 +9,7 @@ import { alpha, styled } from "@mui/material/styles";
 import { gridClasses } from "@mui/x-data-grid";
 import { connect } from "react-redux";
 import moment from "moment";
+import { Grid } from "@mui/material";
 const compoffservice = new CompoffService();
 
 
@@ -59,7 +60,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
 
     {
       field: "date",
-      width: 220,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -69,7 +70,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     },
     {
       field: "leave_type",
-      width: 220,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -79,7 +80,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     },
     {
       field: "total_leaves",
-      width: 220,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -89,7 +90,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     },
     {
       field: "level1_approve_or_reject_by",
-      width: 220,
+      width: 250,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -99,7 +100,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     },
     {
       field: "level1_compoffc_status",
-      width: 220,
+      width: 250,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -110,7 +111,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
 
     {
       field: "comment",
-      width: 220,
+      width: 240,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -120,7 +121,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
     },
     {
       field: "Action",
-      width: 230,
+      width: 250,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -177,11 +178,19 @@ function Availedcompoffhistory({ refreshTableData, user }) {
   return (
     <>
       <Availcompoff refreshTableData={getList} />
+      
       <div style={{ position: "relative", top: "80px" }}>
         <>
+        <Grid
+          sx={{ mt: 4 }}
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+        >
           <Box sx={{
-            height: 500, width: "100%", position: "relative",
-            bottom: "40px", "& .super-app-theme--header": {
+            height: 500, width: "91%", position: "relative",
+            bottom: "60px", "& .super-app-theme--header": {
               backgroundColor: "#20ad96",
             },
           }}>
@@ -195,6 +204,7 @@ function Availedcompoffhistory({ refreshTableData, user }) {
 
             />
           </Box>
+          </Grid>
         </>
       </div>
     </>

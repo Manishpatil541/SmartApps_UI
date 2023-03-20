@@ -39,6 +39,7 @@ export default class LeaveService {
         };
       });
     };
+    
     getProfileDetails = (params) => {
       return axios.get(`${params}`).then((res) => res.data);
     };

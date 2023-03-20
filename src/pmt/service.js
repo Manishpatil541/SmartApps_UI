@@ -1,35 +1,36 @@
 import axios from "../axiosInstance";
 
 export default class ProjectService {
-
   getProjectDetails = (params) => {
-    return axios.get(`${params}`)
-      .then((res) => res.data);
+    return axios.get(`${params}`).then((res) => res.data);
   };
 
   postEditprojectDetails = (id, data) => {
-    return axios.put(`api/project_create/project-create/${id}/`, data)
+    return axios
+      .put(`api/project_create/project-create/${id}/`, data)
       .then((res) => {
         return res.data;
       });
   };
 
-
   postprojectDetails = (data) => {
-    return axios.post("api/project_create/project-create/", data).then((res) => {
-      return res.data;
-    });
+    return axios
+      .post("api/project_create/project-create/", data)
+      .then((res) => {
+        return res.data;
+      });
   };
 
   getProjectOptions = () => {
-    return axios.options("api/project_create/project-create/").then((response) => {
-      return {
-        options: response.data.actions.POST,
-        default: response.data.default,
-      };
-    });
+    return axios
+      .options("api/project_create/project-create/")
+      .then((response) => {
+        return {
+          options: response.data.actions.POST,
+          default: response.data.default,
+        };
+      });
   };
-
 
   getRoleOptions = () => {
     return axios.options("api/role/assign/").then((response) => {
@@ -41,9 +42,9 @@ export default class ProjectService {
   };
 
   getProjectDetailsEdit = (id) => {
-    let url = "api/project_create/project-create/"
+    let url = "api/project_create/project-create/";
     if (id) {
-      url += id
+      url += id;
     }
     return axios.get(url).then((res) => {
       return res.data;
@@ -51,21 +52,20 @@ export default class ProjectService {
   };
 
   updateProjectDetails = (id, data) => {
-    return axios
-      .put(`api/project_create/${id}/`, data)
-      .then((res) => res.data);
+    return axios.put(`api/project_create/${id}/`, data).then((res) => res.data);
   };
 
   patchProject = (id, data) => {
-    return axios.patch(`/api/project_create/project-create/${id}/`, data).then((res) => res.data);
+    return axios
+      .patch(`/api/project_create/project-create/${id}/`, data)
+      .then((res) => res.data);
   };
 
   postCodeDetails = (data) => {
-    "creae code"
+    "creae code";
     return axios.post("api/code/create/", data).then((res) => {
       return res.data;
     });
-   
   };
 
   postRoleDetails = (data) => {
@@ -75,13 +75,12 @@ export default class ProjectService {
   };
 
   postProjectCode = (data) => {
-    "creae code"
+    "creae code";
     return axios.post("api/code/assign/", data).then((res) => {
       return res.data;
     });
-   
   };
-  
+
   postRole = (data) => {
     return axios.post("api/role/role/", data).then((res) => {
       return res.data;
@@ -93,7 +92,6 @@ export default class ProjectService {
       return res.data;
     });
   };
-
 
   postProjectType = (data) => {
     return axios.post("api/project_create/project-type/", data).then((res) => {
@@ -107,14 +105,11 @@ export default class ProjectService {
     });
   };
 
-
-
   postTool = (data) => {
-    return axios.post("api/project_create/tools/", data)
-      .then((res) => {
-        return res.data
-      });
-  }
+    return axios.post("api/project_create/tools/", data).then((res) => {
+      return res.data;
+    });
+  };
 
   getProjectCodeOptions = () => {
     return axios.options("api/code/create/").then((response) => {
@@ -123,14 +118,13 @@ export default class ProjectService {
         default: response.data.default,
       };
     });
-  }
+  };
 
   postCreateProjectCode = (data) => {
-    return axios.post("api/code/create/", data)
-      .then((res) => {
-        return res.data
-      });
-  }
+    return axios.post("api/code/create/", data).then((res) => {
+      return res.data;
+    });
+  };
 
   getAssignCodeOptions = () => {
     return axios.options("api/code/assign/").then((response) => {
@@ -139,31 +133,25 @@ export default class ProjectService {
         default: response.data.default,
       };
     });
-  }
+  };
 
   postAssignProjectCode = (data) => {
-    return axios.post("api/code/assign/", data)
-      .then((res) => {
-        return res.data
-      });
-
-  }
+    return axios.post("api/code/assign/", data).then((res) => {
+      return res.data;
+    });
+  };
 
   postPartNumber = (data) => {
-    return axios.post("api/code/part-no/", data)
-      .then((res) => {
-        return res.data
-      });
-
-  }
+    return axios.post("api/code/part-no/", data).then((res) => {
+      return res.data;
+    });
+  };
 
   postTimeSheetActivity = (data) => {
-    return axios.post("api/activity/ts-activity/", data)
-      .then((res) => {
-        return res.data
-      });
-
-  }
+    return axios.post("api/activity/ts-activity/", data).then((res) => {
+      return res.data;
+    });
+  };
 
   getTimeSheetActivityOptions = () => {
     return axios.options("api/activity/ts-activity/").then((response) => {
@@ -172,18 +160,16 @@ export default class ProjectService {
         default: response.data.default,
       };
     });
-  }
+  };
 
   getConfirmationOptions = () => {
-    return axios
-      .options("api/activity/confirm/")
-      .then((response) => {
-        return {
-          options: response.data.actions.POST,
-          default: response.data.default,
-        };
-      });
-  }
+    return axios.options("api/activity/confirm/").then((response) => {
+      return {
+        options: response.data.actions.POST,
+        default: response.data.default,
+      };
+    });
+  };
 
   getTimeSheetActivityData = () => {
     return axios.get("api/activity/ts-activity/").then((res) => res);
@@ -206,27 +192,26 @@ export default class ProjectService {
   };
 
   deleteActivityRow = (id) => {
-    return axios.delete(`api/activity/ts-activity/${id}`)
-  }
+    return axios.delete(`api/activity/ts-activity/${id}`);
+  };
 
   deleteAssignRole = (id) => {
-    return axios.delete(`api/role/assign/${id}`)
-  }
+    return axios.delete(`api/role/assign/${id}`);
+  };
 
   deleteProjectCode = (id) => {
-    return axios.delete(`api/code/create/${id}`)
-  }
+    return axios.delete(`api/code/create/${id}`);
+  };
 
   deleteAssignProjectCode = (id) => {
-    return axios.delete(`api/code/assign/${id}`)
-  }
+    return axios.delete(`api/code/assign/${id}`);
+  };
 
   postConfirmationData = (data) => {
-    return axios.post("/api/activity/confirm_request/", data)
-      .then((res) => {
-        return res.data
-      });
-  }
+    return axios.post("/api/activity/confirm_request/", data).then((res) => {
+      return res.data;
+    });
+  };
 
   getConfirmationDataDetails = (params) => {
     return axios.get(`${params}`).then((res) => res);
@@ -242,11 +227,7 @@ export default class ProjectService {
 
   patchManagerConfirmationcomment = (id, data, actions = "") => {
     return axios
-      .patch(
-        `api/activity/confirm/${id}/${actions ? actions + "/" : ""
-        }`,
-        data
-      )
+      .patch(`api/activity/confirm/${id}/${actions ? actions + "/" : ""}`, data)
       .then((res) => {
         return res.data;
       });
@@ -263,6 +244,10 @@ export default class ProjectService {
 
   getProfileDetails = (user) => {
     return axios.get(`api/profile/${user.id}/`).then((res) => res.data);
-  }
+  };
+  patchConfirm = (id, data) => {
+    return axios.patch(`/api/activity/confirm/${id}/`, data).then((res) => {
+      return res.data;
+    });
+  };
 }
-

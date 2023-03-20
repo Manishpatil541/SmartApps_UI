@@ -12,6 +12,7 @@ import Tooltip from "@mui/material/Tooltip";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { connect } from "react-redux";
+import moment from "moment";
 
 const ForgotSwipeSevices = new ForgotSwipeSevice();
 
@@ -28,12 +29,25 @@ function Swipe({ user }) {
     getList();
   }, []);
   function getList() {
-    user && ForgotSwipeSevices.getfotgotswipe(`api/forget_swipe/Forget_swipe/?employee_name=${user.id}`)
-      .then(res => setForgotswipe(res))
-      .catch(err => console.error(err));
+    user &&
+      ForgotSwipeSevices.getfotgotswipe(
+        `api/forget_swipe/Forget_swipe/?employee_name=${user.id}`
+      )
+        .then((res) => setForgotswipe(res))
+        .catch((err) => console.error(err));
   }
+  let indatess;
+  indatess = forgotSwipe.map((d) => {
+    return moment(d.intime).format("YYYY-MM-DD");
+  });
+  let outdatess;
+  outdatess = forgotSwipe.map((d) => {
+    return moment(d.outtime).format("YYYY-MM-DD");
+  });
 
-  const data = forgotSwipe.map(forgotswipe => {
+  const combineDates = indatess.concat(outdatess);
+  console.log(combineDates, "combineDates");
+  const data = forgotSwipe.map((forgotswipe) => {
     if (forgotswipe.intime === null) {
       intime = forgotswipe.intime;
     } else {
@@ -66,13 +80,13 @@ function Swipe({ user }) {
       intime: intime,
       indate: indate,
       outime: outime,
-      outdate: outdate
+      outdate: outdate,
     };
   });
 
-  const ForgotSwipeCancel = id => {
+  const ForgotSwipeCancel = (id) => {
     ForgotSwipeSevices.patchCancelForgotSwipe(id, "cancel_missed_swipe").then(
-      _ => {
+      (_) => {
         toast.showError("Cancelled");
         getList();
       }
@@ -80,67 +94,54 @@ function Swipe({ user }) {
   };
 
   const columns = [
-
     {
       field: "swipe_type",
-      width: 140,
+      width: 180,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"Swipe Type"}</strong>
-      ),
+      renderHeader: (params) => <strong>{"Swipe Type"}</strong>,
     },
 
     {
       field: "indate",
-      width: 140,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"In Date"}</strong>
-      ),
+      renderHeader: (params) => <strong>{"In Date"}</strong>,
     },
     {
       field: "intime",
-      width: 140,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"In Time"}</strong>
-      ),
+      renderHeader: (params) => <strong>{"In Time"}</strong>,
     },
     {
       field: "outdate",
-      width: 140,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"Out Date"}</strong>
-      ),
+      renderHeader: (params) => <strong>{"Out Date"}</strong>,
     },
     {
       field: "outime",
-      width: 140,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"Out Time"}</strong>
-      ),
+      renderHeader: (params) => <strong>{"Out Time"}</strong>,
     },
     {
       field: "user_comment",
-      width: 160,
+      width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"User Comment"}</strong>
-      ),
+      renderHeader: (params) => <strong>{"User Comment"}</strong>,
     },
     {
       field: "status",
@@ -148,31 +149,25 @@ function Swipe({ user }) {
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"Status"}</strong>
-      ),
+      renderHeader: (params) => <strong>{"Status"}</strong>,
     },
     {
       field: "manager_comment",
+      width: 220,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => <strong>{"Manager Comment"}</strong>,
+    },
+    {
+      field: "Action",
       width: 200,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"Manager Comment"}</strong>
-      ),
-    },
-    {
-      field: "Action",
-      width: 178,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong>{"Action"}</strong>
-      ),
+      renderHeader: (params) => <strong>{"Action"}</strong>,
 
-      renderCell: cellvalues => {
+      renderCell: (cellvalues) => {
         const status = cellvalues.row.status;
         const id = cellvalues.row.id;
 
@@ -214,58 +209,105 @@ function Swipe({ user }) {
             />
           );
         }
-      }
-    }
+      },
+    },
   ];
 
   return (
     <div>
       <Grid
         container
-        spacing={{ xs: 2, }}
+        spacing={{ xs: 2 }}
         style={{ position: "relative", top: "20px" }}
         direction="row"
         justifyContent="center"
         alignItems="center"
-
       >
-        <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <Intime refresh={getList} />
+        <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+          item
+          xs={12}
+          sm={12}
+          md={1}
+          lg={2}
+          xl={0}
+        >
+          <Intime refresh={getList} combineDates={combineDates} />
         </Grid>
-        <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <Outtime refresh={getList} />
+        <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+          item
+          xs={12}
+          sm={12}
+          md={1}
+          lg={2}
+          xl={0}
+        >
+          <Outtime refresh={getList} combineDates={combineDates} />
         </Grid>
-        <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <InOuttime refresh={getList} />
+        <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+          item
+          xs={12}
+          sm={12}
+          md={1}
+          lg={2}
+          xl={0}
+        >
+          <InOuttime refresh={getList} combineDates={combineDates} />
         </Grid>
-        <Grid container direction="row" justifyContent="center" alignItems="center" item xs={12} sm={12} md={1} lg={2} xl={0}>
-          <ODD refresh={getList} />
+        <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+          item
+          xs={12}
+          sm={12}
+          md={1}
+          lg={2}
+          xl={0}
+        >
+          <ODD refresh={getList} combineDates={combineDates} />
         </Grid>
       </Grid>
 
-      <Box
-        sx={{
-          height: 540,
-          width: "90%",
-          position: "relative",
-          top: "90px",
-          left: "80px",
-          "& .super-app-theme--header": {
-            backgroundColor: "#20ad96",
-          },
-
-        }}
+      <Grid
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
       >
-        <DataGrid
-          rows={data}
-          columns={columns}
-          pageSize={6}
-          rowsPerPageOptions={[1]}
-          components={{ Toolbar: GridToolbar }}
-          disableDensitySelector
-
-        />
-      </Box>
+        <Box
+          sx={{
+            height: 540,
+            width: "90%",
+            position: "relative",
+            top: "90px",
+            "& .super-app-theme--header": {
+              backgroundColor: "#20ad96",
+            },
+          }}
+        >
+          <DataGrid
+            rows={data}
+            columns={columns}
+            pageSize={6}
+            rowsPerPageOptions={[1]}
+            components={{ Toolbar: GridToolbar }}
+            disableDensitySelector
+          />
+        </Box>
+      </Grid>
     </div>
   );
 }

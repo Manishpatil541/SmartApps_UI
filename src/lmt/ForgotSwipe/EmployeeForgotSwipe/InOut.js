@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext,useEffect } from "react";
 import PropTypes from "prop-types";
 import { ToastContext } from "../../../providers/ToastProvider";
 import ForgotSwipeSevice from "../ForgotSwipeSevice";
@@ -12,6 +12,8 @@ import styles from "../ManagerForgotswipe.module.css"
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import CircularProgress from '@mui/material/CircularProgress';
+import moment from "moment";
+import { Toast } from "primereact/toast";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -52,11 +54,22 @@ BootstrapDialogTitle.propTypes = {
 };
 
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function InOuttime({ refresh }) {
+export default function InOuttime({ refresh,combineDates }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("In and Out");
   const toast = useContext(ToastContext);
   const [loading, setLoading] = useState(true);
+  const [forgotSwipe, setForgotswipe] = useState([]);
+  useEffect(() => {
+    getList();
+  }, []);
+
+  function getList() {
+    forgotSwipeSevice
+      .getfotgotswipe("api/forget_swipe/Forget_swipe/")
+      .then(res => setForgotswipe(res))
+      .catch(err => console.error(err));
+  }
 
   const formik = useFormik({
     initialValues: {
@@ -66,6 +79,11 @@ export default function InOuttime({ refresh }) {
     },
     onSubmit: (values) => {
       setLoading(false)
+      if (dateExists === true) {
+        displayError();
+
+      }
+      if (dateExists === false) {
       const data = {
         intime: formik.values.intime,
         outtime: formik.values.intime,
@@ -84,6 +102,7 @@ export default function InOuttime({ refresh }) {
         .catch(err => {
           console.error(err);
         });
+      }
     },
     validationSchema: Yup.object({
       intime: Yup.string().required("InTime is required").nullable(true),
@@ -101,12 +120,23 @@ export default function InOuttime({ refresh }) {
 
   const onSubmitHandle = () => {
     formik.handleSubmit()
-
-
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
+  
+  const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
+  const dateConvert1 = moment(formik.values.outtime).format("YYYY-MM-DD")
+  const dates = combineDates;
+  const dateExists = dates.some(date => date === dateConvert || date === dateConvert1);
+  const displayError = () => {
+    toast.current.show({
+      severity: "error",
+      summary: `Already applied on this ${dateConvert} date`
+    });
+  };
+
   return (
     <div>
       <Button size="large" variant="contained" onClick={handleClickOpen} style={{ whiteSpace: "nowrap", width: "120px" }}> IN-OUT-TIME </Button>
@@ -127,8 +157,8 @@ export default function InOuttime({ refresh }) {
               }
             }}
           >
-            <Chip label="IN-OUT TIME" className="chip" sx={{ fontSize: "20px" }} />
-            <Typography>IN-TIME</Typography>
+            <Chip label="IN-OUT TIME"  sx={{ fontSize: "20px" , maxWidth:"140px", position:"relative",left:"120px" }} />
+            <Typography>* IN-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -143,7 +173,7 @@ export default function InOuttime({ refresh }) {
             />
             {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
               {formik.errors.intime}</p> : null}
-            <Typography>OUT-TIME</Typography>
+            <Typography>* OUT-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -157,7 +187,7 @@ export default function InOuttime({ refresh }) {
             />
             {formik.touched.outtime && formik.errors.outtime ? <p style={{ color: "red" }}>
               {formik.errors.outtime}</p> : null}
-            <Typography>COMMENT</Typography>
+            <Typography>* COMMENT</Typography>
             <TextareaAutosize
               minRows={3}
               style={{ width: "96%" }}
@@ -169,6 +199,7 @@ export default function InOuttime({ refresh }) {
             />
             {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
               {formik.errors.comment}</p> : null}
+              <Toast ref={toast} />
             <Button
               style={{
                 color: "white",

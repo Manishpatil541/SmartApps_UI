@@ -16,11 +16,8 @@ import { connect } from "react-redux";
 const leaveService = new LeaveService();
 function Leavebalance({ user }) {
   const [mleavedetails, setMLeavedetails] = useState([]);
-  const [Approved, setApproved] = useState("Approved");
-  const [Rejeted, setRejected] = useState("Rejected");
   const toast = useContext(ToastContext);
   const [searchField, setSearchField] = useState("");
-  const [manager_comment, setcomment] = useState("");
   let leavess;
   const [options, setOptions] = useState({
     leave_status: { choices: [] },
@@ -54,18 +51,15 @@ function Leavebalance({ user }) {
 
     let from_date = " ", todate = " ";
 
- 
+
     if (d.leave_type_leave === "Earned Leave" || d.leave_type_leave === "Casual Leave") {
-       from_date = d.financial_year_year;
-      from_date = from_date.substr(0, 10)
+      from_date = d.financial_year_year;
       todate = d.financial_year_year;
-      todate = todate.substr(13, 20)
+
     }
     if (d.leave_type_leave === "optional Leave") {
       from_date = d.financial_year_year;
-      from_date = from_date.substr(0, 10)
       todate = d.financial_year_year;
-      todate = todate.substr(13, 20)
     }
 
     return {
@@ -79,7 +73,16 @@ function Leavebalance({ user }) {
   });
 
   const columns = [
-
+    {
+      field: "from_date",
+      width: 280,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong className={classes.tablehead}>{"Date"}</strong>
+      ),
+    },
     {
       field: "employee_name",
       width: 280,
@@ -92,7 +95,7 @@ function Leavebalance({ user }) {
     },
     {
       field: "employee_name_user",
-      width: 300,
+      width: 400,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -100,30 +103,10 @@ function Leavebalance({ user }) {
         <strong className={classes.tablehead}>{"Employee Name"}</strong>
       ),
     },
-    {
-      field: "from_date",
-      width: 280,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"From Date"}</strong>
-      ),
-    },
-    {
-      field: "todate",
-      width: 220,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "super-app-theme--header",
-      renderHeader: (params) => (
-        <strong className={classes.tablehead}>{"To Date"}</strong>
-      ),
-    },
 
     {
       field: "leave_type_leave",
-      width: 290,
+      width: 400,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -134,7 +117,7 @@ function Leavebalance({ user }) {
 
     {
       field: "available_leaves",
-      width: 180,
+      width: 190,
       headerAlign: "center",
       align: "center",
       headerClassName: "super-app-theme--header",
@@ -146,10 +129,12 @@ function Leavebalance({ user }) {
 
   return (
     <div>
-      <TextField autoFocus={true} sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+      <TextField autoFocus={true}  sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
         value={searchField}
         onChange={(e) => setSearchField(e.target.value)}
+        
         placeholder="Enter employee Id/Name" />
+         
       <Box
         sx={{
           height: 460,
@@ -167,8 +152,8 @@ function Leavebalance({ user }) {
           pageSize={10}
           rowsPerPageOptions={[10]}
           components={{ Toolbar: GridToolbar }}
-        // checkboxSelection
-        disableDensitySelector
+          // checkboxSelection
+          disableDensitySelector
         />
       </Box>
     </div>

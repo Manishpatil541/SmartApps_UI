@@ -71,7 +71,7 @@ function EmployeeConfirmation() {
     adherence_to_office_hour: { choices: [] },
     overall_health: { choices: [] },
     kra_employee_name: { choices: [] },
-    reason_for_recomendation: { choices: [] },
+    reason_for_recomendation:{ choices: [] },
   });
 
   const handleFormValues = (e) => {
@@ -80,8 +80,11 @@ function EmployeeConfirmation() {
       [e.target.name]: e.target.value,
     });
   }
-   
-  
+  let names = [];
+  names = options.employee_name.choices
+  names.map((d) => {
+    let a = d.display_name;
+  })
   const getOptions = () => {
     projectService
       .getConfirmationOptions()
@@ -133,8 +136,9 @@ function EmployeeConfirmation() {
       adherence_to_office_hour: adherence,
       period_on_probation: probationPeriod,
       overall_health: overallhealth,
-      reason_for_recomendation: formValues.reason_for_recomendation,
+      reason_for_recomendation:recommended,
       recomended_for: formValues.reason,
+      
       kra_employee_name: {
         customer_orientation_1: formValues.customer_orientation_1,
         customer_orientation_2: formValues.customer_orientation_2,
@@ -183,7 +187,7 @@ function EmployeeConfirmation() {
             alignItems="center"
           >
             <Chip
-              sx={{ fontSize: '20px', width: '340px', fontWeight: "600", backgroundColor: "#57C4BE", }}
+              sx={{ fontSize: '20px', fontWeight: "600", backgroundColor: "#57C4BE", }}
               label="Employee Confirmation"
               variant="outlined"
             />
@@ -203,15 +207,13 @@ function EmployeeConfirmation() {
                 Employee Name
               </InputLabel>
               <Select
-                label="Employee"
-                sx={{ width: "260px" }}
+                label="Employee Name"
+                sx={{ width: "320px" }}
                 value={employeeName}
                 onChange={(e) => setEmployeeName(e.target.value)}
-                input={<OutlinedInput label="Location" />}
                 MenuProps={MenuProps}
               >
                 {options.employee_name.choices.map((name) => (
-
                   <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
@@ -219,7 +221,7 @@ function EmployeeConfirmation() {
               </Select>
             </FormControl>
 
-            <FormControl fullWidth sx={{ width: "260px", mt: 1 }}>
+            <FormControl fullWidth sx={{ width: "320px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="DOJ"
@@ -235,10 +237,10 @@ function EmployeeConfirmation() {
             <TextField
               size="small"
               value={grade}
-              sx={{ width: "260px", mt: 1 }}
+              sx={{ width: "320px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setGrade(e.target.value)}
-              label="Grade"
+              label="Employee Grade"
               variant="outlined"
             />
 
@@ -246,17 +248,17 @@ function EmployeeConfirmation() {
               size="small"
               // disabled
               value={probationPeriod}
-              sx={{ width: "260px", mt: 1 }}
+              sx={{ width: "320px", mt: 1 }}
               id="outlined-basic"
               onChange={(e) => setProbationPeriod(e.target.value)}
               label="Period on Probation"
               variant="outlined"
             />
 
-            <FormControl sx={{ width: "260px", mt: 1 }}>
+            <FormControl sx={{ width: "320px", mt: 1 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
-                  label="Due date"
+                  label="Confirmation Due date"
                   value={confirmationduedate}
                   onChange={handleChange2}
                   renderInput={(params) => (
@@ -268,7 +270,7 @@ function EmployeeConfirmation() {
 
             <TextField
               size="small"
-              sx={{ width: "260px", mt: 1 }}
+              sx={{ width: "320px", mt: 1 }}
               id="outlined-basic"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
@@ -278,14 +280,13 @@ function EmployeeConfirmation() {
             {/* </Grid> */}
 
 
-            <FormControl sx={{ width: "260px", mt: 1 }}>
-              <InputLabel>Adherence</InputLabel>
+            <FormControl sx={{  mt: 1 }}>
+              <InputLabel>Adherence to office hours</InputLabel>
               <Select
-                label=" Adherence"
-                sx={{ width: "260px" }}
+                label=" Adherence to office hours"
+                sx={{ width: "320px" }}
                 value={adherence}
                 onChange={(e) => setAdherence(e.target.value)}
-                input={<OutlinedInput label="Adherence" />}
                 MenuProps={MenuProps}
               >
                 {options.adherence_to_office_hour.choices.map((name) => (
@@ -296,16 +297,15 @@ function EmployeeConfirmation() {
               </Select>
             </FormControl>
 
-            <FormControl sx={{ width: "260px", mt: 1 }}>
+            <FormControl sx={{  mt: 1 }}>
               <InputLabel>
                 Overall Health
               </InputLabel>
               <Select
                 label="Overall Health "
-                sx={{ width: "260px" }}
+                sx={{ width: "320px" }}
                 value={overallhealth}
                 onChange={(e) => setOverallHealth(e.target.value)}
-                input={<OutlinedInput label="Overall Health " />}
                 MenuProps={MenuProps}
               >
                 {options.overall_health.choices.map((name) => (
@@ -329,7 +329,7 @@ function EmployeeConfirmation() {
 
         <TableContainer
           sx={{
-            width: "70%",
+            width: "90%",
             // marginRight: "50px",
             // marginLeft: "80px",
             padding: "20px",
@@ -374,7 +374,6 @@ function EmployeeConfirmation() {
                   Adaptability to work in new project,processes and domains
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth>
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.customer_orientation_1}
@@ -387,7 +386,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -399,7 +397,6 @@ function EmployeeConfirmation() {
                   Appreciations from the client
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.customer_orientation_2}
@@ -412,7 +409,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -423,7 +419,6 @@ function EmployeeConfirmation() {
                   Handling of client communiation
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.customer_orientation_3}
@@ -436,7 +431,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -447,7 +441,6 @@ function EmployeeConfirmation() {
                   Maintaining the defined FTR,EV & SV during the excution of the projects
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.operational_excellence_1}
@@ -460,7 +453,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -472,7 +464,6 @@ function EmployeeConfirmation() {
                   Maintaining 95% productivity
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.operational_excellence_2}
@@ -485,7 +476,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -496,7 +486,6 @@ function EmployeeConfirmation() {
                   Ability to work independently and suggest process improvements
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.self_development_1}
@@ -509,7 +498,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -520,7 +508,6 @@ function EmployeeConfirmation() {
                   Learning one additional CANDIDATE tool for gain exposure in a domain
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.self_development_2}
@@ -533,7 +520,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -544,7 +530,6 @@ function EmployeeConfirmation() {
                   Maintaining cardial working relation among the team
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.people_management_1}
@@ -557,7 +542,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -568,7 +552,6 @@ function EmployeeConfirmation() {
                   Guiding,Supervising & Helping others at work
                 </TableCell>
                 <TableCell align="center">
-                  <FormControl fullWidth >
                     <Select
                       sx={{ height: "50px", width: "150px" }}
                       value={formValues.people_management_2}
@@ -581,7 +564,6 @@ function EmployeeConfirmation() {
                       <MenuItem value={"Meritorious"}>Meritorious</MenuItem>
                       <MenuItem value={"Star"}>Star</MenuItem>
                     </Select>
-                  </FormControl>
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -589,51 +571,49 @@ function EmployeeConfirmation() {
         </TableContainer>
       </Grid>
 
-      <Grid
+      {/* <Grid
         container
-        direction="row"
+        direction="column"
         justifyContent="center"
         alignItems="center"
-      >
-        <Paper sx={{ width: "300px", padding: 3 }}>
-          <Grid
+      > */}
+        {/* <Paper sx={{ width: "300px", padding: 3 }}> */}
+          <Grid sx={{paddingBottom:6}}
             container
             direction="row"
             justifyContent="center"
             alignItems="center"
           >
             <Grid>
-              <FormControl fullWidth >
-                <Select
-                  sx={{ height: "50px", width: "150px" }}
-                  value={formValues.reason_for_recomendation}
-                  name='reason_for_recomendation'
-                  onChange={handleFormValues}
-                >
-                  <MenuItem value={"Confifrmation"}>Confifrmation</MenuItem>
-                  <MenuItem value={"Extension of Probation"}>Extension of Probation</MenuItem>
-                  <MenuItem value={"Termination"}>Termination</MenuItem>
-                </Select>
-              </FormControl>
+                <FormControl sx={{ width: "260px", mt: 1 }}>
+              <InputLabel>Recommended For</InputLabel>
+              <Select
+                label="Recommended For"
+                sx={{ width: "260px" }}
+                value={recommended}
+                onChange={(e) => setRecommended(e.target.value)}
+                MenuProps={MenuProps}
+              >
+                {options.reason_for_recomendation.choices.map((name) => (
+                  <MenuItem key={name.value} value={name.value}>
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
             </Grid>
 
-            <Grid sx={{ mt: 2 }}>
-              {/* <InputLabel>Reason for Recommendation</InputLabel> */}
-              <TextField label='Reason for Recommendation' multiline style={{ width: 220 }}
+            <Grid sx={{ mt: 1,ml:2 }}>
+              <TextField  multiline style={{ width: 260 }} 
                 value={formValues.reason}
                 name='reason'
                 label="Reason for Recommendation"
                 onChange={handleFormValues}></TextField>
-            </Grid>
+            </Grid> 
 
-            <Grid
-              container
-              direction="row"
-              justifyContent="center"
-              alignItems="center"
-            >
+            <Grid>
               <Button
-                sx={{ mt: 1 }}
+                sx={{ mt: 1,ml:2}}
                 variant="contained"
                 size="small"
                 onClick={onSubmitHandle}
@@ -642,8 +622,8 @@ function EmployeeConfirmation() {
               </Button>
             </Grid>
           </Grid>
-        </Paper>
-      </Grid>
+        {/* </Paper> */}
+      {/* </Grid> */}
     </div >
   );
 }

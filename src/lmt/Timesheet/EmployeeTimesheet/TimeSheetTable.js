@@ -1160,8 +1160,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.startdate
                               ? new Date(element.startdate)
-                                  .toISOString()
-                                  .split(".")[0]
+                                .toISOString()
+                                .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1186,8 +1186,8 @@ function TimeSheetTable({ user }) {
                           value={
                             element.enddate
                               ? new Date(element.enddate)
-                                  .toISOString()
-                                  .split(".")[0]
+                                .toISOString()
+                                .split(".")[0]
                               : null
                           }
                           onChange={(e) => handleTimesheetWeekChange(index, e)}
@@ -1229,10 +1229,14 @@ function TimeSheetTable({ user }) {
                       <TextField
                         // label=" Hrs "
                         placeholder="0"
+
                         inputProps={
+
                           lent > 0
                             ? { style: { color: "green" } }
                             : { style: { color: "red" } }
+
+
                         }
                         size="small"
                         disabled={
@@ -1258,6 +1262,7 @@ function TimeSheetTable({ user }) {
                             index,
                             mondayDt
                           )
+                    
                         }
                       />
                       <TextField

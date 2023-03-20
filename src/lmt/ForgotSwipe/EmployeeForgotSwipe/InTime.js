@@ -13,25 +13,26 @@ import {
   Chip,
   Typography,
   Button,
-  styled
+  styled,
 } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import styles from "../ManagerForgotswipe.module.css"
+import styles from "../ManagerForgotswipe.module.css";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import moment from "moment";
-import CircularProgress from '@mui/material/CircularProgress';
+import CircularProgress from "@mui/material/CircularProgress";
+import { Toast } from "primereact/toast";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
-    padding: theme.spacing(2)
+    padding: theme.spacing(2),
   },
   "& .MuiDialogActions-root": {
-    padding: theme.spacing(1)
-  }
+    padding: theme.spacing(1),
+  },
 }));
 
-const BootstrapDialogTitle = props => {
+const BootstrapDialogTitle = (props) => {
   const { children, onClose, ...other } = props;
 
   return (
@@ -45,7 +46,7 @@ const BootstrapDialogTitle = props => {
             position: "absolute",
             right: 8,
             top: 8,
-            color: theme => theme.palette.grey[500]
+            color: (theme) => theme.palette.grey[500],
           }}
         >
           <CloseIcon />
@@ -57,52 +58,51 @@ const BootstrapDialogTitle = props => {
 
 BootstrapDialogTitle.propTypes = {
   children: PropTypes.node,
-  onClose: PropTypes.func.isRequired
+  onClose: PropTypes.func.isRequired,
 };
 
 const forgotSwipeSevice = new ForgotSwipeSevice();
-export default function InTime({ refresh }) {
+export default function InTime({ refresh, combineDates }) {
   const [open, setOpen] = useState(false);
   const [swipe_type, setswipe_type] = useState("In Time");
   const toast = useContext(ToastContext);
   const [forgotSwipe, setForgotswipe] = useState([]);
   const [loading, setLoading] = useState(true);
 
-
   const formik = useFormik({
     initialValues: {
       intime: null,
-      comment: ""
+      comment: "",
     },
     onSubmit: (values) => {
       setLoading(false)
-      if (isAlreadyApplied) {
-        toast.showError("Already applied on this date")
+      if (dateExists === true) {
+        displayError();
+
       }
-      else {
+      if (dateExists === false) {
         const data = {
           intime: formik.values.intime,
           swipe_type: swipe_type,
-          user_comment: formik.values.comment
+          user_comment: formik.values.comment,
         };
         forgotSwipeSevice
           .postIntime(data)
-          .then(_ => {
-            setLoading(true)
+          .then((_) => {
+            setLoading(true);
             setOpen("");
             refresh();
             formik.resetForm();
             toast.showSuccess("In Time Applied Succssfully");
           })
-          .catch(err => {
+          .catch((err) => {
             console.error(err);
           });
       }
     },
     validationSchema: Yup.object({
       intime: Yup.string().required("InTime   is required").nullable(true),
-      comment: Yup.string()
-        .required("Comment is required"),
+      comment: Yup.string().required("Comment is required"),
     }),
   });
   useEffect(() => {
@@ -112,8 +112,8 @@ export default function InTime({ refresh }) {
   function getList() {
     forgotSwipeSevice
       .getfotgotswipe("api/forget_swipe/Forget_swipe/")
-      .then(res => setForgotswipe(res))
-      .catch(err => console.error(err));
+      .then((res) => setForgotswipe(res))
+      .catch((err) => console.error(err));
   }
   const handleClickOpen = () => {
     setOpen(true);
@@ -123,21 +123,32 @@ export default function InTime({ refresh }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
 
   const dateConvert = moment(formik.values.intime).format("YYYY-MM-DD")
-  const isAlreadyApplied = forgotSwipe.some(date => date.intime === dateConvert)
+  const dates = combineDates;
+  const dateExists = dates.some(date => date === dateConvert);
+  const displayError = () => {
+    toast.current.show({
+      severity: "error",
+      summary: `Already applied on this ${dateConvert} date`
+    });
+  };
 
   const onSubmitHandle = () => {
     formik.handleSubmit();
   }
-  function disableWeekends(date) {
-    return date.getDay() === 0 || date.getDay() === 6;
-  }
+
   return (
     <div>
-
-      <Button onClick={handleClickOpen} variant="contained" style={{ whiteSpace: "nowrap", width: "120px" }}>IN-TIME</Button>
+      <Button
+        onClick={handleClickOpen}
+        variant="contained"
+        style={{ whiteSpace: "nowrap", width: "120px" }}
+      >
+        IN-TIME
+      </Button>
       <BootstrapDialog
         onClose={handleClose}
         aria-labelledby="customized-dialog-title"
@@ -151,12 +162,12 @@ export default function InTime({ refresh }) {
                 m: 0,
                 width: "96%",
                 marginLeft: "1ch",
-                marginTop: "1ch"
-              }
+                marginTop: "1ch",
+              },
             }}
           >
-            <Chip label="IN-TIME" className="chip" sx={{ fontSize: "20px" }} />
-            <Typography>IN-TIME</Typography>
+            <Chip label="IN-TIME"   sx={{ fontSize: "20px", maxWidth:"120px", position:"relative",left:"130px" }} />
+            <Typography>* IN-TIME</Typography>
             <TextField
               sx={{ fullWidth: true }}
               variant="outlined"
@@ -169,9 +180,10 @@ export default function InTime({ refresh }) {
               onBlur={formik.handleBlur}
               onChange={formik.handleChange}
             />
-            {formik.touched.intime && formik.errors.intime ? <p style={{ color: "red" }}>
-              {formik.errors.intime}</p> : null}
-            <Typography>COMMENT</Typography>
+            {formik.touched.intime && formik.errors.intime ? (
+              <p style={{ color: "red" }}>{formik.errors.intime}</p>
+            ) : null}
+            <Typography>* COMMENT</Typography>
             <TextareaAutosize
               minRows={3}
               style={{ width: "96%" }}
@@ -183,12 +195,12 @@ export default function InTime({ refresh }) {
             />
             {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
               {formik.errors.comment}</p> : null}
-
+            <Toast ref={toast} />
             <Button
               style={{
                 color: "white",
                 backgroundColor: "#20ad96",
-                marginTop: "30px"
+                marginTop: "30px",
               }}
               onClick={onSubmitHandle}
             >
@@ -201,18 +213,26 @@ export default function InTime({ refresh }) {
                 backgroundColor: "#20ad96",
                 color: "white",
                 position: "relative",
-                top: "10px "
+                top: "10px ",
               }}
             >
               Cancel
             </Button>
-            {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "200px", top: "20px" }} /><p style={{ position: "relative", left: "200px" }} >Loading ...</p>  </>}
+            {!loading && (
+              <>
+                {" "}
+                <CircularProgress
+                  disableShrink
+                  sx={{ position: "relative", left: "200px", top: "20px" }}
+                />
+                <p style={{ position: "relative", left: "200px" }}>
+                  Loading ...
+                </p>{" "}
+              </>
+            )}
           </Box>
-
         </Card>
-
       </BootstrapDialog>
-
     </div>
   );
 }

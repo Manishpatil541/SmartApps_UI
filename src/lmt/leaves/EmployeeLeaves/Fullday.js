@@ -23,6 +23,8 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import Chip from "@mui/material/Chip";
 import { connect } from "react-redux";
 import CircularProgress from '@mui/material/CircularProgress';
+import FormControl from '@mui/material/FormControl'
+import InputLabel from '@mui/material/InputLabel';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -75,8 +77,6 @@ function Fullday({ refresh, user }) {
     leave_type: { choices: [] },
   });
 
-
-
   const formik = useFormik({
     initialValues: {
       fromDate: null,
@@ -119,7 +119,7 @@ function Fullday({ refresh, user }) {
       }
     },
     validationSchema: Yup.object({
-      type: Yup.string().required("select type is required"),
+      type: Yup.string().required("Select Type is required"),
       fromDate: Yup.string().required("From Date is required").nullable(true),
       toDate: Yup.string().required("To Date is required").nullable(true),
       comment: Yup.string()
@@ -169,9 +169,9 @@ function Fullday({ refresh, user }) {
     return holiday.date;
   });
 
+
   const handleSubmit = () => {
     formik.handleSubmit();
-
   }
   useEffect(() => {
     leaveService
@@ -192,6 +192,8 @@ function Fullday({ refresh, user }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
+
   };
 
   function disableWeekends(date) {
@@ -206,7 +208,7 @@ function Fullday({ refresh, user }) {
 
   let total = (new Date(newDates) - new Date(date_of_joining)) / (3600 * 24 * 1000) + 1;
 
- let  filterdLocation;
+  let filterdLocation;
   if (user && user.employee_type === "Trainee" && total < 90) {
     filterdLocation = options.leave_type.choices.filter((location) => location.display_name === "LOP")
   }
@@ -265,41 +267,39 @@ function Fullday({ refresh, user }) {
                   marginBottom: "10px",
                   fontSize: "20px",
                   fontWeight: "600",
+
                 }}
               />
             </Grid>
-
-            <Typography>*Select Type</Typography>
-            <Select
-              sx={{ fullWidth: true }}
-              variant="outlined"
-              size="small"
-              name="type"
-              label="Select Type"
-              value={formik.values.type}
-              onChange={formik.handleChange}
-            >
-              {user && filterdLocation.map((name) => (
-                <MenuItem key={name.value} value={name.value}  >
-                  {name.display_name}
-                </MenuItem>
-              ))}
-            </Select>
-
-            {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
-              {formik.errors.type}</p> : null}
-
-            <Typography>*From Date</Typography>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <DesktopDatePicker
-                shouldDisableDate={disableWeekends}
+            <FormControl fullWidth>
+              <InputLabel id="demo-simple-select-label">*Select Type</InputLabel>
+              <Select
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="From Date"
+                name="type"
+                label="Select Type"
+                value={formik.values.type}
+                onChange={formik.handleChange}
+              >
+                {user && filterdLocation.map((name) => (
+                  <MenuItem key={name.value} value={name.value}    >
+                    {name.display_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+
+            {formik.touched.type && formik.errors.type ? <p style={{ color: "red" }}>
+              {formik.errors.type}</p> : null}
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <DesktopDatePicker
+                shouldDisableDate={disableWeekends}
+                variant="outlined"
+                size="small"
+                label="* From Date"
                 name="fromDate"
                 value={formik.values.fromDate}
-                onBlur={formik.handleBlur}
                 onChange={(value) =>
                   formik.handleChange({
                     target: { name: "fromDate", value: value },
@@ -313,14 +313,13 @@ function Fullday({ refresh, user }) {
             {formik.touched.fromDate && formik.errors.fromDate ? <p style={{ color: "red" }}>
               {formik.errors.fromDate}</p> : null}
 
-            <Typography>*To Date</Typography>
+
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 shouldDisableDate={disableWeekends}
-                sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
-                label="To Date"
+                label="* To Date"
                 name="toDate"
                 onBlur={formik.handleBlur}
                 value={formik.values.toDate}
@@ -337,17 +336,15 @@ function Fullday({ refresh, user }) {
             {formik.touched.toDate && formik.errors.toDate ? <p style={{ color: "red" }}>
               {formik.errors.toDate}</p> : null}
 
-            <Typography>*Comment</Typography>
             <TextareaAutosize
-              label="Comment"
-              aria-label="minimum height"
+              placeholder="* Comment"
               minRows={3}
-              style={{ width: "96%" }}
               variant="outlined"
               name="comment"
               value={formik.values.comment}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
+
             />
             {formik.touched.comment && formik.errors.comment ? <p style={{ color: "red" }}>
               {formik.errors.comment}</p> : null}
@@ -355,6 +352,7 @@ function Fullday({ refresh, user }) {
           </Box>
           <Button
             variant="contained"
+
             onClick={handleSubmit}
             style={{
               backgroundColor: "#20ad96",
@@ -381,7 +379,8 @@ function Fullday({ refresh, user }) {
             Cancel
           </Button>
           <Toast ref={toast} />
-          {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} /> <CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} /><p style={{ position: "relative", left: "260px",top:"10px" }} >Loading ...</p>  </>}
+          {!loading && <> <CircularProgress disableShrink sx={{ position: "relative", left: "270px", top: "20px" }} />
+            <p style={{ position: "relative", left: "260px", top: "10px" }} >Loading ...</p>  </>}
 
         </Card>
       </BootstrapDialog>

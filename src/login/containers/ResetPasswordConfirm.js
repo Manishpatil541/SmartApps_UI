@@ -27,6 +27,7 @@ const ResetPasswordConfirm = ({ reset_password_confirm }) => {
 
     const uid = params.uid;
     const token = params.token;
+    
 
     reset_password_confirm(uid, token, new_password, re_new_password);
     setRequestSent(true);

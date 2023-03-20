@@ -12,28 +12,21 @@ const leaveService = new LeaveService();
 function LeaveAvailability({ user }) {
   const [Leavedetails, setLeaveDetails] = useState([]);
 
-  const date = new Date(user && user.date_of_joining);
-  const date_of_joining = moment(date).format("YYYY-MM-DD");
-  const today = new Date();
-  const newDates = moment(today).format("YYYY-MM-DD");
+  // const date = new Date(user && user.date_of_joining);
+  // const date_of_joining = moment(date).format("YYYY-MM-DD");
+  // const today = new Date();
+  // const newDates = moment(today).format("YYYY-MM-DD");
 
-  let total = (new Date(newDates) - new Date(date_of_joining)) / (3600 * 24 * 1000) + 1;
-  
+  // let total = (new Date(newDates) - new Date(date_of_joining)) / (3600 * 24 * 1000) + 1;
+
   useEffect(() => {
-    if (total < 90) {
-      user && leaveService
-      .getLeaveDetails("")
-      .then((res) => setLeaveDetails(res))
-      .catch((err) => console.error(err));
-    }
-    if(total>=90)
-    {
-      user && leaveService
+
+    user && leaveService
       .getLeaveDetails(`api/leave_application/leave-availability/?employee_name=${user.id}`)
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
-    }
-     }, []);
+
+  }, []);
 
   const columns = [
 
@@ -149,6 +142,7 @@ function LeaveAvailability({ user }) {
           pageSize={10}
           rowsPerPageOptions={[5]}
           components={{ Toolbar: GridToolbar }}
+          disableDensitySelector
         />
       </Box>
     </>

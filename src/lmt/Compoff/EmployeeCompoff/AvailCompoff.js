@@ -5,6 +5,7 @@ import LeaveService from "../../holidays/holidayservice";
 import { Toast } from "primereact/toast";
 import { ToastContext } from "../../../providers/ToastProvider";
 // import CloseIcon from "@mui/icons-material";
+import InputLabel from '@mui/material/InputLabel';
 import {
   IconButton,
   Card,
@@ -35,6 +36,8 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import moment from "moment";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import CircularProgress from '@mui/material/CircularProgress';
+import FormControl from '@mui/material/FormControl'
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -84,6 +87,22 @@ export default function Availcompoff({ refreshTableData }) {
   const [compOffDetails, setCompoffDetails] = useState([]);
   const [compoffAvalied, setCompoffAvalied] = useState([]);
   const [holidays, setHolidays] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+
+  function getList() {
+    compoffservice
+      .getCompoffavailabelDetails("api/comp_off/compoff_availability/")
+      .then((res) => setCompoffDetails(res))
+      .catch((err) => console.error(err));
+
+
+  }
+
+  compOffDetails.map((compOffDetail) => {
+    leavesavailable =
+      compOffDetail.available_compoff - compOffDetail.requested_compoff;
+  });
 
   const formik = useFormik({
     initialValues: {
@@ -93,27 +112,19 @@ export default function Availcompoff({ refreshTableData }) {
       type: "",
     },
     onSubmit: (values) => {
+      setLoading(false)
       convertDate();
       let isValid = true;
-  
-      if (fromDateDay === "Saturday" || fromDateDay === "Sunday") {
-        displayErrorDayname();
-        isValid = false;
-      } else if (toDateDay === "Saturday" || toDateDay === "Sunday") {
-        displayErrorDayname();
-        isValid = false;
-      } else if (isOnHoliday) {
-        displayErrorHoliday();
-        isValid = false;
-      } else if (compoff) {
+
+      if (compoff) {
         displayErrorCompoff();
         isValid = false;
-      } else if (leavesavailable >= 1 && total_leavess <= leavesavailable) {
+      } else if (leavesavailable <= 0) {
         displayErrorCompoffAvailable();
         isValid = false;
       }
-  
-      if (isValid) {
+
+      if (leavesavailable >= 1 || total_leavess <= leavesavailable) {
         const data = {
           leave_type: formik.values.type,
           to_date: todate_format,
@@ -121,10 +132,11 @@ export default function Availcompoff({ refreshTableData }) {
           comment: formik.values.comments,
           total_leaves: total_leavess,
         };
-  
+
         compoffservice
           .postAvail(data)
           .then((_) => {
+            setLoading(true)
             refreshTableData();
             setOpen("");
             formik.resetForm();
@@ -138,7 +150,7 @@ export default function Availcompoff({ refreshTableData }) {
       }
     },
     validationSchema: Yup.object({
-      type: Yup.string().required("select type is required"),
+      type: Yup.string().required("Select Type is required"),
       from_date: Yup.string().required("From Date is required").nullable(true),
       to_date: Yup.string().required("To Date is required").nullable(true),
       comments: Yup.string().required("Comment is required"),
@@ -149,6 +161,7 @@ export default function Availcompoff({ refreshTableData }) {
   };
   const handleClickClose = () => {
     setOpen(false);
+    formik.resetForm();
   };
 
   const [options, setOptions] = useState({
@@ -179,21 +192,11 @@ export default function Availcompoff({ refreshTableData }) {
 
   useEffect(() => {
     getList();
+
   }, []);
 
-  function getList() {
-    compoffservice
-      .getCompoffavailabelDetails("api/comp_off/compoff_availability/")
-      .then((res) => setCompoffDetails(res))
-      .catch((err) => console.error(err));
-
-    compOffDetails &&
-      compOffDetails.map((compOffDetail) => {
-        leavesavailable =
-          compOffDetail.available_compoff - compOffDetail.requested_compoff;
-      });
-  }
-
+  console.log(leavesavailable, 'leavesavailable');
+  console.log(total_leavess, 'total_leavess');
   function getListAvaliedCompof() {
     compoffservice
       .getCompoffavaliedlDetails("api/comp_off/avail_compoff/")
@@ -227,20 +230,6 @@ export default function Availcompoff({ refreshTableData }) {
 
   const isOnHoliday = holidayDate.some((date) => date === newDate);
 
-  const displayErrorDayname = () => {
-    toast.current.show({
-      severity: "error",
-      summary:
-        "Select Difffernt Date to apply Because selecting Saturday or Sunday!!!!",
-    });
-  };
-
-  const displayErrorHoliday = () => {
-    toast.current.show({
-      severity: "error",
-      summary: "You are applying  on holiday",
-    });
-  };
   const displayErrorCompoff = () => {
     toast.current.show({
       severity: "error",
@@ -255,7 +244,7 @@ export default function Availcompoff({ refreshTableData }) {
   };
   const onSubmitHandle = () => {
     formik.handleSubmit();
-     
+
   };
 
   const getOptions = () => {
@@ -293,6 +282,8 @@ export default function Availcompoff({ refreshTableData }) {
           width: "190px",
           backgroundColor: "#57C4BE",
           color: "white",
+          position: "relative",
+          left: "80px"
         }}
         startIcon={<AddBoxIcon />}
       >
@@ -331,13 +322,14 @@ export default function Availcompoff({ refreshTableData }) {
                 }}
               />
 
-              <Typography>Select Type</Typography>
+              <FormControl fullWidth> 
+              <InputLabel id="demo-simple-select-label">* Select Type</InputLabel>
               <Select
                 sx={{ fullWidth: true }}
                 variant="outlined"
                 size="small"
                 name="type"
-                label="Select Type"
+                label="* Select Type"
                 value={formik.values.type}
                 onChange={formik.handleChange}
                 required
@@ -347,18 +339,19 @@ export default function Availcompoff({ refreshTableData }) {
                     <MenuItem value={name.value}>{name.display_name}</MenuItem>
                   ))}
               </Select>
+              </FormControl>
               {formik.touched.type && formik.errors.type ? (
                 <p style={{ color: "red" }}>{formik.errors.type}</p>
               ) : null}
 
-              <Typography>From Date</Typography>
+
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
                   shouldDisableDate={disableWeekends}
                   variant="outlined"
                   size="small"
-                  label="From Date"
+                  label="* From Date"
                   value={formik.values.from_date}
                   onBlur={formik.handleBlur}
                   onChange={(value) =>
@@ -375,14 +368,14 @@ export default function Availcompoff({ refreshTableData }) {
               {formik.touched.from_date && formik.errors.from_date ? (
                 <p style={{ color: "red" }}>{formik.errors.from_date}</p>
               ) : null}
-              <Typography>To Date</Typography>
+
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DesktopDatePicker
                   sx={{ fullWidth: true }}
                   shouldDisableDate={disableWeekends}
                   variant="outlined"
                   size="small"
-                  label="To Date"
+                  label="* To Date"
                   onBlur={formik.handleBlur}
                   value={formik.values.to_date}
                   onChange={(value) =>
@@ -401,8 +394,9 @@ export default function Availcompoff({ refreshTableData }) {
                 <p style={{ color: "red" }}>{formik.errors.to_date}</p>
               ) : null}
 
-              <Typography>Comment</Typography>
+
               <TextareaAutosize
+                placeholder="* Comment"
                 minRows={3}
                 style={{ width: "96%" }}
                 variant="outlined"
@@ -439,6 +433,8 @@ export default function Availcompoff({ refreshTableData }) {
                   Cancel
                 </Button>
               </DialogActions>
+              {!loading && <>  <CircularProgress disableShrink sx={{ position: "relative", left: "270px", bottom: "30px" }} /><p style={{ position: "relative", left: "260px", bottom: "30px" }} >Loading ...</p>  </>}
+
             </Box>
           </Card>
         </form>
