@@ -154,7 +154,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
 
     onSubmit: () => {
       setLoading(false);
-       console.log(formik.values.tool)
+      console.log(formik.values.tool);
 
       const data = {
         project_name: formik.values.projectName,
@@ -164,7 +164,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         type_pf_project: formik.values.projectType,
         project_desc: formik.values.projectDescription,
         hardware_requirements: formik.values.projectHardware,
-        project_status: formik.values.status,
+        project_status: "Requested",
         resource_type: formik.values.resource,
         tool: formik.values.tool,
         location: formik.values.location,
@@ -174,7 +174,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         end_date: formik.values.enddate,
         start_date: formik.values.date,
       };
-      
+
       projectService
         .postprojectDetails(data)
         .then((_) => {
@@ -196,7 +196,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         "project Description  is required"
       ),
       projectHardware: Yup.string().required("projectHardware is required"),
-      status: Yup.string().required("status is required"),
+
       resource: Yup.string().required("resource is required"),
       location: Yup.string().required("location is required"),
       tool: Yup.array().required("tool is required"),
@@ -403,19 +403,19 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
               </Stack>
             </Stack>
             <Stack marginBottom>
-                <TextField
-                  id="outlined-basic"
-                  onChange={formik.handleChange}
-                  value={formik.values.irrNo}
-                  label="Irr No"
-                  name="irrNo"
-                  // size='small'
-                  variant="outlined"
-                />
-                {formik.touched.irrNo && formik.errors.irrNo ? (
-                  <p style={{ color: "red" }}>{formik.errors.irrNo}</p>
-                ) : null}
-              </Stack>
+              <TextField
+                id="outlined-basic"
+                onChange={formik.handleChange}
+                value={formik.values.irrNo}
+                label="Irr No"
+                name="irrNo"
+                // size='small'
+                variant="outlined"
+              />
+              {formik.touched.irrNo && formik.errors.irrNo ? (
+                <p style={{ color: "red" }}>{formik.errors.irrNo}</p>
+              ) : null}
+            </Stack>
             <Stack spacing={1} marginBottom={2}>
               <TextField
                 id="outlined-basic"
@@ -538,32 +538,11 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
               ) : null}
             </FormControl>
             <AddCircleOutlineRoundedIcon onClick={handleClickOpen1} />
-            <FormControl sx={{ m: 1, width: 300 }}>
-              <InputLabel id="demo-multiple-name-label">status</InputLabel>
-              <Select
-                labelId="demo-multiple-name-label"
-                id="demo-multiple-name"
-                value={formik.values.status}
-                name="status"
-                onChange={formik.handleChange}
-                input={<OutlinedInput label="Location" />}
-                MenuProps={MenuProps}
-              >
-                {options.project_status.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.value}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
-              {formik.touched.status && formik.errors.status ? (
-                <p style={{ color: "red" }}>{formik.errors.status}</p>
-              ) : null}
-            </FormControl>
 
             <InputLabel id="demo-multiple-name-label">Tools Used</InputLabel>
             <FormControl sx={{ m: 1, width: 300 }}>
               <InputLabel id="demo-multiple-name-label">Tools Used</InputLabel>
-               
+
               <Select
                 multiple={true}
                 labelId="demo-multiple-name-label"
@@ -590,129 +569,143 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
               <InputLabel id="demo-simple-select-helper-label">
                 Duration
               </InputLabel>
-              {/* <Box sx={{ width: "80%" }}> */}
-                <Grid
-                  container
-                  rowSpacing={1}
-                  style={{ marginLeft: "0px" }}
-                  columnSpacing={{ xs: 2, sm: 2, md: 3 }}
-                >
-                  <Grid item xs={3}>
-                    <FormControl sx={{ m: 1, width: 200 }}>
-                      <InputLabel id="demo-multiple-name-label">
-                        Year
-                      </InputLabel>
-                      <Select
-                        labelId="demo-multiple-name-label"
-                        id="demo-multiple-name"
-                        // multiple
-                        value={formik.values.year}
-                        name="year"
-                        onChange={formik.handleChange}
-                        // value={year}
-                        // onChange={(e) => setYear(e.target.value)}
-                        input={<OutlinedInput label="Name" />}
-                        MenuProps={MenuProps}
-                      >
-                        {years.map((name) => (
-                          <MenuItem key={name} value={name}>
-                            {name}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                      {formik.touched.year && formik.errors.year ? (
-                        <p style={{ color: "red" }}>{formik.errors.year}</p>
-                      ) : null}
-                    </FormControl>
-                  </Grid>
-                  <Grid item xs={2}>
-                    <FormControl sx={{ m: 1, width: 200 }}>
-                      <InputLabel id="demo-multiple-name-label">
-                        Month
-                      </InputLabel>
-                      <Select
-                        labelId="demo-multiple-name-label"
-                        id="demo-multiple-name"
-                        value={formik.values.month}
-                        name="month"
-                        onChange={formik.handleChange}
-                        // value={month}
-                        // onChange={(e) => setMonth(e.target.value)}
-                        input={<OutlinedInput label="Month" />}
-                        MenuProps={MenuProps}
-                      >
-                        {months.map((name) => (
-                          <MenuItem key={name} value={name}>
-                            {name}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                      {formik.touched.month && formik.errors.month ? (
-                        <p style={{ color: "red" }}>{formik.errors.month}</p>
-                      ) : null}
-                    </FormControl>
-                  </Grid>
+              <Grid
+                container
+                rowSpacing={1}
+                style={{ marginLeft: "0px" }}
+                columnSpacing={{ xs: 2, sm: 2, md: 3 }}
+              >
+                <Grid item xs={3}>
+                  <FormControl sx={{ m: 1, width: 200 }}>
+                    <InputLabel id="demo-multiple-name-label">Year</InputLabel>
+                    <Select
+                      labelId="demo-multiple-name-label"
+                      id="demo-multiple-name"
+                      // multiple
+                      value={formik.values.year}
+                      name="year"
+                      onChange={formik.handleChange}
+                      input={<OutlinedInput label="Name" />}
+                      MenuProps={MenuProps}
+                    >
+                      {years.map((name) => (
+                        <MenuItem key={name} value={name}>
+                          {name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                    {formik.touched.year && formik.errors.year ? (
+                      <p style={{ color: "red" }}>{formik.errors.year}</p>
+                    ) : null}
+                  </FormControl>
                 </Grid>
-              {/* </Box> */}
+                <Grid item xs={3}>
+                  <FormControl sx={{ m: 1, width: 200 }}>
+                    <InputLabel id="demo-multiple-name-label">Month</InputLabel>
+                    <Select
+                      labelId="demo-multiple-name-label"
+                      id="demo-multiple-name"
+                      value={formik.values.month}
+                      name="month"
+                      onChange={formik.handleChange}
+                      // value={month}
+                      // onChange={(e) => setMonth(e.target.value)}
+                      input={<OutlinedInput label="Month" />}
+                      MenuProps={MenuProps}
+                    >
+                      {months.map((name) => (
+                        <MenuItem key={name} value={name}>
+                          {name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                    {formik.touched.month && formik.errors.month ? (
+                      <p style={{ color: "red" }}>{formik.errors.month}</p>
+                    ) : null}
+                  </FormControl>
+                </Grid>
+                 
+              </Grid>
             </Stack>
-            <Stack spacing={1} marginBottom={2}>
-              <TextField
-                width="100"
-                id="outlined-basic"
-                value={formik.values.hours}
-                name="hours"
-                onChange={formik.handleChange}
-                // value={hours}
-                label="Estimated hours"
-                // onChange={(e) => setHours(e.target.value)}
-                variant="outlined"
-              />
-              {formik.touched.hours && formik.errors.hours ? (
-                <p style={{ color: "red" }}>{formik.errors.hours}</p>
-              ) : null}
-            </Stack>
-            <Stack spacing={1} marginBottom={2}>
-              <FormControl sx={{ m: 1, minWidth: 200 }}>
-                <LocalizationProvider dateAdapter={AdapterDateFns}>
-                  <DatePicker
-                    sx={{ height: "30px" }}
-                    label="Start Date"
-                    value={formik.values.date}
-                    onChange={(value) =>
-                      formik.handleChange({
-                        target: { name: "date", value: value },
-                      })
-                    }
-                    format="YYYY-MM-DD"
-                    renderInput={(params) => <TextField {...params} />}
-                  />
-                </LocalizationProvider>
-                {formik.touched.date && formik.errors.date ? (
-                  <p style={{ color: "red" }}>{formik.errors.date}</p>
-                ) : null}
-              </FormControl>
-            </Stack>
-            <Stack spacing={1} marginBottom={2}>
-              <FormControl sx={{ m: 1, minWidth: 200 }}>
-                <LocalizationProvider dateAdapter={AdapterDateFns}>
-                  <DatePicker
-                    sx={{ height: "30px" }}
-                    label="End Date"
-                    value={formik.values.enddate}
-                    onChange={(value) =>
-                      formik.handleChange({
-                        target: { name: "enddate", value: value },
-                      })
-                    }
-                    format="YYYY-MM-DD"
-                    renderInput={(params) => <TextField {...params} />}
-                  />
-                </LocalizationProvider>
-                {formik.touched.enddate && formik.errors.enddate ? (
-                  <p style={{ color: "red" }}>{formik.errors.enddate}</p>
-                ) : null}
-              </FormControl>
-            </Stack>
+
+            <Grid
+              container
+              rowSpacing={1}
+              style={{ marginLeft: "0px" }}
+              columnSpacing={{ xs: 2, sm: 2, md: 3 }}
+            >
+              <Grid item xs={3}>
+                <FormControl sx={{ m: 1, width: 200 }}>
+                  {/* <InputLabel id="demo-multiple-name-label">Month</InputLabel> */}
+                  <Stack spacing={1} marginBottom={2}>
+                    <TextField
+                      width="100"
+                      id="outlined-basic"
+                      value={formik.values.hours}
+                      name="hours"
+                      onChange={formik.handleChange}
+                      // value={hours}
+                      label="Estimated hours"
+                      // onChange={(e) => setHours(e.target.value)}
+                      variant="outlined"
+                    />
+                    {formik.touched.hours && formik.errors.hours ? (
+                      <p style={{ color: "red" }}>{formik.errors.hours}</p>
+                    ) : null}
+                  </Stack>
+                  {formik.touched.month && formik.errors.month ? (
+                    <p style={{ color: "red" }}>{formik.errors.month}</p>
+                  ) : null}
+                </FormControl>
+              </Grid>
+              <Grid item xs={3}>
+                <Stack spacing={1} marginBottom={2}>
+                  <FormControl sx={{ m: 1, maxWidth: 220 }}>
+                    <LocalizationProvider dateAdapter={AdapterDateFns}>
+                      <DatePicker
+                        sx={{ height: "30px" }}
+                        width="100"
+                        label="Start Date"
+                        value={formik.values.date}
+                        onChange={(value) =>
+                          formik.handleChange({
+                            target: { name: "date", value: value },
+                          })
+                        }
+                        format="YYYY-MM-DD"
+                        renderInput={(params) => <TextField {...params} />}
+                      />
+                    </LocalizationProvider>
+                    {formik.touched.date && formik.errors.date ? (
+                      <p style={{ color: "red" }}>{formik.errors.date}</p>
+                    ) : null}
+                  </FormControl>
+                </Stack>
+              </Grid>
+              <Grid item xs={3}>
+                <Stack spacing={1} marginBottom={2}>
+                  <FormControl sx={{ m: 1, maxWidth: 220 }}>
+                    <LocalizationProvider dateAdapter={AdapterDateFns}>
+                      <DatePicker
+                        sx={{ height: "30px" }}
+                        label="End Date"
+                        value={formik.values.enddate}
+                        onChange={(value) =>
+                          formik.handleChange({
+                            target: { name: "enddate", value: value },
+                          })
+                        }
+                        format="YYYY-MM-DD"
+                        renderInput={(params) => <TextField {...params} />}
+                      />
+                    </LocalizationProvider>
+                    {formik.touched.enddate && formik.errors.enddate ? (
+                      <p style={{ color: "red" }}>{formik.errors.enddate}</p>
+                    ) : null}
+                  </FormControl>
+                </Stack>
+              </Grid>
+            </Grid>
           </Box>
         </DialogContent>
         <DialogActions>
