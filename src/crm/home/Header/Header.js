@@ -367,7 +367,7 @@ function Header({ logout, isAuthenticated, user }) {
 
 
 
-    <AppBar position="fixed" sx={{ backgroundColor: '#f5f5f5' }}>
+    <AppBar position="static" sx={{ backgroundColor: '#f5f5f5' }}>
       <Toolbar disableGutters>
         <Typography
           sx={{
@@ -381,7 +381,7 @@ function Header({ logout, isAuthenticated, user }) {
             textDecoration: "none",
           }}
         >
- 
+
           <img
             src={logo1}
             onClick={() => navigate("/")}
@@ -550,8 +550,9 @@ function Header({ logout, isAuthenticated, user }) {
           variant="h5"
           noWrap
           component="a"
+          href=""
           sx={{
-            mr: 40,
+            mr: 10,
             display: { xs: "flex", md: "none" },
             flexGrow: 1,
             fontFamily: "monospace",
@@ -578,34 +579,40 @@ function Header({ logout, isAuthenticated, user }) {
               <Avatar alt="Remy Sharp" src={userAvatar} />
             </IconButton>
           </Tooltip>
-
-
-          <Menu sx={{ mt: "45px" }} id="menu-appbar" anchorEl={anchorElUser} anchorOrigin={{ vertical: "top", horizontal: "right", }}
+          <Menu
+            sx={{ mt: "45px" }}
+            id="menu-appbar"
+            anchorEl={anchorElUser}
+            anchorOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
             keepMounted
-            transformOrigin={{ vertical: "top", horizontal: "right" }}
+            transformOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
             open={Boolean(anchorElUser)}
-            onClose={handleCloseUserMenu}>
-
+            onClose={handleCloseUserMenu}
+          >
             {lg.map((setting) => (
-
               <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                <a style={{ textDecoration: "none", color: "black" }}
-                  onClick={() => navigate(`${setting.link}`)}>
-
+                <a
+                  style={{ textDecoration: "none", color: "black" }}
+                  onClick={() => navigate(`${setting.link}`)}
+                >
                   <Typography textAlign="center">{setting.name}</Typography>
-
                 </a>
+                <br />
               </MenuItem>
-
             ))}
-            <a style={{ position: "relative", left: "20px", cursor: "pointer" }} onClick={log}><Typography>Logout</Typography></a>
-
+            <a
+              style={{ position: "relative", left: "20px", cursor: "pointer" }}
+              onClick={log}
+            >
+              <Typography>Logout</Typography>
+            </a>
           </Menu>
-
-
-
-
-
         </Box>
       </Toolbar>
     </AppBar >
