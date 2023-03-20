@@ -121,7 +121,7 @@ function Header({ logout, isAuthenticated, user }) {
       </div>
       <SwipeableTextMobileStepper />
 
-      <div class="containers" style={{ position: "relative", left: "360px", top: "20px", opacity: 1 }}>
+      {/* <div class="containers" style={{ position: "relative", left: "360px", top: "20px", opacity: 1 }}>
         <div class="box box2" style={{ backgroundImage: `url(${electronics})` }}>
           <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Welcome to Smart Enovations</b></p>
           <p style={{ color: "white", position: "relative", top: "60px", left: "60px", fontSize: "20px" }}><b> Smart Enovations is an ISO 9001:2015 certified engineering solutions and services organisation working in the <br />
@@ -130,7 +130,7 @@ function Header({ logout, isAuthenticated, user }) {
             high tech applications. </b></p>
 
         </div>
-      </div>
+      </div> */}
       <br /><br />
       <h2
         style={{

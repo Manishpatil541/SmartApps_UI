@@ -17,13 +17,6 @@ import { useState } from "react";
 import Button from "@mui/material/Button";
 import HRService from "./consolidatedservice";
 import moment from "moment";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
 import { connect } from "react-redux";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -34,8 +27,6 @@ import Holiday from "../../lmt/holidays/holiday";
 import classes from "../../lmt/home/Home.module.css";
 import { DataGrid, GridToolbar, GridToolbarContainer, GridToolbarFilterButton } from "@mui/x-data-grid";
 import { ToastContext } from "../../providers/ToastProvider";
-import Alert from "@mui/material/Alert";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import FormGroup from "@mui/material/FormGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Checkbox from "@mui/material/Checkbox";
@@ -408,11 +399,11 @@ function CustomToolbars()
               {formik.touched.location && formik.errors.location ? <p style={{ color: "red" }}>
                 {formik.errors.location}</p> : null}<br />
 
-              <FormGroup>
+              {/* <FormGroup>
                 <FormControlLabel control={<Checkbox onClick={handleChange1} />}
                   label="Select to view clients" sx={{ color: 'black', position: 'relative', top: '20px' }} />
-              </FormGroup>
-              {checked &&
+              </FormGroup> */}
+              {/* {checked &&
                 <Box sx={{
                   maxWidth: 200,
                   '& legend': { display: 'none' }, '& fieldset': { top: 0 }
@@ -427,7 +418,7 @@ function CustomToolbars()
                       <MenuItem value={30}>Triveni Turbines</MenuItem>
                     </Select>
                   </FormControl>
-                </Box>}
+                </Box>} */}
 
               <div>
                 <Grid
