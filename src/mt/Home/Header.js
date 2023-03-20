@@ -140,7 +140,7 @@ function ResponsiveAppBar({ user, logout }) {
             textDecoration: "none",
           }}
         >
-          <img style={{ cursor: 'pointer' }}
+          <img style={{cursor:'pointer'}}
             src={logo1}
             onClick={() => navigate("/")}
             height="30"
