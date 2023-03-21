@@ -38,6 +38,8 @@ function Header({ logout, isAuthenticated, user }) {
   const [anchorEl1, setAnchorEl1] = useState(null);
   const [anchorElPO, setAnchorElPO] = useState(null);
   const [anchorElReport, setAnchorElReport] = useState(null);
+  const [showNotification, setShowNotification] = useState(false);
+  const [showEventNotes, setShowEventNotes] = useState(false);
 
 
   const handleOpenNavMenu = (event) => {
@@ -154,220 +156,10 @@ function Header({ logout, isAuthenticated, user }) {
   const log = () => {
     logout()
   }
-  // const navigate = useNavigate();
-  const [showNotification, setShowNotification] = useState(false);
-  const [showEventNotes, setShowEventNotes] = useState(false);
-  // const [profileImage, setProfileImage] = useState(null);
-  // const [term, setTerm] = useState("");
-
-  // useEffect(() => {
-  //   if (user) {
-  //     axios
-  //       .get(`/api/profile/${user.id}/`)
-  //       .then((res) => setProfileImage(res.data.avatar))
-  //       .catch((err) => console.error(err));
-  //   }
-  // }, [user]);
-
-  // const items = isAuthenticated
-  //   ? [
-  //       {
-  //         // label: "Home",
-  //         icon: "pi pi-th-large",
-  //         items: [
-  //           {
-  //             label: "Smart_PMT",
-  //             command: () => navigate("/pmt/projecreate"),
-  //           },
-  //           {
-  //             label: "Smart_LMT",
-  //             command: () => navigate("/lmt/createLeaves"),
-  //           },
-  //           {
-  //             label: "Miscellaneous Tools",
-  //             command: () => navigate("/mt/addholiday"),
-  //           },
-  //         ],
-  //       },
-
-  //       {
-  //         label: "Customer",
-  //         items: [
-  //           {
-  //             label: "Customers",
-  //             icon: "pi pi-fw pi-user",
-  //             command: () => navigate("/crm/customer"),
-  //           },
-  //           {
-  //             label: "Additional Contact",
-  //             icon: "pi pi-fw pi-id-card",
-  //             command: () => navigate("/crm/customer/contacts"),
-  //           },
-  //         ],
-  //       },
-  //       {
-  //         label: "Event",
-  //         items: [
-  //           {
-  //             label: "Events",
-  //             icon: "pi pi-fw pi-calendar",
-  //             command: () => navigate("/crm/event"),
-  //           },
-  //           {
-  //             label: "Plan Ahead",
-  //             icon: "pi pi-fw pi-calendar-plus",
-  //             command: () => navigate("/crm/event/plan-ahead"),
-  //           },
-  //           {
-  //             label: "Calendar View",
-  //             icon: "pi pi-fw pi-calendar-times",
-  //             command: () => navigate("/crm/event/calendar"),
-  //           },
-  //         ],
-  //       },
-  //       {
-  //         label: "Inquiries",
-  //         command: () => navigate("/crm/inquiry"),
-  //       },
-  //       {
-  //         label: "Customer PO",
-  //         items: [
-  //           {
-  //             label: "PO",
-  //             icon: "pi pi-pencil",
-  //             command: () => navigate("/crm/customerpo"),
-  //           },
-  //           {
-  //             label: "Invoice",
-  //             icon: "pi pi-pencil",
-  //             command: () => navigate("/crm/invoice"),
-  //           },
-  //         ],
-  //       },
-
-  //       {
-  //         label: "Planning",
-  //         command: () => navigate("/crm/planning"),
-  //       },
-
-  //       {
-  //         label: "Report",
-  //         items: [
-  //           {
-  //             label: "Reports",
-  //             icon: "pi pi-fw pi-chart-line",
-  //             command: () => navigate("/crm/report"),
-  //           },
-  //           {
-  //             label: "Export",
-  //             icon: "pi pi-fw pi-file-excel",
-  //             command: () => navigate("/crm/report/generate"),
-  //           },
-  //         ],
-  //       },
-  //       {
-  //         template: (item, options) => {
-  //           return (
-  //             <Button
-  //               type="button"
-  //               onClick={() => setShowEventNotes(true)}
-  //               icon="pi pi-fw pi-book"
-  //               className="p-button-rounded p-button-text"
-  //               style={{ color: "white" }}
-  //               tooltipOptions={{ position: "bottom" }}
-  //               tooltip="Notes & Reminders"
-  //             />
-  //           );
-  //         },
-  //       },
-  //       {
-  //         template: (item, options) => {
-  //           return (
-  //             <Button
-  //               type="button"
-  //               onClick={() => setShowNotification((s) => !s)}
-  //               icon="pi pi-fw pi-bell"
-  //               className="p-button-rounded p-button-text"
-  //               style={{ color: "white" }}
-  //               tooltipOptions={{ position: "bottom" }}
-  //               tooltip="Notifications"
-  //             />
-  //           );
-  //         },
-  //       },
-  //       {
-  //         label: "Profile",
-
-  //         items: [
-  //           {
-  //             label: "Profile",
-  //             icon: "pi pi-user",
-  //             command: () => navigate("/user-profile/*"),
-  //           },
-  //           {
-  //             label: "Change Password",
-  //             icon: "pi pi-unlock",
-  //             command: () => navigate("/change_password"),
-  //           },
-  //           {
-  //             label: "Log Out",
-  //             icon: "pi pi-power-off",
-  //             command: () => logout("/login"),
-  //           },
-  //         ],
-  //       },
-  //     ]
-  //   : [
-  //       {
-  //         label: "Forgot Password",
-  //         command: () => navigate("/reset-password"),
-  //       },
-  //     ];
-
-  // const start = (
-  //   <>
-  //     <img
-  //       alt="logo"
-  //       src={logo}
-  //       height="40"
-  //       id="header-logo"
-  //       className="mr-2"
-  //     ></img>
-  //     <Link className="nav-bar-link" style={{ textDecoration: "none" }} to="/">
-  //       SMART CRM
-  //     </Link>
-  //   </>
-  // );
-
-  // const tempMethod = async (e) => {
-  //   if (e.key === "Enter") {
-  //     navigate(`/search?q=${term}`);
-  //     setTerm("");
-  //   }
-  // };
-
-  // const end = (
-  //   <InputText
-  //     placeholder="search"
-  //     onKeyDown={(e) => tempMethod(e)}
-  //     value={term}
-  //     onChange={(e) => setTerm(e.target.value)}
-  //     className="search-box"
-  //   />
-  // );
 
   return (
-    // <div className="nav-bar">
-    //   {/* <Menubar model={items} start={start} end={isAuthenticated && end} /> */}
-    //   <Menubar model={items} start={start} />
-    //   <NotificationPanel
-    //     show={showNotification}
-    //     onClose={() => setShowNotification(false)}
-    //   />
 
-
-
-    <AppBar position="static" sx={{ backgroundColor: '#f5f5f5' }}>
+    <AppBar position="fixed" sx={{ backgroundColor: '#f5f5f5' }}>
       <Toolbar disableGutters>
         <Typography
           sx={{
@@ -441,7 +233,7 @@ function Header({ logout, isAuthenticated, user }) {
               onClick={handleCloseNavMenu}
               sx={{ my: 2, display: "block" }}
             >
-              <a variant="h6" onClick={handleClick} style={{ color: 'black', position: "relative", right: "180px" }}>
+              <a variant="h6" onClick={handleClick} style={{ color: 'black', position: "relative", right: "10px" }}>
                 Customer
               </a>
               <Menu
@@ -461,7 +253,7 @@ function Header({ logout, isAuthenticated, user }) {
               onClick={handleCloseNavMenu}
               sx={{ my: 2, display: "block" }}
             >
-              <a variant="h6" onClick={handleClick1} style={{ color: 'black', position: "relative", right: "180px" }}>
+              <a variant="h6" onClick={handleClick1} style={{ color: 'black', position: "relative", right: "10px" }}>
                 Events
               </a>
               <Menu
@@ -482,7 +274,7 @@ function Header({ logout, isAuthenticated, user }) {
               onClick={handleCloseNavMenu}
               sx={{ my: 2, display: "block" }}
             >
-              <a variant="h6" onClick={handleClick2} style={{ color: 'black', position: "relative", right: "180px" }}>
+              <a variant="h6" onClick={handleClick2} style={{ color: 'black', position: "relative", right: "10px" }}>
                 Customer Po
               </a>
               <Menu
@@ -503,7 +295,7 @@ function Header({ logout, isAuthenticated, user }) {
               onClick={handleCloseNavMenu}
               sx={{ my: 2, display: "block" }}
             >
-              <a variant="h6" onClick={handleClick3} style={{ color: 'black', position: "relative", right: "180px" }}>
+              <a variant="h6" onClick={handleClick3} style={{ color: 'black', position: "relative", right: "10px" }}>
                 Reports
               </a>
               <Menu
@@ -520,7 +312,7 @@ function Header({ logout, isAuthenticated, user }) {
             </Button>
             {pages.map((page) => (
               <Button onClick={handleCloseNavMenu} sx={{ color: "white", display: "block" }} >
-                <a className="lmtheader" style={{ color: "black", textDecoration: "none", position: "relative", right: "170px" }} onClick={() => navigate(`${page.link}`)}>  {page.name}</a>
+                <a className="lmtheader" style={{ color: "black", textDecoration: "none", position: "relative", right: "10px" }} onClick={() => navigate(`${page.link}`)}>  {page.name}</a>
               </Button>
 
             ))}
@@ -531,7 +323,7 @@ function Header({ logout, isAuthenticated, user }) {
             <Tooltip title="Notes & Reminders">
               <SpeakerNotesIcon
                 onClick={() => setShowEventNotes(true)}
-                style={{ color: " black", cursor: "pointer", position: "relative", right: "150px" }}
+                style={{ color: " black", cursor: "pointer", position: "relative", left: "10px" }}
               />
             </Tooltip>
             <NotificationPanel
@@ -541,7 +333,7 @@ function Header({ logout, isAuthenticated, user }) {
             <Tooltip title="Notifications">
               <NotificationsIcon
                 onClick={() => setShowNotification((s) => !s)}
-                style={{ color: "black", cursor: "pointer", position: "relative", right: "120px" }}
+                style={{ color: "black", cursor: "pointer", position: "relative", left: "40px " }}
               />
             </Tooltip>
           </>) : ''}
@@ -550,7 +342,6 @@ function Header({ logout, isAuthenticated, user }) {
           variant="h5"
           noWrap
           component="a"
-          href=""
           sx={{
             mr: 10,
             display: { xs: "flex", md: "none" },

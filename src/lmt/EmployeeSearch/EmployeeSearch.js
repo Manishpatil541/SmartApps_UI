@@ -47,7 +47,7 @@ function EmpolyeeSearch() {
           disablePortal
           options={names}
           onChange={(event, value) => setSearchField(value)}
-          sx={{ width: 300, position: "relative", top: "20px" }}
+          sx={{ width: 300, position: "relative", top: "100px" }}
           renderInput={(params) => (
             <TextField
               autoFocus={true}
@@ -75,7 +75,7 @@ function EmpolyeeSearch() {
                           style={{ marginLeft: "200px", textAlign: "center" }}
                         >
                           {re.emp_id}
-                        </span>{" "}
+                        </span>
                       </p>
                       <p style={{ display: "block" }}>
                         Name{" "}
@@ -84,7 +84,7 @@ function EmpolyeeSearch() {
                           style={{ marginLeft: "240px", textAlign: "center" }}
                         >
                           {re.username}
-                        </span>{" "}
+                        </span>
                       </p>
                       <p style={{ display: "block", whiteSpace: "nowrap" }}>
                         Blood Group
@@ -93,17 +93,17 @@ function EmpolyeeSearch() {
                           style={{ marginLeft: "200px", textAlign: "center" }}
                         >
                           {re.blood_group}
-                        </span>{" "}
+                        </span>
                       </p>
                       <p style={{ display: "block", whiteSpace: "nowrap" }}>
-                        {" "}
+
                         Reporting Manager
                         <span
                           className={classes.content}
                           style={{ marginLeft: "150px", textAlign: "center" }}
                         >
                           {re.reports_to_name}
-                        </span>{" "}
+                        </span>
                       </p>
                       <p style={{ display: "block", whiteSpace: "nowrap" }}>
                         Location
@@ -112,26 +112,26 @@ function EmpolyeeSearch() {
                           style={{ marginLeft: "230px", textAlign: "center" }}
                         >
                           {"India"}
-                        </span>{" "}
+                        </span>
                       </p>
                       <p style={{ display: "block", whiteSpace: "nowrap" }}>
-                          Email
+                        Email
                         <span
                           className={classes.content}
                           style={{ marginLeft: "170px", textAlign: "center" }}
                         >
                           {re.email}
-                        </span>{" "}
+                        </span>
                       </p>
                       <p style={{ display: "block", whiteSpace: "nowrap" }}>
-                        Contact No{" "}
+                        Contact No
                         <span
                           className={classes.content}
                           style={{ marginLeft: "200px", textAlign: "center" }}
                         >
                           {re.mobile_phone}
-                        </span>{" "}
-                      </p>{" "}
+                        </span>
+                      </p>
                     </>
                   )}
                   <img
@@ -151,7 +151,7 @@ function EmpolyeeSearch() {
           </div>
         )}
       </Grid>
-      
+
     </>
   );
 }

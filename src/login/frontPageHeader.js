@@ -19,26 +19,37 @@ import Typography from "@mui/material/Typography";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Images from "./carousel";
-import { Box, Card } from "@mui/material";
+import { Alert, Box, Card } from "@mui/material";
 import Paper from '@mui/material/Paper';
 import Avatar from '@mui/material/Avatar';
 import NewHeader from "./NewHeader";
 import Navbar from "./NewHeader";
+import LeaveService from "../lmt/leaves/leaveservice";
 
 const policyservice = new PolicyService();
 const FrontpageServicess = new FrontpageService();
-
+const leaveService = new LeaveService();
 function Header({ logout, isAuthenticated, user }) {
   const navigate = useNavigate();
   const [birthdaydate, setBirthdayDate] = useState([]);
   const [anniversary, setAnniversary] = useState([]);
   const [newJoinee, setNewJoinee] = useState([]);
-
+  const [mleavedetails, setMLeavedetails] = useState([]);
+  const [profileDetails, setProfileDetails] = useState([]);
 
   useEffect(() => {
     FrontpageServicess.getAnniversary("/api/anniversary/")
       .then((res) => setAnniversary(res))
       .catch((err) => console.log(err));
+  }, []);
+
+
+  useEffect(() => {
+    user &&
+      leaveService
+        .getProfileDetails(`api/profile/`)
+        .then((res) => setProfileDetails(res))
+        .catch((err) => console.error(err));
   }, []);
 
   function getList() {
@@ -62,6 +73,25 @@ function Header({ logout, isAuthenticated, user }) {
     getNewJoinee();
   }, []);
 
+  const a = profileDetails.filter((d) => d.username);
+  const id = a.map((d) => {
+    return d.id;
+  });
+  function getList() {
+    user &&
+      leaveService
+        .getmanagerleaves(
+          `api/leave_application/leave-history/?&employee_name=${id}`
+        )
+        .then((res) => setMLeavedetails(res))
+        .catch((err) => console.error(err));
+
+
+  }
+  useEffect(() => {
+    getList();
+  }, []);
+
   let dates = new Date()
   dates = dates.getFullYear();
 
@@ -72,8 +102,24 @@ function Header({ logout, isAuthenticated, user }) {
 
   let userRole = user ? user.role : "";
   let userAvatar = user ? user.avatar : "";
+  let count = 0;
+  // const total = mleavedetails.map((d) => {
+  //   if (d.leave_status === "Requested") {
+  //     count++;
+  //   }
+  // })
 
+ 
+  
 
+//  useEffect(()=>{
+//   mleavedetails.map((d) => {
+//     if (d.leave_status === "Requested") {
+//       count++;
+//     }
+//   })
+//  },[ ])
+  console.log(count, 'adfd')
   return (
     <>
       <Navbar />
@@ -362,6 +408,10 @@ function Header({ logout, isAuthenticated, user }) {
         <Images />
       </Grid>
 
+      {/* {userRole === "HR Admin" || userRole === "Admin" || userRole === "CEO"  ||userRole === "Program Manager" || userRole === "Technical Manager" ?
+         count >= 1 && <Alert severity="error" sx={{ width: "400px", fontSize: "18px" }}>{` Number of Leaves requested pending ${count}`}
+        </Alert>
+       :""} */}
       <div style={{ backgroundColor: "rgb(3,76,140)", marginTop: "8px", padding: "1px" }}>
         <p style={{ textAlign: "center" }}>Designed and Developed by  <span style={{ color: "orange" }}>Smart Enovations </span> | © {dates}</p>
       </div>

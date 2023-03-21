@@ -233,16 +233,16 @@ function AsignRoles() {
                         input={<OutlinedInput label="Project Name" />}
                         MenuProps={MenuProps}
                       >
-                        {/* {roleOptions &&
+                        {roleOptions &&
                           roleOptions.project_name.choices.map((name) => (
                             <MenuItem key={name.value} value={name.value}>
                               {name.display_name}
                             </MenuItem>
-                          ))} */}
+                          ))}
                       </Select>
                     </FormControl>
                     {formik.touched.project_name &&
-                    formik.errors.project_name ? (
+                      formik.errors.project_name ? (
                       <p style={{ color: "red" }}>
                         {formik.errors.project_name}
                       </p>
@@ -267,7 +267,7 @@ function AsignRoles() {
                       variant="outlined"
                     />
                     {formik.touched.working_location &&
-                    formik.errors.working_location ? (
+                      formik.errors.working_location ? (
                       <p style={{ color: "red" }}>
                         {formik.errors.working_location}
                       </p>
@@ -293,7 +293,8 @@ function AsignRoles() {
                         input={<OutlinedInput label="Select Employee" />}
                         MenuProps={MenuProps}
                       >
-                        {/* {options.user.choices.map((name) => (
+
+                        {/* {options && options.user.choices.map((name) => (
                           <MenuItem key={name.value} value={name.value}>
                             {name.display_name}
                           </MenuItem>
@@ -355,12 +356,12 @@ function AsignRoles() {
                         input={<OutlinedInput label="Select Role" />}
                         MenuProps={MenuProps}
                       >
-                        {/* {roleOptions &&
+                        {roleOptions &&
                           roleOptions.role.choices.map((name) => (
                             <MenuItem key={name.value} value={name.value}>
                               {name.display_name}
                             </MenuItem>
-                          ))} */}
+                          ))}
                       </Select>
                     </FormControl>
                     {formik.touched.role && formik.errors.role ? (
@@ -493,7 +494,7 @@ function AsignRoles() {
         </Dialog>
       </div>
 
-      <TableContainer sx={{ padding: "50px" }} component={Paper} style={{position:"relative",top:"120px"}}>
+      <TableContainer sx={{ padding: "50px" }} component={Paper} style={{ position: "relative", top: "120px" }}>
         <Table>
           <TableHead>
             <TableRow

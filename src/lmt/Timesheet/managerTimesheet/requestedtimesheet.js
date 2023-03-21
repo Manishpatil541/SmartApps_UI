@@ -33,6 +33,8 @@ function Requestedtimesheet({ user }) {
   const [_, setIsTrue] = React.useState(false);
   const toast = useContext(ToastContext);
   const [filteredDt, setFilteredDt] = useState([]);
+  const [visible, setVisible] = useState(false);
+
 
   useEffect(() => {
     let filteredData = timeSheetData.filter(
@@ -45,6 +47,7 @@ function Requestedtimesheet({ user }) {
   //   (data) => data.approval_status === status
   // );
 
+  console.log(filteredDt, 'filteredDt')
   const handleChangeCheck = (e) => {
     const { name, checked } = e.target;
 
@@ -69,6 +72,10 @@ function Requestedtimesheet({ user }) {
   //   setChecked([event.target.checked ]);
   // };
 
+
+  let dt = filteredDt.filter((value) => value.week_startd_date === visible);
+
+  console.log(dt, 'dtttt')
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -126,7 +133,7 @@ function Requestedtimesheet({ user }) {
 
   const handleSubmit = () => {
     let dt = filteredDt.filter((d) => d.isChecked == true);
-    
+
     dt.map((data, index) => {
       data = {
         ...data,
@@ -375,14 +382,7 @@ function Requestedtimesheet({ user }) {
                           maxWidth: "100%",
                         }}
                       >
-                        <TextField
-                          size="small"
-                          value={data.employee_id}
-                          sx={{
-                            "& legend": { display: "none" },
-                            "& fieldset": { top: 0 },
-                          }}
-                        />
+                        <Button variant="contained" onClick={() => setVisible(data.week_startd_date)}> {data.employee_id}</Button>
                       </Box>
                     </TableCell>
                     <TableCell align="left"> {data.employee_name}</TableCell>
@@ -437,7 +437,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -509,7 +509,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -581,7 +581,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -653,7 +653,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -797,7 +797,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -864,7 +864,7 @@ function Requestedtimesheet({ user }) {
                             backgroundColor: "#bdbdbd",
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -909,6 +909,118 @@ function Requestedtimesheet({ user }) {
               </TableBody>
             </Table>
           </TableContainer>
+          {
+            visible &&
+            <TableContainer sx={{ marginTop: "10px" }} component={Paper}>
+              <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
+                  <TableRow style={{ backgroundColor: "#4db6ac" }}>
+                    <TableCell align="center"
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Date
+                    </TableCell>
+                    <TableCell align="center"
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Day
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Project
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Project Code
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Part No
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Activities
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Est.Hours
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Start Date
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      End  Date
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      status
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Daily Hours
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Comments
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
+                    >
+                      Action
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  <TableBody>
+                    {dt.map((data, index) => (
+                      <TableRow
+                        key={index}
+                      >
+
+                        {data.timesheet_data.map((d) => {
+
+                          const weekday = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+                          const d1 = new Date(d.entry_date);
+                          let day = weekday[d1.getDay()];
+                          return (<>
+                            <TableRow
+                              key={index}
+                            >
+                              <TableCell align="center"> {d.entry_date}</TableCell>
+                              <TableCell align="center"> {day}</TableCell>
+                              {/*<TableCell align="center"> {data.project_id_name}</TableCell>
+                            <TableCell align="center"> No field</TableCell>
+                            <TableCell align="center"> {data.activity_name}</TableCell>
+                            <TableCell align="center"> {data.estimated_hour}</TableCell>
+                            <TableCell align="center"> {data.startdate}</TableCell>
+                            <TableCell align="center"> {data.enddate}</TableCell>
+                            <TableCell align="center"> {data.status}</TableCell>
+                            <TableCell align="center"> {d.entry_hour}</TableCell>
+                            <TableCell align="center"> {d.entry_description}</TableCell>
+                            <TableCell align="center"> Action</TableCell> */}
+                            </TableRow> </>)
+
+                        })}
+                      </TableRow>
+                    ))}
+                  </TableBody>
+
+
+                </TableBody>
+              </Table>
+            </TableContainer>}
 
           <div
             style={{

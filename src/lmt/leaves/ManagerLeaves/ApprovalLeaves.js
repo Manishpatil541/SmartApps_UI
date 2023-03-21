@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import { TextField, Box, Button, InputLabel, Chip, Grid } from "@mui/material";
+import { TextField, Box, Button, InputLabel, Chip, Grid, Tooltip, Alert } from "@mui/material";
 import LeaveService from "../leaveservice";
 import { ToastContext } from "../../../providers/ToastProvider";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
@@ -12,6 +12,7 @@ import { DesktopDatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import moment from "moment";
 import CircularProgress from '@mui/material/CircularProgress';
+import NotificationsIcon from '@mui/icons-material/Notifications';
 
 const initialValues = {
   leaveType: "",
@@ -31,6 +32,7 @@ function Approvalleave({ user }) {
   const [profileDetails, setProfileDetails] = useState([]);
   const [formValues, setFormValues] = useState(initialValues);
   const [loading, setLoading] = useState(true);
+
   let leavess;
 
   const [options, setOptions] = useState({
@@ -60,7 +62,15 @@ function Approvalleave({ user }) {
     toDateConvert = "";
   }
 
-
+ 
+  let count = 0;
+  const total = mleavedetails.map((d) => {
+    if (d.leave_status === "Requested") {
+      count++;
+    }
+  })
+ 
+ 
   function getList() {
     if (user.role === "HR Admin" || user.role === "CEO") {
       user &&
@@ -71,7 +81,7 @@ function Approvalleave({ user }) {
           .then((res) => setMLeavedetails(res))
           .catch((err) => console.error(err));
     }
-    else {
+    else if(user.role === "Technical Manager" ) {
       user &&
         leaveService
           .getmanagerleaves(
@@ -408,10 +418,13 @@ function Approvalleave({ user }) {
     },
 
   ];
-
+ 
   return (
-    <div>
+    <div style={{ position: "relative", top: "40px" }}>
 
+      {count >=1  && <Alert severity="error"   sx={{width:"400px",fontSize:"18px"}}>{` Number of Leaves requested pending ${count}`}
+      </Alert>
+      }
       <Grid container direction="row" justifyContent="center" alignItems="center" >
         <Grid item xs={6} xl={1.5}>
           <FormControl sx={{ m: 0.5, minWidth: 170, }}   >
@@ -439,7 +452,7 @@ function Approvalleave({ user }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} xl={2}>
-          <FormControl sx={{ mt: 1,   minWidth: 170 }}>
+          <FormControl sx={{ mt: 1, minWidth: 170 }}>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <DesktopDatePicker
                 sx={{ fullWidth: true }}

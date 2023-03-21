@@ -122,7 +122,7 @@ function HeaderLMT({ user, logout }) {
     logout();
   };
   return (
-    <AppBar position="static" sx={{ backgroundColor: "#f5f5f5" }}>
+    <AppBar position="fixed" sx={{ backgroundColor: "#f5f5f5" }}>
       <Toolbar disableGutters>
         <Typography
           variant="h6"
