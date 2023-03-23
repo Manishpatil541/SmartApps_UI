@@ -1843,14 +1843,14 @@ function TimeSheetTable({ user }) {
         <Button
           // onClick={() => handleSubmit(true)}
           onClick={() => handleSendForApproval()}
-          disabled={
-            disableSendForApproval ||
-            currDay == "Tue" ||
-            currDay == "Wed" ||
-            currDay == "Thu" ||
-            currDay == "Sat" ||
-            currDay == "Sun"
-          }
+          // disabled={
+          //   disableSendForApproval ||
+          //   currDay == "Tue" ||
+          //   currDay == "Wed" ||
+          //   currDay == "Thu" ||
+          //   currDay == "Sat" ||
+          //   currDay == "Sun"
+          // }
           sx={{ marginTop: "3%", marginLeft: "5%" }}
           variant="contained"
         >

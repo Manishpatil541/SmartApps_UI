@@ -19,6 +19,10 @@ import Button from "@mui/material/Button";
 import moment from "moment";
 import { ToastContext } from "../../../providers/ToastProvider";
 import { connect } from "react-redux";
+import { DataGrid } from "@mui/x-data-grid";
+import SaveIcon from '@mui/icons-material/Save';
+import Modal from '@mui/material/Modal';
+import { Typography } from "@mui/material";
 
 const leaveService = new LeaveService();
 
@@ -34,6 +38,11 @@ function Requestedtimesheet({ user }) {
   const toast = useContext(ToastContext);
   const [filteredDt, setFilteredDt] = useState([]);
   const [visible, setVisible] = useState(false);
+  const [hours, setHours] = useState(0);
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
 
 
   useEffect(() => {
@@ -47,7 +56,8 @@ function Requestedtimesheet({ user }) {
   //   (data) => data.approval_status === status
   // );
 
-  console.log(filteredDt, 'filteredDt')
+  // console.log(filteredDt, 'filteredDt')
+
   const handleChangeCheck = (e) => {
     const { name, checked } = e.target;
 
@@ -73,9 +83,8 @@ function Requestedtimesheet({ user }) {
   // };
 
 
-  let dt = filteredDt.filter((value) => value.week_startd_date === visible);
 
-  console.log(dt, 'dtttt')
+
   React.useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
@@ -106,7 +115,7 @@ function Requestedtimesheet({ user }) {
   };
 
   const getTimesheet = () => {
-    if (user.role === "CEO" || "HR Admin") {
+    if (user.role === "CEO" || user.role === "HR Admin") {
       user && leaveService
         .getTimesheet(
           `api/timesheet/Apply_Timesheet/`
@@ -132,6 +141,7 @@ function Requestedtimesheet({ user }) {
   };
 
   const handleSubmit = () => {
+    console.log("sdsadasdasdasd")
     let dt = filteredDt.filter((d) => d.isChecked == true);
 
     dt.map((data, index) => {
@@ -153,6 +163,29 @@ function Requestedtimesheet({ user }) {
         .final(getTimesheet())
     });
   };
+  let entry_hour, entry_date;
+
+  const handleSubmitEdit = (id) => {
+    console.log("sddaaaaaaaaaaaa", id)
+    const data = {
+      entry_hour: 1231,
+      // entry_date: entry_date
+
+    }
+
+    leaveService
+      .putTimesheetDataEdit(id, data)
+      .then((res) => {
+        toast.showSuccess("TimeSheet  data Changed Succssfully !!!!");
+        // getTimesheet();
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+
+
+  }
+
 
   const handleSubmitReject = () => {
     let dt = filteredDt.filter((d) => d.isChecked == true);
@@ -245,8 +278,159 @@ function Requestedtimesheet({ user }) {
     return "";
   };
 
-  let colour = status === "Requested" ? "green" : "red";
 
+  let colour = status === "Requested" ? "green" : "red";
+  const columns = [
+    {
+      field: "entry_date",
+      headerName: "Date",
+      headerClassName: "super-app-theme--header",
+      width: 140,
+      renderCell: (params) => {
+        entry_date = params.row.entry_date
+
+      },
+
+    },
+    {
+      field: "entry_day",
+      headerName: "Day",
+      headerClassName: "super-app-theme--header",
+      width: 140,
+    },
+    {
+      field: "project_name",
+      headerName: "Project Name",
+      headerClassName: "super-app-theme--header",
+      width: 170,
+
+
+    },
+
+    {
+      field: "project_code_assign_id",
+      headerClassName: "super-app-theme--header",
+      headerName: "Project Code",
+      width: 180,
+
+
+    },
+    {
+      field: "project_part_id",
+      headerName: "Part No",
+      headerClassName: "super-app-theme--header",
+      width: 120,
+    },
+    {
+      field: "activity",
+      headerName: "Activity",
+      headerClassName: "super-app-theme--header",
+      width: 150,
+
+
+    },
+
+
+    {
+      field: "estimated_hour",
+      headerName: "Est.hours",
+      headerClassName: "super-app-theme--header",
+      width: 100,
+    },
+
+    {
+      field: "week_startd_date",
+      headerName: "Start Date",
+      headerClassName: "super-app-theme--header",
+      width: 100,
+
+
+    },
+    {
+      field: "week_end_date",
+      headerName: "End Date",
+      headerClassName: "super-app-theme--header",
+      width: 100,
+
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      headerClassName: "super-app-theme--header",
+      width: 100,
+    },
+    {
+      field: "entry_hour",
+      headerName: "Daily Hours",
+      headerClassName: "super-app-theme--header",
+      width: 144,
+      editable: true,
+      renderCell: (params) => {
+        entry_hour = params.row.entry_hour
+        // hours = params.row.entry_hour
+        console.log(hours, 'hhhhhhhhhhhhh')
+        if (params) {
+          return <TextField value={entry_hour} onChange={(e) => setHours(e.target.value)} />
+        }
+      },
+    },
+    {
+      field: "entry_description",
+      headerName: "Comments",
+      headerClassName: "super-app-theme--header",
+      width: 200,
+    },
+    {
+      field: "Action",
+      headerName: "Action",
+      headerClassName: "super-app-theme--header",
+      width: 200,
+
+      renderCell: (params) => {
+        const id = params.row.id
+
+        return (<>
+          <Button onClick={() => handleSubmitEdit(id)}>
+            save
+          </Button>
+
+        </>)
+
+      },
+    },
+
+
+  ];
+  const getDay = (dt) => {
+    let date = new Date(dt);
+    let day = date.toLocaleString("en-us", { weekday: "long" });
+    return day;
+  };
+
+
+
+  let rows = [];
+
+  filteredDt.forEach((d) => {
+    d.timesheet_data.forEach((dayData) => {
+      if (d.week_startd_date === visible) {
+        rows.push({
+          id: dayData.id,
+          project_id: d.project_id,
+          project_name: d.project_id_name,
+          employee_name: d.employee_name,
+          project_code_assign_id: d.project_code_assign_id_name,
+          entry_date: dayData.entry_date,
+          entry_day: getDay(dayData.entry_date),
+          entry_hour: dayData.entry_hour,
+          activity: d.activity_name,
+          project_part_id: d.project_part_id_name,
+          entry_description: dayData.entry_description,
+          employee_id: d.id
+        });
+      }
+    });
+  });
   return (
     <div>
       <Box sx={{ minWidth: 120 }}>
@@ -910,117 +1094,38 @@ function Requestedtimesheet({ user }) {
             </Table>
           </TableContainer>
           {
-            visible &&
-            <TableContainer sx={{ marginTop: "10px" }} component={Paper}>
-              <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
-                  <TableRow style={{ backgroundColor: "#4db6ac" }}>
-                    <TableCell align="center"
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Date
-                    </TableCell>
-                    <TableCell align="center"
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Day
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Project
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Project Code
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Part No
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Activities
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Est.Hours
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Start Date
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      End  Date
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      status
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Daily Hours
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Comments
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: "600", color: "black", fontSize: "16px" }}
-                    >
-                      Action
-                    </TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  <TableBody>
-                    {dt.map((data, index) => (
-                      <TableRow
-                        key={index}
-                      >
+            visible && (<>
+              <Button onClick={handleOpen}>Open modal</Button>
+              <Modal
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="modal-modal-title"
+                aria-describedby="modal-modal-description"
 
-                        {data.timesheet_data.map((d) => {
+              >
+                <Box
+                  sx={{
+                    height: 450,
+                    width: "100%",
+                    "& .super-app-theme--header": {
+                      backgroundColor: "#20ad96",
+                    },
+                    position: "relative",
+                    top: "40px"
+                  }}
+                >
+                  <DataGrid
+                    columns={columns}
+                    rows={rows}
 
-                          const weekday = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-                          const d1 = new Date(d.entry_date);
-                          let day = weekday[d1.getDay()];
-                          return (<>
-                            <TableRow
-                              key={index}
-                            >
-                              <TableCell align="center"> {d.entry_date}</TableCell>
-                              <TableCell align="center"> {day}</TableCell>
-                              {/*<TableCell align="center"> {data.project_id_name}</TableCell>
-                            <TableCell align="center"> No field</TableCell>
-                            <TableCell align="center"> {data.activity_name}</TableCell>
-                            <TableCell align="center"> {data.estimated_hour}</TableCell>
-                            <TableCell align="center"> {data.startdate}</TableCell>
-                            <TableCell align="center"> {data.enddate}</TableCell>
-                            <TableCell align="center"> {data.status}</TableCell>
-                            <TableCell align="center"> {d.entry_hour}</TableCell>
-                            <TableCell align="center"> {d.entry_description}</TableCell>
-                            <TableCell align="center"> Action</TableCell> */}
-                            </TableRow> </>)
+                  />
 
-                        })}
-                      </TableRow>
-                    ))}
-                  </TableBody>
+                </Box>
 
+              </Modal>
 
-                </TableBody>
-              </Table>
-            </TableContainer>}
+            </>)
+          }
 
           <div
             style={{
@@ -1058,10 +1163,13 @@ function Requestedtimesheet({ user }) {
               Reject Selected
             </Button>
           </div>
+          {/* <TextField  value={entry_hour} onChange={(e)=>setHours(e.target.value)}/> */}
+
 
         </div>
-      )}
-    </div>
+      )
+      }
+    </div >
   );
 }
 

@@ -25,7 +25,15 @@ export default class LeaveService {
 
     putTimesheetData = (id, data) => {
       return axios
-        .put(`api/timesheet/Apply_Timesheet/${id}/`, data)
+        .patch(`api/timesheet/Apply_Timesheet/${id}/`, data)
+        .then((res) => {
+          return res.data;
+        });
+    };
+    
+    putTimesheetDataEdit = (id, data) => {
+      return axios
+        .patch(`/api/timesheet/TimesheetData/${id}/`, data)
         .then((res) => {
           return res.data;
         });
