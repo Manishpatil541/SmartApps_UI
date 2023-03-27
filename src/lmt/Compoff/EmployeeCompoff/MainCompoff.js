@@ -44,7 +44,7 @@ export default function ManiCompoff() {
     };
   }
   return (
-    <Box sx={{ width: "100%", position: "relative", top: "00px" }}>
+    <Box sx={{ width: "100%", position: "relative", top: "80px" }}>
       <Box
         sx={{ borderBottom: 1, borderColor: "divider" }}
         style={{

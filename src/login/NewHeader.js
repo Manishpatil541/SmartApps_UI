@@ -150,9 +150,10 @@ function Navbar({ user, logout }) {
                 <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }} >
 
                     {pages.map((page) => (
-                        <Button onClick={handleCloseNavMenu} sx={{ my: 2, color: "white", display: "block" }} id="myAnchor" >
+                        <Button onClick={handleCloseNavMenu} sx={{ my: 2, color: "white", display: "block" }}   >
 
-                            <a style={{ color: "black", textDecoration: "none" }} onClick={() => navigate(`${page.link}`)}>{page.name} </a>
+                            <a style={{ color: "black", textDecoration: "none",position:"relative",left:"80px" }} onClick={() => navigate(`${page.link}`)}>{page.name} </a>
+
                         </Button>
                     ))}
                 </Box>

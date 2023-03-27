@@ -132,8 +132,7 @@ function Fullday({ refresh, user }) {
   const available = leave.map((data) => {
     return data.available_leaves;
   });
-
-
+ 
   const newDate = moment(formik.values.fromDate).format("YYYY-MM-DD");
   const newDate1 = moment(formik.values.toDate).format("YYYY-MM-DD");
 

@@ -218,7 +218,7 @@ function Swipe({ user }) {
       <Grid
         container
         
-        style={{ position: "relative", top: "10px" }}
+        style={{ position: "relative", top: "90px" }}
         direction="row"
         justifyContent="center"
         alignItems="center"
@@ -298,7 +298,7 @@ function Swipe({ user }) {
             height: 540,
             width: "90%",
             position: "relative",
-            top: "60px",
+            top: "140px",
             "& .super-app-theme--header": {
               backgroundColor: "#20ad96",
             },

@@ -20,20 +20,26 @@ import moment from "moment";
 import { ToastContext } from "../../../providers/ToastProvider";
 import { connect } from "react-redux";
 
+import CustomizedDialogs from "./TimeSheetDialogue";
+
 const leaveService = new LeaveService();
 
 function Requestedtimesheet({ user }) {
-  const [selectedData, setData] = React.useState([]);
-  const [Leavedetails, setLeaveDetails] = React.useState([]);
-  const [compoffdetails, setCompoffDetails] = React.useState([]);
-  const [holidaysData, setHolidaysData] = React.useState([]);
-  const [timeSheetData, setTimeSheetData] = React.useState([]);
+  const [Leavedetails, setLeaveDetails] = useState([]);
+  const [compoffdetails, setCompoffDetails] = useState([]);
+  const [holidaysData, setHolidaysData] = useState([]);
+  const [timeSheetData, setTimeSheetData] = useState([]);
   const [managerComment, setManagerComment] = useState([]);
-  const [status, setStatus] = React.useState(null);
-  const [_, setIsTrue] = React.useState(false);
+  const [status, setStatus] = useState(null);
+  const [_, setIsTrue] = useState(false);
   const toast = useContext(ToastContext);
   const [filteredDt, setFilteredDt] = useState([]);
   const [weeks, setWeeks] = useState("");
+  const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
 
 
   useEffect(() => {
@@ -46,6 +52,8 @@ function Requestedtimesheet({ user }) {
   // let filteredData = timeSheetData.filter(
   //   (data) => data.approval_status === status
   // );
+
+
 
   const handleChangeCheck = (e) => {
     const { name, checked } = e.target;
@@ -64,16 +72,16 @@ function Requestedtimesheet({ user }) {
       setFilteredDt(tempUser);
     }
   };
-   
 
-  React.useEffect(() => {
+
+  useEffect(() => {
     leaveService
       .getLeaveDetails("api/leave_application/leave-history/")
       .then((res) => setLeaveDetails(res))
       .catch((err) => console.error(err));
   }, []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     getHoliday();
   }, []);
 
@@ -84,7 +92,7 @@ function Requestedtimesheet({ user }) {
       .catch((err) => console.error(err));
   };
 
-  React.useEffect(() => {
+   useEffect(() => {
     leaveService
       .getCompoffavaliedlDetails()
       .then((res) => setCompoffDetails(res))
@@ -126,7 +134,7 @@ function Requestedtimesheet({ user }) {
     }
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     getTimesheet();
   }, []);
 
@@ -136,8 +144,9 @@ function Requestedtimesheet({ user }) {
   };
 
   const handleSubmit = () => {
-    let dt = filteredDt.filter((d) => d.isChecked == true);
-    
+
+    let dt = timeSheetData.filter((d) => d.isChecked == true);
+
     dt.map((data, index) => {
       data = {
         ...data,
@@ -280,8 +289,8 @@ function Requestedtimesheet({ user }) {
     return "";
   };
 
-  let colour = status === "Requested" ? "green" : "red";
 
+  let colour = status === "Requested" ? "green" : "red";
   return (
     <div>
       <Box sx={{ minWidth: 120 }}>
@@ -417,14 +426,8 @@ function Requestedtimesheet({ user }) {
                           maxWidth: "100%",
                         }}
                       >
-                        <TextField
-                          size="small"
-                          value={data.employee_id}
-                          sx={{
-                            "& legend": { display: "none" },
-                            "& fieldset": { top: 0 },
-                          }}
-                        />
+                        {/* <SimpleDialogDemo variant="contained" onClick={() => setVisible(data.week_startd_date)} {data.employee_id} > */}
+                        <CustomizedDialogs variant="contained" data={data.employee_id} timeSheetData={filteredDt}  > </CustomizedDialogs>
                       </Box>
                     </TableCell>
                     <TableCell align="left"> {data.employee_name}</TableCell>
@@ -481,7 +484,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -566,7 +569,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -651,7 +654,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -736,7 +739,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -906,7 +909,7 @@ function Requestedtimesheet({ user }) {
                             ),
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -986,7 +989,7 @@ function Requestedtimesheet({ user }) {
                             backgroundColor: "#bdbdbd",
                           }}
                         />
-                         <TextField
+                        <TextField
                           size="small"
                           value={
                             getDataOrNull(
@@ -1044,6 +1047,15 @@ function Requestedtimesheet({ user }) {
               </TableBody>
             </Table>
           </TableContainer>
+          {
+            visible && (<>
+
+
+
+              <CustomizedDialogs />
+
+            </>)
+          }
 
           <div
             style={{
@@ -1082,9 +1094,11 @@ function Requestedtimesheet({ user }) {
             </Button>
           </div>
 
+
         </div>
-      )}
-    </div>
+      )
+      }
+    </div >
   );
 }
 
