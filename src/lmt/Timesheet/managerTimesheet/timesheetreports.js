@@ -77,6 +77,7 @@ const leaveService = new LeaveService();
       headerClassName: "super-app-theme--header",
       width: 140,
       editable: true,
+      align:"center"
     },
     {
       field: "entry_day",
@@ -84,6 +85,7 @@ const leaveService = new LeaveService();
       headerClassName: "super-app-theme--header",
       width: 140,
       editable: true,
+      align:"center"
     },
     {
       field: "project_id",
@@ -91,6 +93,7 @@ const leaveService = new LeaveService();
       headerClassName: "super-app-theme--header",
       width: 130,
       editable: true,
+      align:"center"
     },
     {
       field: "project_name",
@@ -98,6 +101,7 @@ const leaveService = new LeaveService();
       headerClassName: "super-app-theme--header",
       width: 170,
       editable: true,
+      align:"center"
     },
 
     {
@@ -106,6 +110,7 @@ const leaveService = new LeaveService();
       headerName: "Project Code",
       width: 180,
       editable: true,
+      align:"center"
     },
     {
       field: "project_part_id",
@@ -113,6 +118,7 @@ const leaveService = new LeaveService();
       headerClassName: "super-app-theme--header",
       width: 120,
       editable: true,
+      align:"center"
     },
     {
       field: "employee_name",
@@ -120,6 +126,7 @@ const leaveService = new LeaveService();
       headerClassName: "super-app-theme--header",
       width: 150,
       editable: true,
+      align:"center"
     },
     {
       field: "entry_description",
@@ -127,6 +134,7 @@ const leaveService = new LeaveService();
       headerClassName: "super-app-theme--header",
       width: 200,
       editable: true,
+      align:"center"
     },
     {
       field: "activity",
@@ -134,16 +142,15 @@ const leaveService = new LeaveService();
       headerClassName: "super-app-theme--header",
       width: 150,
       editable: true,
+      align:"center"
     },
     {
-      field: "entry_hour",
+      field: "manager_entry_hour",
       headerName: "Entry Hours",
       headerClassName: "super-app-theme--header",
       width: 130,
       editable: true,
-      renderCell: (params) => {
-        
-      },
+      align:"center"
     },
   ];
 
@@ -180,6 +187,7 @@ const leaveService = new LeaveService();
         entry_date: dayData.entry_date,
         entry_day: getDay(dayData.entry_date),
         entry_hour: dayData.entry_hour,
+        manager_entry_hour: dayData.manager_entry_hour,
         activity: d.activity_name,
         project_part_id: d.project_part_id_name,
         entry_description: dayData.entry_description,

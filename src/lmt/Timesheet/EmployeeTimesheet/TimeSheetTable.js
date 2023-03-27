@@ -144,7 +144,7 @@ function TimeSheetTable({ user }) {
   let sundayDte = moment(sundayDt).format("YYYY-MM-DDT00:00:00.000Z");
   let mondayDte1 = moment(mondayDt).format("YYYY-MM-DD");
   let sundayDt1 = moment(sundayDt).format("YYYY-MM-DD");
-
+  console.log(monday)
   const INITIALDATA = [
     {
       project_id: " ",
@@ -162,6 +162,7 @@ function TimeSheetTable({ user }) {
   ];
 
   const [formValues, setFormValues] = useState(INITIALDATA);
+  
   const handleChange = (name) => {
     // setFormValues(INITIALDATA)
     setWeeks(name);
@@ -276,13 +277,14 @@ function TimeSheetTable({ user }) {
     newFormValues.splice(i, 1);
     setFormValues(newFormValues);
   };
-
+  
   const handleDayDataChange = (value, key, index, dt) => {
     setFormValues(
       formValues.map((formValue, i) => {
         if (index === i) {
+          let date = moment(dt).format("YYYY-MM-DD")
           let foundIndex = formValue.timesheet_data.findIndex(
-            (d) => d["entry_date"] === dt
+            (d) => d["entry_date"] === date
           );
 
           let timesheet_data = formValue.timesheet_data;
@@ -294,7 +296,7 @@ function TimeSheetTable({ user }) {
             };
           } else {
             timesheet_data.push({
-              entry_date: dt,
+              entry_date: date,
               [key]: value,
             });
           }
@@ -1843,14 +1845,14 @@ function TimeSheetTable({ user }) {
         <Button
           // onClick={() => handleSubmit(true)}
           onClick={() => handleSendForApproval()}
-          disabled={
-            disableSendForApproval ||
-            currDay == "Tue" ||
-            currDay == "Wed" ||
-            currDay == "Thu" ||
-            currDay == "Sat" ||
-            currDay == "Sun"
-          }
+          // disabled={
+          //   disableSendForApproval ||
+          //   currDay == "Tue" ||
+          //   currDay == "Wed" ||
+          //   currDay == "Thu" ||
+          //   currDay == "Sat" ||
+          //   currDay == "Sun"
+          // }
           sx={{ marginTop: "3%", marginLeft: "5%" }}
           variant="contained"
         >

@@ -33,6 +33,8 @@ function Requestedtimesheet({ user }) {
   const [_, setIsTrue] = React.useState(false);
   const toast = useContext(ToastContext);
   const [filteredDt, setFilteredDt] = useState([]);
+  const [weeks, setWeeks] = useState("");
+
 
   useEffect(() => {
     let filteredData = timeSheetData.filter(
@@ -62,12 +64,7 @@ function Requestedtimesheet({ user }) {
       setFilteredDt(tempUser);
     }
   };
-
-  // const [checked, setChecked] = React.useState([true, false ]);
-
-  // const handleChange1 = (event) => {
-  //   setChecked([event.target.checked ]);
-  // };
+   
 
   React.useEffect(() => {
     leaveService
@@ -98,8 +95,22 @@ function Requestedtimesheet({ user }) {
     setStatus(event.target.value);
   };
 
+  let mon = new Date(weeks);
+
+  let [monday, tuesday, wednesday, thursday, friday, saturday, sunday] = [
+    0, 1, 2, 3, 4, 5, 6,
+  ].map((v) => new Date(mon.getTime() + v * (24 * 60 * 60 * 1000)));
+
+  let mondayDt = moment(monday).format("YYYY-MM-DD");
+  let tuesdayDt = moment(tuesday).format("YYYY-MM-DD");
+  let wednesdayDt = moment(wednesday).format("YYYY-MM-DD");
+  let thursdayDt = moment(thursday).format("YYYY-MM-DD");
+  let fridayDt = moment(friday).format("YYYY-MM-DD");
+  let saturdayDt = moment(saturday).format("YYYY-MM-DD");
+  let sundayDt = moment(sunday).format("YYYY-MM-DD");
+
   const getTimesheet = () => {
-    if (user.role === "CEO" || "HR Admin") {
+    if (user.role === "CEO" || user.role === "HR Admin") {
       user && leaveService
         .getTimesheet(
           `api/timesheet/Apply_Timesheet/`
@@ -147,6 +158,35 @@ function Requestedtimesheet({ user }) {
     });
   };
 
+  const handleDayDataChange = (value, key, index, dt) => {
+    setFilteredDt(
+      filteredDt.map((formValue, i) => {
+        if (index === i) {
+          let foundIndex = formValue.timesheet_data.findIndex(
+            (d) => d["entry_date"] === dt
+          );
+
+          let timesheet_data = formValue.timesheet_data;
+
+          if (foundIndex > -1) {
+            timesheet_data[foundIndex] = {
+              ...timesheet_data[foundIndex],
+              [key]: value,
+            };
+          } else {
+            timesheet_data.push({
+              entry_date:  "2023-03-20",
+              [key]: value,
+            });
+          }
+          return { ...formValue, timesheet_data: timesheet_data };
+        } else {
+          return formValue;
+        }
+      })
+    );
+  };
+
   const handleSubmitReject = () => {
     let dt = filteredDt.filter((d) => d.isChecked == true);
     dt.map((data, index) => {
@@ -180,6 +220,8 @@ function Requestedtimesheet({ user }) {
     }
     return "";
   };
+
+  
 
   const addDays = (date, n) => {
     const oneDayInMs = 86400 * 1000;
@@ -408,12 +450,14 @@ function Requestedtimesheet({ user }) {
                               "entry_date"
                             ).split("-")[2] || ""
                           }
+                           
                           sx={{
                             width: "45px",
                             "& legend": { display: "none" },
                             "& fieldset": { top: 0 },
                           }}
                         />
+                      
                         <TextField
                           size="small"
                           value={
@@ -444,8 +488,21 @@ function Requestedtimesheet({ user }) {
                               data.timesheet_data,
                               "entry_date",
                               "Mon",
-                              "entry_hour"
+                              "manager_entry_hour"
                             ) || ""
+                          }
+                          onChange={(e) =>
+                            handleDayDataChange(
+                              e.target.value,
+                              "manager_entry_hour",
+                              index,
+                              ( getDataOrNull(
+                                data.timesheet_data,
+                                "entry_date",
+                                "Mon",
+                                "entry_date"
+                              ))
+                            )
                           }
                           sx={{
                             width: "45px",
@@ -516,8 +573,21 @@ function Requestedtimesheet({ user }) {
                               data.timesheet_data,
                               "entry_date",
                               "Tue",
-                              "entry_hour"
+                              "manager_entry_hour"
                             ) || ""
+                          }
+                          onChange={(e) =>
+                            handleDayDataChange(
+                              e.target.value,
+                              "manager_entry_hour",
+                              index,
+                              ( getDataOrNull(
+                                data.timesheet_data,
+                                "entry_date",
+                                "Tue",
+                                "entry_date"
+                              ))
+                            )
                           }
                           sx={{
                             width: "45px",
@@ -588,8 +658,21 @@ function Requestedtimesheet({ user }) {
                               data.timesheet_data,
                               "entry_date",
                               "Wed",
-                              "entry_hour"
+                              "manager_entry_hour"
                             ) || ""
+                          }
+                          onChange={(e) =>
+                            handleDayDataChange(
+                              e.target.value,
+                              "manager_entry_hour",
+                              index,
+                              ( getDataOrNull(
+                                data.timesheet_data,
+                                "entry_date",
+                                "Wed",
+                                "entry_date"
+                              ))
+                            )
                           }
                           sx={{
                             width: "45px",
@@ -660,8 +743,21 @@ function Requestedtimesheet({ user }) {
                               data.timesheet_data,
                               "entry_date",
                               "Thu",
-                              "entry_hour"
+                              "manager_entry_hour"
                             ) || ""
+                          }
+                          onChange={(e) =>
+                            handleDayDataChange(
+                              e.target.value,
+                              "manager_entry_hour",
+                              index,
+                              ( getDataOrNull(
+                                data.timesheet_data,
+                                "entry_date",
+                                "Thu",
+                                "entry_date"
+                              ))
+                            )
                           }
                           sx={{
                             width: "45px",
@@ -732,8 +828,21 @@ function Requestedtimesheet({ user }) {
                               data.timesheet_data,
                               "entry_date",
                               "Fri",
-                              "entry_hour"
+                              "manager_entry_hour"
                             ) || ""
+                          }
+                          onChange={(e) =>
+                            handleDayDataChange(
+                              e.target.value,
+                              "manager_entry_hour",
+                              index,
+                              ( getDataOrNull(
+                                data.timesheet_data,
+                                "entry_date",
+                                "Fri",
+                                "entry_date"
+                              ))
+                            )
                           }
                           sx={{
                             width: "45px",
@@ -804,8 +913,21 @@ function Requestedtimesheet({ user }) {
                               data.timesheet_data,
                               "entry_date",
                               "Sat",
-                              "entry_hour"
+                              "manager_entry_hour"
                             ) || ""
+                          }
+                          onChange={(e) =>
+                            handleDayDataChange(
+                              e.target.value,
+                              "manager_entry_hour",
+                              index,
+                              ( getDataOrNull(
+                                data.timesheet_data,
+                                "entry_date",
+                                "Sat",
+                                "entry_date"
+                              ))
+                            )
                           }
                           sx={{
                             width: "45px",
@@ -871,8 +993,21 @@ function Requestedtimesheet({ user }) {
                               data.timesheet_data,
                               "entry_date",
                               "Sun",
-                              "entry_hour"
+                              "manager_entry_hour"
                             ) || " "
+                          }
+                          onChange={(e) =>
+                            handleDayDataChange(
+                              e.target.value,
+                              "manager_entry_hour",
+                              index,
+                              ( getDataOrNull(
+                                data.timesheet_data,
+                                "entry_date",
+                                "Sun",
+                                "entry_date"
+                              ))
+                            )
                           }
                           sx={{
                             width: "45px",

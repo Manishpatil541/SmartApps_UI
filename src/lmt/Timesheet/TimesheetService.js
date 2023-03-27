@@ -36,12 +36,12 @@ export default class LeaveService {
 
   putTimesheet = (id, data) => {
     return axios
-      .put(`api/timesheet/Apply_Timesheet/${id}/`, data)
+      .put(`api/timesheet/Apply_Timesheet/${id}/ `, data)
       .then((res) => {
         return res.data;
       });
   };
-
+   
   getTimesheetOptions = () => {
     return axios.options("api/timesheet/Apply_Timesheet/").then((response) => {
       return {

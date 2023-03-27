@@ -25,6 +25,8 @@ import { Table } from "react-bootstrap";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import CircularProgress from "@mui/material/CircularProgress";
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
 
 const projectService = new ProjectService();
 
@@ -49,7 +51,9 @@ function AsignRoles() {
     role: { choices: [] },
     department: { choices: [] },
     project_name: { choices: [] },
+    employee: { choices: [] },
   });
+
   const [open, setOpen] = React.useState(false);
   const [open1, setOpen1] = React.useState(false);
 
@@ -215,9 +219,9 @@ function AsignRoles() {
               <form>
                 <Grid container spacing={1}>
                   <Grid xs={12} sm={6} item>
-                    <Typography gutterbottom=" true" variant="h7" align="left">
+                    {/* <Typography gutterbottom=" true" variant="h7" align="left">
                       Project Name
-                    </Typography>
+                    </Typography> */}
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
                       <InputLabel id="demo-simple-select-helper-label">
                         Project Name
@@ -233,12 +237,12 @@ function AsignRoles() {
                         input={<OutlinedInput label="Project Name" />}
                         MenuProps={MenuProps}
                       >
-                        {/* {roleOptions &&
+                        {roleOptions &&
                           roleOptions.project_name.choices.map((name) => (
                             <MenuItem key={name.value} value={name.value}>
                               {name.display_name}
                             </MenuItem>
-                          ))} */}
+                          ))}
                       </Select>
                     </FormControl>
                     {formik.touched.project_name &&
@@ -249,14 +253,14 @@ function AsignRoles() {
                     ) : null}
                   </Grid>
                   <Grid xs={12} sm={6} style={{ paddingTop: 12 }} item>
-                    <Typography
+                    {/* <Typography
                       style={{ paddingTop: 12 }}
                       gutterbottom=" true"
                       variant="h7"
                       align="left"
                     >
                       Working location
-                    </Typography>
+                    </Typography> */}
                     <TextField
                       sx={{ m: 1 }}
                       placeholder="Working location"
@@ -274,12 +278,12 @@ function AsignRoles() {
                     ) : null}
                   </Grid>
                   <Grid xs={12} sm={6} item>
-                    <Typography gutterbottom=" true" variant="h7" align="left">
+                    {/* <Typography gutterbottom=" true" variant="h7" align="left">
                       Select Employee:
-                    </Typography>
+                    </Typography> */}
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
                       <InputLabel id="demo-simple-select-helper-label">
-                        Select
+                        Select Employee
                       </InputLabel>
                       <Select
                         multiple={true}
@@ -287,59 +291,29 @@ function AsignRoles() {
                         id="demo-simple-select"
                         label="Select Employee"
                         sx={{ width: "220px" }}
-                        name="employee"
+                        name="Select Employee"
                         value={formik.values.employee}
                         onChange={formik.handleChange}
                         input={<OutlinedInput label="Select Employee" />}
                         MenuProps={MenuProps}
                       >
-                        {/* {options.user.choices.map((name) => (
+                        {roleOptions.employee.choices.map((name) => (
                           <MenuItem key={name.value} value={name.value}>
                             {name.display_name}
                           </MenuItem>
-                        ))} */}
+                        ))}
                       </Select>
                     </FormControl>
                     {formik.touched.employee && formik.errors.employee ? (
                       <p style={{ color: "red" }}>{formik.errors.employee}</p>
                     ) : null}
                   </Grid>
-                  {/* <Grid xs={12} sm={6} item>
-                    <Typography gutterbottom=" true" variant="h7" align="left">
-                      Department
-                    </Typography>
-                    <FormControl sx={{ m: 1, minWidth: 220 }}>
-                      <InputLabel id="demo-simple-select-helper-label">
-                        Department:
-                      </InputLabel>
-                      <Select
-                        labelId="demo-simple-select-label"
-                        id="demo-simple-select"
-                        label="Department"
-                        sx={{ width: "220px" }}
-                        name="department"
-                        value={formik.values.department}
-                        onChange={formik.handleChange}
-                        input={<OutlinedInput label="Department" />}
-                        MenuProps={MenuProps}
-                      >
-                        {roleOptions &&
-                          roleOptions.department.choices.map((name) => (
-                            <MenuItem key={name.value} value={name.value}>
-                              {name.display_name}
-                            </MenuItem>
-                          ))}
-                      </Select>
-                    </FormControl>
-                    {formik.touched.department && formik.errors.department ? (
-                      <p style={{ color: "red" }}>{formik.errors.department}</p>
-                    ) : null}
-                    <AddCircleOutlineRoundedIcon onClick={handleClickOpen} />
-                  </Grid> */}
+                 
+                 
                   <Grid xs={12} sm={6} item>
-                    <Typography gutterbottom=" true" variant="h7" align="left">
+                    {/* <Typography gutterbottom=" true" variant="h7" align="left">
                       Employee Role
-                    </Typography>
+                    </Typography> */}
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
                       <InputLabel id="demo-simple-select-helper-label">
                         Select Role
@@ -355,6 +329,41 @@ function AsignRoles() {
                         input={<OutlinedInput label="Select Role" />}
                         MenuProps={MenuProps}
                       >
+                        {roleOptions &&
+                          roleOptions.role.choices.map((name) => (
+                            <MenuItem key={name.value} value={name.value}>
+                              {name.display_name}
+                            </MenuItem>
+                          ))}
+                      </Select>
+                    </FormControl>
+                    {formik.touched.role && formik.errors.role ? (
+                      <p style={{ color: "red" }}>{formik.errors.role}</p>
+                    ) : null}
+                    {/* <AddCircleOutlineRoundedIcon
+                      onClick={handleClickOpen1}
+                      sx={{ marginTop: "20px" }}
+                    /> */}
+                  </Grid>
+                  <Grid xs={12} sm={6} item>
+                    {/* <Typography gutterbottom=" true" variant="h7" align="left">
+                     Select Drive
+                    </Typography> */}
+                    <FormControl sx={{ m: 1, minWidth: 220 }}>
+                      <InputLabel id="demo-simple-select-helper-label">
+                        Select  Drive
+                      </InputLabel>
+                      <Select
+                        labelId="demo-simple-select-label"
+                        id="demo-simple-select"
+                        label=" Select  Drive"
+                        sx={{ width: "220px" }}
+                        name="role"
+                        value={formik.values.role}
+                        onChange={formik.handleChange}
+                        input={<OutlinedInput label=" Select  Drive " />}
+                        MenuProps={MenuProps}
+                      >
                         {/* {roleOptions &&
                           roleOptions.role.choices.map((name) => (
                             <MenuItem key={name.value} value={name.value}>
@@ -366,20 +375,17 @@ function AsignRoles() {
                     {formik.touched.role && formik.errors.role ? (
                       <p style={{ color: "red" }}>{formik.errors.role}</p>
                     ) : null}
-                    <AddCircleOutlineRoundedIcon
-                      onClick={handleClickOpen1}
-                      sx={{ marginTop: "20px" }}
-                    />
+                     
                   </Grid>
-                  {/* <Grid item xs={12}>
-                    <Button
-                      // type="submit"
-                      align="left"
-                      variant="outlined"
-                      color="primary"
-                      onClick={SubmitHandle}
-                    >Addd</Button>
-                  </Grid> */}
+                  <Grid xs={12} sm={6} item>
+                  <FormControlLabel control={<Checkbox  
+                  value="read"
+                   onChange={ (e) => { console.log(e.target.value) }}
+                  />} label="Read" />
+                  <FormControlLabel control={<Checkbox   />} label="write" />
+                  <FormControlLabel control={<Checkbox   />} label="Modify" />
+                  </Grid>
+                  
                   <Grid item xs={12}>
                     <Button
                       align="left"
@@ -459,32 +465,7 @@ function AsignRoles() {
                 required
               />
             </FormControl>
-            {/* <FormControl sx={{ m: 1, minWidth: 220 }}>
-              <Typography
-                style={{ paddingTop: 12 }}
-                gutterbottom=" true"
-                variant="h7"
-                align="left"
-              >
-                Department
-              </Typography>
-              <Select
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
-                label="Department"
-                sx={{ width: "220px" }}
-                value={roleDept}
-                onChange={(e) => setRoleDept(e.target.value)}
-                input={<OutlinedInput label="Location" />}
-                MenuProps={MenuProps}
-              >
-                {roleOptions.department.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.display_name}>
-                    {name.display_name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl> */}
+            
           </DialogContent>
           <DialogActions>
             <Button onClick={handleClose1}>Close</Button>
