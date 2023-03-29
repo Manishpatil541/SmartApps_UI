@@ -20,7 +20,9 @@ export default class ProjectService {
         return res.data;
       });
   };
-
+  
+  
+  // project create dialog options 
   getProjectOptions = () => {
     return axios
       .options("api/project_create/project-create/")

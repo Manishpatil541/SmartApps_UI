@@ -128,6 +128,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
     location: { choices: [] },
     tools: { choices: [] },
   });
+
   
   const [open, setOpen] = React.useState(false);
   const [open1, setOpen1] = React.useState(false);
@@ -283,52 +284,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         console.error(err);
       });
   };
-
-  // const onSubmitHandle = () => {
-  //   const data = {
-  //     project_name: projectName,
-  //     project_id: projectId,
-  //     type_pf_project: projectType,
-  //     scope_of_project: projectScope,
-  //     project_desc: projectDescription,
-  //     hardware_requirements: projectHardware,
-  //     resource_type: resource,
-  //     location: location,
-  //     tools: tool,
-  //     // duration: duration,
-  //     estimated_hours: hours,
-  //     start_date: date,
-  //     end_date: enddate,
-  //     // project_status: projectStatus,
-  //     month: month,
-  //     year: year
-  //   };
-
-  //   projectService
-  //     .postprojectDetails(data)
-  //     .then((_) => {
-  //       handleClickClose();
-  //       // setProjectStatus("");
-  //       setProjectType("")
-  //       setProjectName("");
-  //       setProjectId("");
-  //       setProjectScope("");
-  //       setProjectDescription("");
-  //       setProjectHardware("");
-  //       setResource("");
-  //       setLocation("");
-  //       setTool("");
-  //       // setDuration("");
-  //       setHours("");
-  //       setDate("");
-  //       setEndDate("");
-  //       toast.showSuccess("Data Added  Succssfully !!!!");
-  //     })
-  //     .catch((err) => {
-  //       console.error(err);
-  //     });
-  // };
-
+ 
   const getOptions = () => {
     projectService
       .getProjectOptions()

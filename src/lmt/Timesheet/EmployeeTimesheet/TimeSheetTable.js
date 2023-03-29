@@ -838,22 +838,7 @@ function TimeSheetTable({ user }) {
           </Button>
         ))}
       </div>
-      {/* <FormControl size="small" sx={{ width: "200px" }}>
-        <InputLabel id="demo-simple-select-label">Select Week</InputLabel>
-        <Select
-          labelId="demo-simple-select-label"
-          id="demo-simple-select"
-          value={weeks}
-          size="small"
-          label="Select Week"
-          // onChange={(e) => setWeeks(e.target.value)}
-          onChange={(e) => handleChange(e)}
-        >
-          {listOfWeeks.map((name, id) => (
-            <MenuItem value={name}>{name}</MenuItem>
-          ))}
-        </Select>
-      </FormControl>  */}
+       
       <TableContainer sx={{ display: false }} component={Paper}>
         <Table sx={{ disabled: "true" }} aria-label="simple table">
           <TableHead sx={{ backgroundColor: "#e0e0e0", fontSize: "20px" }}>
