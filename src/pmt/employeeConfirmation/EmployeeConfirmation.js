@@ -483,7 +483,7 @@ function EmployeeConfirmation() {
             </TableBody>
             <TableBody>
               <TableRow>
-                <TableCell align="center">Operational Excellence </TableCell>
+                <TableCell align="center">Operational Excellence</TableCell>
                 <TableCell align="center">
                   Maintaining the defined FTR,EV & SV during the excution of the projects
                 </TableCell>
@@ -506,7 +506,7 @@ function EmployeeConfirmation() {
 
             <TableBody>
               <TableRow>
-                <TableCell align="center">Operational Excellence </TableCell>
+                <TableCell align="center">Operational Excellence</TableCell>
                 <TableCell align="center">
                   Maintaining 95% productivity
                 </TableCell>

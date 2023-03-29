@@ -13,72 +13,42 @@ import {
   useGridApiContext,
   useGridSelector,
 } from "@mui/x-data-grid";
+import { connect } from "react-redux";
 
 
 const projectService = new ProjectService();
 
-function ProjectReport() {
+function ProjectReport({user}) {
   const [projectDetails, setProjectDetails] = React.useState([]);
-  const [projectDetailsData, setProjectDetailsData] = React.useState([]);
 
   React.useEffect(() => {
+    user&&
     projectService
-      .getProjectDetails("/api/project_create/project-create/")
+      .getProjectDetails(`/api/timesheet/Apply_Timesheet/?employee_name=${user.id}`)
       .then((res) => setProjectDetails(res))
       .catch((err) => console.error(err));
   }, []);
 
+let  rows=[];
+projectDetails.forEach((d)=>{
+  d.timesheet_data.forEach((d1)=>{
+    rows.push({
+      id:d.id,
+      id:d1.id,
+      entry_date:d1.entry_date?d1.entry_date:'--',
+      entry_day:d1.entry_day?d1.entry_day:'--',
+      project_id:d.project_id?d.project_id:'--',
+      project_id_name:d.project_id_name?d.project_id_name:'--',
+      project_code_assign_id:d.project_code_assign_id?d.project_code_assign_id:'--',
+      employee_name:d.employee_name?d.employee_name:'--',
+      entry_description:d1.entry_description?d1.entry_description:'--',
+      activity:d.activity?d.activity:'--',
+      entry_hour:d1.entry_hour?d1.entry_hour:'--',
+      project_part_id_name:d.project_part_id_name?d.project_part_id_name:'--'
+    })
+  })
+})
 
-
-  React.useEffect(() => {
-    projectService
-      .getProjectDetailData()
-      .then((res) => setProjectDetailsData(res.data))
-      .catch((err) => console.error(err));
-  }, []);
-
-  const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
-    border: 1,
-    color:
-      theme.palette.mode === "light" ? "#212121" : "rgba(255,255,255,0.85)",
-    fontFamily: [
-      "-apple-system",
-      "BlinkMacSystemFont",
-      '"Segoe UI"',
-      "Roboto",
-      '"Helvetica Neue"',
-      "Arial",
-      "sans-serif",
-      '"Apple Color Emoji"',
-      '"Segoe UI Emoji"',
-      '"Segoe UI Symbol"',
-    ].join(","),
-    WebkitFontSmoothing: "auto",
-    letterSpacing: "normal",
-    "& .MuiDataGrid-columnsContainer": {
-      backgroundColor: theme.palette.mode === "light" ? "#fafafa" : "#1d1d1d",
-    },
-    "& .MuiDataGrid-iconSeparator": {
-      display: "none",
-    },
-    "& .MuiDataGrid-columnHeader, .MuiDataGrid-cell": {
-      borderRight: `0.2px solid ${theme.palette.mode === "light" ? "#e0e0e0" : "#303030"
-        }`,
-    },
-    "& .MuiDataGrid-columnsContainer, .MuiDataGrid-cell": {
-      borderBottom: `0.2px solid ${theme.palette.mode === "light" ? "#9e9e9e" : "#303030"
-        }`,
-    },
-    "& .MuiDataGrid-cell": {
-      color:
-        theme.palette.mode === "light"
-          ? "rgba(0,0,0,.85)"
-          : "rgba(255,255,255,0.65)",
-    },
-    "& .MuiPaginationItem-root": {
-      borderRadius: 15,
-    },
-  }));
 
   const [roleOptions, setRoleOptions] = React.useState({
     role: { choices: [] },
@@ -167,7 +137,104 @@ function ProjectReport() {
     );
   }
 
+  const columns = [
+    {
+      field: "entry_date",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong >{"Date"}</strong>
+      ),
+    },
 
+    {
+      field: "entry_day",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong >{"Entry Day"}</strong>
+      ),
+    },
+
+    {
+      field: "project_id",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong >{"Project ID"}</strong>
+      ),
+    },
+
+    {
+      field: "project_id_name",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong >{"Project Names"}</strong>
+      ),
+    },
+
+    {
+      field: "project_code_assign_id",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong >{"Project Code"}</strong>
+      ),
+    },
+    {
+      field: "project_part_id_name",
+      width: 170,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong >{"Part No"}</strong>
+      ),
+    },
+    {
+      field: "employee_name",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong >{"Employee"}</strong>
+      ),
+    },
+    {
+      field: "activity",
+      width: 160,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong >{"Activity"}</strong>
+      ),
+    },
+
+    {
+      field: "entry_hour",
+      width: 200,
+      headerAlign: "center",
+      align: "center",
+      headerClassName: "super-app-theme--header",
+      renderHeader: (params) => (
+        <strong >{"Entry Hour"}</strong>
+      ),
+    },
+    
+  ]
 
   return (
     <div style={{ position: "relative", top: "20px" }}>
@@ -180,89 +247,39 @@ function ProjectReport() {
         Project Report
       </Typography>
 
-
       <Grid
-        sx={{ marginLeft: "20px", marginRight: "20px", marginBottom: "20px" }}
+        container
+        direction="row"
+        justifyContent="center"
+        alignItems="center"
       >
-        {/* <Table3 projectName={projectName} toDate={toDate} startDate={startDate} /> */}
-
         <Box
           sx={{
-            height: 450,
-            width: "98%",
+            height: 400,
+            width: "90%",
+            mt: 3,
             "& .super-app-theme--header": {
-              backgroundColor: "#20ad96"
-            }
+              backgroundColor: "#20ad96",
+            },
           }}
         >
-          <StyledDataGrid
-            columns={[
-              { field: "entry_date", headerName: "Date", width: 150, headerClassName: "super-app-theme--header", },
-              { field: "entry_day", headerName: "Entry Day", width: 150, headerClassName: "super-app-theme--header" },
-              {
-                field: "project_id", headerName: "Project ID",
-                valueGetter: (params) => {
-                  return params.row.timesheet_row_id?.project_id;
-                },
-                width: 100, headerClassName: "super-app-theme--header"
-              },
-              {
-                field: "project_name",
-                valueGetter: (params) => {
-                  return params.row.timesheet_row_id?.project_name;
-                },
-                headerName: "Project Names",
-                width: 200, headerClassName: "super-app-theme--header"
-              },
-              {
-                field: "project_code_assign_id_name",
-                valueGetter: (params) => {
-                  return params.row.timesheet_row_id
-                    ?.project_code_assign_id_name;
-                },
-                headerName: "Project Code",
-                width: 150, headerClassName: "super-app-theme--header"
-              },
-              {
-                field: "project_part_id_name",
-                valueGetter: (params) => {
-                  return params.row.timesheet_row_id?.project_part_id_name;
-                },
-                headerName: "Part No",
-                width: 100, headerClassName: "super-app-theme--header"
-              },
-              {
-                field: "employee_name",
-                valueGetter: (params) => {
-                  return params.row.timesheet_row_id?.employee_name;
-                },
-                headerName: "Employee",
-                width: 200, headerClassName: "super-app-theme--header"
-              },
-              { field: "entry_description", headerName: "Entry Description", width: 300, headerClassName: "super-app-theme--header" },
-              {
-                field: "activity_name",
-                valueGetter: (params) => {
-                  return params.row.timesheet_row_id?.activity_name;
-                },
-                headerName: "Activity",
-                width: 150, headerClassName: "super-app-theme--header"
-              },
-
-              { field: "entry_hour", headerName: " Entry Hour", width: 100, headerClassName: "super-app-theme--header" },
-            ]}
-            rows={projectDetailsData}
-            components={{ Toolbar: GridToolbar, Pagination: CustomPagination }}
-            // components={{Pagination: CustomPagination, }}
-            pageSize={6}
-            rowsPerPageOptions={[6]}
+          <DataGrid
+            rows={rows}
+            columns={columns}
+            pageSize={100}
+            rowsPerPageOptions={[10]}
+            components={{ Toolbar: GridToolbar }}
+            disableDensitySelector
           />
-
         </Box>
       </Grid>
 
     </div>
   );
 }
-
-export default ProjectReport;
+const mapStateToProps = (state) => {
+  return {
+    user: state.user,
+  };
+};
+export default connect(mapStateToProps)(ProjectReport);
