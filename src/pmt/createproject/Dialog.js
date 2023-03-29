@@ -124,7 +124,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
 
   const [options, setOptions] = useState({
     project_status: { choices: [] },
-    type_pf_project: { choices: [] },
+    type_of_project: { choices: [] },
     location: { choices: [] },
     tools: { choices: [] },
   });
@@ -442,7 +442,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
               input={<OutlinedInput label="Name" />}
               MenuProps={MenuProps}
             >
-              {options.type_pf_project.choices.map((name) => (
+              {options.type_of_project.choices.map((name) => (
                 <MenuItem key={name.value} value={name.value}>
                   {name.display_name}
                 </MenuItem>
