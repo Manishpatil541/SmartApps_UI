@@ -215,14 +215,14 @@ function EditProject() {
                     id="demo-multiple-name"
                     name="tools"
                     onChange={handleOnChange}
-                    value={projectDetails.location || ""}
+                    value={projectDetails.tools || ""}
                     input={<OutlinedInput label="Month" />}
                     // MenuProps={MenuProps}
                   >
                     {options &&
-                      options.tools.choices.map((location) => (
-                        <MenuItem key={location.value} value={location.value}>
-                          {location.display_name}
+                      options.tools.choices.map((tools) => (
+                        <MenuItem key={tools.value} value={tools.value}>
+                          {tools.display_name}
                         </MenuItem>
                       ))}
                   </Select>

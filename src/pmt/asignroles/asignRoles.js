@@ -25,23 +25,23 @@ import { Table } from "react-bootstrap";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import CircularProgress from "@mui/material/CircularProgress";
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Checkbox from "@mui/material/Checkbox";
 
 const projectService = new ProjectService();
 
 function AsignRoles() {
   // const [projectName, setProjectName] = useState('');
   const [projectData, setProjectData] = useState("");
-  // const [location, setLocation] = useState('');
-  // const [role, setRole] = useState('');
-  // const [employeeName, setEmployeeName] = useState('');
-  // const [department, setDepartment] = useState('');
+
   const [addRole, setAddRole] = useState("");
   const [roleDept, setRoleDept] = useState("");
   const [addDept, setAddDept] = useState("");
   const toast = useContext(ToastContext);
   const [loading, setLoading] = useState(true);
+  const [read, setRead] = useState(false);
+  const [write, setWrite] = useState(false);
+  const [modify, setModify] = useState(false);
 
   const [options, setOptions] = useState({
     user: { choices: [] },
@@ -52,6 +52,7 @@ function AsignRoles() {
     department: { choices: [] },
     project_name: { choices: [] },
     employee: { choices: [] },
+    folder_path: { choices: [] },
   });
 
   const [open, setOpen] = React.useState(false);
@@ -153,43 +154,55 @@ function AsignRoles() {
 
   const formik = useFormik({
     initialValues: {
-      department: "",
       employee: [],
       role: "",
       working_location: "",
       project_name: "",
+      folder_path: "",
+      modify: false,
+      Write: false,
+      read: false,
     },
 
     onSubmit: (values) => {
-      setLoading(false);
+      // setLoading(false);
       const data = {
         project_name: formik.values.project_name,
-        working_location: formik.values.working_location,
-        department: formik.values.department,
-        employeename: formik.values.employee,
+        location: formik.values.working_location,
+        employee: formik.values.employee,
         role: formik.values.role,
+        folder_path: formik.values.folder_path,
+        read: read,
+        modify: modify,
+        Write: write,
       };
       projectService
         .postRoleDetails(data)
+       
         .then((_) => {
-          setLoading(true);
+          // setLoading(true);
           getData();
           toast.showSuccess("Data Added  Succssfully !!!!");
         })
         .catch((err) => {
-          console.error(err);
-        });
+          if (err.response.status === 500) {
+              toast.showError("There was an error posting data");
+              // setLoading(false);
+          }
+          toast.showWarning("There was an error fetching data");
+           
+      });
     },
-    validationSchema: Yup.object({
+    validationSchema: Yup.object().shape({
       project_name: Yup.string().required("Project name is required"),
       working_location: Yup.string().required("Work Location is required"),
       role: Yup.string().required("Role is required"),
-      department: Yup.string().required("Department is required"),
       employee: Yup.array().required("Employee is required"),
+      folder_path: Yup.string().required("folder_path is required"),
     }),
   });
 
-  const SubmitHandle = () => {
+  const onSubmitHandle = () => {
     formik.handleSubmit();
   };
 
@@ -202,8 +215,13 @@ function AsignRoles() {
 
   return (
     <div>
-      <div  >
-        <Typography style={{ padding: 10 }} gutterbottom=" true" variant="h5" align="center">
+      <div>
+        <Typography
+          style={{ padding: 10 }}
+          gutterbottom=" true"
+          variant="h5"
+          align="center"
+        >
           Assign Roles
         </Typography>
         <Grid>
@@ -219,9 +237,6 @@ function AsignRoles() {
               <form>
                 <Grid container spacing={1}>
                   <Grid xs={12} sm={6} item>
-                    {/* <Typography gutterbottom=" true" variant="h7" align="left">
-                      Project Name
-                    </Typography> */}
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
                       <InputLabel id="demo-simple-select-helper-label">
                         Project Name
@@ -253,14 +268,6 @@ function AsignRoles() {
                     ) : null}
                   </Grid>
                   <Grid xs={12} sm={6} style={{ paddingTop: 12 }} item>
-                    {/* <Typography
-                      style={{ paddingTop: 12 }}
-                      gutterbottom=" true"
-                      variant="h7"
-                      align="left"
-                    >
-                      Working location
-                    </Typography> */}
                     <TextField
                       sx={{ m: 1 }}
                       placeholder="Working location"
@@ -278,9 +285,6 @@ function AsignRoles() {
                     ) : null}
                   </Grid>
                   <Grid xs={12} sm={6} item>
-                    {/* <Typography gutterbottom=" true" variant="h7" align="left">
-                      Select Employee:
-                    </Typography> */}
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
                       <InputLabel id="demo-simple-select-helper-label">
                         Select Employee
@@ -291,7 +295,7 @@ function AsignRoles() {
                         id="demo-simple-select"
                         label="Select Employee"
                         sx={{ width: "220px" }}
-                        name="Select Employee"
+                        name="employee"
                         value={formik.values.employee}
                         onChange={formik.handleChange}
                         input={<OutlinedInput label="Select Employee" />}
@@ -308,12 +312,8 @@ function AsignRoles() {
                       <p style={{ color: "red" }}>{formik.errors.employee}</p>
                     ) : null}
                   </Grid>
-                 
-                 
+                   
                   <Grid xs={12} sm={6} item>
-                    {/* <Typography gutterbottom=" true" variant="h7" align="left">
-                      Employee Role
-                    </Typography> */}
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
                       <InputLabel id="demo-simple-select-helper-label">
                         Select Role
@@ -340,60 +340,61 @@ function AsignRoles() {
                     {formik.touched.role && formik.errors.role ? (
                       <p style={{ color: "red" }}>{formik.errors.role}</p>
                     ) : null}
-                    {/* <AddCircleOutlineRoundedIcon
-                      onClick={handleClickOpen1}
-                      sx={{ marginTop: "20px" }}
-                    /> */}
                   </Grid>
                   <Grid xs={12} sm={6} item>
-                    {/* <Typography gutterbottom=" true" variant="h7" align="left">
-                     Select Drive
-                    </Typography> */}
                     <FormControl sx={{ m: 1, minWidth: 220 }}>
                       <InputLabel id="demo-simple-select-helper-label">
-                        Select  Drive
+                        Select Drive
                       </InputLabel>
                       <Select
                         labelId="demo-simple-select-label"
                         id="demo-simple-select"
                         label=" Select  Drive"
                         sx={{ width: "220px" }}
-                        name="role"
-                        value={formik.values.role}
+                        name="folder_path"
+                        value={formik.values.folder_path}
                         onChange={formik.handleChange}
                         input={<OutlinedInput label=" Select  Drive " />}
                         MenuProps={MenuProps}
                       >
-                        {/* {roleOptions &&
-                          roleOptions.role.choices.map((name) => (
+                        {roleOptions &&
+                          roleOptions.folder_path.choices.map((name) => (
                             <MenuItem key={name.value} value={name.value}>
                               {name.display_name}
                             </MenuItem>
-                          ))} */}
+                          ))}
                       </Select>
                     </FormControl>
-                    {formik.touched.role && formik.errors.role ? (
-                      <p style={{ color: "red" }}>{formik.errors.role}</p>
+                    {formik.touched.folder_path && formik.errors.folder_path ? (
+                      <p style={{ color: "red" }}>
+                        {formik.errors.folder_path}
+                      </p>
                     ) : null}
-                     
                   </Grid>
                   <Grid xs={12} sm={6} item>
-                  <FormControlLabel control={<Checkbox  
-                  value="read"
-                   onChange={ (e) => { console.log(e.target.value) }}
-                  />} label="Read" />
-                  <FormControlLabel control={<Checkbox   />} label="write" />
-                  <FormControlLabel control={<Checkbox   />} label="Modify" />
+                    <FormControlLabel
+                      control={
+                        <Checkbox value={read} onClick={() => setRead(!read)} />
+                      }
+                      label="Read"
+                    />
+                    <FormControlLabel
+                      control={<Checkbox onClick={() => setWrite(!write)} />}
+                      label="write"
+                    />
+                    <FormControlLabel
+                      control={<Checkbox onClick={() => setModify(!modify)} />}
+                      label="Modify"
+                    />
                   </Grid>
-                  
+
                   <Grid item xs={12}>
                     <Button
-                      align="left"
                       variant="outlined"
                       color="primary"
-                      onClick={SubmitHandle}
+                      onClick={onSubmitHandle}
                     >
-                      Add
+                      Submit
                     </Button>
                   </Grid>
                 </Grid>
@@ -465,7 +466,6 @@ function AsignRoles() {
                 required
               />
             </FormControl>
-            
           </DialogContent>
           <DialogActions>
             <Button onClick={handleClose1}>Close</Button>
@@ -474,7 +474,11 @@ function AsignRoles() {
         </Dialog>
       </div>
 
-      <TableContainer sx={{ padding: "50px" }} component={Paper} style={{position:"relative",top:"120px"}}>
+      <TableContainer
+        sx={{ padding: "50px" }}
+        component={Paper}
+        style={{ position: "relative", top: "120px" }}
+      >
         <Table>
           <TableHead>
             <TableRow

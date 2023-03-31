@@ -99,20 +99,8 @@ const months = [
 const projectService = new ProjectService();
 
 export default function DialogueForm({ openInputForm, handleClickClose }) {
-  const [projectName, setProjectName] = useState("");
-  const [projectId, setProjectId] = useState("");
-  const [projectScope, setProjectScope] = useState("");
-  const [projectType, setProjectType] = useState("");
-  // const [projectStatus, setProjectStatus] = useState("")
-  const [projectDescription, setProjectDescription] = useState("");
-  const [projectHardware, setProjectHardware] = useState("");
-  const [resource, setResource] = useState("");
-  const [location, setLocation] = useState(" ");
-  const [tool, setTool] = useState(" ");
-  const [duration, setDuration] = useState(" ");
-  const [year, setYear] = useState(" ");
-  const [month, setMonth] = useState(" ");
-  const [hours, setHours] = useState(" ");
+  
+  
   const [date, setDate] = useState(null);
   const [enddate, setEndDate] = useState(null);
   const [addprojectType, setAddProjectType] = useState("");
@@ -145,7 +133,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
       projectHardware: "",
       status: "",
       resource: "",
-      tool: [],
+      tools: [],
       location: "",
       month: "",
       year: "",
@@ -156,7 +144,6 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
 
     onSubmit: () => {
       setLoading(false);
-      console.log(formik.values.tool);
 
       const data = {
         project_name: formik.values.projectName,
@@ -168,7 +155,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
         hardware_requirements: formik.values.projectHardware,
         project_status: "Requested",
         resource_type: formik.values.resource,
-        tool: formik.values.tool,
+        tools: formik.values.tools,
         location: formik.values.location,
         month: formik.values.month,
         year: formik.values.year,
@@ -188,6 +175,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
           console.error(err);
         });
     },
+    
     validationSchema: Yup.object({
       projectName: Yup.string().required("Project name is required"),
       projectId: Yup.string().required("Project Id is required"),
@@ -201,7 +189,7 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
 
       resource: Yup.string().required("resource is required"),
       location: Yup.string().required("location is required"),
-      tool: Yup.array().required("tool is required"),
+      tools: Yup.array().required("tools are required"),
       month: Yup.string().required("month is required"),
       year: Yup.string().required("year is required"),
       hours: Yup.string().required("hours is required"),
@@ -505,20 +493,20 @@ export default function DialogueForm({ openInputForm, handleClickClose }) {
                 labelId="demo-multiple-name-label"
                 id="demo-multiple-name"
                 // multiple
-                value={formik.values.tool}
-                name="tool"
+                value={formik.values.tools}
+                name="tools"
                 onChange={formik.handleChange}
                 input={<OutlinedInput label="Tools Used" />}
                 MenuProps={MenuProps}
               >
                 {options.tools.choices.map((name) => (
-                  <MenuItem key={name.value} value={name.display_name}>
+                  <MenuItem key={name.value} value={name.value}>
                     {name.display_name}
                   </MenuItem>
                 ))}
               </Select>
-              {formik.touched.tool && formik.errors.tool ? (
-                <p style={{ color: "red" }}>{formik.errors.tool}</p>
+              {formik.touched.tools && formik.errors.tools ? (
+                <p style={{ color: "red" }}>{formik.errors.tools}</p>
               ) : null}
             </FormControl>
             <AddCircleOutlineRoundedIcon onClick={toolhandleClickOpen} />
